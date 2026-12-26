@@ -1,0 +1,107 @@
+{
+  "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "resolution": [
+    960,
+    540
+  ],
+  "gpuTiming": "Unavailable; CPU/software GLES executes real draw stream synchronously, includes Python dispatch. Not physical PC or browser FPS.",
+  "all": {
+    "count": 1,
+    "meanMs": 43.96886199998562,
+    "p50Ms": 43.96886199998562,
+    "p95Ms": 43.96886199998562,
+    "p99Ms": 43.96886199998562,
+    "maxMs": 43.96886199998562,
+    "over16ms": 1,
+    "completedSoftwareFramesPerSecond": 22.743367795153013,
+    "onePercentLowSoftware": 22.743367795153013,
+    "drawsP50": 78.0,
+    "trianglesP50": 106290.0,
+    "uploadedBytesP50": 107424.0,
+    "uniformsP50": 4.0
+  },
+  "impact": null,
+  "normal": {
+    "count": 1,
+    "meanMs": 43.96886199998562,
+    "p50Ms": 43.96886199998562,
+    "p95Ms": 43.96886199998562,
+    "p99Ms": 43.96886199998562,
+    "maxMs": 43.96886199998562,
+    "over16ms": 1,
+    "completedSoftwareFramesPerSecond": 22.743367795153013,
+    "onePercentLowSoftware": 22.743367795153013,
+    "drawsP50": 78.0,
+    "trianglesP50": 106290.0,
+    "uploadedBytesP50": 107424.0,
+    "uniformsP50": 4.0
+  },
+  "byTrial": {
+    "approach": {
+      "count": 1,
+      "meanMs": 43.96886199998562,
+      "p50Ms": 43.96886199998562,
+      "p95Ms": 43.96886199998562,
+      "p99Ms": 43.96886199998562,
+      "maxMs": 43.96886199998562,
+      "over16ms": 1,
+      "completedSoftwareFramesPerSecond": 22.743367795153013,
+      "onePercentLowSoftware": 22.743367795153013,
+      "drawsP50": 78.0,
+      "trianglesP50": 106290.0,
+      "uploadedBytesP50": 107424.0,
+      "uniformsP50": 4.0
+    }
+  },
+  "byBlock": {
+    "0": {
+      "count": 1,
+      "meanMs": 43.96886199998562,
+      "p50Ms": 43.96886199998562,
+      "p95Ms": 43.96886199998562,
+      "p99Ms": 43.96886199998562,
+      "maxMs": 43.96886199998562,
+      "over16ms": 1,
+      "completedSoftwareFramesPerSecond": 22.743367795153013,
+      "onePercentLowSoftware": 22.743367795153013,
+      "drawsP50": 78.0,
+      "trianglesP50": 106290.0,
+      "uploadedBytesP50": 107424.0,
+      "uniformsP50": 4.0
+    }
+  },
+  "impactByTrial": {
+    "approach": null
+  },
+  "nonImpactByTrial": {
+    "approach": {
+      "count": 1,
+      "meanMs": 43.96886199998562,
+      "p50Ms": 43.96886199998562,
+      "p95Ms": 43.96886199998562,
+      "p99Ms": 43.96886199998562,
+      "maxMs": 43.96886199998562,
+      "over16ms": 1,
+      "completedSoftwareFramesPerSecond": 22.743367795153013,
+      "onePercentLowSoftware": 22.743367795153013,
+      "drawsP50": 78.0,
+      "trianglesP50": 106290.0,
+      "uploadedBytesP50": 107424.0,
+      "uniformsP50": 4.0
+    }
+  },
+  "frames": [
+    {
+      "i": 0,
+      "impact": false,
+      "trial": "approach",
+      "block": 0,
+      "ms": 43.96886199998562,
+      "draws": 78,
+      "triangles": 106290,
+      "uploaded": 107424,
+      "uniforms": 4
+    }
+  ],
+  "glErrors": 0
+}

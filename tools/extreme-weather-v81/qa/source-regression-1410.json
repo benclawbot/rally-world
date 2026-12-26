@@ -1,0 +1,32 @@
+[
+  {
+    "name": "traffic-contact",
+    "exact": true,
+    "v80": "07882c8abfcbac7e60c16f7d75f218ca2815a1e8a3fe3c2510beb1227e4270f2",
+    "v81": "07882c8abfcbac7e60c16f7d75f218ca2815a1e8a3fe3c2510beb1227e4270f2"
+  },
+  {
+    "name": "traffic-ai",
+    "exact": true,
+    "v80": "24e8d7dbf01db918eb77a9354452a965806004ec45366daa82aeb9695a950d6f",
+    "v81": "24e8d7dbf01db918eb77a9354452a965806004ec45366daa82aeb9695a950d6f"
+  },
+  {
+    "name": "traffic-optics",
+    "exact": true,
+    "v80": "64fe51c065584038f261a3d344193ea71301f7dda0e583259d264b5270f22b82",
+    "v81": "64fe51c065584038f261a3d344193ea71301f7dda0e583259d264b5270f22b82"
+  },
+  {
+    "name": "world-contact",
+    "exact": true,
+    "v80": "1ead05aa6b775989b1fe8a60c5370406edb6a0f13a210c8c7f977ca4966b2f77",
+    "v81": "1ead05aa6b775989b1fe8a60c5370406edb6a0f13a210c8c7f977ca4966b2f77"
+  },
+  {
+    "name": "player-lamp-emitter",
+    "exact": true,
+    "v80": "961f41fe8cc2f09a96c66aa765fd1656b38c96067071fe23194b2c36d400852e",
+    "v81": "961f41fe8cc2f09a96c66aa765fd1656b38c96067071fe23194b2c36d400852e"
+  }
+]

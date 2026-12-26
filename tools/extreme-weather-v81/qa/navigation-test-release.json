@@ -1,0 +1,112 @@
+{
+  "result": "PASS",
+  "checked": 14,
+  "results": {
+    "tornado-map": {
+      "mode": "world",
+      "view": "roof",
+      "car": "works",
+      "tx": "500",
+      "tz": "600",
+      "x": "123.000",
+      "z": "456.000",
+      "start": "1"
+    },
+    "tornado-wrc": {
+      "view": "roof",
+      "stage": "panzerplatte",
+      "start": "1"
+    },
+    "tornado-wrc-map": {
+      "view": "roof",
+      "start": "1",
+      "tx": "500",
+      "tz": "600",
+      "mode": "world",
+      "x": "123.000",
+      "z": "456.000",
+      "car": "works"
+    },
+    "tornado-home": {
+      "view": "roof"
+    },
+    "tornado-legacy-stale-map": {
+      "tx": "500",
+      "tz": "600",
+      "mode": "world",
+      "x": "123.000",
+      "z": "456.000",
+      "start": "1",
+      "car": "works"
+    },
+    "haboob-map": {
+      "mode": "world",
+      "view": "roof",
+      "car": "works",
+      "tx": "500",
+      "tz": "600",
+      "x": "123.000",
+      "z": "456.000",
+      "start": "1"
+    },
+    "haboob-wrc": {
+      "view": "roof",
+      "stage": "panzerplatte",
+      "start": "1"
+    },
+    "haboob-wrc-map": {
+      "view": "roof",
+      "start": "1",
+      "tx": "500",
+      "tz": "600",
+      "mode": "world",
+      "x": "123.000",
+      "z": "456.000",
+      "car": "works"
+    },
+    "haboob-home": {
+      "view": "roof"
+    },
+    "haboob-legacy-stale-map": {
+      "tx": "500",
+      "tz": "600",
+      "mode": "world",
+      "x": "123.000",
+      "z": "456.000",
+      "start": "1",
+      "car": "works"
+    },
+    "general-opt-in-map": {
+      "mode": "world",
+      "extremeV81": "1",
+      "tx": "500",
+      "tz": "600",
+      "x": "123.000",
+      "z": "456.000",
+      "start": "1",
+      "car": "works"
+    },
+    "general-opt-in-WRC": {
+      "start": "1"
+    },
+    "invalid-scenario-map": {
+      "mode": "world",
+      "tx": "500",
+      "tz": "600",
+      "x": "123.000",
+      "z": "456.000",
+      "start": "1",
+      "car": "works"
+    },
+    "normal-map": {
+      "mode": "world",
+      "view": "chase",
+      "tx": "500",
+      "tz": "600",
+      "x": "123.000",
+      "z": "456.000",
+      "start": "1",
+      "car": "works"
+    }
+  }
+}

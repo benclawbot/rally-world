@@ -4,9 +4,19 @@
 
 *Hero illustration is photorealistic concept art; the gameplay and garage images below are actual engine renders.*
 
-**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=80)** · Desktop and mobile
+**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=81)** · Desktop and mobile
 
 Explore a 576 km² open world based on the supplied map's traced road network, or race eight timed WRC-inspired stages from Welsh mud to Swedish snow. Formerly Fir Pass Rally; the original public URL remains valid.
+
+## V81 — Optional extreme-weather preview
+
+Try the two live scenarios: **[Tornado](https://fir-pass-rally.benclawbot.chatgpt.site/?mode=world&extremeV81=1&storm=tornado&view=roof)** · **[Sandstorm](https://fir-pass-rally.benclawbot.chatgpt.site/?mode=world&extremeV81=1&storm=haboob&view=roof)**.
+
+This is a controlled Open World preview: a layered, asymmetric storm canopy and rotating tapered funnel; a turbulent rolling haboob front, ground saltation and suspended dust. The rain/snow system and original blue paint remain unchanged; warm amber car reflections are restored during the sandstorm. Both start at a tested scene with advancing simulation time. The regular game retains V80 weather, and WRC stages are unchanged.
+
+![Actual matched extreme-weather gameplay comparison](docs/extreme-weather-v81/storm-comparison.jpg)
+
+[Design, screenshots, test results and reproducible implementation](docs/extreme-weather-v81/README.md). Physically inspired procedural simulation, not full computational fluid dynamics. Physical PC FPS remains unverified.
 
 ## V80 — Moving vehicle collisions
 

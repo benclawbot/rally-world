@@ -1,0 +1,91 @@
+{
+  "source": "33ea156c3991f474d5c39f8f4445c26ef128f9050e1cbcf8e567ac6ef2bf3d1c",
+  "selection": "Authored V80 natural event scan at peak daylight. Exact coordinates below fixed for reproducible new captures; road positions rounded to nearest metre after cloud reset.",
+  "tornado": [
+    {
+      "label": "distant",
+      "t": 750,
+      "x": 1489.4703816992874,
+      "z": -2502.0996798035667,
+      "heading": -0.137681961722,
+      "distance": 2200.4272526
+    },
+    {
+      "label": "approach",
+      "t": 750,
+      "x": 773.5355606748959,
+      "z": -777.9503762742213,
+      "heading": 0.737198,
+      "distance": 615.0877447
+    },
+    {
+      "label": "near",
+      "t": 750,
+      "x": 1024.1311305561164,
+      "z": -399.20060594314225,
+      "heading": 1.13097335529,
+      "distance": 180
+    },
+    {
+      "label": "inside",
+      "t": 750,
+      "x": 1161.6648425309515,
+      "z": -334.48215362525116,
+      "heading": 1.13097335529,
+      "distance": 28
+    },
+    {
+      "label": "wide-meadow",
+      "t": 750,
+      "x": 565.8342917539507,
+      "z": 1995.6616496323347,
+      "heading": 2.8797932658,
+      "distance": 2400,
+      "camera": "roof, square viewport 720x720 (actual adaptive projection)",
+      "note": "Greenvale meadow; terrain line-of-sight unobstructed in actual geometry scan; valid off-road position."
+    }
+  ],
+  "sandstorm": [
+    {
+      "label": "distant",
+      "t": 1290,
+      "x": -7257,
+      "z": 5188,
+      "heading": -1.744227,
+      "distance": 949
+    },
+    {
+      "label": "approach",
+      "t": 1290,
+      "x": -7850,
+      "z": 5371,
+      "heading": -1.744227,
+      "distance": 396
+    },
+    {
+      "label": "edge",
+      "t": 1290,
+      "x": -8453,
+      "z": 5577,
+      "heading": -1.744227,
+      "distance": -163
+    },
+    {
+      "label": "inside",
+      "t": 1290,
+      "x": -9992,
+      "z": 6027,
+      "heading": -1.744227,
+      "distance": -1601
+    },
+    {
+      "label": "wide-desert",
+      "t": 1290,
+      "x": -6456,
+      "z": 8450,
+      "heading": -1.7442143737,
+      "distance": 2300,
+      "note": "Actual open Saffron Dunes off-road high point, terrain LOS unobstructed in field scan; valid map position."
+    }
+  ]
+}

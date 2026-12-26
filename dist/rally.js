@@ -3897,6 +3897,437 @@ if(typeof module!=='undefined'&&module.exports)module.exports=RallyWorldAssets;
 /* Spatial severe-weather system. A 310-second tornadic supercell and a 400-
  * second desert dust front can develop in their respective regions. Forces
  * derive from local relative airflow rather than proximity-only impulses. */
+/* RALLY_EXTREME_TORNADO_V81: curved core and stream-function radial/axial
+ * field, stateful advected condensate/dust modes; real-time VFX, not weather prediction. */
+globalThis.RallyExtremeV81Requested=typeof location!=='undefined'&&new URLSearchParams(location.search).get('extremeV81')==='1';
+globalThis.RallyExtremeTornadoV81=(()=>{
+ const TAU=2*Math.PI,clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),
+  smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t);},
+  smoothD=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t>0&&t<1?6*t*(1-t)/(b-a):0;},
+  mix=(a,b,t)=>a+(b-a)*t,period=x=>(x%TAU+TAU)%TAU;
+ function shape(e,out){
+  const t=e.phase??0;
+  out[0]=119+29*Math.sin(t*.027)+12*Math.sin(t*.091);out[1]=64+39*Math.sin(t*.018+1.2);
+  out[2]=-33+26*Math.sin(t*.044+1.4);out[3]=24+30*Math.cos(t*.039+.63);return out;
+ }
+ const axes=new Float64Array(4);
+ function relativeFlow(e,x,z,metres,out){
+  const h=Math.max(0,metres),H=Math.max(10,e.height||850),u=clamp(h/H),R0=Math.max(12,e.radius||72),s=clamp(e.strength||0);
+  shape(e,axes);const cX=axes[0]*u*u+axes[2]*4*u*(1-u),cZ=axes[1]*u*u+axes[3]*4*u*(1-u),
+   dx=x-e.x-cX,dz=z-e.z-cZ,r=Math.hypot(dx,dz),ux=r>1e-7?dx/r:0,uz=r>1e-7?dz/r:0,
+   R=R0*(1+1.36*u*u),Rp=2.72*R0*u/H,q=r/R,q2=q*q,gauss=Math.exp(-.5*q2),
+   boundary=s*(1-smooth(220,880,r)),top=1-smooth(.84,1.09,h/H),topD=-smoothD(.84,1.09,h/H)/H,
+   groundRise=1-Math.exp(-h/38),groundD=Math.exp(-h/38)/38,profile=groundRise*top,
+   profileD=groundD*top+groundRise*topD;
+  // Psi=.5 W r² exp(-r²/2R²) f(h). vr=-dPsi/dh /r; vz=dPsi/dr /r.
+  const W=37*boundary,vr=-.5*W*r*gauss*(profileD+profile*r*r*Rp/(R*R*R)),vz=W*gauss*profile*(1-.5*q2);
+  const vt=63*boundary*(2*q/(1+q2))*(1-.22*u)*top;
+  out[0]=ux*vr-uz*vt;out[1]=uz*vr+ux*vt;out[2]=vz;
+  if(out.length>5){out[3]=vr;out[4]=vt;out[5]=r;}return out;
+ }
+ function velocity(e,x,z,height,out=new Float64Array(3)){
+  relativeFlow(e,x,z,height-e.base,out);
+  const influence=(e.strength||0)*(1-smooth(200,880,Math.hypot(x-e.x,z-e.z)));
+  out[0]+=8*influence;out[1]+=(1.8+.65*Math.cos((e.phase??0)*.037))*influence;return out;
+ }
+ const ground=new Float64Array(3);
+ function groundWind(e,x,z){if(!(e.strength>.001))return [0,0];velocity(e,x,z,e.base+2.2,ground);return [ground[0],ground[1]];}
+ const glsl=`
+ float rwTorHash(vec3 p){p=fract(p*.1031);p+=dot(p,p.yzx+31.32);return fract((p.x+p.y)*p.z);}
+ float rwTorNoise(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+   return mix(mix(mix(rwTorHash(i),rwTorHash(i+vec3(1,0,0)),f.x),mix(rwTorHash(i+vec3(0,1,0)),rwTorHash(i+vec3(1,1,0)),f.x),f.y),
+   mix(mix(rwTorHash(i+vec3(0,0,1)),rwTorHash(i+vec3(1,0,1)),f.x),mix(rwTorHash(i+vec3(0,1,1)),rwTorHash(i+vec3(1,1,1)),f.x),f.y),f.z);}
+ vec2 rwTorRotate(vec2 a,float v){float c=cos(v),s=sin(v);return vec2(c*a.x-s*a.y,s*a.x+c*a.y);}
+ vec2 rwV81TornadoField(vec3 p){
+  vec2 xy=p.xy-rwTor0.xy;
+  float H=max(10.,rwTor0.w),R=max(12.,rwTor1.x),strength=rwTor1.y;
+  float h0=p.z-rwTor0.z;
+  float ground=clamp(dot(xy,rwTor2.zw),-65.,65.)*exp(-max(h0,0.)*.019);
+  float groundH=h0-ground;float u=clamp(h0/H,0.,1.);
+  vec2 core=rwTor1.zw*u*u+rwTor2.xy*(4.*u*(1.-u)),d=xy-core;
+  float r=length(d),lo=smoothstep(.02,.46,u),hi=smoothstep(.48,.94,u);
+  float radius=R*(.43+.83*lo+1.40*hi),rn=r/radius;
+  if(h0>H+680.||groundH< -3.)return vec2(0.,1.);
+  // Avoid empty ray samples. The denser, more legible condensation shell
+  // includes a broad body, especially at the sky attachment.
+  float ph=rwTor3.w,cloud=0.,dust=0.,wall=0.,deck=0.;
+  if(rn<1.45){
+   vec2 local=d/max(18.,radius);
+   // At most two neighboring advected bands, rather than 3 per sample.
+   float broad;
+   if(u<.48){
+    vec2 f0=rwTorRotate(local,-rwTor3.x),f1=rwTorRotate(local,-rwTor3.y);
+    float n0=rwTorNoise(vec3(f0*2.3,h0/R*.51-ph)),n1=rwTorNoise(vec3(f1*3.1,h0/R*.63-ph*.85+8.));broad=mix(n0,n1,lo);
+   }else{
+    vec2 f1=rwTorRotate(local,-rwTor3.y),f2=rwTorRotate(local,-rwTor3.z);
+    float n1=rwTorNoise(vec3(f1*3.1,h0/R*.63-ph*.85+8.)),n2=rwTorNoise(vec3(f2*2.2,h0/R*.57-ph*.72+21.));broad=mix(n1,n2,hi);
+   }
+   float shear=rwTorNoise(vec3(rwTorRotate(local,-rwTor4.z)*6.1,h0/R*2.1-ph*1.55));
+   float contour=rn/(.73+.47*broad+.17*shear),shell=1.-smoothstep(.50,1.17,contour);
+   float throat=smoothstep(-.012,.046,u)*(1.-smoothstep(.93,1.075,h0/H));
+   cloud=shell*throat*(.32+.68*broad)*(.63+.45*shear)*rwTor4.x;
+  }
+  if(groundH<R*1.88&&length(xy)<R*3.20){
+   vec2 g=rwTorRotate(xy/(R*1.3),-rwTor4.w);
+   float groundNoise=rwTorNoise(vec3(g*2.4,groundH/R*.89-ph*.51+11.)),baseHeight=R*(.49+.92*groundNoise);
+   float skirt=(1.-smoothstep(.91,3.03,length(xy)/R+.36*(groundNoise-.5)))*(1.-smoothstep(.12*R,baseHeight+R*.15,groundH))*smoothstep(-2.,4.,groundH);
+   dust=rwTor4.y*skirt*(.38+.62*groundNoise);
+  }
+  // Local rotating wall-cloud base: a broad, flattened irregular bank
+  // attached to and flowing into the condensation cone. It is a bounded
+  // part of this storm, not a screen replacement or another global cloud.
+  if(h0>H*.80){
+   vec2 head=xy-rwTor1.zw;
+   vec2 w=rwTorRotate(head,-rwTor3.z*.35)/vec2(R*4.85,R*3.90);
+   float wr=length(w),v=h0-H;
+   if(wr<1.36){
+    float n=rwTorNoise(vec3(w*2.7,v/(R*.9)-ph*.31+18.));
+    float fold=rwTorNoise(vec3(w*5.4,v/(R*.65)-ph*.47+32.));
+    float lobed=wr/(.85+.29*n+.12*fold);
+    float rim=1.-smoothstep(.54,1.16,lobed);
+    // Lower cloud reaches toward the funnel near the center; the outer
+    // bank rides higher. Slightly ragged underside and softly rolling dome.
+    float lower=-H*.145+H*.115*wr+(n-.5)*R*.56;
+    float upper=clamp(R*1.85+(fold-.4)*R*.65,82.,178.);
+    float cap=smoothstep(lower-18.,lower+36.,v)*(1.-smoothstep(upper*.62,upper,v));
+    wall=rim*cap*(.48+.52*n)*(.79+.22*fold)*rwTor4.x;
+   }
+  }
+  // A real storm-scale LOCAL parent canopy, not an isolated circular
+  // puff. The cloud-bearing circulation has a broad flat base, irregular
+  // flanking cells, a higher main updraft and an asymmetric downstream
+  // anvil. Artist-bounded overlap is smooth; no global sky colour change.
+  if(h0>H*.88){
+   float v=h0-H;
+   float angle=atan(rwTor1.w,max(1.,rwTor1.z))*.37+.08;
+   vec2 g=rwTorRotate(xy-rwTor1.zw,-angle)/R;
+   if(abs(g.x)<36.&&abs(g.y)<21.&&v<672.){
+    // Connected, uneven storm lobes. The longer downwind anvil blends
+    // into the main updraft, and two shorter flanks break the UFO rim.
+    float main=length((g-vec2(-1.5,.7))/vec2(14.,9.5));
+    float anvil=length((g-vec2(10.4,-1.3))/vec2(19.8,8.7));
+    float flankA=length((g-vec2(-7.6,5.4))/vec2(9.9,7.5));
+    float flankB=length((g-vec2(4.8,-6.0))/vec2(11.0,6.3));
+    float shape=min(min(main,anvil),min(flankA,flankB));
+    if(shape<1.38){
+     // A moving coarse volume and independent, smaller rolling billows.
+     // Both material coordinates follow the integrated upper phase.
+     vec2 adv=rwTorRotate(g,-rwTor3.z*.11);
+     float n=rwTorNoise(vec3(adv*.26,v/(R*1.7)-ph*.12+50.));
+     float fold=rwTorNoise(vec3(adv*.77,v/(R*.83)-ph*.24+71.));
+     float rim=1.-smoothstep(.71,1.18,shape/(.87+.28*n+.12*fold));
+     // Flattened cloud base outside the central mesocyclone; the attached
+     // wall cloud still lowers into the funnel at the circulation centre.
+     float nearCore=1.-smoothstep(2.,10.,length(g));
+     float lower=-R*.53+R*.22*(n-.5)-R*.38*nearCore;
+     float tower=(1.-smoothstep(.22,1.04,main));
+     float flank=(1.-smoothstep(.25,1.04,min(flankA,flankB)));
+     float top=clamp(R*(2.55+2.75*tower+1.05*flank+.95*n+.66*fold),160.,652.);
+     float base=smoothstep(lower-18.,lower+32.,v);
+     float vertical=base*(1.-smoothstep(top*.58,top,v));
+     // Broad turrets and darker intervening seams rather than a smooth
+     // rotational disk. The entire shape remains a single optical volume.
+     float lobes=(.31+.69*n)*(.65+.42*fold);
+     deck=rim*vertical*lobes*rwTor4.x;
+    }
+   }
+  }
+  float attached=max(cloud,.90*wall)+.14*min(cloud,wall);
+  float cloudMatter=max(attached,.81*deck)+.12*min(attached,deck);
+  float extinction=strength*(.038*cloudMatter+.020*dust);
+  float shade=clamp(1.-strength*(.43*cloudMatter+.37*dust+.18*wall+.37*deck),.21,1.);
+  return vec2(max(0.,extinction),shade);
+ }`;
+ const states=new WeakMap(),fallback={},vf=new Float64Array(6),core=new Float64Array(4);
+ function prepareState(frame,world,e,time){
+  const owner=world&&typeof world==='object'?world:fallback;
+  let s=states.get(owner);
+  if(!s){s={time:-Infinity,phase:[0,0,0],axial:0,radial:0,dustPhase:0,water:.52,dust:.35,slopeX:0,slopeZ:0,lastTerrain:-Infinity,dustSource:.52};states.set(owner,s);}
+  const w=frame.weather||{},q=Math.max(0,e.phase??0),dT=time-s.time,seek=!Number.isFinite(s.time)||dT<0||dT>1.4;
+  if(seek){
+   s.phase[0]=period(q*.62);s.phase[1]=period(q*.43);s.phase[2]=period(q*.25);s.axial=q*.10;s.radial=period(q*.44);s.dustPhase=period(q*.62);
+   s.water=.48+.33*clamp(w.cover??.65)+.14*clamp(w.rain||0);s.dust=.32;s.lastTerrain=-Infinity;
+  }
+  if(time-s.lastTerrain>.28&&world?.terrainHeight){
+   const d=48,cX=e.x,cZ=e.z;
+   s.slopeX=clamp((world.terrainHeight(cX+d,cZ)-world.terrainHeight(cX-d,cZ))/(2*d),-.38,.38);
+   s.slopeZ=clamp((world.terrainHeight(cX,cZ+d)-world.terrainHeight(cX,cZ-d))/(2*d),-.38,.38);
+   const b=world.biomeMix?.(cX,cZ)||{};
+   s.dustSource=clamp(.63+.20*(b.desert||0)+.18*(b.canyon||0)-.27*(b.forest||0)-.56*(b.snow||0),.10,.95);s.lastTerrain=time;
+  }
+  const dt=seek?0:clamp(dT,0,.25),H=e.height;
+  if(dt>0){
+   shape(e,core);let axial=0,radial=0;
+   for(let i=0;i<3;i++){
+    const u=i===0?.08:i===1?.43:.82,R=e.radius*(1+1.36*u*u),x=e.x+core[0]*u*u+core[2]*4*u*(1-u)+R,z=e.z+core[1]*u*u+core[3]*4*u*(1-u);
+    relativeFlow(e,x,z,u*H,vf);s.phase[i]=period(s.phase[i]+(vf[4]/Math.max(12,R))*dt);
+    axial+=vf[2]*dt/(3*Math.max(18,e.radius));radial+=vf[3]*dt/(3*Math.max(18,R));
+   }
+   s.axial+=axial;s.radial=period(s.radial+radial+s.phase[1]*dt*.045);
+   relativeFlow(e,e.x+e.radius,e.z,6,vf);s.dustPhase=period(s.dustPhase+vf[4]/Math.max(14,e.radius)*dt);
+   const humidity=clamp(.40+.45*(w.cover??.65)+.21*(w.rain||0),.31,1),condense=humidity*(.62+.38*e.strength);
+   const entrain=clamp((Math.abs(vf[4])+Math.abs(vf[3])-14)/52)*s.dustSource*(1-.68*(w.wetness||0))*(1-.83*(w.snowCover||0));
+   s.water=mix(s.water,condense,1-Math.exp(-dt/3.1));s.dust=mix(s.dust,entrain,1-Math.exp(-dt/1.8));
+  }
+  s.time=time;return s;
+ }
+ function fill(frame,world,out){
+  const e=frame.weather?.extreme?.tornado;if(!e||!(e.strength>.004)){out[3]=0;return false;}
+  const time=frame.weather.elapsed??frame.t??0,s=prepareState(frame,world,e,time),R=Math.max(12,e.radius),H=Math.max(10,e.height);
+  shape(e,core);// Conservative, oriented world AABB including the asymmetric anvil.
+  // The shared compositor retains its much smaller lower interval.
+  const a=Math.atan2(core[1],Math.max(1,core[0]))*.37+.08,ca=Math.cos(a),sa=Math.sin(a);
+  const rx=R*(36*Math.abs(ca)+21*Math.abs(sa))+12,rz=R*(36*Math.abs(sa)+21*Math.abs(ca))+12,
+   minX=Math.min(e.x-rx,e.x+core[0]-rx),maxX=Math.max(e.x+rx,e.x+core[0]+rx),
+   minZ=Math.min(e.z-rz,e.z+core[1]-rz),maxZ=Math.max(e.z+rz,e.z+core[1]+rz);
+  out[0]=minX;out[1]=minZ;out[2]=e.base-85;out[3]=e.strength;out[4]=maxX;out[5]=maxZ;out[6]=e.base+H+690;out[7]=0;
+  out[8]=e.x;out[9]=e.z;out[10]=e.base;out[11]=H;out[12]=R;out[13]=e.strength;out[14]=core[0];out[15]=core[1];out[16]=core[2];out[17]=core[3];out[18]=s.slopeX;out[19]=s.slopeZ;
+  out[20]=s.phase[0];out[21]=s.phase[1];out[22]=s.phase[2];out[23]=s.axial;out[24]=s.water;out[25]=s.dust;out[26]=s.radial;out[27]=s.dustPhase;
+  out[28]=.86-.075*s.dust;out[29]=.885-.103*s.dust;out[30]=.91-.135*s.dust;out[31]=.44;return true;
+ }
+ return {glsl,shape,relativeFlow,velocity,groundWind,fill};
+})();
+
+/* 96 fixed near-camera dust/grit slots, same curved flow and near-road
+ * terrain plane. No collision/destruction, no work outside the storm. */
+globalThis.RallyExtremeTornadoV81.createParticles=function(gl,world){
+ const N=96,S=12,P=new Float64Array(N*S),out=new Float32Array(N*12),flow=new Float64Array(6),stats={instances:0,draws:0,peak:0,uploadBytes:0,steps:0};
+ let prev=-Infinity,lastGround=-Infinity,x0=0,z0=0,y0=0,sx=0,sz=0,serial=0;
+ const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),hash=x=>{let y=Math.sin(x*12.9898+72.638)*43758.5453;return y-Math.floor(y);};
+ const vs=`#version 300 es
+ precision highp float;
+ layout(location=0) in vec4 center;layout(location=1) in vec4 motion;layout(location=2) in vec4 kind;
+ uniform mat4 vp,inv;out vec2 uv;flat out vec4 look;
+ void main(){vec2 p=vec2(float(gl_VertexID&1),float(gl_VertexID>>1))*2.-1.;vec3 dx=normalize(inv[0].xyz),dy=normalize(inv[1].xyz);
+  vec2 speed=vec2(dot(dx,motion.xyz),dot(dy,motion.xyz));float a=atan(speed.y,speed.x)+kind.w;
+  vec2 axis=vec2(cos(a),sin(a)),normal=vec2(-axis.y,axis.x),v=axis*p.x*(kind.x>.5?1.35:1.12)+normal*p.y;
+  gl_Position=vp*vec4(center.xyz+center.w*(dx*v.x+dy*v.y),1.);uv=p;look=vec4(kind.x,motion.w,kind.y,kind.z);}
+ `;
+ const fs=`#version 300 es
+ precision highp float;in vec2 uv;flat in vec4 look;out vec4 pixel;
+ void main(){float r=length(uv),alpha;if(look.x<.5){float a=sin(uv.x*6.1+look.z*14.)*sin(uv.y*7.4+look.z*11.);alpha=look.y*(1.-smoothstep(.13,1.,r+.11*a))*(.77+.19*a);pixel=vec4(vec3(.59,.52,.42)*look.w,alpha);}
+  else{float edge=max(abs(uv.x+.17*uv.y)+.32*abs(uv.y),abs(uv.y-.24*uv.x)+.18*abs(uv.x));alpha=look.y*(1.-smoothstep(.72,1.,edge));pixel=vec4(vec3(.39,.35,.28)*look.w*(.58+.42*smoothstep(-.55,.62,uv.x)),alpha);}if(pixel.a<.008)discard;}
+ `;
+ let program,vao,vbo,vp,inv,ready=false;
+ function compile(k,src){const sh=gl.createShader(k);gl.shaderSource(sh,src);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));return sh;}
+ try{const v=compile(gl.VERTEX_SHADER,vs),f=compile(gl.FRAGMENT_SHADER,fs);program=gl.createProgram();gl.attachShader(program,v);gl.attachShader(program,f);gl.linkProgram(program);gl.deleteShader(v);gl.deleteShader(f);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));vp=gl.getUniformLocation(program,'vp');inv=gl.getUniformLocation(program,'inv');
+ vao=gl.createVertexArray();vbo=gl.createBuffer();gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,vbo);gl.bufferData(gl.ARRAY_BUFFER,out.byteLength,gl.DYNAMIC_DRAW);for(let i=0;i<3;i++){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,4,gl.FLOAT,false,48,16*i);gl.vertexAttribDivisor(i,1);}gl.bindVertexArray(null);ready=true;}catch(err){if(program)gl.deleteProgram(program);if(vao)gl.deleteVertexArray(vao);if(vbo)gl.deleteBuffer(vbo);console.warn('Tornado local particles unavailable',err);}
+ function ground(x,z){return y0+clamp((x-x0)*sx+(z-z0)*sz,-15,15);}
+ function terrain(frame,time){const eye=frame.eye,x=eye[0],z=eye[1],h=world?.terrainHeight;if(time-lastGround<.3&&Math.hypot(x-x0,z-z0)<12)return;x0=x;z0=z;if(h){y0=h(x,z);sx=clamp((h(x+12,z)-h(x-12,z))/24,-.6,.6);sz=clamp((h(x,z+12)-h(x,z-12))/24,-.6,.6);}else{y0=eye[2]-2;sx=sz=0;}lastGround=time;}
+ function spawn(o,frame,event,time){
+  const n=(++serial)*17.113+Math.floor(time*6)*7.73,a=hash(n+1)*Math.PI*2,r=8+43*hash(n+2),x=frame.eye[0]+Math.cos(a)*r,z=frame.eye[1]+Math.sin(a)*r,k=hash(n+4)>.78?1:0;
+  P[o]=x;P[o+1]=z;P[o+2]=ground(x,z)+(.25+hash(n+3)*(k?.7:2.8));globalThis.RallyExtremeTornadoV81.velocity(event,x,z,event.base+P[o+2]-ground(x,z),flow);
+  P[o+3]=flow[0]*.66;P[o+4]=flow[1]*.66;P[o+5]=Math.max(.6,flow[2]*.80)+hash(n+8)*1.1;P[o+6]=2.4+hash(n+5)*2.3;P[o+7]=0;P[o+8]=k;P[o+9]=k?.027+hash(n+6)*.055:.09+hash(n+6)*.22;P[o+10]=hash(n+7);P[o+11]=n;
+ }
+ function draw(frame,cut,width,height){
+  const e=frame.weather?.extreme?.tornado,local=e?.local??0;if(!ready||!(local>.025&&e.strength>.005)||!frame.eye||!frame.world||!frame.inv){stats.instances=stats.uploadBytes=0;prev=-Infinity;return;}
+  const time=frame.weather.elapsed??frame.t,delta=time-prev;
+  if(!Number.isFinite(delta)||delta<0||delta>.65||frame.replayReset){P.fill(0);serial=0;lastGround=-Infinity;}
+  const dt=Number.isFinite(delta)&&delta>0&&delta<.65?Math.min(.1,delta):0;prev=time;terrain(frame,time);
+  const target=Math.min(N,Math.max(6,Math.round(N*local))),wet=clamp(frame.weather.wetness||0,0,1),light=clamp(frame.weather.daylight??.8,.13,1);let births=0,count=0;
+  for(let i=0;i<N;i++){const o=i*S;let life=P[o+6],age=P[o+7];if(i>=target){P[o+6]=0;continue;}if(!(life>0)||age>=life){if(births>=5)continue;spawn(o,frame,e,time);births++;life=P[o+6];age=0;}
+   let x=P[o],z=P[o+1],y=P[o+2],height=Math.max(0,y-ground(x,z)),k=P[o+8];
+   if(dt>0){const p=P[o+10],m=1-Math.exp(-dt*(k?2.4:5.1));globalThis.RallyExtremeTornadoV81.velocity(e,x,z,e.base+height,flow);const eddy=1.4*Math.sin(time*1.1+P[o+11]*.63)*(1-p);
+    P[o+3]+=(flow[0]+eddy-P[o+3])*m;P[o+4]+=(flow[1]-eddy*.54-P[o+4])*m;P[o+5]+=(flow[2]+(k?0:.8)-P[o+5])*m-(k?3.8:.43)*dt;
+    x+=P[o+3]*dt;z+=P[o+4]*dt;y+=P[o+5]*dt;const g=ground(x,z);if(y<g+.035){y=g+.035;P[o+5]=k?Math.max(0,-P[o+5]*.2):.45;if(k&&age>.5)age=life;}
+    P[o]=x;P[o+1]=z;P[o+2]=y;age+=dt;P[o+7]=age;stats.steps++;}
+   if(age>=life)continue;
+   const distance=Math.hypot(x-frame.eye[0],z-frame.eye[1],y-frame.eye[2]);if(distance<1.7||distance>83){if(distance>105)P[o+6]=0;continue;}
+   const fade=clamp((distance-1.7)*.62,0,1)*clamp((83-distance)*.055,0,1)*clamp(age*7,0,1)*clamp((life-age)*2,0,1),alpha=fade*(k?.58:.21)*(1-wet*(k?.2:.65)),r=P[o+9]*(k?1:1+age*.22);if(alpha<.012)continue;
+   const b=count*12;out[b]=x;out[b+1]=z;out[b+2]=y;out[b+3]=r;out[b+4]=P[o+3];out[b+5]=P[o+4];out[b+6]=P[o+5];out[b+7]=alpha;out[b+8]=k;out[b+9]=P[o+10];out[b+10]=light;out[b+11]=P[o+10]*6.283+age*3;count++;}
+  stats.instances=count;stats.peak=Math.max(stats.peak,count);stats.uploadBytes=count*48;if(!count)return;
+  gl.useProgram(program);gl.uniformMatrix4fv(vp,false,frame.world);gl.uniformMatrix4fv(inv,false,frame.inv);gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,vbo);gl.bufferSubData(gl.ARRAY_BUFFER,0,out,0,count*12);
+  gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,count);stats.draws++;gl.depthMask(true);gl.disable(gl.BLEND);
+ }
+ return {draw,stats};
+};
+
+/* RALLY_EXTREME_HABOOB_V81
+ * Advected density current; a low, persistent dusty wake plus a taller,
+ * non-planar, rolling turbulent head. Reduced physical model, not an LES.
+ * World coordinates are metres (x, map-z, elevation). See README.
+ */
+globalThis.RallyExtremeHaboobV81=(()=>{
+ const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),
+  mix=(a,b,t)=>a+(b-a)*t,
+  smooth=(a,b,x)=>{let t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
+ const QMIN=-4350,QMAX=1100,GRID_DT=8;
+ const cache=new WeakMap();
+ const fallback={};
+ function boundedTerrain(world,x,y,base=0){
+  if(!world?.terrainHeight)return base;
+  const b=world.bounds;
+  if(b){x=clamp(x,b.minX,b.maxX);y=clamp(y,b.minZ,b.maxZ);}
+  const h=world.terrainHeight(x,y);
+  return Number.isFinite(h)?h:base;
+ }
+ function drySource(world,x,y){
+  if(!world?.biomeMix)return 1;
+  const b=world.bounds;
+  if(b){x=clamp(x,b.minX,b.maxX);y=clamp(y,b.minZ,b.maxZ);}
+  if(world.lakeAt?.(x,y)?.water)return 0;
+  const m=world.biomeMix(x,y);
+  return clamp((m.desert||0)+(m.canyon||0)*.74+(m.meadow||0)*.22+(m.forest||0)*.055+(m.alpine||0)*.13);
+ }
+ // Terrain-following means a geographically fixed, coarse 3×3 height model
+ // sampled over the complete moving front, NOT the height at the camera.
+ // Cache adjacent time knots. Interpolating a shared knot keeps motion C0
+ // continuous across the 8 second refresh. Only inactive→active/seek rebuild.
+ function makeGrid(world,s,region,front){
+  const a=new Float64Array(12),south=region[0],north=region[3];
+  for(let j=0;j<3;j++){
+   let dust=0,y=mix(south,north,j*.5);
+   for(let i=0;i<3;i++){
+    const q=mix(QMIN,QMAX,i*.5),x=(front+q-y*s.nz)/s.nx;
+    a[4*j+i]=boundedTerrain(world,x,y,s.base||0);
+    dust+=drySource(world,x,y);
+   }
+   a[4*j+3]=dust/3;
+  }
+  return a;
+ }
+ function fill(frame,world,out){
+  const w=frame?.weather??frame,s=w?.extreme?.sandstorm,region=w?.extreme?.southBounds;
+  if(!s||!region||!(s.strength>.001)){
+   out.fill(0);return false;
+  }
+  const elapsed=w.elapsed||0,cycle=((elapsed%10800)+10800)%10800,
+   phase=cycle-1010,knot=Math.floor(phase/GRID_DT),p=clamp(phase/GRID_DT-knot),
+   front0=s.front-34*(phase-knot*GRID_DT),front1=front0+34*GRID_DT;
+  const key=world||fallback,old=cache.get(key);
+  let record=old;
+  if(!record||record.knot!==knot||record.region!==region[3]||Math.abs(record.front-front0)>.001){
+   const a=old&&old.knot+1===knot&&old.region===region[3]&&Math.abs(old.front+34*GRID_DT-front0)<.001?
+    old.b:makeGrid(world,s,region,front0);
+   record={knot,front:front0,region:region[3],a,b:makeGrid(world,s,region,front1)};
+   cache.set(key,record);
+  }
+  let lo=Infinity,hi=-Infinity;
+  for(let j=0;j<12;j++){
+   const value=mix(record.a[j],record.b[j],p);
+   out[16+j]=value;
+   if(j%4!==3){lo=Math.min(lo,value);hi=Math.max(hi,value);}
+  }
+  // Conservative volume support in each axis, covering the irregular nose
+  // and all elevations represented by the field's sampled base.
+  out[0]=(s.front+QMIN-Math.max(region[0]*s.nz,region[3]*s.nz))/s.nx-15;
+  out[1]=region[0];out[2]=lo-210;out[3]=s.strength;
+  out[4]=(s.front+QMAX-Math.min(region[0]*s.nz,region[3]*s.nz))/s.nx+15;
+  out[5]=region[3];out[6]=hi+850;out[7]=0;
+  out[8]=s.front;out[9]=s.nx;out[10]=s.nz;out[11]=s.strength;
+  out[12]=region[0];out[13]=region[1];out[14]=region[3];out[15]=s.height||340;
+  // Linear mineral-scattering albedo; reduced warm red/orange, not hot white.
+  out[28]=.69;out[29]=.43;out[30]=.23;out[31]=.49;
+  return true;
+ }
+ function soil(world,x,y,wetness,wind){
+  // Fine aerosols do not need a fresh dust source under the viewer. Saltating
+  // visible grains do: wet soil, lakes and vegetation inhibit emission.
+  const dry=drySource(world,x,y)*(1-clamp(wetness||0)*.9),
+   speed=Math.hypot(wind[0],wind[1]),threshold=7,
+   salt=clamp((speed-threshold)/17)**1.45*dry,
+   h=boundedTerrain(world,x,y,0);
+  let sx=0,sy=0;
+  if(salt>.005){
+   sx=clamp((boundedTerrain(world,x+9,y,h)-boundedTerrain(world,x-9,y,h))/18,-.7,.7);
+   sy=clamp((boundedTerrain(world,x,y+9,h)-boundedTerrain(world,x,y-9,h))/18,-.7,.7);
+  }
+  return {x,y,h,sx,sy,dry,salt};
+ }
+ const glsl=`
+ // Continuous low-resolution optical-density field, advected by the original
+ // deterministic moving front. Fine aerosol is volume extinction, not dots.
+ float rwHabInterp(vec3 row,float u){
+  return u<.5?mix(row.x,row.y,2.*u):mix(row.y,row.z,2.*u-1.);
+ }
+ vec2 rwHabGround(float q,float y){
+  float u=clamp((q+4350.)/5450.,0.,1.),v=clamp((y-rwHab1.x)/(rwHab1.z-rwHab1.x),0.,1.);
+  vec2 a=vec2(rwHabInterp(rwHab2.xyz,u),rwHab2.w),
+       b=vec2(rwHabInterp(rwHab3.xyz,u),rwHab3.w),
+       c=vec2(rwHabInterp(rwHab4.xyz,u),rwHab4.w);
+  return v<.5?mix(a,b,2.*v):mix(b,c,2.*v-1.);
+ }
+ // RW_HABOOB_POLISH: smooth spatial value noise with no texture reads.
+ // Low-frequency irregular lobes; smaller turbulent structures move along
+ // the wake's relative flow and rotate through the density-current head.
+ float rwHabHash2(vec2 p){
+   vec3 v=fract(vec3(p.x,p.y,p.x)*vec3(.1031,.11369,.13787));
+   v+=dot(v,v.yzx+19.19);
+   return fract((v.x+v.y)*v.z);
+ }
+ float rwHabNoise2(vec2 p){
+   vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+   return mix(mix(rwHabHash2(i),rwHabHash2(i+vec2(1.,0.)),f.x),
+              mix(rwHabHash2(i+vec2(0.,1.)),rwHabHash2(i+vec2(1.,1.)),f.x),f.y);
+ }
+ vec2 rwV81HaboobField(vec3 p){
+  vec2 n=rwHab0.yz;
+  float q0=dot(p.xy,n)-rwHab0.x;
+  if(q0<=-4350.||q0>=1100.||p.y<rwHab1.x||p.y>rwHab1.z)return vec2(0.,1.);
+  float lateral=dot(p.xy,vec2(-n.y,n.x)),t=stormTime;
+  vec2 ground=rwHabGround(q0,p.y);
+  // Preserve support over dunes between coarse geographic height knots.
+  float h=max(-95.,p.z-ground.x);
+  float macro=rwHabNoise2(vec2(lateral*.0051+t*.016,7.31+t*.023));
+  float lobe=.48*sin(lateral*.0057+t*.038)+1.02*(macro-.5);
+  float rag=sin(lateral*.0133-t*.072+lobe*.83);
+  float H=rwHab1.w*(1.01+.24*lobe+.07*rag);
+  float hn=h/max(65.,H);
+  // The nose rolls back with height. Low-level advancing gusts reach out
+  // ahead of the billowing lifted head; the turbulent front is lobed.
+  float frontWarp=224.*lobe+62.*rag+22.*sin(lateral*.026+t*.16+hn*3.);
+  // The leading foot and rolling top are not the same shape.
+  frontWarp+=74.*(macro-.5)*smoothstep(.12,.8,hn);
+  float q=q0-frontWarp,band=smoothstep(rwHab1.x,rwHab1.y,p.y);
+  band*=1.-smoothstep(rwHab1.z-430.,rwHab1.z,p.y);
+  float along=smoothstep(-4350.,-2550.,q)*(1.-smoothstep(420.,870.,q));
+  // Close analytic support smoothly even when the warped q crosses a bound.
+  along*=smoothstep(-4350.,-4060.,q0)*(1.-smoothstep(835.,1100.,q0));
+  // Outflow behind an advancing head moves at ~29 vs 34m/s. Relative
+  // negative-q advection keeps streaked turbulent mass tied to that flow.
+  float wakeNoise=rwHabNoise2(vec2((q+5.*t)*.0038+hn*1.4,lateral*.0081-hn*2.1+t*.009));
+  // Recirculation around the head: cross section is an open, warped roll,
+  // with continuously moving arcs instead of a single sliding noise mask.
+  float head=0.,folds=0.;
+  if(q>-1280.&&q<920.&&hn<1.8&&hn>-.42){
+   vec2 R=vec2((q+225.+140.*hn*hn)/575.,(hn-.49)/.82);
+   float radial=length(R),angle=radial>1.e-4?atan(R.y,R.x):0.;
+   float angularMix=smoothstep(.06,.34,radial);
+   float phase=angle*3.-.46*t+lateral*.009;
+   // Rotate a coherent noise domain counterclockwise through the head.
+   // Different billow sizes, no star at the center or repeated sine ribbons.
+   float roll=.20*t,co=cos(roll),si=sin(roll);
+   vec2 spin=mat2(co,-si,si,co)*R;
+   vec2 adv=spin*vec2(4.6,3.9)+vec2(lateral*.0093,lateral*.0021);
+   float billow=rwHabNoise2(adv),fine=rwHabNoise2(adv*2.37+vec2(9.2,-3.1));
+   float radius=radial+angularMix*(.055*sin(phase))+.24*(billow-.5)+.10*(fine-.5);
+   head=(1.-smoothstep(.61,1.12,radius))*smoothstep(-1140.,-575.,q)*(1.-smoothstep(1.,1.60,hn));
+   folds=.69+.08*angularMix*sin(phase+2.*radius)+.38*(billow-.5)+.18*(fine-.5);
+  }
+  float wakeHeight=.28+.14*exp(-abs(q+1050.)/1550.)+.08*(wakeNoise-.5);
+  float wake=(1.-smoothstep(wakeHeight*.58,wakeHeight+.37,hn))*
+             smoothstep(-3920.,-2500.,q)*(1.-smoothstep(-260.,430.,q));
+  // Lofted material seeded by the head, advected back across the shallow wake.
+  float loft=(1.-smoothstep(-.2,.67,abs(hn-(.66-.000065*q))))*
+             smoothstep(-3400.,-1950.,q)*(1.-smoothstep(-610.,-100.,q));
+  loft*=.59+.31*(wakeNoise-.5)+.06*sin(q*.007+lateral*.005+hn*5.6+.11*t);
+  float groundMix=.77+.23*ground.y;
+  float body=along*band*rwHab0.w*groundMix;
+  // Fine wind-driven suspension in the shallow layer. A slight ground
+  // veil adds density variations without bright screen-space confetti.
+  float sheet=exp(-max(0.,h)/33.)*smoothstep(-3500.,-2050.,q)*(1.-smoothstep(40.,530.,q));
+  float density=body*(.0148*head*folds+.0074*wake*(.91+.27*(wakeNoise-.5))+.0029*loft+.0013*sheet*(.52+wakeNoise));
+  // Soft lower boundary avoids flat colour sheets at coarse terrain-grid
+  // interpolation; opaque terrain/depth already masks sub-ground density.
+  density*=smoothstep(-105.,-25.,h);
+  // Cheap approximate overlying optical mass for the key light. The denser
+  // and deeper core is darker, but the warm sunlit top stays readable.
+  float keyT=exp(-density*(35.+max(0.,H-h)*.47));
+  return vec2(clamp(density,0.,.035),clamp(keyT,.045,1.));
+ }`;
+ return {glsl,fill,soil,drySource};
+})();
+
 const RallyWorldExtreme=(()=>{
  const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t)},mix=(a,b,t)=>a+(b-a)*t;
  function sample(elapsed,pos={}){
@@ -3905,13 +4336,15 @@ const RallyWorldExtreme=(()=>{
   const q=cycle-480,strength=smooth(0,42,q)*(1-smooth(268,310,q)),cx=ax-1540+10.1*q,cz=az-350+2.3*q+100*Math.sin(q*.037),base=world?.terrainHeight?.(cx,cz)||0,core=72+14*Math.sin(q*.038),height=850+95*Math.sin(q*.02),dx=x-cx,dz=z-cz,r=Math.hypot(dx,dz),local=strength*(1-smooth(200,880,r)),vr=r<core?r/core:Math.pow(core/Math.max(core,r),.76),influence=local;
   const tangent=64*vr*influence,inflow=21*vr*influence,ux=dx/Math.max(1,r),uz=dz/Math.max(1,r);
   const tornado={x:cx,z:cz,base,height,radius:core,strength,local,wind:[-uz*tangent-ux*inflow+8*local,ux*tangent-uz*inflow+1.8*local]};
+  if(globalThis.RallyExtremeV81Requested){tornado.phase=q;tornado.wind=globalThis.RallyExtremeTornadoV81.groundWind(tornado,x,z);}
   const sq=cycle-1010,sstrength=smooth(0,22,sq)*(1-smooth(355,400,sq)),nx=.985,nz=.17255,south=b.minZ+depth*.66,zfull=b.minZ+depth*.77,front=b.minX*.985+zfull*nz-1800+34*sq;
   const u=x*nx+z*nz-front,slocal=sstrength*smooth(south,zfull,z)*smooth(-4200,-1250,u)*(1-smooth(120,880,u));
   const sandstorm={front,nx,nz,strength:sstrength,local:slocal,base:world?.terrainHeight?.(x,zfull)||0,height:340,wind:[nx*29*slocal,nz*29*slocal]};
   const wind=[tornado.wind[0]+sandstorm.wind[0],tornado.wind[1]+sandstorm.wind[1]];
   return {tornado,sandstorm,wind,southBounds:[south,zfull,b.maxZ,b.maxZ+depth*.07],active:strength>.001||sstrength>.001};
  }
- function combineWeather(w,pos){let e=sample(w.elapsed,pos),t=e.tornado.local,d=e.sandstorm.local;w.extreme=e;if(t+d<=.001)return w;w.cover=Math.max(w.cover,t*.94,d*.86);w.fog=Math.max(w.fog,t*.42,d*.64);w.lamps=Math.max(w.lamps,t*.6,d*.86);w.rain*=1-d;w.snow*=1-d;w.ambient=w.ambient.map((v,i)=>v*(1-.48*t-.48*d)*mix(1,[1.12,.81,.52][i],d));w.key=w.key.map(v=>v*(1-.72*t-.80*d));w.air=w.air.map((v,i)=>mix(v,[.68,.47,.28][i]*Math.max(.16,w.daylight),d*.92));if(d>.06)w.label='Sandstorm';else if(t>.06)w.label='Tornado';return w;}
+ function combineWeather(w,pos){let e=sample(w.elapsed,pos),t=e.tornado.local,d=e.sandstorm.local;w.extreme=e;if(t+d<=.001)return w;
+  if(d>.001&&typeof location!=="undefined"&&new URLSearchParams(location.search).get("extremeV81")==="1")e.sandstorm.soil=globalThis.RallyExtremeHaboobV81.soil(pos.world,pos.x||0,pos.z||0,w.wetness,e.sandstorm.wind);w.cover=Math.max(w.cover,t*.94,d*.86);w.fog=Math.max(w.fog,t*.42,d*.64);w.lamps=Math.max(w.lamps,t*.6,d*.86);w.rain*=1-d;w.snow*=1-d;w.ambient=w.ambient.map((v,i)=>v*(1-.48*t-.48*d)*mix(1,[1.12,.81,.52][i],d));w.key=w.key.map(v=>v*(1-.72*t-.80*d));w.air=w.air.map((v,i)=>mix(v,[.68,.47,.28][i]*Math.max(.16,w.daylight),d*.92));if(d>.06)w.label='Sandstorm';else if(t>.06)w.label='Tornado';return w;}
  function applyWind(car,dt){let w=car.c?.weather?.extreme?.wind;if(!w||Math.hypot(...w)<.001)return;const h=car.c.pose.heading+car.yaw,s=Math.sin(h),c=Math.cos(h),fw=w[0]*s+w[1]*c,side=w[0]*c-w[1]*s;const af=clamp((fw-car.vel)*Math.abs(fw-car.vel)*.00053,-3.2,3.2),as=clamp((side-car.side)*Math.abs(side-car.side)*.00105,-3.2,3.2),factor=car.airborne?1.8:1;car.vel+=af*dt*factor;car.side+=as*dt*factor;car.slip=clamp(car.slip+as*dt*.09*factor,-2.6,2.6);}
  const decl='uniform vec4 rwTornado,rwVortex,rwHaboob,rwSevere,rwSevereBounds;\n';
  function shade(kind,src,vertex=false,mobile=false){
@@ -4306,7 +4739,7 @@ function skyline(eye,row,start){
   RallyWorldLightingV63.calibrate(w,pos);bounce(w,x,z);return typeof RallyWorldExtreme!=='undefined'?RallyWorldExtreme.combineWeather(w,pos):w;
  }
  function read(){try{return Math.max(0,Number(sessionStorage.getItem('rallyWorld.weather.elapsed.v1'))||0)}catch{return 0}}
- function advance(car,dt){const c=car.c;if(!c.world)return;c.weatherElapsed=(c.weatherElapsed??read())+Math.max(0,dt);if(Math.floor(c.weatherElapsed/3)!==Math.floor((c.weatherElapsed-dt)/3))try{sessionStorage.setItem('rallyWorld.weather.elapsed.v1',String(c.weatherElapsed))}catch{}}
+ function advance(car,dt){const c=car.c;if(!c.world)return;c.weatherElapsed=(c.weatherElapsed??read())+Math.max(0,dt);if(!c.extremePreview&&Math.floor(c.weatherElapsed/3)!==Math.floor((c.weatherElapsed-dt)/3))try{sessionStorage.setItem('rallyWorld.weather.elapsed.v1',String(c.weatherElapsed))}catch{}}
  function updateMaterial(c,s,m){
   const elapsed=c.weatherElapsed??(c.weatherElapsed=read()),p=c.pose;
   if(!c.weather||Math.abs(c.weather.elapsed-elapsed)>.015||Math.hypot((c._weatherX??p.x)-p.x,(c._weatherZ??p.y)-p.y)>8){const w=sample(elapsed,{x:p.x,z:p.y,world:c.world}),prior=c.weather;
@@ -5078,12 +5511,25 @@ function advanceNPC(c,dt,world,cars,player){
 return {rect,sweep,witness,body,impulse,motion,near,solve,advanceNPC};
 })();
 
+/* V81_STORM_PREVIEW_ENTRY: optional authored capture poses; normal weather
+ * and world entry untouched. Real event schedule, no clock freeze or forced
+ * intensity. Only an explicit valid mode+flag+scenario triple opts in. */
+const RallyStormPreviewV81=(()=>{
+ if(typeof location==='undefined')return null;
+ const q=new URLSearchParams(location.search);
+ if(q.get('mode')!=='world'||q.get('extremeV81')!=='1'||q.has('event'))return null;
+ switch(q.get('storm')){
+  case 'tornado':return Object.freeze({name:'Tornado',x:565.8342917539507,z:1995.6616496323347,heading:2.8797932658,elapsed:750});
+  case 'haboob':return Object.freeze({name:'Sandstorm',x:-7850,z:5371,heading:-1.744227,elapsed:1290});
+  default:return null;
+ }
+})();
 const RallyWorld=(()=>{
  const enabled=()=>typeof location!=="undefined"&&new URLSearchParams(location.search).get("mode")==="world";
  let geography;const get=()=>geography??=globalThis.WorldGeography.create(61);
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),angle=a=>Math.atan2(Math.sin(a),Math.cos(a));
  const materials={tarmac:{grip:.99,rough:.06,texture:.105,typ:"ger",density:.23,snow:0,soft:0,wet:0},wet:{grip:.83,rough:.16,texture:.19,typ:"fir",density:.48,snow:0,soft:0,wet:1},gravel:{grip:.74,rough:.66,texture:.74,typ:"fin",density:.92,snow:0,soft:0,wet:0},dirt:{grip:.63,rough:.57,texture:.62,typ:"por",density:1,snow:0,soft:0,wet:0},sand:{grip:.53,rough:.76,texture:.66,typ:"sar",density:1.12,snow:0,soft:.18,wet:0},snow:{grip:.49,rough:.31,texture:.43,typ:"swe",density:.9,snow:1,soft:.88,wet:0},ice:{grip:.32,rough:.12,texture:.19,typ:"swe",density:.42,snow:.75,soft:.96,wet:0},grass:{grip:.65,rough:.55,texture:.45,typ:"fin",density:.48,snow:0,soft:.18,wet:0},water:{grip:.31,rough:.25,texture:.31,typ:"fir",density:.06,snow:0,soft:.72,wet:1}};
- function locationSpawn(){if(Greenvale.active)return Greenvale.spawn(get());const q=new URLSearchParams(location.search),w=get(),center=w.nearestRoad(0,0,w.width/3)||w.nodes[0];const x=q.has("x")?Number(q.get("x")):center.x,z=q.has("z")?Number(q.get("z")):center.z;const spawn=w.spawn(Number.isFinite(x)?x:0,Number.isFinite(z)?z:0);
+ function locationSpawn(){if(RallyStormPreviewV81){const p=RallyStormPreviewV81;return {...get().spawn(p.x,p.z),heading:p.heading};}if(Greenvale.active)return Greenvale.spawn(get());const q=new URLSearchParams(location.search),w=get(),center=w.nearestRoad(0,0,w.width/3)||w.nodes[0];const x=q.has("x")?Number(q.get("x")):center.x,z=q.has("z")?Number(q.get("z")):center.z;const spawn=w.spawn(Number.isFinite(x)?x:0,Number.isFinite(z)?z:0);
  if(q.has("tx")&&q.has("tz")&&Number.isFinite(+q.get("tx"))&&Number.isFinite(+q.get("tz"))){
   const route=rallyRoute(w,spawn,{x:+q.get("tx"),z:+q.get("tz")});
   const ahead=route?.points.find(p=>p.m>6);
@@ -5091,7 +5537,7 @@ const RallyWorld=(()=>{
  }
  return spawn;}
  function height(c,x,y){return typeof WorldRender!=="undefined"&&WorldRender.driveHeight?WorldRender.driveHeight(c.world,x,y):c.world.terrainHeight(x,y);}
- function createCourse(){const w=get(),spawn=locationSpawn(),stage={...RallyStage.find("ouninpohja"),id:"open-world",name:"Rally World",surface:"Mixed surfaces",world:true,rain:false,typ:"fin",zones:[],grip:.9};const c={stage,world:w,spawn,pose:{x:spawn.x,y:spawn.z,heading:spawn.heading},length:1e9,road:Array.from({length:121},()=>[0,0,0,0,0,10000]),solid:[],lights:null};c.heightAt=(x,y)=>height(c,x,y);return c;}
+ function createCourse(){const w=get(),spawn=locationSpawn(),stage={...RallyStage.find("ouninpohja"),id:"open-world",name:"Rally World",surface:"Mixed surfaces",world:true,rain:false,typ:"fin",zones:[],grip:.9};const c={stage,world:w,spawn,pose:{x:spawn.x,y:spawn.z,heading:spawn.heading},length:1e9,road:Array.from({length:121},()=>[0,0,0,0,0,10000]),solid:[],lights:null};if(RallyStormPreviewV81){c.extremePreview=RallyStormPreviewV81.name;c.weatherElapsed=RallyStormPreviewV81.elapsed;}c.heightAt=(x,y)=>height(c,x,y);return c;}
  function point(c,d=0,lat=0){const p=c.pose,s=Math.sin(p.heading),co=Math.cos(p.heading);if(c._pointsPose!==p){c._pointsPose=p;c._points=new Map()}const k=d+":"+lat,cached=c._points.get(k);if(cached)return cached;const x=p.x+s*d+co*lat,y=p.y+co*d-s*lat,out=[x,y,height(c,x,y),p.heading,0,10000];if(c._points.size<50)c._points.set(k,out);return out;}
  function blendedSurfaceMaterial(s){const primary=materials[s.surface]||materials.dirt,m={...primary};if(s.surfaceWeights){for(const key of ["rough","texture","density","snow","soft","wet"]){m[key]=0;for(const [name,w] of Object.entries(s.surfaceWeights))m[key]+=(materials[name]||materials.dirt)[key]*w;}}m.grip=s.grip??m.grip;return m;}
  function updateMaterial(car){const c=car.c,p=c.pose,s=c.world.sample(p.x,p.y),m=blendedSurfaceMaterial(s);c.sample=s;c.stage.worldMaterial=RallyWorldWeather.updateMaterial(c,s,m);c.stage.rain=c.weather.rain+c.weather.snow*.25>.018;car.off=(1-(s.roadWeight??(s.onRoad?1:0)))*(.38+.18*(s.surfaceWeights?.water??(s.water?1:0)));return c.stage.worldMaterial;}
@@ -5339,8 +5785,8 @@ const WorldMenu=(()=>{
    try{const id=localStorage.getItem("firPass.worldCar");if(worldCarIds.includes(id))return id;}catch{}
    return worldCarIds.includes(RallyStage.sedan.id)?RallyStage.sedan.id:"works";}
  function cycleWorldCar(dir){const el=V("world-map-car"),i=worldCarIds.indexOf(getWorldCar());el.value=worldCarIds[(i+dir+worldCarIds.length)%worldCarIds.length];if(opened)draw();}
- function home(){const u=new URL(location.href);for(const k of ["mode","stage","x","z","start","event","tx","tz"])u.searchParams.delete(k);location.assign(u.href)}
- function spawn(pos,event=false,destination=null){const u=new URL(location.href);RallyNav.save(u,destination);if(event)u.searchParams.set("event","greenvale");else u.searchParams.delete("event");u.searchParams.delete("stage");u.searchParams.set("mode","world");u.searchParams.set("x",pos.x.toFixed(3));u.searchParams.set("z",pos.z.toFixed(3));u.searchParams.set("start","1");const id=getWorldCar();u.searchParams.set("car",id);try{localStorage.setItem("firPass.worldCar",id);localStorage.setItem("firPass.car",id)}catch{}rallyFullscreen();location.assign(u.href);}
+ function home(){const u=new URL(location.href);for(const k of ["mode","stage","x","z","start","event","tx","tz","storm","extremeV81"])u.searchParams.delete(k);location.assign(u.href)}
+ function spawn(pos,event=false,destination=null){const u=new URL(location.href);if(u.searchParams.has("storm")){u.searchParams.delete("storm");u.searchParams.delete("extremeV81");}RallyNav.save(u,destination);if(event)u.searchParams.set("event","greenvale");else u.searchParams.delete("event");u.searchParams.delete("stage");u.searchParams.set("mode","world");u.searchParams.set("x",pos.x.toFixed(3));u.searchParams.set("z",pos.z.toFixed(3));u.searchParams.set("start","1");const id=getWorldCar();u.searchParams.set("car",id);try{localStorage.setItem("firPass.worldCar",id);localStorage.setItem("firPass.car",id)}catch{}rallyFullscreen();location.assign(u.href);}
  function viewport(){const h=.5/zoom,u=Math.max(h,Math.min(1-h,zoomCenter.u)),v=Math.max(h,Math.min(1-h,zoomCenter.v));return {u:u-h,v:v-h,size:1/zoom};}
  function fromScreen(u,v){const b=viewport();return RallyWorld.get().spawnFromMap(b.u+u*b.size,b.v+v*b.size);}
  function changeZoom(dir,anchor){const w=RallyWorld.get();zoomCenter=anchor||w.worldToMap(cursor.x,cursor.z);zoom=Math.max(1,Math.min(4,zoom*(dir>0?2:.5)));draw();}
@@ -16930,7 +17376,7 @@ function rallyWeatherWind(frame,out){
  out[1]=(Number(normal?.[1])||0)+(Number(extreme?.[1])||0)-.18+.28*Math.cos(t*.017);
  return out;
 }
-function rallyAirWeather(gl,stage,small){
+function rallyAirWeatherV80(gl,stage,small){
  const stats={draws:0,rain:0,snow:0,dust:0,instances:0,peak:0,uploadedBytes:0};
  const vs=`#version 300 es
  precision highp float;
@@ -17076,7 +17522,417 @@ function rallyAirWeather(gl,stage,small){
  return {draw,stats};
 }
 
-function Hs(r,e){const worldMode=!!e["course.json"]?.world,perfFixedWorld=worldMode&&new URLSearchParams(typeof location!=="undefined"?location.search:"").get("perfFixed")==="1";if(!worldMode)RallyStage.prepareBackdrop(e);let t=r.getContext("webgl2",{antialias:!1,alpha:!1,powerPreference:"high-performance",depth:!1,stencil:!1});if(!t)throw Error("This game needs WebGL2. Enable hardware acceleration or try a different browser.");let n=t.getExtension("EXT_texture_filter_anisotropic"),i=t.getExtension("WEBGL_debug_renderer_info"),s=!!i&&/swiftshader|llvmpipe|software rasterizer|microsoft basic render/i.test(t.getParameter(i.UNMASKED_RENDERER_WEBGL)),a=t.getParameter(t.MAX_TEXTURE_SIZE),o=matchMedia("(pointer:coarse)").matches||a<=4096,glCacheV66=worldMode&&!o&&!/Android|iPhone|iPad|iPod/i.test(globalThis.navigator?.userAgent||"")?RallyWorldGLCacheV66(t,r):null,l=s||o,hdr=!!t.getExtension("EXT_color_buffer_float"),graphicsConfigured=(GraphicsSettings.configure(o,s,worldMode,i?t.getParameter(i.UNMASKED_RENDERER_WEBGL):''),true),lowOptics=GraphicsSettings.integrated()||GraphicsSettings.level()===0||GraphicsSettings.requested()==='auto',terrain=e["course.json"]?.stage,extra=RallyStage.maps(terrain),c=[...Object.keys(An),"outsideTex","displayTex","mirrorTex","probe","frameTex","drops","wiperTex","cabinProbe","oldProbe","probeScratch",...Object.keys(extra),"sunDepth","carDepth","sceneDepth","livery",...(worldMode?["npcAtlas"]:[])],h=(x,L,E)=>{E=RallyStage.shade(x,E,e["course.json"]?.stage);[L,E]=RallyNaturalTrees.shader(x,L,E,e["course.json"]?.stage?.typ,worldMode);if(worldMode){E=RallyWorldExtreme.shade(x,RallyWorldWeather.shade(x,globalThis.WorldLake.shade(x,globalThis.WorldRender.shade(x,E))),false,l);L=globalThis.WorldRender.vertexShader(L);L=RallyWorldWeather.shade(x,L,true);}if(worldMode&&E.includes('return mix(textureGrad(houseScan,coord,gx*span,gy*span),vec4(.5,.5,.5,tile<6?1.:.84),farFade);'))E=E.replace('return mix(textureGrad(houseScan,coord,gx*span,gy*span),vec4(.5,.5,.5,tile<6?1.:.84),farFade);','if(farFade>=1.)return vec4(.5,.5,.5,tile<6?1.:.84);return mix(textureGrad(houseScan,coord,gx*span,gy*span),vec4(.5,.5,.5,tile<6?1.:.84),farFade);');if(worldMode)E=RallyWorldOptics.shade(x,E);
+function rallyAirWeather(gl,stage,small){
+ const stats={draws:0,rain:0,snow:0,dust:0,instances:0,peak:0,uploadedBytes:0,saltation:0,suspended:0};
+ const vs=`#version 300 es
+ precision highp float;
+ uniform mat4 vp,prevVP;
+ uniform vec4 eyeTime,windOffset,airCounts,viewportTime;
+ uniform vec2 ambientWind,saltOffset,soilSlope;
+ uniform vec4 habSoil; // x,y actual sampled ground anchor; z elevation; w saltation instance count
+ out vec2 uv;
+ flat out vec4 look;
+ uint mixBits(uint x){x^=x>>16;x*=0x7feb352du;x^=x>>15;x*=0x846ca68bu;x^=x>>16;return x;}
+ float seed(uint n,uint k){return float(mixBits(n*747796405u+k*2891336453u)&0xffffffu)/16777216.;}
+ vec2 pixels(vec4 p){return p.xy/max(.002,p.w)*viewportTime.xy*.5;}
+ void main(){
+  uint id=uint(gl_InstanceID);
+  int kind=float(gl_InstanceID)<airCounts.x?0:(float(gl_InstanceID)<airCounts.x+airCounts.y?1:2);
+  float a=seed(id,1u),b=seed(id,2u),c=seed(id,3u),d=seed(id,4u);
+  // Two local volumes. Wrap occurs outside the visible near field, so a
+  // passing vehicle actually crosses the particles instead of dragging them.
+  bool salt=kind==2&&float(gl_InstanceID)-airCounts.x-airCounts.y<habSoil.w;
+  float span=a<.47?19.:49.;
+  float high=a<.47?7.5:17.;
+  if(kind==2){span=salt?19.:49.;high=salt?.42:5.4;}
+  float terminal=kind==0?mix(7.3,9.2,d):kind==1?mix(.48,1.3,d):0.;
+  float t=eyeTime.w;
+  vec3 cell=vec3(b*span,c*span,d*high);
+  if(kind>0){cell.xy+=vec2(sin(t*.80+idToFloat),cos(t*.67+d*25.))*(kind==1?.29:.16);}
+  // Positions are independent of eye location inside the periodic world box.
+  vec3 drift=vec3(salt?saltOffset:windOffset.xy,-terminal*t);
+  vec3 extent=vec3(span,span,high);
+  vec3 volumeCenter=eyeTime.xyz+vec3(0.,0.,high*.17);
+  vec3 pos=volumeCenter+mod(cell+drift-volumeCenter+extent*.5,extent)-extent*.5;
+  // Coarser grains bounce in short ballistic near-ground hops, while
+  // suspended visible dust has smooth turbulent vertical motion. Fine
+  // aerosols are represented by the shared density current, not these grains.
+  float hopT=mix(.18,.56,d),hopPhase=fract(t/hopT+b*6.1+c*2.7);
+  float ground=habSoil.z+dot(soilSlope,pos.xy-habSoil.xy);
+  if(kind==2){
+   if(salt)pos.z=ground+.035+4.905*hopT*hopT*hopPhase*(1.-hopPhase);
+   else pos.z=ground+.24+pow(d,1.55)*high+.15*sin(t*.80+a*31.+d*17.);
+  }
+  vec3 relative=pos-eyeTime.xyz;
+  float distance=length(relative);
+  float volumeFade=smoothstep(1.2,2.3,distance)*(1.-smoothstep(span*.41,span*.52,length(relative.xy)));
+  vec4 here=vp*vec4(pos,1.);
+  vec3 v=vec3(ambientWind,-terminal);
+  if(kind>0)v.xy+=vec2(.19*cos(t*.80+a*29.),-.17*sin(t*.67+d*25.));
+  if(kind==2){
+   v.xy=(salt?ambientWind*.74:ambientWind)+vec2(.128*cos(t*.80+a*31.+d*17.),-.107*sin(t*.67+d*25.));
+   v.z=(salt?4.905*hopT*(1.-2.*hopPhase):.12*cos(t*.80+a*31.+d*17.))+dot(soilSlope,v.xy);
+  }
+  float dt=viewportTime.z;
+  vec4 old=prevVP*vec4(pos-v*dt,1.);
+  vec2 center=pixels(here);
+  vec3 relativeVelocity=v-vec3(windOffset.zw,0.);
+  // The translational airflow is physically projected at the current pose.
+  // Blend the measured rotation only at the short effective shutter; a
+  // sudden camera orbit must not smear all drops into horizontal noodles.
+  vec2 physical=pixels(vp*vec4(pos-relativeVelocity*.031,1.))-center;
+  vec2 measured=(pixels(old)-center)*(.031/max(dt,.006));
+  vec2 residual=measured-physical;
+  float limit=max(2.,length(physical)*1.1);
+  if(length(residual)>limit)residual*=limit/length(residual);
+  vec2 motion=physical+(old.w>=.10?residual*.26:vec2(0.));
+  float travel=length(motion);
+  vec2 axis=travel>.001?motion/travel:vec2(0.,1.);
+  vec2 quad=vec2(float(gl_VertexID&1),float(gl_VertexID>>1))*2.-1.;
+  float ambient=airCounts.w;
+  float opacity;
+  vec2 delta;
+  if(kind==0){
+   // Physical shutter trail. Width is subpixel-to-one pixel independent of
+   // screen aspect; projected fall length increases naturally near the eye.
+   float unit=clamp(viewportTime.y/720.,.72,1.35);
+   float lengthPx=clamp(travel,5.0*unit,viewportTime.y*.105);
+   float widthPx=max(.62,unit*mix(.53,1.02,d));
+   delta=vec2(axis.y,-axis.x)*quad.x*widthPx+axis*(quad.y+.72)*lengthPx*.5;
+   opacity=volumeFade*mix(.28,.59,c)*mix(.45,1.,ambient);
+  }else if(kind==1){
+   // Ordinary rain/snow path is unchanged.
+   float size=clamp(viewportTime.y*(.024+.028*d)/max(1.7,here.w),.85,4.8);
+   delta=quad*size;
+   opacity=volumeFade*mix(.42,.81,c)*mix(.48,1.,ambient);
+  }else{
+   // Grit streaks follow the projected particle/car relative velocity, not
+   // rain's downward gravity terminal speed or a fixed screen orientation.
+   float unit=clamp(viewportTime.y/720.,.65,1.6);
+   float len=clamp((salt?.64:.49)*travel,salt?2.35*unit:1.35*unit,salt?18.*unit:9.*unit);
+   float wid=unit*(salt?mix(.40,.90,c):mix(.39,.68,c));
+   delta=vec2(axis.y,-axis.x)*quad.x*wid+axis*(quad.y+.38)*len*.5;
+   // Suspended particles must not become a sky of white specks; add
+   // a touch of grounded, directional grit instead.
+   opacity=volumeFade*(salt?mix(.20,.37,c):mix(.072,.16,c))*mix(.44,1.,ambient);
+  }
+  if(here.w<.14||distance<1.1||volumeFade<.001){gl_Position=vec4(2.,2.,2.,1.);look=vec4(0.);uv=quad;return;}
+  gl_Position=vec4(here.xy+delta*(2./viewportTime.xy)*here.w,here.z,here.w);
+  uv=quad;look=vec4(salt?3.:float(kind),opacity,d,ambient);
+ }`.replace('idToFloat','(a*31.+d*17.)');
+ const fs=`#version 300 es
+ precision highp float;in vec2 uv;flat in vec4 look;out vec4 pixel;
+ void main(){
+  float k=look.x,a;
+  vec3 c;
+  if(k<.5){
+   float profile=1.-smoothstep(.08,1.,abs(uv.x));
+   float tip=smoothstep(-1.,-.48,uv.y)*(1.-smoothstep(.44,1.,uv.y));
+   a=look.y*profile*tip;c=vec3(.68,.76,.84)*(.62+.38*look.w);
+  }else if(k<1.5){
+   float petal=.07*sin(atan(uv.y,uv.x)*5.+look.z*17.);
+   float r=length(uv);
+   a=look.y*(1.-smoothstep(.12,.98,r+petal));
+   c=vec3(.88,.93,.97)*(.64+.36*look.w);
+  }else{
+   float body=(1.-smoothstep(.06,1.,abs(uv.x)))*
+      smoothstep(-1.,-.52,uv.y)*(1.-smoothstep(.48,1.,uv.y));
+   a=look.y*body;
+   c=mix(vec3(.47,.32,.17),vec3(.57,.40,.24),step(2.5,k))*(.43+.57*look.w);
+  }
+  if(a<.008)discard;pixel=vec4(c,a);
+ }`;
+ let program=null,vao=null,ready=false,last=-Infinity,windX=0,windY=0,saltX=0,saltY=0;
+ const wind=new Float64Array(2),prev=new Float32Array(16),prevEye=new Float64Array(2),uniforms={};
+ const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+ function shader(k,s){const a=gl.createShader(k);gl.shaderSource(a,s);gl.compileShader(a);
+  if(!gl.getShaderParameter(a,gl.COMPILE_STATUS)){const e=gl.getShaderInfoLog(a);gl.deleteShader(a);throw Error(e);}return a;}
+ try{const a=shader(gl.VERTEX_SHADER,vs),b=shader(gl.FRAGMENT_SHADER,fs);program=gl.createProgram();gl.attachShader(program,a);gl.attachShader(program,b);gl.linkProgram(program);gl.deleteShader(a);gl.deleteShader(b);
+  if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+  for(const n of ['vp','prevVP','eyeTime','windOffset','airCounts','viewportTime','ambientWind','saltOffset','soilSlope','habSoil'])uniforms[n]=gl.getUniformLocation(program,n);
+  vao=gl.createVertexArray();ready=true;
+ }catch(err){if(program)gl.deleteProgram(program);if(vao)gl.deleteVertexArray(vao);console.warn('Airborne weather renderer unavailable',err);}
+ function draw(frame,cut,width,height){
+  if(!ready)return;
+  const w=frame.weather,typ=stage?.typ,ow=!!w;
+  const rain=clamp(ow?w.rain||0:((typ!=='swe'&&(stage?.rain||typ==='fir'||!stage)) ? .68 : 0)),
+        snow=clamp(ow?w.snow||0:((typ==='swe'&&stage?.rain) ? .64 : 0)),
+        dust=clamp(w?.extreme?.sandstorm?.local||0);
+  stats.rain=rain;stats.snow=snow;stats.dust=dust;
+  const soil=w?.extreme?.sandstorm?.soil;
+  const salt=clamp(soil?.salt||0),saltFraction=.68*salt;
+  stats.saltation=0;stats.suspended=0;
+  // Completely dry views submit no GPU commands and no new allocations.
+  if(Math.max(rain,snow,dust)<.015){stats.instances=0;last=-Infinity;return;}
+  if(!frame.world||!frame.eye||!(width>0&&height>0))return;
+  const t=w?.elapsed??frame.t??0,dt=frame.t-last,reset=cut||dt<=0||dt>.28||!Number.isFinite(dt);
+  rallyWeatherWind(frame,wind);
+  if(reset){prev.set(frame.world);if(!Number.isFinite(last)||dt<0){windX=t*wind[0];windY=t*wind[1];saltX=windX*.74;saltY=windY*.74;}}
+  else {windX+=dt*wind[0];windY+=dt*wind[1];saltX+=dt*wind[0]*.74;saltY+=dt*wind[1]*.74;}
+  // Keep long sessions numerically precise. The two periods (19,49) share
+  // the 931m repeat, making this modulo invisible to the particle field.
+  windX%=931;windY%=931;saltX%=19;saltY%=19;
+  // Snow belongs to the same pool, not an extra full-screen pass. In extreme
+  // mixed weather the finite cap is apportioned, preserving density balance.
+  const max=small?512:1152;
+  let nr=Math.round(max*rain),ns=Math.round((small?310:730)*snow),nd=Math.round((small?105:216)*dust);
+  const factor=Math.min(1,max/Math.max(1,nr+ns+nd));
+  nr=Math.floor(nr*factor);ns=Math.floor(ns*factor);nd=Math.floor(nd*factor);
+  const total=nr+ns+nd;if(!total)return;
+  stats.saltation=Math.round(nd*saltFraction);stats.suspended=nd-stats.saltation;
+  stats.instances=total;stats.peak=Math.max(stats.peak,total);
+  const light=clamp(w?.daylight??frame.ambient??.85,.08,1);
+  gl.useProgram(program);gl.bindVertexArray(vao);
+  gl.uniformMatrix4fv(uniforms.vp,false,frame.world);gl.uniformMatrix4fv(uniforms.prevVP,false,prev);
+  gl.uniform4f(uniforms.eyeTime,frame.eye[0],frame.eye[1],frame.eye[2],t%16384);
+  let cvx=0,cvy=0;
+  if(reset){const m=frame.vehicle?.model||frame.chassis,vel=frame.vehicle?.velocity??((frame.gear<0?-1:1)*(frame.vel||0));if(m){cvx=m[4]*vel+m[0]*(frame.vehicle?.side||0);cvy=m[5]*vel+m[1]*(frame.vehicle?.side||0);}}
+  else {cvx=clamp((frame.eye[0]-prevEye[0])/dt,-85,85);cvy=clamp((frame.eye[1]-prevEye[1])/dt,-85,85);}
+  gl.uniform4f(uniforms.windOffset,windX,windY,cvx,cvy);
+  gl.uniform2f(uniforms.ambientWind,wind[0],wind[1]);
+  // Upload only where dust actually exists; normal air output remains exact.
+  if(nd){gl.uniform2f(uniforms.saltOffset,saltX,saltY);
+   gl.uniform2f(uniforms.soilSlope,soil?.sx||0,soil?.sy||0);
+   gl.uniform4f(uniforms.habSoil,soil?.x??frame.eye[0],soil?.y??frame.eye[1],soil?.h??frame.eye[2]-1.3,stats.saltation);}
+  else gl.uniform4f(uniforms.habSoil,0,0,0,0);
+  gl.uniform4f(uniforms.airCounts,nr,ns,nd,light);
+  gl.uniform4f(uniforms.viewportTime,width,height,reset?.030:dt,0);
+  gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
+  gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,total);stats.draws++;
+  gl.depthMask(true);gl.disable(gl.BLEND);prev.set(frame.world);prevEye[0]=frame.eye[0];prevEye[1]=frame.eye[1];last=frame.t;
+ }
+ return {draw,stats};
+}
+
+/* RALLY_EXTREME_SHARED_VOLUME_V81 - controlled World-only volume renderer.
+ * One bounded ray integration at reduced resolution, one depth-aware RGB
+ * blend. Never alters geometry, scene depth, semantic alpha or dry output. */
+const RallyExtremeSharedV81=(()=>{
+ const vs=`#version 300 es
+ precision highp float;out vec2 uv;
+ void main(){uv=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));gl_Position=vec4(uv*2.-1.,0.,1.);}`;
+ const header=`#version 300 es
+ precision highp float;precision highp sampler2D;
+ in vec2 uv;out vec4 pixel;
+ uniform sampler2D sceneDepth;
+ uniform mat4 stormInverse;
+ uniform vec4 stormEye,stormLight,stormAmbient,stormKey;
+ uniform float stormTime;
+ uniform vec4 rwTorMin,rwTorMax,rwTor0,rwTor1,rwTor2,rwTor3,rwTor4,rwTor5;
+ uniform vec4 rwHabMin,rwHabMax,rwHab0,rwHab1,rwHab2,rwHab3,rwHab4,rwHab5;
+ uniform int stormActive,stormStepCap,stormHDR;
+ vec3 rayDirection(vec2 st){vec4 f=stormInverse*vec4(st*2.-1.,1.,1.);return normalize(f.xyz-stormEye.xyz*f.w);}
+ float sceneLimit(vec2 st,vec3 rd){
+  float z=texture(sceneDepth,st).r;if(z>=.9999998)return 15000.;
+  vec4 h=stormInverse*vec4(st*2.-1.,z*2.-1.,1.);
+  return clamp(dot(h.xyz-stormEye.xyz*h.w,rd)/max(h.w,1e-8),0.,15000.);
+ }
+ vec2 stormSlab(float o,float d,float a,float b){
+  if(abs(d)<1.e-7)return o<a||o>b?vec2(1.,-1.):vec2(-200000.,200000.);
+  vec2 q=(vec2(a,b)-o)/d;return vec2(min(q.x,q.y),max(q.x,q.y));
+ }
+ vec2 rangeBox(vec3 rd,vec3 lo,vec3 hi,float limit){
+  vec3 o=stormEye.xyz;vec2 a=stormSlab(o.x,rd.x,lo.x,hi.x),b=stormSlab(o.y,rd.y,lo.y,hi.y),c=stormSlab(o.z,rd.z,lo.z,hi.z);
+  return vec2(max(0.,max(a.x,max(b.x,c.x))),min(limit,min(a.y,min(b.y,c.y))));
+ }
+ float phaseHG(float mu,float g){float a=1.+g*g-2.*g*mu;return clamp((1.-g*g)/max(.07,a*sqrt(max(a,.01))),.23,3.40);}
+ `;
+ const march=`
+ // Both source fields are extinction/metre and local optical key visibility.
+ // Use actual weather-light irradiance, bounded single-scatter, early
+ // termination. No extra shadow march or per-material storm invocation.
+ void accumulate(vec2 r,int which,int steps,vec3 rd,inout vec3 L,inout float T){
+  if(r.y<=r.x||T<.018||steps<1)return;float st=(r.y-r.x)/float(steps);
+  vec4 scatter=which==1?rwTor5:rwHab5;float phase=phaseHG(dot(rd,stormLight.xyz),scatter.w);
+  for(int i=0;i<24;i++){
+   if(i>=steps||T<.018)break;
+   vec3 p=stormEye.xyz+rd*(r.x+(float(i)+.5)*st);
+   vec2 field=which==1?rwV81TornadoField(p):rwV81HaboobField(p);
+   float sigma=clamp(field.x,0.,1.);
+   if(sigma<=.000001)continue;
+   float a=1.-exp(-sigma*st);
+   vec3 lit=scatter.rgb*(stormAmbient.rgb*(.69+.31*field.y)+stormKey.rgb*field.y*(.40+.58*phase));
+   if(which==1){
+    // Optically thick water vapour below the storm deck receives much
+    // less direct illumination than the open sky. Neutral-gray edge
+    // scattering and a shaded density core, never a glowing white cone.
+    // Preserve actual current weather illuminant hue and night dimming.
+    vec3 incident=stormAmbient.rgb+stormKey.rgb*.24;
+    float energy=dot(incident,vec3(.2126,.7152,.0722));
+    vec3 hue=clamp(incident/max(.035,energy),vec3(.65),vec3(1.38));
+    float keyT=clamp(field.y,0.,1.);
+    float diffuse=(.095+.32*keyT*keyT)*clamp(energy/.82,.025,1.);
+    diffuse*=mix(.90,1.10,clamp(phase/3.4,0.,1.));
+    lit=scatter.rgb*diffuse*mix(vec3(1.),hue,.43);
+   }
+   L+=T*a*clamp(lit,vec3(.003),vec3(1.));T*=1.-a;
+  }
+ }
+ // Split the wide attached cloud deck from the thin lower core. The
+ // cloud's larger footprint cannot steal all the lower funnel samples.
+ // Intervals share the same total hard step budget, no second draw/pass.
+ void accumulateTornado(float depth,int steps,vec3 rd,inout vec3 L,inout float T){
+  float span=rwTor1.x*3.25+length(rwTor1.zw)+length(rwTor2.xy)+16.;
+  float splitZ=rwTor0.z+.80*rwTor0.w;
+  vec2 a=rangeBox(rd,vec3(rwTor0.xy-span,rwTorMin.z),vec3(rwTor0.xy+span,splitZ),depth);
+  vec2 b=rangeBox(rd,vec3(rwTorMin.xy,splitZ),rwTorMax.xyz,depth);
+  bool lower=a.y>a.x,upper=b.y>b.x;
+  if(lower&&upper){int n=max(1,int(float(steps)*.64));if(a.x<=b.x){accumulate(a,1,n,rd,L,T);accumulate(b,1,steps-n,rd,L,T);}else{accumulate(b,1,steps-n,rd,L,T);accumulate(a,1,n,rd,L,T);}}
+  else if(lower)accumulate(a,1,steps,rd,L,T);else if(upper)accumulate(b,1,steps,rd,L,T);
+ }
+ void main(){
+  vec3 rd=rayDirection(uv);float depth=sceneLimit(uv,rd);
+  vec2 a=vec2(1.,0.),b=vec2(1.,0.);
+  if((stormActive&1)!=0)a=rangeBox(rd,rwTorMin.xyz,rwTorMax.xyz,depth);
+  if((stormActive&2)!=0)b=rangeBox(rd,rwHabMin.xyz,rwHabMax.xyz,depth);
+  bool ta=a.y>a.x,hb=b.y>b.x;vec3 L=vec3(0.);float T=1.;
+  if(ta&&hb){int n=stormStepCap/2;if(a.x<=b.x){accumulateTornado(depth,n,rd,L,T);accumulate(b,2,stormStepCap-n,rd,L,T);}else{accumulate(b,2,n,rd,L,T);accumulateTornado(depth,stormStepCap-n,rd,L,T);}}
+  else if(ta)accumulateTornado(depth,stormStepCap,rd,L,T);else if(hb)accumulate(b,2,stormStepCap,rd,L,T);
+  float opacity=1.-T;if(stormHDR==0&&opacity>.00001)L=pow(clamp(L/opacity,vec3(0.),vec3(1.)),vec3(1./2.2))*opacity;
+  pixel=vec4(L,opacity);
+ }
+ `;
+ const comp=`#version 300 es
+ precision highp float;precision highp sampler2D;in vec2 uv;out vec4 pixel;
+ uniform sampler2D sceneDepth,stormVolume;
+ float sameDepth(float a,float b){return 1.-smoothstep(.055,.25,abs(a-b)/max(.000002,max(1.-a,1.-b)));}
+ void main(){
+  ivec2 sz=textureSize(stormVolume,0);vec2 at=uv*vec2(sz)-.5;
+  ivec2 base=ivec2(floor(at));vec2 f=fract(at);
+  float z=texture(sceneDepth,uv).r,total=0.;vec4 color=vec4(0.);
+  for(int j=0;j<4;j++){ivec2 o=ivec2(j&1,j>>1),p=clamp(base+o,ivec2(0),sz-1);vec2 center=(vec2(p)+.5)/vec2(sz);
+   float w=(o.x==0?1.-f.x:f.x)*(o.y==0?1.-f.y:f.y)*sameDepth(z,texture(sceneDepth,center).r);
+   color+=texelFetch(stormVolume,p,0)*w;total+=w;}
+  pixel=total>.001?color/total:vec4(0.);
+ }`;
+ // Reflect the actual dust-lit atmosphere in pre-existing low-resolution
+ // cube face and mirror captures. Main camera remains one depth-aware
+ // volume render: no material-side marches, no paint tint, no extra capture.
+ // Analytic slab length, one smooth optical mean, V80 mineral radiance.
+ // The body material receives its original physically based probe sample.
+ function probeShade(src){
+  const anchor='pixel=vec4(colour,1.);';
+  if(!src.includes(anchor)||!src.includes('uniform int skyCapture;'))throw Error('Extreme sky capture anchors changed');
+  const fn=`
+ uniform vec4 rwHaboob,rwSevere,rwSevereBounds;
+ vec2 rwV81ProbeSlab(float a,float b,float lo,float hi){
+  if(abs(b)<1.e-6)return a<lo||a>hi?vec2(1.,-1.):vec2(-1.e5,1.e5);
+  vec2 q=(vec2(lo,hi)-a)/b;return vec2(min(q.x,q.y),max(q.x,q.y));
+ }
+ vec3 rwV81ProbeDust(vec3 col,vec3 o,vec3 rd){
+  if(skyCapture==0||rwHaboob.w<=.001)return col;
+  vec2 n=rwHaboob.yz;
+  vec2 x=rwV81ProbeSlab(dot(o.xy,n)-rwHaboob.x,dot(rd.xy,n),-4200.,880.);
+  vec2 y=rwV81ProbeSlab(o.y,rd.y,rwSevereBounds.x,rwSevereBounds.w);
+  vec2 z=rwV81ProbeSlab(o.z,rd.z,rwSevere.y-200.,rwSevere.y+650.);
+  float lo=max(0.,max(x.x,max(y.x,z.x))),hi=min(35000.,min(x.y,min(y.y,z.y)));
+  if(hi<=lo)return col;
+  // The mean optical column uses the original V80 envelope. Single
+  // evaluation is smooth and cheap even on six-face refresh frames.
+  vec3 p=o+rd*(.5*(lo+hi));float q=dot(p.xy,n)-rwHaboob.x;
+  float envelope=smoothstep(-4200.,-1250.,q)*(1.-smoothstep(120.,880.,q))*smoothstep(rwSevereBounds.x,rwSevereBounds.y,p.y);
+  float density=envelope*(1.-smoothstep(130.,418.,p.z-rwSevere.y))*rwHaboob.w*.675;
+  float opacity=1.-exp(-density*(hi-lo)*.0035);
+  return mix(col,vec3(.62,.43,.23)*mix(.20,.95,rwSevere.z),opacity);
+ }`;
+  return src.replace('void main(){',fn+'\nvoid main(){').replace(anchor,'pixel=vec4(rwV81ProbeDust(colour,eye.xyz,r),1.);');
+ }
+ function create(gl,world,small,hdr,depthUnit,volumeUnit){
+  const tor=globalThis.RallyExtremeTornadoV81,hab=globalThis.RallyExtremeHaboobV81;
+  if(!tor?.glsl||!hab?.glsl||typeof tor.fill!=='function'||typeof hab.fill!=='function'||depthUnit<0||volumeUnit<0||depthUnit===volumeUnit)return null;
+  const stats={enabled:true,frames:0,volumeDraws:0,compositeDraws:0,lastDraws:0,activeMask:0,culledMask:0,width:0,height:0,volumePixels:0,estimatedStepBudget:0,maxSteps:0,allocationBytes:0,allocationCount:0,cpuMs:0,failures:0,particleDraws:0,particleStats:null};
+  const t=new Float32Array(32),h=new Float32Array(32),inverse=new O(),aRect=new Float64Array(4),bRect=new Float64Array(4),rect=new Float64Array(4);
+  let vProg=null,cProg=null,vao=null,texture=null,vFbo=null,cFbo=null,vw=0,vh=0,cTarget=null,cW=0,cH=0,failed=false,torParticles=null,habParticles=null;
+  const torNames=['rwTorMin','rwTorMax','rwTor0','rwTor1','rwTor2','rwTor3','rwTor4','rwTor5'],habNames=['rwHabMin','rwHabMax','rwHab0','rwHab1','rwHab2','rwHab3','rwHab4','rwHab5'];
+  function shader(k,src){const a=gl.createShader(k);if(!a)throw Error('storm shader allocation');gl.shaderSource(a,src);gl.compileShader(a);if(!gl.getShaderParameter(a,gl.COMPILE_STATUS)){const err=gl.getShaderInfoLog(a);gl.deleteShader(a);throw Error(err);}return a;}
+  function program(frag,names){let a=null,b=null,p=null;try{a=shader(gl.VERTEX_SHADER,vs);b=shader(gl.FRAGMENT_SHADER,frag);p=gl.createProgram();if(!p)throw Error('storm program allocation');gl.attachShader(p,a);gl.attachShader(p,b);gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));const u=Object.create(null);for(const n of names)u[n]=gl.getUniformLocation(p,n);return {p,u};}catch(err){if(p)gl.deleteProgram(p);throw err;}finally{if(a)gl.deleteShader(a);if(b)gl.deleteShader(b);}}
+  try{
+   vProg=program(header+tor.glsl+hab.glsl+march,['sceneDepth','stormInverse','stormEye','stormLight','stormAmbient','stormKey','stormTime','stormActive','stormStepCap','stormHDR',...torNames,...habNames]);
+   cProg=program(comp,['sceneDepth','stormVolume']);
+   vao=gl.createVertexArray();if(!vao)throw Error('storm VAO allocation');
+   gl.useProgram(vProg.p);gl.uniform1i(vProg.u.sceneDepth,depthUnit);gl.uniform1i(vProg.u.stormHDR,hdr?1:0);
+   gl.useProgram(cProg.p);gl.uniform1i(cProg.u.sceneDepth,depthUnit);gl.uniform1i(cProg.u.stormVolume,volumeUnit);
+   torParticles=tor.createParticles?.(gl,world)||null;habParticles=hab.createParticles?.(gl,world)||null;
+  }catch(err){if(vProg)gl.deleteProgram(vProg.p);if(cProg)gl.deleteProgram(cProg.p);if(vao)gl.deleteVertexArray(vao);console.warn('Extreme V81 volume unavailable; original storms retained:',err?.message||err);return null;}
+  function project(m,v,out){
+   let left=0,right=0,below=0,above=0,back=0,loX=1,loY=1,hiX=-1,hiY=-1;
+   for(let i=0;i<8;i++){
+    const x=v[(i&1)?4:0],y=v[(i&2)?5:1],z=v[(i&4)?6:2],px=m[0]*x+m[4]*y+m[8]*z+m[12],py=m[1]*x+m[5]*y+m[9]*z+m[13],w=m[3]*x+m[7]*y+m[11]*z+m[15];
+    if(px< -w)left++;if(px>w)right++;if(py< -w)below++;if(py>w)above++;if(w<=.03){back++;continue;}loX=Math.min(loX,px/w);hiX=Math.max(hiX,px/w);loY=Math.min(loY,py/w);hiY=Math.max(hiY,py/w);
+   }
+   if(back===8||left===8||right===8||above===8||below===8)return false;
+   if(back){out[0]=out[1]=0;out[2]=out[3]=1;return true;}
+   out[0]=Math.max(0,(loX+1)*.5);out[1]=Math.max(0,(loY+1)*.5);out[2]=Math.min(1,(hiX+1)*.5);out[3]=Math.min(1,(hiY+1)*.5);
+   return out[2]>out[0]&&out[3]>out[1];
+  }
+  function allocate(w,h){
+   if(w===vw&&h===vh&&texture)return;
+   if(!texture){texture=gl.createTexture();vFbo=gl.createFramebuffer();cFbo=gl.createFramebuffer();if(!texture||!vFbo||!cFbo)throw Error('storm buffer allocation');}
+   gl.activeTexture(gl.TEXTURE0+volumeUnit);gl.bindTexture(gl.TEXTURE_2D,texture);
+   for(const pair of [[gl.TEXTURE_MIN_FILTER,gl.NEAREST],[gl.TEXTURE_MAG_FILTER,gl.NEAREST],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,pair[0],pair[1]);
+   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
+   gl.bindFramebuffer(gl.FRAMEBUFFER,vFbo);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,texture,0);
+   if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('storm volume FBO incomplete');
+   vw=w;vh=h;stats.width=w;stats.height=h;stats.allocationBytes=4*w*h;stats.allocationCount++;
+  }
+  function send(u,names,data){for(let i=0;i<8;i++){const j=i*4;if(u[names[i]]!=null)gl.uniform4f(u[names[i]],data[j],data[j+1],data[j+2],data[j+3]);}}
+  function selection(frame){
+   let mask=0,culled=0;t[3]=h[3]=0;
+   if(tor.fill(frame,world,t)&&t[3]>.001){if(project(frame.world,t,aRect))mask|=1;else culled|=1;}
+   if(hab.fill(frame,world,h)&&h[3]>.001){if(project(frame.world,h,bRect))mask|=2;else culled|=2;}
+   stats.activeMask=mask;stats.culledMask=culled;
+   if(mask===1)rect.set(aRect);else if(mask===2)rect.set(bRect);else if(mask===3){rect[0]=Math.min(aRect[0],bRect[0]);rect[1]=Math.min(aRect[1],bRect[1]);rect[2]=Math.max(aRect[2],bRect[2]);rect[3]=Math.max(aRect[3],bRect[3]);}
+   return mask;
+  }
+  function restore(target,previousTexture){
+   gl.disable(gl.SCISSOR_TEST);gl.colorMask(true,true,true,true);gl.disable(gl.BLEND);gl.depthMask(true);gl.enable(gl.DEPTH_TEST);
+   gl.bindFramebuffer(gl.FRAMEBUFFER,target.sceneFramebuffer);gl.viewport(0,0,target.sceneWidth,target.sceneHeight);
+   gl.activeTexture(gl.TEXTURE0+volumeUnit);gl.bindTexture(gl.TEXTURE_2D,previousTexture);target.bindOpticsDepth();
+  }
+  function draw(frame,target,previousTexture,cut){
+   stats.frames++;stats.lastDraws=0;stats.particleDraws=0;stats.volumePixels=0;stats.estimatedStepBudget=0;stats.cpuMs=0;
+   if(failed||!frame.weather?.extreme?.active||!frame.world||!frame.eye||!target?.sceneDepth){stats.activeMask=0;stats.culledMask=0;return false;}
+   const start=performance.now(),mask=selection(frame),w=frame.weather;if(!mask)return false;
+   const W=target.sceneWidth,H=target.sceneHeight;if(!(W>0&&H>0))return false;
+   // Actual scene resolution unchanged. Hard volume cap ~130K integrated,
+   // ~230K desktop. At most 20/24 tornado or 14/20 haboob samples, combined interval cap.
+   const ratio=Math.min(small?.333:.50,(small?480:640)/W,(small?270:360)/H),Vw=Math.max(1,Math.round(W*ratio)),Vh=Math.max(1,Math.round(H*ratio)),stepCap=mask===1?(small?20:24):(small?14:20);
+   const x0=Math.max(0,Math.floor(rect[0]*Vw)-3),y0=Math.max(0,Math.floor(rect[1]*Vh)-3),x1=Math.min(Vw,Math.ceil(rect[2]*Vw)+3),y1=Math.min(Vh,Math.ceil(rect[3]*Vh)+3);
+   if(x1<=x0||y1<=y0)return false;stats.maxSteps=stepCap;stats.volumePixels=(x1-x0)*(y1-y0);stats.estimatedStepBudget=stats.volumePixels*stepCap;
+   target.resolveScene();target.bindOpticsDepth();
+   try{
+    allocate(Vw,Vh);gl.bindFramebuffer(gl.FRAMEBUFFER,vFbo);gl.viewport(0,0,Vw,Vh);gl.disable(gl.SCISSOR_TEST);gl.disable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.depthMask(false);gl.colorMask(true,true,true,true);
+    gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.enable(gl.SCISSOR_TEST);gl.scissor(x0,y0,x1-x0,y1-y0);gl.useProgram(vProg.p);gl.bindVertexArray(vao);
+    const u=vProg.u;inverse.fromArray(frame.world).invert();gl.uniformMatrix4fv(u.stormInverse,false,inverse.elements);
+    gl.uniform4f(u.stormEye,frame.eye[0],frame.eye[1],frame.eye[2],1);
+    const ld=w.lightDir||w.sun,am=w.ambient,k=w.key;gl.uniform4f(u.stormLight,ld[0],ld[1],ld[2],w.daylight||0);gl.uniform4f(u.stormAmbient,am[0],am[1],am[2],1);gl.uniform4f(u.stormKey,k[0],k[1],k[2],1);
+    gl.uniform1f(u.stormTime,(w.elapsed??frame.t??0)%10800);gl.uniform1i(u.stormStepCap,stepCap);gl.uniform1i(u.stormActive,mask);if(mask&1)send(u,torNames,t);if(mask&2)send(u,habNames,h);
+    gl.drawArrays(gl.TRIANGLES,0,3);stats.volumeDraws++;stats.lastDraws++;
+    // Composite into color-only FBO while reading original depth: avoids
+    // attached sampler feedback. Original scene texture is only a blend
+    // destination; semantic alpha untouched for chase motion filtering.
+    gl.bindFramebuffer(gl.FRAMEBUFFER,cFbo);
+    if(cTarget!==target.sceneColor||cW!==W||cH!==H){gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,target.sceneColor,0);if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('storm composite FBO incomplete');cTarget=target.sceneColor;cW=W;cH=H;}
+    gl.viewport(0,0,W,H);const xx=Math.max(0,Math.floor(x0*W/Vw)-2),yy=Math.max(0,Math.floor(y0*H/Vh)-2),xr=Math.min(W,Math.ceil(x1*W/Vw)+2),yr=Math.min(H,Math.ceil(y1*H/Vh)+2);
+    gl.scissor(xx,yy,xr-xx,yr-yy);gl.colorMask(true,true,true,false);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+    gl.useProgram(cProg.p);gl.activeTexture(gl.TEXTURE0+volumeUnit);gl.bindTexture(gl.TEXTURE_2D,texture);gl.drawArrays(gl.TRIANGLES,0,3);stats.compositeDraws++;stats.lastDraws++;
+   }catch(err){stats.failures++;failed=true;console.warn('Extreme V81 volume paused after render error:',err?.message||err);}finally{restore(target,previousTexture);}
+   // Optional near debris shader reads the same actual world inverse,
+   // including cockpit outside camera; no use of local cockpit matrix.
+   if(!failed&&(torParticles||habParticles)){
+    const original=frame.inv;frame.inv=inverse.elements;
+    try{if((mask&1)&&torParticles){const before=torParticles.stats?.draws||0;torParticles.draw(frame,cut,W,H);stats.particleDraws+=(torParticles.stats?.draws||0)-before;}if((mask&2)&&habParticles){const before=habParticles.stats?.draws||0;habParticles.draw(frame,cut,W,H);stats.particleDraws+=(habParticles.stats?.draws||0)-before;}}
+    finally{frame.inv=original;}
+    stats.particleStats={tornado:torParticles?.stats||null,haboob:habParticles?.stats||null};
+   }
+   stats.cpuMs=performance.now()-start;return !failed;
+  }
+  return {draw,stats};
+ }
+ return {create,probeShade};
+})();
+
+function Hs(r,e){const worldMode=!!e["course.json"]?.world,perfFixedWorld=worldMode&&new URLSearchParams(typeof location!=="undefined"?location.search:"").get("perfFixed")==="1";if(!worldMode)RallyStage.prepareBackdrop(e);let t=r.getContext("webgl2",{antialias:!1,alpha:!1,powerPreference:"high-performance",depth:!1,stencil:!1});if(!t)throw Error("This game needs WebGL2. Enable hardware acceleration or try a different browser.");let n=t.getExtension("EXT_texture_filter_anisotropic"),i=t.getExtension("WEBGL_debug_renderer_info"),s=!!i&&/swiftshader|llvmpipe|software rasterizer|microsoft basic render/i.test(t.getParameter(i.UNMASKED_RENDERER_WEBGL)),a=t.getParameter(t.MAX_TEXTURE_SIZE),o=matchMedia("(pointer:coarse)").matches||a<=4096,glCacheV66=worldMode&&!o&&!/Android|iPhone|iPad|iPod/i.test(globalThis.navigator?.userAgent||"")?RallyWorldGLCacheV66(t,r):null,l=s||o,hdr=!!t.getExtension("EXT_color_buffer_float"),graphicsConfigured=(GraphicsSettings.configure(o,s,worldMode,i?t.getParameter(i.UNMASKED_RENDERER_WEBGL):''),true),lowOptics=GraphicsSettings.integrated()||GraphicsSettings.level()===0||GraphicsSettings.requested()==='auto',terrain=e["course.json"]?.stage,extra=RallyStage.maps(terrain),c=[...Object.keys(An),"outsideTex","displayTex","mirrorTex","probe","frameTex","drops","wiperTex","cabinProbe","oldProbe","probeScratch",...Object.keys(extra),"sunDepth","carDepth","sceneDepth","livery",...(worldMode?["npcAtlas"]:[])],extremeVolume=worldMode&&new URLSearchParams(typeof location!=="undefined"?location.search:"").get("extremeV81")==="1"?RallyExtremeSharedV81.create(t,e["course.json"].world,l||lowOptics,hdr,c.indexOf("sceneDepth"),c.indexOf("probeScratch")):null,h=(x,L,E)=>{E=RallyStage.shade(x,E,e["course.json"]?.stage);[L,E]=RallyNaturalTrees.shader(x,L,E,e["course.json"]?.stage?.typ,worldMode);if(worldMode){E=RallyWorldWeather.shade(x,globalThis.WorldLake.shade(x,globalThis.WorldRender.shade(x,E)));if(!extremeVolume)E=RallyWorldExtreme.shade(x,E,false,l);else if(x==="Clouds")E=RallyExtremeSharedV81.probeShade(E);L=globalThis.WorldRender.vertexShader(L);L=RallyWorldWeather.shade(x,L,true);}if(worldMode&&E.includes('return mix(textureGrad(houseScan,coord,gx*span,gy*span),vec4(.5,.5,.5,tile<6?1.:.84),farFade);'))E=E.replace('return mix(textureGrad(houseScan,coord,gx*span,gy*span),vec4(.5,.5,.5,tile<6?1.:.84),farFade);','if(farFade>=1.)return vec4(.5,.5,.5,tile<6?1.:.84);return mix(textureGrad(houseScan,coord,gx*span,gy*span),vec4(.5,.5,.5,tile<6?1.:.84),farFade);');if(worldMode)E=RallyWorldOptics.shade(x,E);
  else if(!terrain||terrain.rain||terrain.typ==="fir")E=RallyWorldWeather.stageRain(x,E);
  if(worldMode)E=RallyWorldLightingPerfV64.shade(E);/* RALLY_WORLD_SDR_SKY_ROLL */ if(worldMode&&!hdr&&E.includes('uniform vec4 worldRad,worldSkyDrift;'))E=E.replace('return pow(max(vec3(0.),L),vec3(1./2.2));','float skyPeak=max(max(L.r,L.g),L.b);float skyWhite=.58+.414*(1.-exp(-max(0.,skyPeak-.58)/.53));L*=min(1.,skyWhite/max(.0001,skyPeak));return pow(max(vec3(0.),L),vec3(1./2.2));');E=rallyLensAA(x,rallyHdrShader(x,E,hdr));if(lowOptics)E=RallyLowOpticsV69.shade(x,E);
  if(worldMode&&x==='Forest floor'&&(lowOptics||GraphicsSettings.level()<3)){
@@ -17141,7 +17997,7 @@ if(tag==2||(tag>=50&&tag<=58)){
  if(passKind==0&&d<12.)c=footprint(c,P,lit);
  float haze=1.-exp(-d*(.000095+worldRad.x*.000135+.00215*worldWeather.y+.0026*worldWeather.z+.022*worldSky.z+.000000041*d));
  c=sqrt(mix(c*c,air*air,haze*.62));
- if(rwTornado.w>.001||rwHaboob.w>.001)c=extremeAtmosphere(c,eye.xyz,normalize(ray),d);
+ ${extremeVolume?"":"if(rwTornado.w>.001||rwHaboob.w>.001)c=extremeAtmosphere(c,eye.xyz,normalize(ray),d);"}
  pixel=vec4(c,passKind==1?d/(d+6.):1.);
  return;
 }
@@ -17369,7 +18225,7 @@ if(sampleDepth){
 function attachDepth(){
  $e("sceneDepth");t.bindTexture(U,depthMap);t.texImage2D(U,0,t.DEPTH_COMPONENT24,N,z,0,t.DEPTH_COMPONENT,t.UNSIGNED_INT,null);
  t.framebufferTexture2D(t.FRAMEBUFFER,t.DEPTH_ATTACHMENT,U,depthMap,0);
-}function Z(W,j){if(!(W===N&&j===z)&&(N=W,z=j,$e(x),t.texImage2D(U,0,hdr&&rallyHdrTargets.has(x)?t.RGBA16F:t.RGBA8,N,z,0,t.RGBA,hdr&&rallyHdrTargets.has(x)?t.HALF_FLOAT:t.UNSIGNED_BYTE,null),E&&t.generateMipmap(U),t.bindFramebuffer(t.FRAMEBUFFER,P),t.framebufferTexture2D(t.FRAMEBUFFER,t.COLOR_ATTACHMENT0,U,R,0),sampleDepth&&attachDepth(),A&&(t.bindRenderbuffer(t.RENDERBUFFER,A),t.renderbufferStorage(t.RENDERBUFFER,t.DEPTH_COMPONENT24,N,z),t.framebufferRenderbuffer(t.FRAMEBUFFER,t.DEPTH_ATTACHMENT,t.RENDERBUFFER,A)),t.checkFramebufferStatus(t.FRAMEBUFFER)!==t.FRAMEBUFFER_COMPLETE))throw Error("Could not allocate "+x)}function de(W=0,j=!0,multi=!1,needsDepth=!1){if(multi)prepMsaa();msaaNeedDepth=needsDepth;msaaDrawing=multi&&msaaCount>0&&(!needsDepth||msaaDepthOK);t.bindFramebuffer(t.FRAMEBUFFER,msaaDrawing?msaa:P),t.viewport(0,0,N,z),j&&(t.clearColor(W,W,0,0),t.clear(t.COLOR_BUFFER_BIT|(A||sampleDepth?t.DEPTH_BUFFER_BIT:0)))}function ht(){resolve();if(lowOptics&&x==="frameTex")return;$e(x),t.generateMipmap(U)}return{resize:Z,use:de,filter:ht,bindOpticsDepth(){if(depthMap){$e("sceneDepth");t.bindTexture(U,depthMap);}},get samples(){return msaaCount},get chaseSamples(){return msaaDepthOK?msaaCount:0}}}let It=Ge("outsideTex"),Qe=Ge("mirrorTex",!0,!0),Un=Ge("probe",!0,!0),UnB=Ge("oldProbe",!0,!0),UnC=Ge("probeScratch",!0,!0),cabinAtlas=Ge("cabinProbe",!0,!0),Nn=Ge("frameTex",!0,!lowOptics),Fn=Ge("drops",!1,!0),Ni=Ge("wiperTex");at("displayTex",!0);let Jt=document.createElement("canvas");Jt.width=384,Jt.height=192;let Q=Jt.getContext("2d",{alpha:!1}),Fi="";function Js(x){if(activeCockpitVariant){const car=activeCockpitVariant==="shared"?RallyStage.sedan.id:activeCockpitVariant,gear=x.gear<0?"R":String(x.gear),speed=Math.round(Math.abs(x.vel)*3.6),rpm=Math.max(0,Math.round((x.rpm||0)/125)*125),vkey=car+"/"+gear+"/"+Math.round(speed/2)+"/"+rpm;if(vkey===Fi)return;Fi=vkey;
+}function Z(W,j){if(!(W===N&&j===z)&&(N=W,z=j,$e(x),t.texImage2D(U,0,hdr&&rallyHdrTargets.has(x)?t.RGBA16F:t.RGBA8,N,z,0,t.RGBA,hdr&&rallyHdrTargets.has(x)?t.HALF_FLOAT:t.UNSIGNED_BYTE,null),E&&t.generateMipmap(U),t.bindFramebuffer(t.FRAMEBUFFER,P),t.framebufferTexture2D(t.FRAMEBUFFER,t.COLOR_ATTACHMENT0,U,R,0),sampleDepth&&attachDepth(),A&&(t.bindRenderbuffer(t.RENDERBUFFER,A),t.renderbufferStorage(t.RENDERBUFFER,t.DEPTH_COMPONENT24,N,z),t.framebufferRenderbuffer(t.FRAMEBUFFER,t.DEPTH_ATTACHMENT,t.RENDERBUFFER,A)),t.checkFramebufferStatus(t.FRAMEBUFFER)!==t.FRAMEBUFFER_COMPLETE))throw Error("Could not allocate "+x)}function de(W=0,j=!0,multi=!1,needsDepth=!1){if(multi)prepMsaa();msaaNeedDepth=needsDepth;msaaDrawing=multi&&msaaCount>0&&(!needsDepth||msaaDepthOK);t.bindFramebuffer(t.FRAMEBUFFER,msaaDrawing?msaa:P),t.viewport(0,0,N,z),j&&(t.clearColor(W,W,0,0),t.clear(t.COLOR_BUFFER_BIT|(A||sampleDepth?t.DEPTH_BUFFER_BIT:0)))}function ht(){resolve();if(lowOptics&&x==="frameTex")return;$e(x),t.generateMipmap(U)}return{resize:Z,use:de,filter:ht,resolveScene:resolve,get sceneFramebuffer(){return P},get sceneColor(){return R},get sceneDepth(){return depthMap},get sceneWidth(){return N},get sceneHeight(){return z},bindOpticsDepth(){if(depthMap){$e("sceneDepth");t.bindTexture(U,depthMap);}},get samples(){return msaaCount},get chaseSamples(){return msaaDepthOK?msaaCount:0}}}let It=Ge("outsideTex"),Qe=Ge("mirrorTex",!0,!0),Un=Ge("probe",!0,!0),UnB=Ge("oldProbe",!0,!0),UnC=Ge("probeScratch",!0,!0),cabinAtlas=Ge("cabinProbe",!0,!0),Nn=Ge("frameTex",!0,!lowOptics),Fn=Ge("drops",!1,!0),Ni=Ge("wiperTex");at("displayTex",!0);let Jt=document.createElement("canvas");Jt.width=384,Jt.height=192;let Q=Jt.getContext("2d",{alpha:!1}),Fi="";function Js(x){if(activeCockpitVariant){const car=activeCockpitVariant==="shared"?RallyStage.sedan.id:activeCockpitVariant,gear=x.gear<0?"R":String(x.gear),speed=Math.round(Math.abs(x.vel)*3.6),rpm=Math.max(0,Math.round((x.rpm||0)/125)*125),vkey=car+"/"+gear+"/"+Math.round(speed/2)+"/"+rpm;if(vkey===Fi)return;Fi=vkey;
  const accent=car==="i20"?"#4ec0ee":car==="gr"?"#df4144":"#f4e6d7",ink="#dbe5ed";
  Q.fillStyle="#172128";Q.fillRect(0,0,384,192);Q.fillStyle="#252f38";Q.fillRect(0,0,384,28);Q.textAlign="left";Q.font="bold 21px monospace";Q.fillStyle=accent;Q.fillText(car==="i20"?"WRC  /  I20":car==="gr"?"RALLY1  /  GR":car==="bmw"?"RALLY SPEC / M4":car==="ferrari"?"RALLY SPEC / HYBRID":car==="works"?"RALLY / 22B":"PEGASUS  /  A3",12,23);
  Q.font="bold 128px monospace";Q.fillStyle=ink;Q.fillText(gear,16,153);Q.font="bold 68px monospace";Q.fillText(String(speed).padStart(2,"0"),150,101);Q.font="bold 24px monospace";Q.fillStyle="#93a5b0";Q.fillText("KM/H",285,101);Q.font="bold 32px monospace";Q.fillStyle=ink;Q.fillText(String(rpm),151,147);Q.font="bold 19px monospace";Q.fillText("RPM",294,147);
@@ -17578,7 +18434,7 @@ function advanceProbe(x,cut){
  t.uniform4f(m.u.previousOrigin,...origins[probeOld],1);t.uniform4f(m.u.currentOrigin,...origins[probeLive],1);
 }
 const worldLens=worldMode?RallyWorldOptics.camera(O):null;let photoExposure=null;const perfV64=RallyPerfV64.make(t,i,s?"software":o?"touch":"desktop");function lakeReflection(x,cut){const due=x.t-lastLakeCapture>.22,allow=cut||!probeWorked&&!worldRender?.stats.streamWork||due&&!probeWorked;const p=lakeRender?.plan(x,cut,allow);if(!p)return;I(p.frame,probePrograms);Qe.use();kn(p.frame,p.matrix,4);Qe.filter();lakeRender.complete(p);lastLakeCapture=x.t;I(x);}
-const damageFX=rallyFullDamageFX(t),airWeather=rallyAirWeather(t,terrain,l);
+const damageFX=rallyFullDamageFX(t),airWeather=(extremeVolume?rallyAirWeather:rallyAirWeatherV80)(t,terrain,l);
 const syncYielding=worldMode?()=>{}:RallyBarriers.propRenderer(t,earthVBO,e["earth.raw"]);function js(x){if(worldMode)updateRidges(x);syncYielding(x);if(worldRender){worldRender.prepare(x);if(!worldRender.pcVisualReady())return false;}if(x.replayReset)At.first=undefined;if(worldMode)At.intensity=x.weather.rain+x.weather.snow*.20;let L=x.chase?null:At.advance(x.t,x.vel,x.drive[2],x.glassMotion);
  solar.update(x);
  const cut=!!x.replayReset||!je||x.t<je.t||x.t-je.t>.40||Math.hypot(...x.probeWorldOrigin.map((v,i)=>v-je.probeWorldOrigin[i]))>6;
@@ -17587,11 +18443,11 @@ const syncYielding=worldMode?()=>{}:RallyBarriers.propRenderer(t,earthVBO,e["ear
  if(x.chase){
   exterior.prepare(x);advanceProbe(x,worldMode?probeCut:cut||!je?.chase);
   if(worldMode)lakeReflection(x,probeCut||!!x.chase!==!!je?.chase);else if(!terrain||["fir","wal","swe","alp"].includes(terrain.typ)){Qe.use();kn(x,x.mirror,2);Qe.filter()}
-  Nn.use(0,!0,resolution.msaa,!0);kn(x,x.world,0);exterior.paint(x,solar.matrix,cut||!je?.chase);damageFX.draw(x,cut);airWeather.draw(x,cut,renderW,renderH);
+  Nn.use(0,!0,resolution.msaa,!0);kn(x,x.world,0);exterior.paint(x,solar.matrix,cut||!je?.chase);if(extremeVolume)extremeVolume.draw(x,Nn,UnC.sceneColor,cut);damageFX.draw(x,cut);airWeather.draw(x,cut,renderW,renderH);
  }else{
  if(!Fi||!lowOptics||cut||je?.chase||Bn%3===0)Js(x);captureCabin(x);
  advanceProbe(x,worldMode?probeCut:cut||!!je?.chase);if(worldMode)lakeReflection(x,probeCut||!!x.chase!==!!je?.chase);else if(!terrain||["fir","wal","swe","alp"].includes(terrain.typ)){Qe.use();kn(x,x.mirror,2);Qe.filter()}
- It.use();kn(x,x.world,0);damageFX.draw(x,cut);airWeather.draw(x,cut,renderW,renderH);Ni.use();Bi(x,!0);
+ It.use();kn(x,x.world,0);if(extremeVolume)extremeVolume.draw(x,It,UnC.sceneColor,cut);damageFX.draw(x,cut);airWeather.draw(x,cut,renderW,renderH);Ni.use();Bi(x,!0);
  if(!dryDrops&&(L.length||!dryGlass)){dryGlass=!L.length;Fn.use(.5);t.disable(t.DEPTH_TEST);t.useProgram(g.p);t.bindVertexArray(Zt);t.bindBuffer(w,Kt);
   if(L.length){t.bufferSubData(w,0,L);t.drawArraysInstanced(t.TRIANGLE_STRIP,0,4,L.length/8);}
   Fn.filter();
@@ -17634,7 +18490,7 @@ return{prewarmDamage,installWorldCar:worldMode?installWorldCar:null,prewarmWorld
  const v=js(x);this.lastPresented=v!==false;return v;}finally{if(perfV64)perfV64.end(this.stats)}},cpu:s,resize:$t,scale(x){On!==x&&(On=x,resolution={...resolution,scale:x},$t())},observe(ms){trafficRender?.observe(ms);if(perfFixedWorld)return;if(this.lastPresented===false){resolution={...resolution,fast:0};return;}const previous=resolution,oldScale=On,next=GraphicsSettings.step(resolution,ms,!globalThis.document?.hidden);
  if(this.failedBoost&&next.scale>oldScale)next.scale=oldScale;
  const changed=next.msaa!==resolution.msaa;if(changed&&!next.msaa)next.scale=Math.min(next.scale,Math.round(100*renderW/Math.max(1,ot))/100);
- resolution=next;if(On!==next.scale||changed){On=next.scale;try{$t()}catch(err){if(next.scale<=oldScale)throw err;this.failedBoost=true;resolution={...previous,fast:0,cooldown:600};On=oldScale;$t();console.warn('Adaptive upscale rolled back:',err?.message||err);}}},error:()=>t.getError(),get stats(){return{width:ot,height:lt,renderWidth:renderW,renderHeight:renderH,renderScale:On,graphics:GraphicsSettings.requested(),graphicsLevel:GraphicsSettings.effectiveLabel(),msaa:resolution.msaa?(je?.chase?Nn.chaseSamples:Nn.samples):0,cpu:s,hdr,probes:Bn,drops:At.beads.length,damageFX:damageFX.stats,airWeather:airWeather.stats,...(worldRender?{world:worldRender.stats,lakes:lakeRender.stats,optical:{faces:worldProbeFaces,full:worldProbeFull,phase},glCache:glCacheV66?{...glCacheV66}:null}:{})}}}}// The original no-metadata Fir Pass intentionally keeps its V7 mix bit for bit.
+ resolution=next;if(On!==next.scale||changed){On=next.scale;try{$t()}catch(err){if(next.scale<=oldScale)throw err;this.failedBoost=true;resolution={...previous,fast:0,cooldown:600};On=oldScale;$t();console.warn('Adaptive upscale rolled back:',err?.message||err);}}},error:()=>t.getError(),get stats(){return{width:ot,height:lt,renderWidth:renderW,renderHeight:renderH,renderScale:On,graphics:GraphicsSettings.requested(),graphicsLevel:GraphicsSettings.effectiveLabel(),msaa:resolution.msaa?(je?.chase?Nn.chaseSamples:Nn.samples):0,cpu:s,hdr,probes:Bn,drops:At.beads.length,damageFX:damageFX.stats,airWeather:airWeather.stats,...(extremeVolume?{extremeVolume:extremeVolume.stats}:{}),...(worldRender?{world:worldRender.stats,lakes:lakeRender.stats,optical:{faces:worldProbeFaces,full:worldProbeFull,phase},glCache:glCacheV66?{...glCacheV66}:null}:{})}}}}// The original no-metadata Fir Pass intentionally keeps its V7 mix bit for bit.
 function rallyStageTyres(stage,d){
  if(stage?.world){const m=stage.worldMaterial||RallyWorld.materials.tarmac;return {wet:m.wet,rough:m.rough,soft:m.soft};}if(!stage||stage.typ==='fir'||typeof RallyStage==='undefined')return null;
  const m=RallyStage.surface(stage,Number.isFinite(d)?d:0);
@@ -18987,7 +19843,7 @@ function stageUI(){
  };
  const seq=it=>String(catalog.indexOf(it)+1).padStart(2,"0"),stageNumber=it=>"SS "+seq(it),dist=it=>(it.length/1000).toFixed(2)+" km";
  const photo=(it,size)=>artwork[it.id]?"assets/stage-tour/roadbook/"+it.id+"-"+size+"-"+artwork[it.id][size==="scene"?0:1]+".webp":"";
- const urlFor=it=>{const u=new URL(location.href);for(const k of ["mode","x","z"])u.searchParams.delete(k);if(it.id==="fir-pass")u.searchParams.delete("stage");else u.searchParams.set("stage",it.id);u.searchParams.set("start","1");return u.href};
+ const urlFor=it=>{const u=new URL(location.href);for(const k of ["mode","x","z","storm","extremeV81"])u.searchParams.delete(k);if(it.id==="fir-pass")u.searchParams.delete("stage");else u.searchParams.set("stage",it.id);u.searchParams.set("start","1");return u.href};
  const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  function routeTrace(it){
   const p=it.path.trim().split(/\s+/).map(v=>v.split(",").map(Number)).filter(a=>a.length===2&&a.every(Number.isFinite));

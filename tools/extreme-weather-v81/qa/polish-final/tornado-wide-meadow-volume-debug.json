@@ -1,0 +1,38 @@
+[
+  {
+    "tex": 24,
+    "fbo": 3,
+    "width": 492,
+    "height": 492,
+    "rgbMax": 0,
+    "alphaMax": 0,
+    "alphaMean": 0.0,
+    "alphaNonzero": 0,
+    "alphaGT16": 0,
+    "alphaGT64": 0
+  },
+  {
+    "tex": 26,
+    "fbo": 4,
+    "width": 237,
+    "height": 237,
+    "rgbMax": 0,
+    "alphaMax": 0,
+    "alphaMean": 0.0,
+    "alphaNonzero": 0,
+    "alphaGT16": 0,
+    "alphaGT64": 0
+  },
+  {
+    "tex": 36,
+    "fbo": 12,
+    "width": 226,
+    "height": 226,
+    "rgbMax": 139,
+    "alphaMax": 255,
+    "alphaMean": 40.021144960451096,
+    "alphaNonzero": 9839,
+    "alphaGT16": 9221,
+    "alphaGT64": 8686
+  }
+]

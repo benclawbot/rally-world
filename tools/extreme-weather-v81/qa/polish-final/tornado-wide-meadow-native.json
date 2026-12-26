@@ -1,0 +1,107 @@
+{
+  "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "resolution": [
+    680,
+    680
+  ],
+  "gpuTiming": "Unavailable; CPU/software GLES executes real draw stream synchronously, includes Python dispatch. Not physical PC or browser FPS.",
+  "all": {
+    "count": 1,
+    "meanMs": 36.18552100002148,
+    "p50Ms": 36.18552100002148,
+    "p95Ms": 36.18552100002148,
+    "p99Ms": 36.18552100002148,
+    "maxMs": 36.18552100002148,
+    "over16ms": 1,
+    "completedSoftwareFramesPerSecond": 27.635362773950565,
+    "onePercentLowSoftware": 27.635362773950565,
+    "drawsP50": 45.0,
+    "trianglesP50": 77582.0,
+    "uploadedBytesP50": 36032.0,
+    "uniformsP50": 6.0
+  },
+  "impact": null,
+  "normal": {
+    "count": 1,
+    "meanMs": 36.18552100002148,
+    "p50Ms": 36.18552100002148,
+    "p95Ms": 36.18552100002148,
+    "p99Ms": 36.18552100002148,
+    "maxMs": 36.18552100002148,
+    "over16ms": 1,
+    "completedSoftwareFramesPerSecond": 27.635362773950565,
+    "onePercentLowSoftware": 27.635362773950565,
+    "drawsP50": 45.0,
+    "trianglesP50": 77582.0,
+    "uploadedBytesP50": 36032.0,
+    "uniformsP50": 6.0
+  },
+  "byTrial": {
+    "wide-meadow": {
+      "count": 1,
+      "meanMs": 36.18552100002148,
+      "p50Ms": 36.18552100002148,
+      "p95Ms": 36.18552100002148,
+      "p99Ms": 36.18552100002148,
+      "maxMs": 36.18552100002148,
+      "over16ms": 1,
+      "completedSoftwareFramesPerSecond": 27.635362773950565,
+      "onePercentLowSoftware": 27.635362773950565,
+      "drawsP50": 45.0,
+      "trianglesP50": 77582.0,
+      "uploadedBytesP50": 36032.0,
+      "uniformsP50": 6.0
+    }
+  },
+  "byBlock": {
+    "0": {
+      "count": 1,
+      "meanMs": 36.18552100002148,
+      "p50Ms": 36.18552100002148,
+      "p95Ms": 36.18552100002148,
+      "p99Ms": 36.18552100002148,
+      "maxMs": 36.18552100002148,
+      "over16ms": 1,
+      "completedSoftwareFramesPerSecond": 27.635362773950565,
+      "onePercentLowSoftware": 27.635362773950565,
+      "drawsP50": 45.0,
+      "trianglesP50": 77582.0,
+      "uploadedBytesP50": 36032.0,
+      "uniformsP50": 6.0
+    }
+  },
+  "impactByTrial": {
+    "wide-meadow": null
+  },
+  "nonImpactByTrial": {
+    "wide-meadow": {
+      "count": 1,
+      "meanMs": 36.18552100002148,
+      "p50Ms": 36.18552100002148,
+      "p95Ms": 36.18552100002148,
+      "p99Ms": 36.18552100002148,
+      "maxMs": 36.18552100002148,
+      "over16ms": 1,
+      "completedSoftwareFramesPerSecond": 27.635362773950565,
+      "onePercentLowSoftware": 27.635362773950565,
+      "drawsP50": 45.0,
+      "trianglesP50": 77582.0,
+      "uploadedBytesP50": 36032.0,
+      "uniformsP50": 6.0
+    }
+  },
+  "frames": [
+    {
+      "i": 0,
+      "impact": false,
+      "trial": "wide-meadow",
+      "block": 0,
+      "ms": 36.18552100002148,
+      "draws": 45,
+      "triangles": 77582,
+      "uploaded": 36032,
+      "uniforms": 6
+    }
+  ],
+  "glErrors": 0
+}

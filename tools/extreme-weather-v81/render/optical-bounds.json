@@ -1,0 +1,10 @@
+{
+  "result": "PASS",
+  "fixtures": 4,
+  "boxes": 28,
+  "points": 114688,
+  "onScreen": 40629,
+  "rejected": 13,
+  "native": false,
+  "scope": "exact production project() with actual captured camera matrices and event bounds, controlled terrain base"
+}

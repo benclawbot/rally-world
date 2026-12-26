@@ -1,0 +1,12 @@
+{
+  "stale": "https://qa.test/?tx=90&tz=100&mode=world&x=12.500&z=34.750&start=1&car=works",
+  "invalid": "https://qa.test/?mode=world&tx=90&tz=100&x=12.500&z=34.750&start=1&car=works",
+  "explicitGeneralOptIn": "https://qa.test/?mode=world&extremeV81=1&tx=90&tz=100&x=12.500&z=34.750&start=1&car=works",
+  "sha": "fcde89108b3a56aba890fcc28830438fbeb245b7188953f5a9e802eb11de16f7",
+  "result": "PASS",
+  "wrc": "https://qa.test/?view=roof&stage=panzerplatte&start=1",
+  "worldAfterStage": "https://qa.test/?view=roof&start=1&tx=90&tz=100&mode=world&x=12.500&z=34.750&car=works",
+  "home": "https://qa.test/?view=roof",
+  "explicitMap": "https://qa.test/?mode=world&view=roof&tx=90&tz=100&x=12.500&z=34.750&start=1&car=works",
+  "greenvale": "https://qa.test/?mode=world&view=roof&event=greenvale&x=12.500&z=34.750&start=1&car=works"
+}

@@ -1,0 +1,224 @@
+{
+  "result": "PASS",
+  "realGeography": true,
+  "scenarioCases": 10,
+  "baselineEqual": 8,
+  "results": {
+    "normal": {
+      "enabled": true,
+      "preview": null,
+      "position": [
+        -36.28300682352727,
+        -1.146608868118189,
+        3.110001352300501
+      ],
+      "elapsed": 45,
+      "active": false,
+      "storm": [
+        0,
+        0
+      ],
+      "distance": [
+        6181.069760266623,
+        49495.47039091863
+      ],
+      "surface": "tarmac",
+      "initialRead": 45,
+      "weatherName": "Blue sky",
+      "storedBeforeAdvance": "45",
+      "after": 50.1,
+      "writeCount": 1,
+      "storedAfterAdvance": "50.1"
+    },
+    "explicit-clear": {
+      "enabled": true,
+      "preview": null,
+      "position": [
+        -36.28300682352727,
+        -1.146608868118189,
+        3.110001352300501
+      ],
+      "elapsed": 45,
+      "active": false,
+      "storm": [
+        0,
+        0
+      ],
+      "distance": [
+        6181.069760266623,
+        49495.47039091863
+      ],
+      "surface": "tarmac",
+      "initialRead": 45,
+      "weatherName": "Blue sky",
+      "storedBeforeAdvance": "45",
+      "after": 50.1,
+      "writeCount": 1,
+      "storedAfterAdvance": "50.1"
+    },
+    "no-enable": {
+      "enabled": true,
+      "preview": null,
+      "position": [
+        -36.28300682352727,
+        -1.146608868118189,
+        3.110001352300501
+      ],
+      "elapsed": 45,
+      "active": false,
+      "storm": [
+        0,
+        0
+      ],
+      "distance": [
+        6181.069760266623,
+        49495.47039091863
+      ],
+      "surface": "tarmac",
+      "initialRead": 45,
+      "weatherName": "Blue sky",
+      "storedBeforeAdvance": "45",
+      "after": 50.1,
+      "writeCount": 1,
+      "storedAfterAdvance": "50.1"
+    },
+    "invalid": {
+      "enabled": true,
+      "preview": null,
+      "position": [
+        -36.28300682352727,
+        -1.146608868118189,
+        3.110001352300501
+      ],
+      "elapsed": 45,
+      "active": false,
+      "storm": [
+        0,
+        0
+      ],
+      "distance": [
+        6181.069760266623,
+        49495.47039091863
+      ],
+      "surface": "tarmac",
+      "initialRead": 45,
+      "weatherName": "Blue sky",
+      "storedBeforeAdvance": "45",
+      "after": 50.1,
+      "writeCount": 1,
+      "storedAfterAdvance": "50.1"
+    },
+    "wrong-flag": {
+      "enabled": true,
+      "preview": null,
+      "position": [
+        -36.28300682352727,
+        -1.146608868118189,
+        3.110001352300501
+      ],
+      "elapsed": 45,
+      "active": false,
+      "storm": [
+        0,
+        0
+      ],
+      "distance": [
+        6181.069760266623,
+        49495.47039091863
+      ],
+      "surface": "tarmac",
+      "initialRead": 45,
+      "weatherName": "Blue sky",
+      "storedBeforeAdvance": "45",
+      "after": 50.1,
+      "writeCount": 1,
+      "storedAfterAdvance": "50.1"
+    },
+    "stage": {
+      "enabled": false,
+      "preview": null
+    },
+    "menu": {
+      "enabled": false,
+      "preview": null
+    },
+    "tornado": {
+      "enabled": true,
+      "preview": "Tornado",
+      "position": [
+        565.8342917539507,
+        1995.6616496323347,
+        2.8797932658
+      ],
+      "elapsed": 750,
+      "active": true,
+      "storm": [
+        0.9934132383111975,
+        0
+      ],
+      "distance": [
+        2399.9999999999995,
+        26463.1051950217
+      ],
+      "surface": "grass",
+      "initialRead": 750,
+      "weatherName": "Blue sky",
+      "storedBeforeAdvance": "45",
+      "after": 755.1,
+      "writeCount": 0,
+      "storedAfterAdvance": "45"
+    },
+    "haboob": {
+      "enabled": true,
+      "preview": "Sandstorm",
+      "position": [
+        -7850,
+        5371,
+        -1.744227
+      ],
+      "elapsed": 1290,
+      "active": true,
+      "storm": [
+        0,
+        1
+      ],
+      "distance": [
+        15172.807295422319,
+        395.9230499999994
+      ],
+      "surface": "tarmac",
+      "initialRead": 1290,
+      "weatherName": "Sandstorm",
+      "storedBeforeAdvance": "45",
+      "after": 1295.1,
+      "writeCount": 0,
+      "storedAfterAdvance": "45"
+    },
+    "conflicting-event": {
+      "enabled": true,
+      "preview": null,
+      "position": [
+        -36.28300682352727,
+        -1.146608868118189,
+        3.110001352300501
+      ],
+      "elapsed": 45,
+      "active": false,
+      "storm": [
+        0,
+        0
+      ],
+      "distance": [
+        6181.069760266623,
+        49495.47039091863
+      ],
+      "surface": "tarmac",
+      "initialRead": 45,
+      "weatherName": "Blue sky",
+      "storedBeforeAdvance": "45",
+      "after": 50.1,
+      "writeCount": 1,
+      "storedAfterAdvance": "50.1"
+    }
+  }
+}
