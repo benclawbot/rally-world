@@ -1,0 +1,81 @@
+{
+  "sourceSHA": "fc515839b28047827ac2a91ee07283e948800b71bd2dec60e65f6097beb6f021",
+  "sourceBytes": 3653420,
+  "originalV81SourceBytes": 3583905,
+  "assets": [
+    {
+      "file": "proc-detail-v84-82354084ad3b815f.webp",
+      "size": 1242758,
+      "sha256": "82354084ad3b815f862f95d81561744200a289f90c9858b51c11b7384ff3b052",
+      "dimensions": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "proc-flora-v84-9609e4cf00c266dd.webp",
+      "size": 1254080,
+      "sha256": "9609e4cf00c266ddfe0871393026a4ab90f4502171f99aa60f9e93628c8db728",
+      "dimensions": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "file": "proc-forest-cold-v84-f1636cb35fb2745c.webp",
+      "size": 1146110,
+      "sha256": "f1636cb35fb2745ce6cebc61848cb3c951af2fc0ebce68a1a3bc180637bbef55",
+      "dimensions": [
+        1920,
+        2352
+      ]
+    },
+    {
+      "file": "proc-forest-dry-v84-10e6f1bc3e982a51.webp",
+      "size": 1161358,
+      "sha256": "10e6f1bc3e982a512f93f1788b68b908b953b07f3c42c71d39659b9875ff8b25",
+      "dimensions": [
+        1920,
+        2352
+      ]
+    },
+    {
+      "file": "proc-forest-warm-v84-ccee7b8c0e1efec0.webp",
+      "size": 1289920,
+      "sha256": "ccee7b8c0e1efec0046e29b565afbb9286866b60180e6110d20c3e78b3061f7e",
+      "dimensions": [
+        1920,
+        2352
+      ]
+    },
+    {
+      "file": "proc-verge-v84-f91178be29047f0f.webp",
+      "size": 263238,
+      "sha256": "f91178be29047f0f04db86827c2c92a0a3b9b23e66a80f6fbabf1356adc70dae",
+      "dimensions": [
+        768,
+        768
+      ]
+    },
+    {
+      "file": "proc-mesh-v83-716b0c22f1cab086.raw.gz",
+      "size": 736502,
+      "sha256": "716b0c22f1cab086b234c07d9de29ed40aac7d1344f51d5d5d2d291e708fcfa2",
+      "rawBytes": 1874448
+    }
+  ],
+  "additionalAssetBytes": 7093966,
+  "incrementalDeploymentBytes": 7163481,
+  "packedRawSHA256": "45c45221b540894175de8c8155b6245114d759ec271f66bbd934d97d025f7379",
+  "optOut": "?procTrees=0",
+  "upstream": {
+    "name": "ProcThreeTree / TreeGen Studio",
+    "repository": "https://github.com/SamG-Coder/ProcThreeTree",
+    "version": "2.27.0",
+    "commit": "1f01a078431417b9f16c0e23292354a81f133fa9",
+    "packageSHA256": "13b600438135fff019bdd8504414f79c356e66e4aff1141031bb6476030f534e",
+    "threeVersion": "0.187.0",
+    "threePackageSHA256": "ff540832ded0cfe919764d24a3d88f3e2a05f23303f876423e4f893841e90728",
+    "license": "MIT"
+  }
+}

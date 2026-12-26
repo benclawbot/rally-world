@@ -1,0 +1,206 @@
+{
+  "atlas": "proc-detail-v83-82354084ad3b815f.webp",
+  "bytes": 1242758,
+  "assetCount": 33,
+  "sourceMaps": [
+    {
+      "id": "norway-spruce",
+      "material": "wood",
+      "normalXYSHA256": "61ca8bcd39ddf3d1f7f71aa55a1c360efa42e06500f37c3bf8823dc08352a355",
+      "roughnessMedian": 215.0
+    },
+    {
+      "id": "norway-spruce",
+      "material": "foliage",
+      "normalXYSHA256": "9a37e221e2c9de1577847ad53f2c250f00b8ac41d46600b424752db5908191a9",
+      "roughnessMedian": 0.0
+    },
+    {
+      "id": "scots-pine",
+      "material": "wood",
+      "normalXYSHA256": "a5a2b6bb9a7242872afc082c1b8b70c99680d703f391281692e2fd6c606142dc",
+      "roughnessMedian": 222.0
+    },
+    {
+      "id": "scots-pine",
+      "material": "foliage",
+      "normalXYSHA256": "76f05e79020ea80e8fc9e85852e925f900eeb55ed1256baa058b9cad3a8cf809",
+      "roughnessMedian": 0.0
+    },
+    {
+      "id": "silver-birch",
+      "material": "wood",
+      "normalXYSHA256": "bba04bf63cf758bf4e557bf3f515e38712c83258beffd83f726ebd9684f9bc1b",
+      "roughnessMedian": 184.0
+    },
+    {
+      "id": "silver-birch",
+      "material": "foliage",
+      "normalXYSHA256": "2a55d3e89508f94e31f0beb9685a258431196775ee64a1ae0f1ee9c2aa3f7a92",
+      "roughnessMedian": 127.0
+    },
+    {
+      "id": "english-oak",
+      "material": "wood",
+      "normalXYSHA256": "3487e24410e77e373247e6bf31daa8169ecb43fb492f083cd96a4ceadf3b2ef8",
+      "roughnessMedian": 227.0
+    },
+    {
+      "id": "english-oak",
+      "material": "foliage",
+      "normalXYSHA256": "db25dec9c7c905088929f84b1ea1c8e537dc51c0918cca7957b9adec8e96aaa2",
+      "roughnessMedian": 0.0
+    },
+    {
+      "id": "european-rowan",
+      "material": "wood",
+      "normalXYSHA256": "eb91127ac38e4dbdb4960547bd0bccee7ab0d2099736e5bd9121c5d9bd2dc6b1",
+      "roughnessMedian": 182.0
+    },
+    {
+      "id": "european-rowan",
+      "material": "foliage",
+      "normalXYSHA256": "e4c14f9c1c6474cf09f5409be5d196cc42eb9948dd9390d133c540398b626c8e",
+      "roughnessMedian": 0.0
+    },
+    {
+      "id": "italian-stone-pine",
+      "material": "wood",
+      "normalXYSHA256": "d420ab567e667b8aaba5647b2b333752de0675deac07486275cd83e432c61783",
+      "roughnessMedian": 231.0
+    },
+    {
+      "id": "italian-stone-pine",
+      "material": "foliage",
+      "normalXYSHA256": "7b75ed651ab302092c2e6e205973e952abe1f049fa8042d932641817b5adbf32",
+      "roughnessMedian": 153.0
+    },
+    {
+      "id": "mediterranean-olive",
+      "material": "wood",
+      "normalXYSHA256": "b6e27b4122060672790db6f4761816d229e0d85b22405266317ff23615ea94ce",
+      "roughnessMedian": 227.0
+    },
+    {
+      "id": "mediterranean-olive",
+      "material": "foliage",
+      "normalXYSHA256": "53f6f7c8f2e5ad3ccd075c0ccb3673a85b177153ef101e71bc485680167ff201",
+      "roughnessMedian": 0.0
+    },
+    {
+      "id": "winter-birch",
+      "material": "wood",
+      "normalXYSHA256": "a240cfe15b01bb16ce25d7d05201a7391e415caf8b646d0684fc1cf74e447c1b",
+      "roughnessMedian": 182.0
+    },
+    {
+      "id": "mountain-pine",
+      "material": "wood",
+      "normalXYSHA256": "133cb9c86bfbb02aa53fda85a2fc738daaca09b2f65be232f4274c2377aafb25",
+      "roughnessMedian": 215.0
+    },
+    {
+      "id": "mountain-pine",
+      "material": "foliage",
+      "normalXYSHA256": "88e83fbb5f19645d5c6b63a27f089d2c865297cd9d0a209bcf5e18b3ec23fde0",
+      "roughnessMedian": 162.0
+    },
+    {
+      "id": "deer-fern",
+      "material": "foliage",
+      "normalXYSHA256": "867c0d97d5388d8f5f2a3ee3e7de49a7a11b7f445fbe7419243c14eb178f3558",
+      "roughnessMedian": 0.0
+    },
+    {
+      "id": "lady-fern",
+      "material": "foliage",
+      "normalXYSHA256": "80f0a836bef7aae3cbcee740cabf42505375e1d566e438140651f38c23ccd1a5",
+      "roughnessMedian": 0.0
+    },
+    {
+      "id": "meadow-grass",
+      "material": "foliage",
+      "normalXYSHA256": "c4a9602894800bcf295e44a79c95149c0293173565c2efc93f5183df128c87ea",
+      "roughnessMedian": 214.0
+    },
+    {
+      "id": "woodland-grass",
+      "material": "foliage",
+      "normalXYSHA256": "c4a9602894800bcf295e44a79c95149c0293173565c2efc93f5183df128c87ea",
+      "roughnessMedian": 214.0
+    },
+    {
+      "id": "bilberry",
+      "material": "wood",
+      "normalXYSHA256": "130ff1507c26d5df0654fedd1c50a28bf4387c3a1a3c0dece67bdd4472fb903f",
+      "roughnessMedian": 168.0
+    },
+    {
+      "id": "bilberry",
+      "material": "foliage",
+      "normalXYSHA256": "6725e6ec86c126ab5078f71c12f67f73127ffa898cc103ca485bbea74013f79c",
+      "roughnessMedian": 0.0
+    },
+    {
+      "id": "common-heather",
+      "material": "wood",
+      "normalXYSHA256": "9eec7f231150230f729f1a2674a917135fb763bb888226d471c2b35c52c8b046",
+      "roughnessMedian": 234.0
+    },
+    {
+      "id": "common-heather",
+      "material": "foliage",
+      "normalXYSHA256": "079a7e8d0281f01dd80c57458beeb0f84cc7d2dfcf26a5db5327e5f1fad9cb49",
+      "roughnessMedian": 0.0
+    },
+    {
+      "id": "rosemary",
+      "material": "wood",
+      "normalXYSHA256": "e3b9b01e87fb99dfd46937df7db7c1fcdc026b9cc062822cc8048b016092c864",
+      "roughnessMedian": 235.0
+    },
+    {
+      "id": "rosemary",
+      "material": "foliage",
+      "normalXYSHA256": "e39f44b500da5571044d0c8f9fb529755ee91da6b9fc19fb41e9a5b0d563b01e",
+      "roughnessMedian": 0.0
+    },
+    {
+      "id": "arctic-heather",
+      "material": "wood",
+      "normalXYSHA256": "460b01629793adb535a540ed392fd811ba51ab64c1e67b466e721e5dba7b763a",
+      "roughnessMedian": 184.0
+    },
+    {
+      "id": "arctic-heather",
+      "material": "foliage",
+      "normalXYSHA256": "3678562fefeb84caf339366a72ea3b3b0096ee07a3e99aed4ecb1bad9183df1a",
+      "roughnessMedian": 0.0
+    },
+    {
+      "id": "spiny-saltbush",
+      "material": "wood",
+      "normalXYSHA256": "395599c0cdd2ea1b6a07f69460b77db91566df9349bcc1fdf9ed0a777928c2bb",
+      "roughnessMedian": 223.0
+    },
+    {
+      "id": "spiny-saltbush",
+      "material": "foliage",
+      "normalXYSHA256": "d5305872745a95d9d25fecef96686c13e7648d1cf24ea854677ee652fec363ea",
+      "roughnessMedian": 0.0
+    },
+    {
+      "id": "century-plant",
+      "material": "foliage",
+      "normalXYSHA256": "093e6a4e7e942e8365f1d511ac118e3cff2d857b48779b7933f743be77ef9430",
+      "roughnessMedian": 124.0
+    },
+    {
+      "id": "dry-tussock",
+      "material": "foliage",
+      "normalXYSHA256": "c4a9602894800bcf295e44a79c95149c0293173565c2efc93f5183df128c87ea",
+      "roughnessMedian": 214.0
+    }
+  ],
+  "candidateSHA": "0105f3a14149a40cbaf365bc91c4ed92313368c6f27a82ce3634901f6eba86ed"
+}

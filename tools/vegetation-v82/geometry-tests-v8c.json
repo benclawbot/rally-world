@@ -1,0 +1,83 @@
+[
+  {
+    "stage": "fir",
+    "oldModels": 19,
+    "newModels": 42,
+    "oldVertices": 28278,
+    "newVertices": 106992,
+    "fern": 22,
+    "grass": 20
+  },
+  {
+    "stage": "fin",
+    "oldModels": 19,
+    "newModels": 42,
+    "oldVertices": 28422,
+    "newVertices": 106992,
+    "fern": 22,
+    "grass": 20
+  },
+  {
+    "stage": "por",
+    "oldModels": 19,
+    "newModels": 42,
+    "oldVertices": 24396,
+    "newVertices": 87924,
+    "fern": 22,
+    "grass": 20
+  },
+  {
+    "stage": "sar",
+    "oldModels": 19,
+    "newModels": 42,
+    "oldVertices": 24396,
+    "newVertices": 87924,
+    "fern": 22,
+    "grass": 20
+  },
+  {
+    "stage": "alp",
+    "oldModels": 19,
+    "newModels": 42,
+    "oldVertices": 30768,
+    "newVertices": 92172,
+    "fern": 22,
+    "grass": 20
+  },
+  {
+    "stage": "swe",
+    "oldModels": 19,
+    "newModels": 42,
+    "oldVertices": 30768,
+    "newVertices": 92172,
+    "fern": 22,
+    "grass": 20
+  },
+  {
+    "stage": "ger",
+    "oldModels": 19,
+    "newModels": 42,
+    "oldVertices": 28278,
+    "newVertices": 106992,
+    "fern": 22,
+    "grass": 20
+  },
+  {
+    "stage": "wal",
+    "oldModels": 19,
+    "newModels": 42,
+    "oldVertices": 28278,
+    "newVertices": 106992,
+    "fern": 22,
+    "grass": 20
+  },
+  {
+    "stage": "world",
+    "oldModels": 26,
+    "newModels": 65,
+    "oldVertices": 43647,
+    "newVertices": 152784,
+    "fern": 28,
+    "grass": 26
+  }
+]

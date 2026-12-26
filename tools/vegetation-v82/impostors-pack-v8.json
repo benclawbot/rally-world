@@ -1,0 +1,856 @@
+{
+  "forestWarm": "proc-forest-warm-v83-18348743495a97d8.webp",
+  "forestCold": "proc-forest-cold-v83-bb1ccaafeeae0de8.webp",
+  "forestDry": "proc-forest-dry-v83-4f29e5464dde93b3.webp",
+  "tufts": "proc-verge-v83-46838b1a4faf015c.webp",
+  "records": [
+    {
+      "forest": true,
+      "cell": 0,
+      "species": "norway-spruce",
+      "alphaCoverage": 0.22362583705357142
+    },
+    {
+      "forest": true,
+      "cell": 1,
+      "species": "norway-spruce",
+      "alphaCoverage": 0.23274274553571428
+    },
+    {
+      "forest": true,
+      "cell": 2,
+      "species": "scots-pine",
+      "alphaCoverage": 0.23289620535714287
+    },
+    {
+      "forest": true,
+      "cell": 3,
+      "species": "scots-pine",
+      "alphaCoverage": 0.25004185267857143
+    },
+    {
+      "forest": true,
+      "cell": 4,
+      "species": "norway-spruce",
+      "alphaCoverage": 0.22362583705357142
+    },
+    {
+      "forest": true,
+      "cell": 5,
+      "species": "norway-spruce",
+      "alphaCoverage": 0.23274274553571428
+    },
+    {
+      "forest": true,
+      "cell": 6,
+      "species": "norway-spruce",
+      "alphaCoverage": 0.22362583705357142
+    },
+    {
+      "forest": true,
+      "cell": 7,
+      "species": "norway-spruce",
+      "alphaCoverage": 0.23274274553571428
+    },
+    {
+      "forest": true,
+      "cell": 8,
+      "species": "scots-pine",
+      "alphaCoverage": 0.23289620535714287
+    },
+    {
+      "forest": true,
+      "cell": 9,
+      "species": "scots-pine",
+      "alphaCoverage": 0.25004185267857143
+    },
+    {
+      "forest": true,
+      "cell": 10,
+      "species": "silver-birch",
+      "alphaCoverage": 0.16727120535714285
+    },
+    {
+      "forest": true,
+      "cell": 11,
+      "species": "silver-birch",
+      "alphaCoverage": 0.16887555803571427
+    },
+    {
+      "forest": true,
+      "cell": 12,
+      "species": "english-oak",
+      "alphaCoverage": 0.24185267857142856
+    },
+    {
+      "forest": true,
+      "cell": 13,
+      "species": "english-oak",
+      "alphaCoverage": 0.23584681919642858
+    },
+    {
+      "forest": true,
+      "cell": 14,
+      "species": "european-rowan",
+      "alphaCoverage": 0.2478306361607143
+    },
+    {
+      "forest": true,
+      "cell": 15,
+      "species": "european-rowan",
+      "alphaCoverage": 0.25595005580357144
+    },
+    {
+      "forest": true,
+      "cell": 16,
+      "species": "silver-birch",
+      "alphaCoverage": 0.16727120535714285
+    },
+    {
+      "forest": true,
+      "cell": 17,
+      "species": "silver-birch",
+      "alphaCoverage": 0.16887555803571427
+    },
+    {
+      "forest": true,
+      "cell": 18,
+      "species": "english-oak",
+      "alphaCoverage": 0.24185267857142856
+    },
+    {
+      "forest": true,
+      "cell": 19,
+      "species": "english-oak",
+      "alphaCoverage": 0.23584681919642858
+    },
+    {
+      "forest": true,
+      "cell": 20,
+      "species": "bilberry",
+      "alphaCoverage": 0.17896205357142858
+    },
+    {
+      "forest": true,
+      "cell": 21,
+      "species": "bilberry",
+      "alphaCoverage": 0.17896205357142858
+    },
+    {
+      "forest": true,
+      "cell": 22,
+      "species": "common-heather",
+      "alphaCoverage": 0.11785016741071429
+    },
+    {
+      "forest": true,
+      "cell": 23,
+      "species": "common-heather",
+      "alphaCoverage": 0.11785016741071429
+    },
+    {
+      "forest": true,
+      "cell": 24,
+      "species": "bilberry",
+      "alphaCoverage": 0.17896205357142858
+    },
+    {
+      "forest": true,
+      "cell": 25,
+      "species": "bilberry",
+      "alphaCoverage": 0.17896205357142858
+    },
+    {
+      "forest": true,
+      "cell": 26,
+      "species": "arctic-heather",
+      "alphaCoverage": 0.10153459821428572
+    },
+    {
+      "forest": true,
+      "cell": 27,
+      "species": "arctic-heather",
+      "alphaCoverage": 0.10153459821428572
+    },
+    {
+      "forest": true,
+      "cell": 28,
+      "species": "common-heather",
+      "alphaCoverage": 0.11785016741071429
+    },
+    {
+      "forest": true,
+      "cell": 29,
+      "species": "common-heather",
+      "alphaCoverage": 0.11785016741071429
+    },
+    {
+      "forest": true,
+      "cell": 30,
+      "species": "deer-fern",
+      "alphaCoverage": 0.11575055803571428
+    },
+    {
+      "forest": true,
+      "cell": 31,
+      "species": "deer-fern",
+      "alphaCoverage": 0.11575055803571428
+    },
+    {
+      "forest": true,
+      "cell": 32,
+      "species": "lady-fern",
+      "alphaCoverage": 0.22000558035714285
+    },
+    {
+      "forest": true,
+      "cell": 33,
+      "species": "lady-fern",
+      "alphaCoverage": 0.22000558035714285
+    },
+    {
+      "forest": true,
+      "cell": 34,
+      "species": "woodland-grass",
+      "alphaCoverage": 0.06180943080357143
+    },
+    {
+      "forest": true,
+      "cell": 35,
+      "species": "woodland-grass",
+      "alphaCoverage": 0.06180943080357143
+    },
+    {
+      "forest": true,
+      "cell": 36,
+      "species": "meadow-grass",
+      "alphaCoverage": 0.052755301339285715
+    },
+    {
+      "forest": true,
+      "cell": 37,
+      "species": "meadow-grass",
+      "alphaCoverage": 0.052755301339285715
+    },
+    {
+      "forest": true,
+      "cell": 40,
+      "species": "norway-spruce",
+      "alphaCoverage": 0.22362583705357142
+    },
+    {
+      "forest": true,
+      "cell": 41,
+      "species": "norway-spruce",
+      "alphaCoverage": 0.23274274553571428
+    },
+    {
+      "forest": true,
+      "cell": 42,
+      "species": "scots-pine",
+      "alphaCoverage": 0.23289620535714287
+    },
+    {
+      "forest": true,
+      "cell": 43,
+      "species": "scots-pine",
+      "alphaCoverage": 0.25004185267857143
+    },
+    {
+      "forest": true,
+      "cell": 44,
+      "species": "italian-stone-pine",
+      "alphaCoverage": 0.16358816964285713
+    },
+    {
+      "forest": true,
+      "cell": 45,
+      "species": "italian-stone-pine",
+      "alphaCoverage": 0.17122628348214286
+    },
+    {
+      "forest": true,
+      "cell": 46,
+      "species": "italian-stone-pine",
+      "alphaCoverage": 0.16358816964285713
+    },
+    {
+      "forest": true,
+      "cell": 47,
+      "species": "italian-stone-pine",
+      "alphaCoverage": 0.17122628348214286
+    },
+    {
+      "forest": true,
+      "cell": 48,
+      "species": "mediterranean-olive",
+      "alphaCoverage": 0.21874302455357142
+    },
+    {
+      "forest": true,
+      "cell": 49,
+      "species": "mediterranean-olive",
+      "alphaCoverage": 0.23978097098214285
+    },
+    {
+      "forest": true,
+      "cell": 50,
+      "species": "mediterranean-olive",
+      "alphaCoverage": 0.21874302455357142
+    },
+    {
+      "forest": true,
+      "cell": 51,
+      "species": "mediterranean-olive",
+      "alphaCoverage": 0.23978097098214285
+    },
+    {
+      "forest": true,
+      "cell": 52,
+      "species": "mediterranean-olive",
+      "alphaCoverage": 0.21874302455357142
+    },
+    {
+      "forest": true,
+      "cell": 53,
+      "species": "mediterranean-olive",
+      "alphaCoverage": 0.23978097098214285
+    },
+    {
+      "forest": false,
+      "cell": 0,
+      "species": "norway-spruce",
+      "alphaCoverage": 0.22362583705357142
+    },
+    {
+      "forest": false,
+      "cell": 1,
+      "species": "norway-spruce",
+      "alphaCoverage": 0.23274274553571428
+    },
+    {
+      "forest": false,
+      "cell": 2,
+      "species": "scots-pine",
+      "alphaCoverage": 0.23289620535714287
+    },
+    {
+      "forest": false,
+      "cell": 3,
+      "species": "scots-pine",
+      "alphaCoverage": 0.25004185267857143
+    },
+    {
+      "forest": false,
+      "cell": 4,
+      "species": "norway-spruce",
+      "alphaCoverage": 0.22362583705357142
+    },
+    {
+      "forest": false,
+      "cell": 5,
+      "species": "norway-spruce",
+      "alphaCoverage": 0.23274274553571428
+    },
+    {
+      "forest": false,
+      "cell": 6,
+      "species": "norway-spruce",
+      "alphaCoverage": 0.22362583705357142
+    },
+    {
+      "forest": false,
+      "cell": 7,
+      "species": "norway-spruce",
+      "alphaCoverage": 0.23274274553571428
+    },
+    {
+      "forest": false,
+      "cell": 8,
+      "species": "norway-spruce",
+      "alphaCoverage": 0.22362583705357142
+    },
+    {
+      "forest": false,
+      "cell": 9,
+      "species": "norway-spruce",
+      "alphaCoverage": 0.23274274553571428
+    },
+    {
+      "forest": false,
+      "cell": 10,
+      "species": "norway-spruce",
+      "alphaCoverage": 0.22362583705357142
+    },
+    {
+      "forest": false,
+      "cell": 11,
+      "species": "norway-spruce",
+      "alphaCoverage": 0.23274274553571428
+    },
+    {
+      "forest": false,
+      "cell": 12,
+      "species": "norway-spruce",
+      "alphaCoverage": 0.22362583705357142
+    },
+    {
+      "forest": false,
+      "cell": 13,
+      "species": "norway-spruce",
+      "alphaCoverage": 0.23274274553571428
+    },
+    {
+      "forest": false,
+      "cell": 14,
+      "species": "winter-birch",
+      "alphaCoverage": 0.05715680803571429
+    },
+    {
+      "forest": false,
+      "cell": 15,
+      "species": "winter-birch",
+      "alphaCoverage": 0.06397879464285715
+    },
+    {
+      "forest": false,
+      "cell": 16,
+      "species": "mountain-pine",
+      "alphaCoverage": 0.2687430245535714
+    },
+    {
+      "forest": false,
+      "cell": 17,
+      "species": "mountain-pine",
+      "alphaCoverage": 0.246533203125
+    },
+    {
+      "forest": false,
+      "cell": 18,
+      "species": "winter-birch",
+      "alphaCoverage": 0.05715680803571429
+    },
+    {
+      "forest": false,
+      "cell": 19,
+      "species": "winter-birch",
+      "alphaCoverage": 0.06397879464285715
+    },
+    {
+      "forest": false,
+      "cell": 20,
+      "species": "arctic-heather",
+      "alphaCoverage": 0.10153459821428572
+    },
+    {
+      "forest": false,
+      "cell": 21,
+      "species": "arctic-heather",
+      "alphaCoverage": 0.10153459821428572
+    },
+    {
+      "forest": false,
+      "cell": 22,
+      "species": "common-heather",
+      "alphaCoverage": 0.11785016741071429
+    },
+    {
+      "forest": false,
+      "cell": 23,
+      "species": "common-heather",
+      "alphaCoverage": 0.11785016741071429
+    },
+    {
+      "forest": false,
+      "cell": 24,
+      "species": "arctic-heather",
+      "alphaCoverage": 0.10153459821428572
+    },
+    {
+      "forest": false,
+      "cell": 25,
+      "species": "arctic-heather",
+      "alphaCoverage": 0.10153459821428572
+    },
+    {
+      "forest": false,
+      "cell": 26,
+      "species": "arctic-heather",
+      "alphaCoverage": 0.10153459821428572
+    },
+    {
+      "forest": false,
+      "cell": 27,
+      "species": "arctic-heather",
+      "alphaCoverage": 0.10153459821428572
+    },
+    {
+      "forest": false,
+      "cell": 28,
+      "species": "common-heather",
+      "alphaCoverage": 0.11785016741071429
+    },
+    {
+      "forest": false,
+      "cell": 29,
+      "species": "common-heather",
+      "alphaCoverage": 0.11785016741071429
+    },
+    {
+      "forest": false,
+      "cell": 30,
+      "species": "arctic-heather",
+      "alphaCoverage": 0.10153459821428572
+    },
+    {
+      "forest": false,
+      "cell": 31,
+      "species": "arctic-heather",
+      "alphaCoverage": 0.10153459821428572
+    },
+    {
+      "forest": false,
+      "cell": 32,
+      "species": "arctic-heather",
+      "alphaCoverage": 0.10153459821428572
+    },
+    {
+      "forest": false,
+      "cell": 33,
+      "species": "arctic-heather",
+      "alphaCoverage": 0.10153459821428572
+    },
+    {
+      "forest": false,
+      "cell": 34,
+      "species": "dry-tussock",
+      "alphaCoverage": 0.05353655133928571
+    },
+    {
+      "forest": false,
+      "cell": 35,
+      "species": "dry-tussock",
+      "alphaCoverage": 0.05353655133928571
+    },
+    {
+      "forest": false,
+      "cell": 36,
+      "species": "dry-tussock",
+      "alphaCoverage": 0.05353655133928571
+    },
+    {
+      "forest": false,
+      "cell": 37,
+      "species": "dry-tussock",
+      "alphaCoverage": 0.05353655133928571
+    },
+    {
+      "forest": false,
+      "cell": 0,
+      "species": "italian-stone-pine",
+      "alphaCoverage": 0.16358816964285713
+    },
+    {
+      "forest": false,
+      "cell": 1,
+      "species": "italian-stone-pine",
+      "alphaCoverage": 0.17122628348214286
+    },
+    {
+      "forest": false,
+      "cell": 2,
+      "species": "italian-stone-pine",
+      "alphaCoverage": 0.16358816964285713
+    },
+    {
+      "forest": false,
+      "cell": 3,
+      "species": "italian-stone-pine",
+      "alphaCoverage": 0.17122628348214286
+    },
+    {
+      "forest": false,
+      "cell": 4,
+      "species": "scots-pine",
+      "alphaCoverage": 0.23289620535714287
+    },
+    {
+      "forest": false,
+      "cell": 5,
+      "species": "scots-pine",
+      "alphaCoverage": 0.25004185267857143
+    },
+    {
+      "forest": false,
+      "cell": 6,
+      "species": "italian-stone-pine",
+      "alphaCoverage": 0.16358816964285713
+    },
+    {
+      "forest": false,
+      "cell": 7,
+      "species": "italian-stone-pine",
+      "alphaCoverage": 0.17122628348214286
+    },
+    {
+      "forest": false,
+      "cell": 8,
+      "species": "italian-stone-pine",
+      "alphaCoverage": 0.16358816964285713
+    },
+    {
+      "forest": false,
+      "cell": 9,
+      "species": "italian-stone-pine",
+      "alphaCoverage": 0.17122628348214286
+    },
+    {
+      "forest": false,
+      "cell": 10,
+      "species": "mediterranean-olive",
+      "alphaCoverage": 0.21874302455357142
+    },
+    {
+      "forest": false,
+      "cell": 11,
+      "species": "mediterranean-olive",
+      "alphaCoverage": 0.23978097098214285
+    },
+    {
+      "forest": false,
+      "cell": 12,
+      "species": "mediterranean-olive",
+      "alphaCoverage": 0.21874302455357142
+    },
+    {
+      "forest": false,
+      "cell": 13,
+      "species": "mediterranean-olive",
+      "alphaCoverage": 0.23978097098214285
+    },
+    {
+      "forest": false,
+      "cell": 14,
+      "species": "english-oak",
+      "alphaCoverage": 0.24185267857142856
+    },
+    {
+      "forest": false,
+      "cell": 15,
+      "species": "english-oak",
+      "alphaCoverage": 0.23584681919642858
+    },
+    {
+      "forest": false,
+      "cell": 16,
+      "species": "mediterranean-olive",
+      "alphaCoverage": 0.21874302455357142
+    },
+    {
+      "forest": false,
+      "cell": 17,
+      "species": "mediterranean-olive",
+      "alphaCoverage": 0.23978097098214285
+    },
+    {
+      "forest": false,
+      "cell": 18,
+      "species": "english-oak",
+      "alphaCoverage": 0.24185267857142856
+    },
+    {
+      "forest": false,
+      "cell": 19,
+      "species": "english-oak",
+      "alphaCoverage": 0.23584681919642858
+    },
+    {
+      "forest": false,
+      "cell": 20,
+      "species": "rosemary",
+      "alphaCoverage": 0.08131277901785715
+    },
+    {
+      "forest": false,
+      "cell": 21,
+      "species": "rosemary",
+      "alphaCoverage": 0.08131277901785715
+    },
+    {
+      "forest": false,
+      "cell": 22,
+      "species": "spiny-saltbush",
+      "alphaCoverage": 0.19551478794642857
+    },
+    {
+      "forest": false,
+      "cell": 23,
+      "species": "spiny-saltbush",
+      "alphaCoverage": 0.19551478794642857
+    },
+    {
+      "forest": false,
+      "cell": 24,
+      "species": "rosemary",
+      "alphaCoverage": 0.08131277901785715
+    },
+    {
+      "forest": false,
+      "cell": 25,
+      "species": "rosemary",
+      "alphaCoverage": 0.08131277901785715
+    },
+    {
+      "forest": false,
+      "cell": 26,
+      "species": "spiny-saltbush",
+      "alphaCoverage": 0.19551478794642857
+    },
+    {
+      "forest": false,
+      "cell": 27,
+      "species": "spiny-saltbush",
+      "alphaCoverage": 0.19551478794642857
+    },
+    {
+      "forest": false,
+      "cell": 28,
+      "species": "rosemary",
+      "alphaCoverage": 0.08131277901785715
+    },
+    {
+      "forest": false,
+      "cell": 29,
+      "species": "rosemary",
+      "alphaCoverage": 0.08131277901785715
+    },
+    {
+      "forest": false,
+      "cell": 30,
+      "species": "rosemary",
+      "alphaCoverage": 0.08131277901785715
+    },
+    {
+      "forest": false,
+      "cell": 31,
+      "species": "rosemary",
+      "alphaCoverage": 0.08131277901785715
+    },
+    {
+      "forest": false,
+      "cell": 32,
+      "species": "spiny-saltbush",
+      "alphaCoverage": 0.19551478794642857
+    },
+    {
+      "forest": false,
+      "cell": 33,
+      "species": "spiny-saltbush",
+      "alphaCoverage": 0.19551478794642857
+    },
+    {
+      "forest": false,
+      "cell": 34,
+      "species": "dry-tussock",
+      "alphaCoverage": 0.05353655133928571
+    },
+    {
+      "forest": false,
+      "cell": 35,
+      "species": "dry-tussock",
+      "alphaCoverage": 0.05353655133928571
+    },
+    {
+      "forest": false,
+      "cell": 36,
+      "species": "dry-tussock",
+      "alphaCoverage": 0.05353655133928571
+    },
+    {
+      "forest": false,
+      "cell": 37,
+      "species": "dry-tussock",
+      "alphaCoverage": 0.05353655133928571
+    },
+    {
+      "tuft": 0,
+      "species": "meadow-grass",
+      "alphaCoverage": 0.093388671875
+    },
+    {
+      "tuft": 1,
+      "species": "deer-fern",
+      "alphaCoverage": 0.108564453125
+    },
+    {
+      "tuft": 2,
+      "species": "woodland-grass",
+      "alphaCoverage": 0.112392578125
+    },
+    {
+      "tuft": 3,
+      "species": "bilberry",
+      "alphaCoverage": 0.17453125
+    },
+    {
+      "tuft": 4,
+      "species": "dry-tussock",
+      "alphaCoverage": 0.095888671875
+    },
+    {
+      "tuft": 5,
+      "species": "common-heather",
+      "alphaCoverage": 0.107001953125
+    },
+    {
+      "tuft": 6,
+      "species": "lady-fern",
+      "alphaCoverage": 0.206064453125
+    },
+    {
+      "tuft": 7,
+      "species": "dry-tussock",
+      "alphaCoverage": 0.093916015625
+    },
+    {
+      "tuft": 8,
+      "species": "common-heather",
+      "alphaCoverage": 0.107001953125
+    },
+    {
+      "tuft": 9,
+      "species": "meadow-grass",
+      "alphaCoverage": 0.093505859375
+    },
+    {
+      "tuft": 10,
+      "species": "rosemary",
+      "alphaCoverage": 0.082509765625
+    },
+    {
+      "tuft": 11,
+      "species": "spiny-saltbush",
+      "alphaCoverage": 0.1901953125
+    },
+    {
+      "tuft": 12,
+      "species": "dry-tussock",
+      "alphaCoverage": 0.095888671875
+    },
+    {
+      "tuft": 13,
+      "species": "arctic-heather",
+      "alphaCoverage": 0.09763671875
+    },
+    {
+      "tuft": 14,
+      "species": "woodland-grass",
+      "alphaCoverage": 0.112392578125
+    },
+    {
+      "tuft": 15,
+      "species": "century-plant",
+      "alphaCoverage": 0.211845703125
+    }
+  ]
+}

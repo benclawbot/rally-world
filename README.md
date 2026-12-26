@@ -4,9 +4,19 @@
 
 *Hero illustration is photorealistic concept art; the gameplay and garage images below are actual engine renders.*
 
-**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=81)** · Desktop and mobile
+**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=82)** · Desktop and mobile
 
 Explore a 576 km² open world based on the supplied map's traced road network, or race eight timed WRC-inspired stages from Welsh mud to Swedish snow. Formerly Fir Pass Rally; the original public URL remains valid.
+
+## V82 — ProcThreeTree regional vegetation
+
+Twenty regional plant models are generated from the pinned MIT-licensed [ProcThreeTree](https://github.com/SamG-Coder/ProcThreeTree) tool: detailed branching conifers, birches, oaks, olives, stone pines, ferns, grasses and climate-specific shrubs. Source-derived localized needle sprigs, bark, cutout atlases and compact near/mid/distant levels improve variety and foliage structure. Sparse and dense regional profiles follow the existing world and stage geography. The new art is enabled by default; [legacy vegetation fallback](https://fir-pass-rally.benclawbot.chatgpt.site/?procTrees=0) remains available.
+
+![Actual in-engine Open World and Finland comparisons](docs/vegetation-v82/warm-before-after.jpg)
+
+![Actual in-engine Sardinia and Sweden comparisons](docs/vegetation-v82/seasonal-before-after.jpg)
+
+Native software-rendering comparisons (same cameras): Open World median 56.11 → 52.72 ms and P95 69.83 → 59.17 ms (18 measured frames); Finland median 63.84 → 59.38 ms (6 frames). These are not physical PC FPS measurements. Thin ground cover and canopy transitions still have visible game-rendering limitations. [Implementation, source notices and tests](docs/vegetation-v82/README.md). [World-generation skill](skills/world-generation/SKILL.md).
 
 ## V81 — Optional extreme-weather preview
 
