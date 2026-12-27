@@ -1,0 +1,7 @@
+{
+  "sha": "d217b26197f7e9759c01435af184c3caddd646a1eb93d43668b2cb820f2a291e",
+  "scope": "Synthetic unequal left/right grip and load stress with actual candidate axle solver; separately tested with real road samples in test_chassis.cjs.",
+  "checks": 86400,
+  "maxCapacityFraction": 0.9182145047987844,
+  "violations": 0
+}

@@ -5993,7 +5993,7 @@ const RallyWorld=(()=>{
  function createCourse(){const w=get(),spawn=locationSpawn(),stage={...RallyStage.find("ouninpohja"),id:"open-world",name:"Rally World",surface:"Mixed surfaces",world:true,rain:false,typ:"fin",zones:[],grip:.9};const c={stage,world:w,spawn,pose:{x:spawn.x,y:spawn.z,heading:spawn.heading},length:1e9,road:Array.from({length:121},()=>[0,0,0,0,0,10000]),solid:[],lights:null};if(RallyStormPreviewV81){c.extremePreview=RallyStormPreviewV81.name;c.weatherElapsed=RallyStormPreviewV81.elapsed;}if(rallyResumeV85.checkpoint)c.weatherElapsed=rallyResumeV85.checkpoint.elapsed;c.heightAt=(x,y)=>height(c,x,y);return c;}
  function point(c,d=0,lat=0){const p=c.pose,s=Math.sin(p.heading),co=Math.cos(p.heading);if(c._pointsPose!==p){c._pointsPose=p;c._points=new Map()}const k=d+":"+lat,cached=c._points.get(k);if(cached)return cached;const x=p.x+s*d+co*lat,y=p.y+co*d-s*lat,out=[x,y,height(c,x,y),p.heading,0,10000];if(c._points.size<50)c._points.set(k,out);return out;}
  function blendedSurfaceMaterial(s){const primary=materials[s.surface]||materials.dirt,m={...primary};if(s.surfaceWeights){for(const key of ["rough","texture","density","snow","soft","wet"]){m[key]=0;for(const [name,w] of Object.entries(s.surfaceWeights))m[key]+=(materials[name]||materials.dirt)[key]*w;}}m.grip=s.grip??m.grip;return m;}
- function updateMaterial(car){const c=car.c,p=c.pose,s=c.world.sample(p.x,p.y),m=blendedSurfaceMaterial(s);c.sample=s;c.stage.worldMaterial=RallyWorldWeather.updateMaterial(c,s,m);c.stage.rain=c.weather.rain+c.weather.snow*.25>.018;car.off=(1-(s.roadWeight??(s.onRoad?1:0)))*(.38+.18*(s.surfaceWeights?.water??(s.water?1:0)));return c.stage.worldMaterial;}
+ function updateMaterial(car){const c=car.c,p=c.pose,s=c.world.sample(p.x,p.y),m=blendedSurfaceMaterial(s);c.sample=s;c._wheelCenterPoseV90=p;c.stage.worldMaterial=RallyWorldWeather.updateMaterial(c,s,m);c.stage.rain=c.weather.rain+c.weather.snow*.25>.018;car.off=(1-(s.roadWeight??(s.onRoad?1:0)))*(.38+.18*(s.surfaceWeights?.water??(s.water?1:0)));return c.stage.worldMaterial;}
  function reset(car,initial=true){if(Greenvale.active&&initial)Greenvale.reset();const c=car.c,s=initial?c.spawn:c.world.spawn(c.pose.x,c.pose.y);c.pose={x:s.x,y:s.z,heading:s.heading};car.d=car.lat=car.yaw=0;car.worldDistance=initial?0:car.worldDistance||0;updateMaterial(car);}
  function recover(car,verifiedPose=null){const c=car.c,p=c.pose,road=verifiedPose||RallyDamagePrototype.safeRoadPose(car);if(!road)return false;RegionalTrialsUI.recover();c.pose={x:road.x,y:road.z,heading:road.heading};const keep={t:car.t,clock:car.clock,hits:car.hits,running:car.running,recoveries:car.recoveries+1,worldDistance:car.worldDistance};Object.assign(car,yi(),keep);car.airWorld=null;car.air=0;car.airborne=false;car.airV=0;car.bump=0;updateMaterial(car);return true;}
  // Shallow water remains driveable; drag increases continuously with depth.
@@ -11955,7 +11955,7 @@ const RallyBarriers=(()=>{
  }
  return {prepare,begin,reset,resolve,finishTerrain,propRenderer,dimensions};
 })();
-/* END_WORLD_BARRIER_CONTACTS */function ie(r,e){if(r.world)return RallyWorld.point(r,e);let t=Y(e+50,0,r.road.length-1.001),n=Math.floor(t);return r.road[n].map((i,s)=>ne(i,r.road[n+1][s],t-n))}function yi(){return{t:0,d:0,lat:0,yaw:0,slip:0,vel:0,side:0,steer:0,rackTrim:0,dirtFront:0,dirtRear:0,dirtWake:0,roadWheelAngle:null,rearLock:0,handPressure:0,skid:null,brake:0,frontSpin:0,rearSpin:0,burnSpeed:0,limiting:false,landingCount:0,landingShake:0,bumpV:0,lastGroundY:null,airPitch:0,airPitchV:0,lastLandingTime:0,roll:0,pitch:0,gear:1,shift:0,dir:0,rev:1150,gas:0,hits:0,crash:0,deny:0,clock:0,reverse:0,reverseByBrake:false,launchHold:false,launchBrakeOnly:0,override:0,off:0,heave:0,grade:0,crossfall:0,rough:0,cooldown:0,recoveries:0,rested:0}}function rs(r){let e=new Map;for(let[t,n,i=.16]of r.solid||[]){let[s,a,o,l]=ie(r,t),c={x:s+Ne(l)*n,y:a-Ae(l)*n,r:i},h=Math.floor(t/6);for(let u=h-1;u<=h+1;u++)e.has(u)||e.set(u,[]),e.get(u).push(c)}return e}function as(r,e=!1){if(this.shift>0||this.done||!r)return!1;let t=this.gear+Math.sign(r);return t||(t+=Math.sign(r)),t>=rallyDrive().gears.length||t<-1||(t===-1||this.gear===-1)&&_e(this.vel)>.58||rallyRawRPM(this.vel,t)>8900*rallyDrive().scale?(this.deny=.35,!1):((t===-1||this.gear===-1)&&(this.vel=0),this.gear=t,this.shift=.164,this.dir=r,this.deny=0,this.override=e?1.6:0,this.reverse=0,this.reverseByBrake=false,this.launchHold=false,this.launchBrakeOnly=0,!0)}function os(){if(this.demo||this.done)return!1;this.airWorld=null;this.airV=0;this.air=0;this.bump=0;this.airborne=false;this.airTrim=0;this.lastLanding=0;let{t:r,d:e,clock:t,hits:n,running:i,recoveries:s}=this;return Object.assign(this,yi(),{t:r,d:e,clock:t,hits:n,running:i,recoveries:s+1}),!0}function al(r,e){e>1.5&&r.cooldown<=0&&(r.hits++,r.cooldown=.26,r.crash=Y(.068*e,.18,1))}function ol(r,e,t){if(r.c.world)return RallyWorld.contact(r,e);if(r.c.roadside)return RallyBarriers.resolve(r,e,t);let[n,i,s,a,o,l]=t,c=r.cells.get(Math.floor(r.d/6))||[],h=Ae(a),u=Ne(a),f=Ae(r.yaw),d=Ne(r.yaw),p=f*r.vel+d*r.side,g=d*r.vel-f*r.side,m=r.d;function _(b,S,M,I){let w=I*(d*b-f*S),D=p*b+g*S+r.slip*w;if(r.lat+=M*b,r.d+=M*S,D>=0)return;al(r,-D);let U=-D*1.07/(1+w*w*.47);p+=U*b,g+=U*S,r.slip=Y(r.slip+U*w*.47,-2.6,2.6)}if(_e(r.lat)>l-.85)for(let b of c){let S=b.x-n,M=b.y-i,I=r.lat-(u*S-h*M),w=r.d-m-(h*S+u*M);if(_e(I)>3.1||_e(w)>3.1)continue;let D=Y(-(I*f+w*d),-1.152,1.194);I+=D*f,w+=D*d;let U=ss(I,w);U<.835+b.r&&_(I/ge(1e-5,U),w/ge(1e-5,U),.835+b.r-U,D)}let y=l+10.65;_e(r.lat)>y&&_(-vi(r.lat),0,_e(r.lat)-y,0),r.d<-24&&_(0,1,-24-r.d,0),r.vel=f*p+d*g,r.side=d*p-f*g}function ll(r,e,t){let n=vi(e),i=ge(0,_e(e)-t);return-.114*kt(i*2,1)+kt(1,i/3)*(.24*Ae(r*.23+2*n+e*.31)+.2*Ae(1.3*e+r*.58)+.09*Ne(r*1.2+e*4))+i*(.119+.142*Ae(r*.04+n*1.4)+.09*Ne(r*.078)+.064*Ae(e*.7))}function yn(r,e,t){if(r.c.world)return RallyWorld.point(r.c,r.d+e,r.lat+t)[2];let n=r.d+e,i=r.lat+t,[s,a,o,l,c,h]=ie(r.c,n);if(r.c.heightAt&&Math.abs(r.lat)>h-1.25){
+/* END_WORLD_BARRIER_CONTACTS */function ie(r,e){if(r.world)return RallyWorld.point(r,e);let t=Y(e+50,0,r.road.length-1.001),n=Math.floor(t);return r.road[n].map((i,s)=>ne(i,r.road[n+1][s],t-n))}function yi(){return{_wheelMaterialV90:null,t:0,d:0,lat:0,yaw:0,slip:0,vel:0,side:0,steer:0,rackTrim:0,dirtFront:0,dirtRear:0,dirtWake:0,roadWheelAngle:null,rearLock:0,handPressure:0,skid:null,brake:0,frontSpin:0,rearSpin:0,burnSpeed:0,limiting:false,landingCount:0,landingShake:0,bumpV:0,lastGroundY:null,airPitch:0,airPitchV:0,lastLandingTime:0,roll:0,pitch:0,gear:1,shift:0,dir:0,rev:1150,gas:0,hits:0,crash:0,deny:0,clock:0,reverse:0,reverseByBrake:false,launchHold:false,launchBrakeOnly:0,override:0,off:0,heave:0,grade:0,crossfall:0,rough:0,cooldown:0,recoveries:0,rested:0}}function rs(r){let e=new Map;for(let[t,n,i=.16]of r.solid||[]){let[s,a,o,l]=ie(r,t),c={x:s+Ne(l)*n,y:a-Ae(l)*n,r:i},h=Math.floor(t/6);for(let u=h-1;u<=h+1;u++)e.has(u)||e.set(u,[]),e.get(u).push(c)}return e}function as(r,e=!1){if(this.shift>0||this.done||!r)return!1;let t=this.gear+Math.sign(r);return t||(t+=Math.sign(r)),t>=rallyDrive().gears.length||t<-1||(t===-1||this.gear===-1)&&_e(this.vel)>.58||rallyRawRPM(this.vel,t)>8900*rallyDrive().scale?(this.deny=.35,!1):((t===-1||this.gear===-1)&&(this.vel=0),this.gear=t,this.shift=.164,this.dir=r,this.deny=0,this.override=e?1.6:0,this.reverse=0,this.reverseByBrake=false,this.launchHold=false,this.launchBrakeOnly=0,!0)}function os(){if(this.demo||this.done)return!1;this.airWorld=null;this.airV=0;this.air=0;this.bump=0;this.airborne=false;this.airTrim=0;this.lastLanding=0;let{t:r,d:e,clock:t,hits:n,running:i,recoveries:s}=this;return Object.assign(this,yi(),{t:r,d:e,clock:t,hits:n,running:i,recoveries:s+1}),!0}function al(r,e){e>1.5&&r.cooldown<=0&&(r.hits++,r.cooldown=.26,r.crash=Y(.068*e,.18,1))}function ol(r,e,t){if(r.c.world)return RallyWorld.contact(r,e);if(r.c.roadside)return RallyBarriers.resolve(r,e,t);let[n,i,s,a,o,l]=t,c=r.cells.get(Math.floor(r.d/6))||[],h=Ae(a),u=Ne(a),f=Ae(r.yaw),d=Ne(r.yaw),p=f*r.vel+d*r.side,g=d*r.vel-f*r.side,m=r.d;function _(b,S,M,I){let w=I*(d*b-f*S),D=p*b+g*S+r.slip*w;if(r.lat+=M*b,r.d+=M*S,D>=0)return;al(r,-D);let U=-D*1.07/(1+w*w*.47);p+=U*b,g+=U*S,r.slip=Y(r.slip+U*w*.47,-2.6,2.6)}if(_e(r.lat)>l-.85)for(let b of c){let S=b.x-n,M=b.y-i,I=r.lat-(u*S-h*M),w=r.d-m-(h*S+u*M);if(_e(I)>3.1||_e(w)>3.1)continue;let D=Y(-(I*f+w*d),-1.152,1.194);I+=D*f,w+=D*d;let U=ss(I,w);U<.835+b.r&&_(I/ge(1e-5,U),w/ge(1e-5,U),.835+b.r-U,D)}let y=l+10.65;_e(r.lat)>y&&_(-vi(r.lat),0,_e(r.lat)-y,0),r.d<-24&&_(0,1,-24-r.d,0),r.vel=f*p+d*g,r.side=d*p-f*g}function ll(r,e,t){let n=vi(e),i=ge(0,_e(e)-t);return-.114*kt(i*2,1)+kt(1,i/3)*(.24*Ae(r*.23+2*n+e*.31)+.2*Ae(1.3*e+r*.58)+.09*Ne(r*1.2+e*4))+i*(.119+.142*Ae(r*.04+n*1.4)+.09*Ne(r*.078)+.064*Ae(e*.7))}function yn(r,e,t){if(r.c.world)return RallyWorld.point(r.c,r.d+e,r.lat+t)[2];let n=r.d+e,i=r.lat+t,[s,a,o,l,c,h]=ie(r.c,n);if(r.c.heightAt&&Math.abs(r.lat)>h-1.25){
  const [x,y,,angle]=ie(r.c,r.d);
  const z=r.c.heightAt(x+Math.cos(angle)*i+Math.sin(angle)*e,y-Math.sin(angle)*i+Math.cos(angle)*e);
  if(z!=null)return z;
@@ -11972,9 +11972,143 @@ function rallyHandlingLevel(x){return typeof x==="number"&&Number.isFinite(x)?Y(
 function rallySteeringDemand(input,level){
  return input===0||level===0?input:Math.sign(input)*Math.pow(Math.abs(input),Math.exp(-.265*level));
 }
+/* RALLY_CHASSIS_V90 */
+const RallyChassisV90=(()=>{
+ // Wheelbase and half track from the retained model anchors. Load distribution
+ // is a documented gameplay calibration, not measured homologation of a
+ // tuned/fictional car. Existing gearbox, tyre radius, shape and wheel meshes
+ // stay untouched. Front load on the works car matches the accepted tune.
+ const cfg={
+  works:[.54,.38,.65],a3:[.57,.40,.65],gr:[.535,.38,.65],i20:[.53,.37,.65],
+  bmw:[.52,.44,.62],ferrari:[.41,.36,.58]
+ };
+ const sat=v=>Math.max(0,Math.min(1,v));
+ const smooth=v=>{v=sat(v);return v*v*(3-2*v)};
+ const profiles={};
+ function profile(spec=RallyStage.sedan){
+  const id=spec.id,old=profiles[id];if(old)return old;
+  const [front,cg,bias]=cfg[id]||cfg.works,wb=(spec.half||1.275)*2,track=spec.track||.785;
+  return profiles[id]=Object.freeze({id,wb,track,front,cg,bias,af:wb*(1-front),ar:wb*front,iz:1.98*(spec.inertia||1)*(wb/2.55)**2});
+ }
+ // WRC stage geometry has an authored longitudinal zone and one metre
+ // surface ribbon. Project the four actual model hub footprints first.
+ // The small continuous shoulder transition only acts where a tyre crosses
+ // the drawn road edge, instead of treating the whole body as off-road.
+ function stagePatch(c,d,lat,stageMat){
+  const stage=c.stage,type=stage?.typ||"fir";
+  const a=ie(c,d),m=RallyStage.surface(stage,d);
+  const road=smooth((a[5]+.40-Math.abs(lat))/.65);
+  const shoulder={fin:.65,por:.64,sar:.65,swe:.44,ger:.65,alp:.54,wal:.55,fir:.65}[type]||.65;
+  const paved=type==="ger"||type==="alp"||type==="fir"?1:type==="por"?sat((m.grip-.73)/.22):0;
+  return [m.grip*road+shoulder*(1-road),paved*road,road];
+ }
+ const maxHalfWidth=new WeakMap();
+ function worldPatch(c,x,z){
+  const w=c.world,j=w.junctionAt(x,z,.75),center=c._wheelCenterPoseV90===c.pose?c.sample:null;
+  const separation=Math.hypot(x-c.pose.x,z-c.pose.y);
+  let widest=maxHalfWidth.get(w);
+  if(widest===undefined){widest=0;for(const edge of w.edges)widest=Math.max(widest,edge.width*.5);maxHalfWidth.set(w,widest);}
+  // Triangle inequality: no edge can intersect this patch if even the
+  // closest centreline is farther than the widest ribbon plus our offset.
+  // Limit reuse to actual model-sized footprints relative to center sample.
+  const far=!!center&&separation<2.1&&(center.road?.distance??65)>widest+.75+separation;
+  const r=far?null:w.nearestRoad(x,z,65);
+  if(!j&&(!r||r.distance>=r.width*.5+.75)){
+   // Exact V85 off-road material blend: there is no apron/road weight.
+   // Only the canonical biome weights and optional water matter; skip the
+   // redundant biomeAt/nearest-road work and reuse a proven shoreline side.
+   const shore=center?.shoreDistance,water=Number.isFinite(shore)&&Math.abs(shore)>separation+.10&&separation<2.1?shore<0:w.lakeAt(x,z).water;
+   if(water)return [w.surfaceInfo.water.grip,0,0];
+   const q=w.biomeMix(x,z),g=w.surfaceInfo;
+   const snow=q.snow>1e-9?q.snow:0,grass=q.alpine+q.meadow>1e-9?q.alpine+q.meadow:0,
+    dirt=q.forest>1e-9?q.forest:0,sand=q.desert>1e-9?q.desert:0,gravel=q.canyon>1e-9?q.canyon:0;
+   const sum=snow+grass+dirt+sand+gravel||1;
+   return [(snow*g.snow.grip+grass*g.grass.grip+dirt*g.dirt.grip+sand*g.sand.grip+gravel*g.gravel.grip)/sum,0,0];
+  }
+  // In full-weight road interior outside an apron, surfaceBlend is exactly
+  // roadTransition. At edges/junctions call canonical surfaceBlend with the
+  // same resolved nearest road and apron.
+  const b=r&&r.distance<=r.width*.5-.75&&!j?w.roadTransition(r.edge,r.distanceAlong):w.surfaceBlend(x,z,r,j||null);
+  return [b.grip,(b.weights?.tarmac||0)+(b.weights?.wet||0),b.roadWeight??0];
+ }
+ function localPavement(c,stageMat){
+  if(c.world)return c.sample?.surfaceWeights?.tarmac??(stageMat?.typ==="ger"||stageMat?.typ==="fir"?1:0);
+  const type=c.stage?.typ;
+  if(c.stage?.world){const kind=stageMat?.typ;return kind==="ger"||kind==="fir"?1:kind==="swe"||kind==="fin"||kind==="sar"||kind==="por"?0:sat(((stageMat?.grip??1)-.75)/.18)}
+  return !type||type==="fir"||type==="ger"||type==="alp"?1:type==="por"?sat(((stageMat?.grip??.73)-.73)/.22):0;
+ }
+ function sample(car,road,stageMat){
+  const c=car.c,p=profile(),mat=stageMat||RallyStage.surface(c.stage,car.d),base=mat.grip??1;
+  let cache=car._wheelMaterialV90;
+  if(!cache||cache.profile!==p||cache.course!==c||car.t<cache.lastT){
+   cache=car._wheelMaterialV90={profile:p,course:c,raw:new Float64Array(4),grip:new Float64Array(4),paved:new Float64Array(4),roadWeight:new Float64Array(4),x:new Float64Array(4),z:new Float64Array(4),valid:false,lastT:-Infinity,refreshes:0};
+  }
+  cache.lastT=car.t;
+  // Synthetic solver fixtures have a uniform material and no WorldGeography.
+  // Keep the historical chassis tests useful without querying false geometry.
+  const uniform=c.stage?.world&&!c.world;
+  const heading=road[3]+car.yaw,cs=Math.cos(heading),sn=Math.sin(heading),
+   ox=road[0]+Math.cos(road[3])*car.lat,oz=road[1]-Math.sin(road[3])*car.lat;
+  const movement=Math.hypot(ox-(cache.ox??Infinity),oz-(cache.oz??Infinity));
+  const rotation=Math.abs(Math.atan2(Math.sin(heading-(cache.heading??heading)),Math.cos(heading-(cache.heading??heading))));
+  const changed=uniform&&base!==cache.base;
+  // Sample at close intervals around mixed surfaces. A fully homogeneous
+  // road interior has a conservative footprint/shoulder buffer; off-road
+  // climate is a continuous kilometre-scale field except at shoreline and
+  // road transitions. In these certified interiors only, refresh at 55cm.
+  // Current center sample is from the exact per-tick world pose. Never use
+  // this shortcut for detached diagnostics, a mixed footprint or an apron.
+  const center=c.sample,validCenter=c.world&&center&&c._wheelCenterPoseV90===c.pose&&Math.hypot(c.pose.x-ox,c.pose.y-oz)<.02;
+  let coarse=false;
+  if(validCenter&&cache.valid){
+   const rr=center.road,buffer=Math.hypot(p.wb*.5,p.track)+.75+.65;
+   const edgeMargin=rr?rr.width*.5-rr.distance:-Infinity;
+   const homogeneous=cache.raw.every(g=>Math.abs(g-center.grip)<1e-7)&&cache.roadWeight.every(v=>v>.999999);
+   coarse=!center.junction&&center.roadWeight>.999999&&homogeneous&&edgeMargin>buffer;
+   if(!coarse&&center.roadWeight<1e-8&&cache.roadWeight.every(v=>v<1e-8)){
+    const awayFromRoad=!rr||-edgeMargin>buffer+2;
+    coarse=awayFromRoad&&!center.water&&center.shoreDistance>buffer+2;
+   }
+  }
+  // Weather is applied every physics tick independent of geometry queries.
+  if(!cache.valid||movement>(coarse?.55:.16)||rotation>(coarse?.060:.025)||changed){
+   cache.valid=true;cache.ox=ox;cache.oz=oz;cache.heading=heading;cache.base=base;cache.refreshes++;
+   const sinY=Math.sin(car.yaw),cosY=Math.cos(car.yaw);
+   for(let i=0;i<4;i++){
+    const along=(i<2?p.wb*.5:-p.wb*.5),side=(i%2?p.track:-p.track);
+    const x=ox+sn*along+cs*side,z=oz+cs*along-sn*side;
+    cache.x[i]=x;cache.z[i]=z;
+    let raw;
+    if(uniform)raw=[base,localPavement(c,mat),1];
+    else if(c.world)raw=worldPatch(c,x,z);
+    else{
+     // One local tangent correction resolves the footprint to the original
+     // packed road's curved coordinate system rather than a straight guess.
+     let d=car.d+along*cosY-side*sinY;
+     const a=ie(c,d);d+=Math.sin(a[3])*(x-a[0])+Math.cos(a[3])*(z-a[1]);
+     const b=ie(c,d),lat=(x-b[0])*Math.cos(b[3])-(z-b[1])*Math.sin(b[3]);
+     raw=stagePatch(c,d,lat,mat);
+    }
+    cache.raw[i]=raw[0];cache.paved[i]=raw[1];cache.roadWeight[i]=raw[2];
+   }
+  }
+  const weather=c.world&&c.sample?.grip>0?base/c.sample.grip:1;
+  let sum=0,pave=0;
+  for(let i=0;i<4;i++){const value=Math.max(.02,cache.raw[i]*weather);cache.grip[i]=value;sum+=value;pave+=cache.paved[i]}
+  cache.average=sum*.25;cache.pavement=pave*.25;
+  const f=cache.grip[0]+cache.grip[1],r=cache.grip[2]+cache.grip[3];
+  cache.frontRatio=2*f/sum;cache.rearRatio=2*r/sum;
+  cache.frontSplit=(cache.grip[0]-cache.grip[1])/f;cache.rearSplit=(cache.grip[2]-cache.grip[3])/r;
+  return cache;
+ }
+ return {profile,sample,localPavement};
+})();
+
+
 function rallySkidStep(car,dt,S,cmd){
  const {steer,drive,pedal,pressure,grip,rough,grade,resist,assist=true,balance=0,powerTurn=0}=cmd;const damage=cmd.damage||RallyDamagePrototype.mechanical(car);
- const state=car.skid,af=1.17,ar=1.38,wb=af+ar,iz=1.98*RallyStage.sedan.inertia;
+ const state=car.skid,chassis=RallyChassisV90.profile(),{af,ar,wb,iz,track}=chassis,wheels=cmd.wheels;
+ const pavement=wheels?.pavement??RallyChassisV90.localPavement(car.c,RallyStage.surface(car.c.stage,car.d));
  // Ordinary lift/trail braking uses a rear-stable tyre setup. Retain the
  // locked-rear force response while a real handbrake slide is caught.
  const roadBalance=(1-(state.drift||0))*Y((Math.abs(S)-12)/10,0,1);
@@ -12001,13 +12135,13 @@ function rallySkidStep(car,dt,S,cmd){
   const bite=1-Y((Math.abs(Math.atan2(v,Math.max(2,u)))-.013)/.05,0,1);
   // Longitudinal weight transfer from actual acceleration and ride height;
   // lower tarmac suspension gives a slightly smaller moment arm.
-  const tarmac=car.c.stage?.typ==="ger"||car.c.stage?.typ==="alp"&&grip>.72||car.c.stage?.typ==="por"&&grip>.88;
-  const cgHeight=tarmac?.35:.38;
+  const cgHeight=chassis.cg-.03*pavement;
   const frontShare=Y(ar/wb-cgHeight/wb*state.accel/9.81,.32,.79);
   // Tune front/rear lateral reserve and cornering stiffness only as the
   // tyres work sideways. A straight stop retains the original capacities.
   const axleTune=balance*Y((Math.abs(steer)*Math.abs(u)+Math.abs(v)+1.2*Math.abs(rate))/2.6,0,1);
   let cf=9.81*(.945+(-.021+.111*bite)*roadBalance+.045*pressure)*(1-.095*trailLoad-.16*leverLoad)*mu*frontShare*(1+.13*axleTune),cr=9.81*(1.08+.23*roadBalance*(1-powerTurn-.15*turnBrake)-.05*powerTurn)*mu*(1-frontShare)*(1-.13*axleTune);
+  cf*=wheels?.frontRatio??1;cr*=wheels?.rearRatio??1;
   if(damage.affected){cf*=damage.frontGrip;cr*=damage.rearGrip;}
   const stiffnessF=(9.2+2.7*bite*roadBalance)*(1+.16*axleTune);
   const frontV=v+af*rate,rearV=v-ar*rate;
@@ -12030,8 +12164,9 @@ function rallySkidStep(car,dt,S,cmd){
   const alpha=Math.atan2(sideF,Math.max(2.3,Math.abs(longF)));
   const corner=Math.tanh(stiffnessF*alpha);
   const stability=Y((Math.abs(u)-12)/16,0,1)*Y(pedal*1.5,0,1)*(1-pressure);
-  const setupBias=car.c.stage?.typ==="alp"||car.c.stage?.typ==="ger"?.67:.65;
-  const frontBias=assist?Y(.62+.10*Y((frontShare-.54)/.23,0,1),.62,.72):setupBias;
+  const setupBias=chassis.bias+.02*pavement;
+  const assistBias=.62+.18*(chassis.front-.54);
+  const frontBias=assist?Y(assistBias+.10*Y((frontShare-.54)/.23,0,1),.55,.76):setupBias;
   // V44: a full digital foot-brake press previously locked the front
   // tyres for most of a stop even with Brake assist enabled. Keep the
   // unassisted and hydraulic lever mechanics, but use progressive
@@ -12116,7 +12251,26 @@ function rallySkidStep(car,dt,S,cmd){
   }else if(!assist)state.catch=0;
   const ax=axleFX+fxR-(resistance+catchBrake)*u/groundSpeed-grade;
   const ay=axleFY+fyR-(resistance+catchBrake)*v/groundSpeed;
-  const nextRate=rate+h*((af*axleFY-ar*fyR)/iz-arrest);
+  // Per-contact force is the axle slip response times its local friction
+  // budget. The two shares sum exactly to the original axle force. Use the
+  // longitudinal body components at +/- the actual half-track to generate
+  // the signed moment; braking pulls toward the higher grip side.
+  const splitF=wheels?.frontSplit??0,splitR=wheels?.rearSplit??0;
+  const frontLeft=fxF*(1+splitF)*.5,frontRight=fxF-frontLeft;
+  const rearLeft=fxR*(1+splitR)*.5,rearRight=fxR-rearLeft;
+  const frontYLeft=fyF*(1+splitF)*.5,frontYRight=fyF-frontYLeft;
+  const rearYLeft=fyR*(1+splitR)*.5,rearYRight=fyR-rearYLeft;
+  // Transform the rotated front tyre vectors into chassis coordinates
+  // before calculating the half-track moment. The lateral axle moment
+  // already exists as af*axleFY; this adds only the transverse lever arm.
+  const splitMoment=track*((frontLeft-frontRight)*cw-(frontYLeft-frontYRight)*sw+rearLeft-rearRight);
+  const nextRate=rate+h*((af*axleFY-ar*fyR+splitMoment)/iz-arrest);
+  state.staticFrontV90=chassis.front;state.wheelbaseV90=wb;state.splitMomentV90=splitMoment;state.pavementV90=pavement;state.configuredBrakeBiasV90=setupBias;state.cgHeightV90=cgHeight;
+  const fx=state.wheelForcesV90||(state.wheelForcesV90=new Float64Array(4)),fy=state.wheelLateralV90||(state.wheelLateralV90=new Float64Array(4)),loads=state.wheelLoadsV90||(state.wheelLoadsV90=new Float64Array(4)),caps=state.wheelCapsV90||(state.wheelCapsV90=new Float64Array(4));
+  fx[0]=frontLeft;fx[1]=frontRight;fx[2]=rearLeft;fx[3]=rearRight;
+  fy[0]=frontYLeft;fy[1]=frontYRight;fy[2]=rearYLeft;fy[3]=rearYRight;
+  loads[0]=loads[1]=.5*frontShare;loads[2]=loads[3]=.5*(1-frontShare);
+  caps[0]=cf*(1+splitF)*.5;caps[1]=cf-caps[0];caps[2]=cr*(1+splitR)*.5;caps[3]=cr-caps[2];
   const angle=h*(rate+nextRate)*.5,co=Math.cos(angle),si=Math.sin(angle);
   // Integrate forces, then express the SAME inertial velocity in the rotated
   // frame. Rotating lateral but not forward momentum manufactured speed in V21.
@@ -12138,6 +12292,8 @@ function ls(r,e){
  // remaps only an unavailable gear; it never zeros, clamps or snaps chassis speed.
  if(this.gear>top){this.gear=top;this.shift=0;this.dir=0;this.override=0;}
  let{gas:t=0,brake:n=0,turn:i=0,slide:s=0,auto:a=!0,back:o=0,brakeAssist:assist=true}=e;t=Y(t,0,1),n=Y(n,0,1),i=Y(i,-1,1),s=Y(s,0,1),this.cooldown=ge(0,this.cooldown-r),this.override=ge(0,this.override-r);let stageTyre=this.c.stage?RallyStage.surface(this.c.stage,this.d):null,grip=(stageTyre?.grip??1)*RallyStage.sedan.adhesion,contact=this.airborne?0:1;let l=ie(this.c,this.d),c=_e(this.vel);
+ const chassisV90=RallyChassisV90.profile(),wheelsV90=r>0&&!this.airborne?RallyChassisV90.sample(this,l,stageTyre):null;
+ if(wheelsV90)grip=wheelsV90.average*RallyStage.sedan.adhesion;
  // Sensitivity changes input shape and approach speed, not the tyre setup.
  // Keep full low-speed steering lock and explicit neutral at every setting.
  const sensitivity=rallyHandlingLevel(e.steeringSensitivity),balance=.5*rallyHandlingLevel(e.handlingBalance);
@@ -12277,7 +12433,7 @@ let d=this.gear<0;
     prev*yt(-r*(this.rearLock>.30?1.5:5)));
   this.skid.drift=drift;
  }
- const road=1-drift,I=.465*RallyStage.sedan.steering/(1+c*c*.0047);
+ const road=1-drift,I=Math.atan(Math.tan(.465*RallyStage.sedan.steering/(1+c*c*.0047))*chassisV90.wb/2.45);
  const input=i;
  // Soften a sudden full-key/stick jab without taking away sustained steer.
  const jab=Y((Math.abs(input-this.steer/1.43)-.42)/.46,0,1);
@@ -12306,7 +12462,7 @@ let d=this.gear<0;
   // light mechanical self-centering response with the same physical limits.
   if(this.skid.entrySpeed>0 && pressure<.55){
    const neutral=1-Y(Math.abs(input)/.42,0,1);
-   const motion=Math.atan2(this.side+1.17*this.slip,Math.max(3.8,c));
+   const motion=Math.atan2(this.side+chassisV90.af*this.slip,Math.max(3.8,c));
    const gain=(assist?.82:.42)*Y((this.skid.entrySpeed-11.5)/4.5,0,1)*neutral*(1-Y(pressure/.55,0,1))*Y((c-3)/5,0,1);
    target=ne(target,Y(motion,-.36,.36),gain*Y((angle-.012)/.13,0,1));
   }
@@ -12320,7 +12476,7 @@ let d=this.gear<0;
   this.skid.powerTurn=ne(this.skid.powerTurn||0,targetPower,1-yt(-r*(targetPower>(this.skid.powerTurn||0)?9:18)));
   const powerTurn=this.skid.powerTurn*(1-Y(n/.06,0,1))*(1-Y(pressure/.025,0,1));
   const beforeSlipV85=this.slip,beforeSideV85=this.side;
-  yawStep=rallySkidStep(this,r,S,{steer:w,drive:p,pedal:n,pressure,grip,rough:h,grade,resist:resistance,assist,balance,powerTurn,damage});
+  yawStep=rallySkidStep(this,r,S,{steer:w,drive:p,pedal:n,pressure,grip,rough:h,grade,resist:resistance,assist,balance,powerTurn,damage,wheels:wheelsV90});
   // Match the rolling-contact endpoint continuously to the service-brake
   // solver. Never blend a hydraulic lever, wheelspin or an existing loss of grip.
   if(this.skid.serviceOnlyV85&&n<.22&&pressure<.015){
@@ -12328,14 +12484,14 @@ let d=this.gear<0;
    const setup=balance*Y((c-2)/12,0,1),loss=resistance+n*13.8*grip*contact*rallyBrakeLongGrip(this.c,n)*(damage.affected?.65*damage.frontGrip+.35*damage.rearGrip:1);
    const candidate=S+r*(p-grade),v=vi(candidate)*ge(0,_e(candidate)-r*loss);
    const cap=(15.8-h*7)*grip/ge(2,c)*(1+.10*setup)*(damage.affected?Math.min(damage.frontGrip,damage.rearGrip):1);
-   const rate=ne(beforeSlipV85,Y(v*Math.tan(w)/2.45/(1-.20*setup),-cap,cap),1-yt(-(9-h*2.6)*r*(.50+.50*grip)*contact));
+   const rate=ne(beforeSlipV85,Y(v*Math.tan(w)/chassisV90.wb/(1-.20*setup),-cap,cap),1-yt(-(9-h*2.6)*r*(.50+.50*grip)*contact));
    const side=ne(beforeSideV85,-(.019+.12*(1-grip)+.072*h)*rate*v*(1+.42*setup)*(damage.affected?1+.55*(1-damage.rearGrip):1),1-yt(-r*(12.5-6.3*h)*grip));
    this.vel=ne(v,this.vel,weight);this.side=ne(side,this.side,weight);this.slip=ne(rate,this.slip,weight);yawStep=ne(rate*r,yawStep,weight);
   }
   this.pitch=ne(this.pitch,Y(-this.skid.accel*.0028,-.025,.053),1-yt(-6*r));
   const speed=Math.hypot(this.vel,this.side),beta=Math.abs(Math.atan2(this.side,Math.max(.01,this.vel)));
   const setup=balance*Y((c-2)/12,0,1),steadyLimit=15.8*grip/ge(2,c)*(1+.10*setup)*(damage.affected?Math.min(damage.frontGrip,damage.rearGrip):1);
-  const ordinaryRate=Y(this.vel*Math.tan(w)/2.45/(1-.20*setup),-steadyLimit,steadyLimit);
+  const ordinaryRate=Y(this.vel*Math.tan(w)/chassisV90.wb/(1-.20*setup),-steadyLimit,steadyLimit);
   const wheelRolling=Math.abs(this.skid.frontWheel-this.skid.frontContact)<Math.max(.65,c*.10)&&Math.abs(this.skid.wheel-this.vel)<Math.max(.65,c*.10);
   if(n<.03 && pressure<.01 && wheelRolling && beta<.071 && Math.abs(this.slip-ordinaryRate)<.26)this.skid.settle+=r;
   else this.skid.settle=0;
@@ -12360,7 +12516,7 @@ let d=this.gear<0;
   // branch above resolves individual axle forces. Both honor the same
   // understeer gradient without inventing lateral velocity at zero steer.
   const setup=balance*Y((c-2)/12,0,1);
-  const D=this.vel*Math.tan(w)/2.45/(1-.20*setup),U=(15.8-h*7)*grip/ge(2,c)*(1+.10*setup)*(damage.affected?Math.min(damage.frontGrip,damage.rearGrip):1);
+  const D=this.vel*Math.tan(w)/chassisV90.wb/(1-.20*setup),U=(15.8-h*7)*grip/ge(2,c)*(1+.10*setup)*(damage.affected?Math.min(damage.frontGrip,damage.rearGrip):1);
   this.slip=ne(this.slip,Y(D,-U,U),1-yt(-(9-h*2.6)*r*(.50+.50*grip)*contact));
   this.side=ne(this.side,-(.019+.12*(1-grip)+.072*h)*this.slip*this.vel*(1+.42*setup)*(damage.affected?1+.55*(1-damage.rearGrip):1),1-yt(-r*(12.5-6.3*h)*grip));
   this.rearLock=s>.98&&c<.1?1:0;

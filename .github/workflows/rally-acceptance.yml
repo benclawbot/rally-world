@@ -72,3 +72,7 @@ jobs:
           node tools/audit-v89/performance/tests/render-policy.cjs dist/rally-c1fa9c1d812f1c79.js dist/rally.js
           node tools/performance/pool-lifecycle.cjs dist/rally.js
           node tools/performance/queue-regression.cjs dist/rally.js
+      - name: Verify V90 local four-wheel surface grip and mixed-grip tyre capacity
+        run: |
+          node tools/audit-v90/chassis/test_chassis.cjs dist/rally.js dist/rally-aa18c3600ce2e579.js dist/assets
+          node tools/audit-v90/chassis/test_split_caps.cjs dist/rally.js

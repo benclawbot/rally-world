@@ -4,9 +4,17 @@
 
 *Hero illustration is photorealistic concept art; the gameplay and garage images below are actual engine renders.*
 
-**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=89)** · Desktop and mobile
+**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=90)** · Desktop and mobile
 
 Explore a 576 km² open world based on the supplied map's traced road network, or race eight timed WRC-inspired stages from Welsh mud to Swedish snow. Formerly Fir Pass Rally; the original public URL remains valid.
+
+## V90 — Four-wheel surface traction and chassis calibration
+
+- Material contact sampled at all four actual tyre positions, allowing mixed grip when one side crosses tarmac, gravel, snow or ice. Braking and cornering forces follow local grip and tyre capacities.
+- Per-car wheelbase, track, mass distribution and inertia; smoothly weighted pavement influence instead of an Open World default-stage bias. Preserved approved gear ratios, speed envelopes and car models.
+- Verified 2,240 actual material samples, mirrored split-braking behavior, 86,400 synthetic combined-force checks, six-car profiles, all eight WRC stages and regional trial lifecycle.
+
+[Chassis source and exact rebased test evidence](docs/audit-v90/README.md).
 
 ## V89 — World Atlas and PC benchmark
 

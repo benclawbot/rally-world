@@ -1,0 +1,280 @@
+{
+  "hash": "10b2e54f8103337cad67c06ce81edece78cb4adfac263c199f26458de7beb9d6",
+  "records": [
+    {
+      "id": "works",
+      "time": 80,
+      "recover": 0,
+      "mode": "surface",
+      "dnf": false,
+      "slow": false,
+      "start": "works",
+      "result": "Personal best · Impreza 22B / clean (no recovery)   /   2 barrier contacts   /   Flying finish 99 km/h   /   Press Enter or A to drive again"
+    },
+    {
+      "id": "works",
+      "time": 60,
+      "recover": 2,
+      "mode": "surface",
+      "dnf": false,
+      "slow": false,
+      "start": "works",
+      "result": "Personal best · Impreza 22B / recovered · 2 recoveries   /   2 barrier contacts   /   Flying finish 99 km/h   /   Press Enter or A to drive again"
+    },
+    {
+      "id": "a3",
+      "time": 81,
+      "recover": 0,
+      "mode": "surface",
+      "dnf": false,
+      "slow": false,
+      "start": "a3",
+      "result": "Personal best · Audi A3 / clean (no recovery)   /   2 barrier contacts   /   Flying finish 99 km/h   /   Press Enter or A to drive again"
+    },
+    {
+      "id": "a3",
+      "time": 61,
+      "recover": 2,
+      "mode": "surface",
+      "dnf": false,
+      "slow": false,
+      "start": "a3",
+      "result": "Personal best · Audi A3 / recovered · 2 recoveries   /   2 barrier contacts   /   Flying finish 99 km/h   /   Press Enter or A to drive again"
+    },
+    {
+      "id": "gr",
+      "time": 82,
+      "recover": 0,
+      "mode": "surface",
+      "dnf": false,
+      "slow": false,
+      "start": "gr",
+      "result": "Personal best · GR Yaris / clean (no recovery)   /   2 barrier contacts   /   Flying finish 99 km/h   /   Press Enter or A to drive again"
+    },
+    {
+      "id": "gr",
+      "time": 62,
+      "recover": 2,
+      "mode": "surface",
+      "dnf": false,
+      "slow": false,
+      "start": "gr",
+      "result": "Personal best · GR Yaris / recovered · 2 recoveries   /   2 barrier contacts   /   Flying finish 99 km/h   /   Press Enter or A to drive again"
+    },
+    {
+      "id": "i20",
+      "time": 83,
+      "recover": 0,
+      "mode": "surface",
+      "dnf": false,
+      "slow": false,
+      "start": "i20",
+      "result": "Personal best · Hyundai i20 / clean (no recovery)   /   2 barrier contacts   /   Flying finish 99 km/h   /   Press Enter or A to drive again"
+    },
+    {
+      "id": "i20",
+      "time": 63,
+      "recover": 2,
+      "mode": "surface",
+      "dnf": false,
+      "slow": false,
+      "start": "i20",
+      "result": "Personal best · Hyundai i20 / recovered · 2 recoveries   /   2 barrier contacts   /   Flying finish 99 km/h   /   Press Enter or A to drive again"
+    },
+    {
+      "id": "works",
+      "time": 72,
+      "recover": 0,
+      "mode": "full",
+      "dnf": false,
+      "slow": false,
+      "start": "works",
+      "result": "Personal best · Impreza 22B / clean (no recovery) / Full damage   /   2 barrier contacts   /   Flying finish 99 km/h   /   Press Enter or A to drive again"
+    },
+    {
+      "id": "works",
+      "time": 5,
+      "recover": 0,
+      "mode": "surface",
+      "dnf": true,
+      "slow": false,
+      "start": "works",
+      "result": "Vehicle wrecked   /   2 barrier contacts   /   No personal best · Press Enter or A to retry"
+    },
+    {
+      "id": "works",
+      "time": 5,
+      "recover": 0,
+      "mode": "surface",
+      "dnf": false,
+      "slow": true,
+      "start": "works",
+      "result": "No personal best: long frame interruption   /   2 barrier contacts   /   Press Enter or A to retry"
+    },
+    {
+      "id": "works",
+      "time": 5,
+      "recover": 0,
+      "mode": "surface",
+      "dnf": false,
+      "slow": false,
+      "start": "gr",
+      "result": "Time recorded for this run only · Impreza 22B / clean (no recovery)   /   2 barrier contacts   /   Flying finish 99 km/h   /   Press Enter or A to drive again"
+    },
+    {
+      "id": "works",
+      "time": 5,
+      "recover": 0,
+      "mode": "surface",
+      "dnf": false,
+      "slow": false,
+      "start": "works",
+      "result": "Time recorded for this run only · Impreza 22B / clean (no recovery)   /   2 barrier contacts   /   Flying finish 99 km/h   /   Press Enter or A to drive again"
+    }
+  ],
+  "finish": [
+    {
+      "stage": "fir-pass",
+      "beforeKmh": 99.573,
+      "atLineKmh": 99.502,
+      "replayKmh": 99.502,
+      "endTime": 50.058,
+      "steps": 7
+    },
+    {
+      "stage": "ouninpohja",
+      "beforeKmh": 99.531,
+      "atLineKmh": 99.455,
+      "replayKmh": 99.455,
+      "endTime": 50.058,
+      "steps": 7
+    },
+    {
+      "stage": "fafe",
+      "beforeKmh": 99.619,
+      "atLineKmh": 99.557,
+      "replayKmh": 99.557,
+      "endTime": 50.058,
+      "steps": 7
+    },
+    {
+      "stage": "monte-lerno",
+      "beforeKmh": 99.628,
+      "atLineKmh": 99.528,
+      "replayKmh": 99.528,
+      "endTime": 50.058,
+      "steps": 7
+    },
+    {
+      "stage": "turini-entrevaux",
+      "beforeKmh": 99.48,
+      "atLineKmh": 99.394,
+      "replayKmh": 99.394,
+      "endTime": 50.058,
+      "steps": 7
+    },
+    {
+      "stage": "vargasen",
+      "beforeKmh": 99.624,
+      "atLineKmh": 99.56,
+      "replayKmh": 99.56,
+      "endTime": 50.058,
+      "steps": 7
+    },
+    {
+      "stage": "panzerplatte",
+      "beforeKmh": 99.512,
+      "atLineKmh": 99.474,
+      "replayKmh": 99.474,
+      "endTime": 50.058,
+      "steps": 7
+    },
+    {
+      "stage": "sweet-lamb",
+      "beforeKmh": 99.767,
+      "atLineKmh": 99.723,
+      "replayKmh": 99.723,
+      "endTime": 50.058,
+      "steps": 7
+    },
+    {
+      "stage": "fafe-airborne-fixture",
+      "beforeKmh": 99.774,
+      "atLineKmh": 99.736,
+      "replayKmh": 99.736,
+      "steps": 7
+    }
+  ],
+  "crest": [
+    {
+      "id": "works",
+      "flights": [
+        {
+          "launchKmh": 73.86,
+          "start": 561.907,
+          "height": 0.183,
+          "station": 577.152,
+          "landing": -1.078,
+          "clearance": 1.747
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "flights": [
+        {
+          "launchKmh": 73.889,
+          "start": 561.926,
+          "height": 0.181,
+          "station": 577.145,
+          "landing": -1.324,
+          "clearance": 1.501
+        }
+      ]
+    },
+    {
+      "id": "gr",
+      "flights": [
+        {
+          "launchKmh": 74.072,
+          "start": 561.871,
+          "height": 0.192,
+          "station": 577.337,
+          "landing": -0.982,
+          "clearance": 1.842
+        }
+      ]
+    },
+    {
+      "id": "i20",
+      "flights": [
+        {
+          "launchKmh": 73.651,
+          "start": 561.949,
+          "height": 0.178,
+          "station": 577.182,
+          "landing": -0.81,
+          "clearance": 2.014
+        }
+      ]
+    }
+  ],
+  "guide": [
+    {
+      "text": "YELLOW HOUSE CREST · 145 m",
+      "tip": "Brake before brow · 75 km/h suggested · keep centre",
+      "caution": true
+    },
+    {
+      "text": "YELLOW HOUSE CREST · 55 m",
+      "tip": "75 km/h suggested · keep centre",
+      "caution": false
+    },
+    {
+      "text": "YELLOW HOUSE CREST · 15 m",
+      "tip": "Keep centre · no hard braking over crest",
+      "caution": false
+    }
+  ]
+}
+PASS separated records, preserved legacy, recovery provenance, intact flying finishes and 4 safe crest approaches
