@@ -4,9 +4,17 @@
 
 *Hero illustration is photorealistic concept art; the gameplay and garage images below are actual engine renders.*
 
-**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=93)** · Desktop and mobile
+**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=94)** · Desktop and mobile
 
 Explore a 576 km² open world based on the supplied map's traced road network, or race eight timed WRC-inspired stages from Welsh mud to Swedish snow. Formerly Fir Pass Rally; the original public URL remains valid.
+
+## V94 — Natural Voicebox co-driver
+
+- User-selected British neural preset Lewis (Kokoro via the official Voicebox backend), replacing the earlier robotic Flite voice. 60 locally generated original phrases at natural 1x, 138 original stage pace-note positions/meanings/captions retained.
+- Gentle rally-intercom EQ and dynamics; no arbitrary real speaker cloning, cloud requests, subscription, or new music. Existing scheduling uses actual clip durations, same voice volume and enabled settings.
+- New content-addressed 357 KB voice atlas; the previous voice file remains for outstanding immutable-version clients but the new runtime and WRC manifest only reference the new voice.
+
+[Voice source, provenance and proof](docs/audit-v94/README.md).
 
 ## V93 — Cinematic tornado and original WRC co-driver
 

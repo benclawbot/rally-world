@@ -1,0 +1,425 @@
+{
+  "model": "openai/whisper-tiny.en @87c7102498dcde7456f24cfd30239ca606ed9063, local QA only",
+  "summary": {
+    "bm_daniel": {
+      "utterances": 10,
+      "exact": 4,
+      "wordErrors": 7,
+      "words": 29,
+      "firstLastExact": 4
+    },
+    "bm_george": {
+      "utterances": 10,
+      "exact": 3,
+      "wordErrors": 8,
+      "words": 29,
+      "firstLastExact": 3
+    },
+    "bm_lewis": {
+      "utterances": 10,
+      "exact": 7,
+      "wordErrors": 3,
+      "words": 29,
+      "firstLastExact": 7
+    },
+    "flite_original": {
+      "utterances": 9,
+      "exact": 6,
+      "wordErrors": 4,
+      "words": 28,
+      "firstLastExact": 6
+    }
+  },
+  "results": [
+    {
+      "voice": "bm_daniel",
+      "id": 10,
+      "expected": "caution ice for 50 meters",
+      "recognized": "Caution ice for 50 meters.",
+      "edits": 0,
+      "words": 5,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "bm_daniel",
+      "id": 13,
+      "expected": "caution jump",
+      "recognized": "caution jumper",
+      "edits": 1,
+      "words": 2,
+      "first": true,
+      "last": false
+    },
+    {
+      "voice": "bm_daniel",
+      "id": 16,
+      "expected": "crest",
+      "recognized": "Christo.",
+      "edits": 1,
+      "words": 1,
+      "first": false,
+      "last": false
+    },
+    {
+      "voice": "bm_daniel",
+      "id": 19,
+      "expected": "finish",
+      "recognized": "Finashy.",
+      "edits": 1,
+      "words": 1,
+      "first": false,
+      "last": false
+    },
+    {
+      "voice": "bm_daniel",
+      "id": 27,
+      "expected": "hairpin right, 100 meters",
+      "recognized": "Hairpin right 100 meters.",
+      "edits": 0,
+      "words": 5,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "bm_daniel",
+      "id": 38,
+      "expected": "left six",
+      "recognized": "Left sixer.",
+      "edits": 1,
+      "words": 2,
+      "first": true,
+      "last": false
+    },
+    {
+      "voice": "bm_daniel",
+      "id": 40,
+      "expected": "left three, crest, right four",
+      "recognized": "Left 3, crest right 4.",
+      "edits": 0,
+      "words": 5,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "bm_daniel",
+      "id": 44,
+      "expected": "right five, caution crest slow",
+      "recognized": "Right 5 caution crest slow.",
+      "edits": 0,
+      "words": 5,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "bm_daniel",
+      "id": 59,
+      "expected": "wet tarmac",
+      "recognized": "Wet Tomaki",
+      "edits": 1,
+      "words": 2,
+      "first": true,
+      "last": false
+    },
+    {
+      "voice": "bm_daniel",
+      "id": 999,
+      "expected": "ice",
+      "recognized": "I see.",
+      "edits": 2,
+      "words": 1,
+      "first": false,
+      "last": false
+    },
+    {
+      "voice": "bm_george",
+      "id": 10,
+      "expected": "caution ice for 50 meters",
+      "recognized": "Caution ice for 50 meters.",
+      "edits": 0,
+      "words": 5,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "bm_george",
+      "id": 13,
+      "expected": "caution jump",
+      "recognized": "Corsion Jump.",
+      "edits": 1,
+      "words": 2,
+      "first": false,
+      "last": true
+    },
+    {
+      "voice": "bm_george",
+      "id": 16,
+      "expected": "crest",
+      "recognized": "Grast!",
+      "edits": 1,
+      "words": 1,
+      "first": false,
+      "last": false
+    },
+    {
+      "voice": "bm_george",
+      "id": 19,
+      "expected": "finish",
+      "recognized": "Vinegie!",
+      "edits": 1,
+      "words": 1,
+      "first": false,
+      "last": false
+    },
+    {
+      "voice": "bm_george",
+      "id": 27,
+      "expected": "hairpin right, 100 meters",
+      "recognized": "happen right 100 meters.",
+      "edits": 1,
+      "words": 5,
+      "first": false,
+      "last": true
+    },
+    {
+      "voice": "bm_george",
+      "id": 38,
+      "expected": "left six",
+      "recognized": "Left 6",
+      "edits": 0,
+      "words": 2,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "bm_george",
+      "id": 40,
+      "expected": "left three, crest, right four",
+      "recognized": "Left 3, crest, right 4.",
+      "edits": 0,
+      "words": 5,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "bm_george",
+      "id": 44,
+      "expected": "right five, caution crest slow",
+      "recognized": "Write five caution crest slow.",
+      "edits": 1,
+      "words": 5,
+      "first": false,
+      "last": true
+    },
+    {
+      "voice": "bm_george",
+      "id": 59,
+      "expected": "wet tarmac",
+      "recognized": "Wet Tomaki",
+      "edits": 1,
+      "words": 2,
+      "first": true,
+      "last": false
+    },
+    {
+      "voice": "bm_george",
+      "id": 999,
+      "expected": "ice",
+      "recognized": "I see.",
+      "edits": 2,
+      "words": 1,
+      "first": false,
+      "last": false
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 10,
+      "expected": "caution ice for 50 meters",
+      "recognized": "Caution ice for 50 meters.",
+      "edits": 0,
+      "words": 5,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 13,
+      "expected": "caution jump",
+      "recognized": "Caution Jump",
+      "edits": 0,
+      "words": 2,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 16,
+      "expected": "crest",
+      "recognized": "Christ.",
+      "edits": 1,
+      "words": 1,
+      "first": false,
+      "last": false
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 19,
+      "expected": "finish",
+      "recognized": "Finish.",
+      "edits": 0,
+      "words": 1,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 27,
+      "expected": "hairpin right, 100 meters",
+      "recognized": "Hairpin right, 100 meters.",
+      "edits": 0,
+      "words": 5,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 38,
+      "expected": "left six",
+      "recognized": "Left six.",
+      "edits": 0,
+      "words": 2,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 40,
+      "expected": "left three, crest, right four",
+      "recognized": "Left 3, crest right 4.",
+      "edits": 0,
+      "words": 5,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 44,
+      "expected": "right five, caution crest slow",
+      "recognized": "Write 5 caution crest, slow.",
+      "edits": 1,
+      "words": 5,
+      "first": false,
+      "last": true
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 59,
+      "expected": "wet tarmac",
+      "recognized": "Wet tarmac.",
+      "edits": 0,
+      "words": 2,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 999,
+      "expected": "ice",
+      "recognized": "Nice.",
+      "edits": 1,
+      "words": 1,
+      "first": false,
+      "last": false
+    },
+    {
+      "voice": "flite_original",
+      "id": 10,
+      "expected": "caution ice for 50 meters",
+      "recognized": "Caution ice for 50 meters.",
+      "edits": 0,
+      "words": 5,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "flite_original",
+      "id": 13,
+      "expected": "caution jump",
+      "recognized": "Cush and jump.",
+      "edits": 1,
+      "words": 2,
+      "first": false,
+      "last": true
+    },
+    {
+      "voice": "flite_original",
+      "id": 16,
+      "expected": "crest",
+      "recognized": "Christ.",
+      "edits": 1,
+      "words": 1,
+      "first": false,
+      "last": false
+    },
+    {
+      "voice": "flite_original",
+      "id": 19,
+      "expected": "finish",
+      "recognized": "Finish.",
+      "edits": 0,
+      "words": 1,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "flite_original",
+      "id": 27,
+      "expected": "hairpin right, 100 meters",
+      "recognized": "Hair can right 100 meters.",
+      "edits": 2,
+      "words": 5,
+      "first": false,
+      "last": true
+    },
+    {
+      "voice": "flite_original",
+      "id": 38,
+      "expected": "left six",
+      "recognized": "Left 6.",
+      "edits": 0,
+      "words": 2,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "flite_original",
+      "id": 40,
+      "expected": "left three, crest, right four",
+      "recognized": "Left 3, crest, right 4.",
+      "edits": 0,
+      "words": 5,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "flite_original",
+      "id": 44,
+      "expected": "right five, caution crest slow",
+      "recognized": "Right 5. Caution Crest Slow.",
+      "edits": 0,
+      "words": 5,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "flite_original",
+      "id": 59,
+      "expected": "wet tarmac",
+      "recognized": "Wet tarmac",
+      "edits": 0,
+      "words": 2,
+      "first": true,
+      "last": true
+    }
+  ]
+}

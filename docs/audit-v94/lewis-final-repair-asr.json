@@ -1,0 +1,54 @@
+{
+  "model": "openai/whisper-tiny.en @87c7102498dcde7456f24cfd30239ca606ed9063, local QA only",
+  "summary": {
+    "bm_lewis": {
+      "utterances": 4,
+      "exact": 4,
+      "wordErrors": 0,
+      "words": 15,
+      "firstLastExact": 4
+    }
+  },
+  "results": [
+    {
+      "voice": "bm_lewis",
+      "id": 24,
+      "expected": "Tight hair pin left.",
+      "recognized": "Tight hair pin left.",
+      "edits": 0,
+      "words": 3,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 26,
+      "expected": "Tight hair pin right.",
+      "recognized": "Tight hair pin right.",
+      "edits": 0,
+      "words": 3,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 31,
+      "expected": "Left five, back onto the tarmac.",
+      "recognized": "Left 5, back onto the tarmac.",
+      "edits": 0,
+      "words": 6,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 56,
+      "expected": "Tarmac road ahead.",
+      "recognized": "Tarmac Road Ahead",
+      "edits": 0,
+      "words": 3,
+      "first": true,
+      "last": true
+    }
+  ]
+}

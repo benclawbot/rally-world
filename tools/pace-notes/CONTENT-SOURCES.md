@@ -1,3 +1,14 @@
+# V94 voice replacement (current)
+
+The current pace-note voice is **Lewis (`bm_lewis`)**, a preset British-English neural voice generated through the official [Jamie Pine Voicebox project](https://github.com/jamiepine/voicebox) at commit `3448b18eb769349bf64a1e54737aa368a1446678` (MIT code). We used Voicebox's actual [`KokoroTTSBackend.generate`](https://github.com/jamiepine/voicebox/blob/3448b18eb769349bf64a1e54737aa368a1446678/backend/backends/kokoro_backend.py) with its official preset—no cloned reference speaker, no celebrity impersonation, and no other voice provider. The [Kokoro-82M model](https://huggingface.co/hexgrad/Kokoro-82M), Apache-2.0 weights, revision `f3ff3571791e39611d31c381e3a41a3af07b4987`, supplies this preset. Its official [`VOICES.md`](https://huggingface.co/hexgrad/Kokoro-82M/blob/f3ff3571791e39611d31c381e3a41a3af07b4987/VOICES.md) lists Lewis as British male; no additional preset-specific attribution restriction is listed for this preset. No fetched third-party recordings or music are distributed. Only synthesized original game text is included as compact Opus audio.
+
+The runtime language adapter adds `en-gb → b` to Voicebox's existing language map so the British preset uses the intended British phonemizer; the upstream synthesis function and its natural 1.0x delivery are otherwise unchanged. Selected original spoken calls use fuller natural phrasing for short-word clarity (e.g. "Crest ahead", "Tight hair pin left", "Back on tarmac"); all 60 original caption strings, 138 call positions/priority/geometry/event meanings, and core timing logic is retained (priority hazard queue gets a 350ms longer clear window). The generated clip lengths are used by the existing scheduler. Gentle intercom EQ, light compression and rare peak soft-knee only; no pitch change or speed-up. A final -2 dB uniform pre-Opus encode headroom margin avoids decoded resampling/codec peak overshoot while preserving every clip offset and duration. Previous Flite atlas is retained purely for immutable prior version/cache compatibility; the latest runtime and WRC manifest reference only the new neural voice atlas. See `VOICEBOX-PROVENANCE.json` and `VOICEBOX-GENERATION.md` for exact sources and reproducibility.
+
+
+---
+
+# Earlier V92 voice (historical, replaced)
+
 # Original Rally World co-driver content
 
 All statements are original in-game navigation calls automatically compiled from the project's authored fictional route centerlines and stage marks/zones. They are **not** transcripts or copied professional WRC roadbooks. Rate scale: 1 = tighter, 6 = faster, hairpins separate. Do not use these fictional routes or calls as real-world driving/navigation guidance. The full compiler provenance and asset digest are in `docs/pace-notes-v1.json`.

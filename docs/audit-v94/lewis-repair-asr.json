@@ -1,0 +1,104 @@
+{
+  "model": "openai/whisper-tiny.en @87c7102498dcde7456f24cfd30239ca606ed9063, local QA only",
+  "summary": {
+    "bm_lewis": {
+      "utterances": 9,
+      "exact": 7,
+      "wordErrors": 3,
+      "words": 27,
+      "firstLastExact": 7
+    }
+  },
+  "results": [
+    {
+      "voice": "bm_lewis",
+      "id": 4,
+      "expected": "Back on tarmac.",
+      "recognized": "Back on Tarmac.",
+      "edits": 0,
+      "words": 3,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 14,
+      "expected": "Caution, water splash ahead.",
+      "recognized": "caution water splash ahead.",
+      "edits": 0,
+      "words": 4,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 16,
+      "expected": "Crest ahead.",
+      "recognized": "Crest ahead.",
+      "edits": 0,
+      "words": 2,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 20,
+      "expected": "Gravel ahead.",
+      "recognized": "Gravel ahead.",
+      "edits": 0,
+      "words": 2,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 21,
+      "expected": "Grip improves ahead.",
+      "recognized": "Grip improves ahead.",
+      "edits": 0,
+      "words": 3,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 24,
+      "expected": "Hairpin left ahead.",
+      "recognized": "Helping left ahead.",
+      "edits": 1,
+      "words": 3,
+      "first": false,
+      "last": true
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 26,
+      "expected": "Hairpin right ahead.",
+      "recognized": "Hairpin' right ahead.",
+      "edits": 0,
+      "words": 3,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 31,
+      "expected": "Left five, back on tarmac.",
+      "recognized": "Left 5, back on tarmac.",
+      "edits": 0,
+      "words": 5,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 56,
+      "expected": "Tarmac ahead.",
+      "recognized": "Tom Ackeyhead.",
+      "edits": 2,
+      "words": 2,
+      "first": false,
+      "last": false
+    }
+  ]
+}

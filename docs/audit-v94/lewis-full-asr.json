@@ -1,0 +1,614 @@
+{
+  "model": "openai/whisper-tiny.en @87c7102498dcde7456f24cfd30239ca606ed9063, local QA only",
+  "summary": {
+    "bm_lewis": {
+      "utterances": 60,
+      "exact": 44,
+      "wordErrors": 16,
+      "words": 199,
+      "firstLastExact": 45
+    }
+  },
+  "results": [
+    {
+      "voice": "bm_lewis",
+      "id": 0,
+      "expected": "back to gravel",
+      "recognized": "Back to gravel.",
+      "edits": 0,
+      "words": 3,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 1,
+      "expected": "back to gravel, left six",
+      "recognized": "Back to gravel, left six.",
+      "edits": 0,
+      "words": 5,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 2,
+      "expected": "back to snow",
+      "recognized": "Back to snow.",
+      "edits": 0,
+      "words": 3,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 3,
+      "expected": "back to snow, left five",
+      "recognized": "Back to snow, left five.",
+      "edits": 0,
+      "words": 5,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 4,
+      "expected": "back to tarmac",
+      "recognized": "Back to Tamaq.",
+      "edits": 1,
+      "words": 3,
+      "first": true,
+      "last": false
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 5,
+      "expected": "back to tarmac, right three",
+      "recognized": "Back to Tarmac, right three.",
+      "edits": 0,
+      "words": 5,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 6,
+      "expected": "caution crest",
+      "recognized": "Caution Crest",
+      "edits": 0,
+      "words": 2,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 7,
+      "expected": "caution crest slow",
+      "recognized": "caution crest slow",
+      "edits": 0,
+      "words": 3,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 8,
+      "expected": "caution crest, left five",
+      "recognized": "Caution crest, left five.",
+      "edits": 0,
+      "words": 4,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 9,
+      "expected": "caution ice",
+      "recognized": "Caution ice.",
+      "edits": 0,
+      "words": 2,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 10,
+      "expected": "caution ice for 50 meters",
+      "recognized": "Caution ice for 50 meters.",
+      "edits": 0,
+      "words": 5,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 11,
+      "expected": "caution ice for 60 meters",
+      "recognized": "Caution ice for 60 meters.",
+      "edits": 0,
+      "words": 5,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 12,
+      "expected": "caution ice, left five",
+      "recognized": "Caution ice, left five.",
+      "edits": 0,
+      "words": 4,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 13,
+      "expected": "caution jump",
+      "recognized": "Caution Jump",
+      "edits": 0,
+      "words": 2,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 14,
+      "expected": "caution water splash",
+      "recognized": "Corsion water splash.",
+      "edits": 1,
+      "words": 3,
+      "first": false,
+      "last": true
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 15,
+      "expected": "caution water splash, right four",
+      "recognized": "caution water splash, right for.",
+      "edits": 1,
+      "words": 5,
+      "first": true,
+      "last": false
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 16,
+      "expected": "crest",
+      "recognized": "Christ.",
+      "edits": 1,
+      "words": 1,
+      "first": false,
+      "last": false
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 17,
+      "expected": "crest, left five",
+      "recognized": "Crest Left 5",
+      "edits": 0,
+      "words": 3,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 18,
+      "expected": "crest, left two",
+      "recognized": "Crest Left 2",
+      "edits": 0,
+      "words": 3,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 19,
+      "expected": "finish",
+      "recognized": "Finish.",
+      "edits": 0,
+      "words": 1,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 20,
+      "expected": "gravel",
+      "recognized": "Graffle.",
+      "edits": 1,
+      "words": 1,
+      "first": false,
+      "last": false
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 21,
+      "expected": "grip improves",
+      "recognized": "Grep improves.",
+      "edits": 1,
+      "words": 2,
+      "first": false,
+      "last": true
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 22,
+      "expected": "grip improves, right one",
+      "recognized": "Grip improves, right one.",
+      "edits": 0,
+      "words": 4,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 23,
+      "expected": "grip improves, right two",
+      "recognized": "Grip improves right too.",
+      "edits": 1,
+      "words": 4,
+      "first": true,
+      "last": false
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 24,
+      "expected": "hairpin left",
+      "recognized": "Helping Left.",
+      "edits": 1,
+      "words": 2,
+      "first": false,
+      "last": true
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 25,
+      "expected": "hairpin left, 120 meters",
+      "recognized": "Hairpin left, 120 meters.",
+      "edits": 0,
+      "words": 6,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 26,
+      "expected": "hairpin right",
+      "recognized": "Happen right.",
+      "edits": 1,
+      "words": 2,
+      "first": false,
+      "last": true
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 27,
+      "expected": "hairpin right, 100 meters",
+      "recognized": "Hairpin right, 100 meters.",
+      "edits": 0,
+      "words": 5,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 28,
+      "expected": "left five",
+      "recognized": "Left 5",
+      "edits": 0,
+      "words": 2,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 29,
+      "expected": "left five, 100 meters",
+      "recognized": "Left 5, 100 meters.",
+      "edits": 0,
+      "words": 5,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 30,
+      "expected": "left five, 140 meters",
+      "recognized": "Left 5, 140 meters.",
+      "edits": 0,
+      "words": 6,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 31,
+      "expected": "left five, back to tarmac",
+      "recognized": "Left 5, back to Tomak.",
+      "edits": 1,
+      "words": 5,
+      "first": true,
+      "last": false
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 32,
+      "expected": "left four",
+      "recognized": "Left for.",
+      "edits": 1,
+      "words": 2,
+      "first": true,
+      "last": false
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 33,
+      "expected": "left four, caution crest",
+      "recognized": "Left for, caution crest.",
+      "edits": 1,
+      "words": 4,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 34,
+      "expected": "left one",
+      "recognized": "Left one.",
+      "edits": 0,
+      "words": 2,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 35,
+      "expected": "left one, 120 meters",
+      "recognized": "Left 1, 120 meters.",
+      "edits": 0,
+      "words": 6,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 36,
+      "expected": "left one, 180 meters",
+      "recognized": "Left 1, 180 meters.",
+      "edits": 0,
+      "words": 6,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 37,
+      "expected": "left one, slippery tarmac",
+      "recognized": "Left 1. Slippery Tarmac",
+      "edits": 0,
+      "words": 4,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 38,
+      "expected": "left six",
+      "recognized": "Left six.",
+      "edits": 0,
+      "words": 2,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 39,
+      "expected": "left three",
+      "recognized": "Left 3",
+      "edits": 0,
+      "words": 2,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 40,
+      "expected": "left three, crest, right four",
+      "recognized": "Left 3, crest right 4.",
+      "edits": 0,
+      "words": 5,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 41,
+      "expected": "left two",
+      "recognized": "Left to.",
+      "edits": 1,
+      "words": 2,
+      "first": true,
+      "last": false
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 42,
+      "expected": "right five",
+      "recognized": "Right five.",
+      "edits": 0,
+      "words": 2,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 43,
+      "expected": "right five, back to snow",
+      "recognized": "Right 5, back to snow.",
+      "edits": 0,
+      "words": 5,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 44,
+      "expected": "right five, caution crest slow",
+      "recognized": "Write 5 caution crest, slow.",
+      "edits": 0,
+      "words": 5,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 45,
+      "expected": "right four",
+      "recognized": "Right for.",
+      "edits": 1,
+      "words": 2,
+      "first": true,
+      "last": false
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 46,
+      "expected": "right four, 160 meters",
+      "recognized": "Right 4, 160 meters.",
+      "edits": 0,
+      "words": 6,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 47,
+      "expected": "right one",
+      "recognized": "Right one.",
+      "edits": 0,
+      "words": 2,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 48,
+      "expected": "right one, 120 meters",
+      "recognized": "Right 1, 120 meters.",
+      "edits": 0,
+      "words": 6,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 49,
+      "expected": "right six",
+      "recognized": "Right six.",
+      "edits": 0,
+      "words": 2,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 50,
+      "expected": "right six, 160 meters",
+      "recognized": "Right 6, 160 meters.",
+      "edits": 0,
+      "words": 6,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 51,
+      "expected": "right three",
+      "recognized": "Right 3",
+      "edits": 0,
+      "words": 2,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 52,
+      "expected": "right two",
+      "recognized": "Right too.",
+      "edits": 1,
+      "words": 2,
+      "first": true,
+      "last": false
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 53,
+      "expected": "rough gravel",
+      "recognized": "Rough gravel.",
+      "edits": 0,
+      "words": 2,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 54,
+      "expected": "slippery tarmac",
+      "recognized": "Slippery tarmac.",
+      "edits": 0,
+      "words": 2,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 55,
+      "expected": "snow",
+      "recognized": "Snow.",
+      "edits": 0,
+      "words": 1,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 56,
+      "expected": "tarmac",
+      "recognized": "Tomak.",
+      "edits": 1,
+      "words": 1,
+      "first": false,
+      "last": false
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 57,
+      "expected": "tarmac, right three",
+      "recognized": "Tarmac, right three.",
+      "edits": 0,
+      "words": 3,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 58,
+      "expected": "wet gravel",
+      "recognized": "Wet gravel.",
+      "edits": 0,
+      "words": 2,
+      "first": true,
+      "last": true
+    },
+    {
+      "voice": "bm_lewis",
+      "id": 59,
+      "expected": "wet tarmac",
+      "recognized": "Wet tarmac.",
+      "edits": 0,
+      "words": 2,
+      "first": true,
+      "last": true
+    }
+  ]
+}

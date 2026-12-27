@@ -1,0 +1,9 @@
+{"stage":"fir-pass","length":1850,"runClock":123.88,"liveCalls":17,"replayCalls":17,"maxLiveReplayCallStationDeltaM":0,"critical":0,"zeroHits":true}
+{"stage":"ouninpohja","length":2160,"runClock":146.82,"liveCalls":19,"replayCalls":19,"maxLiveReplayCallStationDeltaM":0,"critical":6,"zeroHits":true}
+{"stage":"fafe","length":1880,"runClock":133.08,"liveCalls":16,"replayCalls":16,"maxLiveReplayCallStationDeltaM":0,"critical":1,"zeroHits":true}
+{"stage":"monte-lerno","length":2050,"runClock":182.62,"liveCalls":19,"replayCalls":19,"maxLiveReplayCallStationDeltaM":0,"critical":1,"zeroHits":true}
+{"stage":"turini-entrevaux","length":1960,"runClock":165.34,"liveCalls":20,"replayCalls":20,"maxLiveReplayCallStationDeltaM":0,"critical":6,"zeroHits":true}
+{"stage":"vargasen","length":2240,"runClock":160.18,"liveCalls":16,"replayCalls":16,"maxLiveReplayCallStationDeltaM":0,"critical":3,"zeroHits":true}
+{"stage":"panzerplatte","length":2000,"runClock":153.58,"liveCalls":15,"replayCalls":15,"maxLiveReplayCallStationDeltaM":0,"critical":0,"zeroHits":true}
+{"stage":"sweet-lamb","length":1800,"runClock":151.67,"liveCalls":16,"replayCalls":16,"maxLiveReplayCallStationDeltaM":0,"critical":2,"zeroHits":true}
+PASS all 8 actual routes, 15940 m, 138 live calls and same replay sequence.

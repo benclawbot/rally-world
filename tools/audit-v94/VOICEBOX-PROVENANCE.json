@@ -1,0 +1,55 @@
+{
+  "voicebox": {
+    "repo": "https://github.com/jamiepine/voicebox",
+    "commit": "3448b18eb769349bf64a1e54737aa368a1446678",
+    "license": "MIT",
+    "method": "backend.backends.kokoro_backend.KokoroTTSBackend.generate",
+    "localeAdapter": {
+      "en-gb": "b"
+    }
+  },
+  "kokoro": {
+    "repo": "https://huggingface.co/hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "license": "Apache-2.0",
+    "files": {
+      "config.json": {
+        "sha256": "5abb01e2403b072bf03d04fde160443e209d7a0dad49a423be15196b9b43c17f",
+        "bytes": 2351
+      },
+      "README.md": {
+        "sha256": "91dcabced89db6f109b8786642f50402d3ee87450e8189589b6f85520e7f4d78",
+        "bytes": 6348
+      },
+      "VOICES.md": {
+        "sha256": "ec7e4941ad7e194af61e3455928528a9ff5360c7c505e412efab27d6a69ea106",
+        "bytes": 7625
+      },
+      "kokoro-v1_0.pth": {
+        "sha256": "496dba118d1a58f5f3db2efc88dbdc216e0483fc89fe6e47ee1f2c53f18ad1e4",
+        "bytes": 327212226
+      },
+      "voices/bm_george.pt": {
+        "sha256": "f1bc812213dc59774769e5c80004b13eeb79bd78130b11b2d7f934542dab811b",
+        "bytes": 523430
+      },
+      "voices/bm_lewis.pt": {
+        "sha256": "b5204750dcba01029d2ac9cec17aec3b20a6d64073c579d694a23cb40effbd0e",
+        "bytes": 523425
+      },
+      "voices/bm_daniel.pt": {
+        "sha256": "fc3fce4e9c12ed4dbc8fa9680cfe51ee190a96444ce7c3ad647549a30823fc5d",
+        "bytes": 523430
+      }
+    }
+  },
+  "selectedPreset": "bm_lewis",
+  "torch": "2.10.0+cpu",
+  "seed": 314159,
+  "captionPreservation": "60 captions, 138 notes unchanged; semantic-preserving pronunciation context only for recorded short-cue repairs",
+  "qaOnlyASR": [
+    "openai/whisper-tiny.en @87c7102498dcde7456f24cfd30239ca606ed9063",
+    "openai/whisper-base.en @911407f4214e0e1d82085af863093ec0b66f9cd6"
+  ],
+  "encodeHeadroomDb": -2.0
+}

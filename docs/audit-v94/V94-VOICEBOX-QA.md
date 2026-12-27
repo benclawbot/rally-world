@@ -1,0 +1,22 @@
+# Rally World V94 — co-driver voice replacement
+
+User approved Lewis after listening to the original/new matched before/after sample. V94 uses the actual official Voicebox Kokoro backend `generate`, CPU local inference, British `bm_lewis` preset, original game phrase text. No voice clones, real-person reference recordings, music, or alternate voice tool. See provenance JSON, generation instructions, and pinned environment. The browser does not need speech synthesis or model downloads.
+
+## Exact release identity (pre-version wrapper)
+- Base V93 runtime SHA-256 `89b1c972ecf95f0dd402ea077e3201b74f4d6db5837a3f20caad545633426df9`.
+- Frozen V94 runtime `cd70af236c393b43c889055439fb2c917b0cd6f9dca26f65966d2345598bffa6`.
+- Atlas `pace-voice-538d408466876a15.ogg`, 357,357 bytes, SHA-256 `538d408466876a151c6907ba547f4cb7df54e0ea5515f86e140c228518d744c8`.
+- All 60 caption strings, eight stage sequences, 138 call positions/priorities/meanings preserved. Nine shorter phrases were expanded in natural British English to improve recognition, not to change cue meaning. Neural clips have actual durations, not artificial speedups. Packed audio duration 88.35s, max phrase 2.44s; new asset plus old immutable prior-version asset retained, current code/manifests refer only new atlas.
+- Hazard queue reserve increased from 0.8s to 1.15s at two existing pre-emption checks. Core lookahead, race dynamics, replay structure, settings, menu and sound buses unchanged.
+- Historical archive compatibility: test uses current manifest from `docs/pace-notes-v1.json` by default, stage catalog exact content hash/name, not first filename prefix. Historical fixture with an earlier invalid-named Ouninpohja file and old Flite tool content also passes. No stage pack changed.
+
+## QA
+- 56 scheduler scenarios over eight stages, 29–234 km/h from start, all priority cautions at every speed, all 138 notes at 90 km/h, min critical post-speech lead at 90 km/h 2.027s (Flite 1.954s). Artificial constant 234 km/h can produce min positive 0.064s; this is not a realistic physical race in a tight turn and remains a potential future high-speed preview design improvement. Ordinary calls may be preempted at extreme speed rather than overlapping voice.
+- Matched deterministic live/replay drive across all eight stage routes (~15.94 km), 138 live and replay captions with exact station agreement; not a claim of physical wheel/controller play or audio perceptual fidelity on user PC.
+- Headroom correction: during native gate initial Opus decoding peaked just above 1.0 at 44.1k/48k. Reencoded with -2dB uniform pre-encode margin; all 60 offsets, sample counts and duration unchanged. Float FFmpeg peak .75246; decoded Chromium peaks .79297/.79300, all 60 raw clips RMS .0968–.1024. The gain adjustment does not change model voice, timing, phonemes or relative loudness.
+- Actual Chromium 141 44.1k Worklet and 48k forced native audio graph: full throttle WRC first caution played; mixed peak .870/.803 with zero clipping samples and no silence; pause, backward/forward replay seek, mute, captions-only, disable and explicit Open World silence passed. Speech requests: 2 for 2 rate contexts.
+- WRC offline manifest references only new content-addressed voice atlas; Open World manifest omits it; both validated. Actual physical PC output, controller and desktop speaker audibility remain owner validation.
+- Encoded (pre-final uniform gain trim) Whisper base.en QA: 52/60 exact normalized, 12/208 word errors. One-word cues, British pronunciation of tarmac and orthographic homophones are recognizer caveats. Context repairs and 4/4 selected critical final-repair lexical QA. Owner listening approved chosen voice; do not imply automatic transcription is a substitute for listening. The final -2dB adjustment preserves exact waveforms up to encode quantization. No independent physical speaker audition performed by the assistant.
+
+## How to apply
+Apply `patch.py` in this archive to a clean V93 checkout, retaining `packed-final/pace-notes-v1.json` and the new Ogg beside the script as packaged. Verify `sha256sum dist/rally.js`. The root release process controls index, SW and final versioning. Tests must run from target repo root: `node tools/pace-notes/test-notes.cjs`; `node tools/pace-notes/test-offline-voice.cjs`; `node tools/pace-notes/drive-notes.cjs`; `CHROMIUM=/path/to/chromium node tools/pace-notes/native-voice.cjs`.
