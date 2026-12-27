@@ -1,0 +1,243 @@
+{
+  "scope": "Matched stored 640x360 software-native game frames. Draw counts/triangles can vary by mirror, shadows and stage stream phase. Timing is exploratory; not PC/GPU FPS.",
+  "native": [
+    {
+      "scene": "wet",
+      "old": {
+        "runtimeSha": "fc515839b28047827ac2a91ee07283e948800b71bd2dec60e65f6097beb6f021",
+        "camera": [
+          -5379.14767530768,
+          1166.122643002633,
+          345.0705830465945,
+          10
+        ],
+        "view": "chase",
+        "linkedPrograms": 25,
+        "actualCommands": 14488,
+        "drawCallsP50": 94.0,
+        "trianglesP50": 335619.0,
+        "checkedFrames": 3,
+        "softwareP50ms": 91.323,
+        "softwareP95ms": 94.596
+      },
+      "new": {
+        "runtimeSha": "1bd2fbf176e63f12fc64e18cb477d031611ba10252cbd1b9be1e8ccc01671770",
+        "camera": [
+          -5379.14767530768,
+          1166.122643002633,
+          345.0705830465945,
+          10
+        ],
+        "view": "chase",
+        "linkedPrograms": 25,
+        "actualCommands": 14785,
+        "drawCallsP50": 94.0,
+        "trianglesP50": 335603.0,
+        "checkedFrames": 4,
+        "softwareP50ms": 87.307,
+        "softwareP95ms": 95.57
+      },
+      "pctPixelsChangingMoreThan2Levels": 37.28
+    },
+    {
+      "scene": "canyon",
+      "old": {
+        "runtimeSha": "fc515839b28047827ac2a91ee07283e948800b71bd2dec60e65f6097beb6f021",
+        "camera": [
+          9185.774548433636,
+          4203.224842201538,
+          372.6764603953971,
+          10
+        ],
+        "view": "chase",
+        "linkedPrograms": 25,
+        "actualCommands": 15472,
+        "drawCallsP50": 79.0,
+        "trianglesP50": 429560.0,
+        "checkedFrames": 3,
+        "softwareP50ms": 274.954,
+        "softwareP95ms": 394.306
+      },
+      "new": {
+        "runtimeSha": "449212bc7760c56d1514ec869ecdbbb55022afffbc0069ab545998bd77ecc1cb",
+        "camera": [
+          9185.774548433636,
+          4203.224842201538,
+          372.6764603953971,
+          10
+        ],
+        "view": "chase",
+        "linkedPrograms": 25,
+        "actualCommands": 15472,
+        "drawCallsP50": 79.0,
+        "trianglesP50": 429568.0,
+        "checkedFrames": 3,
+        "softwareP50ms": 231.682,
+        "softwareP95ms": 268.121
+      },
+      "pctPixelsChangingMoreThan2Levels": 65.24
+    },
+    {
+      "scene": "gr",
+      "old": {
+        "runtimeSha": "fc515839b28047827ac2a91ee07283e948800b71bd2dec60e65f6097beb6f021",
+        "camera": [
+          510.26459153962037,
+          222.94911604409143,
+          110.9088950675345,
+          10
+        ],
+        "view": "driver",
+        "linkedPrograms": 23,
+        "actualCommands": 6616,
+        "drawCallsP50": 143.0,
+        "trianglesP50": 302845.0,
+        "checkedFrames": 3,
+        "softwareP50ms": 172.545,
+        "softwareP95ms": 199.548
+      },
+      "new": {
+        "runtimeSha": "1bd2fbf176e63f12fc64e18cb477d031611ba10252cbd1b9be1e8ccc01671770",
+        "camera": [
+          510.26459153962037,
+          222.94911604409143,
+          110.9088950675345,
+          10
+        ],
+        "view": "driver",
+        "linkedPrograms": 23,
+        "actualCommands": 5761,
+        "drawCallsP50": 163.0,
+        "trianglesP50": 313130.0,
+        "checkedFrames": 1,
+        "softwareP50ms": 225.496,
+        "softwareP95ms": 225.496
+      },
+      "pctPixelsChangingMoreThan2Levels": 1.94
+    },
+    {
+      "scene": "junction",
+      "old": {
+        "runtimeSha": "fc515839b28047827ac2a91ee07283e948800b71bd2dec60e65f6097beb6f021",
+        "camera": [
+          3949.1626965097,
+          -1391.6261570217055,
+          470.5636661253477,
+          10
+        ],
+        "view": "chase",
+        "linkedPrograms": 25,
+        "actualCommands": 12401,
+        "drawCallsP50": 84.0,
+        "trianglesP50": 669759.0,
+        "checkedFrames": 2,
+        "softwareP50ms": 174.13,
+        "softwareP95ms": 177.548
+      },
+      "new": {
+        "runtimeSha": "1bd2fbf176e63f12fc64e18cb477d031611ba10252cbd1b9be1e8ccc01671770",
+        "camera": [
+          3949.1626965097,
+          -1391.6261570217055,
+          470.5636661253477,
+          10
+        ],
+        "view": "chase",
+        "linkedPrograms": 25,
+        "actualCommands": 12369,
+        "drawCallsP50": 83.0,
+        "trianglesP50": 669575.0,
+        "checkedFrames": 2,
+        "softwareP50ms": 327.248,
+        "softwareP95ms": 504.482
+      },
+      "pctPixelsChangingMoreThan2Levels": 42.7
+    },
+    {
+      "scene": "ger",
+      "old": {
+        "runtimeSha": "fc515839b28047827ac2a91ee07283e948800b71bd2dec60e65f6097beb6f021",
+        "camera": [
+          3.7529060000000167,
+          614.9672059999999,
+          16.422488716832714,
+          10
+        ],
+        "view": "chase",
+        "linkedPrograms": 23,
+        "actualCommands": 5938,
+        "drawCallsP50": 79.0,
+        "trianglesP50": 495694.0,
+        "checkedFrames": 3,
+        "softwareP50ms": 267.928,
+        "softwareP95ms": 332.36
+      },
+      "new": {
+        "runtimeSha": "449212bc7760c56d1514ec869ecdbbb55022afffbc0069ab545998bd77ecc1cb",
+        "camera": [
+          3.7529060000000167,
+          614.9672059999999,
+          16.422488716832714,
+          10
+        ],
+        "view": "chase",
+        "linkedPrograms": 23,
+        "actualCommands": 5938,
+        "drawCallsP50": 79.0,
+        "trianglesP50": 495694.0,
+        "checkedFrames": 3,
+        "softwareP50ms": 286.869,
+        "softwareP95ms": 289.846
+      },
+      "pctPixelsChangingMoreThan2Levels": 5.3
+    },
+    {
+      "scene": "fin",
+      "old": {
+        "runtimeSha": "fc515839b28047827ac2a91ee07283e948800b71bd2dec60e65f6097beb6f021",
+        "camera": [
+          142.89584800000003,
+          817.16628,
+          20.601719174952013,
+          10
+        ],
+        "view": "chase",
+        "linkedPrograms": 23,
+        "actualCommands": 6516,
+        "drawCallsP50": 150.0,
+        "trianglesP50": 262569.0,
+        "checkedFrames": 3,
+        "softwareP50ms": 98.716,
+        "softwareP95ms": 110.439
+      },
+      "new": {
+        "runtimeSha": "8fc120b589ab3904a28bc54c55989fa50a0f8bee1fe9b14d671f1edc7848f2c9",
+        "camera": [
+          142.89584800000003,
+          817.16628,
+          20.601719174952013,
+          10
+        ],
+        "view": "chase",
+        "linkedPrograms": 23,
+        "actualCommands": 6516,
+        "drawCallsP50": 150.0,
+        "trianglesP50": 262569.0,
+        "checkedFrames": 3,
+        "softwareP50ms": 122.319,
+        "softwareP95ms": 151.487
+      },
+      "pctPixelsChangingMoreThan2Levels": 3.2
+    }
+  ],
+  "wetShaderBefore": {
+    "rainAsphaltOccurrencesIncludingDefinition": 3,
+    "nearScans": false,
+    "oneTerrainShader": true
+  },
+  "wetShaderFinal": {
+    "rainAsphaltOccurrencesIncludingDefinition": 3,
+    "nearScans": true,
+    "oneTerrainShader": true
+  }
+}

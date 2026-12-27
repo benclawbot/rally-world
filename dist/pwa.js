@@ -1,39 +1,24 @@
-/* Optional app installation. Unsupported/embedded browsers keep ordinary web play. */
+/* Optional installation + verified per-drive offline availability. */
 (()=>{
  'use strict';
  let offer=null;
  const button=()=>document.getElementById('install-app');
  const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
- function reflect(){const b=button();if(b)b.hidden=standalone()||!offer;}
- addEventListener('beforeinstallprompt',event=>{
-  if(standalone())return;event.preventDefault();offer=event;reflect();
- });
- addEventListener('appinstalled',()=>{offer=null;reflect();});
+ function reflect(){const b=button();if(b)b.hidden=standalone()||!offer}
+ addEventListener('beforeinstallprompt',e=>{if(standalone())return;e.preventDefault();offer=e;reflect()});
+ addEventListener('appinstalled',()=>{offer=null;reflect()});
  addEventListener('DOMContentLoaded',()=>{
-  reflect();
-  button()?.addEventListener('click',async()=>{
-   if(!offer)return;
-   const choice=offer;offer=null;reflect();
-   try{await choice.prompt();await choice.userChoice;}catch{/* Native browser declined. */}
-  });
+  reflect();button()?.addEventListener('click',async()=>{if(!offer)return;const d=offer;offer=null;reflect();try{await d.prompt();await d.userChoice}catch{}});
   if(!window.isSecureContext||!navigator.serviceWorker)return;
-  const entry=[...document.scripts].map(s=>s.getAttribute('src')).find(s=>/^rally-[a-f0-9]{16}\.js$/.test(s||''));
-  if(!entry)return;
-  const service=navigator.serviceWorker,boot=document.getElementById('boot');
-  let sent=false;
-  function visited(){
-   const controller=service.controller;
-   if(sent||!controller||new URL(controller.scriptURL).searchParams.get('entry')!==entry||!boot?.hidden)return;
-   sent=true;
-   // Only fetches observed on this page, not a catalogue download. SW filters
-   // local scene assets, ignores remote links, streaming sounds and music.
-   const urls=performance.getEntriesByType('resource').filter(r=>r.responseStatus===undefined||r.responseStatus===200).map(r=>r.name);
-   controller.postMessage({type:'fir-cache-visited',entry,urls,stage:new URL(location.href).searchParams.get('stage')||'fir-pass'});
-  }
-  service.addEventListener('controllerchange',visited);
-  // Boot can hide after registration, and registration can finish after boot.
-  const observer=new MutationObserver(visited);
-  if(boot)observer.observe(boot,{attributes:true,attributeFilter:['hidden']});
-  service.register('sw.js?entry='+encodeURIComponent(entry),{scope:'./',updateViaCache:'none'}).then(()=>service.ready).then(visited).catch(()=>{});
+  const entry=[...document.scripts].map(s=>s.getAttribute('src')).find(s=>/^rally-[a-f0-9]{16}\.js$/.test(s||''));if(!entry)return;
+  const sw=navigator.serviceWorker,boot=document.getElementById('boot'),indicator=document.getElementById('offline-drive');
+  let sent=null,sentTo=null;
+  function visit(){const ctl=sw.controller,d=globalThis.rallyOfflineVisitV85;
+   if(!d||!ctl||new URL(ctl.scriptURL).searchParams.get('entry')!==entry||!boot?.hidden||sent===d&&sentTo===ctl)return;
+   sent=d;sentTo=ctl;if(indicator){indicator.hidden=false;indicator.textContent='Checking this drive for offline play…'}ctl.postMessage({type:'rally-offline-publish',entry,visit:d})}
+  sw.addEventListener('controllerchange',visit);addEventListener('rally-offline-visit',visit);
+  sw.addEventListener('message',ev=>{if(ev.source!==sw.controller||ev.data?.entry!==entry||ev.data.type!=='rally-offline-result'||!indicator||!sent||ev.data.key!==[sent.mode,sent.stage,sent.car,sent.graphics,sent.foliage].join('.'))return;indicator.hidden=false;indicator.textContent=ev.data.ready?'This drive is saved for offline play (audio needs internet).':'This drive is online only.'});
+  if(boot)new MutationObserver(visit).observe(boot,{attributes:true,attributeFilter:['hidden']});
+  sw.register('sw.js?entry='+encodeURIComponent(entry),{scope:'./',updateViaCache:'none'}).then(()=>sw.ready).then(visit).catch(()=>{});
  });
 })();

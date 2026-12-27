@@ -1,0 +1,122 @@
+[
+  {
+    "hub": 40,
+    "stats": {
+      "cars": 22,
+      "transitions": 61,
+      "spawns": 53,
+      "clock": 150.0000000000115
+    },
+    "samples": 1500,
+    "pairSamples": 457,
+    "overlaps": 0,
+    "maxPen": 0,
+    "maxStopped": 12.69999999999997,
+    "worst": null
+  },
+  {
+    "hub": 92,
+    "stats": {
+      "cars": 22,
+      "transitions": 59,
+      "spawns": 50,
+      "clock": 150.0000000000115
+    },
+    "samples": 1500,
+    "pairSamples": 197,
+    "overlaps": 0,
+    "maxPen": 0,
+    "maxStopped": 50.400000000000446,
+    "worst": null
+  },
+  {
+    "hub": 96,
+    "stats": {
+      "cars": 22,
+      "transitions": 109,
+      "spawns": 59,
+      "clock": 150.0000000000115
+    },
+    "samples": 1500,
+    "pairSamples": 283,
+    "overlaps": 0,
+    "maxPen": 0,
+    "maxStopped": 6.799999999999992,
+    "worst": null
+  },
+  {
+    "hub": 100,
+    "stats": {
+      "cars": 22,
+      "transitions": 29,
+      "spawns": 32,
+      "clock": 150.0000000000115
+    },
+    "samples": 1500,
+    "pairSamples": 3148,
+    "overlaps": 0,
+    "maxPen": 0,
+    "maxStopped": 116.29999999999767,
+    "worst": null
+  },
+  {
+    "hub": 111,
+    "stats": {
+      "cars": 22,
+      "transitions": 53,
+      "spawns": 55,
+      "clock": 150.0000000000115
+    },
+    "samples": 1500,
+    "pairSamples": 456,
+    "overlaps": 0,
+    "maxPen": 0,
+    "maxStopped": 101.29999999999852,
+    "worst": null
+  },
+  {
+    "hub": 169,
+    "stats": {
+      "cars": 22,
+      "transitions": 58,
+      "spawns": 46,
+      "clock": 150.0000000000115
+    },
+    "samples": 1500,
+    "pairSamples": 696,
+    "overlaps": 0,
+    "maxPen": 0,
+    "maxStopped": 19.70000000000001,
+    "worst": null
+  },
+  {
+    "hub": 176,
+    "stats": {
+      "cars": 22,
+      "transitions": 186,
+      "spawns": 30,
+      "clock": 150.0000000000115
+    },
+    "samples": 1500,
+    "pairSamples": 652,
+    "overlaps": 0,
+    "maxPen": 0,
+    "maxStopped": 22.000000000000043,
+    "worst": null
+  },
+  {
+    "hub": 346,
+    "stats": {
+      "cars": 22,
+      "transitions": 102,
+      "spawns": 37,
+      "clock": 150.0000000000115
+    },
+    "samples": 1500,
+    "pairSamples": 1036,
+    "overlaps": 0,
+    "maxPen": 0,
+    "maxStopped": 65.20000000000057,
+    "worst": null
+  }
+]

@@ -1,0 +1,80 @@
+{
+  "edgeRuns": 1124,
+  "transitions": 1124,
+  "ticks": 385913,
+  "maxStep": 0.3068859758038569,
+  "maxYaw": 0.035000000000000586,
+  "maxSpeedMismatch": 5.01962765988552,
+  "teleports": [
+    {
+      "edge": 68,
+      "dir": 1,
+      "tick": 395,
+      "step": 0.13668037340004824,
+      "speed": 3.181194744117373,
+      "now": 560
+    }
+  ],
+  "roadDeparture": [],
+  "yawMisalign": [],
+  "stalls": [],
+  "overlaps": [],
+  "teleportsCount": 1,
+  "roadDepartureCount": 0,
+  "yawMisalignCount": 0,
+  "stallsCount": 0,
+  "dense": [
+    {
+      "hub": 40,
+      "stats": {
+        "cars": 22,
+        "transitions": 46,
+        "spawns": 45,
+        "clock": 119.99999999999447
+      },
+      "minCenterGap": 3.3991953682365064,
+      "pairs": 165555,
+      "overlaps": 0,
+      "stopped": 1671
+    },
+    {
+      "hub": 92,
+      "stats": {
+        "cars": 22,
+        "transitions": 53,
+        "spawns": 48,
+        "clock": 119.99999999999447
+      },
+      "minCenterGap": 3.410686782753188,
+      "pairs": 165845,
+      "overlaps": 0,
+      "stopped": 1933
+    },
+    {
+      "hub": 96,
+      "stats": {
+        "cars": 22,
+        "transitions": 86,
+        "spawns": 50,
+        "clock": 119.99999999999447
+      },
+      "minCenterGap": 3.400263509285255,
+      "pairs": 165555,
+      "overlaps": 0,
+      "stopped": 182
+    },
+    {
+      "hub": 100,
+      "stats": {
+        "cars": 22,
+        "transitions": 27,
+        "spawns": 30,
+        "clock": 119.99999999999447
+      },
+      "minCenterGap": 3.399234030969064,
+      "pairs": 166215,
+      "overlaps": 0,
+      "stopped": 5961
+    }
+  ]
+}

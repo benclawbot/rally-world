@@ -4,9 +4,21 @@
 
 *Hero illustration is photorealistic concept art; the gameplay and garage images below are actual engine renders.*
 
-**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=82)** · Desktop and mobile
+**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=85)** · Desktop and mobile
 
 Explore a 576 km² open world based on the supplied map's traced road network, or race eight timed WRC-inspired stages from Welsh mud to Swedish snow. Formerly Fir Pass Rally; the original public URL remains valid.
+
+## V85 — Full-game audit upgrades (V83–V85 consolidated)
+
+- **Correctness:** Fixed-step physics with an honest race clock at low frame rates, separate legacy PBs, continuous brake/steering response, model-sized and height-aware contacts, rear-wheel-drive street-car behavior.
+- **Frame pacing:** Resident scenery no longer stops whole frames when an optional decor tile is late; cached foliage work and driver-view warm-up; wet glass avoids blocking replay/camera transitions.
+- **Open World:** Exact map selection with optional road snap, safe water and remote recovery, continuous biome grip, globally consistent terrain normals, updated traffic intersection reservations, rebaked lake surfaces and a verified content-addressed geometry worker.
+- **Weather and art:** Wiper phase shared by model and water simulation; wind and night audio follow conditions, deterministic storm field and headlight scattering. Richer close terrain on desktop Auto/High, wet optics, high-precision horizon, natural ground cover, non-repetitive road wear, readable GR cockpit.
+- **UI/release:** Gamepad map action access, correct stage/garage launch and URL settings, scoped startup recovery, complete offline bundles and automated acceptance workflow.
+
+![Actual native before/after gameplay views](docs/audit-v85/visual-comparison.jpg)
+
+[Implementation and verification results](docs/audit-v85/README.md). Native software renderer, deterministic controls and mock-GL diagnostics are separate; physical PC 60 FPS and controller feel remain to be checked. No map-scale or source-car model substitution.
 
 ## V82 — ProcThreeTree regional vegetation
 

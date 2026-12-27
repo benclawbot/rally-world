@@ -1,0 +1,56 @@
+[
+  {
+    "enabled": false,
+    "ui": [
+      1,
+      1
+    ],
+    "spawnOffsetM": 0,
+    "sameRoadDestination": true
+  },
+  {
+    "enabled": true,
+    "ui": [
+      1,
+      1
+    ],
+    "spawnOffsetM": 5142.712662797527,
+    "sameRoadDestination": true
+  },
+  {
+    "enabled": false,
+    "ui": [
+      0.7,
+      0.04
+    ],
+    "spawnOffsetM": 0,
+    "sameRoadDestination": true
+  },
+  {
+    "enabled": true,
+    "ui": [
+      0.7,
+      0.04
+    ],
+    "spawnOffsetM": 1347.2835327293826,
+    "sameRoadDestination": true
+  },
+  {
+    "enabled": false,
+    "ui": [
+      0.17,
+      0.1
+    ],
+    "spawnOffsetM": 0,
+    "sameRoadDestination": true
+  },
+  {
+    "enabled": true,
+    "ui": [
+      0.17,
+      0.1
+    ],
+    "spawnOffsetM": 1741.6584487912712,
+    "sameRoadDestination": true
+  }
+]

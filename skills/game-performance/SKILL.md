@@ -39,3 +39,9 @@ description: Profile and optimize real-time games, especially WebGL/WebGPU and p
 
 ## Reference provenance
 User-shared racing optimization reel by ali.builds.things: https://www.instagram.com/reel/Dha2gwVzMCY/. Its reported 16→60 FPS and 147→1.4 MB are creator-specific Chrome/M4 Pro measurements, not universal outcomes. The transferable vocabulary is the method checklist above; judge every change against the actual project's renderer and hardware.
+
+## Rally World: measured PC frame-pacing patterns (V85)
+- An optional tile decoration miss must not suppress a whole driving frame. Present already-resident roads/terrain/trees, record a fallback, and let the worker fill detail. Force the *closest* tile late in QA. Confirm the car, road and HUD continue, without hiding a real terrain/bootstrap failure.
+- Accelerate foliage with conservative parent-bin tests and cached immutable per-root parameters, not density cuts. Preserve child/instance order and use the original exact shader and LOD calculations at all transition boundaries. Compare identical poses by native pixel readback and repeat moving CPU measurements in alternating order.
+- Warm the first real cockpit/dash/mirror draw under the loading overlay, then restore the requested camera. An already linked program can still specialize on first draw. Distinguish shifted loading cost from actual work removed.
+- Count only successfully drawn gameplay/replay frames for presented FPS, and separately log missed attempts. Test one presentation per two RAFs, pauses and backgrounding. Software driver timings prove behavior, not PC refresh-rate targets.

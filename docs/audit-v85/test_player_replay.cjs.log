@@ -1,0 +1,86 @@
+[
+  {
+    "id": "fir-pass",
+    "length": 1850,
+    "time": 123.88,
+    "replayTime": 123.883,
+    "frames": 14868,
+    "MB": 3.28,
+    "matchedKeyframes": 60,
+    "replayPoseChecks": 24
+  },
+  {
+    "id": "ouninpohja",
+    "length": 2160,
+    "time": 146.82,
+    "replayTime": 146.817,
+    "frames": 17620,
+    "MB": 3.94,
+    "matchedKeyframes": 71,
+    "replayPoseChecks": 24
+  },
+  {
+    "id": "fafe",
+    "length": 1880,
+    "time": 133.08,
+    "replayTime": 133.083,
+    "frames": 15972,
+    "MB": 3.5,
+    "matchedKeyframes": 64,
+    "replayPoseChecks": 24
+  },
+  {
+    "id": "monte-lerno",
+    "length": 2050,
+    "time": 182.62,
+    "replayTime": 182.625,
+    "frames": 21917,
+    "MB": 4.81,
+    "matchedKeyframes": 88,
+    "replayPoseChecks": 24
+  },
+  {
+    "id": "turini-entrevaux",
+    "length": 1960,
+    "time": 165.33,
+    "replayTime": 165.325,
+    "frames": 19841,
+    "MB": 4.38,
+    "matchedKeyframes": 80,
+    "replayPoseChecks": 24
+  },
+  {
+    "id": "vargasen",
+    "length": 2240,
+    "time": 160.18,
+    "replayTime": 160.183,
+    "frames": 19224,
+    "MB": 4.16,
+    "matchedKeyframes": 77,
+    "replayPoseChecks": 24
+  },
+  {
+    "id": "panzerplatte",
+    "length": 2000,
+    "time": 153.58,
+    "replayTime": 153.583,
+    "frames": 18432,
+    "MB": 3.94,
+    "matchedKeyframes": 74,
+    "replayPoseChecks": 24
+  },
+  {
+    "id": "sweet-lamb",
+    "length": 1800,
+    "time": 151.67,
+    "replayTime": 151.667,
+    "frames": 18202,
+    "MB": 3.94,
+    "matchedKeyframes": 73,
+    "replayPoseChecks": 24
+  }
+]
+PASS 8 complete loaded stage replays, 15940 m actual live driving; 587 measured keyframes retained.
+{"jumpHeight":2.795301159951825,"airborneSubsteps":185,"landingCount":1,"recordedLanding":9.359586715698242,"driftLock":1,"recoveryBoundary":0.9999999999999989,"maxTapeMinutes":31.146666666666665}
+PASS actual jump/landing, wheel phase, handbrake, recovery cut, finite cameras, both-way seek, pause/restart, immutable finished state and bounded memory.
+PASS replay audio bridge: existing RPM/gear and actual landing telemetry, no skipped-event sounds, exactly one real landing, silence at pause/finish.

@@ -1,0 +1,17 @@
+{
+  "exactGrid": 436,
+  "wetMapFallbacks": 5,
+  "smallDepthSamples": 266,
+  "deeperThanTenMetres": 12,
+  "blockedSites": 12,
+  "roads": 0,
+  "remoteRecoveryMetres": 5146.01,
+  "cameraIndependentLakeBedMaxErrorM": 4.973799150320701e-14,
+  "doubleRecovery": false,
+  "shallowCrossing": true,
+  "wreckRecoveredSeconds": 3.01,
+  "weatherPolicy": {
+    "dry": 22,
+    "wet": 10.559999999999999
+  }
+}

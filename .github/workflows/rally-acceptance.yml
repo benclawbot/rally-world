@@ -1,0 +1,47 @@
+name: Rally World release acceptance
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: rally-acceptance-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  game-and-offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify actual index, entry digest, worker identity and controls
+        run: node tools/release-v85/release.cjs
+      - name: Drive every current stage entry, including garage restart and controller navigation
+        run: node tools/test_stage_entry.cjs --direct-stage
+      - name: Load all authored stage packs with the production loader
+        run: node tools/verify_stage_loader.cjs
+      - name: Exercise settings reload, storm position and conditions, map controller and startup failures
+        run: RALLY_V85_VISITS="$RUNNER_TEMP/visited.json" node tools/release-v85/ui-v85.cjs
+      - name: Check complete offline World/WRC, large atlas and worker, incomplete/quota/eviction recovery
+        run: RALLY_V85_VISITS="$RUNNER_TEMP/visited.json" node tools/test_pwa.cjs
+
+      - name: Drive and replay every current stage
+        run: |
+          node tools/test_full_geometry_drive.cjs
+          node tools/test_player_replay.cjs
+          node tools/test_turn_signs.cjs
+      - name: Verify six-car profiles and timing/collision regression
+        run: |
+          node tools/car/test_speed_envelopes.cjs
+          node tools/audit-v85/physics/test_v85.cjs dist/rally.js dist/rally-fc515839b2804782.js dist/assets
+          node tools/audit-v85/physics/test_site_house.cjs dist/rally.js dist/rally-fc515839b2804782.js dist/assets
+      - name: Check current worker protocol, geometry parity and vegetation
+        run: |
+          node tools/performance/test-worker-exact.cjs
+          node tools/vegetation-v82/test-pack-v8c.cjs
+      - name: Verify deterministic wet glass, wiper, storm and sound logic
+        run: node tools/audit-v85/weather/test-weather.cjs dist/rally.js "$RUNNER_TEMP/weather-v85"

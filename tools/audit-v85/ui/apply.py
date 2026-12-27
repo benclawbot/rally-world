@@ -1,0 +1,50 @@
+#!/usr/bin/env python3
+"""Guarded integration. Accepts other agents' transformed JS/HTML; never overwrites input."""
+import argparse,pathlib,re
+p=argparse.ArgumentParser()
+p.add_argument('kind',choices=['runtime','html']);p.add_argument('input');p.add_argument('output');args=p.parse_args()
+src=pathlib.Path(args.input).read_text()
+if pathlib.Path(args.input).resolve()==pathlib.Path(args.output).resolve():raise SystemExit('Distinct output required')
+root=pathlib.Path(__file__).resolve().parent
+def part(n):return (root/'src'/n).read_text().strip()
+def one(a,b):
+ global src
+ if src.count(a)!=1:raise ValueError(f'expected one anchor {a[:83]!r}, got {src.count(a)}')
+ src=src.replace(a,b)
+if args.kind=='runtime':
+ worker=re.search(r"new root.URL\('(?P<file>world-geometry-worker-[a-f0-9]{16}\.js)',base\)",src)
+ if not worker:raise ValueError('Current geometry worker URL binding not found')
+ one(worker.group(0),'new root.URL(rallyGeometryWorkerFileV85,base)')
+ one('(()=>{/**\n * @license','(()=>{\nconst rallyGeometryWorkerFileV85='+repr(worker['file'])+';\n'+part('boot.js')+'\n/**\n * @license')
+ one('const RallyStormPreviewV81=',part('navigation.js')+'\nconst RallyStormPreviewV81=')
+ one('function locationSpawn(){if(RallyStormPreviewV81)', 'function locationSpawn(){const saved=rallyResumeV85.checkpoint;if(saved)return {...get().spawn(saved.x,saved.z),heading:saved.heading};if(RallyStormPreviewV81)')
+ one('c.weatherElapsed=RallyStormPreviewV81.elapsed;}c.heightAt=', 'c.weatherElapsed=RallyStormPreviewV81.elapsed;}if(rallyResumeV85.checkpoint)c.weatherElapsed=rallyResumeV85.checkpoint.elapsed;c.heightAt=')
+ one('url.searchParams.set("car",RallyStage.sedan.id);url.searchParams.set("view",cameraName());','url.searchParams.set("car",RallyStage.sedan.id);url.searchParams.set("view",cameraName());rallyResumeV85.save(url,T.c);')
+ one('Changing graphics reloads the world at the nearest road to your current position. Your car and camera choice stay saved.', 'Changing graphics reloads here, keeping your car, camera, heading and weather time.')
+ one('url.searchParams.set("car",picked);url.searchParams.set("view","chase");','url.searchParams.set("car",picked);url.searchParams.set("view","chase");if(!T.demo&&!T.done)url.searchParams.set("start","1");else url.searchParams.delete("start");')
+ one('try{localStorage.setItem(damageModeKey,next)}catch{}',"try{localStorage.setItem(damageModeKey,next)}catch{}\n  try{const u=new URL(location.href);if(u.searchParams.has('damage')){u.searchParams.set('damage',next);history.replaceState(history.state,'',u.href)}}catch{}")
+ k=src.index(' function pad(o,pressed,edges){',src.index('const WorldMenu='))
+ k2=src.index(' function install(){',k)
+ if 'RallyNav.apply(spawn,close)' not in src[k:k2] or not 300<k2-k<1400:raise ValueError('Map pad changed')
+ one(src[k:k2],' '+part('map.js')+'\n')
+ one('opened=true;zoom=1;zoomCenter=','opened=true;padCommandsV85=false;V("map-pad-help").textContent="Map: stick moves • X places • A drives • Y commands • triggers zoom";zoom=1;zoomCenter=')
+ one('V("world-map-back").onclick=close;V("gv-start").onclick=', 'V("world-map-back").onclick=close;V("world-map-home").onclick=home;V("gv-start").onclick=')
+ one('V("nav-reset"),V("world-map-zoom-out")','V("nav-reset"),V("nav-snap"),V("world-map-home"),V("world-map-zoom-out")')
+ one('if(e.target?.id==="world-map-car"&&e.code!=="Escape"', 'if(e.target?.id==="nav-snap"&&e.code==="Space")return true;if(e.target?.id==="world-map-car"&&e.code!=="Escape"')
+ one('async function rallyProcAsset(n){\n let a=await kl(n);','async function rallyProcAsset(n){\n try {let a=await kl(n);')
+ one('return a;\n}\nasync function Vs(r){','return a;}catch(e){if(/^proc[-/]/.test(n))throw rallyBootV85.proc(e);throw e}\n}\nasync function Vs(r){\n rallyBootV85.begin();')
+ one('async function Gl(){let selectedStage=', 'async function Gl(){rallyBootV85.gl(V("road"));let selectedStage=')
+ one('if(RallyProcTrees.enabled&&typeof location!=="undefined"){','if(r?.rallyAssetKind==="proc-vegetation"&&RallyProcTrees.enabled&&typeof location!=="undefined"){')
+ one('V("message").textContent=r.message;se("boot",!0)', 'V("message").textContent=r.message;se("boot",!0);rallyBootV85.errorUI(r)')
+ one('se("boot",!1);directStageStart&&', 'rallyBootV85.commit(RallyStage.sedan.id);se("boot",!1);directStageStart&&')
+ one('let ticket={id,promise:null};\n ticket.promise=', 'let ticket={id,promise:null};rallyBootV85.begin();\n ticket.promise=')
+ one('Xt=true;return true;\n  }finally{paint?.close();if(residentCarJob===ticket)', 'rallyBootV85.commit(id,true);Xt=true;return true;\n  }finally{rallyBootV85.cancel();paint?.close();if(residentCarJob===ticket)')
+else:
+ one('<p id="message">Loading Rally World…</p>', '<p id="message" role="status">Loading Rally World…</p><div id="boot-actions" hidden><p id="boot-help"></p><button type="button" id="boot-retry">Retry</button><button type="button" id="boot-home">Main menu</button></div>')
+ one('<button id="nav-reset" type="button">Reset</button>', '<button id="nav-reset" type="button">Reset</button><label for="nav-snap"><input type="checkbox" id="nav-snap"> Snap start to road</label>')
+ one('<button type="button" id="world-map-back">← Back</button>', '<button type="button" id="world-map-back">← Back</button><button type="button" id="world-map-home">Main menu</button>')
+ one('<div id="menu-music-line"><span>', '<p id="offline-drive" role="status" hidden></p><div id="menu-music-line"><span>')
+ one('Enter drives.</p>', 'Enter drives. <span id="map-pad-help">Y opens gamepad commands.</span></p>')
+ one('#world-map-panel #nav-select button{', '#nav-select label{align-self:center;font:600 12px system-ui;color:#e3e8de;white-space:nowrap}#nav-select input{accent-color:#f6cd4c}#world-map-panel :focus-visible{outline:2px solid #ffe587;outline-offset:2px}#boot-actions button{cursor:pointer;margin:.3em;padding:.5em .9em}#world-map-panel #nav-select button{')
+pathlib.Path(args.output).write_text(src)
+

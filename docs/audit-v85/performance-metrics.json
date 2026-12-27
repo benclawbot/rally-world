@@ -1,0 +1,223 @@
+{
+  "baseline_runtime_sha256": "fc515839b28047827ac2a91ee07283e948800b71bd2dec60e65f6097beb6f021",
+  "perf_only_sha256": "c041b3881cb179c867d076a58bc4035bf18b58745e82e62490eb864deaea364c",
+  "runtime": "Production JS with mock-GL CPU timers; separately actual GLES3 draw stream executed via EGL llvmpipe. Not physical PC or browser scanout.",
+  "native_readbacks": [
+    {
+      "scenario": "static",
+      "frame": 0,
+      "rgba_sha256": "c04a55e3e0819924c745af6a8685b9bbcad0340fb20eb661749c5ce7bc05193b",
+      "dimensions": [
+        960,
+        540
+      ],
+      "identical": true
+    },
+    {
+      "scenario": "static",
+      "frame": 4,
+      "rgba_sha256": "926acea04ab663b6d8779307e2a024a8c0e28b794a5e2eca7213de9327a7f945",
+      "dimensions": [
+        960,
+        540
+      ],
+      "identical": true
+    },
+    {
+      "scenario": "camera",
+      "frame": 0,
+      "rgba_sha256": "7e62f7ecfc053296298908b29742d056557dab231bb0dedb4e67bdd8b0891711",
+      "dimensions": [
+        960,
+        540
+      ],
+      "identical": true
+    },
+    {
+      "scenario": "camera",
+      "frame": 8,
+      "rgba_sha256": "9213da3a1af626d49507a1b601baf2e41af5d11db07bd8c3870279b63947b02d",
+      "dimensions": [
+        960,
+        540
+      ],
+      "identical": true
+    },
+    {
+      "scenario": "camera",
+      "frame": 16,
+      "rgba_sha256": "521f88d71f326292f6adb8a803dcc6d0d9b8b3069f964a3bae30f046527a1fa4",
+      "dimensions": [
+        960,
+        540
+      ],
+      "identical": true
+    },
+    {
+      "scenario": "wrc",
+      "frame": 0,
+      "rgba_sha256": "b439315676ba984816b387f4ef2a84a0ce27c41b27f91485c9e5427f3a9fafbc",
+      "dimensions": [
+        960,
+        540
+      ],
+      "identical": true
+    },
+    {
+      "scenario": "wrc",
+      "frame": 3,
+      "rgba_sha256": "c6f2a3d11f103f15a7b81d997da640c2350477df0b2ed49e545a61d222a0ab9a",
+      "dimensions": [
+        960,
+        540
+      ],
+      "identical": true
+    }
+  ],
+  "camera_switch": {
+    "base": {
+      "llvmpipe_ms": {
+        "11": 97.572,
+        "12": 2900.683,
+        "13": 145.113
+      },
+      "first_driver_frame": 12,
+      "native_errors": 0
+    },
+    "proposed": {
+      "llvmpipe_ms": {
+        "11": 298.66,
+        "12": 274.532,
+        "13": 281.658
+      },
+      "first_driver_frame": 12,
+      "native_errors": 0
+    }
+  },
+  "delayed_decor": {
+    "gate-original": {
+      "real_removed_nearest_tile": "-6:-1",
+      "presented": 2,
+      "frames": 12,
+      "final": {
+        "requested": 1,
+        "ready": 24,
+        "decoded": 0,
+        "fallback": 0,
+        "drawHolds": 10,
+        "lateTiles": 10,
+        "peakTiles": 24,
+        "retainedBytes": 10102784
+      },
+      "resident_draws": 90
+    },
+    "gate-candidate": {
+      "real_removed_nearest_tile": "-6:-1",
+      "presented": 12,
+      "frames": 12,
+      "final": {
+        "requested": 1,
+        "ready": 24,
+        "decoded": 0,
+        "fallback": 0,
+        "drawHolds": 0,
+        "residentFallbackFrames": 10,
+        "lateTiles": 10,
+        "peakTiles": 24,
+        "retainedBytes": 10102784
+      },
+      "resident_draws": 90
+    }
+  },
+  "paired_150_frame_moving_drive": {
+    "base": {
+      "distance_m": 109.30655828279131,
+      "hits": 0,
+      "cpu_paint": {
+        "p50_ms": 17.782,
+        "p95_ms": 30.603,
+        "p99_ms": 40.009
+      },
+      "main_foliage": {
+        "p50_ms": 9.342,
+        "p95_ms": 15.584,
+        "p99_ms": 21.697
+      },
+      "reflection_foliage_when_updated": {
+        "p50_ms": 3.136,
+        "p95_ms": 7.549,
+        "p99_ms": 8.992
+      }
+    },
+    "proposed": {
+      "distance_m": 109.30655828279131,
+      "hits": 0,
+      "cpu_paint": {
+        "p50_ms": 17.227,
+        "p95_ms": 29.276,
+        "p99_ms": 42.807
+      },
+      "main_foliage": {
+        "p50_ms": 7.831,
+        "p95_ms": 14.405,
+        "p99_ms": 23.158
+      },
+      "reflection_foliage_when_updated": {
+        "p50_ms": 2.423,
+        "p95_ms": 6.683,
+        "p99_ms": 7.689
+      }
+    },
+    "same_physics_every_frame": true
+  },
+  "main_thread_cpu_abba": {
+    "base-1": {
+      "main_foliage_cpu": {
+        "p50_ms": 11.995,
+        "p95_ms": 15.998,
+        "p99_ms": 16.002
+      },
+      "main_foliage_wall": {
+        "p50_ms": 11.523,
+        "p95_ms": 15.154,
+        "p99_ms": 17.415
+      }
+    },
+    "base-2": {
+      "main_foliage_cpu": {
+        "p50_ms": 11.998,
+        "p95_ms": 16.32,
+        "p99_ms": 20.038
+      },
+      "main_foliage_wall": {
+        "p50_ms": 12.986,
+        "p95_ms": 17.178,
+        "p99_ms": 23.654
+      }
+    },
+    "proposed-1": {
+      "main_foliage_cpu": {
+        "p50_ms": 8.348,
+        "p95_ms": 15.997,
+        "p99_ms": 23.226
+      },
+      "main_foliage_wall": {
+        "p50_ms": 9.838,
+        "p95_ms": 15.65,
+        "p99_ms": 23.929
+      }
+    },
+    "proposed-2": {
+      "main_foliage_cpu": {
+        "p50_ms": 8.0,
+        "p95_ms": 18.614,
+        "p99_ms": 23.913
+      },
+      "main_foliage_wall": {
+        "p50_ms": 9.646,
+        "p95_ms": 17.966,
+        "p99_ms": 33.204
+      }
+    }
+  }
+}

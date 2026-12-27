@@ -1,140 +1,95 @@
-/* Rally World: release-specific, same-origin offline support.
-   Each registration URL binds this worker to the immutable HTML entry script.
-   New releases wait until previous clients close. No all-stage precache. */
+/* Rally World V85: cache a verified drive, not individual "visited" guesses.
+   Generation-scoped assets; no unrelated tour stages, audio, or third-party content. */
 'use strict';
 const base=new URL(self.registration.scope),entry=new URL(self.location.href).searchParams.get('entry');
 if(!/^rally-[a-f0-9]{16}\.js$/.test(entry||''))throw Error('Missing release identity');
-const absolute=path=>new URL(path,base).href,ns='fir-pass-rally-pwa-',prefix=ns+'v1:'+entry+':';
-const CORE=prefix+'shell',DATA=prefix+'assets',META=prefix+'metadata';
-const shell='index.html',htmlKey=absolute(shell),limit=80*1024*1024,maxEntries=144,maxFile=12*1024*1024;
+const absolute=p=>new URL(p,base).href,ns='fir-pass-rally-pwa-',prefix=ns+'v2:'+entry+':';
+const CORE=prefix+'shell',DATA=prefix+'assets',META=prefix+'metadata',TEMP=prefix+'pending',indexKey=absolute('__fir_private/bundles');
+const htmlKey=absolute('index.html'),limit=80*1024*1024,maxEntries=144,perFile=32*1024*1024;
 const staticFiles=['manifest.webmanifest','pwa.js','icons/icon-192.png','icons/icon-512.png','icons/maskable-192.png','icons/maskable-512.png','icons/apple-touch.png','icons/favicon.png','favicon.ico'];
-const entryOf=html=>html.match(/<script src="(rally-[a-f0-9]{16}\.js)"/)?.[1];
-const ok=r=>r.ok&&r.status===200&&!r.redirected;
-const network=url=>fetch(url,{cache:'no-store'});
-function localPath(url){
- let u;try{u=new URL(url);}catch{return '';}
- if(u.origin!==base.origin||!u.pathname.startsWith(base.pathname))return '';
- return u.pathname.slice(base.pathname.length);
+const entryOf=h=>h.match(/<script src="(rally-[a-f0-9]{16}\.js)"/)?.[1];
+const ok=r=>!!r&&r.ok&&r.status===200&&!r.redirected;
+const network=u=>fetch(u,{cache:'no-store'});
+function path(url){try{const u=new URL(url);return u.origin===base.origin&&u.pathname.startsWith(base.pathname)?u.pathname.slice(base.pathname.length):null}catch{return null}}
+function allowed(u){const p=path(u);return p!==null&&(/^assets\/(?:[A-Za-z0-9_.-]+\/)*[A-Za-z0-9_.-]+\.(?:bin\.gz|raw\.gz|json|webp|png|jpg|jpeg)$/i.test(p)||/^world-geometry-worker-[a-f0-9]{16}\.js$/.test(p))&&(!new URL(u).search||/^\?b=\d+$/.test(new URL(u).search))}
+const full=r=>ok(r)&&!r.headers.get('content-range')&&!/text\/html/i.test(r.headers.get('content-type')||'');
+let writes=Promise.resolve(),counter=0;
+function serial(fn){const p=writes.then(fn);writes=p.catch(()=>{});return p}
+const clientKey=id=>absolute('__fir_private/client/'+encodeURIComponent(id));
+async function bind(id){if(!id)return;const m=await caches.open(META);if(await m.match(clientKey(id)))return;await m.put(clientKey(id),new Response(entry));const a=(await m.keys()).filter(k=>k.url.includes('/client/'));while(a.length>128)await m.delete(a.shift())}
+async function bound(id){return !!id&&!!await(await caches.open(META)).match(clientKey(id))}
+async function loadIndex(){try{return JSON.parse(await (await(await caches.open(META)).match(indexKey)).text())}catch{return {}}}
+async function saveIndex(i){await(await caches.open(META)).put(indexKey,new Response(JSON.stringify(i)))}
+async function rows(c){const entries=new Map();for(const k of await c.keys()){const r=await c.match(k),size=Number(r?.headers.get('x-fir-bytes'));if(size>0)entries.set(k.url,size)}return entries}
+const total=a=>[...a.values()].reduce((n,v)=>n+v,0);
+async function normalized(response){if(!full(response))return null;if(Number(response.headers.get('content-length'))>perFile)return null;const b=await response.arrayBuffer(),n=b.byteLength;if(!n||n>perFile)return null;
+ const h=new Headers(response.headers);h.delete('content-encoding');h.delete('content-length');h.set('x-fir-bytes',String(n));return [n,new Response(b,{status:200,headers:h})]}
+self.addEventListener('install',ev=>ev.waitUntil((async()=>{const [page,js]=await Promise.all([network(htmlKey),network(absolute(entry))]);if(!ok(page)||entryOf(await page.clone().text())!==entry||!full(js))throw Error('Release changed during install');
+ const digest=[...new Uint8Array(await crypto.subtle.digest('SHA-256',await js.clone().arrayBuffer()))].map(x=>x.toString(16).padStart(2,'0')).join('');if('rally-'+digest.slice(0,16)+'.js'!==entry)throw Error('Release integrity check failed');
+ const c=await caches.open(CORE);await c.put(htmlKey,page);await c.put(absolute(entry),js);await Promise.all(staticFiles.map(async p=>{const r=await network(absolute(p));if(!full(r))throw Error('Missing application asset: '+p);await c.put(absolute(p),r)}))})()));
+self.addEventListener('activate',ev=>ev.waitUntil((async()=>{for(const n of await caches.keys())if(n.startsWith(ns)&&(!n.startsWith(prefix)||n===TEMP))await caches.delete(n);await self.clients.claim()})()));
+const driveId=d=>[d.mode,d.stage,d.car,d.graphics,d.foliage].join('.');
+function descriptor(d){
+ const stages=['fir-pass','ouninpohja','fafe','monte-lerno','turini-entrevaux','vargasen','panzerplatte','sweet-lamb'];
+ if(d?.v!==85||!(d.mode==='world'&&d.stage==='open-world'||d.mode==='stage'&&stages.includes(d.stage))||!['works','a3','gr','i20','bmw','ferrari'].includes(d.car)||!['auto','low','balanced','medium','high','ultra'].includes(d.graphics)||!['proc','legacy'].includes(d.foliage)||!Array.isArray(d.urls)||d.urls.length>maxEntries)return null;
+ if(d.urls.some(u=>typeof u!=='string'||!allowed(u)))return null;
+ const urls=[...new Set(d.urls)],p=urls.map(path);
+ if(!p.some(x=>/^assets\/cockpit-.*\.bin\.gz$/.test(x))||!p.some(x=>x.endsWith('.webp')))return null;
+ if(d.mode==='world'?!p.some(x=>/^world-geometry-worker-/.test(x)):d.stage==='fir-pass'?!p.includes('assets/course.json'):!p.some(x=>x.startsWith('assets/stage-tour/')))return null;
+ return {mode:d.mode,stage:d.stage,car:d.car,graphics:d.graphics,foliage:d.foliage,urls,stamp:Date.now()}
 }
-function stageAsset(url){
- const p=localPath(url);
- return /^assets\/(?:[A-Za-z0-9_.-]+\/)*[A-Za-z0-9_.-]+\.(?:bin\.gz|raw\.gz|json|webp|png|jpg|jpeg)$/i.test(p);
-}
-function full(r){return ok(r)&&!r.headers.get('content-range')&&!/text\/html/i.test(r.headers.get('content-type')||'');}
-const clientKey=id=>absolute('__fir_private/client/'+id),lastStageKey=absolute('__fir_private/last-stage');
-let writes=Promise.resolve();
-async function bindClient(id){
- if(!id)return;
- const m=await caches.open(META);
- await m.put(clientKey(id),new Response(entry));
- // Bound the metadata even across many closed tabs or interrupted navigations.
- const keys=(await m.keys()).filter(k=>k.url.includes('/client/'));
- while(keys.length>128)await m.delete(keys.shift());
-}
-async function bound(id){
- if(!id)return false;
- const found=await (await caches.open(META)).match(clientKey(id));
- return found&&await found.text()===entry;
-}
-self.addEventListener('install',event=>event.waitUntil((async()=>{
- const [page,runtime]=await Promise.all([network(htmlKey),network(absolute(entry))]);
- if(!ok(page)||entryOf(await page.clone().text())!==entry||!full(runtime))throw Error('Release changed during install');
- // A hashed entry must actually contain those bytes, not a fallback page or previous runtime.
- const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await runtime.clone().arrayBuffer())),x=>x.toString(16).padStart(2,'0')).join('');
- if(entry!=='rally-'+digest.slice(0,16)+'.js')throw Error('Release integrity check failed');
- const c=await caches.open(CORE);
- await c.put(htmlKey,page);await c.put(absolute(entry),runtime);
- await Promise.all(staticFiles.map(async p=>{const r=await network(absolute(p));if(!full(r))throw Error('Missing application asset: '+p);await c.put(absolute(p),r);}));
-})()));
-self.addEventListener('activate',event=>event.waitUntil((async()=>{
- for(const name of await caches.keys())if(name.startsWith(ns)&&!name.startsWith(prefix))await caches.delete(name);
- await self.clients.claim();
-})()));
-async function navigation(event){
- const url=new URL(event.request.url);
- let response;
- try{response=await network(event.request);}catch{}
- if(response){
-  // Always ask the server which version it serves; never show a cached shell online.
-  if(ok(response)&&entryOf(await response.clone().text())===entry)await bindClient(event.resultingClientId||event.clientId).catch(()=>{});
-  // A fresh, different release uses its own worker and cannot read/write this release's cache.
-  return response;
- }else{
-  const c=await caches.open(CORE),saved=await c.match(htmlKey);
-  if(!saved)return new Response('Rally World needs an internet connection for its first launch.',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}});
-  if(!url.searchParams.has('stage')){
-   const last=await (await caches.open(META)).match(lastStageKey);
-   const id=last&&await last.text();
-   if(id&&id!=='fir-pass'&&/^[a-z-]{1,40}$/.test(id)){url.searchParams.set('stage',id);return Response.redirect(url.href,302);}
-  }
-  await bindClient(event.resultingClientId||event.clientId).catch(()=>{});
-  return saved;
- }
-}
-function store(request,response){
- // Return the fetched response without delaying play; serialize cache trimming.
- // Store actual decoded length, not an untrusted compressed HTTP Content-Length.
- const task=writes.catch(()=>{}).then(async()=>{
-  if(!full(response))return;
-  const body=await response.arrayBuffer(),bytes=body.byteLength;
-  if(!bytes||bytes>maxFile)return;
-  const c=await caches.open(DATA),old=await c.match(request);
-  if(old)await c.delete(request);
-  const keys=await c.keys(),items=[];let size=0;
-  for(const key of keys){
-   const r=await c.match(key),n=Number(r?.headers.get('x-fir-bytes')||maxFile);
-   size+=n;items.push([key,n]);
-  }
-  while(items.length&&(size+bytes>limit||items.length>=maxEntries)){
-   const [key,n]=items.shift();await c.delete(key);size-=n;
-  }
-  const headers=new Headers(response.headers);headers.delete('content-encoding');headers.delete('content-length');headers.set('x-fir-bytes',String(bytes));
-  await c.put(request,new Response(body,{status:200,headers}));
- });
- writes=task;return task.catch(()=>{});
-}
-async function asset(event){
- const request=event.request;
- if(!await bound(event.clientId).catch(()=>false))return fetch(request);
- const c=await caches.open(DATA).catch(()=>null);
- const cached=c&&await c.match(request).catch(()=>null);
- // Versioned URLs may be served immediately. Mutable assets revalidate online
- // and cached bytes remain scoped to the exact runtime generation.
- if(cached&&/-[a-f0-9]{10,16}\./.test(localPath(request.url)))return cached;
+async function stageAndPublish(d){
+ const c=await caches.open(DATA),stage=await caches.open(TEMP),existing=await rows(c),expected=new Map(),added=[],i=await loadIndex();const key=driveId(d);let committed=false;
  try{
-  const response=await fetch(request);
-  if(full(response))event.waitUntil(store(request,response.clone()));
-  return response;
- }catch(err){if(cached)return cached;throw err;}
+  // Copy only missing bodies into a temporary namespace; old ready bundles
+  // stay playable if download/quota/integrity fails. Real bytes, never estimates.
+  for(const url of d.urls){if(existing.has(url)){expected.set(url,existing.get(url));continue}
+   const norm=await normalized(await fetch(url));if(!norm)throw Error('missing or oversized asset');expected.set(url,norm[0]);
+   if(total(expected)>limit)throw Error('bundle exceeds offline budget');await stage.put(url,norm[1]);}
+  if(total(expected)>limit)throw Error('bundle exceeds offline budget');
+  for(const [url,size] of expected){if(existing.has(url))continue;const r=await stage.match(url);if(!r)throw Error('staging interrupted');await c.put(url,r);added.push(url);existing.set(url,size)}
+  // Re-read all selected keys at publish time, including those cached before
+  // this drive. A write or eviction can never silently mean "complete".
+  for(const u of d.urls)if(!await c.match(u))throw Error('incomplete candidate');
+  const keep=new Map(expected),out={[key]:d};
+  for(const b of Object.values(i).filter(b=>driveId(b)!==key).sort((a,b)=>b.stamp-a.stamp)){const union=new Map(keep);let all=true;for(const u of b.urls){if(!existing.has(u)){all=false;break}union.set(u,existing.get(u))}
+   if(all&&union.size<=maxEntries&&total(union)<=limit){out[driveId(b)]=b;for(const [u,v] of union)keep.set(u,v)}}
+  // Spare capacity may retain recently visited temporary assets, but cannot
+  // evict a file referenced by a drive we advertise.
+  let used=total(keep);for(const [u,n] of [...existing].reverse())if(!keep.has(u)&&used+n<=limit&&keep.size<maxEntries){keep.set(u,n);used+=n}
+  await saveIndex(out);committed=true;
+  for(const u of existing.keys())if(!keep.has(u))await c.delete(u);
+  return true;
+ }catch(e){if(!committed)for(const u of added)await c.delete(u);return false}
+ finally{await caches.delete(TEMP)}
 }
-self.addEventListener('fetch',event=>{
- const req=event.request,p=localPath(req.url);
- if(req.method!=='GET'||req.headers.has('range')||(!p&&new URL(req.url).href!==absolute('')&&!new URL(req.url).href.startsWith(absolute('')+'?')))return;
- if(req.mode==='navigate'&&(p===''||p===shell)){event.respondWith(navigation(event));return;}
- if(p===entry||staticFiles.includes(p)){
-  event.respondWith((async()=>{
-   const c=await caches.open(CORE).catch(()=>null),cached=c&&await c.match(absolute(p)).catch(()=>null);
-   // Shell files cannot be mixed with an updated app document.
-   if(cached&&(p===entry||await bound(event.clientId).catch(()=>false)))return cached;
-   return fetch(req);
-  })());return;
- }
- if(stageAsset(req.url))event.respondWith(asset(event));
+async function verifiedBundles(){const idx=await loadIndex(),c=await caches.open(DATA),live={};const present=new Set((await c.keys()).map(k=>k.url));for(const [key,b] of Object.entries(idx))if(b.urls.every(u=>present.has(u)))live[key]=b;
+ if(Object.keys(live).length!==Object.keys(idx).length)await saveIndex(live);return Object.values(live).sort((a,b)=>b.stamp-a.stamp)}
+function destination(b,from){const url=new URL(from);if(b.mode==='world'){url.searchParams.set('mode','world');url.searchParams.delete('stage')}else{url.searchParams.delete('mode');url.searchParams.set('stage',b.stage)}
+ url.searchParams.set('car',b.car);url.searchParams.set('graphics',b.graphics);url.searchParams.set('procTrees',b.foliage==='legacy'?'0':'1');return url}
+function unavailable(bundles){const links=bundles.map(b=>'<li><a href="'+destination(b,base).href.replaceAll('&','&amp;')+'">'+(b.mode==='world'?'Open World':b.stage)+' · '+b.car+' · '+b.graphics+'</a></li>').join('');return new Response('<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width"><title>Rally World · Offline</title><style>body{background:#11191d;color:#edf4f2;font:18px system-ui;max-width:38em;margin:12vh auto;padding:1rem}a{color:#ffd271}li{margin:.7em 0}</style><h1>Rally World is offline</h1><p>This combination of map, car and graphics has not been saved completely. Reconnect to load it.</p>'+(links?'<h2>Available offline</h2><ul>'+links+'</ul>':''),{status:503,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}})}
+async function navigation(e){
+ const u=new URL(e.request.url);let r;try{r=await network(e.request)}catch{}
+ if(r){if(ok(r)&&entryOf(await r.clone().text())===entry)await bind(e.resultingClientId||e.clientId).catch(()=>{});return r}
+ const choices=await serial(verifiedBundles),p=u.searchParams,explicit=p.has('stage')||p.has('mode'),isWorld=p.get('mode')==='world',mode=isWorld?'world':'stage';
+ const match=choices.find(b=>(!explicit||b.mode===mode&&(isWorld||b.stage===(p.get('stage')||'fir-pass')))&&(!p.has('car')||p.get('car')===b.car)&&(!p.has('graphics')||p.get('graphics')===b.graphics)&&(!p.has('procTrees')||(p.get('procTrees')==='0')===(b.foliage==='legacy')));
+ if(!match)return unavailable(choices);
+ const dest=destination(match,u);if(dest.href!==u.href)return Response.redirect(dest.href,302);
+ const shell=await(await caches.open(CORE)).match(htmlKey);if(!shell)return unavailable([]);await bind(e.resultingClientId||e.clientId);return shell;
+}
+let looseInfo=null;
+async function loose(url,response){const c=await caches.open(DATA);if(await c.match(url))return;const n=await normalized(response);if(!n)return;
+ // Best-effort first load uses free space only. Never evict confirmed bundles
+ // for thumbnails or partial downloads. Avoid rescanning all files per fetch.
+ if(!looseInfo)looseInfo=await rows(c);if(looseInfo.size>=maxEntries||total(looseInfo)+n[0]>limit)return;await c.put(url,n[1]);looseInfo.set(url,n[0])}
+async function asset(e){if(!await bound(e.clientId).catch(()=>false))return fetch(e.request);
+ const u=e.request.url,c=await caches.open(DATA),cached=await c.match(u);if(cached&&/-[a-f0-9]{10,20}\./.test(path(u)))return cached;
+ try{const r=await fetch(e.request);if(!cached&&full(r)){const copy=r.clone();e.waitUntil(serial(()=>loose(u,copy)).catch(()=>{}))}return r}catch(err){if(cached)return cached;throw err}}
+self.addEventListener('fetch',e=>{const req=e.request,p=path(req.url);if(req.method!=='GET'||req.headers.has('range')||p===null)return;
+ if(req.mode==='navigate'&&(p===''||p==='index.html')){e.respondWith(navigation(e));return}
+ if(p===entry||staticFiles.includes(p)){e.respondWith((async()=>{const c=await caches.open(CORE),cached=await c.match(absolute(p));if(cached&&(p===entry||await bound(e.clientId)))return cached;return fetch(req)})());return}
+ if(allowed(req.url))e.respondWith(asset(e));
 });
-self.addEventListener('message',event=>{
- if(event.data?.type!=='fir-cache-visited'||event.data.entry!==entry||!event.source?.id)return;
- event.waitUntil((async()=>{
-  await bindClient(event.source.id);
-  // The first page might have obtained its assets before service-worker activation.
-  // Reuse only its own visited, successful scene requests: never other Tour stages.
-  const urls=[...new Set(Array.isArray(event.data.urls)?event.data.urls:[])].filter(u=>typeof u==='string'&&stageAsset(u)).slice(0,maxEntries);
-  let complete=true;const c=await caches.open(DATA);
-  for(const url of urls){
-   if(await c.match(url))continue;
-   try{const r=await fetch(url);if(full(r)){await store(url,r);if(!await c.match(url))complete=false;}else complete=false;}catch{complete=false;}
-  }
-  if(complete&&urls.length&&/^[a-z-]{1,40}$/.test(event.data.stage||'')){
-   await (await caches.open(META)).put(lastStageKey,new Response(event.data.stage));
-  }
- })());
-});
+self.addEventListener('message',e=>{if(e.data?.type!=='rally-offline-publish'||e.data.entry!==entry||!e.source?.id)return;
+ e.waitUntil(serial(async()=>{const d=descriptor(e.data.visit);if(!d)return;await bind(e.source.id);const ready=await stageAndPublish(d);looseInfo=null;e.source.postMessage?.({type:'rally-offline-result',entry,key:driveId(d),ready})}));});
+
