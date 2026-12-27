@@ -346,6 +346,14 @@ td:last-child,#pad{color:var(--gold)}
 
 #hud.with-dial:not(.free) #instruments{visibility:hidden}#hud.with-dial:not(.free) #stat{margin-right:calc(var(--size) + 1em)}
 
+
+#regional-trial-controls{flex:1 1 100%;display:flex;justify-content:flex-end;align-items:end;gap:7px;flex-wrap:wrap;border-top:1px solid #71818355;padding-top:7px}
+#regional-trial-controls label{font:700 10px var(--mono);color:#e7d5a5;display:grid;gap:3px}#regional-trial-controls select{max-width:min(38vw,290px);min-height:33px;padding:4px 7px;background:#121e25;color:#fff;border:1px solid #6d8491;border-radius:4px}#regional-trial-controls select:disabled{opacity:.55}#regional-trial-arm{background:#ffcf65!important;color:#182025!important;font-weight:800}#regional-trial-info{font:600 11px var(--mono);color:#e4dcc0;white-space:nowrap}#regional-trial-controls #regional-trial-info{flex:1 1 100%;text-align:right}
+#regional-trial-hud,#regional-trial-nearby{position:fixed;top:max(9%,62px);left:50%;transform:translateX(-50%);white-space:pre-line;text-align:center;max-width:85vw;pointer-events:none;z-index:4;font:700 clamp(12px,1.3vw,19px)/1.45 var(--mono);padding:9px 16px;color:#fff7d9;background:#071821df;border-left:3px solid #ffd36b;box-shadow:0 6px 26px #0005;border-radius:5px}
+#regional-trial-nearby{font-size:clamp(10px,1.1vw,14px)}
+#regional-trial-result{position:fixed;inset:0;display:grid;place-items:center;z-index:45;background:#08121bd5;padding:12px;color:#fff}#regional-trial-result[hidden]{display:none}.trial-result-card{width:min(550px,96vw);padding:clamp(18px,4vw,36px);background:#15232b;border:1px solid #efcc6c80;border-radius:14px;box-shadow:0 20px 70px #0009;text-align:center}.trial-result-card h2{color:#ffd36b;font:900 italic clamp(28px,5vw,47px) Arial;margin:15px 0 2px}.trial-result-card strong{font:800 clamp(26px,4vw,40px) var(--mono)}.trial-result-card .actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.trial-result-card button{min-height:44px}.trial-result-card button:focus-visible,.trial-result-card button[data-pad-focus]{outline:2px solid #ffd36b;outline-offset:3px}
+@media(max-height:500px){#regional-trial-controls{gap:4px;padding-top:3px}#regional-trial-controls select{min-height:28px;font-size:12px}#regional-trial-hud{top:48px;font-size:12px;padding:5px 9px}}
+
 </style></head>
 <body><audio id="menu-track" preload="auto" loop src="assets/nightly-build-sprint-7b55dc3ddca6999b.mp3"></audio><canvas id="road" aria-label="Rally World 3D driving simulator"></canvas>
 <div id="boot"><section><div class="stamp">OPEN WORLD &nbsp; / &nbsp; WRC STAGES</div><h1>Rally World</h1><div id="load"><i></i></div><p id="message" role="status">Loading Rally World…</p><div id="boot-actions" hidden><p id="boot-help"></p><button type="button" id="boot-retry">Retry</button><button type="button" id="boot-home">Main menu</button></div></section></div>
@@ -367,7 +375,7 @@ td:last-child,#pad{color:var(--gold)}
 <div id="hints"><span><kbd>WASD</kbd> Drive</span><span><kbd>Q</kbd><kbd>E</kbd> Shift</span><span><kbd>C</kbd> View</span><span><kbd>Esc</kbd> Controls</span></div>
 <div id="stat" hidden><span id="world-time" hidden></span><span id="clock">00:00.00</span><span id="distance" class="mono"></span><span id="body-damage" class="mono" hidden aria-label="Vehicle damage" style="color:var(--gold);white-space:nowrap"></span></div>
 </footer>
-<div id="progress" hidden><i></i></div>
+<div id="regional-trial-hud" hidden></div><div id="regional-trial-nearby" hidden></div><div id="progress" hidden><i></i></div>
 <button id="roadside" hidden>Recover car</button><div id="toast" hidden></div></main>
 <div id="menu" hidden role="dialog" aria-modal="true" aria-labelledby="pause-title">
   <article class="pause-shell">
@@ -382,7 +390,7 @@ td:last-child,#pad{color:var(--gold)}
         <div class="actions pause-race">
           <button class="primary" id="resume">Resume <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z" fill="currentColor" stroke="none"/></svg></button>
           <button class="secondary" id="recover">Recover</button>
-          <button class="secondary" id="restart">Restart</button>
+          <button class="secondary" id="restart">Restart</button><button class="secondary" id="regional-trial-exit" hidden>Leave race</button>
           <button class="secondary" id="watch">Stage preview</button>
           <button class="secondary" id="stage-pause">Stages</button>
           <button class="secondary" id="garage-pause">Cars</button>
@@ -432,6 +440,7 @@ td:last-child,#pad{color:var(--gold)}
   </article>
 </div>
 <div id="finish" hidden><article><div class="stamp">RALLY WORLD &nbsp; / &nbsp; FINISH</div><h1 id="result"></h1><p id="best"></p><p id="finish-replay-note"></p><p class="pad-guide">Joypad: stick / D-pad to move · A / ✕ to select · B / ○ to replay</p><div class="actions"><button class="primary" id="again">Drive again</button><button class="secondary" id="replay" disabled>Replay run</button><button class="secondary" id="stage-finish">Stages</button><button class="secondary" id="garage-finish">Cars</button></div></article></div>
+<section id="regional-trial-result" role="dialog" aria-modal="true" aria-labelledby="regional-trial-result-title" hidden><article class="trial-result-card"><div class="stamp">RALLY WORLD · REGIONAL RACE</div><h2 id="regional-trial-result-title"></h2><p id="regional-trial-result-name"></p><strong id="regional-trial-result-time"></strong><p id="regional-trial-result-note"></p><div class="actions"><button class="primary" id="regional-trial-retry">Race again</button><button class="secondary" id="regional-trial-leave">Resume free drive</button></div></article></section>
 <section id="replay-panel" aria-label="Completed rally replay" hidden>
  <div class="replay-top">
   <div><span class="replay-tag">RUN REPLAY · ACTUAL DRIVE</span><h2 id="replay-stage">Rally World</h2><span id="replay-result"></span></div>
@@ -520,7 +529,12 @@ td:last-child,#pad{color:var(--gold)}
 <section id="world-map-panel" role="dialog" aria-modal="true" aria-labelledby="world-map-title" hidden>
  <header><div><div class="atlas-kicker">RALLY WORLD / FREE DRIVE</div><h1 id="world-map-title">Route planner</h1></div><div id="nav-select"><button id="nav-from" type="button">A · Start</button><button id="nav-to" type="button">B · Destination</button><button id="nav-reset" type="button">Reset</button><label for="nav-snap"><input type="checkbox" id="nav-snap"> Snap start to road</label></div><span id="world-map-stats"></span><button type="button" id="world-map-back">← Back</button><button type="button" id="world-map-home">Main menu</button></header>
  <div class="atlas-frame"><div id="world-map-zoom"><button id="world-map-zoom-out" type="button" aria-label="Zoom out" disabled>−</button><span id="world-map-zoom-level">1×</span><button id="world-map-zoom-in" type="button" aria-label="Zoom in">+</button></div><canvas id="world-map-canvas" width="1280" height="720" tabindex="0" aria-label="World map. Use arrows to move, Space to set a point, Enter to drive."></canvas></div>
- <footer><div><div id="nav-info" role="status"></div><strong id="world-map-location"></strong><p>Click the map to set A or B. Space places a point. Enter drives. <span id="map-pad-help">Y opens gamepad commands.</span></p></div><div id="world-map-actions"><label for="world-map-car">CAR <select id="world-map-car"><optgroup label="Rally cars"><option value="works">Subaru Impreza 22B STi</option><option value="i20">Hyundai i20 WRC</option><option value="gr">Toyota GR Yaris Rally1</option><option value="a3">Audi A3 Sportback</option></optgroup><optgroup label="Road cars"><option value="bmw">BMW M4 F82</option><option value="ferrari">LaFerrari concept</option></optgroup></select></label><button id="gv-start" type="button" style="border-color:#ffa955;color:#ffcc84">Greenvale Sprint</button><button id="world-map-spawn" type="button">Drive at marker</button></div></footer>
+ <footer><div><div id="nav-info" role="status"></div><strong id="world-map-location"></strong><p>Click the map to set A or B. Space places a point. Enter drives. <span id="map-pad-help">Y opens gamepad commands.</span></p></div><div id="world-map-actions"><div id="regional-trial-controls" aria-label="Regional races">
+  <label for="regional-trial-select">RACE <select id="regional-trial-select" aria-label="Regional race">
+    <option value="white-ridge-frost">White Ridge Frost Run</option><option value="highland-hairpins">Highland Hairpins</option><option value="pinehaven-forest">Pinehaven Forest Sprint</option><option value="lake-shore">Lake District Lakeside Sprint</option><option value="copper-ascent">Copper Creek Ascent</option><option value="dunes-sprint">Saffron Dunes Sprint</option><option value="redstone-canyon">Redstone Canyon Sprint</option><option value="mesa-sunset">Sunset Mesa Ridge Run</option>
+  </select></label><label for="regional-trial-mode">MODE <select id="regional-trial-mode"><option value="solo">Solo time trial</option><option value="duel">Head-to-head</option></select></label>
+  <label for="regional-trial-difficulty">RIVAL <select id="regional-trial-difficulty" disabled><option value="rookie">1 · Rookie</option><option value="club">2 · Club</option><option value="sport" selected>3 · Sport</option><option value="pro">4 · Pro</option><option value="elite">5 · Elite</option></select></label>
+  <button type="button" id="regional-trial-arm">Start race</button><button type="button" id="regional-trial-cancel" hidden>Leave race</button><span id="regional-trial-info" role="status"></span></div><label for="world-map-car">CAR <select id="world-map-car"><optgroup label="Rally cars"><option value="works">Subaru Impreza 22B STi</option><option value="i20">Hyundai i20 WRC</option><option value="gr">Toyota GR Yaris Rally1</option><option value="a3">Audi A3 Sportback</option></optgroup><optgroup label="Road cars"><option value="bmw">BMW M4 F82</option><option value="ferrari">LaFerrari concept</option></optgroup></select></label><button id="gv-start" type="button" style="border-color:#ffa955;color:#ffcc84">Greenvale Sprint</button><button id="world-map-spawn" type="button">Drive at marker</button></div></footer>
 </section>
-<script src="rally-8d6d3329aae1148e.js"></script>
+<script src="rally-c0a30f412471efd8.js"></script>
 </body></html>

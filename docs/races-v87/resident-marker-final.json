@@ -1,0 +1,107 @@
+{
+  "entry": "rally-c0a30f412471efd8.js",
+  "results": [
+    {
+      "id": "white-ridge-frost",
+      "mode": "solo",
+      "difficulty": "sport",
+      "gates": 56,
+      "expected": 56,
+      "elapsed": 1.469968244801513,
+      "record": false,
+      "outcome": "FINISHED",
+      "rankEligible": true,
+      "stageMs": 259.2122029999955
+    },
+    {
+      "id": "highland-hairpins",
+      "mode": "duel",
+      "difficulty": "rookie",
+      "gates": 54,
+      "expected": 54,
+      "elapsed": 1.4533021786200027,
+      "record": false,
+      "outcome": "FIRST PLACE",
+      "rankEligible": true,
+      "stageMs": 3216.7390000000014
+    },
+    {
+      "id": "pinehaven-forest",
+      "mode": "solo",
+      "difficulty": "sport",
+      "gates": 59,
+      "expected": 59,
+      "elapsed": 1.4949680335222522,
+      "record": false,
+      "outcome": "FINISHED",
+      "rankEligible": true,
+      "stageMs": 1811.2454799999978,
+      "retryAndAbort": true
+    },
+    {
+      "id": "lake-shore",
+      "mode": "duel",
+      "difficulty": "club",
+      "gates": 39,
+      "expected": 39,
+      "elapsed": 1.32830155989608,
+      "record": false,
+      "outcome": "FIRST PLACE",
+      "rankEligible": true,
+      "stageMs": 2904.5279079999964
+    },
+    {
+      "id": "copper-ascent",
+      "mode": "solo",
+      "difficulty": "sport",
+      "gates": 47,
+      "expected": 47,
+      "elapsed": 1.394968766514389,
+      "record": false,
+      "outcome": "FINISHED",
+      "rankEligible": true,
+      "stageMs": 727.3688249999977
+    },
+    {
+      "id": "dunes-sprint",
+      "mode": "duel",
+      "difficulty": "pro",
+      "gates": 38,
+      "expected": 38,
+      "elapsed": 1.3199676431067378,
+      "record": false,
+      "outcome": "FIRST PLACE",
+      "rankEligible": true,
+      "stageMs": 696.2048149999973
+    },
+    {
+      "id": "redstone-canyon",
+      "mode": "solo",
+      "difficulty": "sport",
+      "gates": 69,
+      "expected": 69,
+      "elapsed": 1.5783015252234707,
+      "record": false,
+      "outcome": "FINISHED",
+      "rankEligible": true,
+      "stageMs": 479.5193739999959
+    },
+    {
+      "id": "mesa-sunset",
+      "mode": "duel",
+      "difficulty": "elite",
+      "gates": 59,
+      "expected": 59,
+      "elapsed": 1.49496796414324,
+      "record": false,
+      "outcome": "FIRST PLACE",
+      "rankEligible": true,
+      "stageMs": 993.0652430000046
+    }
+  ],
+  "scope": "Production JS with repository VM DOM/GL adapters; actual Sn/RallyWorld fixed step; staged checkpoint crossings; not full-route driver benchmark; expensive terrain prewarm suppressed via existing QA renderer hook after normal world boot (separately exercised with real prewarm and browser)",
+  "sameWorld": true,
+  "weatherClockPreserved": true,
+  "noNavigation": true,
+  "error": []
+}

@@ -1,0 +1,134 @@
+{
+  "gridReport": [
+    {
+      "id": "white-ridge-frost",
+      "roadWidth": 8.2,
+      "margin": 1.7100091004720528,
+      "separation": 1.010000000001426,
+      "visible": 1,
+      "contacts": 1,
+      "stationary": true
+    },
+    {
+      "id": "highland-hairpins",
+      "roadWidth": 13.2,
+      "margin": 4.2099999999999245,
+      "separation": 1.010000000000151,
+      "visible": 1,
+      "contacts": 1,
+      "stationary": true
+    },
+    {
+      "id": "pinehaven-forest",
+      "roadWidth": 6.8,
+      "margin": 1.0103608393352697,
+      "separation": 1.009999999999324,
+      "visible": 1,
+      "contacts": 1,
+      "stationary": true
+    },
+    {
+      "id": "lake-shore",
+      "roadWidth": 13.2,
+      "margin": 4.210000261248716,
+      "separation": 1.0099999999995861,
+      "visible": 1,
+      "contacts": 1,
+      "stationary": true
+    },
+    {
+      "id": "copper-ascent",
+      "roadWidth": 6.8,
+      "margin": 1.0100514758546786,
+      "separation": 1.009999999999699,
+      "visible": 1,
+      "contacts": 1,
+      "stationary": true
+    },
+    {
+      "id": "dunes-sprint",
+      "roadWidth": 13.2,
+      "margin": 4.210013127334534,
+      "separation": 1.0100000000001932,
+      "visible": 1,
+      "contacts": 1,
+      "stationary": true
+    },
+    {
+      "id": "redstone-canyon",
+      "roadWidth": 6.8,
+      "margin": 1.0099999999998577,
+      "separation": 1.0100000000002847,
+      "visible": 1,
+      "contacts": 1,
+      "stationary": true
+    },
+    {
+      "id": "mesa-sunset",
+      "roadWidth": 13.2,
+      "margin": 4.210001715298944,
+      "separation": 1.009999999998666,
+      "visible": 1,
+      "contacts": 1,
+      "stationary": true
+    }
+  ],
+  "col": {
+    "tick": 46,
+    "driverBefore": [
+      -20.678128846751147,
+      -0.10984315210879861,
+      0
+    ],
+    "driverAfter": [
+      -10.636573117579356,
+      -0.05656215934422145,
+      -0.014958136707139559
+    ],
+    "opponentBefore": [
+      -3.484498716138074,
+      -0.018509814177882136,
+      0
+    ],
+    "opponentAfter": [
+      -11.781685297821985,
+      -0.06253509772440978,
+      0.015183556360489812
+    ],
+    "normal": 12752.95529641531,
+    "postKmh": 38.292204451308045
+  },
+  "after": {
+    "npc": {
+      "active": true,
+      "finished": false,
+      "elapsed": 1.4999999999999971,
+      "progress": 5.729599941167777,
+      "next": 1,
+      "reason": null,
+      "name": "BMW M4",
+      "model": "bmw",
+      "difficulty": "rookie",
+      "x": 6085.125114486234,
+      "z": -3390.561893084053,
+      "heading": -1.5717865512507905,
+      "speed": 12,
+      "brake": true,
+      "gateCount": 39,
+      "collisions": 19
+    },
+    "playerKmh": 45.1177241734659,
+    "hits": 1
+  },
+  "residual": 1,
+  "active": false,
+  "closed": {
+    "cars": 0,
+    "visible": 0,
+    "contacts": 0,
+    "status": false,
+    "unchanged": true,
+    "restoredSameObject": true,
+    "withoutRival": true
+  }
+}

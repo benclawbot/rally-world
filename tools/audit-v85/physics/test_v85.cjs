@@ -8,7 +8,7 @@ const dom=new Map(),saved=new Map(),el=id=>dom.get(id)||dom.set(id,{style:{},hid
 const base=JSON.parse(read(path.join(assets,'course.json'))),road=Array.from({length:3500},(_,i)=>[0,i-50,0,0,0,90]);
 function box(src,id='works',mode=''){
  const u=new URL('https://example.test/?car='+id+mode),ctx={TextDecoder,URL,URLSearchParams,console,performance,localStorage:storage,location:{search:u.search,href:u.href},matchMedia:()=>({matches:false}),document:{hidden:false},requestAnimationFrame(){},innerWidth:1100,innerHeight:720};vm.createContext(ctx);
- const cut=src.indexOf(';function Es(r,e,t)');const exports=';globalThis.q={Sn,ie,RallyStage,RallyWorld,Greenvale,D:RallyDamagePrototype,Traffic:RallyWorldTraffic,RallyRunTape};})();';
+ const cut=src.indexOf(';function Es(r,e,t)');const exports=';globalThis.q={Sn,ie,RallyStage,RallyWorld,Greenvale,D:RallyDamagePrototype,Traffic:RallyWorldTraffic,RallyRunTape,RegionalTrialsUI:typeof RegionalTrialsUI==="undefined"?null:RegionalTrialsUI};})();';
  vm.runInContext(src.slice(0,cut)+exports,ctx);return ctx;
 }
 function flat(s=1){return {...base,stage:{world:true,worldMaterial:{grip:s,rough:s===1?.06:.24}},road,length:3100,solid:[]}}
@@ -22,7 +22,7 @@ function frameLoop(src,hz,seconds,extras={}){
  const tape=new q.RallyRunTape(c),noop=()=>{};
  const ks=src.slice(src.indexOf(src.includes('/* RALLY_V85_FIXED_CLOCK */')?'/* RALLY_V85_FIXED_CLOCK */':'function Ks(r){'),src.indexOf('async function Gl(){'));
  const vl=src.slice(src.indexOf('function rallyDamageRecordKey(course,mode'),src.indexOf('/* HANDLING_SETTINGS */'));
- Object.assign(ctx,{T:c,Et:{observe:noop,paint:()=>true},Zs:()=>({gas:1,auto:true}),RallyPerfV64:{enabled:false},RallyFPSIndicator:{tick:noop,hide:noop},RallyDamagePrototype:q.D,V:el,Ui:el,Di:x=>x.toFixed(2),Ce:noop,ee:{update:noop},Ln:noop,Y:(n,l,h)=>Math.max(l,Math.min(h,n)),updateRoad:noop,updateDamageMeter:noop,RallyNav:{tick:noop},pollChaseCamera:noop,WorldMenu:{},rallyReplay:null,rallyTape:tape,Oe:null,Tt:0,Se:false,Xt:false,ze:'chase',ke:false,Pn:false,cameraTunings:{},Es:()=>[],se:noop,Cn:[]});
+ Object.assign(ctx,{T:c,Et:{observe:noop,paint:()=>true},Zs:()=>({gas:1,auto:true}),RallyPerfV64:{enabled:false},RallyFPSIndicator:{tick:noop,hide:noop},RallyDamagePrototype:q.D,RegionalTrialsUI:q.RegionalTrialsUI||{loading:()=>false},V:el,Ui:el,Di:x=>x.toFixed(2),Ce:noop,ee:{update:noop},Ln:noop,Y:(n,l,h)=>Math.max(l,Math.min(h,n)),updateRoad:noop,updateDamageMeter:noop,RallyNav:{tick:noop},pollChaseCamera:noop,WorldMenu:{},rallyReplay:null,rallyTape:tape,Oe:null,Tt:0,Se:false,Xt:false,ze:'chase',ke:false,Pn:false,cameraTunings:{},Es:()=>[],se:noop,Cn:[]});
  vm.runInContext(vl+ks,ctx);
  let wall=0,ticks=0;const tick=c.tick.bind(c);c.tick=(...a)=>{ticks++;return tick(...a)};
  for(let j=1;j<=Math.round(hz*seconds);j++){wall=j*1000/hz;ctx.Ks(wall);}

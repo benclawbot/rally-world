@@ -1,0 +1,40 @@
+{
+  "pass": true,
+  "results": [
+    {
+      "width": 320,
+      "minSeparation": 33.047265523406686,
+      "smallDiameter": 19,
+      "largeDiameter": 22,
+      "allPinsClickable": true
+    },
+    {
+      "width": 480,
+      "minSeparation": 49.57089828511003,
+      "smallDiameter": 19,
+      "largeDiameter": 22,
+      "allPinsClickable": true
+    },
+    {
+      "width": 800,
+      "minSeparation": 82.61816380851673,
+      "smallDiameter": 19,
+      "largeDiameter": 22.000000000000004,
+      "allPinsClickable": true
+    },
+    {
+      "width": 1280,
+      "minSeparation": 132.18906209362675,
+      "smallDiameter": 19,
+      "largeDiameter": 22,
+      "allPinsClickable": true
+    },
+    {
+      "width": 1920,
+      "minSeparation": 198.28359314044013,
+      "smallDiameter": 19,
+      "largeDiameter": 22,
+      "allPinsClickable": true
+    }
+  ]
+}

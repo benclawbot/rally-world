@@ -1,0 +1,957 @@
+{
+  "source": 3785327,
+  "scope": "Exact candidate core on deterministic 120 Hz centerline samples, no physical vehicle simulation; measured isolated session tick only",
+  "count": 8,
+  "testAttempts": 96,
+  "totalTickCalls": 1040886,
+  "tickElapsedMs": 146.93352700022206,
+  "microsecondsPerTick": 0.14116197835327027,
+  "storedKeys": 48,
+  "writes": 56,
+  "results": [
+    {
+      "id": "white-ridge-frost",
+      "length": 2490,
+      "solo": {
+        "slow": {
+          "phase": "finished",
+          "elapsed": 104.08333333336533,
+          "gates": 56,
+          "best": 104.08333333336533,
+          "record": true,
+          "valid": true,
+          "reason": null
+        },
+        "faster": {
+          "phase": "finished",
+          "elapsed": 83.266666666679,
+          "gates": 56,
+          "best": 83.266666666679,
+          "record": true,
+          "valid": true,
+          "reason": null
+        },
+        "slower": {
+          "phase": "finished",
+          "elapsed": 124.90000000004699,
+          "gates": 56,
+          "best": 83.266666666679,
+          "record": false,
+          "valid": true,
+          "reason": null
+        }
+      },
+      "duels": {
+        "rookie": {
+          "phase": "finished",
+          "elapsed": 96.0769230769361,
+          "gates": 56,
+          "best": 96.0769230769361,
+          "record": true,
+          "valid": true,
+          "reason": null
+        },
+        "club": {
+          "phase": "finished",
+          "elapsed": 96.0769230769361,
+          "gates": 56,
+          "best": 96.0769230769361,
+          "record": true,
+          "valid": true,
+          "reason": null
+        },
+        "sport": {
+          "phase": "finished",
+          "elapsed": 96.0769230769361,
+          "gates": 56,
+          "best": 96.0769230769361,
+          "record": true,
+          "valid": true,
+          "reason": null
+        },
+        "pro": {
+          "phase": "finished",
+          "elapsed": 96.0769230769361,
+          "gates": 56,
+          "best": 96.0769230769361,
+          "record": true,
+          "valid": true,
+          "reason": null
+        },
+        "elite": {
+          "phase": "finished",
+          "elapsed": 96.0769230769361,
+          "gates": 56,
+          "best": 96.0769230769361,
+          "record": true,
+          "valid": true,
+          "reason": null
+        }
+      },
+      "invalid": {
+        "recover": {
+          "phase": "finished",
+          "elapsed": 89.21428571431323,
+          "gates": 56,
+          "best": null,
+          "record": false,
+          "valid": false,
+          "reason": "recover"
+        },
+        "long frame": {
+          "phase": "finished",
+          "elapsed": 89.63595238098027,
+          "gates": 56,
+          "best": null,
+          "record": false,
+          "valid": false,
+          "reason": "Long frame interruption"
+        },
+        "changed car": {
+          "phase": "finished",
+          "elapsed": 89.21428571431323,
+          "gates": 56,
+          "best": null,
+          "record": false,
+          "valid": false,
+          "reason": "changed car"
+        },
+        "teleport": {
+          "phase": "finished",
+          "elapsed": 89.22261904764657,
+          "gates": 56,
+          "best": null,
+          "record": false,
+          "valid": false,
+          "reason": "Discontinuous movement"
+        }
+      }
+    },
+    {
+      "id": "highland-hairpins",
+      "length": 2400,
+      "solo": {
+        "slow": {
+          "phase": "finished",
+          "elapsed": 100.3333333333589,
+          "gates": 54,
+          "best": 100.3333333333589,
+          "record": true,
+          "valid": true,
+          "reason": null
+        },
+        "faster": {
+          "phase": "finished",
+          "elapsed": 80.26666666667661,
+          "gates": 54,
+          "best": 80.26666666667661,
+          "record": true,
+          "valid": true,
+          "reason": null
+        },
+        "slower": {
+          "phase": "finished",
+          "elapsed": 120.40000000003926,
+          "gates": 54,
+          "best": 80.26666666667661,
+          "record": false,
+          "valid": true,
+          "reason": null
+        }
+      },
+      "duels": {
+        "rookie": {
+          "phase": "finished",
+          "elapsed": 92.61538461539536,
+          "gates": 54,
+          "best": 92.61538461539536,
+          "record": true,
+          "valid": true,
+          "reason": null
+        },
+        "club": {
+          "phase": "finished",
+          "elapsed": 92.61538461539536,
+          "gates": 54,
+          "best": 92.61538461539536,
+          "record": true,
+          "valid": true,
+          "reason": null
+        },
+        "sport": {
+          "phase": "finished",
+          "elapsed": 92.61538461539536,
+          "gates": 54,
+          "best": 92.61538461539536,
+          "record": true,
+          "valid": true,
+          "reason": null
+        },
+        "pro": {
+          "phase": "finished",
+          "elapsed": 92.61538461539536,
+          "gates": 54,
+          "best": 92.61538461539536,
+          "record": true,
+          "valid": true,
+          "reason": null
+        },
+        "elite": {
+          "phase": "finished",
+          "elapsed": 92.61538461539536,
+          "gates": 54,
+          "best": 92.61538461539536,
+          "record": true,
+          "valid": true,
+          "reason": null
+        }
+      },
+      "invalid": {
+        "recover": {
+          "phase": "finished",
+          "elapsed": 86.00000000002203,
+          "gates": 54,
+          "best": null,
+          "record": false,
+          "valid": false,
+          "reason": "recover"
+        },
+        "long frame": {
+          "phase": "finished",
+          "elapsed": 86.42166666668906,
+          "gates": 54,
+          "best": null,
+          "record": false,
+          "valid": false,
+          "reason": "Long frame interruption"
+        },
+        "changed car": {
+          "phase": "finished",
+          "elapsed": 86.00000000002203,
+          "gates": 54,
+          "best": null,
+          "record": false,
+          "valid": false,
+          "reason": "changed car"
+        },
+        "teleport": {
+          "phase": "finished",
+          "elapsed": 86.00833333335537,
+          "gates": 54,
+          "best": null,
+          "record": false,
+          "valid": false,
+          "reason": "Discontinuous movement"
+        }
+      }
+    },
+    {
+      "id": "pinehaven-forest",
+      "length": 2660,
+      "solo": {
+        "slow": {
+          "phase": "finished",
+          "elapsed": 111.16666666671073,
+          "gates": 59,
+          "best": 111.16666666671073,
+          "record": true,
+          "valid": true,
+          "reason": null
+        },
+        "faster": {
+          "phase": "finished",
+          "elapsed": 88.93333333335018,
+          "gates": 59,
+          "best": 88.93333333335018,
+          "record": true,
+          "valid": true,
+          "reason": null
+        },
+        "slower": {
+          "phase": "finished",
+          "elapsed": 133.40000000005224,
+          "gates": 59,
+          "best": 88.93333333335018,
+          "record": false,
+          "valid": true,
+          "reason": null
+        }
+      },
+      "duels": {
+        "rookie": {
+          "phase": "finished",
+          "elapsed": 102.6153846154019,
+          "gates": 59,
+          "best": 102.6153846154019,
+          "record": true,
+          "valid": true,
+          "reason": null
+        },
+        "club": {
+          "phase": "finished",
+          "elapsed": 102.6153846154019,
+          "gates": 59,
+          "best": 102.6153846154019,
+          "record": true,
+          "valid": true,
+          "reason": null
+        },
+        "sport": {
+          "phase": "finished",
+          "elapsed": 102.6153846154019,
+          "gates": 59,
+          "best": 102.6153846154019,
+          "record": true,
+          "valid": true,
+          "reason": null
+        },
+        "pro": {
+          "phase": "finished",
+          "elapsed": 102.6153846154019,
+          "gates": 59,
+          "best": 102.6153846154019,
+          "record": true,
+          "valid": true,
+          "reason": null
+        },
+        "elite": {
+          "phase": "finished",
+          "elapsed": 102.6153846154019,
+          "gates": 59,
+          "best": 102.6153846154019,
+          "record": true,
+          "valid": true,
+          "reason": null
+        }
+      },
+      "invalid": {
+        "recover": {
+          "phase": "finished",
+          "elapsed": 95.28571428575214,
+          "gates": 59,
+          "best": null,
+          "record": false,
+          "valid": false,
+          "reason": "recover"
+        },
+        "long frame": {
+          "phase": "finished",
+          "elapsed": 95.70738095241917,
+          "gates": 59,
+          "best": null,
+          "record": false,
+          "valid": false,
+          "reason": "Long frame interruption"
+        },
+        "changed car": {
+          "phase": "finished",
+          "elapsed": 95.28571428575214,
+          "gates": 59,
+          "best": null,
+          "record": false,
+          "valid": false,
+          "reason": "changed car"
+        },
+        "teleport": {
+          "phase": "finished",
+          "elapsed": 95.29404761908548,
+          "gates": 59,
+          "best": null,
+          "record": false,
+          "valid": false,
+          "reason": "Discontinuous movement"
+        }
+      }
+    },
+    {
+      "id": "lake-shore",
+      "length": 1715,
+      "solo": {
+        "slow": {
+          "phase": "finished",
+          "elapsed": 71.79166666665935,
+          "gates": 39,
+          "best": 71.79166666665935,
+          "record": true,
+          "valid": true,
+          "reason": null
+        },
+        "faster": {
+          "phase": "finished",
+          "elapsed": 57.433333333330715,
+          "gates": 39,
+          "best": 57.433333333330715,
+          "record": true,
+          "valid": true,
+          "reason": null
+        },
+        "slower": {
+          "phase": "finished",
+          "elapsed": 86.1500000000036,
+          "gates": 39,
+          "best": 57.433333333330715,
+          "record": false,
+          "valid": true,
+          "reason": null
+        }
+      },
+      "duels": {
+        "rookie": {
+          "phase": "finished",
+          "elapsed": 66.26923076922427,
+          "gates": 39,
+          "best": 66.26923076922427,
+          "record": true,
+          "valid": true,
+          "reason": null
+        },
+        "club": {
+          "phase": "finished",
+          "elapsed": 66.26923076922427,
+          "gates": 39,
+          "best": 66.26923076922427,
+          "record": true,
+          "valid": true,
+          "reason": null
+        },
+        "sport": {
+          "phase": "finished",
+          "elapsed": 66.26923076922427,
+          "gates": 39,
+          "best": 66.26923076922427,
+          "record": true,
+          "valid": true,
+          "reason": null
+        },
+        "pro": {
+          "phase": "finished",
+          "elapsed": 66.26923076922427,
+          "gates": 39,
+          "best": 66.26923076922427,
+          "record": true,
+          "valid": true,
+          "reason": null
+        },
+        "elite": {
+          "phase": "finished",
+          "elapsed": 66.26923076922427,
+          "gates": 39,
+          "best": 66.26923076922427,
+          "record": true,
+          "valid": true,
+          "reason": null
+        }
+      },
+      "invalid": {
+        "recover": {
+          "phase": "finished",
+          "elapsed": 61.535714285708295,
+          "gates": 39,
+          "best": null,
+          "record": false,
+          "valid": false,
+          "reason": "recover"
+        },
+        "long frame": {
+          "phase": "finished",
+          "elapsed": 61.95738095237496,
+          "gates": 39,
+          "best": null,
+          "record": false,
+          "valid": false,
+          "reason": "Long frame interruption"
+        },
+        "changed car": {
+          "phase": "finished",
+          "elapsed": 61.535714285708295,
+          "gates": 39,
+          "best": null,
+          "record": false,
+          "valid": false,
+          "reason": "changed car"
+        },
+        "teleport": {
+          "phase": "finished",
+          "elapsed": 61.54404761904163,
+          "gates": 39,
+          "best": null,
+          "record": false,
+          "valid": false,
+          "reason": "Discontinuous movement"
+        }
+      }
+    },
+    {
+      "id": "copper-ascent",
+      "length": 2100,
+      "solo": {
+        "slow": {
+          "phase": "finished",
+          "elapsed": 87.83333333333759,
+          "gates": 47,
+          "best": 87.83333333333759,
+          "record": true,
+          "valid": true,
+          "reason": null
+        },
+        "faster": {
+          "phase": "finished",
+          "elapsed": 70.26666666666866,
+          "gates": 47,
+          "best": 70.26666666666866,
+          "record": true,
+          "valid": true,
+          "reason": null
+        },
+        "slower": {
+          "phase": "finished",
+          "elapsed": 105.4000000000137,
+          "gates": 47,
+          "best": 70.26666666666866,
+          "record": false,
+          "valid": true,
+          "reason": null
+        }
+      },
+      "duels": {
+        "rookie": {
+          "phase": "finished",
+          "elapsed": 81.07692307692629,
+          "gates": 47,
+          "best": 81.07692307692629,
+          "record": true,
+          "valid": true,
+          "reason": null
+        },
+        "club": {
+          "phase": "finished",
+          "elapsed": 81.07692307692629,
+          "gates": 47,
+          "best": 81.07692307692629,
+          "record": true,
+          "valid": true,
+          "reason": null
+        },
+        "sport": {
+          "phase": "finished",
+          "elapsed": 81.07692307692629,
+          "gates": 47,
+          "best": 81.07692307692629,
+          "record": true,
+          "valid": true,
+          "reason": null
+        },
+        "pro": {
+          "phase": "finished",
+          "elapsed": 81.07692307692629,
+          "gates": 47,
+          "best": 81.07692307692629,
+          "record": true,
+          "valid": true,
+          "reason": null
+        },
+        "elite": {
+          "phase": "finished",
+          "elapsed": 81.07692307692629,
+          "gates": 47,
+          "best": 81.07692307692629,
+          "record": true,
+          "valid": true,
+          "reason": null
+        }
+      },
+      "invalid": {
+        "recover": {
+          "phase": "finished",
+          "elapsed": 75.28571428571804,
+          "gates": 47,
+          "best": null,
+          "record": false,
+          "valid": false,
+          "reason": "recover"
+        },
+        "long frame": {
+          "phase": "finished",
+          "elapsed": 75.70738095238508,
+          "gates": 47,
+          "best": null,
+          "record": false,
+          "valid": false,
+          "reason": "Long frame interruption"
+        },
+        "changed car": {
+          "phase": "finished",
+          "elapsed": 75.28571428571804,
+          "gates": 47,
+          "best": null,
+          "record": false,
+          "valid": false,
+          "reason": "changed car"
+        },
+        "teleport": {
+          "phase": "finished",
+          "elapsed": 75.29404761905138,
+          "gates": 47,
+          "best": null,
+          "record": false,
+          "valid": false,
+          "reason": "Discontinuous movement"
+        }
+      }
+    },
+    {
+      "id": "dunes-sprint",
+      "length": 1680,
+      "solo": {
+        "slow": {
+          "phase": "finished",
+          "elapsed": 70.33333333332516,
+          "gates": 38,
+          "best": 70.33333333332516,
+          "record": true,
+          "valid": true,
+          "reason": null
+        },
+        "faster": {
+          "phase": "finished",
+          "elapsed": 56.266666666664115,
+          "gates": 38,
+          "best": 56.266666666664115,
+          "record": true,
+          "valid": true,
+          "reason": null
+        },
+        "slower": {
+          "phase": "finished",
+          "elapsed": 84.40000000000298,
+          "gates": 38,
+          "best": 56.266666666664115,
+          "record": false,
+          "valid": true,
+          "reason": null
+        }
+      },
+      "duels": {
+        "rookie": {
+          "phase": "finished",
+          "elapsed": 64.9230769230695,
+          "gates": 38,
+          "best": 64.9230769230695,
+          "record": true,
+          "valid": true,
+          "reason": null
+        },
+        "club": {
+          "phase": "finished",
+          "elapsed": 64.9230769230695,
+          "gates": 38,
+          "best": 64.9230769230695,
+          "record": true,
+          "valid": true,
+          "reason": null
+        },
+        "sport": {
+          "phase": "finished",
+          "elapsed": 64.9230769230695,
+          "gates": 38,
+          "best": 64.9230769230695,
+          "record": true,
+          "valid": true,
+          "reason": null
+        },
+        "pro": {
+          "phase": "finished",
+          "elapsed": 64.9230769230695,
+          "gates": 38,
+          "best": 64.9230769230695,
+          "record": true,
+          "valid": true,
+          "reason": null
+        },
+        "elite": {
+          "phase": "finished",
+          "elapsed": 64.9230769230695,
+          "gates": 38,
+          "best": 64.9230769230695,
+          "record": true,
+          "valid": true,
+          "reason": null
+        }
+      },
+      "invalid": {
+        "recover": {
+          "phase": "finished",
+          "elapsed": 60.28571428570845,
+          "gates": 38,
+          "best": null,
+          "record": false,
+          "valid": false,
+          "reason": "recover"
+        },
+        "long frame": {
+          "phase": "finished",
+          "elapsed": 60.70738095237512,
+          "gates": 38,
+          "best": null,
+          "record": false,
+          "valid": false,
+          "reason": "Long frame interruption"
+        },
+        "changed car": {
+          "phase": "finished",
+          "elapsed": 60.28571428570845,
+          "gates": 38,
+          "best": null,
+          "record": false,
+          "valid": false,
+          "reason": "changed car"
+        },
+        "teleport": {
+          "phase": "finished",
+          "elapsed": 60.294047619041784,
+          "gates": 38,
+          "best": null,
+          "record": false,
+          "valid": false,
+          "reason": "Discontinuous movement"
+        }
+      }
+    },
+    {
+      "id": "redstone-canyon",
+      "length": 3090,
+      "solo": {
+        "slow": {
+          "phase": "finished",
+          "elapsed": 129.08333333340607,
+          "gates": 69,
+          "best": 129.08333333340607,
+          "record": true,
+          "valid": true,
+          "reason": null
+        },
+        "faster": {
+          "phase": "finished",
+          "elapsed": 103.26666666669492,
+          "gates": 69,
+          "best": 103.26666666669492,
+          "record": true,
+          "valid": true,
+          "reason": null
+        },
+        "slower": {
+          "phase": "finished",
+          "elapsed": 154.90000000005222,
+          "gates": 69,
+          "best": 103.26666666669492,
+          "record": false,
+          "valid": true,
+          "reason": null
+        }
+      },
+      "duels": {
+        "rookie": {
+          "phase": "finished",
+          "elapsed": 119.15384615387431,
+          "gates": 69,
+          "best": 119.15384615387431,
+          "record": true,
+          "valid": true,
+          "reason": null
+        },
+        "club": {
+          "phase": "finished",
+          "elapsed": 119.15384615387431,
+          "gates": 69,
+          "best": 119.15384615387431,
+          "record": true,
+          "valid": true,
+          "reason": null
+        },
+        "sport": {
+          "phase": "finished",
+          "elapsed": 119.15384615387431,
+          "gates": 69,
+          "best": 119.15384615387431,
+          "record": true,
+          "valid": true,
+          "reason": null
+        },
+        "pro": {
+          "phase": "finished",
+          "elapsed": 119.15384615387431,
+          "gates": 69,
+          "best": 119.15384615387431,
+          "record": true,
+          "valid": true,
+          "reason": null
+        },
+        "elite": {
+          "phase": "finished",
+          "elapsed": 119.15384615387431,
+          "gates": 69,
+          "best": 119.15384615387431,
+          "record": true,
+          "valid": true,
+          "reason": null
+        }
+      },
+      "invalid": {
+        "recover": {
+          "phase": "finished",
+          "elapsed": 110.6428571429212,
+          "gates": 69,
+          "best": null,
+          "record": false,
+          "valid": false,
+          "reason": "recover"
+        },
+        "long frame": {
+          "phase": "finished",
+          "elapsed": 111.06452380958824,
+          "gates": 69,
+          "best": null,
+          "record": false,
+          "valid": false,
+          "reason": "Long frame interruption"
+        },
+        "changed car": {
+          "phase": "finished",
+          "elapsed": 110.6428571429212,
+          "gates": 69,
+          "best": null,
+          "record": false,
+          "valid": false,
+          "reason": "changed car"
+        },
+        "teleport": {
+          "phase": "finished",
+          "elapsed": 110.65119047625454,
+          "gates": 69,
+          "best": null,
+          "record": false,
+          "valid": false,
+          "reason": "Discontinuous movement"
+        }
+      }
+    },
+    {
+      "id": "mesa-sunset",
+      "length": 2650,
+      "solo": {
+        "slow": {
+          "phase": "finished",
+          "elapsed": 110.75000000004336,
+          "gates": 59,
+          "best": 110.75000000004336,
+          "record": true,
+          "valid": true,
+          "reason": null
+        },
+        "faster": {
+          "phase": "finished",
+          "elapsed": 88.60000000001658,
+          "gates": 59,
+          "best": 88.60000000001658,
+          "record": true,
+          "valid": true,
+          "reason": null
+        },
+        "slower": {
+          "phase": "finished",
+          "elapsed": 132.90000000005224,
+          "gates": 59,
+          "best": 88.60000000001658,
+          "record": false,
+          "valid": true,
+          "reason": null
+        }
+      },
+      "duels": {
+        "rookie": {
+          "phase": "finished",
+          "elapsed": 102.2307692307863,
+          "gates": 59,
+          "best": 102.2307692307863,
+          "record": true,
+          "valid": true,
+          "reason": null
+        },
+        "club": {
+          "phase": "finished",
+          "elapsed": 102.2307692307863,
+          "gates": 59,
+          "best": 102.2307692307863,
+          "record": true,
+          "valid": true,
+          "reason": null
+        },
+        "sport": {
+          "phase": "finished",
+          "elapsed": 102.2307692307863,
+          "gates": 59,
+          "best": 102.2307692307863,
+          "record": true,
+          "valid": true,
+          "reason": null
+        },
+        "pro": {
+          "phase": "finished",
+          "elapsed": 102.2307692307863,
+          "gates": 59,
+          "best": 102.2307692307863,
+          "record": true,
+          "valid": true,
+          "reason": null
+        },
+        "elite": {
+          "phase": "finished",
+          "elapsed": 102.2307692307863,
+          "gates": 59,
+          "best": 102.2307692307863,
+          "record": true,
+          "valid": true,
+          "reason": null
+        }
+      },
+      "invalid": {
+        "recover": {
+          "phase": "finished",
+          "elapsed": 94.92857142860868,
+          "gates": 59,
+          "best": null,
+          "record": false,
+          "valid": false,
+          "reason": "recover"
+        },
+        "long frame": {
+          "phase": "finished",
+          "elapsed": 95.35023809527571,
+          "gates": 59,
+          "best": null,
+          "record": false,
+          "valid": false,
+          "reason": "Long frame interruption"
+        },
+        "changed car": {
+          "phase": "finished",
+          "elapsed": 94.92857142860868,
+          "gates": 59,
+          "best": null,
+          "record": false,
+          "valid": false,
+          "reason": "changed car"
+        },
+        "teleport": {
+          "phase": "finished",
+          "elapsed": 94.93690476194202,
+          "gates": 59,
+          "best": null,
+          "record": false,
+          "valid": false,
+          "reason": "Discontinuous movement"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+PASS eight map pins and click dispatch
+PASS 360-step countdown and acceleration after GO
+PASS resident route switch with new terrain prewarm
+PASS production UI pins, actual launch params, countdown locks simulation controls, ordered checkpoint result, resident two-way lifecycle, honest dropped-time, simultaneous Elite duel start & release
+{
+  "entry": "rally-8d6d3329aae1148e.js",
+  "homeMap": {
+    "pins": 8,
+    "nav": "http://localhost/?qa=1&trial=dunes-sprint&race=duel&difficulty=elite&mode=world&x=108.833&z=4822.448&start=1&car=works"
+  },
+  "countdown": {
+    "clock": 0.9999999999999989,
+    "velocity": 9.554678719817472,
+    "firstPose": [
+      -10547.789953224607,
+      -579.1100134712178
+    ],
+    "after": [
+      -10547.872262551748,
+      -574.2922569387783
+    ]
+  },
+  "resident": {
+    "id": "copper-ascent",
+    "phase": "countdown",
+    "worldRetained": true,
+    "weatherClockRetained": true,
+    "nav": ""
+  },
+  "dropped": {
+    "elapsed": 0.036,
+    "valid": false,
+    "reason": "Long frame interruption"
+  },
+  "duel": {
+    "name": "BMW M4",
+    "mode": "duel",
+    "difficulty": "elite",
+    "elapsed": 2.499999999999994,
+    "progress": 13.34430210135966
+  }
+}

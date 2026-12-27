@@ -4,9 +4,19 @@
 
 *Hero illustration is photorealistic concept art; the gameplay and garage images below are actual engine renders.*
 
-**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=86)** · Desktop and mobile
+**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=87)** · Desktop and mobile
 
 Explore a 576 km² open world based on the supplied map's traced road network, or race eight timed WRC-inspired stages from Welsh mud to Swedish snow. Formerly Fir Pass Rally; the original public URL remains valid.
+
+## V87 — Regional races and five-level head-to-head
+
+- Eight selectable Open World challenges on existing roads: 18.785 km of staged routes, including Copper Creek's 176 m climb.
+- Choose Solo or Head-to-Head, select opponent difficulty, start from a shared grid after a 3-second countdown, follow route and checkpoint directions on the minimap, finish/retry/leave. World stays resident on event switches.
+- Fair event records separated by car/conditions/rules; recoveries, swaps and lost simulation time cannot qualify. Closed courses restore traffic upon return to free roam. No online multiplayer or new assets.
+
+![Actual map with eight selected challenge markers](docs/races-v87/map-to-duel-map.png)
+
+[Event details and evidence](docs/races-v87/README.md) · [V86 audit roadmap](docs/races-v87/audit-roadmap.csv)
 
 ## V86 — Living exterior rain
 
@@ -692,6 +702,9 @@ flowchart LR
 The browser animates the selected exterior and its four wheel joints from live vehicle physics. The Blender script also builds a separate keyframed scene for Cycles. See [scenery, car and rebuild instructions](tools/stages/SCENERY.md) for the source assets and workflow.
 
 ## Development & verification
+
+**Fresh GitHub checkout:** before serving `dist/` or running tests, run `node tools/release-v85/assemble-assets.cjs` to restore and verify the split Open World texture atlas. The deployed Site already includes this exact assembled asset.
+
 
 V38 balances trail braking and handbrake recovery, introduces yielding roadside props, and restores vibration settings. Current release tests compare braking against the immutable V37 implementation, check full rear-wheel lock and actual hairpins, and retain hard-barrier collision coverage. Earlier version-specific minimum slide-angle targets are historical and deliberately superseded by V38.
 

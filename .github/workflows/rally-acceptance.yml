@@ -51,3 +51,8 @@ jobs:
         run: |
           node tools/rain-v86/test.cjs dist/rally.js
           node tools/rain-v86/renderer-contract.cjs dist/rally.js
+      - name: Verify regional event course, countdown, record integrity, markers and one-rival simulation
+        run: |
+          node tools/races-v87/events/test-core.cjs dist/rally.js
+          node tools/races-v87/events/test-markers.cjs dist/rally.js
+          HZ=120 ASSERT=1 node tools/races-v87/rival/test-rival.cjs dist/rally.js .

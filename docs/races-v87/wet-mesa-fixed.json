@@ -1,0 +1,19 @@
+[
+  {
+    "trial": "mesa-sunset",
+    "level": "elite",
+    "finish": true,
+    "time": 82.37,
+    "progress": 2650,
+    "gates": 59,
+    "expectedGates": 59,
+    "peakKmh": 164.9,
+    "offRoadSecs": 0,
+    "maxErr": 1.86,
+    "maxStep": 0.382,
+    "maxYawDeg": 0.16,
+    "contacts": 0,
+    "wrongWay": 0,
+    "stalledAt": null
+  }
+]
