@@ -1,0 +1,23 @@
+{
+  "release": "dist/rally.js",
+  "outcome": "PASS",
+  "dryUpload": 0,
+  "wetUploads2s": 48,
+  "wetBytes2s": 8847360,
+  "pausedExtraUploads": 0,
+  "driverShaderOut": 0,
+  "retainsAfterRain": true,
+  "parkedAndResume": true,
+  "residentSwap": true,
+  "passes": [
+    "Open World dry > rain > dry > rain",
+    "one texture for two car swaps",
+    "pause",
+    "authored Sweet Lamb",
+    "Sweden snow baseline",
+    "Panzerplatte dry",
+    "driver shader",
+    "explicit legacy opt-out",
+    "no atob in VM"
+  ]
+}

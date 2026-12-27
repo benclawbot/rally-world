@@ -1,0 +1,98 @@
+{
+  "size": [
+    240,
+    64,
+    3
+  ],
+  "gameplayFixture": "sweet-lamb",
+  "car": "works",
+  "fpsSampled": 24,
+  "sign": "Negative roof V means motion toward the rear",
+  "scope": "Feature matching on actually uploaded GPU surface atlas. Pinned microscopic shader field is excluded; only matched mobile/stationary Lagrangian heads are measured.",
+  "scenarios": {
+    "stationary": {
+      "uploadsSampled": 16,
+      "framesCompared": 15,
+      "firstFrameTopHeads": 292,
+      "lastFrameTopHeads": 305,
+      "matchedFramePairs": 4463,
+      "movingMatchedPairs": 972,
+      "stationaryMatchedPairs": 3491,
+      "percentileMovingRearwards": 65.43,
+      "medianRoofDeltaVCellsPerSecond": -1.2988,
+      "medianRoofDeltaUCellsPerSecond": 0.0
+    },
+    "fast": {
+      "uploadsSampled": 16,
+      "framesCompared": 15,
+      "firstFrameTopHeads": 263,
+      "lastFrameTopHeads": 257,
+      "matchedFramePairs": 3714,
+      "movingMatchedPairs": 3674,
+      "stationaryMatchedPairs": 40,
+      "percentileMovingRearwards": 100.0,
+      "medianRoofDeltaVCellsPerSecond": -3.7427,
+      "medianRoofDeltaUCellsPerSecond": 0.0
+    },
+    "left": {
+      "uploadsSampled": 16,
+      "framesCompared": 15,
+      "firstFrameTopHeads": 296,
+      "lastFrameTopHeads": 285,
+      "matchedFramePairs": 4292,
+      "movingMatchedPairs": 2570,
+      "stationaryMatchedPairs": 1722,
+      "percentileMovingRearwards": 79.65,
+      "medianRoofDeltaVCellsPerSecond": -0.7576,
+      "medianRoofDeltaUCellsPerSecond": 2.1647
+    },
+    "right": {
+      "uploadsSampled": 16,
+      "framesCompared": 15,
+      "firstFrameTopHeads": 291,
+      "lastFrameTopHeads": 286,
+      "matchedFramePairs": 4267,
+      "movingMatchedPairs": 2784,
+      "stationaryMatchedPairs": 1483,
+      "percentileMovingRearwards": 79.38,
+      "medianRoofDeltaVCellsPerSecond": -0.6494,
+      "medianRoofDeltaUCellsPerSecond": -2.1506
+    },
+    "brake": {
+      "uploadsSampled": 16,
+      "framesCompared": 15,
+      "firstFrameTopHeads": 284,
+      "lastFrameTopHeads": 293,
+      "matchedFramePairs": 4244,
+      "movingMatchedPairs": 1375,
+      "stationaryMatchedPairs": 2869,
+      "percentileMovingRearwards": 65.45,
+      "medianRoofDeltaVCellsPerSecond": -0.6494,
+      "medianRoofDeltaUCellsPerSecond": 0.0
+    },
+    "driftleft": {
+      "uploadsSampled": 16,
+      "framesCompared": 15,
+      "firstFrameTopHeads": 292,
+      "lastFrameTopHeads": 280,
+      "matchedFramePairs": 4207,
+      "movingMatchedPairs": 3023,
+      "stationaryMatchedPairs": 1184,
+      "percentileMovingRearwards": 46.51,
+      "medianRoofDeltaVCellsPerSecond": 0.0,
+      "medianRoofDeltaUCellsPerSecond": 2.8141
+    },
+    "reverse": {
+      "uploadsSampled": 16,
+      "framesCompared": 15,
+      "firstFrameTopHeads": 290,
+      "lastFrameTopHeads": 293,
+      "matchedFramePairs": 4322,
+      "movingMatchedPairs": 1096,
+      "stationaryMatchedPairs": 3226,
+      "percentileMovingRearwards": 53.38,
+      "medianRoofDeltaVCellsPerSecond": -0.4329,
+      "medianRoofDeltaUCellsPerSecond": 0.0
+    }
+  }
+}

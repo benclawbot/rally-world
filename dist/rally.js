@@ -9709,13 +9709,252 @@ function wreckFragmentV3(source){
   // instantaneous travelling stripes when a player shifts gear.
   gl.uniform4f(u.bodyWaterFlow,dx/mag,dy/mag,dz/mag,Math.max(.035,Math.min(.24,.035+.018*mag+.003*speed)));
  }
- function makeVehicle(gl,mesh,stage,small,bind,compile,wreckRaw){
+// RALLY_BODY_WATER_V86_BEGIN
+// Model-space Lagrangian running caps + pinned beads. Metric and material transitions
+// are baked from the original six player meshes; no collision/physics mesh is changed.
+// Dormant microbeads below the mobile-drop budget are resolved analytically in GLSL.
+const RallyBodyRainV86=(()=>{
+const BAKED={"a3":{"c":[0.0,0.037524,0.768097],"e":[0.975197,2.174803,0.622903],"shell":"UlVZ3d/g4ODg4ODg391ZVVJSVlxiaGlpaWlpaWloYlxWUtNZYWhsbW5ubm5ubWxoYVnTVdtka29xcnJycnJxb2tk21XVW2RucXR1dnZ2dXRxbmRb1dbdZnB0d3h5eXl4d3RwZt3W1t3ncnd5e3x8fHt5d3Ln3dbW3uhzeXt8fX19fHt5c+je1lbe6HR6fH1+fn59fHp06N5W115odHl8fX5+fn18eXRoXtfX3mdzd3p8fX19fHp3c2fe19feZ290d3h5eXl4d3RvZ97X191kaW5wcXJycnFwbmlk3dfWWd7j5ufo6Ojo6Ofm495Z1lXV2Nrc3d3e3t7d3dza2NVVz9DR0tPU1NXV1dTU09LR0M/IycrLzMzNzc3NzczMy8rJyMPExMXGxsbHx8fGxsbFxMTDvr+/wMDBwcHBwcHBwMC/v766uru7vLy8vLy8vLy8u7u6ura2t7e4uLi4uLi4uLi3t7a2s7OztLS0tLS0tLS0tLSzs7OwsLGxsbGxsbGxsbGxsbGwsGpqa29xfHxzcXFydHV4eXl5a2tsb3J6enNxcXJydHh5eXlrbHBxcnV1c3NycXFyeHl5eWttcnNzdXVzc3JxcXFzeHl5bG1yc3R1dHJxcHBxcnN4eXlsbG1zdHRycHBwcHJydHh5eGtrbHN0c3BwcHBxcnN4eXfxamprdHNycHBxcXFzdHx8cupqamt3c3JxcXFxcXN1fXxw6GlqbXpzcXFxcnFydHx9eGzmaWt3e3JxcXJycnJzeXlyaGRoaXB4cXBxcXJxcXFycWljX+hpbG9wcHBxcXBwbmxoY15a52hqbG5vb29ubWtoZmNeWVRlZmhqa2tramlnZmJfXVhSTWFjZGVlZmZm5OPhXtzYUExHXV5gYGHh4eHh4d9d2dLMRkFaW9zd3t/f39/f3VvVzcbBvFjZ2tvc3F3d3d3cWdLJwby4VtZX2drZWtrb29tYz8a/ubZV1FXW2NhY2NrZ2dXLw723tFPSU9XW11fY2NdW0cjBu7azUVFS1NXVVtbW1lTOxr+5tLJqamtvcXx8c3FxcnR1eHl5eWtrbG9yenpzcXFycnR4eXl5a2xwcXJ1dXNzcnFxcnh5eXlrbXJzc3V1c3NycXFxc3h5eWxtcnN0dXRycXBwcXJzeHl5bGxtc3R0cnBwcHBycnR4eXhra2xzdHNwcHBwcXJzeHl38Wpqa3RzcnBwcXFxc3R8fHLqamprd3NycXFxcXFzdX18cOhpam16c3FxcXJxcnR8fXhs5mlrd3tycXFycnJyc3l5cmhkaGlweHFwcXFycXFxcnFpY1/oaWxvcHBwcXFwcG5saGNeWudoamxub29vbm1raGZjXllUZWZoamtra2ppZ2ZiX11YUk1hY2RlZWZmZuTj4V7c2FBMR11eYGBh4eHh4eHfXdnSzEZBWlvc3d7f39/f391b1c3GwbxY2drb3Nxd3d3d3FnSycG8uFbWV9na2Vra29vbWM/Gv7m2VdRV1tjYWNja2dnVy8O9t7RT0lPV1tdX2NjXVtHIwbu2s1FRUtTV1VbW1tZUzsa/ubSyamxwb2lmZmZmZmZmaGlvcGxrbG9qZ2ZmZmZmZmZnaGtra2tra2hnZmZmZmZmZmdoa2tra2xta2loZ2dnZ2doamxxbWxsbXZ2c3JycnJycnJzdndxbWxud3p6fH19fX19fHp6ePJtbPH3enx9fn9/f359fHp58m1scXX5e3x9fn5+fXx7+ndybGtwdHh6e3x8fHx8e3p4dHBra3B0dnh5enp6enp6eHZ0cGtqcHR2eHh5eXl5eXh4dnRwamrw9HZ3eHh4eHh4eHd29PBq6e/09vd4eHh4eHh49/b07+no7vP2d3h5eXl5eXh39vPu6GdscXR2eHh5eXl4eHZ0cWxnZGZtcnR1dXV1dXV1dHJtZmRhY2nu8PDx8fHx8fDw7mljYV1gZOns7e7u7u7u7ezpZGBdWl1h5unq6uvr6+rq6eZhXVpYW17j5ufn6Ojo5+fm415bWFZYW+Dj5OTl5eXk5OPgW1hWVVZZ3eDh4eLi4uHh4N1ZVlVTVFfc3t/f39/f39/e3FdUU3l5eXt9fn5+fn5+fn17eXl5eXl5en19fn5+fn59fXt5eXl4eXl5fH1+fn5+fn19enl5eXR3eHl8fX1+fn5+fXx5eXd1cnR3eXx8fHx+fnx8fHl4dHJxc3d5enx8fHx8fHx7eXdzce3wdHh6e3x7fHt8e3t4dPDt6ezw9Xl7e3t8e3t7efXw7Onn6u/z93p6enp6enn38+/q5+bobXFzd3h4eHh4dnNxbejmYmZpbXByc3Nzc3NycG1pZmJdYWZpa2xsbGxsbGxraWZhXVldYGJjZGRkZGRkZGNiYF1ZVVdXWFtcW1tbW1tcXFtYV1RST0xMUlJSUlJSUlJSTUxPT0hHRkdKSkpKSkpKSkpHRkdHQUFCQkNDQ0RERENDQ0JCQUG5ubq6uru7u7u7u7u6urq5uba2t7e4uLi4uLi4uLi3t7a2tLW1tba2tra2tra2trW1tbSzs7O0tLS0tLS0tLS0tLOzs7GysrKys7Ozs7Ozs7KysrKxsLCxsbGxsbGxsbGxsbGxsLA="},"bmw":{"c":[-0.0,-0.090821,0.708386],"e":[0.915648,2.327924,0.607801],"shell":"T8/R0tPT09PT09PT09LRz09P0dTV1tbX19fX19bW1dTRT1FU2Nna29vc3Nzb29rZ2FRR01fa3d/f4OHh4eDf393aV9PTWd3i5OXm5ubm5uXk4t1Z09TaYWVpamtsbGxramllYdrU1NtkaW1vcHFxcXBvbWlk29TU2+ZtcXR2d3d3dnRxbebb1NTb5nB0eHp7fHt6eHRw5tvU1NzmcXZ5e3x9fHt5dnHm3NTV3OZxdXh6fH18enh1cebc1dXc5m5ydnh5enl4dnJu5tzV1dxjaG5wcnNzc3Jwbmhj3NXUWN3i5ufp6enp6efm4t1Y1FPU2Nrb3N3e3t7d3Nva2NRTzc7Q0dLT1NTU1NTT0tHQzs3Gx8jJysvMzMzMzMvKycjHxsHCwsPExMXFxcXFxMTDwsLBvL29vr6/v7+/v7+/vr69vby4uLm5urq7u7u7u7q6ubm4uLS1tbW2tra2tra2tra1tbW0sbGysrKzs7Ozs7OzsrKysbGur6+vsLCwsLCwsLCwr6+vrmlsbG5ycnJzcnJycXFxcW1taWxub3JzcnJycnJxcXJxbW1qbm9vc3RzcnJycnJycnFubWtub3BzdHJycnJycnJycW5ta29wcXR0cnJycnJycnJxbm1sb3FzdHRycnJycnJycnFubWxwdHV0cnJycnJycnJycW5tbHF0dXRycnJycnJycnBwbm1scHR1dHNycnJycnJycXBv7Gtvc3R0c3JycnJycnJycW/ram5yc3NycnJycXFwcHFwbWlpbG9ycnFxcHBvb29vb21pZGdpbG9vb29vb29vbm1raGNfZWdpa21ubm5tbWxraWZjXltjZGdoaWpqamlp5+ZkYl5ZVV9hY2RlZeTj5OVk42FcWFNPW11e39/g4ODg4mLg21RPTEhXWtrc3d7e3t7eXlvUzsdDQVVX2Nrb3Nzc3NzcWM/Hwr07VFTW2NnZ2dra2tnVzMO9ubZRU9TW19fX19jY1tLJwbq2s09R09TV1dXV1tbUz8a/ubSxT0/R09PT09TU1FPMxL23srBpbGxucnJyc3JycnFxcXFtbWlsbm9yc3JycnJycXFycW1tam5vb3N0c3JycnJycnJxbm1rbm9wc3RycnJycnJycnFubWtvcHF0dHJycnJycnJycW5tbG9xc3R0cnJycnJycnJxbm1scHR1dHJycnJycnJycnFubWxxdHV0cnJycnJycnJwcG5tbHB0dXRzcnJycnJycnFwb+xrb3N0dHNycnJycnJycnFv62pucnNzcnJycnFxcHBxcG1paWxvcnJxcXBwb29vb29taWRnaWxvb29vb29vb25ta2hjX2VnaWttbm5ubW1sa2lmY15bY2RnaGlqamppaefmZGJeWVVfYWNkZWXk4+TlZONhXFhTT1tdXt/f4ODg4OJi4NtUT0xIV1ra3N3e3t7e3l5b1M7HQ0FVV9ja29zc3Nzc3FjPx8K9O1RU1tjZ2dna2trZ1czDvbm2UVPU1tfX19fY2NbSycG6trNPUdPU1dXV1dbW1M/Gv7m0sU9P0dPT09PU1NRTzMS9t7KwaWtxeHp6ent+e3p6enhycGpqcHJ4enp7fn9+e3p6eXVxamtxdXl6ent/f399e3p5dnFra3F3eXp7fn9/f359enl3cWtscnd4e31+f39/fn18eXdybGxyd3l8fX5/f39+fXx7eHJsbHJ4e3x9fn9/f359fHt4cmxscnh7fH1+f39/fn18e3hybGxyd3p7fX1+fn59fXt6d3JsbHF2eHl6enp6enp6eXh2cWxrcHR3eXl5eXl5eXl5d3Rwa2rv8/b4eXl5eXl5efj28+9qae7y9vf5eXl5eXn59/by7mln7PL1d3l5enp6eXl39fLsZ2XqcHR3eXp6enp6eXd0cOplYWZrcXR2eHl5eXh2dHFrZmFeYWZrbm9wcnJycG9ua2ZhXlpdYWRmZ2hoaGhoZ2ZkYV1aV1rd4OHh4uLi4uLh4eDdWldUV9rc3d3e3t7e3t3d3NpXVFLT19jZ2dra2tra2dnY19NSUNHT1NXW1tbW1tbW1dTT0VBPz9HS0tPT09PT09PS0tHPT21udHd3eHt8fHx7d3Z2dXRubW1wdnd6fHx8fHt3dnV0cG1tbnF2eHt8fHx8fHp3dXNvbW1vc3d6fHx8fHx8fHl2c3BtbnJ1eHp8fH1+fXx8enh1cm5ucnV4enx9fn5+fXx6eHVybm1xdHd5en1+f35+fHl3dHFtbO/z9Xh5fH5+fn16ePXz72zr7vL093l6fH59enn39PLu6+ru8fN2eHl6fHp5d3bz8e7qZ2pucXN1d3h4d3d1c3FuamdjZmptb3Fyc3NzcnFvbWpmY15iZmhqa2xsbGxsa2poZmJeWV1gYmNkZWVlZWVkY2JgXVlVV1laXF1eX19fXl1cWllXVU9QUlNUVlhZWllYVlRTUlBPSElKTE1PUVFRUVFPTUxKSUhBQkNERkZHR0dHR0ZGRENCQTs8PD09PT09PT09PT09PDw7s7S0tbW1tbW1tbW1tbW0tLOxsbKysrKzs7Ozs7KysrKxsa+wsLCxsbGxsbGxsbGwsLCvrq+vr7CwsLCwsLCwsK+vr64="},"ferrari":{"c":[0.000163,0.272963,0.624834],"e":[1.18926,2.35,0.552383],"shell":"QUJHTVFVWNvb21hVUU1IQkFBREtRVFhb3N/f21hUUUxEQUNJUFRYW17i4+PfXFhUUEpESk5TV1tf4+fn5+VgW1dTT0tMUFZbX2Tn6+zs6+ZfW1ZQTE5SWV9jaezw8fDv62VfWVJOT1RbY2dq8fT19PTwaWNbVE9RVl5maGz09fb19fRsZl5WUVFW3ubq8/X19vX19fPo3lZR0NXe5+v09fX19fX18+ne1dDO1d7o7PP08vLy9PTv6d7Vzs7V3ejr7/Hx8fHx8Ozp3tXOzdPc4+rt8PHx8fDu6+je1M3N0tbd4+nt7/Dv7eno4trTzcvP09je4uTl5eXk4t/a1c/Lx8vP09fZ29vb29vZ19PPy8fDxsrN0NHT09PT09HQzcrGw7/CxcjKy8zMzMzMy8rIxcK/vL7Bw8TFxsfHx8bFxMPBvry5u72/wMHBwsLCwcHAv727uba4uru8vb29vb29vby7uri2tLW2uLi5ubq6urm5uLi2tbSytLW1tra2tra2tra2tbW0smxtcHFxcG9vbm9wcHBvbmppbGxwcXFxcG9vcHJycG9uamlsbG5xc3JxcXFzdHRyb25qaG1tbnN0dHNzc3R0cW5vbmlkbm5vdHV0dHNzdHFeXm1uaWRubm90dXV0cnFyb1xbbW5oZG5ub3V2dXFnZWZiWVttbmhkbm5vdXZzZmNjY19ZWm1vamZubm91dnJlY2NjX1lbbnBrZm5ub3V2cmVjY2JgWlxvcWtnbm9zdXVyZWNjYWBdYm9wauZvc3R1dXJmY2NgYF5jbm/o4m9zdHR0cmxkY2BgYWVtbeVfb3J0dHRybGRjYGBjb27rYFlucnN0cnBsZmNgXmBwbedZS21xcnJwbWlmYl5cXWnpXkxGbG9wcGxpZmJgXFlXWFxNRkNqa21sZWRiYFxZVlPPTEdEQWdpamRfXl1cWVZTT0pHREA/ZGViWlhYWFdWU8/Nx8RAPjxZWFRTU1NUVFHPzcrFwL66OVNNTE1PUVFQzs3LyMO+ure1REdKS05PUM7NzMrGwby4tbJsbXBxcXBvb25vcHBwb25qaWxscHFxcXBvb3BycnBvbmppbGxucXNycXFxc3R0cm9uamhtbW5zdHRzc3N0dHFub25pZG5ub3R1dHRzc3RxXl5tbmlkbm5vdHV1dHJxcm9cW21uaGRubm91dnVxZ2VmYllbbW5oZG5ub3V2c2ZjY2NfWVptb2pmbm5vdXZyZWNjY19ZW25wa2Zubm91dnJlY2NiYFpcb3FrZ25vc3V1cmVjY2FgXWJvcGrmb3N0dXVyZmNjYGBeY25v6OJvc3R0dHJsZGNgYGFlbW3lX29ydHR0cmxkY2BgY29u62BZbnJzdHJwbGZjYF5gcG3nWUttcXJycG1pZmJeXF1p6V5MRmxvcHBsaWZiYFxZV1hcTUZDamttbGVkYmBcWVZTz0xHREFnaWpkX15dXFlWU09KR0RAP2RlYlpYWFhXVlPPzcfEQD48WVhUU1NTVFRRz83KxcC+ujlTTUxNT1FRUM7Ny8jDvrq3tURHSktOT1DOzczKxsG8uLWybGppaWpqampqampqamlpamxsbGprampqampqampqa2psbG1wcXFsa2psbGxqamxxcW5sbnJzc3JxbnV3dm5tcXNzcW5vc3R0c3R4enp6eHRzc3Rzb29zdHR1eXt7e3t7eXV0dHNvb3N0dHV6fHx8fHx6dXR0c29vdHV1dnt9fX19fXt2dXV0b290dXV3fH19fX19fHd1dXRvb3R1dnd8fn5+fn58d3Z1dG9vdHZ2d3t9fn5+fn14dnZ0b290dnh4e3x9fn59e3l4dnRvb3R3eHl7e3x+fnx7eXh3dG9vdHZ4eXt7fX19e3t5eHd0b290dnd5e3t9fn17e3l4d3RvbnN0dnh6fH5+fnx6eHd2c25tcnNzcnV6fH18enVycnNxbGtvcG5qbXJ1dnVybWpucG9raWppY2JlaW5ubmllYmNpamlkY15aW2BjaGloY2BbWl5jZFlXU1RXWl9iYmJfWldUU1dZU0xNT1NWW97f3ltWU09NTFNER0hNUVVY29vbWFVRTUhHRGJiYmV3enp6enp6endlYmJiYmJiZXd6ent8fHt6d2ViYmJiYmJlc3l6fH19fHlzZmJiYmNjY2Zzdnp9fX18d3RvZWNjY2Nlb3R1d3x9fHd0dHJsZWNiZGxydHZ2eXp6dnR0cm5oZGNobnJ0dnh6enp4dnRybmllZWpucnV2eHl5eXh2dXJuamZmaWtwc3R0dHR0dHRzcGtpZmVm6WtsbW1ramttbWxr6WZl4eNjY2RnZ2NiY2dnZGNj4+HeXlxcX19fXl5eX19fXFxe3lpYV1dbW1paWlpaW1tXV1haVFBRVFZXVVVVVVVXVlRRUFRJTE5PUVFRUVFRUVFRT05MSUZHSk1OTU1NTU1NTU5NSkdGQ0VHSkpJSUlJSUlJSkpHRUNBQkVFRkVFRUVFRUVGRUVCQT9AQkG/v7+/v7+/v79BQkA/PD4+vLu8vLy8vLy8u7w+Pjw5Obi4ubm6urq6urm5uLg5ObO0tba3uLi4uLi4uLe2tbSzsrK0tba2tra2tra2trW0srI="},"gr":{"c":[-0.000994,0.12566,0.847197],"e":[1.00732,2.100938,0.742746],"shell":"TE9SU1RUVVVVVVVVVlVST0xNUVNVVldXV1hYV1dXV1VRTU9TVVdYWVpaWlpaWVlYVlNOT1RXWltbXFxcXFxcW1pYVE9QVVpcXV5eX19fX15eXFpVz9BXW11fYGBhYWFhYGBeXFbP0VddX2BiYmNjY2NiYWBdV9FRWF5gYmNkZGRkZGRiYV5YUdFYXmFjZGRlZWVlZGRiX1jR0FheYWNkZGVlZWVkZGJfWNDQWF1gYWNjY2NkZGRiYF5X0NFWWl5gYWFhYmJiYWBeW1bQUFNXWlteX19fX19eXFtXVFBP0NPUVlhcXV1dXFhX1dNQT8vMzc7P0NHS0tLR0M/OzcxMxcbHyMnKy8vLy8vKycnIx8bBwsLDxMXFxcbGxcXExMPCwby9vr+/wMDAwMDAwL+/vr69ubm6uru7vLy8vLy8u7u6urm1tra3t7i4uLi4uLi3t7e2trKzs7O0tLS0tbW0tLS0s7Ozr7CwsbGxsbGxsbGxsbGwsLCtrq6urq6vr6+vr6+urq6urkVKVWNtb25wcGdmZFtPUWtvRUpVZGtsaGdoZ2dlW09Ram9GS1ZkZ2hmZmdnaGdcT1BkbUpOV2RnaGdoaGlpaF1QUWNmUlVZZWhoaGlqamtpXlFRY2VrXFxmaGhpamprbGpgUlJiZW9jYWdpaWpqa2xsa2JVVWBkcW9raGlpamtsbGxrZl1cYGFxcG5paWprbGxsbGxqZmJhX29taWhoamtrbGxra2tqZGDdZ2dnZ2hpamtra2pqaWViXVlkZWVlZ2hpaWlpaWhmYl5Z1F9gYmPlZmZmZmVlZGJeWdPOXF5g4eJjY2NjYeBfXlpTzMdbXF7g4WFgX97e3l5b1M3GQFlaXN1eXt3d3dzcXFnPx8C8V1haWtra29vb29pZVcvDvbpVVlfY2NjZ2dnZ2FbQx8C6t1NU1NXW1tfX19fWVMzEvbi1UVJT09TU1dXV1VRRyMG7trNPUNHR0lPT09PTUs3Fvrm0sk1Oz9DQUdHR0VFPycG8trKwTE1OT9BQ0M/PT0zFv7m0sK5FSlVja21ubm9waWVbT1Frb0VKVWNrbGhoaWloZltPUWtvRktWY2doZ2doaGhnXE9QZG1KTldkZ2hoaGlpamldUFFjZlJVWWVoaWlqamtral5RUWNla1tbZmhpamtra2xrYFJSY2VvYmFnaWlra2xsbWtiVVVhZHFvamhpaWtsbG1ta2VcXGFicXBtaWlqa2xsbW1saWVhYV9va2loaGprbGxsbGxrbGNh3mhnZ2doaWprbGxra2lmYV5aZWVlZWdoaWpqaWlpZmJeWtVfYGJk5WZnZ2dmZmViX1rUz1xeYOLjZGRkY2FhYF9bVM3IW1xe4OFhYWDf3t5eXNXOyMFZW1zdXl7d3d3d3FxZ0EjBvVdYWlra2tvb29vaWVXMxL46VVZX2NjZ2trZ2dhW0cjBu7hTVFXW1tfY2NfX1lPNxb65tlFS09TU1dbW1dXUUcnCu7a0T1DR0tJT1NTT01LNxb+5tLJNTs/Q0FHR0dHRT8nCvLeysExNTs7QUNDPz09Nxr+6tbGvREZNY2doaGhoaGhnZ2JLRkVFSU9ka21tbWxsbGxrZE5HRUZLU2lucXFxcXBwcG1oU0tGTlNYb3Z3eHd3d3d3dW5YU05tb3N3eXt7e3t7e3t5dnJvbnJ2eHt8fX19fX19fXx6d3Vycnd6fH19fX19fX19fHx6d3Jyd3p7fHt6enp6ent8e3t3cnJ2eXp5dnV1dXV1dnl6enZycXJ2dXRycnNzc3JydHV2cnFsb3FxcXFxcXFxcXFxcXFvbWdrbm9vb29vb29vb29wb2toZGdrbm5ubm5ubm5ubm5rZ2VfY2drbm5ubm5ubm5ua2dkX1xfZGlubnBwcXFwb25pZWBcWl5kaG5wcXJycnJycGpkX1tYXGJob25wenx8fHtzcGddWVdcZ3Hw6Ol4enp6eXNyb11XVVtwcunj4+bm5ubm8XJvW1VTWW5z8eTi4+Pj5efycm1ZU1FU3G5vYV9fYGJ3entw3FRRT1FUWVpZWVlZXXV5em1XUk9NT1JTVFVVVVVWWVxtWlNPTW9zdHdwb25ubm5ubm5vdHBvbnB0eHd2b25vcHZ3d3V0cG9sbXJ3eHdxcHZ3eHh4d3RvbWZscnZ2cnBwcXFycnd2c21nZmxy9nd3c3d4eHh4ePZzbWZmbHJ0eHp6e3t7e3p4dXJsZmRobXN3eXp6e3t6eXdzbmlkYeTp73J0dXZ3d3Z0cu/q5WJf4+fr7XFzdHV0c3Lu6+jkYNzf42drbW5vb29vbWto5ODdV1tfYmVoaWpqamloZWNgXVjS1VlbXmBiYmJiYmFfXFvX08xPUlRWV1hZWVlZWFdUU9DNxshKS01NTk5OTk5OTUxKycc9vb6/wMDBwUHBwcHAv7++vbm7O7y8vL29vb0+Pry8vLu6t7g6Ozu7u7u7u7s8Ozs6Ojm1tra3t7g6Ojo6Obi4t7e2trO0tLW1tra2tra2trW1tbS0srKzs7O0tLS0tLS0tLOzsrKwsLGxsbKysrKysrKysbGxsK6vr6+wsLCwsLCwsLCwr6+vra6urq6ur6+vr6+vrq6urq4="},"i20":{"c":[0.0,0.0375,0.79275],"e":[0.9096,1.9975,0.65015],"shell":"V1ze4eLj4+Pj4+Pj4uHeXFdXXWBmamtsbGxsbGtqZmBdV1hfZmpsbW5vb29ubWxqZl9YWF9obG5vcHFxcXBvbmxoX1hZYGlucXJzdHR0c3JxbmlgWVlganBzdHV2dnZ1dHNwamBZWWFrcnV2d3h4eHd2dXJrYVnZYWx0dnd5enp6eXd2dGxh2djgbHV3eXp6e3p6eXd1bODY2OBsdHd5enp7enp5d3Vs4NjY4GtudXh6e3t7enh2cmvg2NjgamxwdXh6enp4dnJuauDY2V9jamxvdHh4eHRvbWpjX9lXWmBiZGVob3BvaGVkYmBaV1ZXWVpbXF1eXl5dXFtaWVdW0NHS09TV1dbW1tXV1NPS0dDKy8zMzc7Ozs7Ozs7NzMzLysXFxsfHyMjIyMjIyMfHxsXFwMHBwsLDw8PDw8PDwsLBwcC8vb2+vr6/v7+/v76+vr29vLm5ubq6uru7u7u7urq6ubm5tra2t7e3t7e3t7e3t7e2trazs7S0tLS0tLS0tLS0tLSzs25ub3N0dHNzcnJxcXFydnZtb29wc3R0c3JxcXFwcHJ2dm5vb29zdHNycnFxcXBwcnZ3dm9vb3JzcnJycnJxcXFydnd2b29wc3Nzc3NzcnJycnN0dnZvcHNzc3Nzc3Nzc3Nzc3N0cnB1d3d0dHR0dHR0c3Nzc3Jrb3V3eHZ0dHR0dHR0dHV0cGpudHd4dnR0dHR0dHR2fHtv6W1ydXZ0dHR0dHR0dXt9d2zobG9yc3NzdHRzc3NzdXZu6efrb3Fyc3Nzc3NycnJxbmlmZeptb3FycnJycW9ubW1pZmFe6Wptbm9vbm1sa2traWdiXVXnZ2lqampqaujn5+dmYlpSTuNkZWZmZuXl5eXl5WLb081IYGJjZGRk4+Pj4+PjYNbNx8NeX2FhYmLh4eHh4WBc0snDv1xdX19gYN/f39/fXdfOxsC9WlxdXV5e3d3d3d1a0srDvbpZWltbXFzb29vbW1fOx8C7uFdYWVlaWtnZ2dlY08rEvrm2VldXWFhY19fXV1bPyMG8t7Vubm9zdHRzc3JycXFxcnZ2bW9vcHN0dHNycXFxcHBydnZub29vc3RzcnJxcXFwcHJ2d3Zvb29yc3JycnJycXFxcnZ3dm9vcHNzc3Nzc3JycnJzdHZ2b3Bzc3Nzc3Nzc3Nzc3NzdHJwdXd2dHR0dHR0dHNzc3Nya291d3d2dHR0dHR0dHR1dHBqbnV3d3Z0dHR0dHR0dnx7b+ltcnV2dHR0dHR0dHV7fXds6GxvcnNzc3R0c3Nzc3V2bunn629xcnNzc3NzcnJycW5pZmXqbW9xcnJycnFvbm1taWZhXulqbW5vb25tbGtra2lnYl1V52dpampqamro5+fnZmJaUk7jZGVmZmbl5eXl5eVi29PNSGBiY2RkZOPj4+Pj42DWzcfDXl9hYWJi4eHh4eFgXNLJw79cXV9fYGDf39/f313XzsbAvVpcXV1eXt3d3d3dWtLKw726WVpbW1xc29vb21tXzsfAu7hXWFlZWlrZ2dnZWNPKxL65tlZXV1hYWNfX11dWz8jBvLe1b3JzdHV1dXV1dXV1dXRzcm9vcnR2eXp6enp6enp5d3Rzb3B0dnl6fHx8fHx8fHp5d3RwcHR3eXt8fHx8fHx8e3l3dHBwdHd5e3x8fHx8fHx7eXd0cHB0d3l7fH1+fn59fHt5d3Rwb3N3eXp8fX5+fn18enl3c29vc3Z3eXp7e3t7e3p5d3Zzb21xdHZ3eHl5eXl5eHd2dHFtbXHz9XZ3eHl5eXh3dvXzcW1s8PN1dnd4eXl5eHd2dfPwbOvw83R2d3h4eXh4d3Z08/Dr6+/ydHZ2d3h4eHd2dnTy7+vq7nBydHZ2d3d3dnZ0cnDu6ujsbnByc3R0dHR0c3Jwbuzo52lt7vDx8fLy8vHx8O5taedjZ+vt7u/v8PDw7+/u7etnY2Bl6evs7O3t7e3t7Ozr6WVgXmNp7Ozs7e3t7e3s7OxpY15cYWhtbW1tbm5ubW1tbWhhXFtha25wcXJzc3NycXBua2FbWV5ia2tsbG1tbWxsa2tiXllYXN7h4uPj4+Pj4+Pi4d5cWGxwdHh5fX1+fn59fXl4dHBsa291eHt9fX5+fn19e3h1b2xqbHR5e3x9fn5+fX17eXVwa2psdHl6e3x9fn19fHx5dXNram90eHp7e3t8fHx8e3h0c2tqb3R4eXt7e3x8fHx5eHRvampudHd4e3t8fn58e3l4dG5qaW1ydXh7fHx+fnx7eXdybWnp7fH093l7e3t7enl39fHt6efr7/F0dXd2dnV1dXTx7+vn5edrbnByc3Rzc3JycG5r5+VjZGZmaGtubm5ubWtoZmVjX11eX19hYmNkZWVkYmFfXV1dUFRWV1laWltbW1paWVdWVFRNTU9QUVJSUlJSUlJRUE9OTUdISUpJxsbGxsbGxklKSUhHwMDBwsLCwsLCwsLCwsLBwMC9vb6+v7+/v7+/v7+/vr69vbq7u7y8vL29vb29vLy8u7u6uLm5ubq6urq6urq6urm5ubi2t7e3uLi4uLi4uLi4t7e3trS1tbW2tra2tra2tra1tbW0s7O0tLS0tLS0tLS0tLS0s7M="},"works":{"c":[0.0,-0.027589,0.834435],"e":[1.011556,2.220052,0.702539],"shell":"SszNzs/P0NDQ0NDPz87NzEpMztDR0tPU1NTU1NPS0dDOTE9R1dfY2dra2tra2djX1VFPUlVZ3N7f4OHh4eDf3txZVVLTWFzi5ebn6Ojo5+bl4l1Y09PaX2Zrb3BxcXFwb2xoYtrT09rja3B1d3h4eHd1cW1k2tPT2uRvdnp7fHx8e3p2b+Ta09NbZHB5fHx+fn58fHlwZFvT09vkcHl8fX5+fn18eXDk29PT2+Rvdnp8fX19fHp2b+Tb09Pa5G1ydnh5enl4dnJt5NrT09phZm1wcXJycnFwbWZh2tPTV1vh5Obn5+fn5+bk4dtX01FS1tna29zc3Nzc29rZ1tJRzM7P0NHS09PT09PS0dDPzszGx8jJysrLy8vLy8rKycjHxsHCwsPExMXFxcXFxMTDwsLBvL2+vr6/v7+/v7+/vr6+vby4ubm6urq7u7u7u7q6urm5uLS1tba2tre3t7e3tra2tbW0sbKysrOzs7Ozs7Ozs7KysrGvr6+wsLCwsLCwsLCwsK+vr2hmVFRka2tnZWVlZ2RXTlFnaGZVVWRpaWdnZ2dpZllYZWppZlZWZWlraWlpaWpnW1toa2lnV1dma2xra2trbGlcXGlsamdZWWhtbm1tbW1tal5eamxqaFtcam5ubm1tbW5sYGBqbGppYmNub25ubm5ubm1jY2lsamxsbnBwbm5ubm5ubmpqampobG5xcXFubm5ubm5ucG5taWhscHJycG5ubm5ubm9ycW1oaGxwcnFvbm1tbW1tb3Bva2Vna29xcG5sbGxsa2tsbWplYGZpbG9tbGppaWhnZ2dnZF9aZGZpamdmZWVlZGRkZGJdV1JgYmJiYmJiYmJh42NhXFROSlxeXl5e39/f39/fX11UTkhFWFtc3d3d3d3d3d1dWs9IQkFVV1rb29zc3Nzc3FvUy8ZAu1JVV9nZ2tra2traWNDHwLu3UFNV19jY2NjY2NhVzcS9uLVOUVPV1tbW1tbW1lPJwbu2s01PUtPU1NTU1NTU0ca/ubSxS01R0tLS0tLS0lLMxL23s7BoZlRUZGtrZ2VlZWdkV05RZ2hmVVVkaWlnZ2dnaWZZWGVqaWZWVmVpa2lpaWlqZ1tbaGtpZ1dXZmtsa2tra2xpXFxpbGpnWVlobW5tbW1tbWpeXmpsamhbXGpubm5tbW1ua2BfamxqaWJjbm9ubm5ubm5tYmJpbGpsbG5wcG5ubm5ubm5qampqaGxucXFxbm5ubm5ubnBubWlobHBycnBubm5ubm5vcnFtaGhscHJxb25tbW1tbW9wb2tlZ2tvcXBubGxsbGtrbG1qZWBmaWxvbWxqaWloZ2dnZ2RfWmRmaWpnZmVlZWRkZGRiXVdSYGJiYmJiYmJiYeNjYVxUTkpcXl5eXt/f39/f319d1E1GQlhbXN3d3d3d3d3dXVrPxkE8VVda29vc3Nzc3Nxb1MrCvLdSVVfZ2dra2tra2ljQx8C6tlBTVdfY2NjY2NjYVc3Evbi1TlFT1dbW1tbW1tZTycG7trNNT1LT1NTU1NTU1NHGv7m0sUtNUdLS0tLS0tJSzMS9t7OwaW1vb29taGFgYGBhaG5vbWlpbnF0dHFuaWhoaGluc3FuaWpwdHd4d3Z0dHR0dHd3dHBqanF3ent7e3t7e3t7e3p3cWprcnh7fHx8fHx8fHx8e3hya2tyeHx9fXx7e3t8fX18eHJra3J4e31+fXt7e31+fXt4cmtrcXd5fHx7e3t7e3x8eXdxa2hvdXh5eXl6enp5eXl4dW9oaO/19/h5eXp6enl5+Pf172ho7/X3+Hl6enp6enn49/XvaGjv9ff5enp6enp6evn39e9oZ250d3l5enp6enp5eXd0bmdma3J2d3l5eXl5eXl3dnJrZmNnb3R2d3d4eHh3d3Z0b2djXWNqcXJyc3R0dHNycnFqY11cYmVoY2NkZGRkZGNjaGViXFhhYuDb29zdXdzc29vgYmFYUl9iXNlZWltb2tnY2dxiX1JO02Bl2tna2trZ2djZZWDTTk3O0lZVVVZXV1dWVVVW0s5NS8zOz9DR0dLS0tHR0M/OzEtKy8zOzs/P0NDQz8/OzszLSmtydnd3d3d2dnZ3d3d3dnJra3J2eHl4d3Z2dnd4eXh2cmtscXd5enl0c3NzdHl6eXdxbGxxd3l5dHNzc3NzdHl5d3FsbXF3enl0c3Nzc3N0eXp3cW1tcnd5enl0dXV1dHl6eXdybWxydnh5eHZ2dnZ2eHl4dnJsa/D09/h4eHh4eHh4+Pf08Gtp7/P293d4eHh4eHf39vPvaWjt8fR2dnZ2dnZ2dnb08e1oZGhtcHJzc3Nzc3NzcnBtaGRfY2Zoa2xsbGxsbGxraGZjX1lbXF9hYWJiYmJiYWFfXFtZUVJUVldXV1dXV1dXV1ZUUlFJSkxNTk5OTk5OTk5OTUxKSUNDQ0RFRkZGRkZHR0dGREJBQEA9PT0+Pj4+P0REQ0E7Oju3OTm4uDk5ubm6u7m5OTe2trW1tba2tra3tzg4tra2tbW1s7O0tLS0tbW1tbW0tLS0s7OxsrKys7Ozs7Ozs7OzsrKysbCwsLGxsbGxsbGxsbGxsLCwr6+vsLCwsLCwsLCwsLCvr68="}};
+const W=48,H=64,F=5, AW=W*F, L=AW*H, STEP=1/24, CAP=820, TRAILS=1280, GW=17,GH=23,GN=GW*GH;
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),sqr=x=>x*x;
+const rays=(f,u,v,a)=>{let i=2*u-1,j=2*v-1;
+ if(!f){a[0]=i;a[1]=j;a[2]=1;}else if(f<3){a[0]=f===1?-1:1;a[1]=i;a[2]=j;}else{a[0]=i;a[1]=f===3?-1:1;a[2]=j;}};
+// A small portable decoder for the pre-baked 8-bit depth/material grids;
+ // works in headless pre-warm, workers and browsers (no DOM/base64 globals).
+ const abc='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+ function decodeShell(s){const pad=s.endsWith('==')?2:s.endsWith('=')?1:0,n=(s.length*3>>2)-pad,out=new Uint8Array(n);let word=0,bits=0,j=0;
+  for(let i=0;i<s.length;i++){const v=abc.indexOf(s[i]);if(v<0)break;word=word<<6|v;bits+=6;if(bits>=8){bits-=8;out[j++]=word>>>bits&255;}}return out;}
+const profiles=new Map();
+function profile(id){
+ if(profiles.has(id))return profiles.get(id);const b=BAKED[id];if(!b)return null;
+ const bytes=decodeShell(b.shell),e=new Float32Array(b.e),c=new Float32Array(b.c);
+ const grid=new Float32Array(F*GN*12),p=[0,0,0],l=[0,0,0],r=[0,0,0],lo=[0,0,0],hi=[0,0,0];
+ function pos(f,u,v,a){let q=clamp(u,0,1)*(GW-1),s=clamp(v,0,1)*(GH-1),i=Math.min(GW-2,q|0),j=Math.min(GH-2,s|0),o=f*GN+j*GW+i;q-=i;s-=j;
+  let dep=(((bytes[o]&127)*(1-q)+(bytes[o+1]&127)*q)*(1-s)+((bytes[o+GW]&127)*(1-q)+(bytes[o+GW+1]&127)*q)*s)/127;
+  rays(f,u,v,a);for(let k=0;k<3;k++)a[k]=c[k]+e[k]*a[k]*dep;
+ }
+ for(let f=0;f<F;f++)for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){
+  let u=i/(GW-1),v=j/(GH-1),ua=Math.max(0,u-.031),ub=Math.min(1,u+.031),va=Math.max(0,v-.022),vb=Math.min(1,v+.022);
+  pos(f,u,v,p);pos(f,ua,v,l);pos(f,ub,v,r);pos(f,u,va,lo);pos(f,u,vb,hi);
+  let ax=(r[0]-l[0])/(ub-ua),ay=(r[1]-l[1])/(ub-ua),az=(r[2]-l[2])/(ub-ua),bx=(hi[0]-lo[0])/(vb-va),by=(hi[1]-lo[1])/(vb-va),bz=(hi[2]-lo[2])/(vb-va);
+  let aa=ax*ax+ay*ay+az*az,bb=bx*bx+by*by+bz*bz,ab=ax*bx+ay*by+az*bz,det=Math.max(.0001,aa*bb-ab*ab),q=(f*GN+j*GW+i)*12;
+  grid[q]=(bb*ax-ab*bx)/det;grid[q+1]=(bb*ay-ab*by)/det;grid[q+2]=(bb*az-ab*bz)/det;
+  grid[q+3]=(aa*bx-ab*ax)/det;grid[q+4]=(aa*by-ab*ay)/det;grid[q+5]=(aa*bz-ab*az)/det;
+  let nx=ay*bz-az*by,ny=az*bx-ax*bz,nz=ax*by-ay*bx,d=Math.hypot(nx,ny,nz)||1;
+  if(nx*(p[0]-c[0])+ny*(p[1]-c[1])+nz*(p[2]-c[2])<0)d=-d;
+  grid[q+6]=nx/d;grid[q+7]=ny/d;grid[q+8]=nz/d;grid[q+9]=Math.sqrt(aa);grid[q+10]=Math.sqrt(bb);grid[q+11]=p[2];
+ }
+ const out={e,c,grid,bytes,pos};profiles.set(id,out);return out;
+}
+const geoIndex=(f,u,v)=>f*GN+clamp((v*(GH-1)+.5)|0,0,GH-1)*GW+clamp((u*(GW-1)+.5)|0,0,GW-1);
+function mapFace(x,y,z,o){
+ let ax=Math.abs(x),ay=Math.abs(y),m=Math.max(ax,ay,Math.abs(z));if(z<0&&-z>=Math.max(ax,ay))return -1;
+ let f=z>=Math.max(ax,ay)?0:ax>=ay?(x<0?1:2):(y<0?3:4);
+ o[0]=.5+.5*(f===0||f>=3?x:y)/m;o[1]=.5+.5*(f===0?y:z)/m;return f;
+}
+function seedFor(id){let a=343583;for(let i=0;i<id.length;i++)a=Math.imul(a^id.charCodeAt(i),16777619);return a>>>0;}
+function create(id){
+ const pr=profile(id);if(!pr)return null;
+ const s={id,pr,stamp:NaN,acc:0,seed:seedFor(id), births:0,trailIndex:0,drops:0,trailStep:0,lastWet:0,version:0,primed:false,
+  power:0,rain:0,atlas:new Uint8Array(L*3*4),bins:new Int16Array(L),chain:new Int16Array(CAP),headRank:new Float32Array(L),trailRank:new Float32Array(L),
+  face:new Uint8Array(CAP),u:new Float32Array(CAP),v:new Float32Array(CAP),du:new Float32Array(CAP),dv:new Float32Array(CAP),mass:new Float32Array(CAP),hold:new Float32Array(CAP),stick:new Float32Array(CAP),
+  markU:new Float32Array(CAP),markV:new Float32Array(CAP),motion:new Uint8Array(CAP),tf:new Uint8Array(TRAILS),au:new Float32Array(TRAILS),av:new Float32Array(TRAILS),bu:new Float32Array(TRAILS),bv:new Float32Array(TRAILS),life:new Float32Array(TRAILS),width:new Float32Array(TRAILS),
+  spare:[],tmp:new Float64Array(3),wind:new Float32Array(2),stats:{ticks:0,uploads:0,uploadedBytes:0,merged:0,edgeHolds:0,edgeReleased:0,transfer:0,shed:0,spawns:0,evaporated:0,supply:0,drained:0,storage:0,transportY:0,transportX:0,transportZ:0}};
+ for(let i=CAP-1;i>=0;i--)s.spare.push(i);
+ return s;
+}
+function rand(s){s.seed=(Math.imul(s.seed,1664525)+1013904223)>>>0;return s.seed/4294967296;}
+function spawn(s,f,u,v,m,hold=0){
+ if(!s.spare.length)return -1;let i=s.spare.pop();s.mass[i]=m;s.face[i]=f;s.u[i]=s.markU[i]=u;s.v[i]=s.markV[i]=v;s.du[i]=s.dv[i]=0;s.hold[i]=hold;s.motion[i]=0;
+ s.stick[i]=.52+.94*rand(s);s.stats.supply+=m;s.stats.spawns++;s.drops++;return i;
+}
+function kill(s,i,drain){if(drain){s.stats.drained+=s.mass[i];s.stats.shed++;}s.mass[i]=0;s.motion[i]=0;s.spare.push(i);s.drops--;}
+function addRain(s,n,rain,fx,fy){
+ for(let k=0;k<n&&s.spare.length;k++){
+  let f=rand(s)<.50?0:1+(rand(s)*4|0),u=rand(s),v=rand(s),g=geoIndex(f,u,v)*12,a=s.pr.grid;
+  // Rain hits the windward surfaces first; rear wake still admits a mist.
+  let exposure=clamp(.17+.83*Math.max(0,a[g+8]+.45*(a[g+6]*-fx+a[g+7]*-fy)),.12,1);
+  if(rand(s)>exposure){if(k+1<n&&rand(s)<.6)k--;continue;}
+  let q=rand(s),m=2+39*q*q+125*Math.pow(q,11);spawn(s,f,u,v,m);
+ }
+}
+function record(s,i,f,u0,v0,u1,v1,r){
+ let j=s.trailIndex;s.trailIndex=(j+1)%TRAILS;s.tf[j]=f;s.au[j]=u0;s.av[j]=v0;s.bu[j]=u1;s.bv[j]=v1;s.life[j]=1;s.width[j]=r;
+ s.markU[i]=u1;s.markV[i]=v1;
+}
+const approxR=m=>Math.min(.0115,.00118*Math.cbrt(Math.max(0,m)));
+function advance(s,dt,force,rain,wet){
+ const a=s.pr.grid,t=s.stats;let fx=force[0],fy=force[1],fz=force[2];s.rain=rain;
+ const total=fx*fx+fy*fy+fz*fz;t.ticks++;
+ s.lastWet=rain>.012?Math.max(s.lastWet,wet*.86,rain):Math.max(0,s.lastWet-dt*(.051+.014*Math.sqrt(total)));
+ s.births+=(rain*(106+30*Math.min(1,Math.abs(fy)))*dt);let births=Math.floor(s.births);s.births-=births;addRain(s,births,rain,fx,fy);
+ s.bins.fill(-1);let massLeft=0;
+ for(let i=0;i<CAP;i++){
+  let m=s.mass[i];if(m<=0)continue;
+  let f=s.face[i],u=s.u[i],v=s.v[i],g=geoIndex(f,u,v),q=g*12,glass=s.pr.bytes[g]>=128,nx=a[q+6],ny=a[q+7],nz=a[q+8];
+  const normal=fx*nx+fy*ny+fz*nz,tan=Math.sqrt(Math.max(0,total-normal*normal)),pin=s.stick[i]*(glass?.62:.88)/Math.cbrt(Math.max(.1,m/13));
+  const evap=Math.min(m,dt*(rain>.012?.015:.56+.21*Math.abs(fy))*Math.cbrt(m));m-=evap;t.evaporated+=evap;
+  if(m<.40){t.evaporated+=m;kill(s,i,false);continue;}
+  if(s.hold[i]>0){s.hold[i]-=dt;if(s.hold[i]<=0)t.edgeReleased++;}
+  const mov=s.hold[i]<=0&&tan>pin*(s.motion[i]?.55:1);s.motion[i]=mov?1:0;
+  let drive=mov?Math.min(.36,.11*Math.pow(m/20,.28)*Math.max(0,tan-.29*pin))/Math.max(.0001,tan):0;
+  let gu=a[q]*fx+a[q+1]*fy+a[q+2]*fz,gv=a[q+3]*fx+a[q+4]*fy+a[q+5]*fz;
+  // Contact line inertia smooths changes of direction; it does not remap or rotate the field.
+  let du=s.du[i]+(gu*drive-s.du[i])*(mov?.26:.57),dv=s.dv[i]+(gv*drive-s.dv[i])*(mov?.26:.57);
+  let nu=u+du*dt,nv=v+dv*dt;
+  s.du[i]=du;s.dv[i]=dv;s.mass[i]=m;
+  if(nu<0||nu>=1||nv<0||nv>=1){
+   rays(f,nu,nv,s.tmp);let nf=mapFace(s.tmp[0],s.tmp[1],s.tmp[2],s.tmp);
+   if(nf<0){kill(s,i,true);continue;}
+   if(nf!==f){s.face[i]=f=nf;nu=s.tmp[0];nv=s.tmp[1];s.du[i]=s.dv[i]=0;s.markU[i]=nu;s.markV[i]=nv;t.transfer++;}
+   nu=clamp(nu,.00003,.99997);nv=clamp(nv,.00003,.99997);
+  }else{
+   const g2=geoIndex(f,nu,nv),v2=g2*12;
+   if(mov&&g!==g2&&!s.hold[i]&&((glass&&s.pr.bytes[g2]<128&&a[v2+11]<a[q+11])||(nz>.58&&a[v2+8]<.39&&a[q+11]<1.18))&&rand(s)<.81){
+    s.hold[i]=.32+1.05*rand(s);s.du[i]*=.14;s.dv[i]*=.14;t.edgeHolds++;
+   }else if(s.hold[i]<0)s.hold[i]=0;
+   const mx=(nu-s.markU[i])*a[q+9],my=(nv-s.markV[i])*a[q+10];
+   if(sqr(mx)+sqr(my)>.00020){record(s,i,f,s.markU[i],s.markV[i],nu,nv,approxR(m)*(.34+.11*s.stick[i]));}
+   // Tangential physical transport components, for deterministic direction tests.
+   const disp=dt*drive;t.transportX+=(fx-normal*nx)*disp;t.transportY+=(fy-normal*ny)*disp;t.transportZ+=(fz-normal*nz)*disp;
+  }
+  s.u[i]=nu;s.v[i]=nv;
+  let ix=Math.min(W-1,nu*W|0),iy=Math.min(H-1,nv*H|0),bin=(f*H+iy)*W+ix;
+  // Merge neighboring drops by mass; no O(N^2) all-pairs pass.
+  let radius=approxR(m),merged=-1;const guM=Math.max(.7,a[q+9]),gvM=Math.max(.45,a[q+10]);
+  for(let y=Math.max(0,iy-1);y<=Math.min(H-1,iy+1)&&merged<0;y++)for(let x=Math.max(0,ix-1);x<=Math.min(W-1,ix+1)&&merged<0;x++){
+   for(let j=s.bins[(f*H+y)*W+x];j>=0;j=s.chain[j]){
+    let dx=(nu-s.u[j])*guM,dy=(nv-s.v[j])*gvM,rr=(radius+approxR(s.mass[j]))*1.19;
+    if(dx*dx+dy*dy<rr*rr){merged=j;break;}
+   }
+  }
+  if(merged>=0){let j=merged,old=s.mass[j],sum=old+m;
+   s.u[j]+=(nu-s.u[j])*(m/sum);s.v[j]+=(nv-s.v[j])*(m/sum);s.du[j]+=(s.du[i]-s.du[j])*(m/sum);s.dv[j]+=(s.dv[i]-s.dv[j])*(m/sum);
+   s.mass[j]=sum;if(sum>350)s.hold[j]=0;t.merged++;kill(s,i,false);massLeft+=m;continue;}
+  s.chain[i]=s.bins[bin];s.bins[bin]=i;massLeft+=m;
+ }
+ t.storage=massLeft;
+ for(let i=0;i<TRAILS;i++)if(s.life[i]>0)s.life[i]=Math.max(0,s.life[i]-dt*(rain>.10?.43:.71));
+}
+const enc=x=>clamp(Math.round((x+.65)*(255/2.3)),0,255);
+function raster(s){
+ const dat=s.atlas,a=s.pr.grid,off1=L*4,off2=2*off1;dat.fill(0);s.headRank.fill(1e6);s.trailRank.fill(1e6);
+ for(let i=0;i<CAP;i++){
+  let m=s.mass[i];if(m<=0)continue;
+  const f=s.face[i],u=s.u[i],v=s.v[i],q=geoIndex(f,u,v)*12,um=s.pr.e[f===1||f===2?1:0]*2,vm=s.pr.e[f===0?1:2]*2;
+  let rad=approxR(m)*(s.hold[i]>0?1.22:1),xx=u*W,yy=v*H;
+  const vu=s.du[i]*um,vv=s.dv[i]*vm,speed=Math.min(.45,Math.hypot(vu,vv)),angle=(Math.atan2(vv,vu)+Math.PI)/(2*Math.PI);
+  const w=(rad*2.1+.046*speed)*W/Math.max(.65,um),h=(rad*2.1+.046*speed)*H/Math.max(.65,vm);
+  for(let y=Math.max(0,Math.floor(yy-h));y<=Math.min(H-1,Math.floor(yy+h));y++)for(let x=Math.max(0,Math.floor(xx-w));x<=Math.min(W-1,Math.floor(xx+w));x++){
+   let j=y*AW+f*W+x,o=j*4,rank=sqr((x+.5-xx)*um/W)+sqr((y+.5-yy)*vm/H)-sqr(rad);
+   if(rank>=s.headRank[j])continue;s.headRank[j]=rank;dat[o]=enc(xx-x);dat[o+1]=enc(yy-y);dat[o+2]=clamp(Math.round(rad*17000),1,255);dat[o+3]=Math.round(angle*255);
+   dat[o+off2]=Math.round(speed*(255/.45));dat[o+off2+3]=s.hold[i]>0?220:s.motion[i]?145:70;
+  }
+ }
+ for(let i=0;i<TRAILS;i++){
+  const fade=s.life[i];if(fade<=0)continue;
+  const f=s.tf[i],ax=s.au[i]*W,ay=s.av[i]*H,bx=s.bu[i]*W,by=s.bv[i]*H,um=s.pr.e[f===1||f===2?1:0]*2/W,vm=s.pr.e[f===0?1:2]*2/H;
+  const rad=s.width[i]*(.40+.60*fade),dx=(bx-ax)*um,dy=(by-ay)*vm,den=Math.max(1e-10,dx*dx+dy*dy);
+  for(let y=Math.max(0,Math.floor(Math.min(ay,by)-rad*1.9/vm));y<=Math.min(H-1,Math.floor(Math.max(ay,by)+rad*1.9/vm));y++)for(let x=Math.max(0,Math.floor(Math.min(ax,bx)-rad*1.9/um));x<=Math.min(W-1,Math.floor(Math.max(ax,bx)+rad*1.9/um));x++){
+   let j=y*AW+f*W+x,o=j*4,px=(x+.5-ax)*um,py=(y+.5-ay)*vm,t=clamp((px*dx+py*dy)/den,0,1),d2=sqr(px-dx*t)+sqr(py-dy*t),rank=d2-sqr(rad);
+   if(rank>=s.trailRank[j])continue;s.trailRank[j]=rank;
+   dat[o+off1]=enc(ax-x);dat[o+off1+1]=enc(ay-y);dat[o+off1+2]=enc(bx-x);dat[o+off1+3]=enc(by-y);
+   dat[o+off2+1]=clamp(Math.round(rad*22500),1,255);dat[o+off2+2]=Math.round(fade*255);
+  }
+ }
+ s.version++;return dat;
+}
+function update(s,time,Fv,rain,wet){
+ if(!Number.isFinite(time))return false;
+ let restart=!Number.isFinite(s.stamp)||time<s.stamp-.04,dt=restart?0:Math.max(0,time-s.stamp);s.stamp=time;
+ // Replay seeks / a long time outside the camera deterministically re-prime the film
+ // in its new weather; never fast-forward hundreds of particle steps on one frame.
+ if(restart){
+  s.seed=seedFor(s.id);s.mass.fill(0);s.motion.fill(0);s.life.fill(0);s.spare.length=0;for(let i=CAP-1;i>=0;i--)s.spare.push(i);
+  s.drops=s.births=s.acc=s.trailIndex=0;s.lastWet=0;
+  for(const k of Object.keys(s.stats))if(k!=='uploads'&&k!=='uploadedBytes')s.stats[k]=0;
+  // An already wet forecast has a stocked surface at first sight; a genuinely dry
+  // stage has none. Do not invent fresh rainfall from lingering road wetness.
+  if(rain>.006){s.lastWet=Math.max(rain,.75*wet);addRain(s,Math.round(740*Math.sqrt(rain)*(.15+.85*wet)),rain,Fv[0],Fv[1]);}
+  // Warm only a few existing large heads on sloping glass. They advance
+  // over the baked surface; a parked wet forecast can already have short
+  // nonlinear trails above a mobile drop instead of an unnaturally dry pane.
+  if(rain>.15){const a=s.pr.grid;let remain=20;
+   for(let i=0;i<CAP&&remain;i++){if(s.mass[i]<42)continue;let f=s.face[i],u=s.u[i],v=s.v[i],g=geoIndex(f,u,v),q=g*12;
+    if(s.pr.bytes[g]<128||a[q+8]>.89||a[q+8]<-.05)continue;remain--;
+    let steps=2+(rand(s)*3|0);for(let j=0;j<steps;j++){g=geoIndex(f,u,v);q=g*12;
+     const tan=Math.sqrt(Math.max(0,1-a[q+8]*a[q+8])),dl=.013+.013*s.stick[i];if(tan<.26)break;
+     let un=u-a[q+2]*dl/tan,vn=v-a[q+5]*dl/tan;
+     if(un<0||un>=1||vn<0||vn>=1||s.pr.bytes[geoIndex(f,un,vn)]<128)break;
+     record(s,i,f,u,v,un,vn,approxR(s.mass[i])*(.25+.14*j/steps));
+     s.life[(s.trailIndex+TRAILS-1)%TRAILS]=.49+.45*(j+1)/steps;u=un;v=vn;
+    }s.u[i]=u;s.v[i]=v;
+   }
+  }
+  s.primed=true;s.rain=rain;s.power=s.lastWet;return true;
+ }
+ if(dt>1.8&&rain<.008){
+  // No draws or catch-up loop while a car is out of view. Age stored mass
+  // on return rather than waking a fully wet car in a dry environment.
+  const drying=dt*.60;
+  for(let i=0;i<CAP;i++)if(s.mass[i]>0){let lost=Math.min(s.mass[i],drying*Math.cbrt(s.mass[i]));s.stats.evaporated+=lost;s.mass[i]-=lost;if(s.mass[i]<=0)kill(s,i,false);}
+  s.lastWet=Math.max(0,s.lastWet-.051*dt);s.life.fill(0);
+ }
+ s.acc+=Math.min(.17,dt);
+ let stepped=false;while(s.acc>=STEP-1e-10){s.acc=Math.max(0,s.acc-STEP);advance(s,STEP,Fv,rain,wet);stepped=true;}
+ s.power=clamp(Math.max(rain,s.lastWet),0,1);return stepped;
+}
+function forces(v,x,out){
+ let m=v.model,wx=Number(x.weather?.wind?.[0]||0)+Number(x.weather?.extreme?.wind?.[0]||0),wy=Number(x.weather?.wind?.[1]||0)+Number(x.weather?.extreme?.wind?.[1]||0);
+ let vx=(v.side||0)-(m[0]*wx+m[1]*wy),vy=(v.velocity||0)-(m[4]*wx+m[5]*wy),speed=Math.hypot(vx,vy);
+ const drag=Math.min(3.05,.00248*speed*speed)/Math.max(.001,speed);
+ out[0]=clamp(-m[2]-clamp(v.waterLateral||0,-18,18)*.070-vx*drag,-2.45,2.45);
+ out[1]=clamp(-m[6]-clamp(v.waterAccel||0,-18,16)*.073-vy*drag,-3.9,3.9);
+ out[2]=-Math.max(.16,m[10]);return out;
+}
+function renderer(gl,bind,k,qa,unit,stage){
+ const states=new Map(),force=new Float32Array(3);let texture=null,wide=false,owner=null,lastV=-1;
+ const fallback=typeof location!=='undefined'&&new URLSearchParams(location.search).get('bodyRain')==='legacy';
+ const get=(id)=>{if(!states.has(id))states.set(id,create(id));return states.get(id);};
+ function set(u,v,frame,id){
+  if(u.rwRainMeta==null)return;
+  // Sampler2DArray occupies the ARRAY target of the existing frameTex unit (the
+  // body pass never samples frameTex). Other passes use its 2D target untouched.
+  if(!texture){bind('frameTex');texture=gl.createTexture();if(texture){gl.bindTexture(gl.TEXTURE_2D_ARRAY,texture);
+    gl.texParameteri(gl.TEXTURE_2D_ARRAY,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D_ARRAY,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
+    gl.texImage3D(gl.TEXTURE_2D_ARRAY,0,gl.RGBA8,1,1,3,0,gl.RGBA,gl.UNSIGNED_BYTE,null);}}
+  const rain=clamp(frame.weather?.rain??((k!=='swe'&&(stage?.rain||k==='fir'))?.68:0),0,1),wet=clamp(frame.weather?.wetness??((k!=='swe'&&(stage?.rain||k==='fir'))?.88:0),0,1);
+  const prior=states.get(id),active=rain>.005||prior&&prior.power>.002;
+  gl.uniform1i(u.rwRainState,unit);
+  if(fallback||!texture||!active){gl.uniform4f(u.rwRainMeta,0,0,0,fallback||!texture||k==='swe'&&!frame.weather?0:1);return;}
+  const s=get(id);if(!s){gl.uniform4f(u.rwRainMeta,0,0,0,0);return;}
+  const time=frame.t??frame.info?.[0]??0;forces(v,frame,force);
+  const changed=update(s,time,force,rain,wet);
+  if(changed||owner!==s||lastV!==s.version){
+   bind('frameTex');gl.bindTexture(gl.TEXTURE_2D_ARRAY,texture);
+   if(!wide){gl.texImage3D(gl.TEXTURE_2D_ARRAY,0,gl.RGBA8,AW,H,3,0,gl.RGBA,gl.UNSIGNED_BYTE,null);wide=true;}
+   if(changed||!s.version)raster(s);
+   gl.texSubImage3D(gl.TEXTURE_2D_ARRAY,0,0,0,0,AW,H,3,gl.RGBA,gl.UNSIGNED_BYTE,s.atlas);s.stats.uploads++;s.stats.uploadedBytes+=s.atlas.byteLength;
+   owner=s;lastV=s.version;
+  }
+  gl.uniform3fv(u.rwRainCenter,s.pr.c);gl.uniform3fv(u.rwRainExtent,s.pr.e);
+  gl.uniform4f(u.rwRainMeta,s.acc,s.power,rain,1);
+ }
+ if(qa)globalThis.RallyWaterQA86={get(id){const s=states.get(id);return s?{...s.stats,count:s.drops,version:s.version,wet:s.power,active:owner===s}:null;}};
+ return {set};
+}
+return {renderer,create,advance,update,raster,forces,profile,mapFace,geoIndex,spawn,STEP};
+})();
+// RALLY_BODY_WATER_V86_END
+
+ function makeVehicle(gl,mesh,stage,small,bind,compile,wreckRaw,waterUnitV86){
  const k=stage?.typ||"fir",axis=climates[k][0],res=stage?.world?(small?384:768):(small?256:512);
  // World, trail, shadows, probes and environment pipelines outlive the player's body.
  const paintPrograms=new Map(),damagePaintPrograms=new Map();
  let damageDepthPass=null,activeDamage=false,override=null,wreckDepthPass=null,activeWreck=false;const wreckPaintPrograms=new Map(),warmedDamageBodies=new Set(),warmedWreckBodies=new Set();
  const dz=new Float32Array(4),wz=new Float32Array(4),damagedQA=new URLSearchParams(typeof location!=='undefined'?location.search:'').get('qa')==='1';
  const stats={active:false,applied:0,updates:0,shadowInvalidations:0,depthDraws:0,damageDraws:0,warmRenders:0,wreckWarmRenders:0,wreckDepthDraws:0,wreckDraws:0,wreckBufferBytes:0,wrecked:false,wreckActive:false,car:null,zones:[0,0,0,0],wreckZones:[0,0,0,0],maxDisplacementBound:.25};
+ const bodyRain86=RallyBodyRainV86.renderer(gl,bind,k,damagedQA,waterUnitV86,stage);
  if(damagedQA)globalThis.RallyDamageRenderQA={set(state){override=state||null},get stats(){return {...stats,zones:stats.zones.slice(),wreckZones:stats.wreckZones.slice()}}};
  function stageBody(bytes,spec,wreckRaw){
   const buffers=unpackSedan(bytes,spec),roofCull=roofCullRanges(buffers,spec);
@@ -9879,7 +10118,7 @@ function wreckFragmentV3(source){
   gl.uniform4fv(u.eye,x.eye);gl.uniform4fv(u.info,x.info);
   gl.uniform4f(u.state,v.brake,x.gear<0?1:0,x.ambient,Math.min(1,Math.max(0,x.s*.002)));
   gl.uniform4fv(u.soilState,v.soilState||[0,0,0,0]);
-  updateBodyWaterFlow(gl,u,v);
+  updateBodyWaterFlow(gl,u,v);bodyRain86.set(u,v,x,currentBody.vehicleID);
   if(u.playerLampPower!=null){
    const light=Math.max(0,Math.min(1,x.weather?.lamps??(k==="alp"?1:0)));
    // Severe front impact stays damaged. Lenses on an intact running car are
@@ -17033,6 +17272,75 @@ globalThis.RallyWorldOptics=(()=>{
  // sprite. Gravity and relative motion choose the field's orientation; its
  // projected tangent on a real curved panel controls run-off. No extra taps.
  const bodyWaterSurface=`
+// Data atlas: one head, nearest retained run segment, and their metadata, per
+// surface cell. Reconstruct the physical meniscus analytically at actual pixel
+// resolution, rather than expanding 1–5 mm droplets to texture-sized dots.
+uniform highp sampler2DArray rwRainState;
+uniform highp vec3 rwRainCenter,rwRainExtent;
+uniform highp vec4 rwRainMeta;
+vec3 rwRainRandom(vec2 cell,float face){
+ vec3 p=fract(vec3(cell.x,cell.y,cell.x+face*13.17)*vec3(.11369,.13787,.1031));
+ p+=dot(p,p.yzx+19.19);return fract((p.xxy+p.yzz)*p.zyx);
+}
+vec3 rwCap(vec2 delta,float radius,vec2 axis,float stretch,float px,float weight){
+ float inv=1./max(.00038,radius),qA=dot(delta,axis)*inv/stretch;
+ vec2 side=vec2(-axis.y,axis.x);
+ float qB=dot(delta,side)*inv,dist=sqrt(qA*qA+qB*qB);
+ float aa=clamp(.52*px*inv,.045,1.37);
+ float resolved=1.-smoothstep(1.15,3.7,px*inv);
+ float cover=(1.-smoothstep(1.-aa,1.+aa,dist))*weight/(1.+.28*aa*aa);
+ vec2 slope=-(axis*(qA/stretch)+side*qB)*min(1.36,.95/max(.47,sqrt(max(.0,1.-min(.99,dist*dist)))));
+ return vec3(slope*cover*resolved,cover*mix(.35,1.,resolved));
+}
+vec4 rwLivingWater(vec3 p,vec3 Nloc,float sheen,bool windows){
+ vec3 unit=(p-rwRainCenter)/max(rwRainExtent,vec3(.001)),ar=abs(unit);
+ float maj=max(max(ar.x,ar.y),ar.z);int face;vec2 coords,span;
+ if(ar.z>=max(ar.x,ar.y)){face=0;coords=unit.xy;span=rwRainExtent.xy;}else if(ar.x>=ar.y){face=unit.x<0.?1:2;coords=unit.yz;span=rwRainExtent.yz;}else{face=unit.y<0.?3:4;coords=unit.xz;span=rwRainExtent.xz;}
+ coords=clamp(.5+.5*coords/max(.03,maj),vec2(.000001),vec2(.999999));
+ vec2 metres=(coords-.5)*(2.*span),mm=vec2(48.,64.),grid=coords*mm;ivec2 cell=ivec2(floor(grid));
+ vec2 sub=fract(grid),mCell=2.*span/mm;vec2 gu=dFdx(metres),gv=dFdy(metres);
+ float px=max(.00015,max(length(gu),length(gv)));float top=smoothstep(-.16,.85,Nloc.z);
+ float exposed=unit.z<0.&&ar.z>=max(ar.x,ar.y)?0.:1.;
+ ivec2 ij=cell+ivec2(face*48,0);
+ vec4 head=texelFetch(rwRainState,ivec3(ij,0),0),line=texelFetch(rwRainState,ivec3(ij,1),0),aux=texelFetch(rwRainState,ivec3(ij,2),0);
+ vec2 A=(line.xy*2.3-.65-sub)*mCell,B=(line.zw*2.3-.65-sub)*mCell,AB=B-A;
+ float s=clamp(-dot(A,AB)/max(1.e-10,dot(AB,AB)),0.,1.);
+ vec2 lp=A+s*AB;float dist=length(lp);float width=aux.y*255./22500.;
+ float aa=.54*max(.0002,px);
+ float run=(1.-smoothstep(max(.0,width-aa),width+aa,dist))*step(.0002,width)*aux.z;
+ float resolved=1.-smoothstep(1.15,4.,px/max(.0008,width));
+ vec2 lineGrad=(lp/max(.0005,width))*.85*run*resolved;
+ // Contact-line hysteresis pins the fine drop population to the panels.
+ // Mobile heads sweep it up; old trails fill again as their film drains.
+ float wake=aux.z*step(.0002,width)*(1.-smoothstep(width,3.*width+aa,dist));
+ // Radial shell coordinates become rank-deficient at detached spoilers and
+ // silhouettes. Reproject the sub-mm layer to the REAL panel's dominant tangent
+ // plane; suppress foreshortened shell trajectories there instead of drawing
+ // comb-like parallel scratches on an otherwise flat rear wing.
+ vec3 an=abs(Nloc);vec2 beadM=an.z>=max(an.x,an.y)?p.xy:an.x>=an.y?p.yz:p.xz;
+ vec2 mx=dFdx(beadM),my=dFdy(beadM);float mpx=max(.00015,max(length(mx),length(my)));
+ float shellOK=smoothstep(.14,.52,dot(Nloc,normalize(p-rwRainCenter)));
+ float shear=max(length(gu),length(gv))/max(.00015,max(length(dFdx(p)),length(dFdy(p))));
+ shellOK*=smoothstep(.10,.37,shear);run*=shellOK;lineGrad*=shellOK;
+ wake*=shellOK;vec2 beadGrid=beadM*(windows?80.:73.)+vec2(float(face)*3.75,1.83);
+ vec3 rnd=rwRainRandom(floor(beadGrid),float(face)),seed=rwRainRandom(floor(beadGrid)+17.2,float(face)+1.7);
+ vec2 jitter=.20+.60*rnd.xy;
+ float rain=rwRainMeta.z;
+ float supply=clamp(.18+.86*rwRainMeta.y+.13*rain,0.,1.);
+ float smallR=mix(.00076,.0049,rnd.z*rnd.z*(.60+.40*rnd.z))*mix(.63,1.15,supply)*(windows?1.:.94);
+ vec2 sm=(fract(beadGrid)-jitter)/(windows?80.:73.);
+ float exist=smoothstep(.09,.22,seed.z+.23*supply-.14*(1.-top));
+ vec2 fall=normalize(vec2(.20*(seed.y-.5),1.));
+ vec3 mic=rwCap(sm,smallR,fall,mix(.86,1.28,seed.x),mpx,exist*(1.-wake*.93));
+ float angle=head.w*6.2831853-3.14159265;vec2 axis=vec2(cos(angle),sin(angle));float speed=aux.x*.45;
+ vec2 d=(sub-(head.xy*2.3-.65))*mCell-axis*speed*rwRainMeta.x;
+ float radius=head.z*255./17000.;vec3 cap=rwCap(d,max(.0004,radius),axis,1.+1.45*speed+aux.w*.18,px,step(.0003,radius));
+ cap*=shellOK;vec2 flowSlope=cap.xy+lineGrad;
+ vec2 ss=vec2(dot(flowSlope,gu)+dot(mic.xy,mx),dot(flowSlope,gv)+dot(mic.xy,my));
+ float coverage=clamp(max(run,max(mic.z,cap.z)),0.,1.)*sheen*exposed;
+ return vec4(ss*sheen*exposed,coverage,clamp(.68*run*aux.z+.62*mic.z+.83*cap.z,0.,1.)*sheen*exposed);
+}
+
  vec3 rwFlowHash(vec3 cell){
   vec3 v=fract(cell*vec3(.1031,.11369,.13787));
   v+=dot(v,v.yzx+19.19);
@@ -17097,20 +17405,29 @@ globalThis.RallyWorldOptics=(()=>{
  // V78: transient water film follows gravity, air shear and body inertia.
  // Wetness comes from existing weather. All wet detail is normal/roughness,
  // never emissive paint; dry views retain the original optical transforms.
- float rwFlowFilm=0.;
- if(worldRain>.001){
-  vec3 localNormal=transpose(mat3(body))*n;
-  float waterCoverage=(paint||glass)&&!lens?worldFilm:0.;
-  vec2 field=rwBodyWater(rest,localNormal,worldSky.w,waterCoverage,clamp(worldWeather.y,0.,1.));
-  rwFlowFilm=field.y;
-  vec3 dx=dFdx(P),dy=dFdy(P),r1=cross(dy,n),r2=cross(n,dx);
-  float det=dot(dx,r1);
-  vec3 grad=sign(det)*(dFdx(field.x)*r1+dFdy(field.x)*r2)/max(abs(det),1e-8);
-  // Bound slope to retain clean real reflection rays at car edges.
-  n=normalize(n-grad*min(1.,.34/max(length(grad),1e-6)));
+// V86 exterior only: the shaded livery continues to receive the actual environment,
+// including headlamp/night exposure, through the animated cap normals.
+ float rwFlowFilm=0.,rwOpticalEdge=0.,rwCapSide=0.;
+ if((worldRain>.001||rwRainMeta.y>.001)&&(((paint||glass)&&!lens)||rwRainMeta.w<.5)){
+  vec3 localNormal=normalize(transpose(mat3(body))*n);
+  float waterCoverage=(paint||glass)&&!lens?max(worldFilm,rwRainMeta.y*mix(.72,1.,smoothstep(-.12,.75,n.z))*(1.-smoothstep(.18,.58,mud))):0.;
+  vec3 dx=dFdx(P),dy=dFdy(P),r1=cross(dy,n),r2=cross(n,dx);float det=dot(dx,r1);
+  vec3 grad=vec3(0.); float baseMip=reflectionMip;
+  if(rwRainMeta.w>.5&&rwRainMeta.y>.001){
+   vec4 field=rwLivingWater(rest,localNormal,clamp(waterCoverage*(.92+.31*rwRainMeta.y),0.,1.),glass);
+   rwFlowFilm=field.z;rwOpticalEdge=field.w;
+   grad=sign(det)*(field.x*r1+field.y*r2)/max(abs(det),1.e-8);
+  }else if(rwRainMeta.w<.5){
+   vec2 field=rwBodyWater(rest,localNormal,worldSky.w,waterCoverage,clamp(worldWeather.y,0.,1.));rwFlowFilm=field.y;
+   grad=sign(det)*(dFdx(field.x)*r1+dFdy(field.x)*r2)/max(abs(det),1.e-8);
+  }
+  float capSlope=rwRainMeta.w>.5?.86:.34;
+  vec3 nDry=n;n=normalize(n-grad*min(1.,capSlope/max(length(grad),1.e-6)));
+  rwCapSide=dot(n-nDry,normalize(.60*sunlight+vec3(-.12,.18,.80)));
   R=reflect(-V,n);nV=max(.035,dot(n,V));nL=max(dot(n,sunlight),0.);nH=max(dot(n,H),0.);
   reflectedFootprint=max(length(dFdx(R)),length(dFdy(R)))*probeBlend.y*.30;
   reflectionMip=max(0.,log2(max(1.,reflectedFootprint)));
+  if(rwRainMeta.w>.5)reflectionMip=min(reflectionMip,baseMip+1.10);
   sky=smoothstep(-.32,.32,R.z);
  }
  float rough=paint?`);
@@ -17123,6 +17440,13 @@ globalThis.RallyWorldOptics=(()=>{
    s=rep(s,'coated*=min(1.,budget',`// A small water film can reveal the sky stripe, never turn pigment into metal.
  budget*=1.12+worldFilm*.24*smoothstep(.12,.7,R.z);
  coated*=min(1.,budget`);
+   s=rep(s,'alpha=.65+.23*pow(1.-nV,3.)+.065*sky;',`alpha=.65+.23*pow(1.-nV,3.)+.065*sky;
+   if(rwOpticalEdge>.001){
+    float lip=smoothstep(-.16,.26,rwCapSide);
+    vec3 wetRefl=mix(col*.66,max(env*.68,skyIrradiance*.64+ambientLight*.14),lip);
+    wetRefl=mix(wetRefl,env*1.04,pow(1.-nV,3.));
+    col=mix(col,wetRefl,min(.86,rwOpticalEdge*.96));alpha=mix(alpha,.89,rwOpticalEdge*.46);
+   }`);
    s=rep(s,'float alpha=0.;',`float alpha=0.;
  if(paint){ // Darken wetted pigment, NOT the colourless top coat; dirt stays micro-rough.
    col-=diffuse*.095*worldFilm*(1.-Fcoat);
@@ -17134,6 +17458,13 @@ globalThis.RallyWorldOptics=(()=>{
    vec3 reflectedWater=mix(env,skyIrradiance,.22*smoothstep(.05,.7,R.z));
    float waterEdge=clamp(rwFlowFilm*waterF*1.5,0.,.43);
    col=mix(col,reflectedWater,waterEdge);
+   if(rwOpticalEdge>.001){
+    // Paired refractive dark rim / sky-lit opposing lip. Only real scene
+    // irradiance is reflected; no snow-white decal or night emission.
+    float rwLip=smoothstep(-.19,.32,rwCapSide);
+    vec3 rwWet=mix(col*.76,max(.71*col,.53*skyIrradiance+.055*ambientLight),rwLip);
+    col=mix(col,rwWet,rwOpticalEdge*.51);
+   }
  }`);
   }else if(name==='Chase lens'){
    s=rep(s,'uniform int cinematic;',declaration+'uniform int cinematic;');
@@ -18844,7 +19175,7 @@ const solar=RallyStage.makeSun(t,terrain,l,$e,h,Ci,Is,Ct,ce,Ve,Je,be,src=>{
  t.bindBuffer(w,He);t.bufferSubData(w,0,src);
  for(let j=0;j<3;j++)t.vertexAttribPointer(5+j,4,t.FLOAT,!1,48,16*j);
 },landscape,worldRender,worldPlantConfig);
-const exterior=RallyStage.makeVehicle(t,e[RallyStage.sedan.file],terrain,l,$e,h,e["wreck.pack"]);
+const exterior=RallyStage.makeVehicle(t,e[RallyStage.sedan.file],terrain,l,$e,h,e["wreck.pack"],c.indexOf("frameTex"));
  delete e["wreck.pack"];
 // Stage replacement assets off to the side, then commit synchronously. No world create/prewarm,
  // no touch to navigation, traffic, weather, course clock, motion or the terrain streaming window.

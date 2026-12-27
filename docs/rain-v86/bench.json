@@ -1,0 +1,21 @@
+{
+  "A": {
+    "n": 80,
+    "msP50": 159.6422,
+    "msP95": 238.8445,
+    "drawsP50": 65.5,
+    "trisP50": 201525.0,
+    "bytesUploadedP50": 101128.0
+  },
+  "B": {
+    "n": 80,
+    "msP50": 148.3868,
+    "msP95": 222.3161,
+    "drawsP50": 65.5,
+    "trisP50": 201525.0,
+    "bytesUploadedP50": 285448.0
+  },
+  "medianChangePercent": -7.05,
+  "p95ChangePercent": -6.92,
+  "note": "Real GLES commands, including Python per-command validation and waits for CPU Mesa completion. Two ABBA runs per version, 40 measured frames each. No GPU or client FPS claim."
+}

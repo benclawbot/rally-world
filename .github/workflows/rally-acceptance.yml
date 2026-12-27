@@ -47,3 +47,7 @@ jobs:
           node tools/vegetation-v82/test-pack-v8c.cjs
       - name: Verify deterministic wet glass, wiper, storm and sound logic
         run: node tools/audit-v85/weather/test-weather.cjs dist/rally.js "$RUNNER_TEMP/weather-v85"
+      - name: Verify exterior rain conservation, direction, state and upload budget
+        run: |
+          node tools/rain-v86/test.cjs dist/rally.js
+          node tools/rain-v86/renderer-contract.cjs dist/rally.js

@@ -4,9 +4,19 @@
 
 *Hero illustration is photorealistic concept art; the gameplay and garage images below are actual engine renders.*
 
-**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=85)** · Desktop and mobile
+**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=86)** · Desktop and mobile
 
 Explore a 576 km² open world based on the supplied map's traced road network, or race eight timed WRC-inspired stages from Welsh mud to Swedish snow. Formerly Fir Pass Rally; the original public URL remains valid.
+
+## V86 — Living exterior rain
+
+- Six model-specific drainage profiles derived from the original car meshes. Persistent droplets coalesce, linger at sills, leave thin trails and drain. Airflow carries them rearward at speed; gravity, cornering and braking affect runoff. Fine pinned beads are shaded as water lenses, not luminous dots.
+- Bounded 24 Hz water update, shared persistent texture, no additional scenery or car draws. The existing interiors, car geometry and weather systems are retained.
+- Genuine matched 1080p game frames, original native rain clips and signed direction checks. Software QA is not a physical-PC FPS claim. A [legacy A/B option](https://fir-pass-rally.benclawbot.chatgpt.site/?stage=sweet-lamb&start=1&bodyRain=legacy) is available.
+
+![Actual parked rain comparison](docs/rain-v86/parked-water-comparison.jpg)
+
+[Reproducible implementation and technical limits](tools/rain-v86/README.md) · [Validation](docs/rain-v86/README.md)
 
 ## V85 — Full-game audit upgrades (V83–V85 consolidated)
 
@@ -16,9 +26,11 @@ Explore a 576 km² open world based on the supplied map's traced road network, o
 - **Weather and art:** Wiper phase shared by model and water simulation; wind and night audio follow conditions, deterministic storm field and headlight scattering. Richer close terrain on desktop Auto/High, wet optics, high-precision horizon, natural ground cover, non-repetitive road wear, readable GR cockpit.
 - **UI/release:** Gamepad map action access, correct stage/garage launch and URL settings, scoped startup recovery, complete offline bundles and automated acceptance workflow.
 
-![Actual native before/after gameplay views](docs/audit-v85/visual-comparison.jpg)
+![Corrected actual in-game Subaru on flat wet road](docs/audit-v85/v85-level-wet.webp)
 
-For a fresh GitHub checkout, run `node tools/release-v85/assemble-assets.cjs` before serving `dist/`. The 15 MB Open World texture atlas is stored in eight lossless source chunks, with the exact published SHA-256 verified on assembly. The live Site already contains the intact atlas.
+![Corrected actual in-game Ferrari on flat canyon road](docs/audit-v85/v85-level-canyon.webp)
+
+These captures recompute wheel contact after positioning the test vehicle; the historical comparison image retained an unrelated starting slope and is not evidence of vehicle banking.
 
 [Implementation and verification results](docs/audit-v85/README.md). Native software renderer, deterministic controls and mock-GL diagnostics are separate; physical PC 60 FPS and controller feel remain to be checked. No map-scale or source-car model substitution.
 

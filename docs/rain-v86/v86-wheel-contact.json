@@ -1,0 +1,40 @@
+{
+  "wet": {
+    "source_sha": "8d6d3329aae1148ee86c0ed5b350b0eb5f414df42dd17fd8d2ffb0e66ac52dfa",
+    "pose": {
+      "x": -5372.782409158448,
+      "y": 1166.9247092152589,
+      "heading": 1.4454502383396104
+    },
+    "surfaceCrossfall": -0.00004661772389708323,
+    "slopeDegrees": -0.0026709988278741477,
+    "physicalBodyRoll": 0,
+    "size": [
+      1104,
+      624
+    ],
+    "rightTyreTerrainM": 343.0272457328235,
+    "leftTyreTerrainM": 343.0273249829541,
+    "independentCrossfall": -0.00004661772389708323,
+    "contactsAgree": true
+  },
+  "canyon": {
+    "source_sha": "8d6d3329aae1148ee86c0ed5b350b0eb5f414df42dd17fd8d2ffb0e66ac52dfa",
+    "pose": {
+      "x": 9192.189571570803,
+      "y": 4203.310874228095,
+      "heading": 1.5573861071441766
+    },
+    "surfaceCrossfall": -0.000002127005600146624,
+    "slopeDegrees": -0.00012186844388890852,
+    "physicalBodyRoll": 0,
+    "size": [
+      1104,
+      624
+    ],
+    "rightTyreTerrainM": 370.6247979573172,
+    "leftTyreTerrainM": 370.6248015732267,
+    "independentCrossfall": -0.000002127005600146624,
+    "contactsAgree": true
+  }
+}

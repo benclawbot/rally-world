@@ -1,0 +1,46 @@
+{
+  "fixture": "stationary Sweet Lamb at 1920x1080 with identical camera and input, 2.46 seconds",
+  "method": "Max channel of (V86_i\u2212V86_0)\u2212(V85_i\u2212V85_0) above threshold, only counting pixels whose V85 stayed within 2 8-bit values of the initial screenshot at all 10 sampled times. No generated frames, overlays or sensor data. Filtering is a numeric diagnostic only; film and pictures are unfiltered.",
+  "testedSource": "8d6d3329aae1148ee86c0ed5b350b0eb5f414df42dd17fd8d2ffb0e66ac52dfa",
+  "regions": {
+    "roof": {
+      "unretouchedCrop": [
+        842,
+        273,
+        1020,
+        356
+      ],
+      "totalPixels": 14774,
+      "baselineSteadyPixels": 8865,
+      "newTemporalChangeAbove3LSB": 192,
+      "newTemporalChangeAbove8LSB": 38,
+      "maxNewTemporalChangeLSB": 47
+    },
+    "rearWindow": {
+      "unretouchedCrop": [
+        820,
+        409,
+        1010,
+        487
+      ],
+      "totalPixels": 14820,
+      "baselineSteadyPixels": 10896,
+      "newTemporalChangeAbove3LSB": 1345,
+      "newTemporalChangeAbove8LSB": 782,
+      "maxNewTemporalChangeLSB": 93
+    },
+    "rearWing": {
+      "unretouchedCrop": [
+        793,
+        561,
+        1020,
+        601
+      ],
+      "totalPixels": 9080,
+      "baselineSteadyPixels": 7321,
+      "newTemporalChangeAbove3LSB": 113,
+      "newTemporalChangeAbove8LSB": 18,
+      "maxNewTemporalChangeLSB": 16
+    }
+  }
+}

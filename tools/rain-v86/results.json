@@ -1,0 +1,194 @@
+{
+  "works": {
+    "parked": {
+      "n": 765,
+      "water": 22005.0074,
+      "merged": 110,
+      "edge": 114,
+      "transportZ": -71.6884
+    },
+    "fast": {
+      "n": 782,
+      "running": 709,
+      "transfer": 660,
+      "edge": 518,
+      "release": 387,
+      "merged": 409,
+      "afterwardY": -771.9128,
+      "outwardX": -173.5175,
+      "downwardZ": -104.8334
+    },
+    "bakedGeometryLevels": 141,
+    "profileShape": [
+      1.0115560293197632,
+      2.2200520038604736,
+      0.7025390267372131
+    ],
+    "massLedgerError": 0.0059,
+    "simPlusRasterMs": {
+      "p50": 0.3953,
+      "p95": 0.645
+    },
+    "atlasBytes": 184320
+  },
+  "a3": {
+    "parked": {
+      "n": 811,
+      "water": 21213.0116,
+      "merged": 89,
+      "edge": 85,
+      "transportZ": -66.4179
+    },
+    "fast": {
+      "n": 811,
+      "running": 734,
+      "transfer": 750,
+      "edge": 434,
+      "release": 336,
+      "merged": 392,
+      "afterwardY": -842.4026,
+      "outwardX": -190.5162,
+      "downwardZ": -80.6923
+    },
+    "bakedGeometryLevels": 132,
+    "profileShape": [
+      0.9751970171928406,
+      2.1748030185699463,
+      0.6229029893875122
+    ],
+    "massLedgerError": 0.0026,
+    "simPlusRasterMs": {
+      "p50": 0.4437,
+      "p95": 0.5575
+    },
+    "atlasBytes": 184320
+  },
+  "gr": {
+    "parked": {
+      "n": 818,
+      "water": 19670.9583,
+      "merged": 77,
+      "edge": 82,
+      "transportZ": -55.5132
+    },
+    "fast": {
+      "n": 711,
+      "running": 664,
+      "transfer": 662,
+      "edge": 236,
+      "release": 174,
+      "merged": 490,
+      "afterwardY": -845.8828,
+      "outwardX": -195.3779,
+      "downwardZ": -38.4845
+    },
+    "bakedGeometryLevels": 136,
+    "profileShape": [
+      1.0073200464248657,
+      2.100938081741333,
+      0.7427459955215454
+    ],
+    "massLedgerError": 0.0039,
+    "simPlusRasterMs": {
+      "p50": 0.4057,
+      "p95": 0.5029
+    },
+    "atlasBytes": 184320
+  },
+  "i20": {
+    "parked": {
+      "n": 807,
+      "water": 20634.4305,
+      "merged": 63,
+      "edge": 52,
+      "transportZ": -58.1867
+    },
+    "fast": {
+      "n": 732,
+      "running": 683,
+      "transfer": 663,
+      "edge": 217,
+      "release": 168,
+      "merged": 461,
+      "afterwardY": -809.7922,
+      "outwardX": -192.5318,
+      "downwardZ": -49.754
+    },
+    "bakedGeometryLevels": 117,
+    "profileShape": [
+      0.909600019454956,
+      1.997499942779541,
+      0.6501500010490417
+    ],
+    "massLedgerError": 0.003,
+    "simPlusRasterMs": {
+      "p50": 0.4188,
+      "p95": 0.5077
+    },
+    "atlasBytes": 184320
+  },
+  "bmw": {
+    "parked": {
+      "n": 800,
+      "water": 21029.3864,
+      "merged": 82,
+      "edge": 84,
+      "transportZ": -56.2572
+    },
+    "fast": {
+      "n": 799,
+      "running": 720,
+      "transfer": 610,
+      "edge": 488,
+      "release": 354,
+      "merged": 415,
+      "afterwardY": -863.3097,
+      "outwardX": -193.6491,
+      "downwardZ": -86.3243
+    },
+    "bakedGeometryLevels": 135,
+    "profileShape": [
+      0.9156479835510254,
+      2.3279240131378174,
+      0.6078010201454163
+    ],
+    "massLedgerError": 0.0025,
+    "simPlusRasterMs": {
+      "p50": 0.4074,
+      "p95": 0.5079
+    },
+    "atlasBytes": 184320
+  },
+  "ferrari": {
+    "parked": {
+      "n": 819,
+      "water": 21896.0911,
+      "merged": 73,
+      "edge": 51,
+      "transportZ": -33.8682
+    },
+    "fast": {
+      "n": 808,
+      "running": 729,
+      "transfer": 539,
+      "edge": 416,
+      "release": 296,
+      "merged": 378,
+      "afterwardY": -902.2798,
+      "outwardX": -216.0692,
+      "downwardZ": -47.1183
+    },
+    "bakedGeometryLevels": 134,
+    "profileShape": [
+      1.1892600059509277,
+      2.3499999046325684,
+      0.5523830056190491
+    ],
+    "massLedgerError": 0.0014,
+    "simPlusRasterMs": {
+      "p50": 0.2733,
+      "p95": 0.4533
+    },
+    "atlasBytes": 184320
+  }
+}
