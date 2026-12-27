@@ -18,6 +18,8 @@ Explore a 576 km² open world based on the supplied map's traced road network, o
 
 ![Actual native before/after gameplay views](docs/audit-v85/visual-comparison.jpg)
 
+For a fresh GitHub checkout, run `node tools/release-v85/assemble-assets.cjs` before serving `dist/`. The 15 MB Open World texture atlas is stored in eight lossless source chunks, with the exact published SHA-256 verified on assembly. The live Site already contains the intact atlas.
+
 [Implementation and verification results](docs/audit-v85/README.md). Native software renderer, deterministic controls and mock-GL diagnostics are separate; physical PC 60 FPS and controller feel remain to be checked. No map-scale or source-car model substitution.
 
 ## V82 — ProcThreeTree regional vegetation

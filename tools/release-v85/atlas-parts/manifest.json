@@ -1,0 +1,48 @@
+{
+  "target": "dist/assets/openworld/world-surfaces-cc0-v66.webp",
+  "bytes": 15022762,
+  "sha256": "5075c914ab5a44ca458593b3af2ebd356df57225f384cc784c0b785f1fff9ea9",
+  "parts": [
+    {
+      "file": "world-surfaces-00.part",
+      "bytes": 2097152,
+      "sha256": "d5b7092c9121f26d7234d7853f445b3590dfcdb4901c7fd1b8eacc77bb3817c0"
+    },
+    {
+      "file": "world-surfaces-01.part",
+      "bytes": 2097152,
+      "sha256": "652fd5c1ba5552e544f84fdf870e05473a98b18da8fc941e79b73033e3709cda"
+    },
+    {
+      "file": "world-surfaces-02.part",
+      "bytes": 2097152,
+      "sha256": "a066c07f5ede163e39477378b6bc1e4ad8adfefe45d042ab41181face524dc2b"
+    },
+    {
+      "file": "world-surfaces-03.part",
+      "bytes": 2097152,
+      "sha256": "af794f4541b066a46a63b56b66690a3ededb8faaecf1b94d2727d2d8206345af"
+    },
+    {
+      "file": "world-surfaces-04.part",
+      "bytes": 2097152,
+      "sha256": "cc1c819c8311537ac0da8ea31b7c2004d4818e7691c5185c66a10ec74d9b92a3"
+    },
+    {
+      "file": "world-surfaces-05.part",
+      "bytes": 2097152,
+      "sha256": "168a33326633b7c03d54deedb36d8be489f4ff150037f544cae7f030e67c41ea"
+    },
+    {
+      "file": "world-surfaces-06.part",
+      "bytes": 2097152,
+      "sha256": "20d4cf486d9dbf9d36985f0779b1499836f5631b0fae92b5d106f7536b954962"
+    },
+    {
+      "file": "world-surfaces-07.part",
+      "bytes": 342698,
+      "sha256": "8bc637e82357d6ce5833f2225bd2f43e3d64559bed1312a7f2724921e97e7610"
+    }
+  ],
+  "source": "Exact reviewed V82/V85 Sites runtime CC0 texture atlas; lossless byte split for GitHub source delivery."
+}

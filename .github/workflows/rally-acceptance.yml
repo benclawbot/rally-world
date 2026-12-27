@@ -18,6 +18,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Restore and hash-check source assets
+        run: node tools/release-v85/assemble-assets.cjs
       - name: Verify actual index, entry digest, worker identity and controls
         run: node tools/release-v85/release.cjs
       - name: Drive every current stage entry, including garage restart and controller navigation
