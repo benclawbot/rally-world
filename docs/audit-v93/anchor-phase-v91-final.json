@@ -1,0 +1,21 @@
+{
+  "preview": {
+    "name": "Tornado",
+    "x": 2466.2527246648415,
+    "z": -906.2411488240994,
+    "heading": -1.1427429910061864,
+    "elapsed": 750
+  },
+  "road": {
+    "id": 188,
+    "distance": 0,
+    "width": 13.2,
+    "heading": -1.0805794034381973
+  },
+  "phaseMaxQuarterSecondJump": [
+    0.26445579528808594,
+    0.19644927978515625,
+    0.11624717712402344
+  ],
+  "deterministicSeek": true
+}

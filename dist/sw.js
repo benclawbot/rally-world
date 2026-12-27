@@ -1,5 +1,5 @@
 /* Rally World V85: cache a verified drive, not individual "visited" guesses.
-   Generation-scoped assets; no unrelated tour stages, audio, or third-party content. */
+   Generation-scoped assets; no unrelated tour stages, arbitrary audio, or third-party content. */
 'use strict';
 const base=new URL(self.registration.scope),entry=new URL(self.location.href).searchParams.get('entry');
 if(!/^rally-[a-f0-9]{16}\.js$/.test(entry||''))throw Error('Missing release identity');
@@ -11,7 +11,7 @@ const entryOf=h=>h.match(/<script src="(rally-[a-f0-9]{16}\.js)"/)?.[1];
 const ok=r=>!!r&&r.ok&&r.status===200&&!r.redirected;
 const network=u=>fetch(u,{cache:'no-store'});
 function path(url){try{const u=new URL(url);return u.origin===base.origin&&u.pathname.startsWith(base.pathname)?u.pathname.slice(base.pathname.length):null}catch{return null}}
-function allowed(u){const p=path(u);return p!==null&&(/^assets\/(?:[A-Za-z0-9_.-]+\/)*[A-Za-z0-9_.-]+\.(?:bin\.gz|raw\.gz|json|webp|png|jpg|jpeg)$/i.test(p)||/^world-geometry-worker-[a-f0-9]{16}\.js$/.test(p))&&(!new URL(u).search||/^\?b=\d+$/.test(new URL(u).search))}
+function allowed(u){const p=path(u);return p!==null&&(/^assets\/(?:[A-Za-z0-9_.-]+\/)*[A-Za-z0-9_.-]+\.(?:bin\.gz|raw\.gz|json|webp|png|jpg|jpeg)$/i.test(p)||/^world-geometry-worker-[a-f0-9]{16}\.js$/.test(p)||/^assets\/pace-notes-v1\/pace-voice-[a-f0-9]{16}\.ogg$/.test(p))&&(!new URL(u).search||/^\?b=\d+$/.test(new URL(u).search))}
 const full=r=>ok(r)&&!r.headers.get('content-range')&&!/text\/html/i.test(r.headers.get('content-type')||'');
 let writes=Promise.resolve(),counter=0;
 function serial(fn){const p=writes.then(fn);writes=p.catch(()=>{});return p}

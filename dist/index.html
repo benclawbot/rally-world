@@ -360,6 +360,11 @@ td:last-child,#pad{color:var(--gold)}
 #rally-crest-advice-v88[data-caution="true"]{border-left-color:#ff975a;background:#382317e8}
 @media(max-height:500px){#rally-crest-advice-v88{top:60px;padding:4px 10px}}
 
+#rally-pacenote-v92{position:absolute;top:clamp(72px,13vh,124px);left:50%;transform:translateX(-50%);width:max-content;max-width:min(86vw,440px);padding:7px 15px;text-align:center;background:#101b22d9;border:1px solid #ffffff2a;border-left:3px solid #8cc9df;color:#fff;border-radius:4px;box-shadow:0 4px 12px #0005;pointer-events:none;z-index:3;font:700 clamp(13px,1.35vw,18px)/1.22 Arial,sans-serif}
+#rally-pacenote-v92 b{display:block;color:#a6d9e8;font:700 9px var(--mono);letter-spacing:.13em;margin-bottom:3px}#rally-pacenote-v92[data-caution="true"]{border-left-color:#ffd255;background:#2c251bdc}#rally-pacenote-v92[data-caution="true"] b{color:#ffd255}
+#rally-crest-advice-v88:not([hidden])+#rally-pacenote-v92{top:calc(clamp(75px,15vh,145px) + 60px)}
+#pace-settings-v92{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0 0 6px;padding:0;border:0;min-width:0}#pace-settings-v92[hidden]{display:none}#pace-settings-v92 button{min-height:37px;font-size:12px;background:#1b252d}#pace-settings-v92 button:disabled{opacity:.5}#pace-settings-v92 small{grid-column:1/-1;color:#c5d1d6;font-size:10px;line-height:1.2}
+@media(max-height:500px){#rally-pacenote-v92{top:48px;padding:5px 10px}#rally-crest-advice-v88:not([hidden])+#rally-pacenote-v92{top:112px}#pace-settings-v92 button{min-height:30px}}
 /* V89 RALLY ATLAS — one immersive map, one purposeful driving panel. */
 #world-map-panel{--atlas-bg:#09131b;--atlas-panel:#101e28;--atlas-line:#2b3c46;--atlas-muted:#96aab5;--atlas-gold:#ffcf65;--atlas-cyan:#51e2e8;display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);gap:clamp(7px,1.5vh,16px);padding:clamp(10px,2.1vh,28px) clamp(12px,2vw,40px);background:#09131b;color:#f4f7f6;font-family:Arial,sans-serif;overflow:hidden}
 #world-map-panel[hidden],#world-map-panel [hidden]{display:none!important}
@@ -459,7 +464,7 @@ td:last-child,#pad{color:var(--gold)}
 <div id="stat" hidden><span id="world-time" hidden></span><span id="clock">00:00.00</span><span id="distance" class="mono"></span><span id="body-damage" class="mono" hidden aria-label="Vehicle damage" style="color:var(--gold);white-space:nowrap"></span></div>
 </footer>
 <div id="regional-trial-hud" hidden></div><div id="regional-trial-nearby" hidden></div><div id="progress" hidden><i></i></div>
-<button id="roadside" hidden>Recover car</button><div id="toast" hidden></div><aside id="rally-crest-advice-v88" hidden aria-label="Rally driving note"><b></b><span></span></aside></main>
+<button id="roadside" hidden>Recover car</button><div id="toast" hidden></div><aside id="rally-crest-advice-v88" hidden aria-label="Rally driving note"><b></b><span></span></aside><aside id="rally-pacenote-v92" hidden aria-label="Co-driver pace note"><b>CO-DRIVER</b><span></span></aside></main>
 <div id="menu" hidden role="dialog" aria-modal="true" aria-labelledby="pause-title">
   <article class="pause-shell">
     <div class="pause-heading">
@@ -485,6 +490,7 @@ td:last-child,#pad{color:var(--gold)}
           <button class="secondary" id="brake-assist" aria-pressed="true" title="Threshold braking assistance; off gives direct brake pressure">Brake assist: on</button>
           <button class="secondary" id="vibration" title="Full / Low / Off road feedback; compatible controller or phone">Vibration: Full</button><button class="secondary" id="graphics-pause" type="button">Graphics: Auto</button><button class="secondary" id="damage-pause" type="button">Damage: Surface</button>
         </div>
+        <fieldset id="pace-settings-v92" hidden aria-label="Co-driver settings"><button class="secondary" id="pace-enabled-v92" type="button" aria-pressed="true">Co-driver: On</button><button class="secondary" id="pace-volume-v92" type="button">Voice: 75%</button><small>Spoken notes + captions. 1 = tight, 6 = fast. Voice 0% keeps captions only.</small></fieldset>
         <fieldset class="handling-settings"><legend>03 / Handling</legend>
           <label for="steering-sensitivity">Steering sensitivity <output id="steering-sensitivity-value" for="steering-sensitivity">Normal</output></label>
           <input id="steering-sensitivity" type="range" min="-2" max="2" step="1" value="0" aria-valuetext="Normal" aria-describedby="handling-tip">
@@ -650,5 +656,5 @@ td:last-child,#pad{color:var(--gold)}
  <footer class="atlas-footer"><span class="atlas-input-desktop">Mouse: choose point or race · Wheel: zoom</span><span id="map-pad-help">Y opens gamepad commands.</span><span class="atlas-footer-mark">RALLY WORLD <i></i> EXPLORATION</span></footer>
 </section>
 
-<script src="rally-ed1ea8d8e8dea21a.js"></script>
+<script src="rally-89b1c972ecf95f0d.js"></script>
 </body></html>

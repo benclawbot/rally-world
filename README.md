@@ -4,9 +4,27 @@
 
 *Hero illustration is photorealistic concept art; the gameplay and garage images below are actual engine renders.*
 
-**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=91)** · Desktop and mobile
+**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=93)** · Desktop and mobile
 
 Explore a 576 km² open world based on the supplied map's traced road network, or race eight timed WRC-inspired stages from Welsh mud to Swedish snow. Formerly Fir Pass Rally; the original public URL remains valid.
+
+## V93 — Cinematic tornado and original WRC co-driver
+
+- Larger dark graphite tornado funnel, rotating coherent condensation and wide dust skirt blend naturally into a broad storm canopy. Warm sunset backlighting and darker overcast storm sky; explicit tornado preview opens on an actual tarmac road with a clear view of the storm.
+- Uses the existing bounded depth-aware weather pass; normal weather, physical storm trajectory, and warm sandstorm treatment retained. Actual in-game captures, not generated concept art. [Drive tornado preview](https://fir-pass-rally.benclawbot.chatgpt.site/?mode=world&extremeV81=1&storm=tornado&view=chase).
+- Includes V92 original co-driver feature below, fully tested in the final V92 integration before the storm-only patch.
+
+![Actual V93 storm preview](docs/audit-v93/tornado-close-road-optical-close-road-0000.jpg)
+
+[Storm implementation and measured evidence](docs/audit-v93/README.md).
+
+## V92 — Original spoken WRC co-driver
+
+- 138 speed-timed geometry-derived pace notes for all eight stages, using 60 original spoken phrases; captions, independent voice volume and enabled toggle. Tight bends, crests, jumps, ice, water and surface changes take priority where supported by actual game geometry.
+- Pause, seek, replay, recovery and finish use correct note lifecycle. Voice smoothly ducks engine audio, not menu music. WRC-only voice asset ~329 KB; offline support; Open World remains voice-free.
+- Original offline synthetic voice; explicit captions still work with voice disabled or unsupported audio decode. No copied rally recordings or music.
+
+[Implementation and proof](docs/audit-v92/README.md).
 
 ## V91 — Connected Open World roads
 

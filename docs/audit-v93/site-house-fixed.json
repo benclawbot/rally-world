@@ -1,0 +1,202 @@
+{
+  "baseline": {
+    "asset": "german_half_timber",
+    "x": 8021.494200725,
+    "z": 1091.9417091369135,
+    "settlementId": 4,
+    "verticalBounds": [
+      -1.6149706954929701,
+      7.4789849034720515
+    ],
+    "relocation": null,
+    "sample": [
+      {
+        "air": 0,
+        "impact": "house",
+        "speedKmh": -3.6000000000000023
+      },
+      {
+        "air": 1.79,
+        "impact": "house",
+        "speedKmh": -3.6000000000000023
+      },
+      {
+        "air": 1.81,
+        "impact": null,
+        "speedKmh": 72
+      },
+      {
+        "air": 3,
+        "impact": null,
+        "speedKmh": 72
+      },
+      {
+        "air": 5,
+        "impact": null,
+        "speedKmh": 72
+      },
+      {
+        "air": 11,
+        "impact": null,
+        "speedKmh": 72
+      }
+    ],
+    "npc": [
+      {
+        "air": 0.2,
+        "impact": "traffic",
+        "speedKmh": 33.253631873559435
+      },
+      {
+        "air": 1.23,
+        "impact": "traffic",
+        "speedKmh": 33.253631873559435
+      },
+      {
+        "air": 1.5,
+        "impact": "traffic",
+        "speedKmh": 33.253631873559435
+      },
+      {
+        "air": 3,
+        "impact": null,
+        "speedKmh": 72
+      }
+    ]
+  },
+  "preExpansionCorrected": {
+    "asset": "german_half_timber",
+    "x": 8021.494200725,
+    "z": 1091.9417091369135,
+    "settlementId": 4,
+    "verticalBounds": [
+      -1.6149706954929701,
+      7.4789849034720515
+    ],
+    "relocation": null,
+    "sample": [
+      {
+        "air": 0,
+        "impact": "house",
+        "speedKmh": -3.6000000000000023
+      },
+      {
+        "air": 1.79,
+        "impact": "house",
+        "speedKmh": -3.6000000000000023
+      },
+      {
+        "air": 1.81,
+        "impact": "house",
+        "speedKmh": -3.6000000000000023
+      },
+      {
+        "air": 3,
+        "impact": "house",
+        "speedKmh": -3.6000000000000023
+      },
+      {
+        "air": 5,
+        "impact": "house",
+        "speedKmh": -3.6000000000000023
+      },
+      {
+        "air": 11,
+        "impact": null,
+        "speedKmh": 72
+      }
+    ],
+    "npc": [
+      {
+        "air": 0.2,
+        "impact": "traffic",
+        "speedKmh": 33.253631873559435
+      },
+      {
+        "air": 1.23,
+        "impact": "traffic",
+        "speedKmh": 33.253631873559435
+      },
+      {
+        "air": 1.5,
+        "impact": null,
+        "speedKmh": 72
+      },
+      {
+        "air": 3,
+        "impact": null,
+        "speedKmh": 72
+      }
+    ]
+  },
+  "candidate": {
+    "asset": "german_half_timber",
+    "x": 7876.78824624145,
+    "z": 1149.517556201125,
+    "settlementId": 4,
+    "verticalBounds": [
+      -1.6582966932025982,
+      7.679629090826338
+    ],
+    "relocation": {
+      "historicalAnchorRenderAndColliderAbsent": true,
+      "newConnector": 624,
+      "settlementId": 4,
+      "displacementM": 155.73920457835567
+    },
+    "sample": [
+      {
+        "air": 0,
+        "impact": "house",
+        "speedKmh": -3.6000000000000103
+      },
+      {
+        "air": 1.79,
+        "impact": "house",
+        "speedKmh": -3.6000000000000103
+      },
+      {
+        "air": 1.81,
+        "impact": "house",
+        "speedKmh": -3.6000000000000103
+      },
+      {
+        "air": 3,
+        "impact": "house",
+        "speedKmh": -3.6000000000000103
+      },
+      {
+        "air": 5,
+        "impact": "house",
+        "speedKmh": -3.6000000000000103
+      },
+      {
+        "air": 11,
+        "impact": null,
+        "speedKmh": 72
+      }
+    ],
+    "npc": [
+      {
+        "air": 0.2,
+        "impact": "traffic",
+        "speedKmh": 33.253631873559435
+      },
+      {
+        "air": 1.23,
+        "impact": "traffic",
+        "speedKmh": 33.253631873559435
+      },
+      {
+        "air": 1.5,
+        "impact": null,
+        "speedKmh": 72
+      },
+      {
+        "air": 3,
+        "impact": null,
+        "speedKmh": 72
+      }
+    ]
+  }
+}

@@ -1,0 +1,395 @@
+{
+  "matchedHero": {
+    "pixels": 589824,
+    "changedPixels": 589824,
+    "maxChannelDifference": 223,
+    "meanAbsoluteRgbDifference": 56.89714502405237
+  },
+  "matchedSandstormUnchanged": {
+    "pixels": 589824,
+    "changedPixels": 0,
+    "maxChannelDifference": 0,
+    "meanAbsoluteRgbDifference": 0.0
+  },
+  "captures": {
+    "baseline": {
+      "fixture": {
+        "label": "hero-road",
+        "t": 750,
+        "x": 2466.2527246648415,
+        "z": -906.2411488240994,
+        "heading": -1.1427429910061864,
+        "distance": 1406.1190660057391,
+        "edge": 188,
+        "station": 941.9511089879345,
+        "angle": 2.1621510904279977,
+        "occlusion": -4.680124939297116,
+        "rtype": "tarmac",
+        "score": 0.38965511161695543
+      },
+      "camera": "chase",
+      "firstPose": {
+        "x": 2466.2527246648415,
+        "y": -906.2411488240994,
+        "heading": -1.1427429910061864
+      },
+      "lastPose": {
+        "x": 2466.2527246648415,
+        "y": -906.2411488240994,
+        "heading": -1.1427429910061864
+      },
+      "firstTime": 750,
+      "lastTime": 750,
+      "hour": 12.999999999999998,
+      "volume": {
+        "enabled": true,
+        "frames": 6,
+        "volumeDraws": 6,
+        "compositeDraws": 6,
+        "lastDraws": 2,
+        "activeMask": 1,
+        "culledMask": 0,
+        "width": 341,
+        "height": 192,
+        "volumePixels": 65472,
+        "estimatedStepBudget": 1309440,
+        "maxSteps": 20,
+        "allocationBytes": 261888,
+        "allocationCount": 1,
+        "cpuMs": 0.12137100000109058,
+        "failures": 0,
+        "particleDraws": 0,
+        "particleStats": {
+          "tornado": {
+            "instances": 0,
+            "draws": 0,
+            "peak": 0,
+            "uploadBytes": 0,
+            "steps": 0
+          },
+          "haboob": null
+        }
+      },
+      "glErrors": 0,
+      "softwareRendererOnly": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "actualFrames": 2,
+      "drawsP50": 100.0,
+      "trianglesP50": 270653.0
+    },
+    "final": {
+      "fixture": {
+        "label": "hero-road",
+        "t": 750,
+        "x": 2466.2527246648415,
+        "z": -906.2411488240994,
+        "heading": -1.1427429910061864,
+        "distance": 1406.1190660057391,
+        "edge": 188,
+        "station": 941.9511089879345,
+        "angle": 2.1621510904279977,
+        "occlusion": -4.680124939297116,
+        "rtype": "tarmac",
+        "score": 0.38965511161695543
+      },
+      "camera": "chase",
+      "firstPose": {
+        "x": 2466.2527246648415,
+        "y": -906.2411488240994,
+        "heading": -1.1427429910061864
+      },
+      "lastPose": {
+        "x": 2466.2527246648415,
+        "y": -906.2411488240994,
+        "heading": -1.1427429910061864
+      },
+      "firstTime": 750,
+      "lastTime": 750,
+      "hour": 17.45,
+      "volume": {
+        "enabled": true,
+        "frames": 6,
+        "volumeDraws": 6,
+        "compositeDraws": 6,
+        "lastDraws": 2,
+        "activeMask": 1,
+        "culledMask": 0,
+        "width": 341,
+        "height": 192,
+        "volumePixels": 65472,
+        "estimatedStepBudget": 1309440,
+        "maxSteps": 20,
+        "allocationBytes": 261888,
+        "allocationCount": 1,
+        "cpuMs": 0.15465000000040163,
+        "failures": 0,
+        "particleDraws": 0,
+        "particleStats": {
+          "tornado": {
+            "instances": 0,
+            "draws": 0,
+            "peak": 0,
+            "uploadBytes": 0,
+            "steps": 0
+          },
+          "haboob": null
+        }
+      },
+      "glErrors": 0,
+      "softwareRendererOnly": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "actualFrames": 1,
+      "drawsP50": 100.0,
+      "trianglesP50": 270653.0
+    },
+    "near": {
+      "fixture": {
+        "label": "close-road",
+        "t": 750,
+        "x": 1993.5204117867834,
+        "z": -896.1499848653095,
+        "heading": -0.9525993794271951,
+        "distance": 989.6869519329572,
+        "edge": 188,
+        "station": 1421.484013176567,
+        "angle": 0.04656956155474525,
+        "occlusion": -4.369056305216134,
+        "rtype": "tarmac",
+        "score": 0.12712843357680942
+      },
+      "camera": "chase",
+      "firstPose": {
+        "x": 1993.5204117867834,
+        "y": -896.1499848653095,
+        "heading": -0.9525993794271951
+      },
+      "lastPose": {
+        "x": 1993.5204117867834,
+        "y": -896.1499848653095,
+        "heading": -0.9525993794271951
+      },
+      "firstTime": 750,
+      "lastTime": 750,
+      "hour": 17.45,
+      "volume": {
+        "enabled": true,
+        "frames": 5,
+        "volumeDraws": 5,
+        "compositeDraws": 5,
+        "lastDraws": 2,
+        "activeMask": 1,
+        "culledMask": 0,
+        "width": 341,
+        "height": 192,
+        "volumePixels": 65472,
+        "estimatedStepBudget": 1309440,
+        "maxSteps": 20,
+        "allocationBytes": 261888,
+        "allocationCount": 1,
+        "cpuMs": 0.153227999999217,
+        "failures": 0,
+        "particleDraws": 0,
+        "particleStats": {
+          "tornado": {
+            "instances": 0,
+            "draws": 0,
+            "peak": 0,
+            "uploadBytes": 0,
+            "steps": 0
+          },
+          "haboob": null
+        }
+      },
+      "glErrors": 0,
+      "softwareRendererOnly": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "actualFrames": 1,
+      "drawsP50": 90.0,
+      "trianglesP50": 240072.0
+    },
+    "motion": {
+      "fixture": {
+        "label": "hero-road",
+        "t": 750,
+        "x": 2466.2527246648415,
+        "z": -906.2411488240994,
+        "heading": -1.1427429910061864,
+        "distance": 1406.1190660057391,
+        "edge": 188,
+        "station": 941.9511089879345,
+        "angle": 2.1621510904279977,
+        "occlusion": -4.680124939297116,
+        "rtype": "tarmac",
+        "score": 0.38965511161695543
+      },
+      "camera": "chase",
+      "firstPose": {
+        "x": 2462.1475756958152,
+        "y": -904.3681047795353,
+        "heading": -1.1427429910061864
+      },
+      "lastPose": {
+        "x": 2432.607623532324,
+        "y": -891.0386282097426,
+        "heading": -1.173679422070101
+      },
+      "firstTime": 750.2499999999998,
+      "lastTime": 752.1166666666647,
+      "hour": 17.451666666666664,
+      "volume": {
+        "enabled": true,
+        "frames": 6,
+        "volumeDraws": 6,
+        "compositeDraws": 6,
+        "lastDraws": 2,
+        "activeMask": 1,
+        "culledMask": 0,
+        "width": 341,
+        "height": 192,
+        "volumePixels": 65472,
+        "estimatedStepBudget": 1309440,
+        "maxSteps": 20,
+        "allocationBytes": 261888,
+        "allocationCount": 1,
+        "cpuMs": 0.7997800000011921,
+        "failures": 0,
+        "particleDraws": 0,
+        "particleStats": {
+          "tornado": {
+            "instances": 0,
+            "draws": 0,
+            "peak": 0,
+            "uploadBytes": 0,
+            "steps": 0
+          },
+          "haboob": null
+        }
+      },
+      "glErrors": 0,
+      "softwareRendererOnly": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "actualFrames": 16,
+      "drawsP50": 113.0,
+      "trianglesP50": 387244.0
+    },
+    "sandstormBaseline": {
+      "fixture": {
+        "label": "approach",
+        "t": 1290,
+        "x": -7850,
+        "z": 5371,
+        "heading": -1.7442143737089375,
+        "distance": 396
+      },
+      "camera": "roof",
+      "firstPose": {
+        "x": -7850,
+        "y": 5371,
+        "heading": -1.7442143737089377
+      },
+      "lastPose": {
+        "x": -7850,
+        "y": 5371,
+        "heading": -1.7442143737089377
+      },
+      "firstTime": 1290,
+      "lastTime": 1290,
+      "hour": 16.6,
+      "volume": {
+        "enabled": true,
+        "frames": 5,
+        "volumeDraws": 5,
+        "compositeDraws": 5,
+        "lastDraws": 2,
+        "activeMask": 2,
+        "culledMask": 0,
+        "width": 341,
+        "height": 192,
+        "volumePixels": 65472,
+        "estimatedStepBudget": 916608,
+        "maxSteps": 14,
+        "allocationBytes": 261888,
+        "allocationCount": 1,
+        "cpuMs": 0.07443100000000413,
+        "failures": 0,
+        "particleDraws": 0,
+        "particleStats": {
+          "tornado": {
+            "instances": 0,
+            "draws": 0,
+            "peak": 0,
+            "uploadBytes": 0,
+            "steps": 0
+          },
+          "haboob": null
+        }
+      },
+      "glErrors": 0,
+      "softwareRendererOnly": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "actualFrames": 1,
+      "drawsP50": 86.0,
+      "trianglesP50": 315770.0
+    },
+    "sandstormFinal": {
+      "fixture": {
+        "label": "approach",
+        "t": 1290,
+        "x": -7850,
+        "z": 5371,
+        "heading": -1.7442143737089375,
+        "distance": 396
+      },
+      "camera": "roof",
+      "firstPose": {
+        "x": -7850,
+        "y": 5371,
+        "heading": -1.7442143737089377
+      },
+      "lastPose": {
+        "x": -7850,
+        "y": 5371,
+        "heading": -1.7442143737089377
+      },
+      "firstTime": 1290,
+      "lastTime": 1290,
+      "hour": 16.6,
+      "volume": {
+        "enabled": true,
+        "frames": 5,
+        "volumeDraws": 5,
+        "compositeDraws": 5,
+        "lastDraws": 2,
+        "activeMask": 2,
+        "culledMask": 0,
+        "width": 341,
+        "height": 192,
+        "volumePixels": 65472,
+        "estimatedStepBudget": 916608,
+        "maxSteps": 14,
+        "allocationBytes": 261888,
+        "allocationCount": 1,
+        "cpuMs": 0.11396899999999732,
+        "failures": 0,
+        "particleDraws": 0,
+        "particleStats": {
+          "tornado": {
+            "instances": 0,
+            "draws": 0,
+            "peak": 0,
+            "uploadBytes": 0,
+            "steps": 0
+          },
+          "haboob": null
+        }
+      },
+      "glErrors": 0,
+      "softwareRendererOnly": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "actualFrames": 1,
+      "drawsP50": 86.0,
+      "trianglesP50": 315770.0
+    }
+  },
+  "motionChangedPixels": {
+    "pixels": 589824,
+    "changedPixels": 588038,
+    "maxChannelDifference": 248,
+    "meanAbsoluteRgbDifference": 30.358161643699365
+  },
+  "limitations": "Software native GLES capture diagnostics, not physical hardware FPS; no frame-time gain claim"
+}

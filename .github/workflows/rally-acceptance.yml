@@ -78,3 +78,13 @@ jobs:
           node tools/audit-v90/chassis/test_split_caps.cjs dist/rally.js
       - name: Verify V91 connected roads, authored race geometry and shared routing
         run: node tools/audit-v91/roads/test-network.cjs dist/rally-d217b26197f7e975.js dist/rally.js "$RUNNER_TEMP/connected-roads-v91.json"
+      - name: Verify V92 WRC co-driver cadence, replay, settings and offline support
+        run: |
+          node tools/pace-notes/test-notes.cjs
+          node tools/pace-notes/drive-notes.cjs
+          node tools/pace-notes/test-offline-voice.cjs
+          node tools/pace-notes/test-stage-ui.cjs
+      - name: Verify V93 tornado optical weather invariants and exact preview road
+        run: |
+          node tools/audit-v93/weather-invariance.cjs dist/rally-c7f2d3d2542dd117.js dist/rally.js "$RUNNER_TEMP/v93-weather.json"
+          node tools/audit-v93/anchor-and-phase.cjs dist/rally.js "$RUNNER_TEMP/v93-phase.json"

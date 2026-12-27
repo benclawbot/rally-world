@@ -28,7 +28,7 @@ const rallyBootV85=(()=>{
  let capture=null,shared=null;
  const base=()=>new URL('./',typeof document!=='undefined'&&document.baseURI||location.href);
  function url(input){try{const b=base(),u=new URL(typeof input==='string'?input:input?.url||String(input),b);if(u.origin!==b.origin||!u.pathname.startsWith(b.pathname))return null;
-  const p=u.pathname.slice(b.pathname.length);return /^assets\/[\w./-]+\.(?:gz|json|webp|png|jpe?g)$/i.test(p)||/^world-geometry-worker-[\da-f]+\.js$/.test(p)?u.href:null;}catch{return null}}
+  const p=u.pathname.slice(b.pathname.length);return /^assets\/[\w./-]+\.(?:gz|json|webp|png|jpe?g)$/i.test(p)||/^world-geometry-worker-[\da-f]+\.js$/.test(p)||/^assets\/pace-notes-v1\/pace-voice-[a-f0-9]{16}\.ogg$/.test(p)?u.href:null;}catch{return null}}
  function seen(input){if(capture){const u=url(input);if(u)capture.add(u)}}
  function begin(){capture=new Set()}
  function commit(id,isSwap=false){
@@ -42,6 +42,7 @@ const rallyBootV85=(()=>{
    if(isSwap&&!shared)return;
    const map=url('assets/world/map-atlas-61-v89.webp');if(map)shared=Array.from(new Set([...shared,map]));
    if(RallyWorld.enabled()){const worker=url(rallyGeometryWorkerFileV85);if(worker)shared=Array.from(new Set([...shared,worker]))}
+   else{const voice=url("assets/pace-notes-v1/pace-voice-22fe6f976df77651.ogg");if(voice)shared=Array.from(new Set([...shared,voice]))}
    const urls=Array.from(new Set([...shared,...files.filter(vehicle)]));
    const q=new URL(location.href).searchParams;
    globalThis.rallyOfflineVisitV85={v:85,mode:RallyWorld.enabled()?'world':'stage',stage:RallyWorld.enabled()?'open-world':RallyStage.active().id,car:selected.id,graphics:GraphicsSettings.requested(),foliage:q.get('procTrees')==='0'?'legacy':'proc',urls};
@@ -4182,6 +4183,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=RallyWorldAssets;
 /* RALLY_EXTREME_TORNADO_V81: curved core and stream-function radial/axial
  * field, stateful advected condensate/dust modes; real-time VFX, not weather prediction. */
 globalThis.RallyExtremeV81Requested=typeof location!=='undefined'&&new URLSearchParams(location.search).get('extremeV81')==='1';
+const RallyTornadoDuskPreviewV93=globalThis.RallyExtremeV81Requested&&new URLSearchParams(location.search).get('storm')==='tornado';
 globalThis.RallyExtremeTornadoV81=(()=>{
  const TAU=2*Math.PI,clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),
   smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t);},
@@ -4220,7 +4222,7 @@ globalThis.RallyExtremeTornadoV81=(()=>{
    return mix(mix(mix(rwTorHash(i),rwTorHash(i+vec3(1,0,0)),f.x),mix(rwTorHash(i+vec3(0,1,0)),rwTorHash(i+vec3(1,1,0)),f.x),f.y),
    mix(mix(rwTorHash(i+vec3(0,0,1)),rwTorHash(i+vec3(1,0,1)),f.x),mix(rwTorHash(i+vec3(0,1,1)),rwTorHash(i+vec3(1,1,1)),f.x),f.y),f.z);}
  vec2 rwTorRotate(vec2 a,float v){float c=cos(v),s=sin(v);return vec2(c*a.x-s*a.y,s*a.x+c*a.y);}
- vec2 rwV81TornadoField(vec3 p){
+ vec3 rwV81TornadoField(vec3 p){ // V93 coherent condensation and separate dust chroma
   vec2 xy=p.xy-rwTor0.xy;
   float H=max(10.,rwTor0.w),R=max(12.,rwTor1.x),strength=rwTor1.y;
   float h0=p.z-rwTor0.z;
@@ -4228,58 +4230,67 @@ globalThis.RallyExtremeTornadoV81=(()=>{
   float groundH=h0-ground;float u=clamp(h0/H,0.,1.);
   vec2 core=rwTor1.zw*u*u+rwTor2.xy*(4.*u*(1.-u)),d=xy-core;
   float r=length(d),lo=smoothstep(.02,.46,u),hi=smoothstep(.48,.94,u);
-  float radius=R*(.43+.83*lo+1.40*hi),rn=r/radius;
-  if(h0>H+680.||groundH< -3.)return vec2(0.,1.);
+  float radius=R*(1.15+2.10*lo+3.45*hi),rn=r/radius;
+  if(h0>H+680.||groundH< -3.)return vec3(0.,1.,0.);
   // Avoid empty ray samples. The denser, more legible condensation shell
   // includes a broad body, especially at the sky attachment.
   float ph=rwTor3.w,cloud=0.,dust=0.,wall=0.,deck=0.;
-  if(rn<1.45){
+  if(rn<1.36){
    vec2 local=d/max(18.,radius);
    // At most two neighboring advected bands, rather than 3 per sample.
    float broad;
    if(u<.48){
     vec2 f0=rwTorRotate(local,-rwTor3.x),f1=rwTorRotate(local,-rwTor3.y);
-    float n0=rwTorNoise(vec3(f0*2.3,h0/R*.51-ph)),n1=rwTorNoise(vec3(f1*3.1,h0/R*.63-ph*.85+8.));broad=mix(n0,n1,lo);
+    float z=h0/R*.24;float n0=rwTorNoise(vec3(f0*2.3,z+f0.x*.7-f0.y*.5-ph)),n1=rwTorNoise(vec3(f1*3.1,z-f1.x*.6+f1.y*.85-ph*.85+8.));broad=mix(n0,n1,lo);
    }else{
     vec2 f1=rwTorRotate(local,-rwTor3.y),f2=rwTorRotate(local,-rwTor3.z);
-    float n1=rwTorNoise(vec3(f1*3.1,h0/R*.63-ph*.85+8.)),n2=rwTorNoise(vec3(f2*2.2,h0/R*.57-ph*.72+21.));broad=mix(n1,n2,hi);
+    float z=h0/R*.24;float n1=rwTorNoise(vec3(f1*3.1,z-f1.x*.6+f1.y*.85-ph*.85+8.)),n2=rwTorNoise(vec3(f2*2.2,z+f2.x*.5+f2.y*.6-ph*.72+21.));broad=mix(n1,n2,hi);
    }
-   float shear=rwTorNoise(vec3(rwTorRotate(local,-rwTor4.z)*6.1,h0/R*2.1-ph*1.55));
-   float contour=rn/(.73+.47*broad+.17*shear),shell=1.-smoothstep(.50,1.17,contour);
-   float throat=smoothstep(-.012,.046,u)*(1.-smoothstep(.93,1.075,h0/H));
-   cloud=shell*throat*(.32+.68*broad)*(.63+.45*shear)*rwTor4.x;
+   // Vertically stretched advected filaments plus a loosely wound
+    // helical sheath. Keep a coherent dark optical core; filament noise
+    // modulates its surface instead of dissolving the entire silhouette.
+    vec2 wind=rwTorRotate(local,-rwTor4.z-u*2.05);
+    float vein=rwTorNoise(vec3(wind*7.2,(h0/R)*.19+wind.x*.72-wind.y*.38-ph*1.41));
+    float spiral=.5+.5*sin(atan(wind.y,wind.x+.00001)*3.+u*10.+rwTor4.z*2.+broad*2.1);
+    float shear=mix(vein,spiral,.028);
+    float contour=rn/(.83+.24*broad+.23*shear);
+    float body=1.-smoothstep(.40,.98,contour),sheath=1.-smoothstep(.68,1.24,contour);
+    float throat=smoothstep(-.016,.031,u)*(1.-smoothstep(1.015,1.105,h0/H));
+    cloud=(.91*body+.45*sheath)*throat*(.83+.25*broad)*(.88+.21*shear)*rwTor4.x;
   }
-  if(groundH<R*1.88&&length(xy)<R*3.20){
-   vec2 g=rwTorRotate(xy/(R*1.3),-rwTor4.w);
-   float groundNoise=rwTorNoise(vec3(g*2.4,groundH/R*.89-ph*.51+11.)),baseHeight=R*(.49+.92*groundNoise);
-   float skirt=(1.-smoothstep(.91,3.03,length(xy)/R+.36*(groundNoise-.5)))*(1.-smoothstep(.12*R,baseHeight+R*.15,groundH))*smoothstep(-2.,4.,groundH);
-   dust=rwTor4.y*skirt*(.38+.62*groundNoise);
+  if(groundH<R*2.75&&length(xy)<R*6.45){
+    vec2 g=rwTorRotate(xy/(R*2.1),-rwTor4.w);
+    float groundNoise=rwTorNoise(vec3(g*2.7,groundH/R*.96-ph*.51+11.)),baseHeight=R*(.68+1.32*groundNoise);
+    float skirt=(1.-smoothstep(1.60,6.12,length(xy)/R+.66*(groundNoise-.5)))*(1.-smoothstep(.13*R,baseHeight+R*.26,groundH))*smoothstep(-2.,4.,groundH);
+    float lift=.72+.28*sin(atan(g.y,g.x+.00001)*3.-groundH/R*2.6+groundNoise*4.);
+    dust=rwTor4.y*skirt*(.66+.86*groundNoise)*lift;
   }
   // Local rotating wall-cloud base: a broad, flattened irregular bank
   // attached to and flowing into the condensation cone. It is a bounded
   // part of this storm, not a screen replacement or another global cloud.
-  if(h0>H*.80){
-   vec2 head=xy-rwTor1.zw;
-   vec2 w=rwTorRotate(head,-rwTor3.z*.35)/vec2(R*4.85,R*3.90);
+  if(h0>H*.56){
+    vec2 head=xy-rwTor1.zw;
+    vec2 w=rwTorRotate(head,-rwTor3.z*.35)/vec2(R*9.30,R*6.90);
    float wr=length(w),v=h0-H;
    if(wr<1.36){
     float n=rwTorNoise(vec3(w*2.7,v/(R*.9)-ph*.31+18.));
     float fold=rwTorNoise(vec3(w*5.4,v/(R*.65)-ph*.47+32.));
     float lobed=wr/(.85+.29*n+.12*fold);
-    float rim=1.-smoothstep(.54,1.16,lobed);
+    float rim=1.-smoothstep(.58,1.20,lobed);
     // Lower cloud reaches toward the funnel near the center; the outer
     // bank rides higher. Slightly ragged underside and softly rolling dome.
-    float lower=-H*.145+H*.115*wr+(n-.5)*R*.56;
-    float upper=clamp(R*1.85+(fold-.4)*R*.65,82.,178.);
-    float cap=smoothstep(lower-18.,lower+36.,v)*(1.-smoothstep(upper*.62,upper,v));
-    wall=rim*cap*(.48+.52*n)*(.79+.22*fold)*rwTor4.x;
+    float lower=-H*.354+H*.207*wr+(n-.5)*R*.81;
+     float upper=clamp(R*2.4+(fold-.4)*R*.94,100.,238.);
+     float cap=smoothstep(lower-18.,lower+42.,v)*(1.-smoothstep(upper*.65,upper,v));
+     float roll=.93+.07*sin(atan(w.y,w.x+.00001)*3.+wr*8.+v/R*1.7+fold*2.-ph*.28);
+     wall=rim*cap*(.68+.46*n)*(.74+.34*fold)*roll*rwTor4.x;
    }
   }
   // A real storm-scale LOCAL parent canopy, not an isolated circular
   // puff. The cloud-bearing circulation has a broad flat base, irregular
   // flanking cells, a higher main updraft and an asymmetric downstream
   // anvil. Artist-bounded overlap is smooth; no global sky colour change.
-  if(h0>H*.88){
+  if(h0>H*.58){
    float v=h0-H;
    float angle=atan(rwTor1.w,max(1.,rwTor1.z))*.37+.08;
    vec2 g=rwTorRotate(xy-rwTor1.zw,-angle)/R;
@@ -4301,7 +4312,7 @@ globalThis.RallyExtremeTornadoV81=(()=>{
      // Flattened cloud base outside the central mesocyclone; the attached
      // wall cloud still lowers into the funnel at the circulation centre.
      float nearCore=1.-smoothstep(2.,10.,length(g));
-     float lower=-R*.53+R*.22*(n-.5)-R*.38*nearCore;
+     float lower=-H*.340+R*.67*(n-.5)-R*.71*nearCore;
      float tower=(1.-smoothstep(.22,1.04,main));
      float flank=(1.-smoothstep(.25,1.04,min(flankA,flankB)));
      float top=clamp(R*(2.55+2.75*tower+1.05*flank+.95*n+.66*fold),160.,652.);
@@ -4309,16 +4320,19 @@ globalThis.RallyExtremeTornadoV81=(()=>{
      float vertical=base*(1.-smoothstep(top*.58,top,v));
      // Broad turrets and darker intervening seams rather than a smooth
      // rotational disk. The entire shape remains a single optical volume.
-     float lobes=(.31+.69*n)*(.65+.42*fold);
-     deck=rim*vertical*lobes*rwTor4.x;
+     // Streaks roll laterally through the broad parent cloud, retaining
+      // broken dark bands interleaved with more transmissive ridges.
+      float roll=.93+.07*sin(g.x*.93+g.y*.58+v/R*.80+fold*3.-ph*.19);
+      float lobes=(.50+.67*n)*(.62+.52*fold)*roll;
+      deck=rim*vertical*lobes*rwTor4.x;
     }
    }
   }
   float attached=max(cloud,.90*wall)+.14*min(cloud,wall);
   float cloudMatter=max(attached,.81*deck)+.12*min(attached,deck);
-  float extinction=strength*(.038*cloudMatter+.020*dust);
-  float shade=clamp(1.-strength*(.43*cloudMatter+.37*dust+.18*wall+.37*deck),.21,1.);
-  return vec2(max(0.,extinction),shade);
+  float extinction=strength*(.024*cloudMatter+.028*dust);
+   float coreShadow=1.-smoothstep(.42,1.05,rn);float shade=clamp(1.-strength*(.29*cloudMatter+.58*cloud*coreShadow+.40*dust+.22*wall+.25*deck),.10,1.);
+   return vec3(max(0.,extinction),shade,clamp(dust/(cloudMatter+dust+.001),0.,1.));
  }`;
  const states=new WeakMap(),fallback={},vf=new Float64Array(6),core=new Float64Array(4);
  // Baked certified event-time integral. Lazy decode only in the opt-in active funnel.
@@ -4333,7 +4347,7 @@ globalThis.RallyExtremeTornadoV81=(()=>{
   const owner=world&&typeof world==='object'?world:fallback,weather=frame.weather||{};
   let s=states.get(owner);if(!s){s={phase:[0,0,0],slopeX:0,slopeZ:0,lastTerrain:-Infinity,dustSource:.52};states.set(owner,s);}
   const q=clamp(e.phase??0,0,310),whole=Math.floor(q),f=q-whole,aq=phaseAtlas(),i=whole*6,j=Math.min(310,whole+1)*6;
-  for(let k=0;k<3;k++)s.phase[k]=period(mix(aq[i+k],aq[j+k],f));
+  for(let k=0;k<3;k++)s.phase[k]=mix(aq[i+k],aq[j+k],f);
   s.axial=mix(aq[i+3],aq[j+3],f);s.radial=period(mix(aq[i+4],aq[j+4],f));s.dustPhase=period(mix(aq[i+5],aq[j+5],f));
   // Fixed-quarter-second geographical anchor, independent of dropped frames/seek history.
   const sampleQ=Math.floor(q*4)*.25,baseX=e.x-10.1*(q-sampleQ),baseZ=e.z-2.3*(q-sampleQ)-100*(Math.sin(q*.037)-Math.sin(sampleQ*.037));
@@ -4620,7 +4634,20 @@ const RallyWorldExtreme=(()=>{
   const wind=[tornado.wind[0]+sandstorm.wind[0],tornado.wind[1]+sandstorm.wind[1]];
   return {tornado,sandstorm,wind,southBounds:[south,zfull,b.maxZ,b.maxZ+depth*.07],active:strength>.001||sstrength>.001};
  }
- function combineWeather(w,pos){let e=sample(w.elapsed,pos),t=e.tornado.local,d=e.sandstorm.local;w.extreme=e;if(t+d<=.001)return w;
+ function combineWeather(w,pos){let e=sample(w.elapsed,pos),t=e.tornado.local,d=e.sandstorm.local;w.extreme=e;
+  if(globalThis.RallyExtremeV81Requested&&e.tornado.strength>.001&&e.sandstorm.strength<=.001){
+   const distance=Math.hypot((pos.x||0)-e.tornado.x,(pos.z||0)-e.tornado.z),shade=e.tornado.strength*(1-smooth(3400,6300,distance));
+   if(shade>.001){
+    const twilight=(1-smooth(.16,.42,w.sun[2]))*smooth(-.14,.055,w.sun[2]);
+    const amber=shade*twilight;w.stormVeil=shade;
+    // Under-cloud sky fill and warm distant air follow the actual dusk
+    // illuminant, not a painted global tint or a headlamp setting.
+    w.ambient=w.ambient.map((v,i)=>v*(1-.18*shade)*mix(1,[1.05,.89,.76][i],amber));
+    w.key=w.key.map((v,i)=>v*(1-.17*shade)*mix(1,[1.13,.91,.72][i],amber));
+    w.air=w.air.map((v,i)=>mix(v,[.79,.52,.34][i]*Math.max(.24,w.daylight),amber*.66));
+   }
+  }
+  if(t+d<=.001)return w;
   if(d>.001&&typeof location!=="undefined"&&new URLSearchParams(location.search).get("extremeV81")==="1")e.sandstorm.soil=globalThis.RallyExtremeHaboobV81.soil(pos.world,pos.x||0,pos.z||0,w.wetness,e.sandstorm.wind);w.cover=Math.max(w.cover,t*.94,d*.86);w.fog=Math.max(w.fog,t*.42,d*.64);w.lamps=Math.max(w.lamps,t*.6,d*.86);w.rain*=1-d;w.snow*=1-d;w.ambient=w.ambient.map((v,i)=>v*(1-.48*t-.48*d)*mix(1,[1.12,.81,.52][i],d));w.key=w.key.map(v=>v*(1-.72*t-.80*d));w.air=w.air.map((v,i)=>mix(v,[.68,.47,.28][i]*Math.max(.16,w.daylight),d*.92));if(d>.06)w.label='Sandstorm';else if(t>.06)w.label='Tornado';return w;}
  function applyWind(car,dt){let w=car.c?.weather?.extreme?.wind;if(!w||Math.hypot(...w)<.001)return;const h=car.c.pose.heading+car.yaw,s=Math.sin(h),c=Math.cos(h),fw=w[0]*s+w[1]*c,side=w[0]*c-w[1]*s;const af=clamp((fw-car.vel)*Math.abs(fw-car.vel)*.00053,-3.2,3.2),as=clamp((side-car.side)*Math.abs(side-car.side)*.00105,-3.2,3.2),factor=car.airborne?1.8:1;car.vel+=af*dt*factor;car.side+=as*dt*factor;car.slip=clamp(car.slip+as*dt*.09*factor,-2.6,2.6);}
  const decl='uniform vec4 rwTornado,rwVortex,rwHaboob,rwSevere,rwSevereBounds;\n';
@@ -4913,6 +4940,15 @@ const RallyWorldLightingV63=(()=>{
      // atlas. A resolved narrow disk plus a broad, modest atmospheric aureole.
      float solar=(.13*pow(mu,54.)+2.85*pow(mu,12500.))*smoothstep(-.013,.055,worldSun.z)*trans;
      dayL+=worldKey.rgb*solar;
+     if(worldSkyDrift.w>.001){
+       float veil=worldSkyDrift.w;
+       vec3 stormPlate=textureLod(skyMap,vec2(az+.32+drift.y,(v+2.)/5.),0.).rgb;
+       vec3 blueGrey=vec3(.39,.39,.45),amberGrey=vec3(.71,.42,.29);
+       float rim=airPath*pow(mu,3.8);
+       vec3 stormRadiance=max(vec3(.016),stormPlate*stormPlate*mix(blueGrey,amberGrey,rim)*3.65);
+       float veilAmount=veil*mix(.55,.93,smoothstep(.018,.28,h))*(1.-.78*rim);
+       dayL=mix(dayL,stormRadiance,veilAmount);
+     }
      L=mix(night,dayL,d);
    }
    if(d<.97 && up){
@@ -4959,7 +4995,7 @@ const RallyWorldLightingV63=(()=>{
    float f=1.-exp(-sigma*dist*valley-.000000041*far*far);`);
   return RallyWorldDetachedShadowV63.shade(src);
  }
- function uniforms(gl,u,w){if(u.worldRad!=null){let r=w.rad||[0,0,0,0];gl.uniform4f(u.worldRad,...r);}if(u.worldSkyDrift!=null)gl.uniform4f(u.worldSkyDrift,(w.elapsed*.0000055)%1,(w.elapsed*.00000308)%1,(w.elapsed/3600)%1,0);}
+ function uniforms(gl,u,w){if(u.worldRad!=null){let r=w.rad||[0,0,0,0];gl.uniform4f(u.worldRad,...r);}if(u.worldSkyDrift!=null)gl.uniform4f(u.worldSkyDrift,(w.elapsed*.0000055)%1,(w.elapsed*.00000308)%1,(w.elapsed/3600)%1,w.stormVeil||0);}
  return{atlas,maps,calibrate,shade,uniforms};
 })();
 
@@ -5021,9 +5057,9 @@ function skyline(eye,row,start){
  function forecast(elapsed,x,z){const t=((elapsed+18*Math.sin(x*.00041)+12*Math.sin(z*.00029))%960+960)%960;let i=1;while(i<schedule.length-1&&t>schedule[i][0])i++;const a=schedule[i-1],b=schedule[i],f=smooth(a[0],b[0],t);return a.slice(1).map((n,j)=>mix(n,b[j+1],f));}
  function sample(elapsed,pos={}){
   const {x=0,z=0,world}=pos,b=world?.bounds||{minZ:-9000,maxZ:9000},nz=clamp((z-b.minZ)/(b.maxZ-b.minZ)),elevation=world?.terrainHeight?.(x,z)||0;
-  const day=((elapsed/3600)%1+1)%1,hour=(8+24*day)%24,a=(hour-12)*Math.PI/12,sun=norm([-Math.sin(a),.36*Math.cos(a),.93*Math.cos(a)]),alt=sun[2];
+  const day=((elapsed/3600)%1+1)%1,hour=(8+24*day+(RallyTornadoDuskPreviewV93?4.45:0))%24,a=(hour-12)*Math.PI/12,sun=norm([-Math.sin(a),.36*Math.cos(a),.93*Math.cos(a)]),alt=sun[2];
   const daylight=smooth(-.175,.19,alt),power=smooth(-.035,.24,alt),moon=norm(sun.map(n=>-n)),lightDir=alt>.018?sun:moon;
-  let [cover,precip,fog]=forecast(elapsed,x,z);const temp=24-29*(1-nz)-.0057*Math.max(0,elevation)+4*Math.cos(a),snowFraction=1-smooth(-1,4,temp),desert=smooth(.69,.92,nz)*(1-smooth(300,1400,elevation));
+  let [cover,precip,fog]=forecast(elapsed,x,z);const temp=24-29*(1-nz)-.0057*Math.max(0,elevation)+4*Math.cos(((8+24*day)%24-12)*Math.PI/12),snowFraction=1-smooth(-1,4,temp),desert=smooth(.69,.92,nz)*(1-smooth(300,1400,elevation));
   precip*=1-.76*desert; fog*=1-.62*desert;
   let rain=precip*(1-snowFraction),snow=precip*snowFraction,[,prev]=forecast(elapsed-80,x,z),wetness=clamp((rain*.7+prev*(1-snowFraction)*.72)*(1-.50*desert)),snowCover=clamp(snowFraction*(snow*.82+prev*.46));
   let phase=alt<-.16?'Night':alt<-.028?'Blue hour':alt<.17?(hour<12?'Sunrise':'Sunset'):'Daylight',condition=snow>.17?'Snow':rain>.14?'Rain':fog>.35?'Fog':cover>.68?'Overcast':'Blue sky';
@@ -5856,7 +5892,7 @@ const RallyStormPreviewV81=(()=>{
  const q=new URLSearchParams(location.search);
  if(q.get('mode')!=='world'||q.get('extremeV81')!=='1'||q.has('event'))return null;
  switch(q.get('storm')){
-  case 'tornado':return Object.freeze({name:'Tornado',x:565.8342917539507,z:1995.6616496323347,heading:2.8797932658,elapsed:750});
+  case 'tornado':return Object.freeze({name:'Tornado',x:2466.2527246648415,z:-906.2411488240994,heading:-1.1427429910061864,elapsed:750});
   case 'haboob':return Object.freeze({name:'Sandstorm',x:-7850,z:5371,heading:-1.744227,elapsed:1290});
   default:return null;
  }
@@ -19629,11 +19665,18 @@ const RallyExtremeSharedV81=(()=>{
   vec4 scatter=which==1?rwTor5:rwHab5;float phase=phaseHG(dot(rd,stormLight.xyz),scatter.w);
   for(int i=0;i<24;i++){
    if(i>=steps||T<.018)break;
-   vec3 p=stormEye.xyz+rd*(r.x+(float(i)+.5)*st);
-   vec2 field=which==1?rwV81TornadoField(p):rwV81HaboobField(p);
+   float w=st,dist=r.x+(float(i)+.5)*st;
+   if(which==1){
+    float a=2.*float(i)/float(steps)-1.,b=2.*float(i+1)/float(steps)-1.;
+    a=.5+.5*a*(.55+.45*abs(a));b=.5+.5*b*(.55+.45*abs(b));
+    w=(b-a)*(r.y-r.x);dist=r.x+(a+b)*.5*(r.y-r.x);
+   }
+   vec3 p=stormEye.xyz+rd*dist;
+   vec3 torField=which==1?rwV81TornadoField(p):vec3(0.);
+    vec2 field=which==1?torField.xy:rwV81HaboobField(p);
    float sigma=clamp(field.x,0.,1.);
    if(sigma<=.000001)continue;
-   float a=1.-exp(-sigma*st);
+   float a=1.-exp(-sigma*w);
    vec3 lit=scatter.rgb*(stormAmbient.rgb*(.69+.31*field.y)+stormKey.rgb*field.y*(.40+.58*phase));
    if(which==1){
     // Optically thick water vapour below the storm deck receives much
@@ -19644,9 +19687,15 @@ const RallyExtremeSharedV81=(()=>{
     float energy=dot(incident,vec3(.2126,.7152,.0722));
     vec3 hue=clamp(incident/max(.035,energy),vec3(.65),vec3(1.38));
     float keyT=clamp(field.y,0.,1.);
-    float diffuse=(.095+.32*keyT*keyT)*clamp(energy/.82,.025,1.);
-    diffuse*=mix(.90,1.10,clamp(phase/3.4,0.,1.));
-    lit=scatter.rgb*diffuse*mix(vec3(1.),hue,.43);
+    float diffuse=(.018+.25*keyT*keyT)*clamp(energy/.72,.045,1.);
+     float back=clamp(phase/3.4,0.,1.);
+     diffuse*=mix(.91,1.10,back);
+     vec3 condensation=scatter.rgb*mix(vec3(1.),hue,.31);
+     vec3 litter=vec3(.61,.39,.22)*mix(vec3(1.),hue,.48);
+     lit=mix(condensation,litter,torField.z)*diffuse;
+     // Bounded single-scatter sheen along the translucent backlit edge.
+     // The optically thick center remains graphite rather than black smoke.
+     lit+=stormKey.rgb*pow(keyT,4.)*(.105*back)*mix(1.,.58,torField.z);
    }
    if(rwWxLampPos.w>0.)lit+=scatter.rgb*vec3(.74,.66,.51)*rwWxLampV85(p);
    L+=T*a*clamp(lit,vec3(.003),vec3(1.));T*=1.-a;
@@ -19656,12 +19705,12 @@ const RallyExtremeSharedV81=(()=>{
  // cloud's larger footprint cannot steal all the lower funnel samples.
  // Intervals share the same total hard step budget, no second draw/pass.
  void accumulateTornado(float depth,int steps,vec3 rd,inout vec3 L,inout float T){
-  float span=rwTor1.x*3.25+length(rwTor1.zw)+length(rwTor2.xy)+16.;
-  float splitZ=rwTor0.z+.80*rwTor0.w;
+  float span=rwTor1.x*7.20+length(rwTor1.zw)+length(rwTor2.xy)+16.;
+   float splitZ=rwTor0.z+.66*rwTor0.w;
   vec2 a=rangeBox(rd,vec3(rwTor0.xy-span,rwTorMin.z),vec3(rwTor0.xy+span,splitZ),depth);
   vec2 b=rangeBox(rd,vec3(rwTorMin.xy,splitZ),rwTorMax.xyz,depth);
   bool lower=a.y>a.x,upper=b.y>b.x;
-  if(lower&&upper){int n=max(1,int(float(steps)*.64));if(a.x<=b.x){accumulate(a,1,n,rd,L,T);accumulate(b,1,steps-n,rd,L,T);}else{accumulate(b,1,steps-n,rd,L,T);accumulate(a,1,n,rd,L,T);}}
+  if(lower&&upper){float below=max(.001,a.y-a.x),above=max(.001,b.y-b.x);int n=clamp(int(floor(float(steps)*(2.7*below)/(2.7*below+above)+.5)),1,steps-1);if(a.x<=b.x){accumulate(a,1,n,rd,L,T);accumulate(b,1,steps-n,rd,L,T);}else{accumulate(b,1,steps-n,rd,L,T);accumulate(a,1,n,rd,L,T);}}
   else if(lower)accumulate(a,1,steps,rd,L,T);else if(upper)accumulate(b,1,steps,rd,L,T);
  }
  void main(){
@@ -20936,10 +20985,105 @@ function rallySceneState(d,e){
  d.inside=view?view==='driver'||view==='behind':typeof ze!=='undefined'&&typeof ze==='boolean';
 }
 
+/* RALLY_CODRIVER_V92
+ * Compiled from the shipped fictional course centerlines and authored hazards.
+ * Voice is a local, original offline synthetic speech atlas. No speech API,
+ * no external requests, no distribution of a real driver's recordings. */
+const RallyPaceDataV92={"asset":"assets/pace-notes-v1/pace-voice-22fe6f976df77651.ogg","sampleRate":16000,"phrases":{"0":{"sampleOffset":0,"duration":0.95075},"1":{"sampleOffset":15852,"duration":1.896375},"2":{"sampleOffset":46834,"duration":0.918312},"3":{"sampleOffset":62167,"duration":1.864437},"4":{"sampleOffset":92638,"duration":1.09975},"5":{"sampleOffset":110874,"duration":1.894375},"6":{"sampleOffset":141824,"duration":0.853437},"7":{"sampleOffset":156119,"duration":1.219188},"8":{"sampleOffset":176266,"duration":1.736938},"9":{"sampleOffset":204697,"duration":0.904813},"10":{"sampleOffset":219814,"duration":1.862188},"11":{"sampleOffset":250249,"duration":1.844688},"12":{"sampleOffset":280404,"duration":1.754625},"13":{"sampleOffset":309118,"duration":0.85925},"14":{"sampleOffset":323506,"duration":1.447875},"15":{"sampleOffset":347312,"duration":2.275313},"16":{"sampleOffset":384357,"duration":0.425875},"17":{"sampleOffset":391811,"duration":1.344812},"18":{"sampleOffset":413968,"duration":1.088313},"19":{"sampleOffset":432021,"duration":0.578187},"20":{"sampleOffset":441912,"duration":0.566},"21":{"sampleOffset":451608,"duration":0.886813},"22":{"sampleOffset":466437,"duration":1.55325},"23":{"sampleOffset":491929,"duration":1.529875},"24":{"sampleOffset":517047,"duration":0.806625},"25":{"sampleOffset":530593,"duration":2.409875},"26":{"sampleOffset":569791,"duration":0.84525},"27":{"sampleOffset":583955,"duration":2.071063},"28":{"sampleOffset":617732,"duration":0.898},"29":{"sampleOffset":632740,"duration":2.08325},"30":{"sampleOffset":666712,"duration":2.482312},"31":{"sampleOffset":707069,"duration":2.028},"32":{"sampleOffset":740157,"duration":0.93175},"33":{"sampleOffset":755705,"duration":1.694375},"34":{"sampleOffset":783455,"duration":0.82725},"35":{"sampleOffset":797331,"duration":2.367125},"36":{"sampleOffset":835845,"duration":2.28425},"37":{"sampleOffset":873033,"duration":2.020563},"38":{"sampleOffset":906002,"duration":0.908937},"39":{"sampleOffset":921185,"duration":0.871375},"40":{"sampleOffset":935767,"duration":2.079875},"41":{"sampleOffset":969685,"duration":0.630313},"42":{"sampleOffset":980410,"duration":0.826375},"43":{"sampleOffset":994272,"duration":1.759688},"44":{"sampleOffset":1023067,"duration":2.044812},"45":{"sampleOffset":1056424,"duration":0.848625},"46":{"sampleOffset":1070642,"duration":2.37775},"47":{"sampleOffset":1109326,"duration":0.765563},"48":{"sampleOffset":1122215,"duration":2.320375},"49":{"sampleOffset":1159981,"duration":0.84425},"50":{"sampleOffset":1174129,"duration":2.361375},"51":{"sampleOffset":1212551,"duration":0.811438},"52":{"sampleOffset":1226174,"duration":0.628375},"53":{"sampleOffset":1236868,"duration":0.988938},"54":{"sampleOffset":1253331,"duration":1.192687},"55":{"sampleOffset":1273054,"duration":0.509687},"56":{"sampleOffset":1281849,"duration":0.705187},"57":{"sampleOffset":1293772,"duration":1.507062},"58":{"sampleOffset":1318525,"duration":0.794937},"59":{"sampleOffset":1331884,"duration":0.917813}},"stages":{"fir-pass":[{"id":0,"at":0,"lastAt":0,"end":0,"priority":1,"text":"wet tarmac","events":[{"at":0,"end":0,"text":"wet tarmac","priority":1,"clip":59}],"clip":59},{"id":1,"at":35,"lastAt":56,"end":79,"priority":2,"text":"left three, crest, right four","events":[{"at":35,"end":52,"text":"left three","priority":1,"clip":39},{"at":55,"end":61,"text":"crest","priority":2,"clip":16},{"at":56,"end":79,"text":"right four","priority":1,"clip":45}],"clip":40},{"id":2,"at":105,"lastAt":105,"end":175,"priority":1,"text":"right five","events":[{"at":105,"end":175,"text":"right five","priority":1,"clip":42}],"clip":42},{"id":3,"at":182,"lastAt":182,"end":267,"priority":1,"text":"left five","events":[{"at":182,"end":267,"text":"left five","priority":1,"clip":28}],"clip":28},{"id":4,"at":280,"lastAt":280,"end":317,"priority":1,"text":"right six","events":[{"at":280,"end":317,"text":"right six","priority":1,"clip":49}],"clip":49},{"id":5,"at":377,"lastAt":377,"end":413,"priority":1,"text":"right five","events":[{"at":377,"end":413,"text":"right five","priority":1,"clip":42}],"clip":42},{"id":6,"at":453,"lastAt":453,"end":518,"priority":1,"text":"left five, 140 meters","events":[{"at":453,"end":518,"text":"left five","priority":1,"clip":28}],"clip":30},{"id":7,"at":656,"lastAt":656,"end":744,"priority":1,"text":"right four","events":[{"at":656,"end":744,"text":"right four","priority":1,"clip":45}],"clip":45},{"id":8,"at":766,"lastAt":766,"end":907,"priority":1,"text":"left four","events":[{"at":766,"end":907,"text":"left four","priority":1,"clip":32}],"clip":32},{"id":9,"at":933,"lastAt":933,"end":1035,"priority":1,"text":"right five","events":[{"at":933,"end":1035,"text":"right five","priority":1,"clip":42}],"clip":42},{"id":10,"at":1107,"lastAt":1107,"end":1191,"priority":1,"text":"right four","events":[{"at":1107,"end":1191,"text":"right four","priority":1,"clip":45}],"clip":45},{"id":11,"at":1204,"lastAt":1204,"end":1346,"priority":1,"text":"left three","events":[{"at":1204,"end":1346,"text":"left three","priority":1,"clip":39}],"clip":39},{"id":12,"at":1362,"lastAt":1362,"end":1458,"priority":1,"text":"right three","events":[{"at":1362,"end":1458,"text":"right three","priority":1,"clip":51}],"clip":51},{"id":13,"at":1480,"lastAt":1480,"end":1587,"priority":1,"text":"left five","events":[{"at":1480,"end":1587,"text":"left five","priority":1,"clip":28}],"clip":28},{"id":14,"at":1654,"lastAt":1654,"end":1761,"priority":1,"text":"right four","events":[{"at":1654,"end":1761,"text":"right four","priority":1,"clip":45}],"clip":45},{"id":15,"at":1779,"lastAt":1779,"end":1849,"priority":1,"text":"left five","events":[{"at":1779,"end":1849,"text":"left five","priority":1,"clip":28}],"clip":28},{"id":16,"at":1850,"lastAt":1850,"end":1850,"priority":2,"text":"finish","events":[{"at":1850,"end":1850,"text":"finish","priority":2,"clip":19}],"clip":19}],"ouninpohja":[{"id":0,"at":0,"lastAt":0,"end":0,"priority":1,"text":"gravel","events":[{"at":0,"end":0,"text":"gravel","priority":1,"clip":20}],"clip":20},{"id":1,"at":61,"lastAt":61,"end":134,"priority":1,"text":"right six","events":[{"at":61,"end":134,"text":"right six","priority":1,"clip":49}],"clip":49},{"id":2,"at":170,"lastAt":172,"end":262,"priority":3,"text":"caution crest, left five","events":[{"at":170,"end":176,"text":"caution crest","priority":3,"clip":6},{"at":172,"end":262,"text":"left five","priority":1,"clip":28}],"clip":8},{"id":3,"at":305,"lastAt":305,"end":375,"priority":1,"text":"right five","events":[{"at":305,"end":375,"text":"right five","priority":1,"clip":42}],"clip":42},{"id":4,"at":413,"lastAt":415,"end":499,"priority":3,"text":"left four, caution crest","events":[{"at":413,"end":499,"text":"left four","priority":1,"clip":32},{"at":415,"end":421,"text":"caution crest","priority":3,"clip":6}],"clip":33},{"id":5,"at":551,"lastAt":565,"end":615,"priority":3,"text":"right five, caution crest slow","events":[{"at":551,"end":615,"text":"right five","priority":1,"clip":42},{"at":565,"end":571,"text":"caution crest slow","priority":3,"clip":7}],"clip":44},{"id":6,"at":653,"lastAt":653,"end":745,"priority":1,"text":"right five","events":[{"at":653,"end":745,"text":"right five","priority":1,"clip":42}],"clip":42},{"id":7,"at":743,"lastAt":743,"end":749,"priority":3,"text":"caution crest","events":[{"at":743,"end":749,"text":"caution crest","priority":3,"clip":6}],"clip":6},{"id":8,"at":804,"lastAt":804,"end":890,"priority":1,"text":"left five","events":[{"at":804,"end":890,"text":"left five","priority":1,"clip":28}],"clip":28},{"id":9,"at":935,"lastAt":939,"end":1013,"priority":3,"text":"caution crest, left five","events":[{"at":935,"end":941,"text":"caution crest","priority":3,"clip":6},{"at":939,"end":1013,"text":"left five","priority":1,"clip":28}],"clip":8},{"id":10,"at":1058,"lastAt":1058,"end":1140,"priority":1,"text":"right four","events":[{"at":1058,"end":1140,"text":"right four","priority":1,"clip":45}],"clip":45},{"id":11,"at":1150,"lastAt":1182,"end":1233,"priority":2,"text":"crest, left two","events":[{"at":1150,"end":1156,"text":"crest","priority":2,"clip":16},{"at":1182,"end":1233,"text":"left two","priority":2,"clip":41}],"clip":18},{"id":12,"at":1299,"lastAt":1299,"end":1379,"priority":1,"text":"right four","events":[{"at":1299,"end":1379,"text":"right four","priority":1,"clip":45}],"clip":45},{"id":13,"at":1459,"lastAt":1459,"end":1545,"priority":1,"text":"left four","events":[{"at":1459,"end":1545,"text":"left four","priority":1,"clip":32}],"clip":32},{"id":14,"at":1500,"lastAt":1500,"end":1506,"priority":3,"text":"caution crest","events":[{"at":1500,"end":1506,"text":"caution crest","priority":3,"clip":6}],"clip":6},{"id":15,"at":1602,"lastAt":1602,"end":1738,"priority":1,"text":"right five","events":[{"at":1602,"end":1738,"text":"right five","priority":1,"clip":42}],"clip":42},{"id":16,"at":1755,"lastAt":1781,"end":1894,"priority":2,"text":"crest, left five","events":[{"at":1755,"end":1761,"text":"crest","priority":2,"clip":16},{"at":1781,"end":1894,"text":"left five","priority":1,"clip":28}],"clip":17},{"id":17,"at":1999,"lastAt":1999,"end":2071,"priority":1,"text":"right five","events":[{"at":1999,"end":2071,"text":"right five","priority":1,"clip":42}],"clip":42},{"id":18,"at":2160,"lastAt":2160,"end":2160,"priority":2,"text":"finish","events":[{"at":2160,"end":2160,"text":"finish","priority":2,"clip":19}],"clip":19}],"fafe":[{"id":0,"at":0,"lastAt":0,"end":0,"priority":1,"text":"gravel","events":[{"at":0,"end":0,"text":"gravel","priority":1,"clip":20}],"clip":20},{"id":1,"at":84,"lastAt":84,"end":164,"priority":1,"text":"left five","events":[{"at":84,"end":164,"text":"left five","priority":1,"clip":28}],"clip":28},{"id":2,"at":207,"lastAt":207,"end":288,"priority":1,"text":"right four","events":[{"at":207,"end":288,"text":"right four","priority":1,"clip":45}],"clip":45},{"id":3,"at":365,"lastAt":365,"end":455,"priority":1,"text":"right four","events":[{"at":365,"end":455,"text":"right four","priority":1,"clip":45}],"clip":45},{"id":4,"at":488,"lastAt":488,"end":578,"priority":1,"text":"left four","events":[{"at":488,"end":578,"text":"left four","priority":1,"clip":32}],"clip":32},{"id":5,"at":637,"lastAt":637,"end":710,"priority":1,"text":"left four","events":[{"at":637,"end":710,"text":"left four","priority":1,"clip":32}],"clip":32},{"id":6,"at":735,"lastAt":741,"end":814,"priority":2,"text":"tarmac, right three","events":[{"at":735,"end":741,"text":"tarmac","priority":2,"clip":56},{"at":741,"end":814,"text":"right three","priority":1,"clip":51}],"clip":57},{"id":7,"at":850,"lastAt":859,"end":925,"priority":2,"text":"back to gravel, left six","events":[{"at":850,"end":856,"text":"back to gravel","priority":2,"clip":0},{"at":859,"end":925,"text":"left six","priority":1,"clip":38}],"clip":1},{"id":8,"at":973,"lastAt":973,"end":1055,"priority":1,"text":"left three","events":[{"at":973,"end":1055,"text":"left three","priority":1,"clip":39}],"clip":39},{"id":9,"at":1116,"lastAt":1116,"end":1213,"priority":1,"text":"right five","events":[{"at":1116,"end":1213,"text":"right five","priority":1,"clip":42}],"clip":42},{"id":10,"at":1244,"lastAt":1244,"end":1326,"priority":1,"text":"right five","events":[{"at":1244,"end":1326,"text":"right five","priority":1,"clip":42}],"clip":42},{"id":11,"at":1383,"lastAt":1383,"end":1478,"priority":1,"text":"left four","events":[{"at":1383,"end":1478,"text":"left four","priority":1,"clip":32}],"clip":32},{"id":12,"at":1536,"lastAt":1536,"end":1643,"priority":1,"text":"right five","events":[{"at":1536,"end":1643,"text":"right five","priority":1,"clip":42}],"clip":42},{"id":13,"at":1701,"lastAt":1701,"end":1759,"priority":1,"text":"left six","events":[{"at":1701,"end":1759,"text":"left six","priority":1,"clip":38}],"clip":38},{"id":14,"at":1763,"lastAt":1763,"end":1769,"priority":3,"text":"caution jump","events":[{"at":1763,"end":1769,"text":"caution jump","priority":3,"clip":13}],"clip":13},{"id":15,"at":1880,"lastAt":1880,"end":1880,"priority":2,"text":"finish","events":[{"at":1880,"end":1880,"text":"finish","priority":2,"clip":19}],"clip":19}],"monte-lerno":[{"id":0,"at":0,"lastAt":0,"end":0,"priority":1,"text":"rough gravel","events":[{"at":0,"end":0,"text":"rough gravel","priority":1,"clip":53}],"clip":53},{"id":1,"at":71,"lastAt":71,"end":140,"priority":1,"text":"right five","events":[{"at":71,"end":140,"text":"right five","priority":1,"clip":42}],"clip":42},{"id":2,"at":186,"lastAt":186,"end":259,"priority":1,"text":"left three","events":[{"at":186,"end":259,"text":"left three","priority":1,"clip":39}],"clip":39},{"id":3,"at":295,"lastAt":295,"end":359,"priority":1,"text":"right three","events":[{"at":295,"end":359,"text":"right three","priority":1,"clip":51}],"clip":51},{"id":4,"at":411,"lastAt":411,"end":471,"priority":1,"text":"right three","events":[{"at":411,"end":471,"text":"right three","priority":1,"clip":51}],"clip":51},{"id":5,"at":509,"lastAt":509,"end":579,"priority":2,"text":"left two","events":[{"at":509,"end":579,"text":"left two","priority":2,"clip":41}],"clip":41},{"id":6,"at":638,"lastAt":638,"end":705,"priority":1,"text":"right three","events":[{"at":638,"end":705,"text":"right three","priority":1,"clip":51}],"clip":51},{"id":7,"at":709,"lastAt":709,"end":768,"priority":2,"text":"left two","events":[{"at":709,"end":768,"text":"left two","priority":2,"clip":41}],"clip":41},{"id":8,"at":825,"lastAt":825,"end":831,"priority":3,"text":"caution jump","events":[{"at":825,"end":831,"text":"caution jump","priority":3,"clip":13}],"clip":13},{"id":9,"at":891,"lastAt":891,"end":959,"priority":1,"text":"left three","events":[{"at":891,"end":959,"text":"left three","priority":1,"clip":39}],"clip":39},{"id":10,"at":997,"lastAt":997,"end":1076,"priority":1,"text":"right three","events":[{"at":997,"end":1076,"text":"right three","priority":1,"clip":51}],"clip":51},{"id":11,"at":1135,"lastAt":1135,"end":1205,"priority":1,"text":"right four","events":[{"at":1135,"end":1205,"text":"right four","priority":1,"clip":45}],"clip":45},{"id":12,"at":1229,"lastAt":1229,"end":1308,"priority":1,"text":"left three","events":[{"at":1229,"end":1308,"text":"left three","priority":1,"clip":39}],"clip":39},{"id":13,"at":1363,"lastAt":1363,"end":1429,"priority":1,"text":"left four","events":[{"at":1363,"end":1429,"text":"left four","priority":1,"clip":32}],"clip":32},{"id":14,"at":1482,"lastAt":1482,"end":1533,"priority":2,"text":"right one","events":[{"at":1482,"end":1533,"text":"right one","priority":2,"clip":47}],"clip":47},{"id":15,"at":1611,"lastAt":1611,"end":1676,"priority":2,"text":"left two","events":[{"at":1611,"end":1676,"text":"left two","priority":2,"clip":41}],"clip":41},{"id":16,"at":1725,"lastAt":1725,"end":1810,"priority":1,"text":"right four","events":[{"at":1725,"end":1810,"text":"right four","priority":1,"clip":45}],"clip":45},{"id":17,"at":1893,"lastAt":1893,"end":1986,"priority":1,"text":"left four","events":[{"at":1893,"end":1986,"text":"left four","priority":1,"clip":32}],"clip":32},{"id":18,"at":2050,"lastAt":2050,"end":2050,"priority":2,"text":"finish","events":[{"at":2050,"end":2050,"text":"finish","priority":2,"clip":19}],"clip":19}],"turini-entrevaux":[{"id":0,"at":0,"lastAt":0,"end":0,"priority":1,"text":"tarmac","events":[{"at":0,"end":0,"text":"tarmac","priority":1,"clip":56}],"clip":56},{"id":1,"at":61,"lastAt":61,"end":141,"priority":1,"text":"right five","events":[{"at":61,"end":141,"text":"right five","priority":1,"clip":42}],"clip":42},{"id":2,"at":122,"lastAt":122,"end":170,"priority":3,"text":"caution ice for 50 meters","events":[{"at":122,"end":170,"text":"caution ice for 50 meters","priority":3,"clip":10}],"clip":10},{"id":3,"at":251,"lastAt":251,"end":318,"priority":2,"text":"hairpin right, 100 meters","events":[{"at":251,"end":318,"text":"hairpin right","priority":2,"clip":26}],"clip":27},{"id":4,"at":425,"lastAt":425,"end":489,"priority":3,"text":"caution ice for 60 meters","events":[{"at":425,"end":489,"text":"caution ice for 60 meters","priority":3,"clip":11}],"clip":11},{"id":5,"at":468,"lastAt":468,"end":541,"priority":2,"text":"hairpin left, 120 meters","events":[{"at":468,"end":541,"text":"hairpin left","priority":2,"clip":24}],"clip":25},{"id":6,"at":660,"lastAt":660,"end":670,"priority":3,"text":"caution ice","events":[{"at":660,"end":670,"text":"caution ice","priority":3,"clip":9}],"clip":9},{"id":7,"at":699,"lastAt":699,"end":769,"priority":2,"text":"hairpin right","events":[{"at":699,"end":769,"text":"hairpin right","priority":2,"clip":26}],"clip":26},{"id":8,"at":805,"lastAt":805,"end":815,"priority":2,"text":"back to tarmac","events":[{"at":805,"end":815,"text":"back to tarmac","priority":2,"clip":4}],"clip":4},{"id":9,"at":902,"lastAt":902,"end":986,"priority":2,"text":"left two","events":[{"at":902,"end":986,"text":"left two","priority":2,"clip":41}],"clip":41},{"id":10,"at":1036,"lastAt":1036,"end":1111,"priority":1,"text":"left five","events":[{"at":1036,"end":1111,"text":"left five","priority":1,"clip":28}],"clip":28},{"id":11,"at":1100,"lastAt":1100,"end":1112,"priority":3,"text":"caution ice","events":[{"at":1100,"end":1112,"text":"caution ice","priority":3,"clip":9}],"clip":9},{"id":12,"at":1188,"lastAt":1197,"end":1277,"priority":2,"text":"back to tarmac, right three","events":[{"at":1188,"end":1200,"text":"back to tarmac","priority":2,"clip":4},{"at":1197,"end":1277,"text":"right three","priority":1,"clip":51}],"clip":5},{"id":13,"at":1346,"lastAt":1346,"end":1434,"priority":1,"text":"left three","events":[{"at":1346,"end":1434,"text":"left three","priority":1,"clip":39}],"clip":39},{"id":14,"at":1482,"lastAt":1517,"end":1598,"priority":3,"text":"caution ice, left five","events":[{"at":1482,"end":1492,"text":"caution ice","priority":3,"clip":9},{"at":1517,"end":1598,"text":"left five","priority":1,"clip":28}],"clip":12},{"id":15,"at":1549,"lastAt":1549,"end":1559,"priority":2,"text":"back to tarmac","events":[{"at":1549,"end":1559,"text":"back to tarmac","priority":2,"clip":4}],"clip":4},{"id":16,"at":1638,"lastAt":1638,"end":1731,"priority":1,"text":"right four","events":[{"at":1638,"end":1731,"text":"right four","priority":1,"clip":45}],"clip":45},{"id":17,"at":1735,"lastAt":1735,"end":1745,"priority":3,"text":"caution ice","events":[{"at":1735,"end":1745,"text":"caution ice","priority":3,"clip":9}],"clip":9},{"id":18,"at":1796,"lastAt":1832,"end":1878,"priority":2,"text":"left five, back to tarmac","events":[{"at":1796,"end":1878,"text":"left five","priority":1,"clip":28},{"at":1832,"end":1842,"text":"back to tarmac","priority":2,"clip":4}],"clip":31},{"id":19,"at":1960,"lastAt":1960,"end":1960,"priority":2,"text":"finish","events":[{"at":1960,"end":1960,"text":"finish","priority":2,"clip":19}],"clip":19}],"vargasen":[{"id":0,"at":0,"lastAt":0,"end":0,"priority":1,"text":"snow","events":[{"at":0,"end":0,"text":"snow","priority":1,"clip":55}],"clip":55},{"id":1,"at":73,"lastAt":73,"end":186,"priority":1,"text":"left five, 100 meters","events":[{"at":73,"end":186,"text":"left five","priority":1,"clip":28}],"clip":29},{"id":2,"at":283,"lastAt":283,"end":379,"priority":1,"text":"right six","events":[{"at":283,"end":379,"text":"right six","priority":1,"clip":49}],"clip":49},{"id":3,"at":398,"lastAt":398,"end":406,"priority":3,"text":"caution ice","events":[{"at":398,"end":406,"text":"caution ice","priority":3,"clip":9}],"clip":9},{"id":4,"at":465,"lastAt":469,"end":562,"priority":2,"text":"right five, back to snow","events":[{"at":465,"end":562,"text":"right five","priority":1,"clip":42},{"at":469,"end":477,"text":"back to snow","priority":2,"clip":2}],"clip":43},{"id":5,"at":649,"lastAt":649,"end":772,"priority":1,"text":"left five, 100 meters","events":[{"at":649,"end":772,"text":"left five","priority":1,"clip":28}],"clip":29},{"id":6,"at":878,"lastAt":878,"end":982,"priority":1,"text":"right five","events":[{"at":878,"end":982,"text":"right five","priority":1,"clip":42}],"clip":42},{"id":7,"at":985,"lastAt":985,"end":991,"priority":3,"text":"caution crest","events":[{"at":985,"end":991,"text":"caution crest","priority":3,"clip":6}],"clip":6},{"id":8,"at":1076,"lastAt":1076,"end":1167,"priority":1,"text":"left five","events":[{"at":1076,"end":1167,"text":"left five","priority":1,"clip":28}],"clip":28},{"id":9,"at":1134,"lastAt":1134,"end":1144,"priority":3,"text":"caution ice","events":[{"at":1134,"end":1144,"text":"caution ice","priority":3,"clip":9}],"clip":9},{"id":10,"at":1215,"lastAt":1241,"end":1349,"priority":2,"text":"back to snow, left five","events":[{"at":1215,"end":1225,"text":"back to snow","priority":2,"clip":2},{"at":1241,"end":1349,"text":"left five","priority":1,"clip":28}],"clip":3},{"id":11,"at":1434,"lastAt":1434,"end":1535,"priority":1,"text":"right five","events":[{"at":1434,"end":1535,"text":"right five","priority":1,"clip":42}],"clip":42},{"id":12,"at":1601,"lastAt":1601,"end":1720,"priority":1,"text":"right five","events":[{"at":1601,"end":1720,"text":"right five","priority":1,"clip":42}],"clip":42},{"id":13,"at":1790,"lastAt":1790,"end":1904,"priority":1,"text":"left five","events":[{"at":1790,"end":1904,"text":"left five","priority":1,"clip":28}],"clip":28},{"id":14,"at":1991,"lastAt":1991,"end":2086,"priority":1,"text":"right six, 160 meters","events":[{"at":1991,"end":2086,"text":"right six","priority":1,"clip":49}],"clip":50},{"id":15,"at":2240,"lastAt":2240,"end":2240,"priority":2,"text":"finish","events":[{"at":2240,"end":2240,"text":"finish","priority":2,"clip":19}],"clip":19}],"panzerplatte":[{"id":0,"at":0,"lastAt":0,"end":0,"priority":1,"text":"tarmac","events":[{"at":0,"end":0,"text":"tarmac","priority":1,"clip":56}],"clip":56},{"id":1,"at":120,"lastAt":120,"end":170,"priority":1,"text":"right four, 160 meters","events":[{"at":120,"end":170,"text":"right four","priority":1,"clip":45}],"clip":46},{"id":2,"at":332,"lastAt":332,"end":388,"priority":2,"text":"left one, 180 meters","events":[{"at":332,"end":388,"text":"left one","priority":2,"clip":34}],"clip":36},{"id":3,"at":562,"lastAt":598,"end":652,"priority":2,"text":"grip improves, right one","events":[{"at":562,"end":569,"text":"grip improves","priority":2,"clip":21},{"at":598,"end":652,"text":"right one","priority":2,"clip":47}],"clip":22},{"id":4,"at":729,"lastAt":729,"end":736,"priority":2,"text":"slippery tarmac","events":[{"at":729,"end":736,"text":"slippery tarmac","priority":2,"clip":54}],"clip":54},{"id":5,"at":786,"lastAt":786,"end":848,"priority":2,"text":"right one, 120 meters","events":[{"at":786,"end":848,"text":"right one","priority":2,"clip":47}],"clip":48},{"id":6,"at":973,"lastAt":973,"end":1025,"priority":2,"text":"left one, 120 meters","events":[{"at":973,"end":1025,"text":"left one","priority":2,"clip":34}],"clip":35},{"id":7,"at":1145,"lastAt":1145,"end":1205,"priority":2,"text":"right two","events":[{"at":1145,"end":1205,"text":"right two","priority":2,"clip":52}],"clip":52},{"id":8,"at":1272,"lastAt":1272,"end":1278,"priority":2,"text":"grip improves","events":[{"at":1272,"end":1278,"text":"grip improves","priority":2,"clip":21}],"clip":21},{"id":9,"at":1351,"lastAt":1354,"end":1409,"priority":2,"text":"left one, slippery tarmac","events":[{"at":1351,"end":1409,"text":"left one","priority":2,"clip":34},{"at":1354,"end":1360,"text":"slippery tarmac","priority":2,"clip":54}],"clip":37},{"id":10,"at":1545,"lastAt":1545,"end":1606,"priority":2,"text":"left two","events":[{"at":1545,"end":1606,"text":"left two","priority":2,"clip":41}],"clip":41},{"id":11,"at":1683,"lastAt":1710,"end":1770,"priority":2,"text":"grip improves, right two","events":[{"at":1683,"end":1692,"text":"grip improves","priority":2,"clip":21},{"at":1710,"end":1770,"text":"right two","priority":2,"clip":52}],"clip":23},{"id":12,"at":1805,"lastAt":1805,"end":1814,"priority":2,"text":"slippery tarmac","events":[{"at":1805,"end":1814,"text":"slippery tarmac","priority":2,"clip":54}],"clip":54},{"id":13,"at":1858,"lastAt":1858,"end":1918,"priority":1,"text":"left four","events":[{"at":1858,"end":1918,"text":"left four","priority":1,"clip":32}],"clip":32},{"id":14,"at":2000,"lastAt":2000,"end":2000,"priority":2,"text":"finish","events":[{"at":2000,"end":2000,"text":"finish","priority":2,"clip":19}],"clip":19}],"sweet-lamb":[{"id":0,"at":0,"lastAt":0,"end":0,"priority":1,"text":"wet gravel","events":[{"at":0,"end":0,"text":"wet gravel","priority":1,"clip":58}],"clip":58},{"id":1,"at":60,"lastAt":60,"end":129,"priority":1,"text":"left five","events":[{"at":60,"end":129,"text":"left five","priority":1,"clip":28}],"clip":28},{"id":2,"at":191,"lastAt":191,"end":271,"priority":1,"text":"right four","events":[{"at":191,"end":271,"text":"right four","priority":1,"clip":45}],"clip":45},{"id":3,"at":316,"lastAt":316,"end":392,"priority":1,"text":"left four","events":[{"at":316,"end":392,"text":"left four","priority":1,"clip":32}],"clip":32},{"id":4,"at":429,"lastAt":429,"end":525,"priority":1,"text":"right four","events":[{"at":429,"end":525,"text":"right four","priority":1,"clip":45}],"clip":45},{"id":5,"at":574,"lastAt":574,"end":648,"priority":1,"text":"right five","events":[{"at":574,"end":648,"text":"right five","priority":1,"clip":42}],"clip":42},{"id":6,"at":620,"lastAt":620,"end":626,"priority":3,"text":"caution jump","events":[{"at":620,"end":626,"text":"caution jump","priority":3,"clip":13}],"clip":13},{"id":7,"at":701,"lastAt":701,"end":781,"priority":2,"text":"left two","events":[{"at":701,"end":781,"text":"left two","priority":2,"clip":41}],"clip":41},{"id":8,"at":814,"lastAt":817,"end":909,"priority":3,"text":"caution water splash, right four","events":[{"at":814,"end":858,"text":"caution water splash","priority":3,"clip":14},{"at":817,"end":909,"text":"right four","priority":1,"clip":45}],"clip":15},{"id":9,"at":954,"lastAt":954,"end":1027,"priority":1,"text":"left three","events":[{"at":954,"end":1027,"text":"left three","priority":1,"clip":39}],"clip":39},{"id":10,"at":1080,"lastAt":1080,"end":1162,"priority":1,"text":"left five","events":[{"at":1080,"end":1162,"text":"left five","priority":1,"clip":28}],"clip":28},{"id":11,"at":1205,"lastAt":1205,"end":1299,"priority":1,"text":"right four","events":[{"at":1205,"end":1299,"text":"right four","priority":1,"clip":45}],"clip":45},{"id":12,"at":1353,"lastAt":1353,"end":1453,"priority":1,"text":"right five","events":[{"at":1353,"end":1453,"text":"right five","priority":1,"clip":42}],"clip":42},{"id":13,"at":1504,"lastAt":1504,"end":1598,"priority":1,"text":"left three","events":[{"at":1504,"end":1598,"text":"left three","priority":1,"clip":39}],"clip":39},{"id":14,"at":1659,"lastAt":1659,"end":1749,"priority":1,"text":"right five","events":[{"at":1659,"end":1749,"text":"right five","priority":1,"clip":42}],"clip":42},{"id":15,"at":1800,"lastAt":1800,"end":1800,"priority":2,"text":"finish","events":[{"at":1800,"end":1800,"text":"finish","priority":2,"clip":19}],"clip":19}]}};
+const rallyPaceClipV92=n=>RallyPaceDataV92.phrases[n.clip];
+class RallyPaceCursorV92{
+ constructor(notes,at=-24){this.notes=notes;this.reset(at)}
+ reset(at){this.index=this.notes.findIndex(n=>n.lastAt>=at-1);if(this.index<0)this.index=this.notes.length;this.active=null;this.lastD=at;this.lastTime=-Infinity;this.paused=false;}
+ // If a seek or dropped frame passes the entrance of a compound note,
+ // a still-ahead hazard retains its own original utterance, not stale directions.
+ next(index,at){const n=this.notes[index];if(!n)return null;if(n.at>=at-1)return n;
+  const event=n.events.find(e=>e.at>=at-1);return event?{...event,id:n.id,lastAt:event.at,events:[event]}:null;}
+ pause(at,time){if(!this.paused&&this.active){const a=this.active;if(time<a.until&&at<a.note.at-5)this.index=Math.min(this.index,a.index);this.active=null;}this.paused=true;}
+ step(at,speed,time,paused=false){
+  if(!Number.isFinite(at)||!Number.isFinite(speed)||!Number.isFinite(time))return null;
+  if(time<this.lastTime-.05||at<this.lastD-25)this.reset(at);
+  this.lastD=at;this.lastTime=time;
+  if(paused){this.pause(at,time);return null}this.paused=false;
+  speed=Math.max(0,Math.min(110,speed));
+  while(this.index<this.notes.length&&!this.next(this.index,at))this.index++;
+  if(this.active&&time>=this.active.until)this.active=null;
+  if(speed<.7||this.index>=this.notes.length)return null;
+  const duration=n=>rallyPaceClipV92(n).duration;
+  const lead=n=>Math.max(21,Math.min(310,speed*(2.85+duration(n)+(n.priority===3?1.15:n.priority===2?.35:0))));
+  const due=n=>n.at-at<=lead(n);
+  let earliest=this.next(this.index,at);if(!earliest)return null;
+  // Never overlap phrases. Reserve a short window for any priority-3 hazard
+  // before spending time on an ordinary bend. If a truly imminent hazard
+  // arrives while a routine phrase is speaking, replace rather than talk over it.
+  let selected=this.index,note=earliest;
+  for(let i=this.index;i<Math.min(this.notes.length,this.index+5);i++){
+   const n=this.next(i,at);if(!n||n.priority!==3)continue;
+   if(n.at-at>lead(n))break;
+   const available=(n.at-at)/Math.max(.7,speed),busy=this.active?Math.max(0,this.active.until-time):0;
+   const prep=duration(n)+busy+(i===this.index?0:duration(earliest))+.8;
+   if((this.active?this.active.note.priority<3:earliest.priority<3)&&available<prep){selected=i;note=n;break}
+  }
+  if(this.active&&!(note.priority===3&&this.active.note.priority<3&&(note.at-at)/speed<duration(note)+this.active.until-time+.8))return null;
+  if(!due(note))return null;
+  this.index=selected+1;this.active={index:selected,note,at,time,until:time+duration(note)+.12};return this.active;
+ }
+}
+class RallyPaceGuideV92{
+ constructor(owner){this.owner=owner;this.cursor=null;this.program=null;this.identity=null;this.seek=-1;this.recovered=-1;this.captionUntil=-1;this.pending=null;this.voice=null;this.ctx=null;this.buffer=null;this.loadJob=null;this.currentCue=null;this.stageActive=false;
+  this.enabled=true;this.volume=.75;try{const p=JSON.parse(localStorage.getItem('rally.paceV92')||'null');if(p&&typeof p.enabled==='boolean')this.enabled=p.enabled;if(p&&[0,.25,.5,.75,1].includes(p.volume))this.volume=p.volume}catch{}
+ }
+ element(){return typeof document!=='undefined'?document.getElementById?.('rally-pacenote-v92'):null;}
+ caption(cue){const el=this.element();if(!el)return;if(!cue||!this.enabled){el.hidden=true;return;}const text=cue.note.text[0].toUpperCase()+cue.note.text.slice(1);const span=el.querySelector?.('span');if(span&&span.textContent!==text)span.textContent=text;el.setAttribute?.('data-caution',String(cue.note.priority===3));el.hidden=false;}
+ prefs(){try{localStorage.setItem('rally.paceV92',JSON.stringify({enabled:this.enabled,volume:this.volume}))}catch{};}
+ setEnabled(v){this.enabled=!!v;this.prefs();if(!v)this.reset();else this.ensureBank();}
+ setVolume(v){if(![0,.25,.5,.75,1].includes(v))return;this.volume=v;this.prefs();if(!v)this.stop();else this.ensureBank();}
+ reset(){this.stop();this.caption(null);this.cursor=null;this.currentCue=null;this.captionUntil=-1;}
+ speaking(){return !!this.voice&&this.ctx?.state==='running'&&this.ctx.currentTime<this.voice.end;}
+ attach(ctx,out){if(this.ctx===ctx&&this.out===out)return;this.stop();this.ctx=ctx;this.out=out;this.buffer=null;this.loadJob=null;this.failed=false;this.ensureBank();}
+ ensureBank(){const ctx=this.ctx;if(!ctx||ctx.state==='closed'||this.buffer||this.loadJob||this.failed||!this.stageActive||!this.enabled||!this.volume||!ctx.decodeAudioData||typeof fetch!=='function')return;
+  this.loadJob=rallyAudioAssetV88(ctx,RallyPaceDataV92.asset,1,()=>this.ctx===ctx).then(buffer=>{
+   if(this.ctx!==ctx||!buffer)return;this.buffer=buffer;
+  }).catch(()=>{if(this.ctx===ctx)this.failed=true;}).finally(()=>{if(this.ctx===ctx)this.loadJob=null});
+ }
+ stop(quiet=false){const voice=this.voice;this.voice=null;this.pending=null;if(!voice)return;
+  try{const t=voice.ctx.currentTime;voice.g.gain.cancelScheduledValues(t);voice.g.gain.setTargetAtTime(0,t,.008);voice.source.stop(t+.028)}catch{}
+  if(!quiet)this.owner.level?.(true);
+ }
+ // Mute/pause is the same existing playback permission. Captions are independent,
+ // but never leave a voice playing in preview, outside a stage, or at a paused/finished run.
+ gate(active){if(!active&&this.voice)this.stop(true);}
+ play(cue){const c=this.ctx,clip=rallyPaceClipV92(cue.note);if(!clip||!c||c.state!=='running'||!this.buffer||!this.enabled||!this.volume||!this.owner.active?.())return false;
+  this.stop(true);let source,g;try{const now=c.currentTime;source=c.createBufferSource();g=c.createGain();source.buffer=this.buffer;source.connect(g);g.connect(this.out);
+  const start=Math.min(this.buffer.duration,clip.sampleOffset/RallyPaceDataV92.sampleRate),len=Math.min(clip.duration,this.buffer.duration-start);if(len<.1){source.disconnect();g.disconnect();return false}
+  const end=now+len,level=this.volume*1.12;g.gain.setValueAtTime(0,now);g.gain.linearRampToValueAtTime(level,now+.013);g.gain.setValueAtTime(level,Math.max(now+.014,end-.022));g.gain.linearRampToValueAtTime(0,end);
+  const voice={ctx:c,source,g,end,cue};this.voice=voice;source.onended=()=>{try{source.disconnect();g.disconnect()}catch{}if(this.voice===voice){this.voice=null;this.owner.level?.(true)}};
+  source.start(now,start,len);this.owner.level?.(true);return true;
+  }catch{this.voice=null;try{source?.disconnect();g?.disconnect()}catch{}this.owner.level?.(true);return false;}
+ }
+ update(e,paused,soundOn){const course=e?.c,id=course?.stage?.id||'fir-pass',program=course&&!course.world?RallyPaceDataV92.stages[id]:null;
+  this.stageActive=!!program&&!e.demo;const replay=e.replayTimeline||null,time=Number.isFinite(e.replayTime)?e.replayTime:(e.t||0)+(e._replayOffsetV85||0),at=e.d||0;
+  if(!this.stageActive||!this.enabled||e.done){if(this.cursor||this.voice||this.pending||this.currentCue)this.reset();this.program=program;this.identity=null;return;}
+  const identity=replay||course,seek=replay?(e.replaySeekSerial||0):0,recovered=e.recoveries||0;
+  if(!this.cursor||this.program!==program||this.identity!==identity||this.seek!==seek||this.recovered!==recovered||time<this.cursor.lastTime-.05){
+   this.reset();this.cursor=new RallyPaceCursorV92(program,at);this.program=program;this.identity=identity;this.seek=seek;this.recovered=recovered;
+  }
+  if(paused){this.cursor.pause(at,time);this.stop();this.caption(null);this.currentCue=null;return;}
+  if(!soundOn)this.stop();else this.ensureBank();
+  const yaw=e.yaw||0,speed=Math.max(0,(e.vel||0)*Math.cos(yaw)-(e.side||0)*Math.sin(yaw));
+  const cue=this.cursor.step(at,speed,time,false);
+  if(cue){this.currentCue=cue;this.captionUntil=cue.until+1.4;this.caption(cue);if(soundOn&&this.volume){this.stop();this.pending=cue;}}
+  if(this.pending&&soundOn&&this.volume){const p=this.pending;if(time>p.time+.70||at>p.note.at+1)this.pending=null;else if(this.play(p))this.pending=null;}
+  if(this.currentCue&&(time>=this.captionUntil||at>this.currentCue.note.lastAt+18)){this.currentCue=null;this.caption(null);}
+ }
+ syncUI(world=false){if(typeof document==='undefined'||!document.getElementById)return;const box=document.getElementById('pace-settings-v92'),on=document.getElementById('pace-enabled-v92'),vol=document.getElementById('pace-volume-v92');if(box)box.hidden=!!world;if(on){on.textContent='Co-driver: '+(this.enabled?'On':'Off');on.setAttribute('aria-pressed',String(this.enabled));}if(vol){vol.textContent='Voice: '+Math.round(this.volume*100)+'%';vol.disabled=!this.enabled;}}
+ installUI(){if(typeof document==='undefined'||!document.getElementById)return;const on=document.getElementById('pace-enabled-v92'),vol=document.getElementById('pace-volume-v92');if(on)on.onclick=()=>{this.setEnabled(!this.enabled);this.syncUI();};if(vol)vol.onclick=()=>{this.setVolume(this.volume===1?0:this.volume+.25);this.syncUI();};}
+}
+/* END_RALLY_CODRIVER_V92 */
+
 var Rn=class{
- constructor(){this.live=false;this.count=null;this.serial=0;this.landingCount=null;this.landingSerial=0;this.landingImpact=0;this.muted=false;this.paused=false;this.volume=undefined;this.sleep=0;this.timer=0;this.data=null;this.wasInterrupted=false;this.pageMuted=false;
+ constructor(){this.live=false;this.count=null;this.serial=0;this.landingCount=null;this.landingSerial=0;this.landingImpact=0;this.muted=false;this.paused=false;this.volume=undefined;this.sleep=0;this.timer=0;this.data=null;this.wasInterrupted=false;this.pageMuted=false;this.pace=new RallyPaceGuideV92(this);this.paceDucked=false;
   if(typeof addEventListener==='function'){
-   addEventListener('pagehide',()=>{this.pageMuted=true;this.send();this.level();});
+   addEventListener('pagehide',()=>{this.pageMuted=true;this.pace.gate(false);this.pace.caption(null);this.send();this.level();});
    addEventListener('pageshow',()=>{this.pageMuted=false;this.send();this.level();});
   }
  }
@@ -20951,16 +21095,18 @@ var Rn=class{
  }
  active(){return !!this.data&&!this.paused&&!this.muted&&!this.pageMuted&&!document.hidden;}
  send(){
-  if(!this.node||!this.data)return;
+  this.pace.gate(this.active());if(!this.node||!this.data)return;
   const d={...this.data,active:this.active(),limiting:this.atLimit};d.sampleMix=this.recorded?.update(d);this.scene?.update(d);this.recordedMix=d.sampleMix;this.limiterLevel();
   if(this.node.port)this.node.port.postMessage(d);else this.node.write(d);
  }
  level(force=false){
   this.limiterLevel();
   if(!this.gain)return;
-  const v=this.active()?.54:0;if(!force&&v===this.volume)return;
+  const active=this.active(),speaking=active&&this.pace.speaking();
+  const v=active?.54*(speaking?1-.42*Math.sqrt(this.pace.volume):1):0;if(!force&&v===this.volume)return;
+  const duckChange=speaking!==this.paceDucked;this.paceDucked=speaking;
   this.volume=v;const c=this.ctx,p=this.gain.gain,now=c.currentTime;
-  p.setTargetAtTime(v,now,v?.030:.018);clearTimeout(this.sleep);
+  p.setTargetAtTime(v,now,v?(duckChange?.075:.030):.018);clearTimeout(this.sleep);
   if(!v&&this.live)this.sleep=setTimeout(()=>{if(this.ctx===c&&!this.active()&&c.state==='running')c.suspend().catch(()=>{});},210);
  }
  fallback(c){
@@ -20984,7 +21130,7 @@ var Rn=class{
     const AC=globalThis.AudioContext||globalThis.webkitAudioContext;if(!AC)return;
     let balanced=typeof matchMedia==='function'&&matchMedia('(pointer:coarse)').matches;
     const c=this.ctx=new AC({latencyHint:balanced?'balanced':'interactive'});
-    this.gain=c.createGain();this.gain.gain.value=0;const guard=c.createDynamicsCompressor();guard.threshold.value=-5;guard.knee.value=4;guard.ratio.value=10;guard.attack.value=.002;guard.release.value=.08;this.gain.connect(guard);guard.connect(c.destination);this.live=false;this.volume=undefined;
+    this.gain=c.createGain();this.gain.gain.value=0;const guard=c.createDynamicsCompressor();guard.threshold.value=-5;guard.knee.value=4;guard.ratio.value=10;guard.attack.value=.002;guard.release.value=.08;this.gain.connect(guard);guard.connect(c.destination);this.pace.attach(c,guard);this.live=false;this.volume=undefined;this.paceDucked=false;
     this.limitGain=null;this.limitOn=false;this.recorded=null;this.recordedMix=null;
     const id=typeof RallyStage!=='undefined'?RallyStage.sedan?.id:null;
     if(id&&typeof fetch==='function'&&c.decodeAudioData)this.scene=new RallySceneSound(c,this.gain,id);
@@ -20998,7 +21144,7 @@ var Rn=class{
       loop.connect(gain);gain.connect(this.gain);loop.start();this.limiterLevel();
      }).catch(()=>console.warn("Limiter sample unavailable"));
     c.onstatechange=()=>{if(this.ctx!==c)return;
-     if(c.state==='interrupted'||c.state==='suspended'){this.wasInterrupted=true;return;}
+     if(c.state==='interrupted'||c.state==='suspended'){this.wasInterrupted=true;this.pace.gate(false);return;}
      if(c.state==='running'&&this.wasInterrupted){this.wasInterrupted=false;
       const p=this.gain.gain,t=c.currentTime;p.cancelScheduledValues(t);p.setValueAtTime(0,t);this.level(true);this.send();}
     };
@@ -21019,7 +21165,7 @@ var Rn=class{
   }else if(this.ctx.state!=='running'){this.ctx.resume().catch(()=>{});}
  }
  toggle(wake=true){
-  this.muted=!this.muted;
+  this.muted=!this.muted;if(this.muted)this.pace.gate(false);
   this.send();this.level();if(!this.muted&&wake)this.wake();
  }
  update(e,paused){
@@ -21028,6 +21174,7 @@ var Rn=class{
   const land=Number.isFinite(e.landingCount)?e.landingCount:0;if(this.landingCount!==null&&land>this.landingCount){this.landingSerial+=land-this.landingCount;this.landingImpact=e.lastLanding||0}this.landingCount=land;
   this.data={vel:Number.isFinite(e.vel)?Math.abs(e.vel):0,gear:Number.isFinite(e.gear)?e.gear:1,gas:Number.isFinite(e.gas)?e.gas:0,rpm:Number.isFinite(e.rev)?e.rev:1250,shift:Number.isFinite(e.shift)?e.shift:0,hitSerial:this.serial,landingSerial:this.landingSerial,landingImpact:this.landingImpact,airborne:!!e.airborne,launch:Number.isFinite(e.burnSpeed)?e.burnSpeed:0};
   const tyres=e.c?.stage&&rallyStageTyres(e.c.stage,e.d);if(tyres)this.data.tyres=tyres;rallySceneState(this.data,e);
+  this.pace.update(e,!!paused||this.pageMuted||document.hidden,!this.muted);
   if(this.live)this.send();this.level();
  }
 };
@@ -21097,6 +21244,7 @@ let cameraEditedView=null,cameraStickHeld=false,cameraHoldAt=0,cameraResetDone=t
 const cameraDirty=new Set();
 function cameraNormalize(view,input){return view==="chase"?RallyStage.normalizeChase(input):normalizeInteriorCamera(view,input)}
 for(const view of Object.keys(cameraTunings)){try{cameraTunings[view]=cameraNormalize(view,JSON.parse(localStorage.getItem(cameraStorage[view])||"{}"))}catch{}}
+if(RallyStormPreviewV81?.name==="Tornado")cameraTunings.chase=RallyStage.normalizeChase({pitch:-.10,distance:1.25}); // V93 preview framing
 function currentCameraView(){return rallyReplay?rallyReplay.view:cameraName()}
 function cameraSupported(view){return Object.hasOwn(cameraTunings,view)}
 function saveCameraTuning(){
@@ -21218,7 +21366,7 @@ function cycleCamera(){
   history.replaceState(history.state,"",url.href);
  }catch{}
  st(ze==="roof"?"Roof camera":ze==="chase"?"Rear chase":ze?"First person":"Behind driver");
-}function se(r,e){V(r).hidden=!e}function st(r){V("toast").textContent=r,se("toast",!0),clearTimeout(Ws),Ws=setTimeout(()=>se("toast",!1),1450)}function Ce(){let r=T.demo,replaying=!!rallyReplay;syncCameraPanel();syncDamageUI();
+}function se(r,e){V(r).hidden=!e}function st(r){V("toast").textContent=r,se("toast",!0),clearTimeout(Ws),Ws=setTimeout(()=>se("toast",!1),1450)}function Ce(){let r=T.demo,replaying=!!rallyReplay;syncCameraPanel();syncDamageUI();ee.pace.syncUI(!!T.c.world);
  V("camera").title="Change view (C) • "+(ze==="roof"?"Roof camera":ze==="chase"?"Rear chase":ze?"First person":"Behind driver");
  V("camera").setAttribute("aria-label",V("camera").title);
 syncMenuMusic();se("hud",(r||In)&&!Se&&!T.done&&!replaying),se("menu",Se&&!replaying&&!RegionalTrialsUI.resultOpen()&&!RegionalTrialsUI.loading()),se("finish",T.done&&!replaying),se("replay-panel",replaying);
@@ -21346,7 +21494,7 @@ function rallyFullscreen(manual=false){
   const result=action.call(receiver);if(result?.catch)result.catch(fail);
  }catch{fail()}
 }
-function bt(r=!1){if(rallyReplay)replayExit(false);T.reset(r);rallyTape=r||T.c.world?null:new RallyRunTape(T);Se=!1;Tt=performance.now();se("toast",!1);syncMenuMusic(true);ee.update(T,r);if(!r)ee.wake();rallyFullscreen();if(!r&&ke&&ee.ctx?.state==="suspended")st("Click to enable sound");Ce()}function rt(r){if(rallyReplay){replayPause(r);return}if(r)stopRoad();T.done||(Se=r,fe.clear(),Tt=performance.now(),ee.update(T,r||T.demo),Ce(),r||T.demo||ee.wake())}function toggleBrakeAssist(){
+function bt(r=!1){if(rallyReplay)replayExit(false);T.reset(r);ee.pace.reset();rallyTape=r||T.c.world?null:new RallyRunTape(T);Se=!1;Tt=performance.now();se("toast",!1);syncMenuMusic(true);ee.update(T,r);if(!r)ee.wake();rallyFullscreen();if(!r&&ke&&ee.ctx?.state==="suspended")st("Click to enable sound");Ce()}function rt(r){if(rallyReplay){replayPause(r);return}if(r)stopRoad();T.done||(Se=r,fe.clear(),Tt=performance.now(),ee.update(T,r||T.demo),Ce(),r||T.demo||ee.wake())}function toggleBrakeAssist(){
  brakeAssist=!brakeAssist;try{localStorage.setItem("firPass.brakeAssist",brakeAssist?"on":"off")}catch{}
  st(brakeAssist?"Brake assist on":"Direct brake pressure");Ce();
 }
@@ -21473,7 +21621,7 @@ function padMenuItems(scope){
  if(scope==="graphics")return [...graphicsChoices.map(k=>V("graphics-"+k)),V("benchmark-start"),V("benchmark-download"),V("graphics-apply"),V("graphics-cancel")].filter(b=>b&&!b.hidden&&!b.disabled);
  if(scope==="garage")return [...V("cars").children,V("accept-car"),V("spin-car"),V("close-car")];
  const ids=scope==="trial-result"?["regional-trial-retry","regional-trial-leave"]:scope==="preview"?["drive","menu-music-enable","stage-open","garage-open","graphics-main","damage-main","install-app","mode","camera","camera-adjust","sound","full","pause"]:
- scope==="pause"?["resume","recover","restart","regional-trial-exit","watch","stage-pause","garage-pause","world-pause","mode-pause","brake-assist","vibration","graphics-pause","damage-pause","steering-sensitivity","handling-balance","handling-reset"]:
+ scope==="pause"?["resume","recover","restart","regional-trial-exit","watch","stage-pause","garage-pause","world-pause","mode-pause","brake-assist","vibration","graphics-pause","damage-pause","pace-enabled-v92","pace-volume-v92","steering-sensitivity","handling-balance","handling-reset"]:
  scope==="finish"?["again","replay","stage-finish","garage-finish"]:
  scope==="replay"?["replay-play","replay-restart","replay-back5","replay-next5","replay-view-cinematic","replay-view-chase","replay-view-driver","replay-view-behind","replay-view-roof","replay-adjust","replay-sound","replay-exit"]:["stage-back"];
  const a=ids.map(V);
@@ -22221,7 +22369,7 @@ function installGraphicsUI(){
 }
 /* END_GRAPHICS_SETTINGS_UI_V69 */
 
-function Hl(){for(let[r,e]of Object.entries({camera:"KeyC",sound:"KeyM",full:"KeyF",mode:"KeyG",pause:"Escape",drive:"Enter",resume:"Escape",recover:"Backspace",roadside:"Backspace",restart:"KeyR",again:"KeyR"}))V(r).onclick=t=>{t.currentTarget.blur(),wt(e)};V("watch").onclick=()=>T.c.world?WorldMenu.home():bt(!0);installReplayUI();installCameraPanel();installHandlingSettings();installGraphicsUI();installDamageUI();V("menu-music-enable").onclick=()=>unlockMenuMusic();V("mode-pause").onclick=t=>{t.currentTarget.blur();toggleGearbox()};V("brake-assist").onclick=t=>{t.currentTarget.blur();toggleBrakeAssist()};V("vibration").onclick=()=>cycleVibration();addEventListener("keydown",r=>{if(RegionalTrialsUI.key(r)||graphicsPanelKey(r)||WorldMenu.key(r)||handlingSettingsKey(r)||cameraPanelKey(r)||replayKey(r))return;let e=Gs[r.code]||r.code;r.altKey||r.ctrlKey||r.metaKey||r.repeat||e==="Enter"&&r.target.tagName==="BUTTON"||(["Space","Backspace","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(r.code)&&r.preventDefault(),["KeyW","KeyA","KeyS","KeyD","KeyZ","KeyQ","KeyE","Space","KeyR","Backspace","KeyP","KeyV","KeyF","KeyM","KeyG","KeyC","KeyH","KeyJ","Escape","Enter"].includes(e)&&(ke=!1,clearPadFocus(),fe.add(e),wt(e)))}),addEventListener("keyup",r=>fe.delete(Gs[r.code]||r.code)),addEventListener("blur",()=>{fe.clear(),T.demo||rt(!0)}),document.addEventListener("visibilitychange",()=>{document.hidden&&(fe.clear(),!T.demo&&rt(!0))}),addEventListener("resize",()=>Xt=!0),document.addEventListener("fullscreenchange",()=>Xt=!0),document.addEventListener("webkitfullscreenchange",()=>Xt=!0),addEventListener("pointerdown",r=>{if(r.pointerType==="touch"&&!Pn&&(Pn=!0,ke=!1,Ce()),r.target===V("road")){if(rallyReplay)return;if(!T.demo)ee.wake();let e=Ei(Cn,r.clientX,r.clientY);e&&!T.demo?wt(e):Ce()}}),V("road").addEventListener("pointermove",r=>{let e=T.demo||rallyReplay?null:Ei(Cn,r.clientX,r.clientY);V("road").style.cursor=e?"pointer":"default",V("road").title=e?e==="KeyQ"?"Downshift (Q)":"Upshift (E)":""});for(let r of document.querySelectorAll("[data-key]")){let e=r.dataset.key;r.onpointerdown=t=>{r.setPointerCapture(t.pointerId),fe.add(e),r.classList.add("down"),wt(e)},r.onlostpointercapture=()=>{fe.delete(e),r.classList.remove("down")}}V("road").addEventListener("webglcontextlost",r=>{r.preventDefault(),rt(!0),st("Graphics interrupted")}),V("road").addEventListener("webglcontextrestored",()=>location.reload())}/* RALLY_V85_FIXED_CLOCK */
+function Hl(){for(let[r,e]of Object.entries({camera:"KeyC",sound:"KeyM",full:"KeyF",mode:"KeyG",pause:"Escape",drive:"Enter",resume:"Escape",recover:"Backspace",roadside:"Backspace",restart:"KeyR",again:"KeyR"}))V(r).onclick=t=>{t.currentTarget.blur(),wt(e)};V("watch").onclick=()=>T.c.world?WorldMenu.home():bt(!0);installReplayUI();installCameraPanel();installHandlingSettings();installGraphicsUI();ee.pace.installUI();installDamageUI();V("menu-music-enable").onclick=()=>unlockMenuMusic();V("mode-pause").onclick=t=>{t.currentTarget.blur();toggleGearbox()};V("brake-assist").onclick=t=>{t.currentTarget.blur();toggleBrakeAssist()};V("vibration").onclick=()=>cycleVibration();addEventListener("keydown",r=>{if(RegionalTrialsUI.key(r)||graphicsPanelKey(r)||WorldMenu.key(r)||handlingSettingsKey(r)||cameraPanelKey(r)||replayKey(r))return;let e=Gs[r.code]||r.code;r.altKey||r.ctrlKey||r.metaKey||r.repeat||e==="Enter"&&r.target.tagName==="BUTTON"||(["Space","Backspace","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(r.code)&&r.preventDefault(),["KeyW","KeyA","KeyS","KeyD","KeyZ","KeyQ","KeyE","Space","KeyR","Backspace","KeyP","KeyV","KeyF","KeyM","KeyG","KeyC","KeyH","KeyJ","Escape","Enter"].includes(e)&&(ke=!1,clearPadFocus(),fe.add(e),wt(e)))}),addEventListener("keyup",r=>fe.delete(Gs[r.code]||r.code)),addEventListener("blur",()=>{fe.clear(),T.demo||rt(!0)}),document.addEventListener("visibilitychange",()=>{document.hidden&&(fe.clear(),!T.demo&&rt(!0))}),addEventListener("resize",()=>Xt=!0),document.addEventListener("fullscreenchange",()=>Xt=!0),document.addEventListener("webkitfullscreenchange",()=>Xt=!0),addEventListener("pointerdown",r=>{if(r.pointerType==="touch"&&!Pn&&(Pn=!0,ke=!1,Ce()),r.target===V("road")){if(rallyReplay)return;if(!T.demo)ee.wake();let e=Ei(Cn,r.clientX,r.clientY);e&&!T.demo?wt(e):Ce()}}),V("road").addEventListener("pointermove",r=>{let e=T.demo||rallyReplay?null:Ei(Cn,r.clientX,r.clientY);V("road").style.cursor=e?"pointer":"default",V("road").title=e?e==="KeyQ"?"Downshift (Q)":"Upshift (E)":""});for(let r of document.querySelectorAll("[data-key]")){let e=r.dataset.key;r.onpointerdown=t=>{r.setPointerCapture(t.pointerId),fe.add(e),r.classList.add("down"),wt(e)},r.onlostpointercapture=()=>{fe.delete(e),r.classList.remove("down")}}V("road").addEventListener("webglcontextlost",r=>{r.preventDefault(),rt(!0),st("Graphics interrupted")}),V("road").addEventListener("webglcontextrestored",()=>location.reload())}/* RALLY_V85_FIXED_CLOCK */
 function rallyStepCountV85(car,elapsed){
  // Accumulate fractional steps across RAF. Up to 250 ms can be simulated exactly;
  // on severe overload discard whole excess steps, NEVER discard the unpaused clock.
