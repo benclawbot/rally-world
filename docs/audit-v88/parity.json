@@ -1,0 +1,8 @@
+{
+  "sha": "c1fa9c1d812f1c794ecab2960349fad803d733967c7b7bc1df7f1eac0afcf58f",
+  "baseline_sha": "c0a30f412471efd86d19defed0a05f3711a132ca3da135ee28943438b50ecb69",
+  "baseAssetAndWorkerCount": 406,
+  "candidateAssetAndWorkerCount": 406,
+  "changed": {},
+  "runtimeByteDelta": 9229
+}

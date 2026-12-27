@@ -1,0 +1,629 @@
+{
+  "baseline": [
+    {
+      "scene": "WRC day rain",
+      "draws": 1,
+      "instances": 783,
+      "calls": [
+        [
+          "eyeTime",
+          12,
+          10,
+          5,
+          1
+        ],
+        [
+          "windOffset",
+          0,
+          0,
+          0,
+          10
+        ],
+        [
+          "airCounts",
+          783,
+          0,
+          0,
+          0.85
+        ],
+        [
+          "viewportTime",
+          1024,
+          576,
+          0.03,
+          0
+        ],
+        [
+          "drawArraysInstanced",
+          5,
+          0,
+          4,
+          783
+        ]
+      ],
+      "shader": false,
+      "normal": false
+    },
+    {
+      "scene": "WRC synthetic alpine rain",
+      "draws": 1,
+      "instances": 783,
+      "calls": [
+        [
+          "eyeTime",
+          12,
+          10,
+          5,
+          1
+        ],
+        [
+          "windOffset",
+          0,
+          0,
+          0,
+          10
+        ],
+        [
+          "airCounts",
+          783,
+          0,
+          0,
+          0.85
+        ],
+        [
+          "viewportTime",
+          1024,
+          576,
+          0.03,
+          0
+        ],
+        [
+          "drawArraysInstanced",
+          5,
+          0,
+          4,
+          783
+        ]
+      ],
+      "shader": false,
+      "normal": false
+    },
+    {
+      "scene": "WRC snow",
+      "draws": 1,
+      "instances": 467,
+      "calls": [
+        [
+          "eyeTime",
+          12,
+          10,
+          5,
+          1
+        ],
+        [
+          "windOffset",
+          0,
+          0,
+          0,
+          10
+        ],
+        [
+          "airCounts",
+          0,
+          467,
+          0,
+          0.85
+        ],
+        [
+          "viewportTime",
+          1024,
+          576,
+          0.03,
+          0
+        ],
+        [
+          "drawArraysInstanced",
+          5,
+          0,
+          4,
+          467
+        ]
+      ],
+      "shader": false,
+      "normal": false
+    },
+    {
+      "scene": "WRC dry",
+      "draws": 0,
+      "instances": 0,
+      "calls": [],
+      "shader": false,
+      "normal": false
+    },
+    {
+      "scene": "OW night rain",
+      "draws": 1,
+      "instances": 922,
+      "calls": [
+        [
+          "eyeTime",
+          12,
+          10,
+          5,
+          1
+        ],
+        [
+          "windOffset",
+          0,
+          0,
+          0,
+          10
+        ],
+        [
+          "airCounts",
+          922,
+          0,
+          0,
+          0.1
+        ],
+        [
+          "viewportTime",
+          1024,
+          576,
+          0.03,
+          0
+        ],
+        [
+          "drawArraysInstanced",
+          5,
+          0,
+          4,
+          922
+        ]
+      ],
+      "shader": false,
+      "normal": false
+    },
+    {
+      "scene": "OW night snow",
+      "draws": 1,
+      "instances": 584,
+      "calls": [
+        [
+          "eyeTime",
+          12,
+          10,
+          5,
+          1
+        ],
+        [
+          "windOffset",
+          0,
+          0,
+          0,
+          10
+        ],
+        [
+          "airCounts",
+          0,
+          584,
+          0,
+          0.1
+        ],
+        [
+          "viewportTime",
+          1024,
+          576,
+          0.03,
+          0
+        ],
+        [
+          "drawArraysInstanced",
+          5,
+          0,
+          4,
+          584
+        ]
+      ],
+      "shader": false,
+      "normal": false
+    },
+    {
+      "scene": "OW day rain",
+      "draws": 1,
+      "instances": 922,
+      "calls": [
+        [
+          "eyeTime",
+          12,
+          10,
+          5,
+          1
+        ],
+        [
+          "windOffset",
+          0,
+          0,
+          0,
+          10
+        ],
+        [
+          "airCounts",
+          922,
+          0,
+          0,
+          0.7
+        ],
+        [
+          "viewportTime",
+          1024,
+          576,
+          0.03,
+          0
+        ],
+        [
+          "drawArraysInstanced",
+          5,
+          0,
+          4,
+          922
+        ]
+      ],
+      "shader": false,
+      "normal": false
+    },
+    {
+      "scene": "OW dry night",
+      "draws": 0,
+      "instances": 0,
+      "calls": [],
+      "shader": false,
+      "normal": false
+    }
+  ],
+  "candidate": [
+    {
+      "scene": "WRC day rain",
+      "draws": 1,
+      "instances": 783,
+      "calls": [
+        [
+          "eyeTime",
+          12,
+          10,
+          5,
+          1
+        ],
+        [
+          "windOffset",
+          0,
+          0,
+          0,
+          10
+        ],
+        [
+          "rwWxLampPos",
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "airCounts",
+          783,
+          0,
+          0,
+          0.85
+        ],
+        [
+          "viewportTime",
+          1024,
+          576,
+          0.03,
+          0
+        ],
+        [
+          "drawArraysInstanced",
+          5,
+          0,
+          4,
+          783
+        ]
+      ],
+      "shader": true,
+      "normal": true
+    },
+    {
+      "scene": "WRC synthetic alpine rain",
+      "draws": 1,
+      "instances": 783,
+      "calls": [
+        [
+          "eyeTime",
+          12,
+          10,
+          5,
+          1
+        ],
+        [
+          "windOffset",
+          0,
+          0,
+          0,
+          10
+        ],
+        [
+          "rwWxLampPos",
+          12,
+          17.63,
+          1.435,
+          1
+        ],
+        [
+          "rwWxLampAim",
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          "airCounts",
+          783,
+          0,
+          0,
+          0.85
+        ],
+        [
+          "viewportTime",
+          1024,
+          576,
+          0.03,
+          0
+        ],
+        [
+          "drawArraysInstanced",
+          5,
+          0,
+          4,
+          783
+        ]
+      ],
+      "shader": true,
+      "normal": true
+    },
+    {
+      "scene": "WRC snow",
+      "draws": 1,
+      "instances": 467,
+      "calls": [
+        [
+          "eyeTime",
+          12,
+          10,
+          5,
+          1
+        ],
+        [
+          "windOffset",
+          0,
+          0,
+          0,
+          10
+        ],
+        [
+          "rwWxLampPos",
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "airCounts",
+          0,
+          467,
+          0,
+          0.85
+        ],
+        [
+          "viewportTime",
+          1024,
+          576,
+          0.03,
+          0
+        ],
+        [
+          "drawArraysInstanced",
+          5,
+          0,
+          4,
+          467
+        ]
+      ],
+      "shader": true,
+      "normal": true
+    },
+    {
+      "scene": "WRC dry",
+      "draws": 0,
+      "instances": 0,
+      "calls": [],
+      "shader": true,
+      "normal": true
+    },
+    {
+      "scene": "OW night rain",
+      "draws": 1,
+      "instances": 922,
+      "calls": [
+        [
+          "eyeTime",
+          12,
+          10,
+          5,
+          1
+        ],
+        [
+          "windOffset",
+          0,
+          0,
+          0,
+          10
+        ],
+        [
+          "rwWxLampPos",
+          12,
+          17.63,
+          1.435,
+          1
+        ],
+        [
+          "rwWxLampAim",
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          "airCounts",
+          922,
+          0,
+          0,
+          0.1
+        ],
+        [
+          "viewportTime",
+          1024,
+          576,
+          0.03,
+          0
+        ],
+        [
+          "drawArraysInstanced",
+          5,
+          0,
+          4,
+          922
+        ]
+      ],
+      "shader": true,
+      "normal": true
+    },
+    {
+      "scene": "OW night snow",
+      "draws": 1,
+      "instances": 584,
+      "calls": [
+        [
+          "eyeTime",
+          12,
+          10,
+          5,
+          1
+        ],
+        [
+          "windOffset",
+          0,
+          0,
+          0,
+          10
+        ],
+        [
+          "rwWxLampPos",
+          12,
+          17.63,
+          1.435,
+          1
+        ],
+        [
+          "rwWxLampAim",
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          "airCounts",
+          0,
+          584,
+          0,
+          0.1
+        ],
+        [
+          "viewportTime",
+          1024,
+          576,
+          0.03,
+          0
+        ],
+        [
+          "drawArraysInstanced",
+          5,
+          0,
+          4,
+          584
+        ]
+      ],
+      "shader": true,
+      "normal": true
+    },
+    {
+      "scene": "OW day rain",
+      "draws": 1,
+      "instances": 922,
+      "calls": [
+        [
+          "eyeTime",
+          12,
+          10,
+          5,
+          1
+        ],
+        [
+          "windOffset",
+          0,
+          0,
+          0,
+          10
+        ],
+        [
+          "rwWxLampPos",
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "airCounts",
+          922,
+          0,
+          0,
+          0.7
+        ],
+        [
+          "viewportTime",
+          1024,
+          576,
+          0.03,
+          0
+        ],
+        [
+          "drawArraysInstanced",
+          5,
+          0,
+          4,
+          922
+        ]
+      ],
+      "shader": true,
+      "normal": true
+    },
+    {
+      "scene": "OW dry night",
+      "draws": 0,
+      "instances": 0,
+      "calls": [],
+      "shader": true,
+      "normal": true
+    }
+  ]
+}

@@ -1,0 +1,1122 @@
+[
+  {
+    "scene": "ow-dry",
+    "comparison": "matched prior 4 warm/2 frames, not interleaved",
+    "hashes": [
+      "8d6d3329aae1148ee86c0ed5b350b0eb5f414df42dd17fd8d2ffb0e66ac52dfa",
+      "1383067a0dc982036ce0f85c5db8bceed5348e4206511caaf6e19d30dbf8fb61"
+    ],
+    "poseMatrixMaxError": 0.0,
+    "frame": {
+      "size": [
+        1024,
+        576
+      ],
+      "meanAbs8bit": 0.0029472068504050927,
+      "maxAbs8bit": 179,
+      "changedPixels": 444,
+      "over5Pixels": 58
+    },
+    "geometry": {
+      "baselineDraws": 95.0,
+      "candidateDraws": 95.0,
+      "baselineTris": 405815.0,
+      "candidateTris": 405815.0
+    },
+    "softwareMs": {
+      "samples": [
+        2,
+        2
+      ],
+      "baselineP50": 184.45583599998372,
+      "candidateP50": 223.08826149992456,
+      "baselineP95": 197.35801909998827,
+      "candidateP95": 223.37578674992074,
+      "relativeP50": 1.2094399740214468,
+      "notPcBenchmark": true
+    },
+    "shaderEvidence": {
+      "baseline": null,
+      "candidate": {
+        "airPrograms": [
+          {
+            "id": {
+              "i": 163
+            },
+            "sharedLamp": true,
+            "normalV88": true,
+            "sourceBytes": 4269
+          }
+        ],
+        "lampUniformCalls": 0,
+        "lastLampUniform": [],
+        "quality": "high",
+        "msaa": 0,
+        "hdr": true,
+        "weather": {
+          "condition": "Blue sky",
+          "phase": "Daylight",
+          "hour": 8.299999999999999,
+          "rain": 0,
+          "snow": 0
+        }
+      }
+    },
+    "glErrors": [
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "ow-heavy",
+    "comparison": "matched prior 4 warm/2 frames, not interleaved",
+    "hashes": [
+      "8d6d3329aae1148ee86c0ed5b350b0eb5f414df42dd17fd8d2ffb0e66ac52dfa",
+      "1383067a0dc982036ce0f85c5db8bceed5348e4206511caaf6e19d30dbf8fb61"
+    ],
+    "poseMatrixMaxError": 0.0,
+    "frame": {
+      "size": [
+        1024,
+        576
+      ],
+      "meanAbs8bit": 0.05057101779513889,
+      "maxAbs8bit": 54,
+      "changedPixels": 6458,
+      "over5Pixels": 2058
+    },
+    "geometry": {
+      "baselineDraws": 113.0,
+      "candidateDraws": 113.0,
+      "baselineTris": 370982.0,
+      "candidateTris": 370982.0
+    },
+    "softwareMs": {
+      "samples": [
+        2,
+        2
+      ],
+      "baselineP50": 183.3461124999758,
+      "candidateP50": 231.01705149997542,
+      "baselineP95": 193.7617292500363,
+      "candidateP95": 240.96590215003744,
+      "relativeP50": 1.2600051800935017,
+      "notPcBenchmark": true
+    },
+    "shaderEvidence": {
+      "baseline": {
+        "airPrograms": [
+          {
+            "id": {
+              "i": 163
+            },
+            "sharedLamp": false,
+            "sourceBytes": 3699
+          }
+        ],
+        "lampUniformCalls": 0,
+        "lastLampUniform": [],
+        "quality": "high",
+        "msaa": 0,
+        "hdr": true,
+        "weather": {
+          "condition": "Rain",
+          "phase": "Night",
+          "hour": 22.933333333333334,
+          "rain": 0.7914700263204214,
+          "snow": 0
+        }
+      },
+      "candidate": {
+        "airPrograms": [
+          {
+            "id": {
+              "i": 163
+            },
+            "sharedLamp": true,
+            "normalV88": true,
+            "sourceBytes": 4269
+          }
+        ],
+        "lampUniformCalls": 6,
+        "lastLampUniform": [
+          [
+            -5371.574700999469,
+            1166.9388052029917,
+            343.79960815260216,
+            1
+          ]
+        ],
+        "quality": "high",
+        "msaa": 0,
+        "hdr": true,
+        "weather": {
+          "condition": "Rain",
+          "phase": "Night",
+          "hour": 22.933333333333334,
+          "rain": 0.7914700263204214,
+          "snow": 0
+        }
+      }
+    },
+    "glErrors": [
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "ow-heavy",
+    "comparison": "fresh paired 5 warm/10 frames",
+    "hashes": [
+      "8d6d3329aae1148ee86c0ed5b350b0eb5f414df42dd17fd8d2ffb0e66ac52dfa",
+      "1383067a0dc982036ce0f85c5db8bceed5348e4206511caaf6e19d30dbf8fb61"
+    ],
+    "poseMatrixMaxError": 0.0,
+    "frame": {
+      "size": [
+        1024,
+        576
+      ],
+      "meanAbs8bit": 0.050443296079282406,
+      "maxAbs8bit": 51,
+      "changedPixels": 6412,
+      "over5Pixels": 2051
+    },
+    "geometry": {
+      "baselineDraws": 113.0,
+      "candidateDraws": 113.0,
+      "baselineTris": 370982.0,
+      "candidateTris": 370982.0
+    },
+    "softwareMs": {
+      "samples": [
+        10,
+        10
+      ],
+      "baselineP50": 255.46158500003457,
+      "candidateP50": 219.7139210001069,
+      "baselineP95": 377.8768060000856,
+      "candidateP95": 350.0432527499356,
+      "relativeP50": 0.8600663814094677,
+      "notPcBenchmark": true
+    },
+    "shaderEvidence": {
+      "baseline": {
+        "airPrograms": [
+          {
+            "id": {
+              "i": 163
+            },
+            "sharedLamp": false,
+            "normalV88": false,
+            "sourceBytes": 3699
+          }
+        ],
+        "lampUniformCalls": 0,
+        "lastLampUniform": [],
+        "quality": "high",
+        "msaa": 0,
+        "hdr": true,
+        "weather": {
+          "condition": "Rain",
+          "phase": "Night",
+          "hour": 22.933333333333334,
+          "rain": 0.7914700263204214,
+          "snow": 0
+        }
+      },
+      "candidate": {
+        "airPrograms": [
+          {
+            "id": {
+              "i": 163
+            },
+            "sharedLamp": true,
+            "normalV88": true,
+            "sourceBytes": 4269
+          }
+        ],
+        "lampUniformCalls": 15,
+        "lastLampUniform": [
+          [
+            -5371.574700486883,
+            1166.9388052672793,
+            343.79941841998243,
+            1
+          ]
+        ],
+        "quality": "high",
+        "msaa": 0,
+        "hdr": true,
+        "weather": {
+          "condition": "Rain",
+          "phase": "Night",
+          "hour": 22.933333333333334,
+          "rain": 0.7914700263204214,
+          "snow": 0
+        }
+      }
+    },
+    "glErrors": [
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "ow-night",
+    "comparison": "fresh paired 5 warm/10 frames",
+    "hashes": [
+      "8d6d3329aae1148ee86c0ed5b350b0eb5f414df42dd17fd8d2ffb0e66ac52dfa",
+      "1383067a0dc982036ce0f85c5db8bceed5348e4206511caaf6e19d30dbf8fb61"
+    ],
+    "poseMatrixMaxError": 0.0,
+    "frame": {
+      "size": [
+        1024,
+        576
+      ],
+      "meanAbs8bit": 0.044138590494791664,
+      "maxAbs8bit": 26,
+      "changedPixels": 8429,
+      "over5Pixels": 1872
+    },
+    "geometry": {
+      "baselineDraws": 96.0,
+      "candidateDraws": 96.0,
+      "baselineTris": 405283.0,
+      "candidateTris": 405283.0
+    },
+    "softwareMs": {
+      "samples": [
+        10,
+        10
+      ],
+      "baselineP50": 345.6127845000765,
+      "candidateP50": 227.46976350003933,
+      "baselineP95": 386.5074617499886,
+      "candidateP95": 413.1171557999548,
+      "relativeP50": 0.6581636261779806,
+      "notPcBenchmark": true
+    },
+    "shaderEvidence": {
+      "baseline": {
+        "airPrograms": [
+          {
+            "id": {
+              "i": 163
+            },
+            "sharedLamp": false,
+            "normalV88": false,
+            "sourceBytes": 3699
+          }
+        ],
+        "lampUniformCalls": 0,
+        "lastLampUniform": [],
+        "quality": "high",
+        "msaa": 0,
+        "hdr": true,
+        "weather": {
+          "condition": "Fog",
+          "phase": "Night",
+          "hour": 0.3333333333333357,
+          "rain": 0.13579777889412467,
+          "snow": 0
+        }
+      },
+      "candidate": {
+        "airPrograms": [
+          {
+            "id": {
+              "i": 163
+            },
+            "sharedLamp": true,
+            "normalV88": true,
+            "sourceBytes": 4269
+          }
+        ],
+        "lampUniformCalls": 15,
+        "lastLampUniform": [
+          [
+            -5371.574700486883,
+            1166.9388052672793,
+            343.79941841998243,
+            1
+          ]
+        ],
+        "quality": "high",
+        "msaa": 0,
+        "hdr": true,
+        "weather": {
+          "condition": "Fog",
+          "phase": "Night",
+          "hour": 0.3333333333333357,
+          "rain": 0.13579777889412467,
+          "snow": 0
+        }
+      }
+    },
+    "glErrors": [
+      0,
+      0
+    ],
+    "beamEdge": {
+      "left": {
+        "baseline": {
+          "rows368_369": [
+            29.8558,
+            8.644136
+          ],
+          "largestStepWithin345_395": 21.211664,
+          "largestStepAfterSkyFade": 21.211664
+        },
+        "candidate": {
+          "rows368_369": [
+            16.522008,
+            16.427704000000002
+          ],
+          "largestStepWithin345_395": 1.9331960000000024,
+          "largestStepAfterSkyFade": 1.9331960000000024
+        }
+      },
+      "right": {
+        "baseline": {
+          "rows368_369": [
+            30.82624,
+            7.53269777777778
+          ],
+          "largestStepWithin345_395": 23.293542222222218,
+          "largestStepAfterSkyFade": 23.293542222222218
+        },
+        "candidate": {
+          "rows368_369": [
+            17.193764444444444,
+            16.335324444444446
+          ],
+          "largestStepWithin345_395": 1.7570088888888868,
+          "largestStepAfterSkyFade": 1.7570088888888868
+        }
+      }
+    }
+  },
+  {
+    "scene": "ow-preview",
+    "comparison": "matched prior 4 warm/2 frames, not interleaved",
+    "hashes": [
+      "8d6d3329aae1148ee86c0ed5b350b0eb5f414df42dd17fd8d2ffb0e66ac52dfa",
+      "1383067a0dc982036ce0f85c5db8bceed5348e4206511caaf6e19d30dbf8fb61"
+    ],
+    "poseMatrixMaxError": 0.0,
+    "frame": {
+      "size": [
+        1024,
+        576
+      ],
+      "meanAbs8bit": 0.043595490632233794,
+      "maxAbs8bit": 51,
+      "changedPixels": 5902,
+      "over5Pixels": 1822
+    },
+    "geometry": {
+      "baselineDraws": 113.0,
+      "candidateDraws": 113.0,
+      "baselineTris": 370982.0,
+      "candidateTris": 370982.0
+    },
+    "softwareMs": {
+      "samples": [
+        2,
+        2
+      ],
+      "baselineP50": 179.09074450000162,
+      "candidateP50": 360.10867999993934,
+      "baselineP95": 186.7303346499682,
+      "candidateP95": 451.949575099934,
+      "relativeP50": 2.0107609748639805,
+      "notPcBenchmark": true
+    },
+    "shaderEvidence": {
+      "baseline": {
+        "airPrograms": [
+          {
+            "id": {
+              "i": 175
+            },
+            "sharedLamp": true,
+            "sourceBytes": 5652
+          }
+        ],
+        "lampUniformCalls": 6,
+        "lastLampUniform": [
+          [
+            -5371.574700999469,
+            1166.9388052029917,
+            343.79960815260216,
+            1
+          ]
+        ],
+        "quality": "high",
+        "msaa": 0,
+        "hdr": true,
+        "weather": {
+          "condition": "Rain",
+          "phase": "Night",
+          "hour": 22.933333333333334,
+          "rain": 0.7914700263204214,
+          "snow": 0
+        }
+      },
+      "candidate": {
+        "airPrograms": [
+          {
+            "id": {
+              "i": 175
+            },
+            "sharedLamp": true,
+            "normalV88": false,
+            "sourceBytes": 5652
+          }
+        ],
+        "lampUniformCalls": 6,
+        "lastLampUniform": [
+          [
+            -5371.574700999469,
+            1166.9388052029917,
+            343.79960815260216,
+            1
+          ]
+        ],
+        "quality": "high",
+        "msaa": 0,
+        "hdr": true,
+        "weather": {
+          "condition": "Rain",
+          "phase": "Night",
+          "hour": 22.933333333333334,
+          "rain": 0.7914700263204214,
+          "snow": 0
+        }
+      }
+    },
+    "glErrors": [
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "ow-snow-night",
+    "comparison": "fresh paired 5 warm/10 frames",
+    "hashes": [
+      "8d6d3329aae1148ee86c0ed5b350b0eb5f414df42dd17fd8d2ffb0e66ac52dfa",
+      "1383067a0dc982036ce0f85c5db8bceed5348e4206511caaf6e19d30dbf8fb61"
+    ],
+    "poseMatrixMaxError": 0.0,
+    "frame": {
+      "size": [
+        1024,
+        576
+      ],
+      "meanAbs8bit": 0.023942170319733797,
+      "maxAbs8bit": 39,
+      "changedPixels": 2547,
+      "over5Pixels": 868
+    },
+    "geometry": {
+      "baselineDraws": 58.0,
+      "candidateDraws": 58.0,
+      "baselineTris": 172542.0,
+      "candidateTris": 172542.0
+    },
+    "softwareMs": {
+      "samples": [
+        10,
+        10
+      ],
+      "baselineP50": 151.81715550011177,
+      "candidateP50": 176.6819195000835,
+      "baselineP95": 177.9103285499673,
+      "candidateP95": 268.53236479998935,
+      "relativeP50": 1.1637809898233367,
+      "notPcBenchmark": true
+    },
+    "shaderEvidence": {
+      "baseline": {
+        "airPrograms": [
+          {
+            "id": {
+              "i": 163
+            },
+            "sharedLamp": false,
+            "normalV88": false,
+            "sourceBytes": 3699
+          }
+        ],
+        "lampUniformCalls": 0,
+        "lastLampUniform": [],
+        "quality": "high",
+        "msaa": 0,
+        "hdr": true,
+        "weather": {
+          "condition": "Snow",
+          "phase": "Night",
+          "hour": 22.96666666666667,
+          "rain": 0,
+          "snow": 0.798795623847809
+        }
+      },
+      "candidate": {
+        "airPrograms": [
+          {
+            "id": {
+              "i": 163
+            },
+            "sharedLamp": true,
+            "normalV88": true,
+            "sourceBytes": 4269
+          }
+        ],
+        "lampUniformCalls": 15,
+        "lastLampUniform": [
+          [
+            7060.971656270729,
+            -5674.284083187571,
+            823.7190841983612,
+            1
+          ]
+        ],
+        "quality": "high",
+        "msaa": 0,
+        "hdr": true,
+        "weather": {
+          "condition": "Snow",
+          "phase": "Night",
+          "hour": 22.96666666666667,
+          "rain": 0,
+          "snow": 0.798795623847809
+        }
+      }
+    },
+    "glErrors": [
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "ow-wet",
+    "comparison": "matched prior 4 warm/2 frames, not interleaved",
+    "hashes": [
+      "8d6d3329aae1148ee86c0ed5b350b0eb5f414df42dd17fd8d2ffb0e66ac52dfa",
+      "1383067a0dc982036ce0f85c5db8bceed5348e4206511caaf6e19d30dbf8fb61"
+    ],
+    "poseMatrixMaxError": 0.0,
+    "frame": {
+      "size": [
+        1024,
+        576
+      ],
+      "meanAbs8bit": 0.008206967954282407,
+      "maxAbs8bit": 53,
+      "changedPixels": 4115,
+      "over5Pixels": 56
+    },
+    "geometry": {
+      "baselineDraws": 97.0,
+      "candidateDraws": 97.0,
+      "baselineTris": 407329.0,
+      "candidateTris": 407329.0
+    },
+    "softwareMs": {
+      "samples": [
+        2,
+        2
+      ],
+      "baselineP50": 161.21124200000736,
+      "candidateP50": 442.3982189999833,
+      "baselineP95": 166.92112100000998,
+      "candidateP95": 478.0183127998839,
+      "relativeP50": 2.744214445044491,
+      "notPcBenchmark": true
+    },
+    "shaderEvidence": {
+      "baseline": null,
+      "candidate": {
+        "airPrograms": [
+          {
+            "id": {
+              "i": 163
+            },
+            "sharedLamp": true,
+            "normalV88": true,
+            "sourceBytes": 4269
+          }
+        ],
+        "lampUniformCalls": 6,
+        "lastLampUniform": [
+          [
+            -5371.574700999469,
+            1166.9388052029917,
+            343.79960815260216,
+            0.3820842204029395
+          ]
+        ],
+        "quality": "high",
+        "msaa": 0,
+        "hdr": true,
+        "weather": {
+          "condition": "Rain",
+          "phase": "Daylight",
+          "hour": 10.199999999999998,
+          "rain": 0.796008792506124,
+          "snow": 0
+        }
+      }
+    },
+    "glErrors": [
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "wrc-dry",
+    "comparison": "matched prior 4 warm/2 frames, not interleaved",
+    "hashes": [
+      "8d6d3329aae1148ee86c0ed5b350b0eb5f414df42dd17fd8d2ffb0e66ac52dfa",
+      "1383067a0dc982036ce0f85c5db8bceed5348e4206511caaf6e19d30dbf8fb61"
+    ],
+    "poseMatrixMaxError": 0.0,
+    "frame": {
+      "size": [
+        1024,
+        576
+      ],
+      "meanAbs8bit": 1.2433087384259259e-05,
+      "maxAbs8bit": 2,
+      "changedPixels": 17,
+      "over5Pixels": 0
+    },
+    "geometry": {
+      "baselineDraws": 150.0,
+      "candidateDraws": 150.0,
+      "baselineTris": 263873.0,
+      "candidateTris": 263873.0
+    },
+    "softwareMs": {
+      "samples": [
+        2,
+        2
+      ],
+      "baselineP50": 175.75553100000718,
+      "candidateP50": 455.8545489999233,
+      "baselineP95": 177.44735280001152,
+      "candidateP95": 524.1358524999669,
+      "relativeP50": 2.593685367431792,
+      "notPcBenchmark": true
+    },
+    "shaderEvidence": {
+      "baseline": null,
+      "candidate": {
+        "airPrograms": [
+          {
+            "id": {
+              "i": 144
+            },
+            "sharedLamp": true,
+            "normalV88": true,
+            "sourceBytes": 4269
+          }
+        ],
+        "lampUniformCalls": 0,
+        "lastLampUniform": [],
+        "quality": "high",
+        "msaa": 0,
+        "hdr": true,
+        "weather": null
+      }
+    },
+    "glErrors": [
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "wrc-dry",
+    "comparison": "fresh paired 5 warm/10 frames",
+    "hashes": [
+      "8d6d3329aae1148ee86c0ed5b350b0eb5f414df42dd17fd8d2ffb0e66ac52dfa",
+      "1383067a0dc982036ce0f85c5db8bceed5348e4206511caaf6e19d30dbf8fb61"
+    ],
+    "poseMatrixMaxError": 0.0,
+    "frame": {
+      "size": [
+        1024,
+        576
+      ],
+      "meanAbs8bit": 1.4693648726851851e-05,
+      "maxAbs8bit": 1,
+      "changedPixels": 19,
+      "over5Pixels": 0
+    },
+    "geometry": {
+      "baselineDraws": 150.0,
+      "candidateDraws": 150.0,
+      "baselineTris": 263873.0,
+      "candidateTris": 263873.0
+    },
+    "softwareMs": {
+      "samples": [
+        10,
+        10
+      ],
+      "baselineP50": 235.1340485000719,
+      "candidateP50": 273.11522549996425,
+      "baselineP95": 318.0922404001193,
+      "candidateP95": 546.8237045999783,
+      "relativeP50": 1.1615298900443196,
+      "notPcBenchmark": true
+    },
+    "shaderEvidence": {
+      "baseline": {
+        "airPrograms": [
+          {
+            "id": {
+              "i": 144
+            },
+            "sharedLamp": false,
+            "normalV88": false,
+            "sourceBytes": 3699
+          }
+        ],
+        "lampUniformCalls": 0,
+        "lastLampUniform": [],
+        "quality": "high",
+        "msaa": 0,
+        "hdr": true,
+        "weather": null
+      },
+      "candidate": {
+        "airPrograms": [
+          {
+            "id": {
+              "i": 144
+            },
+            "sharedLamp": true,
+            "normalV88": true,
+            "sourceBytes": 4269
+          }
+        ],
+        "lampUniformCalls": 0,
+        "lastLampUniform": [],
+        "quality": "high",
+        "msaa": 0,
+        "hdr": true,
+        "weather": null
+      }
+    },
+    "glErrors": [
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "wrc-rain-night",
+    "comparison": "fresh paired 4 warm/2 frames",
+    "hashes": [
+      "8d6d3329aae1148ee86c0ed5b350b0eb5f414df42dd17fd8d2ffb0e66ac52dfa",
+      "1383067a0dc982036ce0f85c5db8bceed5348e4206511caaf6e19d30dbf8fb61"
+    ],
+    "poseMatrixMaxError": 0.0,
+    "frame": {
+      "size": [
+        1024,
+        576
+      ],
+      "meanAbs8bit": 0.000919483326099537,
+      "maxAbs8bit": 25,
+      "changedPixels": 78,
+      "over5Pixels": 37
+    },
+    "geometry": {
+      "baselineDraws": 149.0,
+      "candidateDraws": 149.0,
+      "baselineTris": 256273.0,
+      "candidateTris": 256273.0
+    },
+    "softwareMs": {
+      "samples": [
+        2,
+        2
+      ],
+      "baselineP50": 267.2831950000045,
+      "candidateP50": 285.45517049997216,
+      "baselineP95": 304.28888830002734,
+      "candidateP95": 314.68548345008,
+      "relativeP50": 1.067987721786876,
+      "notPcBenchmark": true
+    },
+    "shaderEvidence": {
+      "baseline": {
+        "airPrograms": [
+          {
+            "id": {
+              "i": 143
+            },
+            "sharedLamp": false,
+            "normalV88": false,
+            "sourceBytes": 3699
+          }
+        ],
+        "lampUniformCalls": 0,
+        "lastLampUniform": [],
+        "quality": "high",
+        "msaa": 0,
+        "hdr": true,
+        "weather": null
+      },
+      "candidate": {
+        "airPrograms": [
+          {
+            "id": {
+              "i": 143
+            },
+            "sharedLamp": true,
+            "normalV88": true,
+            "sourceBytes": 4269
+          }
+        ],
+        "lampUniformCalls": 9,
+        "lastLampUniform": [
+          [
+            511.0932928769123,
+            223.91137166760936,
+            110.47887760070702,
+            1
+          ]
+        ],
+        "quality": "high",
+        "msaa": 0,
+        "hdr": true,
+        "weather": null
+      }
+    },
+    "glErrors": [
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "wrc-snow",
+    "comparison": "matched prior 4 warm/2 frames, not interleaved",
+    "hashes": [
+      "8d6d3329aae1148ee86c0ed5b350b0eb5f414df42dd17fd8d2ffb0e66ac52dfa",
+      "1383067a0dc982036ce0f85c5db8bceed5348e4206511caaf6e19d30dbf8fb61"
+    ],
+    "poseMatrixMaxError": 0.0,
+    "frame": {
+      "size": [
+        1024,
+        576
+      ],
+      "meanAbs8bit": 3.3908420138888887e-06,
+      "maxAbs8bit": 1,
+      "changedPixels": 5,
+      "over5Pixels": 0
+    },
+    "geometry": {
+      "baselineDraws": 214.0,
+      "candidateDraws": 214.0,
+      "baselineTris": 377621.0,
+      "candidateTris": 377621.0
+    },
+    "softwareMs": {
+      "samples": [
+        2,
+        2
+      ],
+      "baselineP50": 256.928586000015,
+      "candidateP50": 287.49993700000687,
+      "baselineP95": 307.12475310002674,
+      "candidateP95": 302.5855650998551,
+      "relativeP50": 1.1189877369269843,
+      "notPcBenchmark": true
+    },
+    "shaderEvidence": {
+      "baseline": null,
+      "candidate": {
+        "airPrograms": [
+          {
+            "id": {
+              "i": 144
+            },
+            "sharedLamp": true,
+            "normalV88": true,
+            "sourceBytes": 4269
+          }
+        ],
+        "lampUniformCalls": 0,
+        "lastLampUniform": [],
+        "quality": "high",
+        "msaa": 0,
+        "hdr": true,
+        "weather": null
+      }
+    },
+    "glErrors": [
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "wrc-wet",
+    "comparison": "matched prior 4 warm/2 frames, not interleaved",
+    "hashes": [
+      "8d6d3329aae1148ee86c0ed5b350b0eb5f414df42dd17fd8d2ffb0e66ac52dfa",
+      "1383067a0dc982036ce0f85c5db8bceed5348e4206511caaf6e19d30dbf8fb61"
+    ],
+    "poseMatrixMaxError": 0.0,
+    "frame": {
+      "size": [
+        1024,
+        576
+      ],
+      "meanAbs8bit": 0.0,
+      "maxAbs8bit": 0,
+      "changedPixels": 0,
+      "over5Pixels": 0
+    },
+    "geometry": {
+      "baselineDraws": 236.0,
+      "candidateDraws": 236.0,
+      "baselineTris": 369324.0,
+      "candidateTris": 369324.0
+    },
+    "softwareMs": {
+      "samples": [
+        2,
+        2
+      ],
+      "baselineP50": 245.9468224999739,
+      "candidateP50": 358.8074195000672,
+      "baselineP95": 246.74912974996062,
+      "candidateP95": 384.30778775003773,
+      "relativeP50": 1.4588821105834995,
+      "notPcBenchmark": true
+    },
+    "shaderEvidence": {
+      "baseline": null,
+      "candidate": {
+        "airPrograms": [
+          {
+            "id": {
+              "i": 144
+            },
+            "sharedLamp": true,
+            "normalV88": true,
+            "sourceBytes": 4269
+          }
+        ],
+        "lampUniformCalls": 9,
+        "lastLampUniform": [
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "quality": "high",
+        "msaa": 0,
+        "hdr": true,
+        "weather": null
+      }
+    },
+    "glErrors": [
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "wrc-wet",
+    "comparison": "fresh paired 5 warm/10 frames",
+    "hashes": [
+      "8d6d3329aae1148ee86c0ed5b350b0eb5f414df42dd17fd8d2ffb0e66ac52dfa",
+      "1383067a0dc982036ce0f85c5db8bceed5348e4206511caaf6e19d30dbf8fb61"
+    ],
+    "poseMatrixMaxError": 0.0,
+    "frame": {
+      "size": [
+        1024,
+        576
+      ],
+      "meanAbs8bit": 0.0,
+      "maxAbs8bit": 0,
+      "changedPixels": 0,
+      "over5Pixels": 0
+    },
+    "geometry": {
+      "baselineDraws": 236.0,
+      "candidateDraws": 236.0,
+      "baselineTris": 369324.0,
+      "candidateTris": 369324.0
+    },
+    "softwareMs": {
+      "samples": [
+        10,
+        10
+      ],
+      "baselineP50": 293.832506499939,
+      "candidateP50": 312.3506470000166,
+      "baselineP95": 337.05385480009227,
+      "candidateP95": 572.5726598500157,
+      "relativeP50": 1.063022776889668,
+      "notPcBenchmark": true
+    },
+    "shaderEvidence": {
+      "baseline": {
+        "airPrograms": [
+          {
+            "id": {
+              "i": 144
+            },
+            "sharedLamp": false,
+            "normalV88": false,
+            "sourceBytes": 3699
+          }
+        ],
+        "lampUniformCalls": 0,
+        "lastLampUniform": [],
+        "quality": "high",
+        "msaa": 0,
+        "hdr": true,
+        "weather": null
+      },
+      "candidate": {
+        "airPrograms": [
+          {
+            "id": {
+              "i": 144
+            },
+            "sharedLamp": true,
+            "normalV88": true,
+            "sourceBytes": 4269
+          }
+        ],
+        "lampUniformCalls": 18,
+        "lastLampUniform": [
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "quality": "high",
+        "msaa": 0,
+        "hdr": true,
+        "weather": null
+      }
+    },
+    "glErrors": [
+      0,
+      0
+    ]
+  }
+]

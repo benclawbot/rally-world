@@ -1,11 +1,13 @@
 /* Finish replay controls. The completed player car T is preserved throughout;
  * only the separate timeline state is sent to the renderer/audio system. */
 let rallyTape=null,rallyReplay=null;
-const replayViewNames={cinematic:"Cinematic",chase:"Chase",driver:"Cockpit",behind:"Behind driver",roof:"Roof camera"};
+const replayViewNames={cinematic:"Cinematic",chase:"Chase",driver:"Cockpit",behind:"Behind driver"};
 function replayAudioBaseline(state){
  // Reset occurrence counters before seeking, so a forward scrub does not
  // fire every skipped landing/impact or a false change of gear.
- ee.count=state.hits||0;ee.landingCount=state.landingCount||0;ee.landingImpact=0;ee.update(state,true);
+ ee.count=state.hits||0;ee.landingCount=state.landingCount||0;ee.landingImpact=0;
+ if(ee.scene){ee.scene.lastHit=-Infinity;ee.scene.lastJump=-Infinity;}
+ ee.update(state,true);
 }
 function replaySync(){
  if(!rallyReplay)return;

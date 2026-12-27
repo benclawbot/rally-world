@@ -1,0 +1,2102 @@
+[
+  {
+    "key": "auto",
+    "gpu": "Intel Iris Xe Graphics",
+    "cap": false,
+    "before": {
+      "legacyIntegrated": true,
+      "requestedMSAA": false,
+      "scale": 0.88,
+      "quality": 2,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": true,
+      "aaConstrained": true,
+      "aaCapable": false,
+      "requestedMSAA": false,
+      "scale": 0.88,
+      "quality": 2,
+      "initial": false
+    }
+  },
+  {
+    "key": "auto",
+    "gpu": "Intel Iris Xe Graphics",
+    "cap": true,
+    "before": {
+      "legacyIntegrated": true,
+      "requestedMSAA": false,
+      "scale": 0.88,
+      "quality": 2,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": true,
+      "aaConstrained": true,
+      "aaCapable": true,
+      "requestedMSAA": false,
+      "scale": 0.88,
+      "quality": 2,
+      "initial": false
+    }
+  },
+  {
+    "key": "auto",
+    "gpu": "Intel(R) UHD Graphics",
+    "cap": false,
+    "before": {
+      "legacyIntegrated": true,
+      "requestedMSAA": false,
+      "scale": 0.88,
+      "quality": 2,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": true,
+      "aaConstrained": true,
+      "aaCapable": false,
+      "requestedMSAA": false,
+      "scale": 0.88,
+      "quality": 2,
+      "initial": false
+    }
+  },
+  {
+    "key": "auto",
+    "gpu": "Intel(R) UHD Graphics",
+    "cap": true,
+    "before": {
+      "legacyIntegrated": true,
+      "requestedMSAA": false,
+      "scale": 0.88,
+      "quality": 2,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": true,
+      "aaConstrained": true,
+      "aaCapable": true,
+      "requestedMSAA": false,
+      "scale": 0.88,
+      "quality": 2,
+      "initial": false
+    }
+  },
+  {
+    "key": "auto",
+    "gpu": "AMD Radeon(TM) 780M Graphics",
+    "cap": false,
+    "before": {
+      "legacyIntegrated": false,
+      "requestedMSAA": false,
+      "scale": 0.88,
+      "quality": 2,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": false,
+      "aaConstrained": true,
+      "aaCapable": false,
+      "requestedMSAA": false,
+      "scale": 0.88,
+      "quality": 2,
+      "initial": false
+    }
+  },
+  {
+    "key": "auto",
+    "gpu": "AMD Radeon(TM) 780M Graphics",
+    "cap": true,
+    "before": {
+      "legacyIntegrated": false,
+      "requestedMSAA": false,
+      "scale": 0.88,
+      "quality": 2,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": false,
+      "aaConstrained": true,
+      "aaCapable": true,
+      "requestedMSAA": false,
+      "scale": 0.88,
+      "quality": 2,
+      "initial": false
+    }
+  },
+  {
+    "key": "auto",
+    "gpu": "AMD Radeon 880M Graphics",
+    "cap": false,
+    "before": {
+      "legacyIntegrated": false,
+      "requestedMSAA": false,
+      "scale": 0.88,
+      "quality": 2,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": false,
+      "aaConstrained": true,
+      "aaCapable": false,
+      "requestedMSAA": false,
+      "scale": 0.88,
+      "quality": 2,
+      "initial": false
+    }
+  },
+  {
+    "key": "auto",
+    "gpu": "AMD Radeon 880M Graphics",
+    "cap": true,
+    "before": {
+      "legacyIntegrated": false,
+      "requestedMSAA": false,
+      "scale": 0.88,
+      "quality": 2,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": false,
+      "aaConstrained": true,
+      "aaCapable": true,
+      "requestedMSAA": false,
+      "scale": 0.88,
+      "quality": 2,
+      "initial": false
+    }
+  },
+  {
+    "key": "auto",
+    "gpu": "AMD Radeon(TM) Graphics",
+    "cap": false,
+    "before": {
+      "legacyIntegrated": false,
+      "requestedMSAA": false,
+      "scale": 0.88,
+      "quality": 2,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": false,
+      "aaConstrained": true,
+      "aaCapable": false,
+      "requestedMSAA": false,
+      "scale": 0.88,
+      "quality": 2,
+      "initial": false
+    }
+  },
+  {
+    "key": "auto",
+    "gpu": "AMD Radeon(TM) Graphics",
+    "cap": true,
+    "before": {
+      "legacyIntegrated": false,
+      "requestedMSAA": false,
+      "scale": 0.88,
+      "quality": 2,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": false,
+      "aaConstrained": true,
+      "aaCapable": true,
+      "requestedMSAA": false,
+      "scale": 0.88,
+      "quality": 2,
+      "initial": false
+    }
+  },
+  {
+    "key": "auto",
+    "gpu": "AMD Radeon(TM) Vega 8 Graphics",
+    "cap": false,
+    "before": {
+      "legacyIntegrated": true,
+      "requestedMSAA": false,
+      "scale": 0.88,
+      "quality": 2,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": true,
+      "aaConstrained": true,
+      "aaCapable": false,
+      "requestedMSAA": false,
+      "scale": 0.88,
+      "quality": 2,
+      "initial": false
+    }
+  },
+  {
+    "key": "auto",
+    "gpu": "AMD Radeon(TM) Vega 8 Graphics",
+    "cap": true,
+    "before": {
+      "legacyIntegrated": true,
+      "requestedMSAA": false,
+      "scale": 0.88,
+      "quality": 2,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": true,
+      "aaConstrained": true,
+      "aaCapable": true,
+      "requestedMSAA": false,
+      "scale": 0.88,
+      "quality": 2,
+      "initial": false
+    }
+  },
+  {
+    "key": "auto",
+    "gpu": "",
+    "cap": false,
+    "before": {
+      "legacyIntegrated": false,
+      "requestedMSAA": false,
+      "scale": 0.88,
+      "quality": 2,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": false,
+      "aaConstrained": true,
+      "aaCapable": false,
+      "requestedMSAA": false,
+      "scale": 0.88,
+      "quality": 2,
+      "initial": false
+    }
+  },
+  {
+    "key": "auto",
+    "gpu": "",
+    "cap": true,
+    "before": {
+      "legacyIntegrated": false,
+      "requestedMSAA": false,
+      "scale": 0.88,
+      "quality": 2,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": false,
+      "aaConstrained": true,
+      "aaCapable": true,
+      "requestedMSAA": false,
+      "scale": 0.88,
+      "quality": 2,
+      "initial": false
+    }
+  },
+  {
+    "key": "auto",
+    "gpu": "ANGLE (NVIDIA GeForce RTX 4070)",
+    "cap": false,
+    "before": {
+      "legacyIntegrated": false,
+      "requestedMSAA": false,
+      "scale": 0.88,
+      "quality": 2,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": false,
+      "aaConstrained": false,
+      "aaCapable": false,
+      "requestedMSAA": false,
+      "scale": 0.88,
+      "quality": 2,
+      "initial": false
+    }
+  },
+  {
+    "key": "auto",
+    "gpu": "ANGLE (NVIDIA GeForce RTX 4070)",
+    "cap": true,
+    "before": {
+      "legacyIntegrated": false,
+      "requestedMSAA": false,
+      "scale": 0.88,
+      "quality": 2,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": false,
+      "aaConstrained": false,
+      "aaCapable": true,
+      "requestedMSAA": false,
+      "scale": 0.88,
+      "quality": 2,
+      "initial": false
+    }
+  },
+  {
+    "key": "auto",
+    "gpu": "AMD Radeon RX 7900 XTX",
+    "cap": false,
+    "before": {
+      "legacyIntegrated": false,
+      "requestedMSAA": false,
+      "scale": 0.88,
+      "quality": 2,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": false,
+      "aaConstrained": false,
+      "aaCapable": false,
+      "requestedMSAA": false,
+      "scale": 0.88,
+      "quality": 2,
+      "initial": false
+    }
+  },
+  {
+    "key": "auto",
+    "gpu": "AMD Radeon RX 7900 XTX",
+    "cap": true,
+    "before": {
+      "legacyIntegrated": false,
+      "requestedMSAA": false,
+      "scale": 0.88,
+      "quality": 2,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": false,
+      "aaConstrained": false,
+      "aaCapable": true,
+      "requestedMSAA": false,
+      "scale": 0.88,
+      "quality": 2,
+      "initial": false
+    }
+  },
+  {
+    "key": "auto",
+    "gpu": "Intel Arc A770 Graphics",
+    "cap": false,
+    "before": {
+      "legacyIntegrated": false,
+      "requestedMSAA": false,
+      "scale": 0.88,
+      "quality": 2,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": false,
+      "aaConstrained": false,
+      "aaCapable": false,
+      "requestedMSAA": false,
+      "scale": 0.88,
+      "quality": 2,
+      "initial": false
+    }
+  },
+  {
+    "key": "auto",
+    "gpu": "Intel Arc A770 Graphics",
+    "cap": true,
+    "before": {
+      "legacyIntegrated": false,
+      "requestedMSAA": false,
+      "scale": 0.88,
+      "quality": 2,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": false,
+      "aaConstrained": false,
+      "aaCapable": true,
+      "requestedMSAA": false,
+      "scale": 0.88,
+      "quality": 2,
+      "initial": false
+    }
+  },
+  {
+    "key": "low",
+    "gpu": "Intel Iris Xe Graphics",
+    "cap": false,
+    "before": {
+      "legacyIntegrated": true,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 0,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": true,
+      "aaConstrained": true,
+      "aaCapable": false,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 0,
+      "initial": false
+    }
+  },
+  {
+    "key": "low",
+    "gpu": "Intel Iris Xe Graphics",
+    "cap": true,
+    "before": {
+      "legacyIntegrated": true,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 0,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": true,
+      "aaConstrained": true,
+      "aaCapable": true,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 0,
+      "initial": false
+    }
+  },
+  {
+    "key": "low",
+    "gpu": "Intel(R) UHD Graphics",
+    "cap": false,
+    "before": {
+      "legacyIntegrated": true,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 0,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": true,
+      "aaConstrained": true,
+      "aaCapable": false,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 0,
+      "initial": false
+    }
+  },
+  {
+    "key": "low",
+    "gpu": "Intel(R) UHD Graphics",
+    "cap": true,
+    "before": {
+      "legacyIntegrated": true,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 0,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": true,
+      "aaConstrained": true,
+      "aaCapable": true,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 0,
+      "initial": false
+    }
+  },
+  {
+    "key": "low",
+    "gpu": "AMD Radeon(TM) 780M Graphics",
+    "cap": false,
+    "before": {
+      "legacyIntegrated": false,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 0,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": false,
+      "aaConstrained": true,
+      "aaCapable": false,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 0,
+      "initial": false
+    }
+  },
+  {
+    "key": "low",
+    "gpu": "AMD Radeon(TM) 780M Graphics",
+    "cap": true,
+    "before": {
+      "legacyIntegrated": false,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 0,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": false,
+      "aaConstrained": true,
+      "aaCapable": true,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 0,
+      "initial": false
+    }
+  },
+  {
+    "key": "low",
+    "gpu": "AMD Radeon 880M Graphics",
+    "cap": false,
+    "before": {
+      "legacyIntegrated": false,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 0,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": false,
+      "aaConstrained": true,
+      "aaCapable": false,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 0,
+      "initial": false
+    }
+  },
+  {
+    "key": "low",
+    "gpu": "AMD Radeon 880M Graphics",
+    "cap": true,
+    "before": {
+      "legacyIntegrated": false,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 0,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": false,
+      "aaConstrained": true,
+      "aaCapable": true,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 0,
+      "initial": false
+    }
+  },
+  {
+    "key": "low",
+    "gpu": "AMD Radeon(TM) Graphics",
+    "cap": false,
+    "before": {
+      "legacyIntegrated": false,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 0,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": false,
+      "aaConstrained": true,
+      "aaCapable": false,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 0,
+      "initial": false
+    }
+  },
+  {
+    "key": "low",
+    "gpu": "AMD Radeon(TM) Graphics",
+    "cap": true,
+    "before": {
+      "legacyIntegrated": false,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 0,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": false,
+      "aaConstrained": true,
+      "aaCapable": true,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 0,
+      "initial": false
+    }
+  },
+  {
+    "key": "low",
+    "gpu": "AMD Radeon(TM) Vega 8 Graphics",
+    "cap": false,
+    "before": {
+      "legacyIntegrated": true,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 0,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": true,
+      "aaConstrained": true,
+      "aaCapable": false,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 0,
+      "initial": false
+    }
+  },
+  {
+    "key": "low",
+    "gpu": "AMD Radeon(TM) Vega 8 Graphics",
+    "cap": true,
+    "before": {
+      "legacyIntegrated": true,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 0,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": true,
+      "aaConstrained": true,
+      "aaCapable": true,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 0,
+      "initial": false
+    }
+  },
+  {
+    "key": "low",
+    "gpu": "",
+    "cap": false,
+    "before": {
+      "legacyIntegrated": false,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 0,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": false,
+      "aaConstrained": true,
+      "aaCapable": false,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 0,
+      "initial": false
+    }
+  },
+  {
+    "key": "low",
+    "gpu": "",
+    "cap": true,
+    "before": {
+      "legacyIntegrated": false,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 0,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": false,
+      "aaConstrained": true,
+      "aaCapable": true,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 0,
+      "initial": false
+    }
+  },
+  {
+    "key": "low",
+    "gpu": "ANGLE (NVIDIA GeForce RTX 4070)",
+    "cap": false,
+    "before": {
+      "legacyIntegrated": false,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 0,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": false,
+      "aaConstrained": false,
+      "aaCapable": false,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 0,
+      "initial": false
+    }
+  },
+  {
+    "key": "low",
+    "gpu": "ANGLE (NVIDIA GeForce RTX 4070)",
+    "cap": true,
+    "before": {
+      "legacyIntegrated": false,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 0,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": false,
+      "aaConstrained": false,
+      "aaCapable": true,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 0,
+      "initial": false
+    }
+  },
+  {
+    "key": "low",
+    "gpu": "AMD Radeon RX 7900 XTX",
+    "cap": false,
+    "before": {
+      "legacyIntegrated": false,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 0,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": false,
+      "aaConstrained": false,
+      "aaCapable": false,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 0,
+      "initial": false
+    }
+  },
+  {
+    "key": "low",
+    "gpu": "AMD Radeon RX 7900 XTX",
+    "cap": true,
+    "before": {
+      "legacyIntegrated": false,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 0,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": false,
+      "aaConstrained": false,
+      "aaCapable": true,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 0,
+      "initial": false
+    }
+  },
+  {
+    "key": "low",
+    "gpu": "Intel Arc A770 Graphics",
+    "cap": false,
+    "before": {
+      "legacyIntegrated": false,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 0,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": false,
+      "aaConstrained": false,
+      "aaCapable": false,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 0,
+      "initial": false
+    }
+  },
+  {
+    "key": "low",
+    "gpu": "Intel Arc A770 Graphics",
+    "cap": true,
+    "before": {
+      "legacyIntegrated": false,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 0,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": false,
+      "aaConstrained": false,
+      "aaCapable": true,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 0,
+      "initial": false
+    }
+  },
+  {
+    "key": "medium",
+    "gpu": "Intel Iris Xe Graphics",
+    "cap": false,
+    "before": {
+      "legacyIntegrated": true,
+      "requestedMSAA": false,
+      "scale": 0.9,
+      "quality": 1,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": true,
+      "aaConstrained": true,
+      "aaCapable": false,
+      "requestedMSAA": false,
+      "scale": 0.9,
+      "quality": 1,
+      "initial": false
+    }
+  },
+  {
+    "key": "medium",
+    "gpu": "Intel Iris Xe Graphics",
+    "cap": true,
+    "before": {
+      "legacyIntegrated": true,
+      "requestedMSAA": false,
+      "scale": 0.9,
+      "quality": 1,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": true,
+      "aaConstrained": true,
+      "aaCapable": true,
+      "requestedMSAA": false,
+      "scale": 0.9,
+      "quality": 1,
+      "initial": false
+    }
+  },
+  {
+    "key": "medium",
+    "gpu": "Intel(R) UHD Graphics",
+    "cap": false,
+    "before": {
+      "legacyIntegrated": true,
+      "requestedMSAA": false,
+      "scale": 0.9,
+      "quality": 1,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": true,
+      "aaConstrained": true,
+      "aaCapable": false,
+      "requestedMSAA": false,
+      "scale": 0.9,
+      "quality": 1,
+      "initial": false
+    }
+  },
+  {
+    "key": "medium",
+    "gpu": "Intel(R) UHD Graphics",
+    "cap": true,
+    "before": {
+      "legacyIntegrated": true,
+      "requestedMSAA": false,
+      "scale": 0.9,
+      "quality": 1,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": true,
+      "aaConstrained": true,
+      "aaCapable": true,
+      "requestedMSAA": false,
+      "scale": 0.9,
+      "quality": 1,
+      "initial": false
+    }
+  },
+  {
+    "key": "medium",
+    "gpu": "AMD Radeon(TM) 780M Graphics",
+    "cap": false,
+    "before": {
+      "legacyIntegrated": false,
+      "requestedMSAA": false,
+      "scale": 0.9,
+      "quality": 1,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": false,
+      "aaConstrained": true,
+      "aaCapable": false,
+      "requestedMSAA": false,
+      "scale": 0.9,
+      "quality": 1,
+      "initial": false
+    }
+  },
+  {
+    "key": "medium",
+    "gpu": "AMD Radeon(TM) 780M Graphics",
+    "cap": true,
+    "before": {
+      "legacyIntegrated": false,
+      "requestedMSAA": false,
+      "scale": 0.9,
+      "quality": 1,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": false,
+      "aaConstrained": true,
+      "aaCapable": true,
+      "requestedMSAA": false,
+      "scale": 0.9,
+      "quality": 1,
+      "initial": false
+    }
+  },
+  {
+    "key": "medium",
+    "gpu": "AMD Radeon 880M Graphics",
+    "cap": false,
+    "before": {
+      "legacyIntegrated": false,
+      "requestedMSAA": false,
+      "scale": 0.9,
+      "quality": 1,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": false,
+      "aaConstrained": true,
+      "aaCapable": false,
+      "requestedMSAA": false,
+      "scale": 0.9,
+      "quality": 1,
+      "initial": false
+    }
+  },
+  {
+    "key": "medium",
+    "gpu": "AMD Radeon 880M Graphics",
+    "cap": true,
+    "before": {
+      "legacyIntegrated": false,
+      "requestedMSAA": false,
+      "scale": 0.9,
+      "quality": 1,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": false,
+      "aaConstrained": true,
+      "aaCapable": true,
+      "requestedMSAA": false,
+      "scale": 0.9,
+      "quality": 1,
+      "initial": false
+    }
+  },
+  {
+    "key": "medium",
+    "gpu": "AMD Radeon(TM) Graphics",
+    "cap": false,
+    "before": {
+      "legacyIntegrated": false,
+      "requestedMSAA": false,
+      "scale": 0.9,
+      "quality": 1,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": false,
+      "aaConstrained": true,
+      "aaCapable": false,
+      "requestedMSAA": false,
+      "scale": 0.9,
+      "quality": 1,
+      "initial": false
+    }
+  },
+  {
+    "key": "medium",
+    "gpu": "AMD Radeon(TM) Graphics",
+    "cap": true,
+    "before": {
+      "legacyIntegrated": false,
+      "requestedMSAA": false,
+      "scale": 0.9,
+      "quality": 1,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": false,
+      "aaConstrained": true,
+      "aaCapable": true,
+      "requestedMSAA": false,
+      "scale": 0.9,
+      "quality": 1,
+      "initial": false
+    }
+  },
+  {
+    "key": "medium",
+    "gpu": "AMD Radeon(TM) Vega 8 Graphics",
+    "cap": false,
+    "before": {
+      "legacyIntegrated": true,
+      "requestedMSAA": false,
+      "scale": 0.9,
+      "quality": 1,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": true,
+      "aaConstrained": true,
+      "aaCapable": false,
+      "requestedMSAA": false,
+      "scale": 0.9,
+      "quality": 1,
+      "initial": false
+    }
+  },
+  {
+    "key": "medium",
+    "gpu": "AMD Radeon(TM) Vega 8 Graphics",
+    "cap": true,
+    "before": {
+      "legacyIntegrated": true,
+      "requestedMSAA": false,
+      "scale": 0.9,
+      "quality": 1,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": true,
+      "aaConstrained": true,
+      "aaCapable": true,
+      "requestedMSAA": false,
+      "scale": 0.9,
+      "quality": 1,
+      "initial": false
+    }
+  },
+  {
+    "key": "medium",
+    "gpu": "",
+    "cap": false,
+    "before": {
+      "legacyIntegrated": false,
+      "requestedMSAA": false,
+      "scale": 0.9,
+      "quality": 1,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": false,
+      "aaConstrained": true,
+      "aaCapable": false,
+      "requestedMSAA": false,
+      "scale": 0.9,
+      "quality": 1,
+      "initial": false
+    }
+  },
+  {
+    "key": "medium",
+    "gpu": "",
+    "cap": true,
+    "before": {
+      "legacyIntegrated": false,
+      "requestedMSAA": false,
+      "scale": 0.9,
+      "quality": 1,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": false,
+      "aaConstrained": true,
+      "aaCapable": true,
+      "requestedMSAA": false,
+      "scale": 0.9,
+      "quality": 1,
+      "initial": false
+    }
+  },
+  {
+    "key": "medium",
+    "gpu": "ANGLE (NVIDIA GeForce RTX 4070)",
+    "cap": false,
+    "before": {
+      "legacyIntegrated": false,
+      "requestedMSAA": false,
+      "scale": 0.9,
+      "quality": 1,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": false,
+      "aaConstrained": false,
+      "aaCapable": false,
+      "requestedMSAA": false,
+      "scale": 0.9,
+      "quality": 1,
+      "initial": false
+    }
+  },
+  {
+    "key": "medium",
+    "gpu": "ANGLE (NVIDIA GeForce RTX 4070)",
+    "cap": true,
+    "before": {
+      "legacyIntegrated": false,
+      "requestedMSAA": false,
+      "scale": 0.9,
+      "quality": 1,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": false,
+      "aaConstrained": false,
+      "aaCapable": true,
+      "requestedMSAA": false,
+      "scale": 0.9,
+      "quality": 1,
+      "initial": false
+    }
+  },
+  {
+    "key": "medium",
+    "gpu": "AMD Radeon RX 7900 XTX",
+    "cap": false,
+    "before": {
+      "legacyIntegrated": false,
+      "requestedMSAA": false,
+      "scale": 0.9,
+      "quality": 1,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": false,
+      "aaConstrained": false,
+      "aaCapable": false,
+      "requestedMSAA": false,
+      "scale": 0.9,
+      "quality": 1,
+      "initial": false
+    }
+  },
+  {
+    "key": "medium",
+    "gpu": "AMD Radeon RX 7900 XTX",
+    "cap": true,
+    "before": {
+      "legacyIntegrated": false,
+      "requestedMSAA": false,
+      "scale": 0.9,
+      "quality": 1,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": false,
+      "aaConstrained": false,
+      "aaCapable": true,
+      "requestedMSAA": false,
+      "scale": 0.9,
+      "quality": 1,
+      "initial": false
+    }
+  },
+  {
+    "key": "medium",
+    "gpu": "Intel Arc A770 Graphics",
+    "cap": false,
+    "before": {
+      "legacyIntegrated": false,
+      "requestedMSAA": false,
+      "scale": 0.9,
+      "quality": 1,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": false,
+      "aaConstrained": false,
+      "aaCapable": false,
+      "requestedMSAA": false,
+      "scale": 0.9,
+      "quality": 1,
+      "initial": false
+    }
+  },
+  {
+    "key": "medium",
+    "gpu": "Intel Arc A770 Graphics",
+    "cap": true,
+    "before": {
+      "legacyIntegrated": false,
+      "requestedMSAA": false,
+      "scale": 0.9,
+      "quality": 1,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": false,
+      "aaConstrained": false,
+      "aaCapable": true,
+      "requestedMSAA": false,
+      "scale": 0.9,
+      "quality": 1,
+      "initial": false
+    }
+  },
+  {
+    "key": "high",
+    "gpu": "Intel Iris Xe Graphics",
+    "cap": false,
+    "before": {
+      "legacyIntegrated": true,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 2,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": true,
+      "aaConstrained": true,
+      "aaCapable": false,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 2,
+      "initial": false
+    }
+  },
+  {
+    "key": "high",
+    "gpu": "Intel Iris Xe Graphics",
+    "cap": true,
+    "before": {
+      "legacyIntegrated": true,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 2,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": true,
+      "aaConstrained": true,
+      "aaCapable": true,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 2,
+      "initial": false
+    }
+  },
+  {
+    "key": "high",
+    "gpu": "Intel(R) UHD Graphics",
+    "cap": false,
+    "before": {
+      "legacyIntegrated": true,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 2,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": true,
+      "aaConstrained": true,
+      "aaCapable": false,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 2,
+      "initial": false
+    }
+  },
+  {
+    "key": "high",
+    "gpu": "Intel(R) UHD Graphics",
+    "cap": true,
+    "before": {
+      "legacyIntegrated": true,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 2,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": true,
+      "aaConstrained": true,
+      "aaCapable": true,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 2,
+      "initial": false
+    }
+  },
+  {
+    "key": "high",
+    "gpu": "AMD Radeon(TM) 780M Graphics",
+    "cap": false,
+    "before": {
+      "legacyIntegrated": false,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 2,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": false,
+      "aaConstrained": true,
+      "aaCapable": false,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 2,
+      "initial": false
+    }
+  },
+  {
+    "key": "high",
+    "gpu": "AMD Radeon(TM) 780M Graphics",
+    "cap": true,
+    "before": {
+      "legacyIntegrated": false,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 2,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": false,
+      "aaConstrained": true,
+      "aaCapable": true,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 2,
+      "initial": false
+    }
+  },
+  {
+    "key": "high",
+    "gpu": "AMD Radeon 880M Graphics",
+    "cap": false,
+    "before": {
+      "legacyIntegrated": false,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 2,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": false,
+      "aaConstrained": true,
+      "aaCapable": false,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 2,
+      "initial": false
+    }
+  },
+  {
+    "key": "high",
+    "gpu": "AMD Radeon 880M Graphics",
+    "cap": true,
+    "before": {
+      "legacyIntegrated": false,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 2,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": false,
+      "aaConstrained": true,
+      "aaCapable": true,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 2,
+      "initial": false
+    }
+  },
+  {
+    "key": "high",
+    "gpu": "AMD Radeon(TM) Graphics",
+    "cap": false,
+    "before": {
+      "legacyIntegrated": false,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 2,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": false,
+      "aaConstrained": true,
+      "aaCapable": false,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 2,
+      "initial": false
+    }
+  },
+  {
+    "key": "high",
+    "gpu": "AMD Radeon(TM) Graphics",
+    "cap": true,
+    "before": {
+      "legacyIntegrated": false,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 2,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": false,
+      "aaConstrained": true,
+      "aaCapable": true,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 2,
+      "initial": false
+    }
+  },
+  {
+    "key": "high",
+    "gpu": "AMD Radeon(TM) Vega 8 Graphics",
+    "cap": false,
+    "before": {
+      "legacyIntegrated": true,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 2,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": true,
+      "aaConstrained": true,
+      "aaCapable": false,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 2,
+      "initial": false
+    }
+  },
+  {
+    "key": "high",
+    "gpu": "AMD Radeon(TM) Vega 8 Graphics",
+    "cap": true,
+    "before": {
+      "legacyIntegrated": true,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 2,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": true,
+      "aaConstrained": true,
+      "aaCapable": true,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 2,
+      "initial": false
+    }
+  },
+  {
+    "key": "high",
+    "gpu": "",
+    "cap": false,
+    "before": {
+      "legacyIntegrated": false,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 2,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": false,
+      "aaConstrained": true,
+      "aaCapable": false,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 2,
+      "initial": false
+    }
+  },
+  {
+    "key": "high",
+    "gpu": "",
+    "cap": true,
+    "before": {
+      "legacyIntegrated": false,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 2,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": false,
+      "aaConstrained": true,
+      "aaCapable": true,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 2,
+      "initial": false
+    }
+  },
+  {
+    "key": "high",
+    "gpu": "ANGLE (NVIDIA GeForce RTX 4070)",
+    "cap": false,
+    "before": {
+      "legacyIntegrated": false,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 2,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": false,
+      "aaConstrained": false,
+      "aaCapable": false,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 2,
+      "initial": false
+    }
+  },
+  {
+    "key": "high",
+    "gpu": "ANGLE (NVIDIA GeForce RTX 4070)",
+    "cap": true,
+    "before": {
+      "legacyIntegrated": false,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 2,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": false,
+      "aaConstrained": false,
+      "aaCapable": true,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 2,
+      "initial": false
+    }
+  },
+  {
+    "key": "high",
+    "gpu": "AMD Radeon RX 7900 XTX",
+    "cap": false,
+    "before": {
+      "legacyIntegrated": false,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 2,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": false,
+      "aaConstrained": false,
+      "aaCapable": false,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 2,
+      "initial": false
+    }
+  },
+  {
+    "key": "high",
+    "gpu": "AMD Radeon RX 7900 XTX",
+    "cap": true,
+    "before": {
+      "legacyIntegrated": false,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 2,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": false,
+      "aaConstrained": false,
+      "aaCapable": true,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 2,
+      "initial": false
+    }
+  },
+  {
+    "key": "high",
+    "gpu": "Intel Arc A770 Graphics",
+    "cap": false,
+    "before": {
+      "legacyIntegrated": false,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 2,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": false,
+      "aaConstrained": false,
+      "aaCapable": false,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 2,
+      "initial": false
+    }
+  },
+  {
+    "key": "high",
+    "gpu": "Intel Arc A770 Graphics",
+    "cap": true,
+    "before": {
+      "legacyIntegrated": false,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 2,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": false,
+      "aaConstrained": false,
+      "aaCapable": true,
+      "requestedMSAA": false,
+      "scale": 1,
+      "quality": 2,
+      "initial": false
+    }
+  },
+  {
+    "key": "ultra",
+    "gpu": "Intel Iris Xe Graphics",
+    "cap": false,
+    "before": {
+      "legacyIntegrated": true,
+      "requestedMSAA": false,
+      "scale": 1.08,
+      "quality": 3,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": true,
+      "aaConstrained": true,
+      "aaCapable": false,
+      "requestedMSAA": false,
+      "scale": 1.08,
+      "quality": 3,
+      "initial": false
+    }
+  },
+  {
+    "key": "ultra",
+    "gpu": "Intel Iris Xe Graphics",
+    "cap": true,
+    "before": {
+      "legacyIntegrated": true,
+      "requestedMSAA": false,
+      "scale": 1.08,
+      "quality": 3,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": true,
+      "aaConstrained": true,
+      "aaCapable": true,
+      "requestedMSAA": false,
+      "scale": 1.08,
+      "quality": 3,
+      "initial": false
+    }
+  },
+  {
+    "key": "ultra",
+    "gpu": "Intel(R) UHD Graphics",
+    "cap": false,
+    "before": {
+      "legacyIntegrated": true,
+      "requestedMSAA": false,
+      "scale": 1.08,
+      "quality": 3,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": true,
+      "aaConstrained": true,
+      "aaCapable": false,
+      "requestedMSAA": false,
+      "scale": 1.08,
+      "quality": 3,
+      "initial": false
+    }
+  },
+  {
+    "key": "ultra",
+    "gpu": "Intel(R) UHD Graphics",
+    "cap": true,
+    "before": {
+      "legacyIntegrated": true,
+      "requestedMSAA": false,
+      "scale": 1.08,
+      "quality": 3,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": true,
+      "aaConstrained": true,
+      "aaCapable": true,
+      "requestedMSAA": false,
+      "scale": 1.08,
+      "quality": 3,
+      "initial": false
+    }
+  },
+  {
+    "key": "ultra",
+    "gpu": "AMD Radeon(TM) 780M Graphics",
+    "cap": false,
+    "before": {
+      "legacyIntegrated": false,
+      "requestedMSAA": true,
+      "scale": 1.08,
+      "quality": 3,
+      "initial": true
+    },
+    "after": {
+      "legacyIntegrated": false,
+      "aaConstrained": true,
+      "aaCapable": false,
+      "requestedMSAA": false,
+      "scale": 1.08,
+      "quality": 3,
+      "initial": false
+    }
+  },
+  {
+    "key": "ultra",
+    "gpu": "AMD Radeon(TM) 780M Graphics",
+    "cap": true,
+    "before": {
+      "legacyIntegrated": false,
+      "requestedMSAA": true,
+      "scale": 1.08,
+      "quality": 3,
+      "initial": true
+    },
+    "after": {
+      "legacyIntegrated": false,
+      "aaConstrained": true,
+      "aaCapable": true,
+      "requestedMSAA": false,
+      "scale": 1.08,
+      "quality": 3,
+      "initial": false
+    }
+  },
+  {
+    "key": "ultra",
+    "gpu": "AMD Radeon 880M Graphics",
+    "cap": false,
+    "before": {
+      "legacyIntegrated": false,
+      "requestedMSAA": true,
+      "scale": 1.08,
+      "quality": 3,
+      "initial": true
+    },
+    "after": {
+      "legacyIntegrated": false,
+      "aaConstrained": true,
+      "aaCapable": false,
+      "requestedMSAA": false,
+      "scale": 1.08,
+      "quality": 3,
+      "initial": false
+    }
+  },
+  {
+    "key": "ultra",
+    "gpu": "AMD Radeon 880M Graphics",
+    "cap": true,
+    "before": {
+      "legacyIntegrated": false,
+      "requestedMSAA": true,
+      "scale": 1.08,
+      "quality": 3,
+      "initial": true
+    },
+    "after": {
+      "legacyIntegrated": false,
+      "aaConstrained": true,
+      "aaCapable": true,
+      "requestedMSAA": false,
+      "scale": 1.08,
+      "quality": 3,
+      "initial": false
+    }
+  },
+  {
+    "key": "ultra",
+    "gpu": "AMD Radeon(TM) Graphics",
+    "cap": false,
+    "before": {
+      "legacyIntegrated": false,
+      "requestedMSAA": true,
+      "scale": 1.08,
+      "quality": 3,
+      "initial": true
+    },
+    "after": {
+      "legacyIntegrated": false,
+      "aaConstrained": true,
+      "aaCapable": false,
+      "requestedMSAA": false,
+      "scale": 1.08,
+      "quality": 3,
+      "initial": false
+    }
+  },
+  {
+    "key": "ultra",
+    "gpu": "AMD Radeon(TM) Graphics",
+    "cap": true,
+    "before": {
+      "legacyIntegrated": false,
+      "requestedMSAA": true,
+      "scale": 1.08,
+      "quality": 3,
+      "initial": true
+    },
+    "after": {
+      "legacyIntegrated": false,
+      "aaConstrained": true,
+      "aaCapable": true,
+      "requestedMSAA": false,
+      "scale": 1.08,
+      "quality": 3,
+      "initial": false
+    }
+  },
+  {
+    "key": "ultra",
+    "gpu": "AMD Radeon(TM) Vega 8 Graphics",
+    "cap": false,
+    "before": {
+      "legacyIntegrated": true,
+      "requestedMSAA": false,
+      "scale": 1.08,
+      "quality": 3,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": true,
+      "aaConstrained": true,
+      "aaCapable": false,
+      "requestedMSAA": false,
+      "scale": 1.08,
+      "quality": 3,
+      "initial": false
+    }
+  },
+  {
+    "key": "ultra",
+    "gpu": "AMD Radeon(TM) Vega 8 Graphics",
+    "cap": true,
+    "before": {
+      "legacyIntegrated": true,
+      "requestedMSAA": false,
+      "scale": 1.08,
+      "quality": 3,
+      "initial": false
+    },
+    "after": {
+      "legacyIntegrated": true,
+      "aaConstrained": true,
+      "aaCapable": true,
+      "requestedMSAA": false,
+      "scale": 1.08,
+      "quality": 3,
+      "initial": false
+    }
+  },
+  {
+    "key": "ultra",
+    "gpu": "",
+    "cap": false,
+    "before": {
+      "legacyIntegrated": false,
+      "requestedMSAA": true,
+      "scale": 1.08,
+      "quality": 3,
+      "initial": true
+    },
+    "after": {
+      "legacyIntegrated": false,
+      "aaConstrained": true,
+      "aaCapable": false,
+      "requestedMSAA": false,
+      "scale": 1.08,
+      "quality": 3,
+      "initial": false
+    }
+  },
+  {
+    "key": "ultra",
+    "gpu": "",
+    "cap": true,
+    "before": {
+      "legacyIntegrated": false,
+      "requestedMSAA": true,
+      "scale": 1.08,
+      "quality": 3,
+      "initial": true
+    },
+    "after": {
+      "legacyIntegrated": false,
+      "aaConstrained": true,
+      "aaCapable": true,
+      "requestedMSAA": false,
+      "scale": 1.08,
+      "quality": 3,
+      "initial": false
+    }
+  },
+  {
+    "key": "ultra",
+    "gpu": "ANGLE (NVIDIA GeForce RTX 4070)",
+    "cap": false,
+    "before": {
+      "legacyIntegrated": false,
+      "requestedMSAA": true,
+      "scale": 1.08,
+      "quality": 3,
+      "initial": true
+    },
+    "after": {
+      "legacyIntegrated": false,
+      "aaConstrained": false,
+      "aaCapable": false,
+      "requestedMSAA": false,
+      "scale": 1.08,
+      "quality": 3,
+      "initial": false
+    }
+  },
+  {
+    "key": "ultra",
+    "gpu": "ANGLE (NVIDIA GeForce RTX 4070)",
+    "cap": true,
+    "before": {
+      "legacyIntegrated": false,
+      "requestedMSAA": true,
+      "scale": 1.08,
+      "quality": 3,
+      "initial": true
+    },
+    "after": {
+      "legacyIntegrated": false,
+      "aaConstrained": false,
+      "aaCapable": true,
+      "requestedMSAA": true,
+      "scale": 1.08,
+      "quality": 3,
+      "initial": true
+    }
+  },
+  {
+    "key": "ultra",
+    "gpu": "AMD Radeon RX 7900 XTX",
+    "cap": false,
+    "before": {
+      "legacyIntegrated": false,
+      "requestedMSAA": true,
+      "scale": 1.08,
+      "quality": 3,
+      "initial": true
+    },
+    "after": {
+      "legacyIntegrated": false,
+      "aaConstrained": false,
+      "aaCapable": false,
+      "requestedMSAA": false,
+      "scale": 1.08,
+      "quality": 3,
+      "initial": false
+    }
+  },
+  {
+    "key": "ultra",
+    "gpu": "AMD Radeon RX 7900 XTX",
+    "cap": true,
+    "before": {
+      "legacyIntegrated": false,
+      "requestedMSAA": true,
+      "scale": 1.08,
+      "quality": 3,
+      "initial": true
+    },
+    "after": {
+      "legacyIntegrated": false,
+      "aaConstrained": false,
+      "aaCapable": true,
+      "requestedMSAA": true,
+      "scale": 1.08,
+      "quality": 3,
+      "initial": true
+    }
+  },
+  {
+    "key": "ultra",
+    "gpu": "Intel Arc A770 Graphics",
+    "cap": false,
+    "before": {
+      "legacyIntegrated": false,
+      "requestedMSAA": true,
+      "scale": 1.08,
+      "quality": 3,
+      "initial": true
+    },
+    "after": {
+      "legacyIntegrated": false,
+      "aaConstrained": false,
+      "aaCapable": false,
+      "requestedMSAA": false,
+      "scale": 1.08,
+      "quality": 3,
+      "initial": false
+    }
+  },
+  {
+    "key": "ultra",
+    "gpu": "Intel Arc A770 Graphics",
+    "cap": true,
+    "before": {
+      "legacyIntegrated": false,
+      "requestedMSAA": true,
+      "scale": 1.08,
+      "quality": 3,
+      "initial": true
+    },
+    "after": {
+      "legacyIntegrated": false,
+      "aaConstrained": false,
+      "aaCapable": true,
+      "requestedMSAA": true,
+      "scale": 1.08,
+      "quality": 3,
+      "initial": true
+    }
+  }
+]

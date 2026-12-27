@@ -1,0 +1,166 @@
+{
+  "sha": "c1fa9c1d812f1c794ecab2960349fad803d733967c7b7bc1df7f1eac0afcf58f",
+  "viewPassCount": 24,
+  "views": [
+    {
+      "live": true,
+      "replay": null,
+      "inside": true
+    },
+    {
+      "live": true,
+      "replay": "driver",
+      "inside": true
+    },
+    {
+      "live": true,
+      "replay": "behind",
+      "inside": true
+    },
+    {
+      "live": true,
+      "replay": "chase",
+      "inside": false
+    },
+    {
+      "live": true,
+      "replay": "cinematic",
+      "inside": false
+    },
+    {
+      "live": true,
+      "replay": "roof",
+      "inside": false
+    },
+    {
+      "live": false,
+      "replay": null,
+      "inside": true
+    },
+    {
+      "live": false,
+      "replay": "driver",
+      "inside": true
+    },
+    {
+      "live": false,
+      "replay": "behind",
+      "inside": true
+    },
+    {
+      "live": false,
+      "replay": "chase",
+      "inside": false
+    },
+    {
+      "live": false,
+      "replay": "cinematic",
+      "inside": false
+    },
+    {
+      "live": false,
+      "replay": "roof",
+      "inside": false
+    },
+    {
+      "live": "chase",
+      "replay": null,
+      "inside": false
+    },
+    {
+      "live": "chase",
+      "replay": "driver",
+      "inside": true
+    },
+    {
+      "live": "chase",
+      "replay": "behind",
+      "inside": true
+    },
+    {
+      "live": "chase",
+      "replay": "chase",
+      "inside": false
+    },
+    {
+      "live": "chase",
+      "replay": "cinematic",
+      "inside": false
+    },
+    {
+      "live": "chase",
+      "replay": "roof",
+      "inside": false
+    },
+    {
+      "live": "roof",
+      "replay": null,
+      "inside": false
+    },
+    {
+      "live": "roof",
+      "replay": "driver",
+      "inside": true
+    },
+    {
+      "live": "roof",
+      "replay": "behind",
+      "inside": true
+    },
+    {
+      "live": "roof",
+      "replay": "chase",
+      "inside": false
+    },
+    {
+      "live": "roof",
+      "replay": "cinematic",
+      "inside": false
+    },
+    {
+      "live": "roof",
+      "replay": "roof",
+      "inside": false
+    }
+  ],
+  "nativeOffline": [
+    {
+      "sampleRate": 44100,
+      "gears": [
+        6,
+        6,
+        7,
+        7,
+        6,
+        6
+      ],
+      "shiftCount": 2,
+      "shiftAt": [
+        0.5,
+        1
+      ],
+      "rms": 6745.04674558515,
+      "peak": 454170.59375,
+      "clipped": 87748
+    },
+    {
+      "sampleRate": 48000,
+      "gears": [
+        6,
+        6,
+        7,
+        7,
+        6,
+        6
+      ],
+      "shiftCount": 2,
+      "shiftAt": [
+        0.5,
+        1
+      ],
+      "rms": 4051.445108800611,
+      "peak": 271903.03125,
+      "clipped": 95510
+    }
+  ]
+}

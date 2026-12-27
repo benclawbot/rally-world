@@ -354,8 +354,14 @@ td:last-child,#pad{color:var(--gold)}
 #regional-trial-result{position:fixed;inset:0;display:grid;place-items:center;z-index:45;background:#08121bd5;padding:12px;color:#fff}#regional-trial-result[hidden]{display:none}.trial-result-card{width:min(550px,96vw);padding:clamp(18px,4vw,36px);background:#15232b;border:1px solid #efcc6c80;border-radius:14px;box-shadow:0 20px 70px #0009;text-align:center}.trial-result-card h2{color:#ffd36b;font:900 italic clamp(28px,5vw,47px) Arial;margin:15px 0 2px}.trial-result-card strong{font:800 clamp(26px,4vw,40px) var(--mono)}.trial-result-card .actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.trial-result-card button{min-height:44px}.trial-result-card button:focus-visible,.trial-result-card button[data-pad-focus]{outline:2px solid #ffd36b;outline-offset:3px}
 @media(max-height:500px){#regional-trial-controls{gap:4px;padding-top:3px}#regional-trial-controls select{min-height:28px;font-size:12px}#regional-trial-hud{top:48px;font-size:12px;padding:5px 9px}}
 
+#rally-crest-advice-v88{position:absolute;top:clamp(75px,15vh,145px);left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;text-align:center;padding:9px 16px;background:#11171ce8;border:1px solid #ffd25588;border-left:4px solid #ffd255;color:#fff4d2;border-radius:4px;box-shadow:0 4px 12px #0006;pointer-events:none}
+#rally-crest-advice-v88 b{display:block;color:#ffdc74;font:800 13px var(--mono);letter-spacing:.04em}
+#rally-crest-advice-v88 span{display:block;font:600 12px Arial,sans-serif}
+#rally-crest-advice-v88[data-caution="true"]{border-left-color:#ff975a;background:#382317e8}
+@media(max-height:500px){#rally-crest-advice-v88{top:60px;padding:4px 10px}}
+
 </style></head>
-<body><audio id="menu-track" preload="auto" loop src="assets/nightly-build-sprint-7b55dc3ddca6999b.mp3"></audio><canvas id="road" aria-label="Rally World 3D driving simulator"></canvas>
+<body><audio id="menu-track" preload="none" loop data-src="assets/nightly-build-sprint-7b55dc3ddca6999b.mp3"></audio><canvas id="road" aria-label="Rally World 3D driving simulator"></canvas>
 <div id="boot"><section><div class="stamp">OPEN WORLD &nbsp; / &nbsp; WRC STAGES</div><h1>Rally World</h1><div id="load"><i></i></div><p id="message" role="status">Loading Rally World…</p><div id="boot-actions" hidden><p id="boot-help"></p><button type="button" id="boot-retry">Retry</button><button type="button" id="boot-home">Main menu</button></div></section></div>
 <main id="hud" hidden><button hidden id="mini-wrap" title="Open map (N)" aria-label="Open navigation map"><canvas id="mini-road" width="384" height="384"></canvas><span id="nav-line" hidden></span></button><canvas id="tach" aria-label="Tachometer and speed in kilometres per hour" width="396" height="396" hidden></canvas>
 <header><div class="brand"><b>Rally World</b><span class="mono">OPEN WORLD &nbsp; / &nbsp; WRC STAGES</span></div>
@@ -376,7 +382,7 @@ td:last-child,#pad{color:var(--gold)}
 <div id="stat" hidden><span id="world-time" hidden></span><span id="clock">00:00.00</span><span id="distance" class="mono"></span><span id="body-damage" class="mono" hidden aria-label="Vehicle damage" style="color:var(--gold);white-space:nowrap"></span></div>
 </footer>
 <div id="regional-trial-hud" hidden></div><div id="regional-trial-nearby" hidden></div><div id="progress" hidden><i></i></div>
-<button id="roadside" hidden>Recover car</button><div id="toast" hidden></div></main>
+<button id="roadside" hidden>Recover car</button><div id="toast" hidden></div><aside id="rally-crest-advice-v88" hidden aria-label="Rally driving note"><b></b><span></span></aside></main>
 <div id="menu" hidden role="dialog" aria-modal="true" aria-labelledby="pause-title">
   <article class="pause-shell">
     <div class="pause-heading">
@@ -409,7 +415,7 @@ td:last-child,#pad{color:var(--gold)}
           <input id="handling-balance" type="range" min="-2" max="2" step="1" value="0" aria-valuetext="Balanced" aria-describedby="handling-tip">
           <div class="handling-foot"><small id="handling-tip">Left: slower steering / more understeer. Right: quicker / more oversteer.<span class="pause-pad-tip"> Joypad: ← / → adjust, ↑ / ↓ move.</span></small><button id="handling-reset" type="button">Reset handling</button></div>
         </fieldset>
-        <p class="pause-advice"><b>Driver notes</b><span>Auto allows shift overrides. Hold the brake alone at a stop to reverse; after launch revving, reverse waits briefly. In manual, shift down from 1st and use throttle. Recovery keeps your time. Brake assist modulates pressure; off gives direct braking and wheel lock.</span></p>
+        <p class="pause-advice"><b>Driver notes</b><span>Auto allows shift overrides. Hold the brake alone at a stop to reverse; after launch revving, reverse waits briefly. In manual, shift down from 1st and use throttle. Recovery keeps your time, but WRC recovered runs have separate records. Brake assist modulates pressure; off gives direct braking and wheel lock.</span></p>
       </section>
       <section class="pause-reference" aria-label="Driving commands">
         <div class="pause-label">Command reference <span>WHILE DRIVING</span></div>
@@ -514,7 +520,7 @@ td:last-child,#pad{color:var(--gold)}
           <p id="stage-summary"></p>
         </div>
         <div class="rb-loadbar">
-          <div class="rb-best"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="14" r="7.3"/><path d="M12 14l3-3M9 3h6m-3 0v3m5 1 1.8-1.8"/></svg><div><small>Personal best</small><strong id="stage-pb"></strong></div></div>
+          <div class="rb-best"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="14" r="7.3"/><path d="M12 14l3-3M9 3h6m-3 0v3m5 1 1.8-1.8"/></svg><div><small>Stage records · current car</small><strong id="stage-pb"></strong></div></div>
 
         </div>
       </article>
@@ -536,5 +542,5 @@ td:last-child,#pad{color:var(--gold)}
   <label for="regional-trial-difficulty">RIVAL <select id="regional-trial-difficulty" disabled><option value="rookie">1 · Rookie</option><option value="club">2 · Club</option><option value="sport" selected>3 · Sport</option><option value="pro">4 · Pro</option><option value="elite">5 · Elite</option></select></label>
   <button type="button" id="regional-trial-arm">Start race</button><button type="button" id="regional-trial-cancel" hidden>Leave race</button><span id="regional-trial-info" role="status"></span></div><label for="world-map-car">CAR <select id="world-map-car"><optgroup label="Rally cars"><option value="works">Subaru Impreza 22B STi</option><option value="i20">Hyundai i20 WRC</option><option value="gr">Toyota GR Yaris Rally1</option><option value="a3">Audi A3 Sportback</option></optgroup><optgroup label="Road cars"><option value="bmw">BMW M4 F82</option><option value="ferrari">LaFerrari concept</option></optgroup></select></label><button id="gv-start" type="button" style="border-color:#ffa955;color:#ffcc84">Greenvale Sprint</button><button id="world-map-spawn" type="button">Drive at marker</button></div></footer>
 </section>
-<script src="rally-c0a30f412471efd8.js"></script>
+<script src="rally-c1fa9c1d812f1c79.js"></script>
 </body></html>

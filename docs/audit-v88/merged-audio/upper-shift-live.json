@@ -1,0 +1,205 @@
+{
+  "sha": "c1fa9c1d812f1c794ecab2960349fad803d733967c7b7bc1df7f1eac0afcf58f",
+  "chromium": "141.0.7390.0",
+  "sampleRate": 48000,
+  "worklet": false,
+  "engine": {},
+  "surfaces": {},
+  "events": [],
+  "clockDomain": "real-time AudioContext; measured after master compressor before output device",
+  "gears": {
+    "six": {
+      "n": 7808,
+      "rms": 0.12240634620400008,
+      "peak": 0.3292103409767151,
+      "delta": 0.04817582666873932,
+      "clip": 0,
+      "sideFraction": 0.000003024633953153478,
+      "longestSilentS": 0
+    },
+    "seven": {
+      "n": 12416,
+      "rms": 0.12501300415256,
+      "peak": 0.41657862067222595,
+      "delta": 0.04556608200073242,
+      "clip": 0,
+      "sideFraction": 5.376486278798737e-7,
+      "longestSilentS": 0
+    },
+    "downSix": {
+      "n": 12544,
+      "rms": 0.13222860577674808,
+      "peak": 0.44769811630249023,
+      "delta": 0.06714461371302605,
+      "clip": 0,
+      "sideFraction": 1.228866911166048e-7,
+      "longestSilentS": 0
+    },
+    "shiftEvents": [
+      {
+        "now": 0.744,
+        "events": [
+          [
+            0,
+            0.49,
+            0.008
+          ],
+          [
+            0.086,
+            0.72,
+            0.026
+          ],
+          [
+            0.12,
+            1,
+            0.029
+          ]
+        ]
+      },
+      {
+        "now": 1.104,
+        "events": [
+          [
+            0,
+            0.49,
+            0.008
+          ],
+          [
+            0.086,
+            0.72,
+            0.026
+          ],
+          [
+            0.12,
+            1,
+            0.029
+          ]
+        ]
+      }
+    ],
+    "finalGear": 6
+  },
+  "replay": [
+    {
+      "live": "driver",
+      "replay": null,
+      "inside": true
+    },
+    {
+      "live": "driver",
+      "replay": "driver",
+      "inside": true
+    },
+    {
+      "live": "driver",
+      "replay": "behind",
+      "inside": true
+    },
+    {
+      "live": "driver",
+      "replay": "cinematic",
+      "inside": false
+    },
+    {
+      "live": "driver",
+      "replay": "roof",
+      "inside": false
+    },
+    {
+      "live": "driver",
+      "replay": "chase",
+      "inside": false
+    },
+    {
+      "live": "behind",
+      "replay": null,
+      "inside": true
+    },
+    {
+      "live": "behind",
+      "replay": "driver",
+      "inside": true
+    },
+    {
+      "live": "behind",
+      "replay": "behind",
+      "inside": true
+    },
+    {
+      "live": "behind",
+      "replay": "cinematic",
+      "inside": false
+    },
+    {
+      "live": "behind",
+      "replay": "roof",
+      "inside": false
+    },
+    {
+      "live": "behind",
+      "replay": "chase",
+      "inside": false
+    },
+    {
+      "live": "chase",
+      "replay": null,
+      "inside": false
+    },
+    {
+      "live": "chase",
+      "replay": "driver",
+      "inside": true
+    },
+    {
+      "live": "chase",
+      "replay": "behind",
+      "inside": true
+    },
+    {
+      "live": "chase",
+      "replay": "cinematic",
+      "inside": false
+    },
+    {
+      "live": "chase",
+      "replay": "roof",
+      "inside": false
+    },
+    {
+      "live": "chase",
+      "replay": "chase",
+      "inside": false
+    },
+    {
+      "live": "roof",
+      "replay": null,
+      "inside": false
+    },
+    {
+      "live": "roof",
+      "replay": "driver",
+      "inside": true
+    },
+    {
+      "live": "roof",
+      "replay": "behind",
+      "inside": true
+    },
+    {
+      "live": "roof",
+      "replay": "cinematic",
+      "inside": false
+    },
+    {
+      "live": "roof",
+      "replay": "roof",
+      "inside": false
+    },
+    {
+      "live": "roof",
+      "replay": "chase",
+      "inside": false
+    }
+  ],
+  "decodePeak": 4
+}

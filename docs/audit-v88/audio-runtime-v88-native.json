@@ -1,0 +1,804 @@
+{
+  "sha": "d2fc013d3f4a5abb52ef75e37494918e2b92da5279871175bbaee9014d2691db",
+  "chromium": "141.0.7390.0",
+  "sampleRate": 48000,
+  "worklet": false,
+  "engine": {
+    "works": {
+      "recordedTracks": 15,
+      "unloaded": 0,
+      "core": 1.5360208333333334,
+      "mono": true,
+      "idle": {
+        "n": 8576,
+        "rms": 0.12865314038960812,
+        "peak": 0.4154403507709503,
+        "delta": 0.06271100044250488,
+        "clip": 0,
+        "sideFraction": 0.000407468446046966,
+        "longestSilentS": 0
+      },
+      "power": {
+        "n": 11008,
+        "rms": 0.22113234195394396,
+        "peak": 0.5069818496704102,
+        "delta": 0.26163915917277336,
+        "clip": 0,
+        "sideFraction": 0.000023211239007721087,
+        "longestSilentS": 0
+      },
+      "coast": {
+        "n": 10112,
+        "rms": 0.12967170469782352,
+        "peak": 0.36116036772727966,
+        "delta": 0.13414109870791435,
+        "clip": 0,
+        "sideFraction": 0.000027056465294966554,
+        "longestSilentS": 0
+      }
+    },
+    "a3": {
+      "recordedTracks": 14,
+      "unloaded": 0,
+      "core": 2.2716666666666665,
+      "mono": true,
+      "idle": {
+        "n": 11520,
+        "rms": 0.13564825846759013,
+        "peak": 0.37699979543685913,
+        "delta": 0.05500544607639313,
+        "clip": 0,
+        "sideFraction": 0.00009793628787937902,
+        "longestSilentS": 0
+      },
+      "power": {
+        "n": 11008,
+        "rms": 0.21697072190018885,
+        "peak": 0.5569365620613098,
+        "delta": 0.2766225077211857,
+        "clip": 0,
+        "sideFraction": 0.00002059286000368866,
+        "longestSilentS": 0
+      },
+      "coast": {
+        "n": 9728,
+        "rms": 0.13578174522029118,
+        "peak": 0.3617006242275238,
+        "delta": 0.10069842077791691,
+        "clip": 0,
+        "sideFraction": 0.000025360458351344534,
+        "longestSilentS": 0
+      }
+    },
+    "gr": {
+      "recordedTracks": 15,
+      "unloaded": 0,
+      "core": 2.8966666666666665,
+      "mono": true,
+      "idle": {
+        "n": 10112,
+        "rms": 0.1341757204940671,
+        "peak": 0.34196507930755615,
+        "delta": 0.14631801843643188,
+        "clip": 0,
+        "sideFraction": 0.00016489717828859838,
+        "longestSilentS": 0
+      },
+      "power": {
+        "n": 8576,
+        "rms": 0.22850000565031692,
+        "peak": 0.531156599521637,
+        "delta": 0.35294701159000397,
+        "clip": 0,
+        "sideFraction": 0.00003827804374079748,
+        "longestSilentS": 0
+      },
+      "coast": {
+        "n": 10624,
+        "rms": 0.15177559462177412,
+        "peak": 0.6192548871040344,
+        "delta": 0.20794004201889038,
+        "clip": 0,
+        "sideFraction": 0.000023082286292796057,
+        "longestSilentS": 0
+      }
+    },
+    "i20": {
+      "recordedTracks": 14,
+      "unloaded": 0,
+      "core": 1.4472083333333334,
+      "mono": true,
+      "idle": {
+        "n": 11008,
+        "rms": 0.1374064863048546,
+        "peak": 0.33128517866134644,
+        "delta": 0.13128560595214367,
+        "clip": 0,
+        "sideFraction": 0.0002730233307395223,
+        "longestSilentS": 0
+      },
+      "power": {
+        "n": 12032,
+        "rms": 0.20379278186515973,
+        "peak": 0.5973091125488281,
+        "delta": 0.30260806158185005,
+        "clip": 0,
+        "sideFraction": 0.00009454348665406604,
+        "longestSilentS": 0
+      },
+      "coast": {
+        "n": 9728,
+        "rms": 0.13134467660986363,
+        "peak": 0.3598637282848358,
+        "delta": 0.08660921454429626,
+        "clip": 0,
+        "sideFraction": 0.000031001171662345956,
+        "longestSilentS": 0
+      }
+    },
+    "bmw": {
+      "recordedTracks": 0,
+      "unloaded": 0,
+      "core": 1.7776458333333334,
+      "mono": true,
+      "idle": {
+        "n": 11008,
+        "rms": 0.05646502352500208,
+        "peak": 0.16382119059562683,
+        "delta": 0.007891319692134857,
+        "clip": 0,
+        "sideFraction": 0.0010858639885246732,
+        "longestSilentS": 0
+      },
+      "power": {
+        "n": 12032,
+        "rms": 0.14162922941322964,
+        "peak": 0.40992382168769836,
+        "delta": 0.0719684511423111,
+        "clip": 0,
+        "sideFraction": 0.0000742357758426737,
+        "longestSilentS": 0
+      },
+      "coast": {
+        "n": 11136,
+        "rms": 0.06484883512674941,
+        "peak": 0.1920652538537979,
+        "delta": 0.02320253476500511,
+        "clip": 0,
+        "sideFraction": 0.00013719296286806255,
+        "longestSilentS": 0
+      }
+    },
+    "ferrari": {
+      "recordedTracks": 0,
+      "unloaded": 0,
+      "core": 4.57325,
+      "mono": true,
+      "idle": {
+        "n": 10624,
+        "rms": 0.060156384354683894,
+        "peak": 0.15416598320007324,
+        "delta": 0.009411143139004707,
+        "clip": 0,
+        "sideFraction": 0.0023724064531137627,
+        "longestSilentS": 0
+      },
+      "power": {
+        "n": 11520,
+        "rms": 0.1415153844065166,
+        "peak": 0.4429719150066376,
+        "delta": 0.05179669056087732,
+        "clip": 0,
+        "sideFraction": 0.00010307918035407544,
+        "longestSilentS": 0
+      },
+      "coast": {
+        "n": 896,
+        "rms": 0.06321306627383746,
+        "peak": 0.1634092926979065,
+        "delta": 0.017097267031203955,
+        "clip": 0,
+        "sideFraction": 0.00014285001688984887,
+        "longestSilentS": 0
+      }
+    }
+  },
+  "surfaces": {
+    "tarmac": {
+      "loopLevels": {
+        "rain": 0,
+        "spray": 0,
+        "snow": 0,
+        "gravel": 0,
+        "skid": 0
+      },
+      "mix": {
+        "n": 9088,
+        "rms": 0.21867550146399595,
+        "peak": 0.5019686818122864,
+        "delta": 0.26103861816227436,
+        "clip": 0,
+        "sideFraction": 0.000003489933059748125,
+        "longestSilentS": 0
+      }
+    },
+    "gravel": {
+      "loopLevels": {
+        "rain": 0,
+        "spray": 0,
+        "snow": 0,
+        "gravel": 0.74777,
+        "skid": 0
+      },
+      "mix": {
+        "n": 9088,
+        "rms": 0.20991401107069102,
+        "peak": 0.5373340845108032,
+        "delta": 0.2594013512134552,
+        "clip": 0,
+        "sideFraction": 0.00046137634905769746,
+        "longestSilentS": 0
+      }
+    },
+    "snow": {
+      "loopLevels": {
+        "rain": 0,
+        "spray": 0,
+        "snow": 0.77097,
+        "gravel": 0,
+        "skid": 0
+      },
+      "mix": {
+        "n": 9088,
+        "rms": 0.21649096498732512,
+        "peak": 0.5701994299888611,
+        "delta": 0.23206765577197075,
+        "clip": 0,
+        "sideFraction": 0.0032767208561917645,
+        "longestSilentS": 0
+      }
+    },
+    "rain": {
+      "loopLevels": {
+        "rain": 0.72,
+        "spray": 0.35402,
+        "snow": 0,
+        "gravel": 0,
+        "skid": 0
+      },
+      "mix": {
+        "n": 5760,
+        "rms": 0.2156454811611249,
+        "peak": 0.5390853881835938,
+        "delta": 0.2530759461224079,
+        "clip": 0,
+        "sideFraction": 0.005023684044100511,
+        "longestSilentS": 0
+      }
+    }
+  },
+  "events": [],
+  "clockDomain": "real-time AudioContext; measured after master compressor before output device",
+  "eventMix": {
+    "hit": {
+      "n": 11008,
+      "rms": 0.27937590988879735,
+      "peak": 0.8726657032966614,
+      "delta": 0.3155853971838951,
+      "clip": 0,
+      "sideFraction": 0.053670822718683925,
+      "longestSilentS": 0
+    },
+    "events": [
+      "jump",
+      "land",
+      "crash"
+    ]
+  },
+  "mainThreadBlock": {
+    "before": {
+      "n": 16896,
+      "rms": 0.21547004053030397,
+      "peak": 0.5812131762504578,
+      "delta": 0.27539996802806854,
+      "clip": 0,
+      "sideFraction": 0.005581797355852682,
+      "longestSilentS": 0
+    },
+    "starved": {
+      "n": 14336,
+      "rms": 0.21163887383040025,
+      "peak": 0.557006299495697,
+      "delta": 0.2600766271352768,
+      "clip": 0,
+      "sideFraction": 0.004316866640240114,
+      "longestSilentS": 0
+    }
+  },
+  "replay": [
+    {
+      "live": "driver",
+      "replay": null,
+      "mixedAs": "inside",
+      "ambientCutoffGoal": 4100
+    },
+    {
+      "live": "driver",
+      "replay": "driver",
+      "mixedAs": "inside",
+      "ambientCutoffGoal": 4100
+    },
+    {
+      "live": "driver",
+      "replay": "behind",
+      "mixedAs": "inside",
+      "ambientCutoffGoal": 4100
+    },
+    {
+      "live": "driver",
+      "replay": "cinematic",
+      "mixedAs": "outside",
+      "ambientCutoffGoal": 15500
+    },
+    {
+      "live": "driver",
+      "replay": "roof",
+      "mixedAs": "outside",
+      "ambientCutoffGoal": 15500
+    },
+    {
+      "live": "driver",
+      "replay": "chase",
+      "mixedAs": "outside",
+      "ambientCutoffGoal": 15500
+    },
+    {
+      "live": "behind",
+      "replay": null,
+      "mixedAs": "inside",
+      "ambientCutoffGoal": 4100
+    },
+    {
+      "live": "behind",
+      "replay": "driver",
+      "mixedAs": "inside",
+      "ambientCutoffGoal": 4100
+    },
+    {
+      "live": "behind",
+      "replay": "behind",
+      "mixedAs": "inside",
+      "ambientCutoffGoal": 4100
+    },
+    {
+      "live": "behind",
+      "replay": "cinematic",
+      "mixedAs": "outside",
+      "ambientCutoffGoal": 15500
+    },
+    {
+      "live": "behind",
+      "replay": "roof",
+      "mixedAs": "outside",
+      "ambientCutoffGoal": 15500
+    },
+    {
+      "live": "behind",
+      "replay": "chase",
+      "mixedAs": "outside",
+      "ambientCutoffGoal": 15500
+    },
+    {
+      "live": "chase",
+      "replay": null,
+      "mixedAs": "outside",
+      "ambientCutoffGoal": 15500
+    },
+    {
+      "live": "chase",
+      "replay": "driver",
+      "mixedAs": "inside",
+      "ambientCutoffGoal": 4100
+    },
+    {
+      "live": "chase",
+      "replay": "behind",
+      "mixedAs": "inside",
+      "ambientCutoffGoal": 4100
+    },
+    {
+      "live": "chase",
+      "replay": "cinematic",
+      "mixedAs": "outside",
+      "ambientCutoffGoal": 15500
+    },
+    {
+      "live": "chase",
+      "replay": "roof",
+      "mixedAs": "outside",
+      "ambientCutoffGoal": 15500
+    },
+    {
+      "live": "chase",
+      "replay": "chase",
+      "mixedAs": "outside",
+      "ambientCutoffGoal": 15500
+    },
+    {
+      "live": "roof",
+      "replay": null,
+      "mixedAs": "outside",
+      "ambientCutoffGoal": 15500
+    },
+    {
+      "live": "roof",
+      "replay": "driver",
+      "mixedAs": "inside",
+      "ambientCutoffGoal": 4100
+    },
+    {
+      "live": "roof",
+      "replay": "behind",
+      "mixedAs": "inside",
+      "ambientCutoffGoal": 4100
+    },
+    {
+      "live": "roof",
+      "replay": "cinematic",
+      "mixedAs": "outside",
+      "ambientCutoffGoal": 15500
+    },
+    {
+      "live": "roof",
+      "replay": "roof",
+      "mixedAs": "outside",
+      "ambientCutoffGoal": 15500
+    },
+    {
+      "live": "roof",
+      "replay": "chase",
+      "mixedAs": "outside",
+      "ambientCutoffGoal": 15500
+    }
+  ],
+  "nativeGears": {
+    "sixth": 6,
+    "seventh": 7,
+    "downToSixth": 6
+  },
+  "sameWindStorm": {
+    "identical": true,
+    "storm": 0.9,
+    "relativeAir": 39.59797974644666
+  },
+  "trafficInject": {
+    "identical": true,
+    "npcAudioParams": []
+  },
+  "decode": {
+    "active": 0,
+    "peak": 4,
+    "started": 76,
+    "done": 76,
+    "fetches": [
+      {
+        "url": "assets/scene-sound-v1/works.wav",
+        "at": 429.80000000004657
+      },
+      {
+        "url": "assets/recorded-engine/works-derived_power_5500-9373311110a6.wav",
+        "at": 430.19999999995343
+      },
+      {
+        "url": "assets/recorded-engine/works-derived_power_6500-55c184e1dd79.wav",
+        "at": 430.30000000004657
+      },
+      {
+        "url": "assets/recorded-engine/works-derived_power_7100-587549c1756e.wav",
+        "at": 430.5
+      },
+      {
+        "url": "assets/recorded-engine/works-idle_loop-d5ee66b7602e.wav",
+        "at": 532.5
+      },
+      {
+        "url": "assets/recorded-engine/works-launch_limiter_loop-9aa538c59003.wav",
+        "at": 533.1000000000931
+      },
+      {
+        "url": "assets/recorded-engine/works-off_throttle_2500_loop-1c6671e4fede.wav",
+        "at": 534.5
+      },
+      {
+        "url": "assets/recorded-engine/works-derived_coast_4100-77445ae90b27.wav",
+        "at": 541.8999999999069
+      },
+      {
+        "url": "assets/recorded-engine/works-derived_coast_3400-c941a064781b.wav",
+        "at": 634.5
+      },
+      {
+        "url": "assets/recorded-engine/works-derived_coast_2900-5b3d2fe61ae1.wav",
+        "at": 635.3000000000466
+      },
+      {
+        "url": "assets/limiter-v27.wav",
+        "at": 641.8000000000466
+      },
+      {
+        "url": "assets/scene-sound-v1/jump.wav",
+        "at": 642.8000000000466
+      },
+      {
+        "url": "assets/scene-sound-v1/land.wav",
+        "at": 708.8999999999069
+      },
+      {
+        "url": "assets/scene-sound-v1/crash.wav",
+        "at": 710.6000000000931
+      },
+      {
+        "url": "assets/scene-sound-v1/scrape.wav",
+        "at": 722.8999999999069
+      },
+      {
+        "url": "assets/scene-sound-v1/gravel.wav",
+        "at": 725.3000000000466
+      },
+      {
+        "url": "assets/scene-sound-v1/snow.wav",
+        "at": 766.1999999999534
+      },
+      {
+        "url": "assets/scene-sound-v1/rain.wav",
+        "at": 767.3000000000466
+      },
+      {
+        "url": "assets/scene-sound-v1/spray.wav",
+        "at": 912.5
+      },
+      {
+        "url": "assets/scene-sound-v1/skid.wav",
+        "at": 926.5
+      },
+      {
+        "url": "assets/recorded-engine/works-antilag_bang_1-109b23a840d2.wav",
+        "at": 979.8999999999069
+      },
+      {
+        "url": "assets/recorded-engine/works-antilag_bang_2-0cc20ac3dbaa.wav",
+        "at": 983.5
+      },
+      {
+        "url": "assets/recorded-engine/works-antilag_bang_3-74e26a1e72d5.wav",
+        "at": 1016.5
+      },
+      {
+        "url": "assets/recorded-engine/works-antilag_bang_4-cb824766d9c0.wav",
+        "at": 1023.1000000000931
+      },
+      {
+        "url": "assets/recorded-engine/works-blowoff_flutter-5c83590b2a45.wav",
+        "at": 1023.5
+      },
+      {
+        "url": "assets/recorded-engine/works-blowoff_psh-7a9d7a48b481.wav",
+        "at": 1027.5
+      },
+      {
+        "url": "assets/scene-sound-v1/wind.wav",
+        "at": 1042.6999999999534
+      },
+      {
+        "url": "assets/scene-sound-v1/meadow.wav",
+        "at": 1061.1999999999534
+      },
+      {
+        "url": "assets/scene-sound-v1/a3.wav",
+        "at": 2484
+      },
+      {
+        "url": "assets/recorded-engine/a3-derived_power_5700-d69aaf468560.wav",
+        "at": 2484.399999999907
+      },
+      {
+        "url": "assets/recorded-engine/a3-derived_power_6400-107880f92451.wav",
+        "at": 2484.5
+      },
+      {
+        "url": "assets/recorded-engine/a3-derived_power_7300-6a0f3a1ea0cd.wav",
+        "at": 2484.8000000000466
+      },
+      {
+        "url": "assets/recorded-engine/a3-gearbox_whine_loop-16f40d0243b9.wav",
+        "at": 2521.1999999999534
+      },
+      {
+        "url": "assets/recorded-engine/a3-idle_loop-f6b081ce76e0.wav",
+        "at": 2521.6999999999534
+      },
+      {
+        "url": "assets/recorded-engine/a3-launch_limiter_loop-2317763ad57a.wav",
+        "at": 2522
+      },
+      {
+        "url": "assets/recorded-engine/a3-derived_coast_3900-8448daa59d22.wav",
+        "at": 2522.399999999907
+      },
+      {
+        "url": "assets/recorded-engine/a3-derived_coast_2700-95c06bf390ca.wav",
+        "at": 2706.8000000000466
+      },
+      {
+        "url": "assets/recorded-engine/a3-antilag_bang_1-618ca6c561a0.wav",
+        "at": 2707.5
+      },
+      {
+        "url": "assets/recorded-engine/a3-antilag_bang_2-f28149ac32c9.wav",
+        "at": 2722.3000000000466
+      },
+      {
+        "url": "assets/recorded-engine/a3-antilag_bang_3-11b01a5c5eea.wav",
+        "at": 2734.6999999999534
+      },
+      {
+        "url": "assets/recorded-engine/a3-antilag_bang_4-a07fba7fb69d.wav",
+        "at": 2801.1999999999534
+      },
+      {
+        "url": "assets/recorded-engine/a3-blowoff_flutter-17ea2108d369.wav",
+        "at": 2802.100000000093
+      },
+      {
+        "url": "assets/recorded-engine/a3-blowoff_psh-23eee99ad133.wav",
+        "at": 2802.899999999907
+      },
+      {
+        "url": "assets/scene-sound-v1/gr.wav",
+        "at": 4153.300000000047
+      },
+      {
+        "url": "assets/recorded-engine/gr-gearbox_whine_loop-16f40d0243b9.wav",
+        "at": 4153.699999999953
+      },
+      {
+        "url": "assets/recorded-engine/gr-derived_power_7700-b420f800599b.wav",
+        "at": 4153.899999999907
+      },
+      {
+        "url": "assets/recorded-engine/gr-derived_power_8500-754eb105de36.wav",
+        "at": 4154
+      },
+      {
+        "url": "assets/recorded-engine/gr-derived_power_8900-9ecdedd5baa6.wav",
+        "at": 4200
+      },
+      {
+        "url": "assets/recorded-engine/gr-launch_demo_excerpt-24719dca1fd9.wav",
+        "at": 4206.399999999907
+      },
+      {
+        "url": "assets/recorded-engine/gr-hybrid_whine_loop-c0bb766dea82.wav",
+        "at": 4215
+      },
+      {
+        "url": "assets/recorded-engine/gr-idle_loop-fd9f83581443.wav",
+        "at": 4218.699999999953
+      },
+      {
+        "url": "assets/recorded-engine/gr-derived_coast_4400-514737be4a15.wav",
+        "at": 4219.300000000047
+      },
+      {
+        "url": "assets/recorded-engine/gr-derived_coast_3600-cbe24fcfd7da.wav",
+        "at": 4242.899999999907
+      },
+      {
+        "url": "assets/recorded-engine/gr-antilag_bang_1-4cb34affcd0a.wav",
+        "at": 4248.899999999907
+      },
+      {
+        "url": "assets/recorded-engine/gr-antilag_bang_2-a30da18ee687.wav",
+        "at": 4266.5
+      },
+      {
+        "url": "assets/recorded-engine/gr-antilag_bang_3-410b9f521fac.wav",
+        "at": 4271.5
+      },
+      {
+        "url": "assets/recorded-engine/gr-antilag_bang_4-504dff9a4e09.wav",
+        "at": 4273.899999999907
+      },
+      {
+        "url": "assets/recorded-engine/gr-blowoff_flutter-80e98b9e59c9.wav",
+        "at": 4277.100000000093
+      },
+      {
+        "url": "assets/recorded-engine/gr-blowoff_psh-f7730799a0c6.wav",
+        "at": 4285.300000000047
+      },
+      {
+        "url": "assets/scene-sound-v1/i20.wav",
+        "at": 5634.5
+      },
+      {
+        "url": "assets/recorded-engine/i20-gearbox_whine_loop-16f40d0243b9.wav",
+        "at": 5634.899999999907
+      },
+      {
+        "url": "assets/recorded-engine/i20-derived_power_5800-80b679dd9b12.wav",
+        "at": 5635
+      },
+      {
+        "url": "assets/recorded-engine/i20-derived_power_6800-495a66792e5a.wav",
+        "at": 5635
+      },
+      {
+        "url": "assets/recorded-engine/i20-derived_power_7100-c16650d30c07.wav",
+        "at": 5698.300000000047
+      },
+      {
+        "url": "assets/recorded-engine/i20-idle_loop-5a1aa34efb05.wav",
+        "at": 5698.899999999907
+      },
+      {
+        "url": "assets/recorded-engine/i20-launch_limiter_loop-58fa09d84d29.wav",
+        "at": 5699.899999999907
+      },
+      {
+        "url": "assets/recorded-engine/i20-derived_coast_3900-bb887d4536c2.wav",
+        "at": 5707.399999999907
+      },
+      {
+        "url": "assets/recorded-engine/i20-derived_coast_3300-f91040b6251f.wav",
+        "at": 5722.800000000047
+      },
+      {
+        "url": "assets/recorded-engine/i20-antilag_bang_1-f1497e614524.wav",
+        "at": 5723.399999999907
+      },
+      {
+        "url": "assets/recorded-engine/i20-antilag_bang_2-03caf6086f57.wav",
+        "at": 5735.399999999907
+      },
+      {
+        "url": "assets/recorded-engine/i20-antilag_bang_3-57cce4491e14.wav",
+        "at": 5738.199999999953
+      },
+      {
+        "url": "assets/recorded-engine/i20-antilag_bang_4-12c654958112.wav",
+        "at": 5739.399999999907
+      },
+      {
+        "url": "assets/recorded-engine/i20-blowoff_flutter-9963f6007657.wav",
+        "at": 5766.899999999907
+      },
+      {
+        "url": "assets/recorded-engine/i20-blowoff_psh-0136e6d3bfcb.wav",
+        "at": 5793.899999999907
+      },
+      {
+        "url": "assets/scene-sound-v1/bmw.wav",
+        "at": 7069.699999999953
+      },
+      {
+        "url": "assets/scene-sound-v1/ferrari.wav",
+        "at": 8442.5
+      }
+    ],
+    "errors": 0,
+    "cacheBytes": 12413140,
+    "queueRemaining": 0
+  },
+  "muteState": "suspended",
+  "resumeState": "running",
+  "resumed": {
+    "n": 10624,
+    "rms": 0.22022423062217053,
+    "peak": 0.5516547560691833,
+    "delta": 0.2599470652639866,
+    "clip": 0,
+    "sideFraction": 0.0047995075140648095,
+    "longestSilentS": 0
+  }
+}

@@ -1,6 +1,38 @@
 // Profile data is generated from the user's WAV files. Demo runs are provenance
 // only, never full backing tracks mixed under arbitrary gameplay.
 const rallyRecordedProfiles=__RECORDINGS__;
+/* RALLY_V88_AUDIO_LOADS: per-context bounded PCM acquisition. */
+const rallyAudioQueuesV88=new WeakMap();
+function rallyAudioAssetV88(ctx,url,priority=2,valid=()=>true,retain=false){
+ let q=rallyAudioQueuesV88.get(ctx);
+ if(!q){q={active:0,waiting:[],cache:new Map(),bytes:0};rallyAudioQueuesV88.set(ctx,q)}
+ const alive=()=>ctx.state!=="closed"&&valid();
+ const cached=q.cache.get(url);
+ if(alive()&&cached){q.cache.delete(url);q.cache.set(url,cached);return Promise.resolve(cached.buffer)}
+ return new Promise((resolve,reject)=>{
+  q.waiting.push({priority,run:async()=>{
+   if(!alive())return null;
+   const response=await fetch(url);if(!response.ok)throw Error("Audio unavailable: "+url);
+   if(!alive())return null;
+   const raw=await response.arrayBuffer();if(!alive())return null;
+   const buffer=await ctx.decodeAudioData(raw);if(!alive())return null;
+   const bytes=buffer.length*buffer.numberOfChannels*4;
+   if(retain&&Number.isFinite(bytes)&&bytes>0&&bytes<=12*1024*1024){
+    const same=q.cache.get(url);if(same){q.bytes-=same.bytes;q.cache.delete(url)}
+    while(q.bytes+bytes>12*1024*1024&&q.cache.size){const key=q.cache.keys().next().value;q.bytes-=q.cache.get(key).bytes;q.cache.delete(key)}
+    q.cache.set(url,{buffer,bytes});q.bytes+=bytes;
+   }
+   return buffer;
+  },resolve,reject});
+  // Let the current wake submit its minimum core and the whole bank before ordering.
+  queueMicrotask(function pump(){
+   q.waiting.sort((a,b)=>a.priority-b.priority);
+   while(q.active<4&&q.waiting.length){const job=q.waiting.shift();q.active++;
+    job.run().then(job.resolve,job.reject).finally(()=>{q.active--;pump()});
+   }
+  });
+ });
+}
 class RallyRecordedEngine {
  constructor(ctx,out,id,onReady){
   this.ctx=ctx;this.id=id;this.definition=rallyRecordedProfiles[id];this.tracks=new Map();
@@ -12,9 +44,8 @@ class RallyRecordedEngine {
   else this.bus.connect(out);
   const records=(this.definition?.tracks||[]).filter(t=>t.asset);
   this.loading=Promise.allSettled(records.map(async t=>{
-    const response=await fetch('assets/recorded-engine/'+t.asset);
-    if(!response.ok)throw Error('Could not load '+t.name);
-    const b=await ctx.decodeAudioData(await response.arrayBuffer());if(ctx.state==='closed'||this.disposed)return;
+    const b=await rallyAudioAssetV88(ctx,'assets/recorded-engine/'+t.asset,t.loop?1:2,()=>!this.disposed,true);
+    if(!b||ctx.state==='closed'||this.disposed)return;
     const entry={...t,buffer:b};
     if(t.loop){
      const s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=b;s.loop=true;g.gain.value=0;

@@ -1,0 +1,47 @@
+{
+  "actualMergedSHA256": "c1fa9c1d812f1c794ecab2960349fad803d733967c7b7bc1df7f1eac0afcf58f",
+  "shaderEvidence": {
+    "airPrograms": [
+      {
+        "id": {
+          "i": 163
+        },
+        "sharedLamp": true,
+        "normalV88": true,
+        "sourceBytes": 4269
+      }
+    ],
+    "lampUniformCalls": 6,
+    "lastLampUniform": [
+      [
+        -5371.574700999469,
+        1166.9388052029917,
+        343.79960815260216,
+        1
+      ]
+    ],
+    "quality": "high",
+    "msaa": 0,
+    "hdr": true,
+    "weather": {
+      "condition": "Rain",
+      "phase": "Night",
+      "hour": 22.933333333333334,
+      "rain": 0.7914700263204214,
+      "snow": 0
+    }
+  },
+  "size": [
+    1024,
+    576
+  ],
+  "comparison": "exact isolated visual candidate vs merged roof heavy ordinary rain",
+  "meanAbs8bit": 0.0,
+  "maxAbs8bit": 0,
+  "changedPixels": 0,
+  "glErrors": 0,
+  "draws": 113.0,
+  "triangles": 370982.0,
+  "gpuPolicyChecks": 105,
+  "weatherDispatchChecks": 8
+}

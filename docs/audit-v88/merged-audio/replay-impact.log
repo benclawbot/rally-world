@@ -1,0 +1,122 @@
+[
+  {
+    "id": "fafe",
+    "kind": "guardrail",
+    "physicalContacts": [
+      {
+        "t": 0.05833333333333333,
+        "clock": 0.05833333333333333,
+        "serial": 1,
+        "kind": "guardrail",
+        "strength": 1,
+        "hits": 1
+      }
+    ],
+    "replayed": [
+      {
+        "serial": 1,
+        "kind": "guardrail",
+        "strength": 1
+      }
+    ],
+    "stride": 52,
+    "timeline": 2,
+    "cue": {
+      "tag": "crash",
+      "volume": 0.91,
+      "rate": 0.8499999999999999,
+      "now": 0.05833333333333333
+    },
+    "seekGhosts": 0
+  },
+  {
+    "id": "ouninpohja",
+    "kind": "bale",
+    "physicalContacts": [
+      {
+        "t": 0.10833333333333332,
+        "clock": 0.10833333333333332,
+        "serial": 1,
+        "kind": "bale",
+        "strength": 1,
+        "hits": 1
+      }
+    ],
+    "replayed": [
+      {
+        "serial": 1,
+        "kind": "bale",
+        "strength": 1
+      }
+    ],
+    "stride": 52,
+    "timeline": 2,
+    "cue": {
+      "tag": "crash",
+      "volume": 0.7007,
+      "rate": 0.7734999999999999,
+      "now": 0.10833333333333332
+    },
+    "seekGhosts": 0
+  },
+  {
+    "id": "sweet-lamb",
+    "kind": "timber",
+    "physicalContacts": [
+      {
+        "t": 0.075,
+        "clock": 0.075,
+        "serial": 1,
+        "kind": "timber",
+        "strength": 1,
+        "hits": 1
+      }
+    ],
+    "replayed": [
+      {
+        "serial": 1,
+        "kind": "timber",
+        "strength": 1
+      }
+    ],
+    "stride": 52,
+    "timeline": 2,
+    "cue": {
+      "tag": "crash",
+      "volume": 0.91,
+      "rate": 0.7734999999999999,
+      "now": 0.075
+    },
+    "seekGhosts": 0
+  },
+  {
+    "id": "fafe",
+    "kind": "marker",
+    "physicalContacts": [
+      {
+        "t": 0.13333333333333333,
+        "clock": 0.13333333333333333,
+        "serial": 1,
+        "kind": "marker",
+        "strength": 0.1543802840778108,
+        "hits": 0
+      }
+    ],
+    "replayed": [
+      {
+        "serial": 1,
+        "kind": "marker",
+        "strength": 0.1543802840778108
+      }
+    ],
+    "stride": 52,
+    "timeline": 2,
+    "cue": {
+      "tag": "scrape",
+      "volume": 0.25793351674314174,
+      "rate": 1.2398866667207633,
+      "now": 0.13333333333333333
+    },
+    "seekGhosts": 0
+  }
+]

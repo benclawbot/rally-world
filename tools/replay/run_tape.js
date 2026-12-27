@@ -18,7 +18,21 @@ class RallyRunTape {
   this.course=car.c;this.propRun=car._propRun;this.carId=RallyStage.sedan.id;this.stageId=car.c.stage?.id||"fir-pass";
   this.chunks=[];this.length=0;this.duration=0;this.resultClock=0;this.resultHits=0;
   this.origin=null;this.sealed=false;this.overflow=false;this.invalid=false;
-  this.pending=this.read(car);
+  this.pending=this.read(car);this.impactTimeline=[];this.captureImpactV88(car,this.pending.t);
+ }
+ captureImpactV88(car,t){
+  const a=this.impactTimeline,serial=Number.isFinite(car.impactSerial)?car.impactSerial:0;
+  if(a.at(-1)?.serial===serial)return;
+  // Latest event per 120 Hz physics sample, as observed by the live audio bridge.
+  // Sidecar only; no row-stride or persisted replay-format change.
+  if(a.length>=8192){this.invalid=true;return;}
+  a.push({t,serial,kind:typeof car.lastImpactKind==="string"?car.lastImpactKind:null,
+   strength:Number.isFinite(car.lastImpactStrength)?Math.max(0,Math.min(1,car.lastImpactStrength)):0});
+ }
+ impactAtV88(t){
+  const a=this.impactTimeline||[];let lo=0,hi=a.length;
+  while(lo<hi){const mid=(lo+hi)>>1;if(a[mid].t<=t+1e-8)lo=mid+1;else hi=mid;}
+  return lo?a[lo-1]:{serial:0,kind:null,strength:0};
  }
  read(car){
   const v=new Float32Array(rallyReplayStride);
@@ -35,7 +49,7 @@ class RallyRunTape {
  }
  append(snapshot){
   const i=this.length,c=Math.floor(i/rallyReplayChunk),j=i%rallyReplayChunk;
-  if(c>=rallyReplayMaxChunks){this.overflow=true;this.chunks=[];this.length=0;this.pending=null;return;}
+  if(c>=rallyReplayMaxChunks){this.overflow=true;this.chunks=[];this.length=0;this.pending=null;this.impactTimeline=[];return;}
   if(!this.chunks[c])this.chunks[c]={time:new Float64Array(rallyReplayChunk),clock:new Float64Array(rallyReplayChunk),values:new Float32Array(rallyReplayChunk*rallyReplayStride)};
   const chunk=this.chunks[c];chunk.time[j]=snapshot.t;chunk.clock[j]=snapshot.clock;chunk.values.set(snapshot.v,j*rallyReplayStride);
   this.length++;this.duration=Math.max(0,snapshot.t-this.origin);
@@ -45,7 +59,7 @@ class RallyRunTape {
  capture(car,boundary=false){
   if(this.sealed||this.overflow||this.invalid||car.demo)return;
   if(!Number.isFinite(car.t)||!Number.isFinite(car.d)||!Number.isFinite(car.vel)){this.invalid=true;return;}
-  const next=this.read(car);
+  const next=this.read(car);this.captureImpactV88(car,next.t);if(this.invalid)return;
   if(this.origin===null){
    // Skip indefinite parked waiting before the first driving/pre-launch
    // input. Keep the last authentic idle pose so the actual rev rise starts.
@@ -86,11 +100,12 @@ class RallyRunTape {
    }
    out[n]=n==="roadWheelAngle"&&!Number.isFinite(v)?null:rallyReplayFlags.has(n)?!!v:v;
   }
+  const impact=this.impactAtV88(target);out.impactSerial=impact.serial;out.lastImpactKind=impact.kind;out.lastImpactStrength=impact.strength;
   out.skid=out.skidPresent?{wheel:out.skidWheel,frontWheel:out.skidFront}:null;
   delete out.skidWheel;delete out.skidFront;delete out.skidPresent;return out;
  }
 }
-const rallyReplayViews=Object.freeze(["cinematic","chase","driver","behind","roof"]);
+const rallyReplayViews=Object.freeze(["cinematic","chase","driver","behind"]);
 class RallyReplaySession {
  constructor(tape){
   if(!tape.playable)throw Error("No complete player run to replay");

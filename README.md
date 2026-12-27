@@ -4,9 +4,20 @@
 
 *Hero illustration is photorealistic concept art; the gameplay and garage images below are actual engine renders.*
 
-**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=87)** · Desktop and mobile
+**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=88)** · Desktop and mobile
 
 Explore a 576 km² open world based on the supplied map's traced road network, or race eight timed WRC-inspired stages from Welsh mud to Swedish snow. Formerly Fir Pass Rally; the original public URL remains valid.
+
+## V88 — Race integrity, audio and optical fixes
+
+- Separate clean/recovery-assisted WRC records per car and class, preserve historical records. Flying finish records actual crossing speed/replay; Finnish crest advance caution and safe-line guidance without auto-steering.
+- Normal rain and snow now receive real headlight scattering, smooth near-field road beams, narrow blended distant tree angles and calibrated MSAA policy on modern integrated GPUs (Auto/High optics unchanged).
+- Replay camera-correct sound, seven-gear native shift cue, actual impact event metadata on replay, bounded WAV loading/cache, lazy menu soundtrack.
+- Three independently tested patches merged; all original geometry/asset files unchanged, V87 eight regional races retained.
+
+![Native matched V88 headlight edge](docs/audit-v88/V88-headlight-before-after.jpg)
+
+[Implementation and verified evidence](docs/audit-v88/README.md).
 
 ## V87 — Regional races and five-level head-to-head
 

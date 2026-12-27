@@ -56,3 +56,10 @@ jobs:
           node tools/races-v87/events/test-core.cjs dist/rally.js
           node tools/races-v87/events/test-markers.cjs dist/rally.js
           HZ=120 ASSERT=1 node tools/races-v87/rival/test-rival.cjs dist/rally.js .
+      - name: Verify V88 WRC fairness, audio event lifecycle, weather illumination and GPU AA policy
+        run: |
+          node tools/audit-v88/vehicle/test_integrity.cjs .
+          node tools/audit-v88/audio/load-priority.cjs dist/rally.js
+          node tools/audit-v88/audio/replay-impact.cjs dist
+          node tools/audit-v88/visual/tests/graphics-policy.cjs dist/rally-c0a30f412471efd8.js dist/rally.js "$RUNNER_TEMP/v88-gpu.json"
+          node tools/audit-v88/visual/tests/weather-dispatch.cjs dist/rally-c0a30f412471efd8.js dist/rally.js "$RUNNER_TEMP/v88-weather.json"

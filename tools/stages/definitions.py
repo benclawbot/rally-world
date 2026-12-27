@@ -4,7 +4,7 @@ def course(id,name,event,country,surface,condition,summary,length,halfWidth,seed
  return dict(id=id,name=name,event=event,country=country,surface=surface,condition=condition,summary=summary,length=length,width=halfWidth,seed=seed,turns=turns,heights=heights,crests=crests,marks=marks,preview=preview,palette=palette,**kw)
 stages=[
 course('ouninpohja','Ouninpohja','Rally Finland','Finland','Fast gravel','Summer daylight',
- 'Thread a chain of blind crests in the Finnish forest, pass a yellow farmhouse and brake for the farm junction.',2160,2.83,15,
+ 'Thread blind Finnish forest crests. Brake before the yellow house brow: 75 km/h is the safer centreline approach. Then follow the farm junction.',2160,2.83,15,
  [(100,115,26),(215,115,-37),(338,95,31),(458,104,-52),(582,82,33),(698,106,51),(847,110,-41),(977,92,-35),(1100,93,52),(1207,50,-68),(1340,96,43),(1500,100,-52),(1670,155,68),(1840,140,-52),(2040,100,28)],
  [(0,0),(250,13),(630,4),(930,19),(1230,7),(1530,18),(1920,3),(2160,10)],
  [(170,12,3.2),(415,13,3.9),(565,10.8,3.45),(743,12.5,3.7),(935,13.0,3.45),(1150,19,3.1),(1500,14,3.9),(1755,17,2.8)],
@@ -37,11 +37,11 @@ course('vargasen','Vargåsen','Rally Sweden','Sweden','Packed snow / ice','Winte
  [(360,39,2.9),(985,11.5,4.1),(1330,32,2.0),(1815,30,3.5)],
  [(360,'Winter sweep'),(985,'Colin’s Crest'),(1815,'Last rise')],812,
  [[.89,.92,.95],[.76,.83,.87],[.73,.81,.88],[.35,.54,.70],[.88,.92,.96]],typ='swe',grip=.57,trees=.76,shrubs=.4,rain=False),
-course('panzerplatte','Panzerplatte','Rallye Deutschland','Germany','Tarmac','Overcast',
- 'Brake on the continuous weathered asphalt for square junctions. Rough hinkelsteins mark the edges and resurfaced stretches change the grip.',2000,3.52,91,
+course('panzerplatte','Panzerplatte','Rallye Deutschland','Germany','Concrete / tarmac','Overcast',
+ 'Brake from a slab-road straight for square junctions. Rough hinkelsteins mark the edges and blacktop links change the grip.',2000,3.52,91,
  [(145,60,29),(360,57,-91),(625,54,88),(817,64,92),(999,52,-89),(1175,63,76),(1380,58,-86),(1575,65,-72),(1740,63,83),(1888,72,-37)],
  [(0,2),(305,10),(620,0),(875,13),(1150,8),(1390,14),(1630,3),(2000,9)],
- [(280,37,2.3),(1170,27,2.0)],[(360,'Tarmac junction'),(817,'Right junction'),(1380,'Stone-lined cut')],220,
+ [(280,37,2.3),(1170,27,2.0)],[(360,'Slab junction'),(817,'Concrete right'),(1380,'Stone-lined cut')],220,
  [[.57,.55,.48],[.44,.48,.29],[.61,.68,.71],[.43,.53,.61],[.75,.76,.73]],typ='ger',grip=.84,trees=.42,shrubs=.55,rain=False),
 course('sweet-lamb','Sweet Lamb','Rally GB','Wales','Wet gravel','Rain and low cloud',
  'Dive into the open bowl, cross a shallow splash and climb back through a wet, heather-lined Welsh hillside.',1800,2.91,107,

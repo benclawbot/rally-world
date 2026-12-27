@@ -1,0 +1,6 @@
+#rally-crest-advice-v88{position:absolute;top:clamp(75px,15vh,145px);left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;text-align:center;padding:9px 16px;background:#11171ce8;border:1px solid #ffd25588;border-left:4px solid #ffd255;color:#fff4d2;border-radius:4px;box-shadow:0 4px 12px #0006;pointer-events:none}
+#rally-crest-advice-v88 b{display:block;color:#ffdc74;font:800 13px var(--mono);letter-spacing:.04em}
+#rally-crest-advice-v88 span{display:block;font:600 12px Arial,sans-serif}
+#rally-crest-advice-v88[data-caution="true"]{border-left-color:#ff975a;background:#382317e8}
+@media(max-height:500px){#rally-crest-advice-v88{top:60px;padding:4px 10px}}
+

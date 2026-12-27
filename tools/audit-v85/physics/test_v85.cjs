@@ -1,4 +1,9 @@
 'use strict';
+// Maintained V88 regression from V87 event-compatible fixture. Keep actual
+// production exports and all old physics/clock threshold assertions. A named
+// WRC clock-only course avoids an accidental undefined stage ID in storage.
+// Seed both legacy namespaces; require strict preservation and newly qualified
+// clean car/class/overall records for a valid run. Normal assists are allowed.
 // Real shipped Ks, Sn, RallyWorld.contact/traffic, result writer and tape logic.
 // Test doubles represent DOM/render/audio and input sources only; not a GPU/frame-rate claim.
 const fs=require('fs'),path=require('path'),vm=require('vm'),A=require('assert/strict'),crypto=require('crypto'),zlib=require('zlib');
@@ -11,18 +16,18 @@ function box(src,id='works',mode=''){
  const cut=src.indexOf(';function Es(r,e,t)');const exports=';globalThis.q={Sn,ie,RallyStage,RallyWorld,Greenvale,D:RallyDamagePrototype,Traffic:RallyWorldTraffic,RallyRunTape,RegionalTrialsUI:typeof RegionalTrialsUI==="undefined"?null:RegionalTrialsUI};})();';
  vm.runInContext(src.slice(0,cut)+exports,ctx);return ctx;
 }
-function flat(s=1){return {...base,stage:{world:true,worldMaterial:{grip:s,rough:s===1?.06:.24}},road,length:3100,solid:[]}}
+function flat(s=1){return {...base,stage:{id:"clock-fixture",world:true,worldMaterial:{grip:s,rough:s===1?.06:.24}},road,length:3100,solid:[]}}
 function car(q,stage,start=100,speed=100){
  const c=new q.Sn(stage);c.reset(false);c.d=start;c.vel=speed/3.6;c.gear=3;return c;
 }
 const near=(actual,value,eps,message)=>A(Math.abs(actual-value)<eps,message+': '+actual+' ≠ '+value);
 function frameLoop(src,hz,seconds,extras={}){
- saved.set('firPass.tour.v1.undefined','0.15');
+ const legacy='firPass.tour.v1.clock-fixture';saved.set(legacy,'0.15');saved.set(legacy+'.clock-v85','0.30');
  const ctx=box(src);const q=ctx.q,c=car(q,flat(),100,15);
  const tape=new q.RallyRunTape(c),noop=()=>{};
  const ks=src.slice(src.indexOf(src.includes('/* RALLY_V85_FIXED_CLOCK */')?'/* RALLY_V85_FIXED_CLOCK */':'function Ks(r){'),src.indexOf('async function Gl(){'));
  const vl=src.slice(src.indexOf('function rallyDamageRecordKey(course,mode'),src.indexOf('/* HANDLING_SETTINGS */'));
- Object.assign(ctx,{T:c,Et:{observe:noop,paint:()=>true},Zs:()=>({gas:1,auto:true}),RallyPerfV64:{enabled:false},RallyFPSIndicator:{tick:noop,hide:noop},RallyDamagePrototype:q.D,RegionalTrialsUI:q.RegionalTrialsUI||{loading:()=>false},V:el,Ui:el,Di:x=>x.toFixed(2),Ce:noop,ee:{update:noop},Ln:noop,Y:(n,l,h)=>Math.max(l,Math.min(h,n)),updateRoad:noop,updateDamageMeter:noop,RallyNav:{tick:noop},pollChaseCamera:noop,WorldMenu:{},rallyReplay:null,rallyTape:tape,Oe:null,Tt:0,Se:false,Xt:false,ze:'chase',ke:false,Pn:false,cameraTunings:{},Es:()=>[],se:noop,Cn:[]});
+ Object.assign(ctx,{T:c,Et:{observe:noop,paint:()=>true},Zs:()=>({gas:1,auto:true}),RallyPerfV64:{enabled:false},RallyFPSIndicator:{tick:noop,hide:noop},RallyDamagePrototype:q.D,RallyStage:q.RallyStage,RegionalTrialsUI:q.RegionalTrialsUI||{loading:()=>false},V:el,Ui:el,Di:x=>x.toFixed(2),Ce:noop,ee:{update:noop},Ln:noop,Y:(n,l,h)=>Math.max(l,Math.min(h,n)),updateRoad:noop,updateDamageMeter:noop,RallyNav:{tick:noop},pollChaseCamera:noop,WorldMenu:{},rallyReplay:null,rallyTape:tape,Oe:null,Tt:0,Se:false,Xt:false,ze:'chase',ke:false,Pn:false,cameraTunings:{},Es:()=>[],se:noop,Cn:[]});
  vm.runInContext(vl+ks,ctx);
  let wall=0,ticks=0;const tick=c.tick.bind(c);c.tick=(...a)=>{ticks++;return tick(...a)};
  for(let j=1;j<=Math.round(hz*seconds);j++){wall=j*1000/hz;ctx.Ks(wall);}
@@ -37,7 +42,12 @@ function frameLoop(src,hz,seconds,extras={}){
   near(atEnd,seconds,1e-6,'wall race clock');
   const before=new Map(saved);c.done=true;ctx.Vl();A(c.t>0&&tape.playable);near(tape.duration,seconds,1e-6,'real-time replay duration');near(tape.sample(tape.duration).clock,c.clock,1e-6,'replay end clock');near(tape.sample(seconds*.6).clock,seconds*.6,1e-5,'mid replay timestamp');
   if(hz<4){A(c.timingLimitedV85&&el('best').textContent.includes('No personal best'));A.deepEqual(saved,before);}
-  else {A(!c.timingLimitedV85);A(saved.has('firPass.tour.v1.undefined.clock-v85')&&saved.get('firPass.tour.v1.undefined')==='0.15');}
+  else {
+   A(!c.timingLimitedV85);
+   for(const suffix of ['car.works.clean','class.classic.clean','overall.clean'])near(Number(saved.get(legacy+'.clock-v85.v88.'+suffix)),4,1e-6,'qualified clock record '+suffix);
+   A.equal(saved.get(legacy),'0.15');A.equal(saved.get(legacy+'.clock-v85'),'0.30');
+   A(!saved.has(legacy+'.clock-v85.v88.car.works.recovery'));
+  }
   c.reset(false);A(!c.timingLimitedV85&&c._simCarryV85===0,'reset timed status');
  }return res;
 }
