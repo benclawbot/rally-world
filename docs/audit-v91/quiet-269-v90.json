@@ -1,0 +1,3302 @@
+{
+  "workerProof": {
+    "mode": "positive",
+    "workerName": "world-geometry-worker-15d2d4773e764916.js",
+    "created": 3,
+    "ready": 3,
+    "submitted": 393,
+    "results": 393,
+    "errors": 0,
+    "accepted": 393,
+    "missing": 0
+  },
+  "sha": "d217b26197f7e9759c01435af184c3caddd646a1eb93d43668b2cb820f2a291e",
+  "payloads": [
+    {
+      "id": 0,
+      "roadBytes": 133952,
+      "terrainBytes": 113256,
+      "faciesBytes": 30492,
+      "transitionBytes": 72128,
+      "objectBytes": 287980
+    },
+    {
+      "id": 3,
+      "roadBytes": 0,
+      "terrainBytes": 113256,
+      "faciesBytes": 30492,
+      "transitionBytes": 0,
+      "objectBytes": 106040
+    },
+    {
+      "id": 1,
+      "roadBytes": 244608,
+      "terrainBytes": 113256,
+      "faciesBytes": 30492,
+      "transitionBytes": 131712,
+      "objectBytes": 907280
+    },
+    {
+      "id": 2,
+      "roadBytes": 244608,
+      "terrainBytes": 113256,
+      "faciesBytes": 30492,
+      "transitionBytes": 131712,
+      "objectBytes": 678260
+    },
+    {
+      "id": 5,
+      "roadBytes": 0,
+      "terrainBytes": 113256,
+      "faciesBytes": 30492,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 4,
+      "roadBytes": 0,
+      "terrainBytes": 113256,
+      "faciesBytes": 30492,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 7,
+      "roadBytes": 232960,
+      "terrainBytes": 113256,
+      "faciesBytes": 30492,
+      "transitionBytes": 125440,
+      "objectBytes": 792660
+    },
+    {
+      "id": 6,
+      "roadBytes": 0,
+      "terrainBytes": 113256,
+      "faciesBytes": 30492,
+      "transitionBytes": 0,
+      "objectBytes": 2804340
+    },
+    {
+      "id": 9,
+      "roadBytes": 0,
+      "terrainBytes": 113256,
+      "faciesBytes": 30492,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 11,
+      "roadBytes": 0,
+      "terrainBytes": 113256,
+      "faciesBytes": 30492,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 10,
+      "roadBytes": 0,
+      "terrainBytes": 113256,
+      "faciesBytes": 30492,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 8,
+      "roadBytes": 0,
+      "terrainBytes": 113256,
+      "faciesBytes": 30492,
+      "transitionBytes": 0,
+      "objectBytes": 4158832
+    },
+    {
+      "id": 13,
+      "roadBytes": 0,
+      "terrainBytes": 113256,
+      "faciesBytes": 30492,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 15,
+      "roadBytes": 0,
+      "terrainBytes": 113256,
+      "faciesBytes": 30492,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 14,
+      "roadBytes": 0,
+      "terrainBytes": 113256,
+      "faciesBytes": 30492,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 12,
+      "roadBytes": 163072,
+      "terrainBytes": 113256,
+      "faciesBytes": 30492,
+      "transitionBytes": 87808,
+      "objectBytes": 618860
+    },
+    {
+      "id": 17,
+      "roadBytes": 0,
+      "terrainBytes": 113256,
+      "faciesBytes": 30492,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 16,
+      "roadBytes": 5824,
+      "terrainBytes": 113256,
+      "faciesBytes": 30492,
+      "transitionBytes": 3136,
+      "objectBytes": 32560
+    },
+    {
+      "id": 19,
+      "roadBytes": 250432,
+      "terrainBytes": 113256,
+      "faciesBytes": 30492,
+      "transitionBytes": 134848,
+      "objectBytes": 84700
+    },
+    {
+      "id": 21,
+      "roadBytes": 0,
+      "terrainBytes": 113256,
+      "faciesBytes": 30492,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 18,
+      "roadBytes": 0,
+      "terrainBytes": 113256,
+      "faciesBytes": 30492,
+      "transitionBytes": 0,
+      "objectBytes": 2096820
+    },
+    {
+      "id": 22,
+      "roadBytes": 0,
+      "terrainBytes": 113256,
+      "faciesBytes": 30492,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 20,
+      "roadBytes": 0,
+      "terrainBytes": 113256,
+      "faciesBytes": 30492,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 23,
+      "roadBytes": 0,
+      "terrainBytes": 113256,
+      "faciesBytes": 30492,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 24,
+      "roadBytes": 0,
+      "terrainBytes": 113256,
+      "faciesBytes": 30492,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 25,
+      "roadBytes": 0,
+      "terrainBytes": 113256,
+      "faciesBytes": 30492,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 28,
+      "roadBytes": 0,
+      "terrainBytes": 113256,
+      "faciesBytes": 30492,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 27,
+      "roadBytes": 0,
+      "terrainBytes": 113256,
+      "faciesBytes": 30492,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 29,
+      "roadBytes": 0,
+      "terrainBytes": 113256,
+      "faciesBytes": 30492,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 26,
+      "roadBytes": 0,
+      "terrainBytes": 113256,
+      "faciesBytes": 30492,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 30,
+      "roadBytes": 0,
+      "terrainBytes": 113256,
+      "faciesBytes": 30492,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 31,
+      "roadBytes": 0,
+      "terrainBytes": 113256,
+      "faciesBytes": 30492,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 32,
+      "roadBytes": 0,
+      "terrainBytes": 113256,
+      "faciesBytes": 30492,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 34,
+      "roadBytes": 0,
+      "terrainBytes": 113256,
+      "faciesBytes": 30492,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 35,
+      "roadBytes": 0,
+      "terrainBytes": 113256,
+      "faciesBytes": 30492,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 37,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 36,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 38,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 33,
+      "roadBytes": 0,
+      "terrainBytes": 113256,
+      "faciesBytes": 30492,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 40,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 41,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 43,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 39,
+      "roadBytes": 535808,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 288512,
+      "objectBytes": 77440
+    },
+    {
+      "id": 42,
+      "roadBytes": 250432,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 134848,
+      "objectBytes": 15840
+    },
+    {
+      "id": 44,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 45,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 48,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 47,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 46,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 50,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 49,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 51,
+      "roadBytes": 238784,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 128576,
+      "objectBytes": 15840
+    },
+    {
+      "id": 53,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 52,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 54,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 55,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 57,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 58,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 56,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 60,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 61,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 59,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 62,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 65,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 63,
+      "roadBytes": 244608,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 131712,
+      "objectBytes": 0
+    },
+    {
+      "id": 64,
+      "roadBytes": 203840,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 109760,
+      "objectBytes": 15840
+    },
+    {
+      "id": 67,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 66,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 68,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 69,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 70,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 73,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 71,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 75,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 72,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 74,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 77,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 78,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 79,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 76,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 80,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 81,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 83,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 82,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 85,
+      "roadBytes": 58240,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 31360,
+      "objectBytes": 0
+    },
+    {
+      "id": 84,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 86,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 87,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 88,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 90,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 89,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 92,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 94,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 91,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 93,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 96,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 95,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 97,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 100,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 98,
+      "roadBytes": 256256,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 137984,
+      "objectBytes": 15840
+    },
+    {
+      "id": 101,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 99,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 103,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 104,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 102,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 105,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 107,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 106,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 109,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 110,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 112,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 108,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 111,
+      "roadBytes": 168896,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 90944,
+      "objectBytes": 15840
+    },
+    {
+      "id": 113,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 116,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 115,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 114,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 117,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 118,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 119,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 121,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 120,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 123,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 122,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 124,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 125,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 127,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 128,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 129,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 130,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 126,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 131,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 132,
+      "roadBytes": 29120,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 15680,
+      "objectBytes": 0
+    },
+    {
+      "id": 133,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 135,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 134,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 137,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 139,
+      "roadBytes": 99008,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 53312,
+      "objectBytes": 12320
+    },
+    {
+      "id": 136,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 138,
+      "roadBytes": 232960,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 125440,
+      "objectBytes": 0
+    },
+    {
+      "id": 141,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 143,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 140,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 142,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 144,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 146,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 145,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 148,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 149,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 150,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 151,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 147,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 152,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 153,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 154,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 155,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 157,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 156,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 158,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 161,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 159,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 163,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 160,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 162,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 164,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 165,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 166,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 167,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 168,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 169,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 171,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 1760
+    },
+    {
+      "id": 172,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 170,
+      "roadBytes": 250432,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 134848,
+      "objectBytes": 1760
+    },
+    {
+      "id": 173,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 174,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 176,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 175,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 178,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 180,
+      "roadBytes": 128128,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 68992,
+      "objectBytes": 0
+    },
+    {
+      "id": 179,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 177,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 182,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 181,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 184,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 185,
+      "roadBytes": 157248,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 84672,
+      "objectBytes": 0
+    },
+    {
+      "id": 187,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 183,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 186,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 188,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 191,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 189,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 190,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 193,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 192,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 194,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 196,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 195,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 197,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 198,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 200,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 199,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 201,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 202,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 203,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 204,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 205,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 206,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 207,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 208,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 209,
+      "roadBytes": 198016,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 106624,
+      "objectBytes": 0
+    },
+    {
+      "id": 211,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 210,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 212,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 213,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 214,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 216,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 215,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 218,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 219,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 217,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 221,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 223,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 220,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 222,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 226,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 224,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 225,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 229,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 227,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 230,
+      "roadBytes": 168896,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 90944,
+      "objectBytes": 0
+    },
+    {
+      "id": 231,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 232,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 228,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 233,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 236,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 235,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 234,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 238,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 240,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 241,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 239,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 237,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 242,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 243,
+      "roadBytes": 221312,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 119168,
+      "objectBytes": 0
+    },
+    {
+      "id": 245,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 244,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 247,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 249,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 248,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 246,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 250,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 253,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 251,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 255,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 256,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 252,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 254,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 257,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 258,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 260,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 259,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 261,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 263,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 262,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 264,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 267,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 265,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 266,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 270,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 269,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 268,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 272,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 271,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 273,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 274,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 275,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 276,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 279,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 278,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 277,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 281,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 280,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 282,
+      "roadBytes": 180544,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 97216,
+      "objectBytes": 0
+    },
+    {
+      "id": 284,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 283,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 286,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 285,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 287,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 288,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 290,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 292,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 289,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 291,
+      "roadBytes": 302848,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 163072,
+      "objectBytes": 0
+    },
+    {
+      "id": 293,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 0,
+      "faciesBytes": 0,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 0,
+      "faciesBytes": 0,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 1,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 1,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 0,
+      "faciesBytes": 0,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 0,
+      "faciesBytes": 0,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 1,
+      "roadBytes": 0,
+      "terrainBytes": 0,
+      "faciesBytes": 0,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 0,
+      "faciesBytes": 0,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 0,
+      "faciesBytes": 0,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 2,
+      "roadBytes": 0,
+      "terrainBytes": 0,
+      "faciesBytes": 0,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 3,
+      "roadBytes": 0,
+      "terrainBytes": 0,
+      "faciesBytes": 0,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 1,
+      "roadBytes": 0,
+      "terrainBytes": 0,
+      "faciesBytes": 0,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 5,
+      "roadBytes": 0,
+      "terrainBytes": 0,
+      "faciesBytes": 0,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 4,
+      "roadBytes": 0,
+      "terrainBytes": 0,
+      "faciesBytes": 0,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 0,
+      "faciesBytes": 0,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 1,
+      "roadBytes": 0,
+      "terrainBytes": 0,
+      "faciesBytes": 0,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 2,
+      "roadBytes": 0,
+      "terrainBytes": 0,
+      "faciesBytes": 0,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 0,
+      "faciesBytes": 0,
+      "transitionBytes": 0,
+      "objectBytes": 5199120
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 0,
+      "faciesBytes": 0,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 1,
+      "roadBytes": 0,
+      "terrainBytes": 0,
+      "faciesBytes": 0,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 0,
+      "faciesBytes": 0,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 0,
+      "faciesBytes": 0,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 0,
+      "faciesBytes": 0,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 1,
+      "roadBytes": 0,
+      "terrainBytes": 0,
+      "faciesBytes": 0,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 0,
+      "faciesBytes": 0,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 1,
+      "roadBytes": 0,
+      "terrainBytes": 0,
+      "faciesBytes": 0,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 113256,
+      "faciesBytes": 30492,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 1,
+      "roadBytes": 0,
+      "terrainBytes": 113256,
+      "faciesBytes": 30492,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 1,
+      "roadBytes": 0,
+      "terrainBytes": 0,
+      "faciesBytes": 0,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 113256,
+      "faciesBytes": 30492,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 0,
+      "faciesBytes": 0,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 0,
+      "faciesBytes": 0,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 1,
+      "roadBytes": 0,
+      "terrainBytes": 0,
+      "faciesBytes": 0,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 0,
+      "faciesBytes": 0,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 0,
+      "faciesBytes": 0,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 1,
+      "roadBytes": 0,
+      "terrainBytes": 0,
+      "faciesBytes": 0,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 0,
+      "faciesBytes": 0,
+      "transitionBytes": 0,
+      "objectBytes": 194700
+    },
+    {
+      "id": 1,
+      "roadBytes": 0,
+      "terrainBytes": 113256,
+      "faciesBytes": 30492,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 113256,
+      "faciesBytes": 30492,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 1,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 0,
+      "faciesBytes": 0,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 0,
+      "faciesBytes": 0,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 0,
+      "faciesBytes": 0,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 0,
+      "faciesBytes": 0,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 0,
+      "faciesBytes": 0,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 0,
+      "faciesBytes": 0,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 0,
+      "faciesBytes": 0,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 456352,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 245728,
+      "objectBytes": 0
+    },
+    {
+      "id": 1,
+      "roadBytes": 0,
+      "terrainBytes": 0,
+      "faciesBytes": 0,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 2,
+      "roadBytes": 0,
+      "terrainBytes": 0,
+      "faciesBytes": 0,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 0,
+      "faciesBytes": 0,
+      "transitionBytes": 0,
+      "objectBytes": 4099208
+    },
+    {
+      "id": 3,
+      "roadBytes": 0,
+      "terrainBytes": 113256,
+      "faciesBytes": 30492,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 5,
+      "roadBytes": 0,
+      "terrainBytes": 0,
+      "faciesBytes": 0,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 4,
+      "roadBytes": 0,
+      "terrainBytes": 113256,
+      "faciesBytes": 30492,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 0,
+      "faciesBytes": 0,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 0,
+      "faciesBytes": 0,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 0,
+      "faciesBytes": 0,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 0,
+      "faciesBytes": 0,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 0,
+      "faciesBytes": 0,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 0,
+      "faciesBytes": 0,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 1,
+      "roadBytes": 0,
+      "terrainBytes": 0,
+      "faciesBytes": 0,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 0,
+      "faciesBytes": 0,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 0,
+      "faciesBytes": 0,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 1,
+      "roadBytes": 0,
+      "terrainBytes": 113256,
+      "faciesBytes": 30492,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 2,
+      "roadBytes": 0,
+      "terrainBytes": 113256,
+      "faciesBytes": 30492,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 8424,
+      "faciesBytes": 2268,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 0,
+      "faciesBytes": 0,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 0,
+      "faciesBytes": 0,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 0,
+      "faciesBytes": 0,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 0,
+      "faciesBytes": 0,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 0,
+      "faciesBytes": 0,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 0,
+      "faciesBytes": 0,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    },
+    {
+      "id": 0,
+      "roadBytes": 0,
+      "terrainBytes": 0,
+      "faciesBytes": 0,
+      "transitionBytes": 0,
+      "objectBytes": 0
+    }
+  ],
+  "uploadBytes": 77155348,
+  "uploads": 819,
+  "profile": "Iris Xe / Auto settings; native host V8 context (no instrumented-global proxy); actual source prepare/draw/foliage/contact, WebGL calls stubbed, no GPU/raster FPS. One moving camera main pass; excludes reflections/other forward passes/vehicle/full physics.",
+  "route": "Authored World edge 269; start at 970m; fixed xyz; 1.62m/step, position reverses after 1100m; 387.18m cumulative",
+  "cameraReversal": false,
+  "bootMs": 3245.0496220000005,
+  "wallMs": 4118.69397,
+  "frameCount": 240,
+  "sprint": true,
+  "counts": {
+    "initial": 294,
+    "final": 314
+  },
+  "requiredMs": [],
+  "visibleHoleSamples": 0,
+  "sampledEvery": 5,
+  "missingDrawFrames": 0,
+  "missingNearUnderCar": 0,
+  "gapMax": 0,
+  "stats": {
+    "slices": 92,
+    "commits": 88,
+    "steps": 354,
+    "maxSliceMs": 1.6697340000000622,
+    "maxStepMs": 1.6093949999994948,
+    "stage": "commit",
+    "deferredEvictions": 0,
+    "lastSliceMs": 0.06422600000041712
+  },
+  "pcDecor": {
+    "requested": 10,
+    "ready": 36,
+    "decoded": 10,
+    "fallback": 0,
+    "drawHolds": 0,
+    "residentFallbackFrames": 0,
+    "lateTiles": 0,
+    "peakTiles": 34,
+    "retainedBytes": 1032576
+  },
+  "summary": {
+    "total": {
+      "count": 240,
+      "median": 0.568435999999565,
+      "p95": 2.3188310000005004,
+      "p99": 21.908299000000625,
+      "max": 100.79836499999965,
+      "over4": 6,
+      "over12": 5,
+      "over16": 4
+    },
+    "prepare": {
+      "count": 240,
+      "median": 0.06989400000020396,
+      "p95": 0.4682569999995394,
+      "p99": 1.5038580000000366,
+      "max": 2.023631999999452,
+      "over4": 0,
+      "over12": 0,
+      "over16": 0
+    },
+    "objects": {
+      "count": 240,
+      "median": 0.0835239999996702,
+      "p95": 0.3350289999998495,
+      "p99": 0.4392939999997907,
+      "max": 6.767770000000382,
+      "over4": 1,
+      "over12": 0,
+      "over16": 0
+    },
+    "foliage": {
+      "count": 240,
+      "median": 0.28419299999950454,
+      "p95": 1.1826399999999921,
+      "p99": 4.369692000000214,
+      "max": 11.56107400000019,
+      "over4": 3,
+      "over12": 0,
+      "over16": 0
+    },
+    "contacts": {
+      "count": 240,
+      "median": 0.016305000000102154,
+      "p95": 0.08150099999966187,
+      "p99": 21.69933900000069,
+      "max": 97.8347359999998,
+      "over4": 4,
+      "over12": 4,
+      "over16": 3
+    }
+  },
+  "slowest": [
+    {
+      "frame": 27,
+      "d": 1013.74,
+      "parts": {
+        "total": 100.8,
+        "prepare": 0.03,
+        "objects": 0.37,
+        "foliage": 2.56,
+        "contacts": 97.83
+      },
+      "slices": "idle"
+    },
+    {
+      "frame": 0,
+      "d": 970,
+      "parts": {
+        "total": 35.74,
+        "prepare": 0.27,
+        "objects": 1.71,
+        "foliage": 11.56,
+        "contacts": 22.2
+      },
+      "slices": "idle"
+    },
+    {
+      "frame": 58,
+      "d": 1063.96,
+      "parts": {
+        "total": 21.91,
+        "prepare": 0.01,
+        "objects": 0.04,
+        "foliage": 0.16,
+        "contacts": 21.7
+      },
+      "slices": "commit"
+    },
+    {
+      "frame": 221,
+      "d": 1328.02,
+      "parts": {
+        "total": 20.73,
+        "prepare": 2.02,
+        "objects": 6.77,
+        "foliage": 11.2,
+        "contacts": 0.73
+      },
+      "slices": "commit"
+    }
+  ]
+}

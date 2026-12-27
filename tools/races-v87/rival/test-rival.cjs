@@ -2,10 +2,10 @@
 const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),zlib=require('node:zlib');
 const source=path.resolve(process.argv[2]),canonical=path.resolve(process.argv[3]),src=fs.readFileSync(source,'utf8'),ctx={console,TextDecoder,URLSearchParams,Math,location:{search:'?mode=world&car='+(process.env.CAR||'works')},matchMedia:()=>({matches:false}),innerWidth:1920,innerHeight:1080,devicePixelRatio:1,addEventListener(){}};
 vm.createContext(ctx);vm.runInContext(src.slice(0,src.indexOf('var Cn='))+';globalThis.audit={Sn,RallyWorld,Greenvale,RallyWorldAssets,RallyStage};})();',ctx);const {Sn,RallyWorld:W,Greenvale:E,RallyWorldAssets:A}=ctx.audit;const w=W.get(),R=ctx.WorldRender,base=path.join(canonical,'dist/assets/openworld'),meta=JSON.parse(fs.readFileSync(path.join(base,'world-assets.json'))),assets=A.parse(new Uint8Array(zlib.gunzipSync(fs.readFileSync(path.join(base,meta.pack)))));const dummy=()=>Object.create(null),gl=new Proxy({createBuffer:dummy,createFramebuffer:dummy,createTexture:dummy,createRenderbuffer:dummy,createVertexArray:dummy},{get:(o,k)=>k in o?o[k]:(typeof k==='string'&&k===k.toUpperCase()?0:()=>null)});R.create(gl,w,{'world.assets':assets},{small:false});
-const Trials=require(path.join(canonical,'tools/next/events/trial-core.js')),r=ctx.RallyTrialRival,traffic=ctx.RallyWorldTraffic.active(w);
+const Trials=ctx.RallyRegionalTrials,r=ctx.RallyTrialRival,traffic=ctx.RallyWorldTraffic.active(w);
 const data=[];const dt=1/(+process.env.HZ||120);
 function grid(t){
- const e=w.edges[t.edge],dir=Math.sign(t.to-t.from),d=t.from-dir*8,p=Trials.atEdge(e,d),a=Trials.atEdge(e,d-dir*2.7),b=Trials.atEdge(e,d+dir*2.7),h=Math.atan2(b.x-a.x,b.z-a.z);
+ const e=w.authoredEdge?.(t.edge)||w.edges[t.edge],dir=Math.sign(t.to-t.from),d=t.from-dir*8,p=Trials.atEdge(e,d),a=Trials.atEdge(e,d-dir*2.7),b=Trials.atEdge(e,d+dir*2.7),h=Math.atan2(b.x-a.x,b.z-a.z);
  return {rival:{x:p.x-1.45*Math.cos(h),z:p.z+1.45*Math.sin(h),heading:h},player:{x:p.x+1.45*Math.cos(h),z:p.z-1.45*Math.sin(h),heading:h}};
 }
 const trials=Trials.routes(w).filter(t=>!process.env.TRIAL||t.id===process.env.TRIAL),levels=Object.keys(r.levels).filter(t=>!process.env.LEVEL||t===process.env.LEVEL);

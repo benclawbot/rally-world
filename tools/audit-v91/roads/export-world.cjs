@@ -1,0 +1,8 @@
+"use strict";
+const fs=require('node:fs'),vm=require('node:vm');
+const s=fs.readFileSync(process.argv[2],'utf8'),i=s.indexOf("(function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.WorldGeography=api;}"),j=s.indexOf('return {create,drawMap,loadMapTerrain,terrainColor,SURFACES};',i),c={Math};if(i<0||j<0)throw Error('WorldGeography not found');vm.createContext(c);vm.runInContext(s.slice(i,s.indexOf('});',j)+3),c);const w=c.WorldGeography.create(61);
+const a=w.nodes.filter(n=>n.links.length===1).map(n=>({id:n.id,edge:n.links[0],x:n.x,z:n.z,nearestNodes:w.nodes.filter(o=>o.id!==n.id&&o.links.length<4).map(o=>({id:o.id,degree:o.links.length,d:Math.hypot(n.x-o.x,n.z-o.z)})).sort((a,b)=>a.d-b.d).slice(0,8),region:w.regionAt(n.x,n.z).name,waterDistance:w.lakeAt(n.x,n.z).signedDistance}));
+const b=w.lakes.map(l=>({id:l.id,name:l.name,x:l.x,z:l.z,bounds:l.bounds,polygon:l.shoreline.map(p=>[p.x,p.z])}));
+const ed=w.edges.map(e=>({id:e.id,a:e.a,b:e.b,major:e.major,surface:e.surface,width:e.width,length:e.length,points:e.points.map(p=>[p.x,p.z,p.y,p.distance])}));
+const t={bounds:w.bounds,nodes:w.nodes,edges:ed,dead:a,lakes:b,regions:w.regions,settlements:w.settlements};fs.writeFileSync(process.argv[3],JSON.stringify(t));
+console.log(JSON.stringify({dead:a.length,nodes:w.nodes.length,edges:w.edges.length,nearestDeadMedian:a.map(x=>x.nearestNodes.find(n=>n.degree===1)?.d??Infinity).sort((a,b)=>a-b)[69],furthestNode:a.map(x=>x.nearestNodes[0].d).sort((a,b)=>b-a)[0],countsByRegion:a.reduce((o,n)=>(o[n.region]=(o[n.region]||0)+1,o),{})},null,2));

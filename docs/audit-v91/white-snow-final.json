@@ -1,0 +1,19 @@
+[
+  {
+    "trial": "white-ridge-frost",
+    "level": "elite",
+    "finish": true,
+    "time": 130.147,
+    "progress": 2490,
+    "gates": 56,
+    "expectedGates": 56,
+    "peakKmh": 129.3,
+    "offRoadSecs": 0,
+    "maxErr": 1.98,
+    "maxStep": 0.299,
+    "maxYawDeg": 0.13,
+    "contacts": 0,
+    "wrongWay": 0,
+    "stalledAt": null
+  }
+]

@@ -1,0 +1,1046 @@
+{
+  "name": "drives",
+  "bundleSHA256": "5d1b37bb606d8e558a464be44f6b44b75c50712cfbe3fffce7c65df110acb08b",
+  "testedAt": "2026-12-27T19:37:38.988Z",
+  "method": "11 separate physical runs, with one starting spawn each and only production control inputs thereafter. Not one end-to-end cross-country drive.",
+  "pass": true,
+  "regions": 11,
+  "integratedTravelMetres": 2384.9,
+  "runs": [
+    {
+      "region": "glacier",
+      "biome": "snow",
+      "pass": true,
+      "endpointReached": true,
+      "edges": [
+        269,
+        676
+      ],
+      "junction": 477,
+      "turnDegrees": 58.4,
+      "start": [
+        -13848.65,
+        -5895.62
+      ],
+      "end": [
+        -13684.34,
+        -5988.6
+      ],
+      "routeMetres": 216.1,
+      "completedPathMetres": 214.5,
+      "integratedTravelMetres": 214.5,
+      "maxTickDisplacement": 0.0733,
+      "gameTimeSeconds": 45.8,
+      "maxSpeedKmh": 31.7,
+      "maxPathErrorMetres": 0.269,
+      "minTyreEdgeMarginM": 1.164,
+      "offRoadTicks": 0,
+      "impacts": 0,
+      "contacts": 0,
+      "recoveries": 0,
+      "invalidCameraOrCarStates": 0,
+      "cameraChecks": 92,
+      "stalledFiveSecondPeriods": 1,
+      "stalledSnapshots": [
+        {
+          "time": 25.008,
+          "path": 98.16,
+          "speed": 0,
+          "gas": 0,
+          "brake": 0,
+          "target": 0,
+          "blocking": null,
+          "other": [
+            {
+              "id": 11,
+              "edge": 269,
+              "speed": 9.97,
+              "x": -13756,
+              "z": -5889.5
+            },
+            {
+              "id": 24,
+              "edge": 676,
+              "speed": 0,
+              "x": -13732.8,
+              "z": -5908.4
+            },
+            {
+              "id": 5,
+              "edge": 563,
+              "speed": 0,
+              "x": -13724.9,
+              "z": -5896.8
+            }
+          ]
+        }
+      ],
+      "impactEvents": [],
+      "surfaceTicks": {
+        "snow": 5502
+      },
+      "regionsEntered": [
+        "glacier"
+      ],
+      "recordedCameraPoses": [
+        {
+          "s": 0,
+          "x": -13848.65,
+          "z": -5895.62,
+          "heading": 1.463,
+          "kmh": 0.2,
+          "time": 0.008,
+          "weatherElapsed": 0,
+          "seat": "chase"
+        },
+        {
+          "s": 55.3,
+          "x": -13793.35,
+          "z": -5892.6,
+          "heading": 1.58527,
+          "kmh": 31.6,
+          "time": 7.008,
+          "weatherElapsed": 0,
+          "seat": "roof"
+        },
+        {
+          "s": 109.5,
+          "x": -13740.52,
+          "z": -5900.55,
+          "heading": 2.46246,
+          "kmh": 8.8,
+          "time": 32.008,
+          "weatherElapsed": 0,
+          "seat": "driver"
+        },
+        {
+          "s": 164.8,
+          "x": -13714.56,
+          "z": -5949.33,
+          "heading": 2.55119,
+          "kmh": 31.2,
+          "time": 39.508,
+          "weatherElapsed": 0,
+          "seat": "driver"
+        }
+      ]
+    },
+    {
+      "region": "white-ridge",
+      "biome": "snow",
+      "pass": true,
+      "endpointReached": true,
+      "edges": [
+        348,
+        675
+      ],
+      "junction": 476,
+      "turnDegrees": 37.9,
+      "start": [
+        4791.15,
+        -8403.26
+      ],
+      "end": [
+        4988.35,
+        -8347.49
+      ],
+      "routeMetres": 217.9,
+      "completedPathMetres": 216.2,
+      "integratedTravelMetres": 216.1,
+      "maxTickDisplacement": 0.0733,
+      "gameTimeSeconds": 61.3,
+      "maxSpeedKmh": 31.7,
+      "maxPathErrorMetres": 0.282,
+      "minTyreEdgeMarginM": 1.058,
+      "offRoadTicks": 0,
+      "impacts": 0,
+      "contacts": 0,
+      "recoveries": 0,
+      "invalidCameraOrCarStates": 0,
+      "cameraChecks": 123,
+      "stalledFiveSecondPeriods": 1,
+      "stalledSnapshots": [
+        {
+          "time": 20.008,
+          "path": 98.18,
+          "speed": 0,
+          "gas": 0,
+          "brake": 0,
+          "target": 0,
+          "blocking": null,
+          "other": [
+            {
+              "id": 13,
+              "edge": 348,
+              "speed": 9.98,
+              "x": 4874.8,
+              "z": -8371.9
+            },
+            {
+              "id": 7,
+              "edge": 675,
+              "speed": 0.77,
+              "x": 4903.6,
+              "z": -8359.5
+            },
+            {
+              "id": 3,
+              "edge": 562,
+              "speed": 0,
+              "x": 4909.8,
+              "z": -8367.1
+            }
+          ]
+        }
+      ],
+      "impactEvents": [],
+      "surfaceTicks": {
+        "snow": 7360
+      },
+      "regionsEntered": [
+        "white-ridge"
+      ],
+      "recordedCameraPoses": [
+        {
+          "s": 0,
+          "x": 4791.15,
+          "z": -8403.26,
+          "heading": 1.18208,
+          "kmh": 0.2,
+          "time": 0.008,
+          "weatherElapsed": 0,
+          "seat": "chase"
+        },
+        {
+          "s": 55.4,
+          "x": 4843.62,
+          "z": -8385.37,
+          "heading": 1.30638,
+          "kmh": 31.7,
+          "time": 7.008,
+          "weatherElapsed": 0,
+          "seat": "roof"
+        },
+        {
+          "s": 110.6,
+          "x": 4896.96,
+          "z": -8372.16,
+          "heading": 0.90055,
+          "kmh": 12.9,
+          "time": 28.008,
+          "weatherElapsed": 0,
+          "seat": "roof"
+        },
+        {
+          "s": 165.9,
+          "x": 4940.84,
+          "z": -8339.97,
+          "heading": 1.25183,
+          "kmh": 9.2,
+          "time": 45.508,
+          "weatherElapsed": 0,
+          "seat": "driver"
+        }
+      ]
+    },
+    {
+      "region": "pinehaven",
+      "biome": "forest",
+      "pass": true,
+      "endpointReached": true,
+      "edges": [
+        513,
+        649
+      ],
+      "junction": 383,
+      "turnDegrees": 15.6,
+      "start": [
+        -9193.6,
+        -1778.23
+      ],
+      "end": [
+        -9408.52,
+        -1750.78
+      ],
+      "routeMetres": 221.1,
+      "completedPathMetres": 219.5,
+      "integratedTravelMetres": 219.5,
+      "maxTickDisplacement": 0.1109,
+      "gameTimeSeconds": 24.9,
+      "maxSpeedKmh": 47.9,
+      "maxPathErrorMetres": 0.156,
+      "minTyreEdgeMarginM": 0.892,
+      "offRoadTicks": 0,
+      "impacts": 0,
+      "contacts": 0,
+      "recoveries": 0,
+      "invalidCameraOrCarStates": 0,
+      "cameraChecks": 50,
+      "stalledFiveSecondPeriods": 0,
+      "stalledSnapshots": [],
+      "impactEvents": [],
+      "surfaceTicks": {
+        "gravel": 1425,
+        "tarmac": 1560
+      },
+      "regionsEntered": [
+        "pinehaven"
+      ],
+      "recordedCameraPoses": [
+        {
+          "s": 0,
+          "x": -9193.6,
+          "z": -1778.23,
+          "heading": -1.2217,
+          "kmh": 0.3,
+          "time": 0.008,
+          "weatherElapsed": 0,
+          "seat": "chase"
+        },
+        {
+          "s": 56.4,
+          "x": -9247.98,
+          "z": -1763,
+          "heading": -1.32948,
+          "kmh": 47.8,
+          "time": 5.008,
+          "weatherElapsed": 0,
+          "seat": "driver"
+        },
+        {
+          "s": 113.1,
+          "x": -9302.34,
+          "z": -1747.37,
+          "heading": -1.3136,
+          "kmh": 17.6,
+          "time": 15.008,
+          "weatherElapsed": 0,
+          "seat": "chase"
+        },
+        {
+          "s": 172.3,
+          "x": -9361.54,
+          "z": -1747.4,
+          "heading": -1.62407,
+          "kmh": 47.9,
+          "time": 20.008,
+          "weatherElapsed": 0,
+          "seat": "driver"
+        }
+      ]
+    },
+    {
+      "region": "lake-district",
+      "biome": "forest",
+      "pass": true,
+      "endpointReached": true,
+      "edges": [
+        105,
+        644
+      ],
+      "junction": 52,
+      "turnDegrees": 20.9,
+      "start": [
+        6215.52,
+        -3290.37
+      ],
+      "end": [
+        6161.59,
+        -3482.3
+      ],
+      "routeMetres": 217.1,
+      "completedPathMetres": 215.5,
+      "integratedTravelMetres": 215.4,
+      "maxTickDisplacement": 0.1089,
+      "gameTimeSeconds": 25.5,
+      "maxSpeedKmh": 47.1,
+      "maxPathErrorMetres": 0.195,
+      "minTyreEdgeMarginM": 0.89,
+      "offRoadTicks": 0,
+      "impacts": 0,
+      "contacts": 0,
+      "recoveries": 0,
+      "invalidCameraOrCarStates": 0,
+      "cameraChecks": 51,
+      "stalledFiveSecondPeriods": 0,
+      "stalledSnapshots": [],
+      "impactEvents": [],
+      "surfaceTicks": {
+        "gravel": 1294,
+        "tarmac": 1761
+      },
+      "regionsEntered": [
+        "lake-district"
+      ],
+      "recordedCameraPoses": [
+        {
+          "s": 0,
+          "x": 6215.52,
+          "z": -3290.37,
+          "heading": 3.12311,
+          "kmh": 0.3,
+          "time": 0.008,
+          "weatherElapsed": 0,
+          "seat": "chase"
+        },
+        {
+          "s": 54.7,
+          "x": 6220.13,
+          "z": -3344.96,
+          "heading": 3.03772,
+          "kmh": 47.1,
+          "time": 5.008,
+          "weatherElapsed": 0,
+          "seat": "driver"
+        },
+        {
+          "s": 111,
+          "x": 6221.85,
+          "z": -3400.9,
+          "heading": -2.76565,
+          "kmh": 28.5,
+          "time": 13.508,
+          "weatherElapsed": 0,
+          "seat": "chase"
+        },
+        {
+          "s": 166.2,
+          "x": 6199.04,
+          "z": -3450.9,
+          "heading": -2.48489,
+          "kmh": 31.7,
+          "time": 19.508,
+          "weatherElapsed": 0,
+          "seat": "chase"
+        }
+      ]
+    },
+    {
+      "region": "highland",
+      "biome": "alpine",
+      "pass": true,
+      "endpointReached": true,
+      "edges": [
+        443,
+        646
+      ],
+      "junction": 433,
+      "turnDegrees": 58.4,
+      "start": [
+        -1147.55,
+        -2122.69
+      ],
+      "end": [
+        -1324.27,
+        -2156.53
+      ],
+      "routeMetres": 216.3,
+      "completedPathMetres": 214.7,
+      "integratedTravelMetres": 214.5,
+      "maxTickDisplacement": 0.1107,
+      "gameTimeSeconds": 24.9,
+      "maxSpeedKmh": 47.8,
+      "maxPathErrorMetres": 0.357,
+      "minTyreEdgeMarginM": 0.914,
+      "offRoadTicks": 0,
+      "impacts": 0,
+      "contacts": 0,
+      "recoveries": 0,
+      "invalidCameraOrCarStates": 0,
+      "cameraChecks": 50,
+      "stalledFiveSecondPeriods": 0,
+      "stalledSnapshots": [],
+      "impactEvents": [],
+      "surfaceTicks": {
+        "gravel": 1361,
+        "tarmac": 1625
+      },
+      "regionsEntered": [
+        "highland"
+      ],
+      "recordedCameraPoses": [
+        {
+          "s": 0,
+          "x": -1147.56,
+          "z": -2122.7,
+          "heading": -2.47936,
+          "kmh": 0.3,
+          "time": 0.008,
+          "weatherElapsed": 0,
+          "seat": "chase"
+        },
+        {
+          "s": 54.9,
+          "x": -1184.24,
+          "z": -2163.61,
+          "heading": -2.33661,
+          "kmh": 47.2,
+          "time": 5.008,
+          "weatherElapsed": 0,
+          "seat": "driver"
+        },
+        {
+          "s": 110.8,
+          "x": -1228.12,
+          "z": -2195.72,
+          "heading": -1.31384,
+          "kmh": 23.1,
+          "time": 15.508,
+          "weatherElapsed": 0,
+          "seat": "driver"
+        },
+        {
+          "s": 167.8,
+          "x": -1281.14,
+          "z": -2174.44,
+          "heading": -1.18334,
+          "kmh": 47.8,
+          "time": 20.008,
+          "weatherElapsed": 0,
+          "seat": "driver"
+        }
+      ]
+    },
+    {
+      "region": "greenvale",
+      "biome": "meadow",
+      "pass": true,
+      "endpointReached": true,
+      "edges": [
+        330,
+        656
+      ],
+      "junction": 180,
+      "turnDegrees": 41.1,
+      "start": [
+        -5345.84,
+        305.13
+      ],
+      "end": [
+        -5259.38,
+        113.74
+      ],
+      "routeMetres": 219.8,
+      "completedPathMetres": 218.1,
+      "integratedTravelMetres": 218.1,
+      "maxTickDisplacement": 0.113,
+      "gameTimeSeconds": 24.1,
+      "maxSpeedKmh": 48.8,
+      "maxPathErrorMetres": 0.178,
+      "minTyreEdgeMarginM": 0.893,
+      "offRoadTicks": 0,
+      "impacts": 0,
+      "contacts": 0,
+      "recoveries": 0,
+      "invalidCameraOrCarStates": 0,
+      "cameraChecks": 49,
+      "stalledFiveSecondPeriods": 0,
+      "stalledSnapshots": [],
+      "impactEvents": [],
+      "surfaceTicks": {
+        "tarmac": 1868,
+        "gravel": 1021
+      },
+      "regionsEntered": [
+        "greenvale"
+      ],
+      "recordedCameraPoses": [
+        {
+          "s": 0,
+          "x": -5345.84,
+          "z": 305.13,
+          "heading": 2.66751,
+          "kmh": 0.3,
+          "time": 0.008,
+          "weatherElapsed": 0,
+          "seat": "chase"
+        },
+        {
+          "s": 59.2,
+          "x": -5327.07,
+          "z": 249.1,
+          "heading": 2.99125,
+          "kmh": 33,
+          "time": 6.008,
+          "weatherElapsed": 0,
+          "seat": "chase"
+        },
+        {
+          "s": 114.4,
+          "x": -5323.48,
+          "z": 195.15,
+          "heading": 2.47208,
+          "kmh": 37.2,
+          "time": 15.008,
+          "weatherElapsed": 0,
+          "seat": "chase"
+        },
+        {
+          "s": 174,
+          "x": -5286.78,
+          "z": 148.22,
+          "heading": 2.47211,
+          "kmh": 48.2,
+          "time": 19.508,
+          "weatherElapsed": 0,
+          "seat": "chase"
+        }
+      ]
+    },
+    {
+      "region": "copper-creek",
+      "biome": "meadow",
+      "pass": true,
+      "endpointReached": true,
+      "edges": [
+        358,
+        640
+      ],
+      "junction": 345,
+      "turnDegrees": 28.9,
+      "start": [
+        8420.13,
+        -204.49
+      ],
+      "end": [
+        8586.11,
+        -88.6
+      ],
+      "routeMetres": 221.2,
+      "completedPathMetres": 219.6,
+      "integratedTravelMetres": 219.5,
+      "maxTickDisplacement": 0.1114,
+      "gameTimeSeconds": 27.9,
+      "maxSpeedKmh": 48.1,
+      "maxPathErrorMetres": 0.169,
+      "minTyreEdgeMarginM": 0.86,
+      "offRoadTicks": 0,
+      "impacts": 0,
+      "contacts": 0,
+      "recoveries": 0,
+      "invalidCameraOrCarStates": 0,
+      "cameraChecks": 56,
+      "stalledFiveSecondPeriods": 0,
+      "stalledSnapshots": [],
+      "impactEvents": [],
+      "surfaceTicks": {
+        "tarmac": 1659,
+        "gravel": 1695
+      },
+      "regionsEntered": [
+        "copper-creek"
+      ],
+      "recordedCameraPoses": [
+        {
+          "s": 0,
+          "x": 8420.13,
+          "z": -204.49,
+          "heading": 1.158,
+          "kmh": 0.3,
+          "time": 0.008,
+          "weatherElapsed": 0,
+          "seat": "chase"
+        },
+        {
+          "s": 58.5,
+          "x": 8475.5,
+          "z": -185.46,
+          "heading": 1.33768,
+          "kmh": 48.1,
+          "time": 5.008,
+          "weatherElapsed": 0,
+          "seat": "driver"
+        },
+        {
+          "s": 115.4,
+          "x": 8530.47,
+          "z": -173.35,
+          "heading": 0.92994,
+          "kmh": 26.5,
+          "time": 13.008,
+          "weatherElapsed": 0,
+          "seat": "roof"
+        },
+        {
+          "s": 170.8,
+          "x": 8568.56,
+          "z": -133.85,
+          "heading": 0.52692,
+          "kmh": 25.5,
+          "time": 21.008,
+          "weatherElapsed": 0,
+          "seat": "chase"
+        }
+      ]
+    },
+    {
+      "region": "juniper",
+      "biome": "desert",
+      "pass": true,
+      "endpointReached": true,
+      "edges": [
+        616,
+        89
+      ],
+      "junction": 294,
+      "turnDegrees": 29.3,
+      "start": [
+        -10297.43,
+        2738.17
+      ],
+      "end": [
+        -10506.6,
+        2793.83
+      ],
+      "routeMetres": 220.2,
+      "completedPathMetres": 218.6,
+      "integratedTravelMetres": 218.5,
+      "maxTickDisplacement": 0.1103,
+      "gameTimeSeconds": 26.1,
+      "maxSpeedKmh": 47.7,
+      "maxPathErrorMetres": 0.173,
+      "minTyreEdgeMarginM": 0.863,
+      "offRoadTicks": 0,
+      "impacts": 0,
+      "contacts": 0,
+      "recoveries": 0,
+      "invalidCameraOrCarStates": 0,
+      "cameraChecks": 53,
+      "stalledFiveSecondPeriods": 0,
+      "stalledSnapshots": [],
+      "impactEvents": [],
+      "surfaceTicks": {
+        "gravel": 1540,
+        "tarmac": 1592
+      },
+      "regionsEntered": [
+        "juniper"
+      ],
+      "recordedCameraPoses": [
+        {
+          "s": 0,
+          "x": -10297.43,
+          "z": 2738.17,
+          "heading": -1.33578,
+          "kmh": 0.3,
+          "time": 0.008,
+          "weatherElapsed": 0,
+          "seat": "chase"
+        },
+        {
+          "s": 55.2,
+          "x": -10350.78,
+          "z": 2752.46,
+          "heading": -1.25639,
+          "kmh": 29.2,
+          "time": 6.008,
+          "weatherElapsed": 0,
+          "seat": "chase"
+        },
+        {
+          "s": 112.1,
+          "x": -10401.49,
+          "z": 2777.52,
+          "heading": -1.15994,
+          "kmh": 16.1,
+          "time": 16.008,
+          "weatherElapsed": 0,
+          "seat": "roof"
+        },
+        {
+          "s": 168.9,
+          "x": -10457.79,
+          "z": 2785.38,
+          "heading": -1.41576,
+          "kmh": 47.6,
+          "time": 21.008,
+          "weatherElapsed": 0,
+          "seat": "chase"
+        }
+      ]
+    },
+    {
+      "region": "saffron",
+      "biome": "desert",
+      "pass": true,
+      "endpointReached": true,
+      "edges": [
+        560,
+        639
+      ],
+      "junction": 14,
+      "turnDegrees": 27.1,
+      "start": [
+        -4735.87,
+        3784.5
+      ],
+      "end": [
+        -4776.08,
+        3579.62
+      ],
+      "routeMetres": 218.6,
+      "completedPathMetres": 217,
+      "integratedTravelMetres": 216.9,
+      "maxTickDisplacement": 0.112,
+      "gameTimeSeconds": 24.9,
+      "maxSpeedKmh": 48.4,
+      "maxPathErrorMetres": 0.291,
+      "minTyreEdgeMarginM": 0.872,
+      "offRoadTicks": 0,
+      "impacts": 0,
+      "contacts": 0,
+      "recoveries": 0,
+      "invalidCameraOrCarStates": 0,
+      "cameraChecks": 50,
+      "stalledFiveSecondPeriods": 0,
+      "stalledSnapshots": [],
+      "impactEvents": [],
+      "surfaceTicks": {
+        "tarmac": 1956,
+        "gravel": 1030
+      },
+      "regionsEntered": [
+        "saffron"
+      ],
+      "recordedCameraPoses": [
+        {
+          "s": 0,
+          "x": -4735.87,
+          "z": 3784.5,
+          "heading": 3.07029,
+          "kmh": 0.3,
+          "time": 0.008,
+          "weatherElapsed": 0,
+          "seat": "chase"
+        },
+        {
+          "s": 58.6,
+          "x": -4731.68,
+          "z": 3725.92,
+          "heading": 3.07029,
+          "kmh": 48.1,
+          "time": 5.008,
+          "weatherElapsed": 0,
+          "seat": "driver"
+        },
+        {
+          "s": 113.5,
+          "x": -4728.57,
+          "z": 3671.4,
+          "heading": -2.92069,
+          "kmh": 4.3,
+          "time": 14.508,
+          "weatherElapsed": 0,
+          "seat": "roof"
+        },
+        {
+          "s": 168.9,
+          "x": -4752.37,
+          "z": 3621.32,
+          "heading": -2.65497,
+          "kmh": 48.2,
+          "time": 20.008,
+          "weatherElapsed": 0,
+          "seat": "driver"
+        }
+      ]
+    },
+    {
+      "region": "redstone",
+      "biome": "canyon",
+      "pass": true,
+      "endpointReached": true,
+      "edges": [
+        663,
+        155
+      ],
+      "junction": 232,
+      "turnDegrees": 20,
+      "start": [
+        5811.58,
+        4892.46
+      ],
+      "end": [
+        5931.98,
+        4992.65
+      ],
+      "routeMetres": 216.2,
+      "completedPathMetres": 214.6,
+      "integratedTravelMetres": 214.5,
+      "maxTickDisplacement": 0.1107,
+      "gameTimeSeconds": 29.4,
+      "maxSpeedKmh": 47.8,
+      "maxPathErrorMetres": 0.184,
+      "minTyreEdgeMarginM": 0.833,
+      "offRoadTicks": 0,
+      "impacts": 0,
+      "contacts": 0,
+      "recoveries": 0,
+      "invalidCameraOrCarStates": 0,
+      "cameraChecks": 59,
+      "stalledFiveSecondPeriods": 0,
+      "stalledSnapshots": [],
+      "impactEvents": [],
+      "surfaceTicks": {
+        "gravel": 2068,
+        "tarmac": 1461
+      },
+      "regionsEntered": [
+        "redstone"
+      ],
+      "recordedCameraPoses": [
+        {
+          "s": 0,
+          "x": 5811.58,
+          "z": 4892.46,
+          "heading": -0.93044,
+          "kmh": 0.3,
+          "time": 0.008,
+          "weatherElapsed": 0,
+          "seat": "chase"
+        },
+        {
+          "s": 54.4,
+          "x": 5789.19,
+          "z": 4937.54,
+          "heading": 0.35964,
+          "kmh": 21.8,
+          "time": 10.008,
+          "weatherElapsed": 0,
+          "seat": "roof"
+        },
+        {
+          "s": 109.3,
+          "x": 5828.74,
+          "z": 4972.85,
+          "heading": 1.45811,
+          "kmh": 33.7,
+          "time": 20.008,
+          "weatherElapsed": 0,
+          "seat": "driver"
+        },
+        {
+          "s": 166.9,
+          "x": 5885.42,
+          "z": 4983.14,
+          "heading": 1.37685,
+          "kmh": 47.8,
+          "time": 24.508,
+          "weatherElapsed": 0,
+          "seat": "driver"
+        }
+      ]
+    },
+    {
+      "region": "mesa",
+      "biome": "canyon",
+      "pass": true,
+      "endpointReached": true,
+      "edges": [
+        137,
+        633
+      ],
+      "junction": 70,
+      "turnDegrees": 29.5,
+      "start": [
+        13330.03,
+        3204.14
+      ],
+      "end": [
+        13482.1,
+        3059.17
+      ],
+      "routeMetres": 219,
+      "completedPathMetres": 217.4,
+      "integratedTravelMetres": 217.4,
+      "maxTickDisplacement": 0.1103,
+      "gameTimeSeconds": 39.8,
+      "maxSpeedKmh": 47.7,
+      "maxPathErrorMetres": 0.169,
+      "minTyreEdgeMarginM": 0.881,
+      "offRoadTicks": 0,
+      "impacts": 0,
+      "contacts": 0,
+      "recoveries": 0,
+      "invalidCameraOrCarStates": 0,
+      "cameraChecks": 80,
+      "stalledFiveSecondPeriods": 1,
+      "stalledSnapshots": [
+        {
+          "time": 20.008,
+          "path": 99.38,
+          "speed": 0,
+          "gas": 0,
+          "brake": 0,
+          "target": 0,
+          "blocking": null,
+          "other": [
+            {
+              "id": 1,
+              "edge": 137,
+              "speed": 1.32,
+              "x": 13405.8,
+              "z": 3154.8
+            },
+            {
+              "id": 5,
+              "edge": 137,
+              "speed": 13.01,
+              "x": 13406.6,
+              "z": 3158.1
+            }
+          ]
+        }
+      ],
+      "impactEvents": [],
+      "surfaceTicks": {
+        "gravel": 4775
+      },
+      "regionsEntered": [
+        "mesa"
+      ],
+      "recordedCameraPoses": [
+        {
+          "s": 0,
+          "x": 13330.03,
+          "z": 3204.14,
+          "heading": 2.28418,
+          "kmh": 0.3,
+          "time": 0.008,
+          "weatherElapsed": 0,
+          "seat": "chase"
+        },
+        {
+          "s": 59.5,
+          "x": 13377.77,
+          "z": 3168.54,
+          "heading": 2.09612,
+          "kmh": 41,
+          "time": 5.508,
+          "weatherElapsed": 0,
+          "seat": "roof"
+        },
+        {
+          "s": 116.9,
+          "x": 13429.03,
+          "z": 3143.65,
+          "heading": 2.40112,
+          "kmh": 31.7,
+          "time": 28.508,
+          "weatherElapsed": 0,
+          "seat": "chase"
+        },
+        {
+          "s": 173.1,
+          "x": 13462.78,
+          "z": 3098.84,
+          "heading": 2.60806,
+          "kmh": 34.4,
+          "time": 34.508,
+          "weatherElapsed": 0,
+          "seat": "chase"
+        }
+      ]
+    }
+  ]
+}

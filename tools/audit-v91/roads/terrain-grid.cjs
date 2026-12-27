@@ -1,0 +1,4 @@
+"use strict";
+const fs=require('node:fs'),vm=require('node:vm');const s=fs.readFileSync(process.argv[2],'utf8'),i=s.indexOf("(function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.WorldGeography=api;}"),j=s.indexOf('return {create,drawMap,loadMapTerrain,terrainColor,SURFACES};',i),c={Math};vm.createContext(c);vm.runInContext(s.slice(i,s.indexOf('});',j)+3),c);const w=c.WorldGeography.create(61),step=50,W=641,H=361,arr=new Float32Array(W*H*2),time=Date.now();
+for(let j=0;j<H;j++){for(let i=0;i<W;i++){let x=-16000+i*step,z=-9000+j*step,k=(j*W+i)*2;arr[k]=w.terrainHeight(x,z);arr[k+1]=w.roadHeight(x,z);}if(j%50===0)console.error(j,H,Date.now()-time);}
+fs.writeFileSync(process.argv[3],Buffer.from(arr.buffer));console.error('done',Date.now()-time);

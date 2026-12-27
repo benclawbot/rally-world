@@ -67,7 +67,11 @@ function makePlan(q){
   const m=q.offset+i*q.step,a=track(q,m-5),p=track(q,m),b=track(q,m+5);
   const k=Math.abs(angle(b.h-a.h))/10;
   const g=clamp(q.world.sample(p.x,p.z).grip??.74,.25,1.1);q.grip[i]=g;
-  q.plan[i]=Math.min(q.spec.max, Math.sqrt(9.81*g*q.level.turn/Math.max(.00002,k)));
+  // Reserve lateral force through tighter bends: pure-pursuit line correction
+  // plus finite steering/longitudinal braking consumes the same grip circle.
+  // All difficulty tiers retain strictly ordered grip utilization.
+  const bendReserve=1-.12*clamp((k-.009)/.038,0,1);
+  q.plan[i]=Math.min(q.spec.max, Math.sqrt(9.81*g*q.level.turn*bendReserve/Math.max(.00002,k)));
   // Progressive braking after the finish, not an instant frozen pose.
   if(m>q.trial.length+7)q.plan[i]=Math.min(q.plan[i],Math.sqrt(Math.max(0,2*5.0*(q.trial.length+42-m))));
  }
@@ -83,7 +87,7 @@ function targetAt(q,m){
 function start(car,trial,difficulty,grid){
  const key=Number.isInteger(difficulty)?IDS[clamp(difficulty,0,4)]:String(difficulty??"sport").toLowerCase();
  const difficultyKey=Object.hasOwn(LEVELS,key)?key:"sport",level=LEVELS[difficultyKey];
- const world=car?.c?.world,edge=world?.edges[trial?.edge],g=grid?.rival;
+ const world=car?.c?.world,edge=world?.authoredEdge?.(trial?.edge)||world?.edges[trial?.edge],g=grid?.rival;
  if(!world||!edge||!g||!trial.gates?.length||![g.x,g.z,g.heading].every(Number.isFinite))throw Error("Invalid head-to-head grid");
  const spec=vehicle(RallyStage.sedan.id==="ferrari"?"ferrari":"bmw"),dir=Math.sign(trial.to-trial.from);
  const model={id:-87001,kind:spec.kind,tint:spec.kind==="ferrari"?[.12,.52,.86]:[.91,.54,.07],edge,dir,s:trial.from-dir*8,

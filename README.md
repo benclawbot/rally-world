@@ -4,9 +4,17 @@
 
 *Hero illustration is photorealistic concept art; the gameplay and garage images below are actual engine renders.*
 
-**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=90)** · Desktop and mobile
+**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=91)** · Desktop and mobile
 
 Explore a 576 km² open world based on the supplied map's traced road network, or race eight timed WRC-inspired stages from Welsh mud to Swedish snow. Formerly Fir Pass Rally; the original public URL remains valid.
+
+## V91 — Connected Open World roads
+
+- 107 new drivable links, adding 108.87 km of roads to the original Open World. The physical network has 684 edges and 488 junction nodes, covering 537.06 km, with zero degree-one road ends and one connected component.
+- Corrected three previously disconnected at-grade crossings. New links follow terrain contours and use real turning/grade/shoulder geometry, not decorative map lines.
+- The eight original regional race routes and grids, all original authored road geometry and the 12 lake outlines remain exact. Navigation, traffic and terrain generation share the new physical graph; the atlas reflects it directly.
+
+[Road network implementation and test evidence](docs/audit-v91/README.md).
 
 ## V90 — Four-wheel surface traction and chassis calibration
 

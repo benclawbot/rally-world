@@ -1,0 +1,7 @@
+{
+  "runtime": "audit-v86/v91-roads/smoothed/dist/rally.js",
+  "worker": "world-geometry-worker-a030aaa26fbb87cd.js",
+  "workerSha": "a030aaa26fbb87cdbc5af958bd471ab6ebccb30dd70bcaf382d7f1c95d99328b",
+  "fingerprint": "5e50e9ac9554c8181e754b65ec0bcd6980069339add68f977e30f6b443dbe407",
+  "planBytes": 76162
+}

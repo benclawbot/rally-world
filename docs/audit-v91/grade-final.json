@@ -1,0 +1,45 @@
+{
+  "maxGrade": 10.8,
+  "maxCutBefore": 143.428,
+  "maxCutAfter": 30.813,
+  "medianRmsBefore": 11.285,
+  "medianRmsAfter": 2.559,
+  "largest": [
+    {
+      "a": 437,
+      "b": 63,
+      "before": 48.999,
+      "after": 30.813
+    },
+    {
+      "a": 163,
+      "b": 389,
+      "before": 32.013,
+      "after": 25.397
+    },
+    {
+      "a": 232,
+      "b": 293,
+      "before": 122.476,
+      "after": 25.322
+    },
+    {
+      "a": 359,
+      "b": 365,
+      "before": 36.813,
+      "after": 25.024
+    },
+    {
+      "a": 49,
+      "b": 188,
+      "before": 143.428,
+      "after": 24.836
+    },
+    {
+      "a": 449,
+      "b": 327,
+      "before": 32.524,
+      "after": 24.366
+    }
+  ]
+}

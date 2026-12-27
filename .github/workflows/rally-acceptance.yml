@@ -76,3 +76,5 @@ jobs:
         run: |
           node tools/audit-v90/chassis/test_chassis.cjs dist/rally.js dist/rally-aa18c3600ce2e579.js dist/assets
           node tools/audit-v90/chassis/test_split_caps.cjs dist/rally.js
+      - name: Verify V91 connected roads, authored race geometry and shared routing
+        run: node tools/audit-v91/roads/test-network.cjs dist/rally-d217b26197f7e975.js dist/rally.js "$RUNNER_TEMP/connected-roads-v91.json"
