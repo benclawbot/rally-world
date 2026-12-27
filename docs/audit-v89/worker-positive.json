@@ -1,0 +1,142 @@
+{
+  "workerProof": {
+    "mode": "positive",
+    "workerName": "world-geometry-worker-15d2d4773e764916.js",
+    "created": 3,
+    "ready": 3,
+    "submitted": 538,
+    "results": 538,
+    "errors": 0,
+    "accepted": 538,
+    "missing": 0
+  },
+  "sha": "c1fa9c1d812f1c794ecab2960349fad803d733967c7b7bc1df7f1eac0afcf58f",
+  "profile": "Iris Xe / Auto settings; native host V8 context (no instrumented-global proxy); actual source prepare/draw/foliage/contact, WebGL calls stubbed, no GPU/raster FPS. One moving camera main pass; excludes reflections/other forward passes/vehicle/full physics.",
+  "route": "World edge 310; start at 180m; 1.62m/step, position reverses after 1100m; 775.98m cumulative",
+  "cameraReversal": true,
+  "bootMs": 4192.8004,
+  "wallMs": 8102.055012,
+  "frameCount": 480,
+  "sprint": true,
+  "counts": {
+    "initial": 293,
+    "final": 316
+  },
+  "requiredMs": [],
+  "visibleHoleSamples": 0,
+  "sampledEvery": 5,
+  "missingDrawFrames": 0,
+  "missingNearUnderCar": 0,
+  "gapMax": 0,
+  "stats": {
+    "slices": 242,
+    "commits": 228,
+    "steps": 930,
+    "maxSliceMs": 1.99670100000003,
+    "maxStepMs": 1.3001029999995808,
+    "stage": "commit",
+    "deferredEvictions": 0,
+    "lastSliceMs": 0.3143080000008922
+  },
+  "pcDecor": {
+    "requested": 16,
+    "ready": 40,
+    "decoded": 16,
+    "fallback": 0,
+    "drawHolds": 0,
+    "residentFallbackFrames": 0,
+    "lateTiles": 0,
+    "peakTiles": 32,
+    "retainedBytes": 14755840
+  },
+  "summary": {
+    "total": {
+      "count": 480,
+      "median": 2.059664000000339,
+      "p95": 3.9128300000002127,
+      "p99": 10.032602999999654,
+      "max": 39.47161899999992,
+      "over4": 22,
+      "over12": 4,
+      "over16": 3
+    },
+    "prepare": {
+      "count": 480,
+      "median": 0.17045300000063435,
+      "p95": 0.5292170000011538,
+      "p99": 1.1633600000004662,
+      "max": 3.262061000000358,
+      "over4": 0,
+      "over12": 0,
+      "over16": 0
+    },
+    "objects": {
+      "count": 480,
+      "median": 0.1679599999988568,
+      "p95": 0.5166090000002441,
+      "p99": 1.327595000000656,
+      "max": 4.424451000000772,
+      "over4": 1,
+      "over12": 0,
+      "over16": 0
+    },
+    "foliage": {
+      "count": 480,
+      "median": 1.6060990000005404,
+      "p95": 3.2064979999995558,
+      "p99": 9.78733899999861,
+      "max": 38.368647999999666,
+      "over4": 15,
+      "over12": 2,
+      "over16": 2
+    },
+    "contacts": {
+      "count": 480,
+      "median": 0.03545300000041607,
+      "p95": 0.08260299999983545,
+      "p99": 0.16932200000155717,
+      "max": 1.0390459999998711,
+      "over4": 0,
+      "over12": 0,
+      "over16": 0
+    }
+  },
+  "slowest": [
+    {
+      "frame": 185,
+      "d": 479.70000000000005,
+      "parts": {
+        "total": 39.47,
+        "prepare": 0.03,
+        "objects": 0.62,
+        "foliage": 38.37,
+        "contacts": 0.46
+      },
+      "slices": "commit"
+    },
+    {
+      "frame": 0,
+      "d": 180,
+      "parts": {
+        "total": 27.6,
+        "prepare": 0.17,
+        "objects": 0.99,
+        "foliage": 25.39,
+        "contacts": 1.04
+      },
+      "slices": "idle"
+    },
+    {
+      "frame": 309,
+      "d": 680.58,
+      "parts": {
+        "total": 16.67,
+        "prepare": 2.39,
+        "objects": 4.42,
+        "foliage": 9.79,
+        "contacts": 0.07
+      },
+      "slices": "terrain upload"
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "size": [
+    4608,
+    2592
+  ],
+  "bytes": 481908,
+  "centers": [
+    {
+      "name": "Glacier Tarn",
+      "centerRGB": [
+        20,
+        58,
+        88
+      ],
+      "shorelineVertices": 981
+    },
+    {
+      "name": "Frostmere",
+      "centerRGB": [
+        20,
+        58,
+        88
+      ],
+      "shorelineVertices": 1609
+    },
+    {
+      "name": "Crown Lake",
+      "centerRGB": [
+        20,
+        58,
+        88
+      ],
+      "shorelineVertices": 1760
+    },
+    {
+      "name": "Longwater",
+      "centerRGB": [
+        20,
+        58,
+        88
+      ],
+      "shorelineVertices": 2074
+    },
+    {
+      "name": "Pine Lake",
+      "centerRGB": [
+        20,
+        58,
+        88
+      ],
+      "shorelineVertices": 1835
+    },
+    {
+      "name": "Greenvale Lake",
+      "centerRGB": [
+        20,
+        58,
+        88
+      ],
+      "shorelineVertices": 2061
+    },
+    {
+      "name": "Copper Lake",
+      "centerRGB": [
+        20,
+        58,
+        88
+      ],
+      "shorelineVertices": 1081
+    },
+    {
+      "name": "Mirror Lake",
+      "centerRGB": [
+        20,
+        58,
+        88
+      ],
+      "shorelineVertices": 1245
+    },
+    {
+      "name": "Juniper Reservoir",
+      "centerRGB": [
+        20,
+        58,
+        88
+      ],
+      "shorelineVertices": 1157
+    },
+    {
+      "name": "Silverwater",
+      "centerRGB": [
+        21,
+        59,
+        90
+      ],
+      "shorelineVertices": 880
+    },
+    {
+      "name": "Saffron Oasis",
+      "centerRGB": [
+        20,
+        58,
+        88
+      ],
+      "shorelineVertices": 1131
+    },
+    {
+      "name": "Mesa Spring",
+      "centerRGB": [
+        20,
+        58,
+        88
+      ],
+      "shorelineVertices": 830
+    }
+  ]
+}

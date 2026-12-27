@@ -63,3 +63,12 @@ jobs:
           node tools/audit-v88/audio/replay-impact.cjs dist
           node tools/audit-v88/visual/tests/graphics-policy.cjs dist/rally-c0a30f412471efd8.js dist/rally.js "$RUNNER_TEMP/v88-gpu.json"
           node tools/audit-v88/visual/tests/weather-dispatch.cjs dist/rally-c0a30f412471efd8.js dist/rally.js "$RUNNER_TEMP/v88-weather.json"
+      - name: Verify V89 World Atlas geography and UI, monotonic loading and persistent PC benchmark
+        run: |
+          node tools/audit-v89/cartography/test-geometry.cjs dist/rally-c1fa9c1d812f1c79.js dist/rally.js
+          node tools/audit-v89/map/test-atlas.cjs . tools/test_stage_entry.cjs
+          node tools/audit-v89/performance/tests/benchmark.cjs dist/rally.js "$RUNNER_TEMP/benchmark-v89.json"
+          node tools/audit-v89/performance/tests/progress.cjs dist/rally.js
+          node tools/audit-v89/performance/tests/render-policy.cjs dist/rally-c1fa9c1d812f1c79.js dist/rally.js
+          node tools/performance/pool-lifecycle.cjs dist/rally.js
+          node tools/performance/queue-regression.cjs dist/rally.js

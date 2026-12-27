@@ -1,0 +1,1664 @@
+[
+ {
+  "mode": "wrc",
+  "state": {
+   "labels": [
+    {
+     "at": 24.900000000023283,
+     "pct": "",
+     "label": "Loading Rally World\u2026",
+     "hidden": false
+    },
+    {
+     "at": 121.20000000001164,
+     "pct": "",
+     "label": "Loading stage\u2026",
+     "hidden": false
+    },
+    {
+     "at": 133.80000000004657,
+     "pct": "3%",
+     "label": "Loading stage\u2026",
+     "hidden": false
+    },
+    {
+     "at": 144.70000000001164,
+     "pct": "7%",
+     "label": "Loading stage\u2026",
+     "hidden": false
+    },
+    {
+     "at": 190.40000000002328,
+     "pct": "10%",
+     "label": "Loading stage\u2026",
+     "hidden": false
+    },
+    {
+     "at": 303.80000000004657,
+     "pct": "14%",
+     "label": "Loading stage\u2026",
+     "hidden": false
+    },
+    {
+     "at": 390.6000000000349,
+     "pct": "17%",
+     "label": "Loading stage\u2026",
+     "hidden": false
+    },
+    {
+     "at": 420.20000000001164,
+     "pct": "21%",
+     "label": "Loading stage\u2026",
+     "hidden": false
+    },
+    {
+     "at": 484.80000000004657,
+     "pct": "24%",
+     "label": "Loading stage\u2026",
+     "hidden": false
+    },
+    {
+     "at": 532.1000000000349,
+     "pct": "28%",
+     "label": "Loading stage\u2026",
+     "hidden": false
+    },
+    {
+     "at": 547.8000000000466,
+     "pct": "31%",
+     "label": "Loading stage\u2026",
+     "hidden": false
+    },
+    {
+     "at": 554.5,
+     "pct": "34%",
+     "label": "Loading stage\u2026",
+     "hidden": false
+    },
+    {
+     "at": 557.3000000000466,
+     "pct": "38%",
+     "label": "Loading stage\u2026",
+     "hidden": false
+    },
+    {
+     "at": 563.9000000000233,
+     "pct": "41%",
+     "label": "Loading stage\u2026",
+     "hidden": false
+    },
+    {
+     "at": 564.7000000000116,
+     "pct": "45%",
+     "label": "Loading stage\u2026",
+     "hidden": false
+    },
+    {
+     "at": 611.8000000000466,
+     "pct": "48%",
+     "label": "Loading stage\u2026",
+     "hidden": false
+    },
+    {
+     "at": 613.7000000000116,
+     "pct": "52%",
+     "label": "Loading stage\u2026",
+     "hidden": false
+    },
+    {
+     "at": 614.7000000000116,
+     "pct": "55%",
+     "label": "Loading stage\u2026",
+     "hidden": false
+    },
+    {
+     "at": 617.5,
+     "pct": "59%",
+     "label": "Loading stage\u2026",
+     "hidden": false
+    },
+    {
+     "at": 617.5,
+     "pct": "62%",
+     "label": "Loading stage\u2026",
+     "hidden": false
+    },
+    {
+     "at": 620.8000000000466,
+     "pct": "66%",
+     "label": "Loading stage\u2026",
+     "hidden": false
+    },
+    {
+     "at": 622.2000000000116,
+     "pct": "69%",
+     "label": "Loading stage\u2026",
+     "hidden": false
+    },
+    {
+     "at": 623.8000000000466,
+     "pct": "72%",
+     "label": "Loading stage\u2026",
+     "hidden": false
+    },
+    {
+     "at": 625.1000000000349,
+     "pct": "76%",
+     "label": "Loading stage\u2026",
+     "hidden": false
+    },
+    {
+     "at": 628.3000000000466,
+     "pct": "79%",
+     "label": "Loading stage\u2026",
+     "hidden": false
+    },
+    {
+     "at": 649,
+     "pct": "83%",
+     "label": "Loading stage\u2026",
+     "hidden": false
+    },
+    {
+     "at": 656.9000000000233,
+     "pct": "86%",
+     "label": "Loading stage\u2026",
+     "hidden": false
+    },
+    {
+     "at": 972.5,
+     "pct": "90%",
+     "label": "Loading stage\u2026",
+     "hidden": false
+    },
+    {
+     "at": 1136,
+     "pct": "93%",
+     "label": "Loading stage\u2026",
+     "hidden": false
+    },
+    {
+     "at": 1150.9000000000233,
+     "pct": "97%",
+     "label": "Loading stage\u2026",
+     "hidden": false
+    },
+    {
+     "at": 1208.2000000000116,
+     "pct": "100%",
+     "label": "Loading stage\u2026",
+     "hidden": false
+    },
+    {
+     "at": 2794.5,
+     "pct": "94%",
+     "label": "Preparing vehicle shaders\u2026",
+     "hidden": false
+    },
+    {
+     "at": 2877,
+     "pct": "98%",
+     "label": "Warming cockpit, mirrors and dashboard\u2026",
+     "hidden": false
+    },
+    {
+     "at": 2931.5,
+     "pct": "98%",
+     "label": "Warming cockpit, mirrors and dashboard\u2026",
+     "hidden": true
+    }
+   ],
+   "marks": [],
+   "ready": 2931.5
+  },
+  "res": [
+   {
+    "path": "/pwa.js",
+    "begin": 11.800000000046566,
+    "end": 16,
+    "bytes": 2179
+   },
+   {
+    "path": "/rally-8d6d3329aae1148e.js",
+    "begin": 12,
+    "end": 49.5,
+    "bytes": 3745056
+   },
+   {
+    "path": "/assets/vehicle-wreck/works-5424eff991ed69e7.bin.gz",
+    "begin": 117.90000000002328,
+    "end": 134.10000000003492,
+    "bytes": 275244
+   },
+   {
+    "path": "/assets/stage-tour/fafe-e6425f2373cf71.bin.gz",
+    "begin": 118.30000000004657,
+    "end": 190.20000000001164,
+    "bytes": 4498613
+   },
+   {
+    "path": "/assets/cabin-variant-works22b-22a72c4942deff44.bin.gz",
+    "begin": 118.40000000002328,
+    "end": 138.20000000001164,
+    "bytes": 575118
+   },
+   {
+    "path": "/assets/cockpit-e31025d5f51b9448.bin.gz",
+    "begin": 118.60000000003492,
+    "end": 209.70000000001164,
+    "bytes": 6445229
+   },
+   {
+    "path": "/assets/forest.json",
+    "begin": 118.90000000002328,
+    "end": 129.90000000002328,
+    "bytes": 1146
+   },
+   {
+    "path": "/assets/plants.json",
+    "begin": 119,
+    "end": 132.10000000003492,
+    "bytes": 595
+   },
+   {
+    "path": "/assets/plants.raw.gz",
+    "begin": 119,
+    "end": 149.5,
+    "bytes": 917461
+   },
+   {
+    "path": "/assets/flock.webp",
+    "begin": 119.20000000001164,
+    "end": 156.70000000001164,
+    "bytes": 1547118
+   },
+   {
+    "path": "/assets/proc-forest-dry-v84-10e6f1bc3e982a51.webp",
+    "begin": 119.30000000004657,
+    "end": 158.10000000003492,
+    "bytes": 1161358
+   },
+   {
+    "path": "/assets/boughs-b541578563e352e7.webp",
+    "begin": 119.40000000002328,
+    "end": 183.30000000004657,
+    "bytes": 2165802
+   },
+   {
+    "path": "/assets/grit.jpg",
+    "begin": 119.60000000003492,
+    "end": 171.90000000002328,
+    "bytes": 1427089
+   },
+   {
+    "path": "/assets/bark-c8bed663ed7c398c.webp",
+    "begin": 119.60000000003492,
+    "end": 165.20000000001164,
+    "bytes": 341524
+   },
+   {
+    "path": "/assets/soil.jpg",
+    "begin": 119.70000000001164,
+    "end": 174.30000000004657,
+    "bytes": 773516
+   },
+   {
+    "path": "/assets/asphalt.jpg",
+    "begin": 119.70000000001164,
+    "end": 181.20000000001164,
+    "bytes": 1179726
+   },
+   {
+    "path": "/assets/fibre.jpg",
+    "begin": 119.80000000004657,
+    "end": 201.60000000003492,
+    "bytes": 2570623
+   },
+   {
+    "path": "/assets/leather.jpg",
+    "begin": 120,
+    "end": 201.90000000002328,
+    "bytes": 1109504
+   },
+   {
+    "path": "/assets/proc-flora-v84-9609e4cf00c266dd.webp",
+    "begin": 120.10000000003492,
+    "end": 204.90000000002328,
+    "bytes": 1254080
+   },
+   {
+    "path": "/assets/proc-detail-v84-82354084ad3b815f.webp",
+    "begin": 120.10000000003492,
+    "end": 207.40000000002328,
+    "bytes": 1242758
+   },
+   {
+    "path": "/assets/proc-mesh-v83-716b0c22f1cab086.raw.gz",
+    "begin": 120.20000000001164,
+    "end": 216.30000000004657,
+    "bytes": 736502
+   },
+   {
+    "path": "/assets/scenery/fans-add49c8d852fa6.webp",
+    "begin": 120.30000000004657,
+    "end": 209,
+    "bytes": 236384
+   },
+   {
+    "path": "/assets/proc-verge-v84-f91178be29047f0f.webp",
+    "begin": 120.40000000002328,
+    "end": 215.40000000002328,
+    "bytes": 263238
+   },
+   {
+    "path": "/assets/scenery/stone-6a65085fccd80e.webp",
+    "begin": 120.5,
+    "end": 218.70000000001164,
+    "bytes": 433810
+   },
+   {
+    "path": "/assets/scenery/shingle-3f5f5cf461f030.webp",
+    "begin": 120.5,
+    "end": 220.90000000002328,
+    "bytes": 552524
+   },
+   {
+    "path": "/assets/scenery/architecture-detail-ground-v66.webp",
+    "begin": 120.60000000003492,
+    "end": 271.1000000000349,
+    "bytes": 8714896
+   },
+   {
+    "path": "/assets/scenery/sky-por-445ff3f44f3e83.jpg",
+    "begin": 120.70000000001164,
+    "end": 223.70000000001164,
+    "bytes": 579929
+   },
+   {
+    "path": "/assets/scenery/radiance-por-34720c3359de80.png",
+    "begin": 120.80000000004657,
+    "end": 225.60000000003492,
+    "bytes": 561343
+   },
+   {
+    "path": "/assets/scenery/gravelly_sand-76adbb7f6c2122.jpg",
+    "begin": 120.90000000002328,
+    "end": 228.10000000003492,
+    "bytes": 672503
+   },
+   {
+    "path": "/assets/scenery/aerial_grass_rock-dd6e57b77ce3d2.webp",
+    "begin": 121,
+    "end": 227.60000000003492,
+    "bytes": 314098
+   },
+   {
+    "path": "/assets/works-wheel-roles-11621cdce8bed3bb.bin.gz",
+    "begin": 121.10000000003492,
+    "end": 231.5,
+    "bytes": 1323253
+   },
+   {
+    "path": "/assets/subaru22b-v52-paint-3ed993d370b199e3.webp",
+    "begin": 121.10000000003492,
+    "end": 291.80000000004657,
+    "bytes": 2215104
+   },
+   {
+    "path": "/assets/works-view-2ea55ac5620c6c4c.webp",
+    "begin": 2794.600000000035,
+    "end": 2800.100000000035,
+    "bytes": 34848
+   },
+   {
+    "path": "/assets/gr-view-249339c5afb7ca66.webp",
+    "begin": 2794.8000000000466,
+    "end": 2800.2000000000116,
+    "bytes": 37980
+   },
+   {
+    "path": "/assets/i20-view-b87f529044113159.webp",
+    "begin": 2794.8000000000466,
+    "end": 2800.3000000000466,
+    "bytes": 38132
+   },
+   {
+    "path": "/assets/a3-view-e77152d74f267883.webp",
+    "begin": 2794.8000000000466,
+    "end": 2800.8000000000466,
+    "bytes": 35330
+   },
+   {
+    "path": "/assets/world/map-terrain-61.webp",
+    "begin": 2796.3000000000466,
+    "end": 2803.4000000000233,
+    "bytes": 244478
+   },
+   {
+    "path": "/assets/scene-sound-v1/works.wav",
+    "begin": 2896.4000000000233,
+    "end": 2908.3000000000466,
+    "bytes": 147502
+   },
+   {
+    "path": "/assets/scene-sound-v1/crash.wav",
+    "begin": 2896.600000000035,
+    "end": 2910.5,
+    "bytes": 413808
+   },
+   {
+    "path": "/assets/scene-sound-v1/jump.wav",
+    "begin": 2896.600000000035,
+    "end": 2911.2000000000116,
+    "bytes": 230516
+   },
+   {
+    "path": "/assets/scene-sound-v1/land.wav",
+    "begin": 2896.600000000035,
+    "end": 2911.7000000000116,
+    "bytes": 263144
+   },
+   {
+    "path": "/assets/scene-sound-v1/scrape.wav",
+    "begin": 2896.7000000000116,
+    "end": 2911.4000000000233,
+    "bytes": 225160
+   },
+   {
+    "path": "/assets/scene-sound-v1/gravel.wav",
+    "begin": 2896.8000000000466,
+    "end": 2928,
+    "bytes": 911660
+   },
+   {
+    "path": "/assets/scene-sound-v1/snow.wav",
+    "begin": 2897,
+    "end": 2927.100000000035,
+    "bytes": 632524
+   },
+   {
+    "path": "/assets/scene-sound-v1/wind.wav",
+    "begin": 2897,
+    "end": 2938.600000000035,
+    "bytes": 912524
+   },
+   {
+    "path": "/assets/scene-sound-v1/rain.wav",
+    "begin": 2897.100000000035,
+    "end": 2942.8000000000466,
+    "bytes": 1104140
+   },
+   {
+    "path": "/assets/scene-sound-v1/meadow.wav",
+    "begin": 2897.2000000000116,
+    "end": 2956,
+    "bytes": 1877740
+   },
+   {
+    "path": "/assets/scene-sound-v1/spray.wav",
+    "begin": 2897.3000000000466,
+    "end": 2953.9000000000233,
+    "bytes": 916844
+   },
+   {
+    "path": "/assets/scene-sound-v1/skid.wav",
+    "begin": 2897.3000000000466,
+    "end": 2943.600000000035,
+    "bytes": 294860
+   },
+   {
+    "path": "/assets/recorded-engine/works-antilag_bang_1-109b23a840d2.wav",
+    "begin": 2897.8000000000466,
+    "end": 2944.3000000000466,
+    "bytes": 30912
+   },
+   {
+    "path": "/assets/recorded-engine/works-antilag_bang_2-0cc20ac3dbaa.wav",
+    "begin": 2897.9000000000233,
+    "end": 2947.2000000000116,
+    "bytes": 30912
+   },
+   {
+    "path": "/assets/recorded-engine/works-antilag_bang_3-74e26a1e72d5.wav",
+    "begin": 2897.9000000000233,
+    "end": 2947.8000000000466,
+    "bytes": 30912
+   },
+   {
+    "path": "/assets/recorded-engine/works-antilag_bang_4-cb824766d9c0.wav",
+    "begin": 2898,
+    "end": 2947.9000000000233,
+    "bytes": 30912
+   },
+   {
+    "path": "/assets/recorded-engine/works-blowoff_flutter-5c83590b2a45.wav",
+    "begin": 2898.100000000035,
+    "end": 2955.3000000000466,
+    "bytes": 61782
+   },
+   {
+    "path": "/assets/recorded-engine/works-blowoff_psh-7a9d7a48b481.wav",
+    "begin": 2898.100000000035,
+    "end": 2955.5,
+    "bytes": 39734
+   },
+   {
+    "path": "/assets/recorded-engine/works-derived_power_5500-9373311110a6.wav",
+    "begin": 2898.100000000035,
+    "end": 2955.600000000035,
+    "bytes": 27258
+   },
+   {
+    "path": "/assets/recorded-engine/works-derived_power_6500-55c184e1dd79.wav",
+    "begin": 2898.2000000000116,
+    "end": 2963.4000000000233,
+    "bytes": 30754
+   },
+   {
+    "path": "/assets/recorded-engine/works-derived_power_7100-587549c1756e.wav",
+    "begin": 2898.3000000000466,
+    "end": 2964.100000000035,
+    "bytes": 32766
+   },
+   {
+    "path": "/assets/recorded-engine/works-idle_loop-d5ee66b7602e.wav",
+    "begin": 2898.4000000000233,
+    "end": 2975.2000000000116,
+    "bytes": 351208
+   },
+   {
+    "path": "/assets/recorded-engine/works-launch_limiter_loop-9aa538c59003.wav",
+    "begin": 2898.5,
+    "end": 2964.4000000000233,
+    "bytes": 174856
+   },
+   {
+    "path": "/assets/recorded-engine/works-derived_coast_4100-77445ae90b27.wav",
+    "begin": 2898.600000000035,
+    "end": 2965.2000000000116,
+    "bytes": 25374
+   },
+   {
+    "path": "/assets/recorded-engine/works-off_throttle_2500_loop-1c6671e4fede.wav",
+    "begin": 2898.600000000035,
+    "end": 2976.2000000000116,
+    "bytes": 260188
+   },
+   {
+    "path": "/assets/recorded-engine/works-derived_coast_3400-c941a064781b.wav",
+    "begin": 2898.600000000035,
+    "end": 2973.7000000000116,
+    "bytes": 24916
+   },
+   {
+    "path": "/assets/recorded-engine/works-derived_coast_2900-5b3d2fe61ae1.wav",
+    "begin": 2898.7000000000116,
+    "end": 2973.3000000000466,
+    "bytes": 24772
+   },
+   {
+    "path": "/assets/limiter-v27.wav",
+    "begin": 2898.8000000000466,
+    "end": 2982.8000000000466,
+    "bytes": 566444
+   }
+  ],
+  "obs": 3830.2000000000116
+ },
+ {
+  "mode": "world",
+  "state": {
+   "labels": [
+    {
+     "at": 20.400000000023283,
+     "pct": "",
+     "label": "Loading Rally World\u2026",
+     "hidden": false
+    },
+    {
+     "at": 168.20000000001164,
+     "pct": "",
+     "label": "Generating world\u2026",
+     "hidden": false
+    },
+    {
+     "at": 637.5,
+     "pct": "0.9%",
+     "label": "Loading game assets \u00b7 4%",
+     "hidden": false
+    },
+    {
+     "at": 641.2000000000116,
+     "pct": "1.8%",
+     "label": "Loading game assets \u00b7 7%",
+     "hidden": false
+    },
+    {
+     "at": 641.6000000000349,
+     "pct": "2.7%",
+     "label": "Loading game assets \u00b7 11%",
+     "hidden": false
+    },
+    {
+     "at": 648.2000000000116,
+     "pct": "3.6%",
+     "label": "Loading game assets \u00b7 14%",
+     "hidden": false
+    },
+    {
+     "at": 732.7000000000116,
+     "pct": "4.5%",
+     "label": "Loading game assets \u00b7 18%",
+     "hidden": false
+    },
+    {
+     "at": 844.7000000000116,
+     "pct": "5.4%",
+     "label": "Loading game assets \u00b7 21%",
+     "hidden": false
+    },
+    {
+     "at": 887.2000000000116,
+     "pct": "6.3%",
+     "label": "Loading game assets \u00b7 25%",
+     "hidden": false
+    },
+    {
+     "at": 889.6000000000349,
+     "pct": "7.1%",
+     "label": "Loading game assets \u00b7 29%",
+     "hidden": false
+    },
+    {
+     "at": 892,
+     "pct": "8%",
+     "label": "Loading game assets \u00b7 32%",
+     "hidden": false
+    },
+    {
+     "at": 892.2000000000116,
+     "pct": "8.9%",
+     "label": "Loading game assets \u00b7 36%",
+     "hidden": false
+    },
+    {
+     "at": 923.3000000000466,
+     "pct": "9.8%",
+     "label": "Loading game assets \u00b7 39%",
+     "hidden": false
+    },
+    {
+     "at": 924.9000000000233,
+     "pct": "10.7%",
+     "label": "Loading game assets \u00b7 43%",
+     "hidden": false
+    },
+    {
+     "at": 925.9000000000233,
+     "pct": "11.6%",
+     "label": "Loading game assets \u00b7 46%",
+     "hidden": false
+    },
+    {
+     "at": 927.7000000000116,
+     "pct": "12.5%",
+     "label": "Loading game assets \u00b7 50%",
+     "hidden": false
+    },
+    {
+     "at": 936.5,
+     "pct": "13.4%",
+     "label": "Loading game assets \u00b7 54%",
+     "hidden": false
+    },
+    {
+     "at": 937.9000000000233,
+     "pct": "14.3%",
+     "label": "Loading game assets \u00b7 57%",
+     "hidden": false
+    },
+    {
+     "at": 939.2000000000116,
+     "pct": "15.2%",
+     "label": "Loading game assets \u00b7 61%",
+     "hidden": false
+    },
+    {
+     "at": 944.1000000000349,
+     "pct": "16.1%",
+     "label": "Loading game assets \u00b7 64%",
+     "hidden": false
+    },
+    {
+     "at": 947.2000000000116,
+     "pct": "17%",
+     "label": "Loading game assets \u00b7 68%",
+     "hidden": false
+    },
+    {
+     "at": 966,
+     "pct": "17.9%",
+     "label": "Loading game assets \u00b7 71%",
+     "hidden": false
+    },
+    {
+     "at": 967.6000000000349,
+     "pct": "18.8%",
+     "label": "Loading game assets \u00b7 75%",
+     "hidden": false
+    },
+    {
+     "at": 971.2000000000116,
+     "pct": "19.6%",
+     "label": "Loading game assets \u00b7 79%",
+     "hidden": false
+    },
+    {
+     "at": 996.5,
+     "pct": "20.5%",
+     "label": "Loading game assets \u00b7 82%",
+     "hidden": false
+    },
+    {
+     "at": 1099.100000000035,
+     "pct": "21.4%",
+     "label": "Loading game assets \u00b7 86%",
+     "hidden": false
+    },
+    {
+     "at": 1129.5,
+     "pct": "22.3%",
+     "label": "Loading game assets \u00b7 89%",
+     "hidden": false
+    },
+    {
+     "at": 1232.7000000000116,
+     "pct": "23.2%",
+     "label": "Loading game assets \u00b7 93%",
+     "hidden": false
+    },
+    {
+     "at": 1256.9000000000233,
+     "pct": "24.1%",
+     "label": "Loading game assets \u00b7 96%",
+     "hidden": false
+    },
+    {
+     "at": 1437,
+     "pct": "25%",
+     "label": "Loading game assets \u00b7 100%",
+     "hidden": false
+    },
+    {
+     "at": 1437.2000000000116,
+     "pct": "27%",
+     "label": "Preparing the graphics engine\u2026",
+     "hidden": false
+    },
+    {
+     "at": 2896,
+     "pct": "32%",
+     "label": "Building your world\u2026",
+     "hidden": false
+    },
+    {
+     "at": 3538,
+     "pct": "32.2%",
+     "label": "Building terrain and roads \u00b7 1 / 291 tiles",
+     "hidden": false
+    },
+    {
+     "at": 3757,
+     "pct": "32.6%",
+     "label": "Building terrain and roads \u00b7 3 / 291 tiles",
+     "hidden": false
+    },
+    {
+     "at": 3827.3000000000466,
+     "pct": "32.8%",
+     "label": "Building terrain and roads \u00b7 4 / 291 tiles",
+     "hidden": false
+    },
+    {
+     "at": 4034.3000000000466,
+     "pct": "32.9%",
+     "label": "Building terrain and roads \u00b7 5 / 291 tiles",
+     "hidden": false
+    },
+    {
+     "at": 4179.900000000023,
+     "pct": "33.3%",
+     "label": "Building terrain and roads \u00b7 7 / 291 tiles",
+     "hidden": false
+    },
+    {
+     "at": 4282.900000000023,
+     "pct": "33.7%",
+     "label": "Building terrain and roads \u00b7 9 / 291 tiles",
+     "hidden": false
+    },
+    {
+     "at": 4360.400000000023,
+     "pct": "33.9%",
+     "label": "Building terrain and roads \u00b7 10 / 291 tiles",
+     "hidden": false
+    },
+    {
+     "at": 4494,
+     "pct": "34.1%",
+     "label": "Building terrain and roads \u00b7 11 / 291 tiles",
+     "hidden": false
+    },
+    {
+     "at": 4731.5,
+     "pct": "34.5%",
+     "label": "Building terrain and roads \u00b7 13 / 291 tiles",
+     "hidden": false
+    },
+    {
+     "at": 4807.600000000035,
+     "pct": "34.6%",
+     "label": "Building terrain and roads \u00b7 14 / 291 tiles",
+     "hidden": false
+    },
+    {
+     "at": 4921.5,
+     "pct": "34.8%",
+     "label": "Building terrain and roads \u00b7 15 / 291 tiles",
+     "hidden": false
+    },
+    {
+     "at": 5122.300000000047,
+     "pct": "35.4%",
+     "label": "Building terrain and roads \u00b7 18 / 291 tiles",
+     "hidden": false
+    },
+    {
+     "at": 5233.400000000023,
+     "pct": "36.2%",
+     "label": "Building terrain and roads \u00b7 22 / 291 tiles",
+     "hidden": false
+    },
+    {
+     "at": 5294.400000000023,
+     "pct": "36.3%",
+     "label": "Building terrain and roads \u00b7 23 / 291 tiles",
+     "hidden": false
+    },
+    {
+     "at": 5426.5,
+     "pct": "36.5%",
+     "label": "Building terrain and roads \u00b7 24 / 291 tiles",
+     "hidden": false
+    },
+    {
+     "at": 5495.5,
+     "pct": "36.7%",
+     "label": "Building terrain and roads \u00b7 25 / 291 tiles",
+     "hidden": false
+    },
+    {
+     "at": 5568.300000000047,
+     "pct": "37.1%",
+     "label": "Building terrain and roads \u00b7 27 / 291 tiles",
+     "hidden": false
+    },
+    {
+     "at": 5826.900000000023,
+     "pct": "37.3%",
+     "label": "Building terrain and roads \u00b7 28 / 291 tiles",
+     "hidden": false
+    },
+    {
+     "at": 5915.900000000023,
+     "pct": "37.7%",
+     "label": "Building terrain and roads \u00b7 30 / 291 tiles",
+     "hidden": false
+    },
+    {
+     "at": 5989.600000000035,
+     "pct": "38.4%",
+     "label": "Building terrain and roads \u00b7 34 / 291 tiles",
+     "hidden": false
+    },
+    {
+     "at": 6220.5,
+     "pct": "38.8%",
+     "label": "Building terrain and roads \u00b7 36 / 291 tiles",
+     "hidden": false
+    },
+    {
+     "at": 6282.700000000012,
+     "pct": "39.4%",
+     "label": "Building terrain and roads \u00b7 39 / 291 tiles",
+     "hidden": false
+    },
+    {
+     "at": 6453.100000000035,
+     "pct": "39.6%",
+     "label": "Building terrain and roads \u00b7 40 / 291 tiles",
+     "hidden": false
+    },
+    {
+     "at": 6525.100000000035,
+     "pct": "39.7%",
+     "label": "Building terrain and roads \u00b7 41 / 291 tiles",
+     "hidden": false
+    },
+    {
+     "at": 6585.900000000023,
+     "pct": "40.7%",
+     "label": "Building terrain and roads \u00b7 46 / 291 tiles",
+     "hidden": false
+    },
+    {
+     "at": 6650.300000000047,
+     "pct": "41.3%",
+     "label": "Building terrain and roads \u00b7 49 / 291 tiles",
+     "hidden": false
+    },
+    {
+     "at": 6754.900000000023,
+     "pct": "41.6%",
+     "label": "Building terrain and roads \u00b7 51 / 291 tiles",
+     "hidden": false
+    },
+    {
+     "at": 6816.800000000047,
+     "pct": "42.2%",
+     "label": "Building terrain and roads \u00b7 54 / 291 tiles",
+     "hidden": false
+    },
+    {
+     "at": 6947.600000000035,
+     "pct": "43.5%",
+     "label": "Building terrain and roads \u00b7 61 / 291 tiles",
+     "hidden": false
+    },
+    {
+     "at": 7009.900000000023,
+     "pct": "44.5%",
+     "label": "Building terrain and roads \u00b7 66 / 291 tiles",
+     "hidden": false
+    },
+    {
+     "at": 7088.800000000047,
+     "pct": "44.9%",
+     "label": "Building terrain and roads \u00b7 68 / 291 tiles",
+     "hidden": false
+    },
+    {
+     "at": 7151.600000000035,
+     "pct": "45.6%",
+     "label": "Building terrain and roads \u00b7 72 / 291 tiles",
+     "hidden": false
+    },
+    {
+     "at": 7254.400000000023,
+     "pct": "46.4%",
+     "label": "Building terrain and roads \u00b7 76 / 291 tiles",
+     "hidden": false
+    },
+    {
+     "at": 7314.5,
+     "pct": "47.3%",
+     "label": "Building terrain and roads \u00b7 81 / 291 tiles",
+     "hidden": false
+    },
+    {
+     "at": 7789.5,
+     "pct": "48.3%",
+     "label": "Building terrain and roads \u00b7 86 / 291 tiles",
+     "hidden": false
+    },
+    {
+     "at": 7860.900000000023,
+     "pct": "49.6%",
+     "label": "Building terrain and roads \u00b7 93 / 291 tiles",
+     "hidden": false
+    },
+    {
+     "at": 7935.700000000012,
+     "pct": "50.1%",
+     "label": "Building terrain and roads \u00b7 96 / 291 tiles",
+     "hidden": false
+    },
+    {
+     "at": 8022.700000000012,
+     "pct": "51.3%",
+     "label": "Building terrain and roads \u00b7 102 / 291 tiles",
+     "hidden": false
+    },
+    {
+     "at": 8088.200000000012,
+     "pct": "52%",
+     "label": "Building terrain and roads \u00b7 106 / 291 tiles",
+     "hidden": false
+    },
+    {
+     "at": 8285.5,
+     "pct": "52.8%",
+     "label": "Building terrain and roads \u00b7 110 / 291 tiles",
+     "hidden": false
+    },
+    {
+     "at": 8372.800000000047,
+     "pct": "53.5%",
+     "label": "Building terrain and roads \u00b7 114 / 291 tiles",
+     "hidden": false
+    },
+    {
+     "at": 8488.200000000012,
+     "pct": "54.7%",
+     "label": "Building terrain and roads \u00b7 120 / 291 tiles",
+     "hidden": false
+    },
+    {
+     "at": 8551,
+     "pct": "55.8%",
+     "label": "Building terrain and roads \u00b7 126 / 291 tiles",
+     "hidden": false
+    },
+    {
+     "at": 8682.200000000012,
+     "pct": "56.6%",
+     "label": "Building terrain and roads \u00b7 130 / 291 tiles",
+     "hidden": false
+    },
+    {
+     "at": 8742.300000000047,
+     "pct": "57.5%",
+     "label": "Building terrain and roads \u00b7 135 / 291 tiles",
+     "hidden": false
+    },
+    {
+     "at": 8923.600000000035,
+     "pct": "58.8%",
+     "label": "Building terrain and roads \u00b7 142 / 291 tiles",
+     "hidden": false
+    },
+    {
+     "at": 8986.100000000035,
+     "pct": "59.6%",
+     "label": "Building terrain and roads \u00b7 146 / 291 tiles",
+     "hidden": false
+    },
+    {
+     "at": 9076,
+     "pct": "60.2%",
+     "label": "Building terrain and roads \u00b7 149 / 291 tiles",
+     "hidden": false
+    },
+    {
+     "at": 9148.300000000047,
+     "pct": "61.3%",
+     "label": "Building terrain and roads \u00b7 155 / 291 tiles",
+     "hidden": false
+    },
+    {
+     "at": 9208.100000000035,
+     "pct": "63.8%",
+     "label": "Building terrain and roads \u00b7 168 / 291 tiles",
+     "hidden": false
+    },
+    {
+     "at": 9299.900000000023,
+     "pct": "64.1%",
+     "label": "Building terrain and roads \u00b7 170 / 291 tiles",
+     "hidden": false
+    },
+    {
+     "at": 9392.800000000047,
+     "pct": "67.2%",
+     "label": "Building terrain and roads \u00b7 186 / 291 tiles",
+     "hidden": false
+    },
+    {
+     "at": 9455.900000000023,
+     "pct": "68.7%",
+     "label": "Building terrain and roads \u00b7 194 / 291 tiles",
+     "hidden": false
+    },
+    {
+     "at": 9518.100000000035,
+     "pct": "71.3%",
+     "label": "Building terrain and roads \u00b7 208 / 291 tiles",
+     "hidden": false
+    },
+    {
+     "at": 9584.100000000035,
+     "pct": "71.9%",
+     "label": "Building terrain and roads \u00b7 211 / 291 tiles",
+     "hidden": false
+    },
+    {
+     "at": 9646.5,
+     "pct": "73%",
+     "label": "Building terrain and roads \u00b7 217 / 291 tiles",
+     "hidden": false
+    },
+    {
+     "at": 9707.200000000012,
+     "pct": "74.7%",
+     "label": "Building terrain and roads \u00b7 226 / 291 tiles",
+     "hidden": false
+    },
+    {
+     "at": 9768.600000000035,
+     "pct": "77%",
+     "label": "Building terrain and roads \u00b7 238 / 291 tiles",
+     "hidden": false
+    },
+    {
+     "at": 9828.400000000023,
+     "pct": "79.8%",
+     "label": "Building terrain and roads \u00b7 253 / 291 tiles",
+     "hidden": false
+    },
+    {
+     "at": 9890.400000000023,
+     "pct": "81.5%",
+     "label": "Building terrain and roads \u00b7 262 / 291 tiles",
+     "hidden": false
+    },
+    {
+     "at": 9956.800000000047,
+     "pct": "83.6%",
+     "label": "Building terrain and roads \u00b7 273 / 291 tiles",
+     "hidden": false
+    },
+    {
+     "at": 10018.400000000023,
+     "pct": "85.1%",
+     "label": "Building terrain and roads \u00b7 281 / 291 tiles",
+     "hidden": false
+    },
+    {
+     "at": 10065.100000000035,
+     "pct": "87%",
+     "label": "Building terrain and roads \u00b7 291 / 291 tiles",
+     "hidden": false
+    },
+    {
+     "at": 10065.400000000023,
+     "pct": "94%",
+     "label": "Preparing vegetation and reflections\u2026",
+     "hidden": false
+    },
+    {
+     "at": 12047.800000000047,
+     "pct": "97%",
+     "label": "Warming cockpit, mirrors and dashboard\u2026",
+     "hidden": false
+    },
+    {
+     "at": 12060,
+     "pct": "100%",
+     "label": "Ready to drive",
+     "hidden": false
+    },
+    {
+     "at": 12091.600000000035,
+     "pct": "100%",
+     "label": "Ready to drive",
+     "hidden": true
+    }
+   ],
+   "marks": [],
+   "ready": 12091.600000000035
+  },
+  "res": [
+   {
+    "path": "/pwa.js",
+    "begin": 6.5,
+    "end": 12.800000000046566,
+    "bytes": 2179
+   },
+   {
+    "path": "/rally-8d6d3329aae1148e.js",
+    "begin": 6.600000000034925,
+    "end": 33,
+    "bytes": 3745056
+   },
+   {
+    "path": "/assets/vehicle-wreck/works-5424eff991ed69e7.bin.gz",
+    "begin": 162,
+    "end": 173.60000000003492,
+    "bytes": 275244
+   },
+   {
+    "path": "/assets/cabin-variant-works22b-22a72c4942deff44.bin.gz",
+    "begin": 162.70000000001164,
+    "end": 175.80000000004657,
+    "bytes": 575118
+   },
+   {
+    "path": "/assets/cockpit-e31025d5f51b9448.bin.gz",
+    "begin": 163,
+    "end": 658,
+    "bytes": 6445229
+   },
+   {
+    "path": "/assets/forest.json",
+    "begin": 164.90000000002328,
+    "end": 175.40000000002328,
+    "bytes": 1146
+   },
+   {
+    "path": "/assets/plants.json",
+    "begin": 165.20000000001164,
+    "end": 177.5,
+    "bytes": 595
+   },
+   {
+    "path": "/assets/plants.raw.gz",
+    "begin": 165.30000000004657,
+    "end": 183.40000000002328,
+    "bytes": 917461
+   },
+   {
+    "path": "/assets/flock.webp",
+    "begin": 165.40000000002328,
+    "end": 194.30000000004657,
+    "bytes": 1547118
+   },
+   {
+    "path": "/assets/proc-forest-warm-v84-ccee7b8c0e1efec0.webp",
+    "begin": 165.60000000003492,
+    "end": 198.5,
+    "bytes": 1289920
+   },
+   {
+    "path": "/assets/boughs-b541578563e352e7.webp",
+    "begin": 165.80000000004657,
+    "end": 593.7000000000116,
+    "bytes": 2165802
+   },
+   {
+    "path": "/assets/grit.jpg",
+    "begin": 166,
+    "end": 211.30000000004657,
+    "bytes": 1427089
+   },
+   {
+    "path": "/assets/bark-c8bed663ed7c398c.webp",
+    "begin": 166,
+    "end": 201.90000000002328,
+    "bytes": 341524
+   },
+   {
+    "path": "/assets/soil.jpg",
+    "begin": 166.20000000001164,
+    "end": 209.10000000003492,
+    "bytes": 773516
+   },
+   {
+    "path": "/assets/asphalt.jpg",
+    "begin": 166.20000000001164,
+    "end": 220.20000000001164,
+    "bytes": 1179726
+   },
+   {
+    "path": "/assets/fibre.jpg",
+    "begin": 166.30000000004657,
+    "end": 603.8000000000466,
+    "bytes": 2570623
+   },
+   {
+    "path": "/assets/leather.jpg",
+    "begin": 166.5,
+    "end": 226.90000000002328,
+    "bytes": 1109504
+   },
+   {
+    "path": "/assets/proc-flora-v84-9609e4cf00c266dd.webp",
+    "begin": 166.5,
+    "end": 233.5,
+    "bytes": 1254080
+   },
+   {
+    "path": "/assets/proc-detail-v84-82354084ad3b815f.webp",
+    "begin": 166.70000000001164,
+    "end": 237.40000000002328,
+    "bytes": 1242758
+   },
+   {
+    "path": "/assets/proc-mesh-v83-716b0c22f1cab086.raw.gz",
+    "begin": 166.80000000004657,
+    "end": 240.30000000004657,
+    "bytes": 736502
+   },
+   {
+    "path": "/assets/scenery/fans-add49c8d852fa6.webp",
+    "begin": 166.80000000004657,
+    "end": 241.40000000002328,
+    "bytes": 236384
+   },
+   {
+    "path": "/assets/proc-verge-v84-f91178be29047f0f.webp",
+    "begin": 166.90000000002328,
+    "end": 244.70000000001164,
+    "bytes": 263238
+   },
+   {
+    "path": "/assets/scenery/stone-6a65085fccd80e.webp",
+    "begin": 167,
+    "end": 245.20000000001164,
+    "bytes": 433810
+   },
+   {
+    "path": "/assets/scenery/shingle-3f5f5cf461f030.webp",
+    "begin": 167.10000000003492,
+    "end": 252.5,
+    "bytes": 552524
+   },
+   {
+    "path": "/assets/scenery/architecture-detail-cc0-v63.webp",
+    "begin": 167.40000000002328,
+    "end": 663.9000000000233,
+    "bytes": 6463592
+   },
+   {
+    "path": "/assets/openworld/world-skylight-five-v63.png",
+    "begin": 167.60000000003492,
+    "end": 257.30000000004657,
+    "bytes": 676912
+   },
+   {
+    "path": "/assets/scenery/aerial_grass_rock-dd6e57b77ce3d2.webp",
+    "begin": 167.80000000004657,
+    "end": 610.3000000000466,
+    "bytes": 314098
+   },
+   {
+    "path": "/assets/openworld/world-surfaces-cc0-v66.webp",
+    "begin": 167.80000000004657,
+    "end": 675.2000000000116,
+    "bytes": 15022762
+   },
+   {
+    "path": "/assets/works-wheel-roles-11621cdce8bed3bb.bin.gz",
+    "begin": 168,
+    "end": 620.2000000000116,
+    "bytes": 1323253
+   },
+   {
+    "path": "/assets/subaru22b-v52-paint-3ed993d370b199e3.webp",
+    "begin": 168.10000000003492,
+    "end": 646.3000000000466,
+    "bytes": 2215104
+   },
+   {
+    "path": "/assets/openworld/world-assets.json",
+    "begin": 583.6000000000349,
+    "end": 624.1000000000349,
+    "bytes": 13764
+   },
+   {
+    "path": "/assets/openworld/world-assets-bc07248f3e0443.bin.gz",
+    "begin": 721.6000000000349,
+    "end": 733.1000000000349,
+    "bytes": 1697555
+   },
+   {
+    "path": "/assets/world-traffic/bmw.json",
+    "begin": 1058.100000000035,
+    "end": 1066.4000000000233,
+    "bytes": 1186
+   },
+   {
+    "path": "/assets/world-traffic/ferrari.json",
+    "begin": 1058.3000000000466,
+    "end": 1066.600000000035,
+    "bytes": 1107
+   },
+   {
+    "path": "/assets/world-traffic/bmw-npc-source-normals-455f30c1f421.bin.gz",
+    "begin": 1067.8000000000466,
+    "end": 1091.8000000000466,
+    "bytes": 633014
+   },
+   {
+    "path": "/assets/world-traffic/bmw-npcFar-source-normals-29b13cdc62d6.bin.gz",
+    "begin": 1067.8000000000466,
+    "end": 1085.100000000035,
+    "bytes": 195975
+   },
+   {
+    "path": "/assets/world-traffic/bmw-author-close-8861ce4fda33.bin.gz",
+    "begin": 1068.100000000035,
+    "end": 1141.100000000035,
+    "bytes": 3137232
+   },
+   {
+    "path": "/assets/world-traffic/ferrari-npc-body-budget-a9b642a188ce.bin.gz",
+    "begin": 1068.2000000000116,
+    "end": 1094.8000000000466,
+    "bytes": 746057
+   },
+   {
+    "path": "/assets/world-traffic/ferrari-npcFar-materials-8d83df124a49.bin.gz",
+    "begin": 1068.2000000000116,
+    "end": 1091.100000000035,
+    "bytes": 118970
+   },
+   {
+    "path": "/assets/world-traffic/ferrari-npc-balanced-close-49ae65939195.bin.gz",
+    "begin": 1068.4000000000233,
+    "end": 1110.9000000000233,
+    "bytes": 1267631
+   },
+   {
+    "path": "/assets/world-traffic/npc-optics-atlas-710ecc26b373.png",
+    "begin": 1242.4000000000233,
+    "end": 1247.9000000000233,
+    "bytes": 162006
+   },
+   {
+    "path": "/assets/works-view-2ea55ac5620c6c4c.webp",
+    "begin": 2896.3000000000466,
+    "end": 2909.8000000000466,
+    "bytes": 34848
+   },
+   {
+    "path": "/assets/i20-view-b87f529044113159.webp",
+    "begin": 2896.600000000035,
+    "end": 2909.9000000000233,
+    "bytes": 38132
+   },
+   {
+    "path": "/assets/gr-view-249339c5afb7ca66.webp",
+    "begin": 2898.4000000000233,
+    "end": 2912.4000000000233,
+    "bytes": 37980
+   },
+   {
+    "path": "/assets/a3-view-e77152d74f267883.webp",
+    "begin": 2900.600000000035,
+    "end": 2914.9000000000233,
+    "bytes": 35330
+   },
+   {
+    "path": "/assets/world/map-terrain-61.webp",
+    "begin": 2900.600000000035,
+    "end": 2915.5,
+    "bytes": 244478
+   },
+   {
+    "path": "/world-geometry-worker-15d2d4773e764916.js",
+    "begin": 2944.100000000035,
+    "end": 2933.7000000000116,
+    "bytes": 739632
+   },
+   {
+    "path": "/assets/scene-sound-v1/works.wav",
+    "begin": 12069,
+    "end": 12076.5,
+    "bytes": 147502
+   },
+   {
+    "path": "/assets/scene-sound-v1/jump.wav",
+    "begin": 12069.100000000035,
+    "end": 12090.300000000047,
+    "bytes": 230516
+   },
+   {
+    "path": "/assets/scene-sound-v1/land.wav",
+    "begin": 12069.200000000012,
+    "end": 12081.400000000023,
+    "bytes": 263144
+   },
+   {
+    "path": "/assets/scene-sound-v1/crash.wav",
+    "begin": 12069.200000000012,
+    "end": 12093.800000000047,
+    "bytes": 413808
+   },
+   {
+    "path": "/assets/scene-sound-v1/scrape.wav",
+    "begin": 12069.300000000047,
+    "end": 12081.600000000035,
+    "bytes": 225160
+   },
+   {
+    "path": "/assets/scene-sound-v1/gravel.wav",
+    "begin": 12069.400000000023,
+    "end": 12121,
+    "bytes": 911660
+   },
+   {
+    "path": "/assets/scene-sound-v1/snow.wav",
+    "begin": 12069.400000000023,
+    "end": 12130.900000000023,
+    "bytes": 632524
+   },
+   {
+    "path": "/assets/scene-sound-v1/wind.wav",
+    "begin": 12069.5,
+    "end": 12149.5,
+    "bytes": 912524
+   },
+   {
+    "path": "/assets/scene-sound-v1/rain.wav",
+    "begin": 12069.5,
+    "end": 12162.300000000047,
+    "bytes": 1104140
+   },
+   {
+    "path": "/assets/scene-sound-v1/meadow.wav",
+    "begin": 12069.600000000035,
+    "end": 12181.600000000035,
+    "bytes": 1877740
+   },
+   {
+    "path": "/assets/scene-sound-v1/spray.wav",
+    "begin": 12069.700000000012,
+    "end": 12169.400000000023,
+    "bytes": 916844
+   },
+   {
+    "path": "/assets/scene-sound-v1/skid.wav",
+    "begin": 12069.700000000012,
+    "end": 12154.700000000012,
+    "bytes": 294860
+   },
+   {
+    "path": "/assets/recorded-engine/works-antilag_bang_1-109b23a840d2.wav",
+    "begin": 12070.200000000012,
+    "end": 12153.5,
+    "bytes": 30912
+   },
+   {
+    "path": "/assets/recorded-engine/works-antilag_bang_2-0cc20ac3dbaa.wav",
+    "begin": 12070.200000000012,
+    "end": 12164.100000000035,
+    "bytes": 30912
+   },
+   {
+    "path": "/assets/recorded-engine/works-antilag_bang_3-74e26a1e72d5.wav",
+    "begin": 12070.300000000047,
+    "end": 12170.800000000047,
+    "bytes": 30912
+   },
+   {
+    "path": "/assets/recorded-engine/works-antilag_bang_4-cb824766d9c0.wav",
+    "begin": 12070.300000000047,
+    "end": 12175,
+    "bytes": 30912
+   },
+   {
+    "path": "/assets/recorded-engine/works-blowoff_flutter-5c83590b2a45.wav",
+    "begin": 12071.100000000035,
+    "end": 12180.400000000023,
+    "bytes": 61782
+   },
+   {
+    "path": "/assets/recorded-engine/works-blowoff_psh-7a9d7a48b481.wav",
+    "begin": 12071.200000000012,
+    "end": 12180.100000000035,
+    "bytes": 39734
+   },
+   {
+    "path": "/assets/recorded-engine/works-derived_power_5500-9373311110a6.wav",
+    "begin": 12071.400000000023,
+    "end": 12180.700000000012,
+    "bytes": 27258
+   },
+   {
+    "path": "/assets/recorded-engine/works-derived_power_6500-55c184e1dd79.wav",
+    "begin": 12071.600000000035,
+    "end": 12180.900000000023,
+    "bytes": 30754
+   },
+   {
+    "path": "/assets/recorded-engine/works-derived_power_7100-587549c1756e.wav",
+    "begin": 12071.700000000012,
+    "end": 12192.5,
+    "bytes": 32766
+   },
+   {
+    "path": "/assets/recorded-engine/works-idle_loop-d5ee66b7602e.wav",
+    "begin": 12071.900000000023,
+    "end": 12201,
+    "bytes": 351208
+   },
+   {
+    "path": "/assets/recorded-engine/works-launch_limiter_loop-9aa538c59003.wav",
+    "begin": 12072,
+    "end": 12197.700000000012,
+    "bytes": 174856
+   },
+   {
+    "path": "/assets/recorded-engine/works-off_throttle_2500_loop-1c6671e4fede.wav",
+    "begin": 12076.200000000012,
+    "end": 12200.800000000047,
+    "bytes": 260188
+   },
+   {
+    "path": "/assets/recorded-engine/works-derived_coast_4100-77445ae90b27.wav",
+    "begin": 12076.300000000047,
+    "end": 12195.900000000023,
+    "bytes": 25374
+   },
+   {
+    "path": "/assets/recorded-engine/works-derived_coast_3400-c941a064781b.wav",
+    "begin": 12076.300000000047,
+    "end": 12197.5,
+    "bytes": 24916
+   },
+   {
+    "path": "/assets/recorded-engine/works-derived_coast_2900-5b3d2fe61ae1.wav",
+    "begin": 12076.400000000023,
+    "end": 12203.300000000047,
+    "bytes": 24772
+   },
+   {
+    "path": "/assets/limiter-v27.wav",
+    "begin": 12076.5,
+    "end": 12206.5,
+    "bytes": 566444
+   }
+  ],
+  "obs": 13066.900000000023
+ }
+]

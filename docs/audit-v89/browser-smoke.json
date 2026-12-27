@@ -1,0 +1,1088 @@
+[
+  {
+    "timeline": [
+      {
+        "at": 38.8000000002794,
+        "percent": 0,
+        "label": "Loading Rally World\u2026",
+        "hidden": false
+      },
+      {
+        "at": 123.60000000009313,
+        "percent": 0,
+        "label": "Loading stage\u2026",
+        "hidden": false
+      },
+      {
+        "at": 130.60000000009313,
+        "percent": 2.7,
+        "label": "Loading and decoding assets \u00b7 1 / 30 tasks",
+        "hidden": false
+      },
+      {
+        "at": 132.39999999990687,
+        "percent": 5.3,
+        "label": "Loading and decoding assets \u00b7 2 / 30 tasks",
+        "hidden": false
+      },
+      {
+        "at": 230.60000000009313,
+        "percent": 8,
+        "label": "Loading and decoding assets \u00b7 3 / 30 tasks",
+        "hidden": false
+      },
+      {
+        "at": 248.5,
+        "percent": 10.7,
+        "label": "Loading and decoding assets \u00b7 4 / 30 tasks",
+        "hidden": false
+      },
+      {
+        "at": 354.8000000002794,
+        "percent": 13.3,
+        "label": "Loading and decoding assets \u00b7 5 / 30 tasks",
+        "hidden": false
+      },
+      {
+        "at": 418.39999999990687,
+        "percent": 16,
+        "label": "Loading and decoding assets \u00b7 6 / 30 tasks",
+        "hidden": false
+      },
+      {
+        "at": 497.60000000009313,
+        "percent": 18.7,
+        "label": "Loading and decoding assets \u00b7 7 / 30 tasks",
+        "hidden": false
+      },
+      {
+        "at": 540.6000000000931,
+        "percent": 21.3,
+        "label": "Loading and decoding assets \u00b7 8 / 30 tasks",
+        "hidden": false
+      },
+      {
+        "at": 548.7000000001863,
+        "percent": 24,
+        "label": "Loading and decoding assets \u00b7 9 / 30 tasks",
+        "hidden": false
+      },
+      {
+        "at": 585.1000000000931,
+        "percent": 26.7,
+        "label": "Loading and decoding assets \u00b7 10 / 30 tasks",
+        "hidden": false
+      },
+      {
+        "at": 690,
+        "percent": 29.3,
+        "label": "Loading and decoding assets \u00b7 11 / 30 tasks",
+        "hidden": false
+      },
+      {
+        "at": 715.6000000000931,
+        "percent": 32,
+        "label": "Loading and decoding assets \u00b7 12 / 30 tasks",
+        "hidden": false
+      },
+      {
+        "at": 761.3999999999069,
+        "percent": 34.7,
+        "label": "Loading and decoding assets \u00b7 13 / 30 tasks",
+        "hidden": false
+      },
+      {
+        "at": 858.7000000001863,
+        "percent": 37.3,
+        "label": "Loading and decoding assets \u00b7 14 / 30 tasks",
+        "hidden": false
+      },
+      {
+        "at": 881.8999999999069,
+        "percent": 40,
+        "label": "Loading and decoding assets \u00b7 15 / 30 tasks",
+        "hidden": false
+      },
+      {
+        "at": 891.2000000001863,
+        "percent": 42.7,
+        "label": "Loading and decoding assets \u00b7 16 / 30 tasks",
+        "hidden": false
+      },
+      {
+        "at": 892,
+        "percent": 45.3,
+        "label": "Loading and decoding assets \u00b7 17 / 30 tasks",
+        "hidden": false
+      },
+      {
+        "at": 893.3999999999069,
+        "percent": 48,
+        "label": "Loading and decoding assets \u00b7 18 / 30 tasks",
+        "hidden": false
+      },
+      {
+        "at": 894.8999999999069,
+        "percent": 50.7,
+        "label": "Loading and decoding assets \u00b7 19 / 30 tasks",
+        "hidden": false
+      },
+      {
+        "at": 896.2000000001863,
+        "percent": 53.3,
+        "label": "Loading and decoding assets \u00b7 20 / 30 tasks",
+        "hidden": false
+      },
+      {
+        "at": 902.7000000001863,
+        "percent": 56,
+        "label": "Loading and decoding assets \u00b7 21 / 30 tasks",
+        "hidden": false
+      },
+      {
+        "at": 908.8999999999069,
+        "percent": 58.7,
+        "label": "Loading and decoding assets \u00b7 22 / 30 tasks",
+        "hidden": false
+      },
+      {
+        "at": 916.2000000001863,
+        "percent": 61.3,
+        "label": "Loading and decoding assets \u00b7 23 / 30 tasks",
+        "hidden": false
+      },
+      {
+        "at": 920.8999999999069,
+        "percent": 64,
+        "label": "Loading and decoding assets \u00b7 24 / 30 tasks",
+        "hidden": false
+      },
+      {
+        "at": 924.8000000002794,
+        "percent": 66.7,
+        "label": "Loading and decoding assets \u00b7 25 / 30 tasks",
+        "hidden": false
+      },
+      {
+        "at": 944.7000000001863,
+        "percent": 69.3,
+        "label": "Loading and decoding assets \u00b7 26 / 30 tasks",
+        "hidden": false
+      },
+      {
+        "at": 1036.1000000000931,
+        "percent": 72,
+        "label": "Loading and decoding assets \u00b7 27 / 30 tasks",
+        "hidden": false
+      },
+      {
+        "at": 1069.7000000001863,
+        "percent": 74.7,
+        "label": "Loading and decoding assets \u00b7 28 / 30 tasks",
+        "hidden": false
+      },
+      {
+        "at": 1331.6000000000931,
+        "percent": 77.3,
+        "label": "Loading and decoding assets \u00b7 29 / 30 tasks",
+        "hidden": false
+      },
+      {
+        "at": 1332.2000000001863,
+        "percent": 80,
+        "label": "Loading and decoding assets \u00b7 30 / 30 tasks",
+        "hidden": false
+      },
+      {
+        "at": 1332.5,
+        "percent": 82,
+        "label": "Preparing the graphics engine\u2026",
+        "hidden": false
+      },
+      {
+        "at": 3809.899999999907,
+        "percent": 93,
+        "label": "Graphics engine prepared",
+        "hidden": false
+      },
+      {
+        "at": 3840.2000000001863,
+        "percent": 94,
+        "label": "Preparing vehicle shaders\u2026",
+        "hidden": false
+      },
+      {
+        "at": 3888.100000000093,
+        "percent": 97,
+        "label": "Warming cockpit, mirrors and dashboard\u2026",
+        "hidden": false
+      },
+      {
+        "at": 3892.100000000093,
+        "percent": 100,
+        "label": "Ready to drive",
+        "hidden": false
+      },
+      {
+        "at": 4220.300000000279,
+        "percent": 100,
+        "label": "Ready to drive",
+        "hidden": true
+      }
+    ],
+    "ready": true,
+    "stats": {
+      "width": 800,
+      "height": 450,
+      "renderWidth": 800,
+      "renderHeight": 450,
+      "renderScale": 1,
+      "graphics": "high",
+      "graphicsLevel": "High",
+      "msaa": 0,
+      "cpu": true,
+      "hdr": true,
+      "probes": 8,
+      "drops": 0,
+      "damageFX": {
+        "draws": 0,
+        "smoke": 0,
+        "debris": 0,
+        "peak": 0,
+        "uploadBytes": 0
+      },
+      "airWeather": {
+        "draws": 0,
+        "rain": 0,
+        "snow": 0,
+        "dust": 0,
+        "instances": 0,
+        "peak": 0,
+        "uploadedBytes": 0
+      }
+    },
+    "script": "http://127.0.0.1:40571/rally-47fc9a2ac5a190d1.js",
+    "legacyPerf": false,
+    "mode": "wrc",
+    "benchmark": {
+      "reason": "stopped",
+      "activeMs": 6202.700000000186,
+      "counts": {
+        "presented": 14,
+        "held": 0,
+        "segments": 1,
+        "completedIntervals": 13,
+        "storedIntervals": 13,
+        "overflow": 0,
+        "unpresentedTailMs": 0
+      },
+      "metrics": {
+        "fps": 2.095861479678142,
+        "meanFrameMs": 477.1307692307836,
+        "p50Ms": 297.29998779296875,
+        "p95Ms": 3099,
+        "p99Ms": 3099,
+        "onePercentLowFps": 0.32268473701193934,
+        "p99EquivalentFps": 0.32268473701193934,
+        "maxMs": 3099,
+        "over33Ms": 7,
+        "over50Ms": 7,
+        "over100Ms": 7,
+        "hitchesOver50PerMinute": 67.71244780498611,
+        "percentilesComplete": true
+      },
+      "device": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "vendor": "Google Inc. (Google)",
+        "webglVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "shadingLanguage": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+        "profile": "software",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/141.0.7390.0 Safari/537.36",
+        "platform": "Linux x86_64",
+        "hardwareConcurrency": 9,
+        "deviceMemoryGB": 8,
+        "devicePixelRatio": 1,
+        "screenWidth": 800,
+        "screenHeight": 450,
+        "driverVersion": null,
+        "note": "Browser-reported adapter only; exact driver version and physical scanout generally unavailable."
+      },
+      "build": "rally-47fc9a2ac5a190d1.js"
+    },
+    "download": "rally-world-pc-benchmark-2026-12-27T19-14-29-938Z.json",
+    "errors": []
+  },
+  {
+    "timeline": [
+      {
+        "at": 15.5,
+        "percent": 0,
+        "label": "Loading Rally World\u2026",
+        "hidden": false
+      },
+      {
+        "at": 106.79999999981374,
+        "percent": 0,
+        "label": "Generating world\u2026",
+        "hidden": false
+      },
+      {
+        "at": 482.60000000009313,
+        "percent": 0.9,
+        "label": "Loading and decoding assets \u00b7 1 / 29 tasks",
+        "hidden": false
+      },
+      {
+        "at": 482.6999999997206,
+        "percent": 1.7,
+        "label": "Loading and decoding assets \u00b7 2 / 29 tasks",
+        "hidden": false
+      },
+      {
+        "at": 482.79999999981374,
+        "percent": 2.6,
+        "label": "Loading and decoding assets \u00b7 3 / 29 tasks",
+        "hidden": false
+      },
+      {
+        "at": 487.79999999981374,
+        "percent": 3.4,
+        "label": "Loading and decoding assets \u00b7 4 / 29 tasks",
+        "hidden": false
+      },
+      {
+        "at": 587.5,
+        "percent": 4.3,
+        "label": "Loading and decoding assets \u00b7 5 / 29 tasks",
+        "hidden": false
+      },
+      {
+        "at": 649.7999999998137,
+        "percent": 5.2,
+        "label": "Loading and decoding assets \u00b7 6 / 29 tasks",
+        "hidden": false
+      },
+      {
+        "at": 675.6999999997206,
+        "percent": 6,
+        "label": "Loading and decoding assets \u00b7 7 / 29 tasks",
+        "hidden": false
+      },
+      {
+        "at": 734.6000000000931,
+        "percent": 6.9,
+        "label": "Loading and decoding assets \u00b7 8 / 29 tasks",
+        "hidden": false
+      },
+      {
+        "at": 735.8999999999069,
+        "percent": 7.8,
+        "label": "Loading and decoding assets \u00b7 9 / 29 tasks",
+        "hidden": false
+      },
+      {
+        "at": 737.6999999997206,
+        "percent": 8.6,
+        "label": "Loading and decoding assets \u00b7 10 / 29 tasks",
+        "hidden": false
+      },
+      {
+        "at": 738.8999999999069,
+        "percent": 9.5,
+        "label": "Loading and decoding assets \u00b7 11 / 29 tasks",
+        "hidden": false
+      },
+      {
+        "at": 743.3999999999069,
+        "percent": 10.3,
+        "label": "Loading and decoding assets \u00b7 12 / 29 tasks",
+        "hidden": false
+      },
+      {
+        "at": 746.1000000000931,
+        "percent": 11.2,
+        "label": "Loading and decoding assets \u00b7 13 / 29 tasks",
+        "hidden": false
+      },
+      {
+        "at": 753.8999999999069,
+        "percent": 12.1,
+        "label": "Loading and decoding assets \u00b7 14 / 29 tasks",
+        "hidden": false
+      },
+      {
+        "at": 755,
+        "percent": 12.9,
+        "label": "Loading and decoding assets \u00b7 15 / 29 tasks",
+        "hidden": false
+      },
+      {
+        "at": 756.1000000000931,
+        "percent": 13.8,
+        "label": "Loading and decoding assets \u00b7 16 / 29 tasks",
+        "hidden": false
+      },
+      {
+        "at": 757.5,
+        "percent": 14.7,
+        "label": "Loading and decoding assets \u00b7 17 / 29 tasks",
+        "hidden": false
+      },
+      {
+        "at": 758.8999999999069,
+        "percent": 15.5,
+        "label": "Loading and decoding assets \u00b7 18 / 29 tasks",
+        "hidden": false
+      },
+      {
+        "at": 759.7999999998137,
+        "percent": 16.4,
+        "label": "Loading and decoding assets \u00b7 19 / 29 tasks",
+        "hidden": false
+      },
+      {
+        "at": 776.2999999998137,
+        "percent": 17.2,
+        "label": "Loading and decoding assets \u00b7 20 / 29 tasks",
+        "hidden": false
+      },
+      {
+        "at": 779.2999999998137,
+        "percent": 18.1,
+        "label": "Loading and decoding assets \u00b7 21 / 29 tasks",
+        "hidden": false
+      },
+      {
+        "at": 789.8999999999069,
+        "percent": 19,
+        "label": "Loading and decoding assets \u00b7 22 / 29 tasks",
+        "hidden": false
+      },
+      {
+        "at": 794.1999999997206,
+        "percent": 19.8,
+        "label": "Loading and decoding assets \u00b7 23 / 29 tasks",
+        "hidden": false
+      },
+      {
+        "at": 883.6999999997206,
+        "percent": 20.7,
+        "label": "Loading and decoding assets \u00b7 24 / 29 tasks",
+        "hidden": false
+      },
+      {
+        "at": 888.6999999997206,
+        "percent": 21.6,
+        "label": "Loading and decoding assets \u00b7 25 / 29 tasks",
+        "hidden": false
+      },
+      {
+        "at": 940.8999999999069,
+        "percent": 22.4,
+        "label": "Loading and decoding assets \u00b7 26 / 29 tasks",
+        "hidden": false
+      },
+      {
+        "at": 1035.3999999999069,
+        "percent": 23.3,
+        "label": "Loading and decoding assets \u00b7 27 / 29 tasks",
+        "hidden": false
+      },
+      {
+        "at": 1113.1999999997206,
+        "percent": 24.1,
+        "label": "Loading and decoding assets \u00b7 28 / 29 tasks",
+        "hidden": false
+      },
+      {
+        "at": 1113.2999999998137,
+        "percent": 25,
+        "label": "Loading and decoding assets \u00b7 29 / 29 tasks",
+        "hidden": false
+      },
+      {
+        "at": 1113.5,
+        "percent": 27,
+        "label": "Preparing the graphics engine\u2026",
+        "hidden": false
+      },
+      {
+        "at": 2433,
+        "percent": 31,
+        "label": "Graphics engine prepared",
+        "hidden": false
+      },
+      {
+        "at": 2462.1999999997206,
+        "percent": 32,
+        "label": "Building your world\u2026",
+        "hidden": false
+      },
+      {
+        "at": 2865.6999999997206,
+        "percent": 32.2,
+        "label": "Building terrain and roads \u00b7 1 / 293 tiles",
+        "hidden": false
+      },
+      {
+        "at": 2950.5,
+        "percent": 32.4,
+        "label": "Building terrain and roads \u00b7 2 / 293 tiles",
+        "hidden": false
+      },
+      {
+        "at": 3087.100000000093,
+        "percent": 32.6,
+        "label": "Building terrain and roads \u00b7 3 / 293 tiles",
+        "hidden": false
+      },
+      {
+        "at": 3192,
+        "percent": 32.8,
+        "label": "Building terrain and roads \u00b7 4 / 293 tiles",
+        "hidden": false
+      },
+      {
+        "at": 3257.2999999998137,
+        "percent": 32.9,
+        "label": "Building terrain and roads \u00b7 5 / 293 tiles",
+        "hidden": false
+      },
+      {
+        "at": 3360,
+        "percent": 33.3,
+        "label": "Building terrain and roads \u00b7 7 / 293 tiles",
+        "hidden": false
+      },
+      {
+        "at": 3489.5,
+        "percent": 33.5,
+        "label": "Building terrain and roads \u00b7 8 / 293 tiles",
+        "hidden": false
+      },
+      {
+        "at": 3667.6999999997206,
+        "percent": 33.7,
+        "label": "Building terrain and roads \u00b7 9 / 293 tiles",
+        "hidden": false
+      },
+      {
+        "at": 3753,
+        "percent": 33.9,
+        "label": "Building terrain and roads \u00b7 10 / 293 tiles",
+        "hidden": false
+      },
+      {
+        "at": 3821.2999999998137,
+        "percent": 34.1,
+        "label": "Building terrain and roads \u00b7 11 / 293 tiles",
+        "hidden": false
+      },
+      {
+        "at": 3951.6999999997206,
+        "percent": 34.3,
+        "label": "Building terrain and roads \u00b7 12 / 293 tiles",
+        "hidden": false
+      },
+      {
+        "at": 4028.6999999997206,
+        "percent": 34.4,
+        "label": "Building terrain and roads \u00b7 13 / 293 tiles",
+        "hidden": false
+      },
+      {
+        "at": 4089.7999999998137,
+        "percent": 34.6,
+        "label": "Building terrain and roads \u00b7 14 / 293 tiles",
+        "hidden": false
+      },
+      {
+        "at": 4233.199999999721,
+        "percent": 35,
+        "label": "Building terrain and roads \u00b7 16 / 293 tiles",
+        "hidden": false
+      },
+      {
+        "at": 4328.5,
+        "percent": 35.6,
+        "label": "Building terrain and roads \u00b7 19 / 293 tiles",
+        "hidden": false
+      },
+      {
+        "at": 4417.699999999721,
+        "percent": 35.9,
+        "label": "Building terrain and roads \u00b7 21 / 293 tiles",
+        "hidden": false
+      },
+      {
+        "at": 4550,
+        "percent": 36.1,
+        "label": "Building terrain and roads \u00b7 22 / 293 tiles",
+        "hidden": false
+      },
+      {
+        "at": 4664.299999999814,
+        "percent": 36.3,
+        "label": "Building terrain and roads \u00b7 23 / 293 tiles",
+        "hidden": false
+      },
+      {
+        "at": 4758.399999999907,
+        "percent": 36.9,
+        "label": "Building terrain and roads \u00b7 26 / 293 tiles",
+        "hidden": false
+      },
+      {
+        "at": 4874,
+        "percent": 37.4,
+        "label": "Building terrain and roads \u00b7 29 / 293 tiles",
+        "hidden": false
+      },
+      {
+        "at": 5028.100000000093,
+        "percent": 37.6,
+        "label": "Building terrain and roads \u00b7 30 / 293 tiles",
+        "hidden": false
+      },
+      {
+        "at": 5090,
+        "percent": 38.8,
+        "label": "Building terrain and roads \u00b7 36 / 293 tiles",
+        "hidden": false
+      },
+      {
+        "at": 5189,
+        "percent": 39.1,
+        "label": "Building terrain and roads \u00b7 38 / 293 tiles",
+        "hidden": false
+      },
+      {
+        "at": 5252.899999999907,
+        "percent": 39.5,
+        "label": "Building terrain and roads \u00b7 40 / 293 tiles",
+        "hidden": false
+      },
+      {
+        "at": 5385.100000000093,
+        "percent": 39.7,
+        "label": "Building terrain and roads \u00b7 41 / 293 tiles",
+        "hidden": false
+      },
+      {
+        "at": 5447.799999999814,
+        "percent": 40.6,
+        "label": "Building terrain and roads \u00b7 46 / 293 tiles",
+        "hidden": false
+      },
+      {
+        "at": 5512.699999999721,
+        "percent": 41,
+        "label": "Building terrain and roads \u00b7 48 / 293 tiles",
+        "hidden": false
+      },
+      {
+        "at": 5577.899999999907,
+        "percent": 41.9,
+        "label": "Building terrain and roads \u00b7 53 / 293 tiles",
+        "hidden": false
+      },
+      {
+        "at": 5687.100000000093,
+        "percent": 42.3,
+        "label": "Building terrain and roads \u00b7 55 / 293 tiles",
+        "hidden": false
+      },
+      {
+        "at": 5813.299999999814,
+        "percent": 42.5,
+        "label": "Building terrain and roads \u00b7 56 / 293 tiles",
+        "hidden": false
+      },
+      {
+        "at": 5874.100000000093,
+        "percent": 42.9,
+        "label": "Building terrain and roads \u00b7 58 / 293 tiles",
+        "hidden": false
+      },
+      {
+        "at": 5969.299999999814,
+        "percent": 43.1,
+        "label": "Building terrain and roads \u00b7 59 / 293 tiles",
+        "hidden": false
+      },
+      {
+        "at": 6244.199999999721,
+        "percent": 43.5,
+        "label": "Building terrain and roads \u00b7 61 / 293 tiles",
+        "hidden": false
+      },
+      {
+        "at": 6359.399999999907,
+        "percent": 44.2,
+        "label": "Building terrain and roads \u00b7 65 / 293 tiles",
+        "hidden": false
+      },
+      {
+        "at": 6433.100000000093,
+        "percent": 45,
+        "label": "Building terrain and roads \u00b7 69 / 293 tiles",
+        "hidden": false
+      },
+      {
+        "at": 6547,
+        "percent": 45.7,
+        "label": "Building terrain and roads \u00b7 73 / 293 tiles",
+        "hidden": false
+      },
+      {
+        "at": 6613,
+        "percent": 46.8,
+        "label": "Building terrain and roads \u00b7 79 / 293 tiles",
+        "hidden": false
+      },
+      {
+        "at": 6679.100000000093,
+        "percent": 48,
+        "label": "Building terrain and roads \u00b7 85 / 293 tiles",
+        "hidden": false
+      },
+      {
+        "at": 6772.799999999814,
+        "percent": 48.7,
+        "label": "Building terrain and roads \u00b7 89 / 293 tiles",
+        "hidden": false
+      },
+      {
+        "at": 6845.899999999907,
+        "percent": 49.5,
+        "label": "Building terrain and roads \u00b7 93 / 293 tiles",
+        "hidden": false
+      },
+      {
+        "at": 6916.100000000093,
+        "percent": 50.2,
+        "label": "Building terrain and roads \u00b7 97 / 293 tiles",
+        "hidden": false
+      },
+      {
+        "at": 7058,
+        "percent": 50.8,
+        "label": "Building terrain and roads \u00b7 100 / 293 tiles",
+        "hidden": false
+      },
+      {
+        "at": 7133,
+        "percent": 52.1,
+        "label": "Building terrain and roads \u00b7 107 / 293 tiles",
+        "hidden": false
+      },
+      {
+        "at": 7246.600000000093,
+        "percent": 53.2,
+        "label": "Building terrain and roads \u00b7 113 / 293 tiles",
+        "hidden": false
+      },
+      {
+        "at": 7307,
+        "percent": 54.3,
+        "label": "Building terrain and roads \u00b7 119 / 293 tiles",
+        "hidden": false
+      },
+      {
+        "at": 7373.399999999907,
+        "percent": 55.7,
+        "label": "Building terrain and roads \u00b7 126 / 293 tiles",
+        "hidden": false
+      },
+      {
+        "at": 7436.5,
+        "percent": 56.4,
+        "label": "Building terrain and roads \u00b7 130 / 293 tiles",
+        "hidden": false
+      },
+      {
+        "at": 7505.899999999907,
+        "percent": 56.6,
+        "label": "Building terrain and roads \u00b7 131 / 293 tiles",
+        "hidden": false
+      },
+      {
+        "at": 7568.299999999814,
+        "percent": 57.3,
+        "label": "Building terrain and roads \u00b7 135 / 293 tiles",
+        "hidden": false
+      },
+      {
+        "at": 7704,
+        "percent": 57.5,
+        "label": "Building terrain and roads \u00b7 136 / 293 tiles",
+        "hidden": false
+      },
+      {
+        "at": 7778.899999999907,
+        "percent": 59,
+        "label": "Building terrain and roads \u00b7 144 / 293 tiles",
+        "hidden": false
+      },
+      {
+        "at": 7866.199999999721,
+        "percent": 59.6,
+        "label": "Building terrain and roads \u00b7 147 / 293 tiles",
+        "hidden": false
+      },
+      {
+        "at": 8030.5,
+        "percent": 59.8,
+        "label": "Building terrain and roads \u00b7 148 / 293 tiles",
+        "hidden": false
+      },
+      {
+        "at": 8091.600000000093,
+        "percent": 62.6,
+        "label": "Building terrain and roads \u00b7 163 / 293 tiles",
+        "hidden": false
+      },
+      {
+        "at": 8160.600000000093,
+        "percent": 64.5,
+        "label": "Building terrain and roads \u00b7 173 / 293 tiles",
+        "hidden": false
+      },
+      {
+        "at": 8270.899999999907,
+        "percent": 66.2,
+        "label": "Building terrain and roads \u00b7 182 / 293 tiles",
+        "hidden": false
+      },
+      {
+        "at": 8331.5,
+        "percent": 66.4,
+        "label": "Building terrain and roads \u00b7 183 / 293 tiles",
+        "hidden": false
+      },
+      {
+        "at": 8392.799999999814,
+        "percent": 69,
+        "label": "Building terrain and roads \u00b7 197 / 293 tiles",
+        "hidden": false
+      },
+      {
+        "at": 8451.899999999907,
+        "percent": 71.6,
+        "label": "Building terrain and roads \u00b7 211 / 293 tiles",
+        "hidden": false
+      },
+      {
+        "at": 8516.100000000093,
+        "percent": 75,
+        "label": "Building terrain and roads \u00b7 229 / 293 tiles",
+        "hidden": false
+      },
+      {
+        "at": 8576.5,
+        "percent": 78.4,
+        "label": "Building terrain and roads \u00b7 247 / 293 tiles",
+        "hidden": false
+      },
+      {
+        "at": 8637.299999999814,
+        "percent": 79.7,
+        "label": "Building terrain and roads \u00b7 254 / 293 tiles",
+        "hidden": false
+      },
+      {
+        "at": 8696.899999999907,
+        "percent": 80.8,
+        "label": "Building terrain and roads \u00b7 260 / 293 tiles",
+        "hidden": false
+      },
+      {
+        "at": 8763.69999999972,
+        "percent": 84.2,
+        "label": "Building terrain and roads \u00b7 278 / 293 tiles",
+        "hidden": false
+      },
+      {
+        "at": 8835.600000000093,
+        "percent": 85.5,
+        "label": "Building terrain and roads \u00b7 285 / 293 tiles",
+        "hidden": false
+      },
+      {
+        "at": 8861,
+        "percent": 87,
+        "label": "Building terrain and roads \u00b7 293 / 293 tiles",
+        "hidden": false
+      },
+      {
+        "at": 8861.19999999972,
+        "percent": 94,
+        "label": "Preparing vegetation and reflections\u2026",
+        "hidden": false
+      },
+      {
+        "at": 10077.799999999814,
+        "percent": 97,
+        "label": "Warming cockpit, mirrors and dashboard\u2026",
+        "hidden": false
+      },
+      {
+        "at": 10088.100000000093,
+        "percent": 100,
+        "label": "Ready to drive",
+        "hidden": false
+      },
+      {
+        "at": 10119.69999999972,
+        "percent": 100,
+        "label": "Ready to drive",
+        "hidden": true
+      }
+    ],
+    "ready": true,
+    "stats": {
+      "width": 800,
+      "height": 450,
+      "renderWidth": 800,
+      "renderHeight": 450,
+      "renderScale": 1,
+      "graphics": "high",
+      "graphicsLevel": "High",
+      "msaa": 0,
+      "cpu": true,
+      "hdr": true,
+      "probes": 8,
+      "drops": 0,
+      "damageFX": {
+        "draws": 0,
+        "smoke": 0,
+        "debris": 0,
+        "peak": 0,
+        "uploadBytes": 0
+      },
+      "airWeather": {
+        "draws": 0,
+        "rain": 0.0008201682935341123,
+        "snow": 0,
+        "dust": 0,
+        "instances": 0,
+        "peak": 0,
+        "uploadedBytes": 0
+      },
+      "world": {
+        "tiles": 293,
+        "quads": 175498,
+        "bytes": 40295544,
+        "draws": 65,
+        "drawRange": 2100,
+        "residentRange": 2470,
+        "pcDecor": {
+          "requested": 0,
+          "ready": 0,
+          "decoded": 0,
+          "fallback": 0,
+          "drawHolds": 0,
+          "residentFallbackFrames": 0,
+          "lateTiles": 0,
+          "peakTiles": 0,
+          "retainedBytes": 0
+        },
+        "streamPerf": {
+          "slices": 0,
+          "commits": 0,
+          "steps": 0,
+          "maxSliceMs": 0,
+          "maxStepMs": 0,
+          "stage": "idle",
+          "deferredEvictions": 0
+        },
+        "streamChanged": false,
+        "streamWork": false,
+        "uploadedThisFrame": false,
+        "pending": 0,
+        "lowPages": {
+          "allocated": 3131136,
+          "used": 1898976,
+          "count": 27,
+          "mainPageDraws": 15
+        },
+        "floraWarm": {
+          "completed": 0,
+          "required": 6,
+          "requiredMs": 13.299999999813735,
+          "sliceMs": 0.8999999999068677
+        },
+        "vegetation": {
+          "0": {
+            "draws": 19,
+            "crownInstances": 578,
+            "brushInstances": 18,
+            "bladeInstances": 480,
+            "meshInstances": 54,
+            "streamBytes": 71456,
+            "horizonHidden": 0,
+            "horizonRadius": 0
+          },
+          "1": {
+            "draws": 2,
+            "crownInstances": 5,
+            "brushInstances": 0,
+            "bladeInstances": 69,
+            "meshInstances": 0,
+            "streamBytes": 4736,
+            "horizonHidden": 0,
+            "horizonRadius": 0
+          },
+          "3": {
+            "draws": 12,
+            "crownInstances": 0,
+            "brushInstances": 0,
+            "bladeInstances": 0,
+            "meshInstances": 189,
+            "streamBytes": 9072,
+            "horizonHidden": 0,
+            "horizonRadius": 0
+          },
+          "4": {
+            "draws": 7,
+            "crownInstances": 592,
+            "brushInstances": 18,
+            "bladeInstances": 330,
+            "meshInstances": 11,
+            "streamBytes": 60688,
+            "horizonHidden": 0,
+            "horizonRadius": 0
+          }
+        },
+        "horizonTerrainHidden": 0,
+        "lowShoulders": {
+          "tiles": 19,
+          "trianglesSaved": 10984,
+          "conservativeHeightErrorMetres": 0.1598842000474292
+        },
+        "roadDepth": "measuring"
+      },
+      "lakes": {
+        "passes": 3,
+        "triangles": 128934,
+        "bytes": 7101448,
+        "active": "Greenvale Lake"
+      },
+      "optical": {
+        "faces": 18,
+        "full": 3,
+        "phase": 0
+      },
+      "glCache": {
+        "uniformCalls": 2375,
+        "uniformSkipped": 1696,
+        "programCalls": 455,
+        "programSkipped": 79
+      }
+    },
+    "script": "http://127.0.0.1:40571/rally-47fc9a2ac5a190d1.js",
+    "legacyPerf": false,
+    "mode": "world",
+    "errors": []
+  }
+]

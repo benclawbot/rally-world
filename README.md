@@ -4,9 +4,20 @@
 
 *Hero illustration is photorealistic concept art; the gameplay and garage images below are actual engine renders.*
 
-**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=88)** · Desktop and mobile
+**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=89)** · Desktop and mobile
 
 Explore a 576 km² open world based on the supplied map's traced road network, or race eight timed WRC-inspired stages from Welsh mud to Swedish snow. Formerly Fir Pass Rally; the original public URL remains valid.
+
+## V89 — World Atlas and PC benchmark
+
+- 4.6K aerial-style map based on the actual terrain and lake boundaries; distinguish road surfaces, region labels and all eight race locations. Separate Free Drive and Regional Races panels, controller navigation, large click targets, zoom, and clear launch actions.
+- All 562 roads, 476 junction nodes, 12 lakes, 11 regions, eight race routes and world coordinates unchanged. Larger atlas loads only when the map opens.
+- Loading bar reflects completed asset and preparation steps, stays monotonic and reaches 100% only when ready.
+- Optional two-minute local PC benchmark (Graphics menu or `?benchmark=1`) records frame times, sustained stutters, settings and graphics adapter for download. This does not claim a physical-PC FPS result.
+
+![Actual V89 World Atlas race selection](docs/audit-v89/after-1920x1080-race.jpg)
+
+[Implementation and proof](docs/audit-v89/README.md).
 
 ## V88 — Race integrity, audio and optical fixes
 

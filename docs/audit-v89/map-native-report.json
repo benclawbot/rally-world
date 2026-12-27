@@ -1,0 +1,94 @@
+{
+  "after": {
+    "errors": [],
+    "layouts": [
+      {
+        "width": 1920,
+        "height": 1080,
+        "titleVisible": true,
+        "map": {
+          "x": 39.390625,
+          "y": 190.25,
+          "width": 1395.21875,
+          "height": 784.796875
+        },
+        "driveVisible": true,
+        "race": {
+          "selected": "Saffron Dunes Sprint",
+          "difficulty": "elite",
+          "visibleAction": {
+            "x": 1486.609375,
+            "y": 873.90625,
+            "width": 370,
+            "height": 64.796875
+          },
+          "sidebar": {
+            "height": 849,
+            "scrollHeight": 849,
+            "scrollTop": 0,
+            "bounds": {
+              "x": 1462.609375,
+              "y": 177.5625,
+              "width": 418,
+              "height": 848.96875,
+              "top": 177.5625,
+              "right": 1880.609375,
+              "bottom": 1026.53125,
+              "left": 1462.609375
+            }
+          },
+          "viewport": {
+            "w": 1920,
+            "h": 1080
+          }
+        }
+      },
+      {
+        "width": 800,
+        "height": 450,
+        "titleVisible": true,
+        "map": {
+          "x": 32.5625,
+          "y": 102.859375,
+          "width": 477.859375,
+          "height": 268.78125
+        },
+        "driveVisible": true,
+        "race": {
+          "selected": "Saffron Dunes Sprint",
+          "difficulty": "elite",
+          "visibleAction": {
+            "x": 550,
+            "y": 343.65625,
+            "width": 226,
+            "height": 32
+          },
+          "sidebar": {
+            "height": 323,
+            "scrollHeight": 323,
+            "scrollTop": 0,
+            "bounds": {
+              "x": 540,
+              "y": 99.859375,
+              "width": 246,
+              "height": 322.796875,
+              "top": 99.859375,
+              "right": 786,
+              "bottom": 422.65625,
+              "left": 540
+            }
+          },
+          "viewport": {
+            "w": 800,
+            "h": 450
+          }
+        }
+      }
+    ],
+    "atlasLoadedBeforeMap": false,
+    "launchURL": [
+      "http://127.0.0.1:37439/?qa=1&graphics=high&trial=white-ridge-frost&race=duel&difficulty=elite&mode=world&x=8602.209&z=-5526.143&start=1&car=works"
+    ],
+    "glErrors": "navigation blocked after capturing launch URL"
+  }
+}

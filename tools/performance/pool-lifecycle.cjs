@@ -8,7 +8,7 @@ function poolFixture(){
   postMessage(j){if(this.ended)throw Error('terminated');if(j.type==='init')return;this.received.push(j)}
   terminate(){this.ended=true}
  }};
- vm.createContext(ctx);vm.runInContext(raw,ctx);
+ const worker=src.match(/const rallyGeometryWorkerFileV85=['"](world-geometry-worker-[a-f0-9]{16}\.js)['"]/)?.[1];assert(worker,'current worker loader missing');vm.createContext(ctx);vm.runInContext('const rallyGeometryWorkerFileV85='+JSON.stringify(worker)+';'+raw,ctx);
  const req=Array.from({length:12},(_,i)=>[200,i,5,32]),pool=ctx.WorldGeometryWorkersV64.start(req,{seed:61,small:false});
  assert.equal(workers.length,3);
  const complete=(w,q,{incorrect=false}={})=>{let N=256/q.detail+1,opts=q.opts,road=new Float64Array(opts.needRoad?52:0);

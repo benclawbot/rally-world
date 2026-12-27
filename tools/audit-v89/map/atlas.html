@@ -1,0 +1,38 @@
+<section id="world-map-panel" role="dialog" aria-modal="true" aria-labelledby="world-map-title" data-atlas-mode="drive" hidden>
+ <header class="atlas-masthead">
+  <div class="atlas-brand-lockup"><div class="atlas-emblem" aria-hidden="true"><i></i><i></i><i></i></div><div><div class="atlas-kicker">RALLY WORLD <span>//</span> OPEN WORLD</div><h1 id="world-map-title">WORLD ATLAS<span>.</span></h1></div></div>
+  <span id="world-map-stats"></span>
+  <div class="atlas-header-actions"><button type="button" id="world-map-home">Main menu</button><button type="button" id="world-map-back"><span aria-hidden="true">‹</span> Back</button></div>
+ </header>
+ <div class="atlas-body">
+  <main class="atlas-map-deck" aria-label="Explore the world map">
+   <div class="atlas-map-header"><div class="atlas-map-heading"><span class="atlas-live-dot" aria-hidden="true"></span><strong id="atlas-map-region">RALLY WORLD</strong><span id="atlas-map-elevation" class="atlas-altitude"></span></div><div class="atlas-map-heading-right"><span id="atlas-map-mode">FREE DRIVE</span><div id="world-map-zoom"><button id="world-map-zoom-out" type="button" aria-label="Zoom out" disabled>−</button><span id="world-map-zoom-level">1×</span><button id="world-map-zoom-in" type="button" aria-label="Zoom in">+</button></div></div></div>
+   <div class="atlas-frame"><canvas id="world-map-canvas" width="1280" height="720" tabindex="0" aria-label="World map. Arrows move, Space chooses a point or race, Enter drives or starts selected race."></canvas></div>
+   <div class="atlas-map-bottom"><strong id="world-map-location"></strong><div class="atlas-legend" aria-label="Map legend"><span><i class="atlas-legend-pin">⚑</i> Sprint</span><span><i class="atlas-legend-pin">▲</i> Climb</span><span class="atlas-legend-road"><i></i> Tarmac</span><span class="atlas-legend-gravel"><i></i> Gravel</span><span class="atlas-legend-snow atlas-legend-full"><i></i> Snow</span><span class="atlas-legend-sand atlas-legend-full"><i></i> Sand</span><span class="atlas-legend-route"><i></i> Selected</span></div></div>
+  </main>
+  <aside class="atlas-side" aria-label="Drive configuration">
+   <nav class="atlas-tabs" aria-label="Choose driving mode"><button id="atlas-tab-drive" type="button" aria-pressed="true" aria-controls="atlas-drive-pane"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20l5-8 5 1 4-9M13 4h5v5"/></svg></i><span>Free drive</span></button><button id="atlas-tab-race" type="button" aria-pressed="false" aria-controls="atlas-race-pane"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 21V4m1 1h13l-2 4 2 4H6"/><path d="M10 5v8m5-8v4M6 9h11"/></svg></i><span>Regional races</span></button></nav>
+   <div id="world-map-actions">
+    <div class="atlas-car-row"><label for="world-map-car"><span>YOUR CAR</span>@@CAR@@</label></div>
+    <section id="atlas-drive-pane" aria-label="Free drive">
+     <div class="atlas-side-kicker">01 / EXPLORE</div><h2>Make your own road.</h2><p class="atlas-pane-copy">Pick any starting point. Add a destination or just see where the road takes you.</p>
+     <div id="nav-select"><button id="nav-from" type="button"><i aria-hidden="true">A</i> <span>Start point</span></button><button id="nav-to" type="button"><i aria-hidden="true">B</i> <span>Destination</span></button><label for="nav-snap"><input type="checkbox" id="nav-snap"> Snap to road</label><button id="nav-reset" type="button">Reset</button></div>
+     <div id="nav-info" role="status"></div>
+     <div class="atlas-primary-action"><button id="world-map-spawn" type="button">Drive from A</button></div>
+    </section>
+    <section id="atlas-race-pane" aria-label="Regional races" hidden>
+     <div id="regional-trial-controls" aria-label="Configure race">
+      <div class="atlas-race-heading"><div class="atlas-side-kicker" id="atlas-race-region">REGIONAL RACING</div><h2 id="atlas-race-name">Choose an event</h2></div>
+      <div class="atlas-race-facts"><div><small>DISTANCE</small><strong id="atlas-race-distance">—</strong></div><div><small>SURFACE</small><strong id="atlas-race-surface">—</strong></div><div><small>ELEVATION</small><strong id="atlas-race-relief">—</strong></div></div>
+      <label class="atlas-race-picker" for="regional-trial-select"><span>EVENT</span>@@TRIAL@@</label>
+      <div class="atlas-race-options"><label for="regional-trial-mode"><span>MODE</span>@@MODE@@</label><label for="regional-trial-difficulty"><span>RIVAL</span>@@DIFF@@</label></div>
+      <div id="regional-trial-info" role="status"></div>
+      <div class="atlas-primary-action"><button type="button" id="regional-trial-arm">Start race</button><button type="button" id="regional-trial-cancel" hidden>Leave race</button></div>
+     </div>
+    </section>
+    <div class="atlas-classic"><button id="gv-start" type="button"><i aria-hidden="true">›</i> Greenvale Sprint <small>CLASSIC</small></button></div>
+   </div>
+  </aside>
+ </div>
+ <footer class="atlas-footer"><span class="atlas-input-desktop">Mouse: choose point or race · Wheel: zoom</span><span id="map-pad-help">Y opens gamepad commands.</span><span class="atlas-footer-mark">RALLY WORLD <i></i> EXPLORATION</span></footer>
+</section>

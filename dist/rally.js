@@ -40,7 +40,7 @@ const rallyBootV85=(()=>{
    let files=Array.from(capture);capture=null;
    if(!isSwap){shared=files.filter(u=>!vehicle(u))}
    if(isSwap&&!shared)return;
-   const map=url('assets/world/map-terrain-61.webp');if(map)shared=Array.from(new Set([...shared,map]));
+   const map=url('assets/world/map-atlas-61-v89.webp');if(map)shared=Array.from(new Set([...shared,map]));
    if(RallyWorld.enabled()){const worker=url(rallyGeometryWorkerFileV85);if(worker)shared=Array.from(new Set([...shared,worker]))}
    const urls=Array.from(new Set([...shared,...files.filter(vehicle)]));
    const q=new URL(location.href).searchParams;
@@ -3880,8 +3880,137 @@ function create(seed=61){
 }
 const palette={snow:[217,226,226],alpine:[130,143,136],forest:[46,81,49],meadow:[127,154,77],desert:[205,162,92],canyon:[169,100,65]};
 function terrainColor(world,x,z){let m=world.biomeMix(x,z),h=world.rawHeight(x,z),nx=world.rawHeight(x+50,z)-h,nz=world.rawHeight(x,z+50)-h,shade=clamp(1+(nx+nz)/210,.55,1.3),c=[0,0,0];for(const k in m)for(let i=0;i<3;i++)c[i]+=m[k]*palette[k][i];let lake=world.lakeAt(x,z);if(lake.water){let a=1-step(1,Math.max(5,lake.lake.maxDepth*.55),lake.depth);return [Math.round(39+31*a),Math.round(75+44*a),Math.round(92+32*a)]}let seed=world.seed,grain=(noise(x,z,61,seed+201)-.5)*.16+(noise(x,z,24,seed+202)-.5)*.12,wood=(noise(x,z,350,seed+204)-.5)*m.forest*.42,field=(noise(x,z,140,seed+207)-.5)*m.meadow*.20,stone=(noise(x,z,125,seed+208)-.5)*(m.snow+m.alpine+m.canyon)*.18,rock=m.snow*step(.53,.80,noise(x,z,210,seed+212))*step(.06,.21,Math.hypot(nx,nz)/50);if(rock>0){c=c.map((v,i)=>lerp(v,[61,68,72][i],rock*.88))}return c.map(v=>clamp(Math.round(v*(shade+grain+wood+field+stone)),0,255))}
-function loadMapTerrain(url='assets/world/map-terrain-61.webp'){return new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(i);i.onerror=reject;i.src=url})}
-function drawMap(canvas,world,{terrainImage=null,selected=null}={}){const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height;const p=(x,z)=>[(x+16000)/32000*w,(z+9000)/18000*h];if(terrainImage)ctx.drawImage(terrainImage,0,0,w,h);else {ctx.fillStyle='#41584a';ctx.fillRect(0,0,w,h);for(let yy=0;yy<h;yy+=8)for(let xx=0;xx<w;xx+=8){let c=terrainColor(world,xx/w*W-16000,yy/h*D-9000);ctx.fillStyle='rgb('+c.join(',')+')';ctx.fillRect(xx,yy,8,8)}}ctx.lineJoin='round';ctx.lineCap='round';for(const edge of world.edges){ctx.beginPath();edge.points.forEach((v,i)=>{let a=p(v.x,v.z);if(i)ctx.lineTo(...a);else ctx.moveTo(...a)});ctx.lineWidth=edge.major?2:1;ctx.strokeStyle=edge.major?'#ffcd47':'#d8b64e';ctx.stroke()}ctx.font='600 '+Math.max(11,w/100)+'px sans-serif';ctx.textAlign='center';for(const r of world.regions){let a=p(r.x,r.z);ctx.strokeStyle='#101f1b';ctx.lineWidth=3;ctx.strokeText(r.name,...a);ctx.fillStyle='#fff';ctx.fillText(r.name,...a)}if(selected){let a=p(selected.x,selected.z);ctx.fillStyle='#ff633a';ctx.beginPath();ctx.arc(...a,7,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke()}return canvas}
+function loadMapTerrain(url='assets/world/map-atlas-61-v89.webp'){return new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(i);i.onerror=reject;i.src=url})}
+/* V89 cartography: display-resolution atlas layers, actual region and road
+ * coordinates, live vector roads and exact lake shorelines. No world mutation.
+ * Raster hillshade is generated from WorldGeography rawHeight and biomeMix.
+ */
+const atlasMapCache=new WeakMap(),atlasRasterCache=new WeakMap();
+const ATLAS_STYLE={
+ tarmac:{main:'#f6f3e7',local:'#d6e0d1'},
+ gravel:{main:'#ff874c',local:'#f09669'},
+ snow:{main:'#a5e7ee',local:'#88cbd9'},
+ sand:{main:'#f5c46e',local:'#e6b56c'}
+};
+function mapAssetsV89(world){
+ let cached=atlasMapCache.get(world);if(cached)return cached;
+ const groups=new Map(),lakes=[];
+ for(const e of world.edges){
+  const k=(e.major?'1:':'0:')+e.surface;let q=groups.get(k);
+  if(!q){q={surface:e.surface,major:e.major,edges:[],path:typeof Path2D==='function'?new Path2D():null};groups.set(k,q);}
+  q.edges.push(e);
+  if(q.path)e.points.forEach((v,i)=>{const a=world.worldToMap(v.x,v.z);q.path[i?'lineTo':'moveTo'](a.u*1280,a.v*720);});
+ }
+ for(const l of world.lakes){
+  const p=typeof Path2D==='function'?new Path2D():null;
+  if(p){for(let i=0;i<128;i++){const a=world.lakeBoundary(l,i/128),v=world.worldToMap(a.x,a.z);p[i?'lineTo':'moveTo'](v.u*1280,v.v*720);}p.closePath();}
+  lakes.push({l,path:p});
+ }
+ cached={groups:[...groups.values()].sort((a,b)=>a.major-b.major),lakes};atlasMapCache.set(world,cached);return cached;
+}
+function mapCSSScaleV89(canvas){
+ const r=canvas.getBoundingClientRect?.(),w=canvas.width;
+ return Math.max(.70,Math.min(4.5,w/Math.max(1,r?.width||w)));
+}
+function paintMapV89(canvas,world,{terrainImage=null,selected=null,view=null}={}){
+ const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height,
+  vp=view&&Number.isFinite(view.u+view.v+view.size)&&view.size>0?view:{u:0,v:0,size:1},zoom=1/vp.size,scale=mapCSSScaleV89(canvas),cssW=w/scale,cssH=h/scale;
+ const p=(x,z)=>{const d=world.worldToMap(x,z);return [(d.u-vp.u)*w/vp.size,(d.v-vp.v)*h/vp.size];};
+ const inside=(x,y,pad=0)=>x>=-pad&&x<=w+pad&&y>=-pad&&y<=h+pad;
+ ctx.save();ctx.clearRect(0,0,w,h);ctx.fillStyle='#192e36';ctx.fillRect(0,0,w,h);
+ // Draw a cropped raster directly at current view. Labels and vectors are
+ // never raster-zoomed, so roads and touch target positions remain sharp.
+ let img=terrainImage;
+ if(!img&&typeof document!=='undefined'){
+  img=atlasRasterCache.get(world);
+  if(!img){const c=document.createElement('canvas');c.width=192;c.height=108;const t=c.getContext('2d');
+   for(let j=0;j<c.height;j++)for(let i=0;i<c.width;i++){const q=world.mapToWorld((i+.5)/c.width,(j+.5)/c.height),v=terrainColor(world,q.x,q.z);t.fillStyle='rgb('+v.join(',')+')';t.fillRect(i,j,1,1);}
+   atlasRasterCache.set(world,c);img=c;}
+ }
+ if(img){
+  const iw=img.naturalWidth||img.width,ih=img.naturalHeight||img.height;
+  if(iw>0&&ih>0){ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(img,vp.u*iw,vp.v*ih,vp.size*iw,vp.size*ih,0,0,w,h);}
+ }
+ ctx.lineJoin='round';ctx.lineCap='round';
+ const {groups,lakes}=mapAssetsV89(world),sx=w/(1280*vp.size),sy=h/(720*vp.size),k=scale/Math.max(.001,(sx+sy)*.5);
+ // Subtle precise shoreline strokes. The pre-baked bathymetry remains
+ // visible underneath; no arbitrary ellipse or polygon overlay is added.
+ ctx.save();ctx.transform(sx,0,0,sy,-vp.u*w/vp.size,-vp.v*h/vp.size);
+ ctx.lineWidth=.85*k;ctx.strokeStyle='#78b3be8c';
+ for(const a of lakes)if(a.path)ctx.stroke(a.path);
+ // Use outlined hierarchy and contrasting but subordinate surface colours.
+ // At zoom, minor/gravel become more readable without overtaking route gold.
+ const density=cssW<700?.87:1,classes=q=>q.major?(zoom>1?2.45:1.88)*density:(zoom>1?1.56:1.14)*density;
+ function pathStroke(q){
+  if(q.path){ctx.stroke(q.path);return;}
+  ctx.beginPath();for(const e of q.edges)e.points.forEach((v,i)=>{const b=world.worldToMap(v.x,v.z);ctx[i?'lineTo':'moveTo'](b.u*1280,b.v*720);});ctx.stroke();
+ }
+ for(const major of [false,true]){
+  const ordered=groups.filter(q=>q.major===major);
+  for(const q of ordered){ctx.lineWidth=(classes(q)+(major?1.75:.95))*k;ctx.strokeStyle=major?'#10212be6':'#14252abd';pathStroke(q);}
+  for(const q of ordered){const style=ATLAS_STYLE[q.surface]||ATLAS_STYLE.gravel;ctx.lineWidth=classes(q)*k;ctx.strokeStyle=major?style.main:style.local;ctx.globalAlpha=major?.98:.89;pathStroke(q);}
+  ctx.globalAlpha=1;
+ }
+ ctx.restore();
+ // Reserve event and position marker hit areas so important labels cannot
+ // collide, even in the condensed 800×450 layout. The gameplay overlay owns
+ // the actual start-pin visuals and pointer hit test.
+ const blocks=[];
+ const block=(x,y,hw,hh)=>blocks.push([x-hw,y-hh,x+hw,y+hh]);
+ const conflict=(x,y,hw,hh)=>blocks.some(b=>!(x+hw<b[0]||x-hw>b[2]||y+hh<b[1]||y-hh>b[3]));
+ for(const t of globalThis.RallyRegionalTrials?.routes?.(world)||[]){const [x,y]=p(t.start.x,t.start.z);if(inside(x,y,18*scale))block(x,y,13*scale,13*scale);}
+ if(selected){const [x,y]=p(selected.x,selected.z);if(inside(x,y,18*scale))block(x,y,13*scale,13*scale);}
+ // Game-like north insignia and accurate metric scale. Always fixed viewport
+ // size when zoomed and never subject to hit-coordinate changes.
+ const compassX=25*scale,compassY=35*scale;
+ ctx.fillStyle='#112834dc';ctx.beginPath();ctx.arc(compassX,compassY,18*scale,0,Math.PI*2);ctx.fill();
+ ctx.strokeStyle='#d3eeee9b';ctx.lineWidth=scale*.7;ctx.stroke();
+ ctx.fillStyle='#f4faf4';ctx.beginPath();ctx.moveTo(compassX,compassY-10*scale);ctx.lineTo(compassX+5*scale,compassY+6*scale);ctx.lineTo(compassX,compassY+3*scale);ctx.lineTo(compassX-5*scale,compassY+6*scale);ctx.closePath();ctx.fill();
+ ctx.fillStyle='#e7f8f6';ctx.font='800 '+(10*scale)+'px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.strokeStyle='#132a35';ctx.lineWidth=2.2*scale;ctx.strokeText('N',compassX,compassY-23*scale);ctx.fillText('N',compassX,compassY-23*scale);block(compassX,compassY-3*scale,21*scale,28*scale);
+ const metreCSS=cssW/(world.width*vp.size);let dist=[250,500,1000,2000,5000,10000].reduce((a,b)=>Math.abs(a*metreCSS-77)<Math.abs(b*metreCSS-77)?a:b);
+ const bar=dist*metreCSS*scale,xx=16*scale,yy=h-14*scale;
+ ctx.fillStyle='#10242ad9';ctx.fillRect(xx-7*scale,yy-24*scale,bar+14*scale,31*scale);
+ ctx.strokeStyle='#f1eddb';ctx.lineWidth=1.6*scale;ctx.beginPath();ctx.moveTo(xx,yy-6*scale);ctx.lineTo(xx,yy);ctx.lineTo(xx+bar,yy);ctx.lineTo(xx+bar,yy-6*scale);ctx.stroke();ctx.beginPath();ctx.moveTo(xx+bar*.5,yy);ctx.lineTo(xx+bar*.5,yy-3.5*scale);ctx.stroke();
+ ctx.font='700 '+(10*scale)+'px Arial';ctx.textAlign='center';ctx.fillStyle='#eaf3ef';ctx.fillText(dist>=1000?(dist/1000)+' km':dist+' m',xx+bar*.5,yy-12*scale);block(xx+bar*.5,yy-10*scale,bar*.5+7*scale,16*scale);
+ // Region names have first priority. Candidate positions are deterministic and
+ // short in screen space; the actual settlement and lake dots never move.
+ function label(name,x,y,type,offsets){
+  const f=(type==='region'?(cssW>900?17:cssW>600?14:11.5):type==='town'?(cssW>900?12:10):10)*scale;
+  ctx.font=(type==='region'?'italic 800 ':type==='lake'?'italic 600 ':'650 ')+f+'px Arial';
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  const display=type==='region'?name.toUpperCase():name,tw=ctx.measureText(display).width,hw=tw/2+4*scale,hh=f*.61+2*scale;
+  for(const [dx,dy]of offsets){
+   const X=x+dx*scale,Y=y+dy*scale;
+   if(X-hw<4*scale||X+hw>w-4*scale||Y-hh<4*scale||Y+hh>h-4*scale||conflict(X,Y,hw,hh))continue;
+   ctx.lineJoin='round';ctx.lineWidth=type==='region'?3.8*scale:2.9*scale;ctx.strokeStyle=type==='lake'?'#123546eb':'#142530e8';
+   ctx.strokeText(display,X,Y);ctx.fillStyle=type==='lake'?'#b4edf2':type==='region'?'#fffae8':'#e8e7d2';ctx.fillText(display,X,Y);block(X,Y,hw,hh);return true;
+  }return false;
+ }
+ for(const r of world.regions){
+  const [x,y]=p(r.x,r.z);if(!inside(x,y,35*scale))continue;
+  label(r.name,x,y,'region',[[0,0],[0,-19],[0,19],[-31,-8],[31,-8],[-36,15],[36,15],[0,-34],[0,36]]);
+ }
+ for(const t of world.settlements){
+  const [x,y]=p(t.x,t.z);if(!inside(x,y,12*scale))continue;
+  // Actual settlement center dot (not an invented city footprint).
+  ctx.fillStyle='#182a2e';ctx.beginPath();ctx.arc(x,y,4.35*scale,0,Math.PI*2);ctx.fill();
+  ctx.strokeStyle='#f3e8cd';ctx.lineWidth=.72*scale;ctx.stroke();ctx.fillStyle='#ffefc9';ctx.beginPath();ctx.rect(x-1.6*scale,y-1.6*scale,3.2*scale,3.2*scale);ctx.fill();block(x,y,4*scale,4*scale);
+  if(zoom===1&&world.regions.some(r=>r.name===t.name))continue;
+  label(t.name,x,y,'town',[[0,11],[0,-11],[25,9],[-25,9],[0,22],[0,-22]]);
+ }
+ if(cssW>=760||zoom>1)for(const l of world.lakes){
+  const [x,y]=p(l.x,l.z);if(!inside(x,y,12*scale))continue;
+  if(zoom===1&&Math.min(l.rx,l.rz)<300)continue;
+  label(l.name,x,y,'lake',[[0,0],[0,-16],[0,16],[28,0],[-28,0]]);
+ }
+ if(selected){const [x,y]=p(selected.x,selected.z);if(inside(x,y,10*scale)){
+  ctx.beginPath();ctx.arc(x,y,7.5*scale,0,Math.PI*2);ctx.fillStyle='#11354080';ctx.fill();ctx.strokeStyle='#e5fffc';ctx.lineWidth=1.45*scale;ctx.stroke();
+  ctx.beginPath();ctx.arc(x,y,3.3*scale,0,Math.PI*2);ctx.fillStyle='#ff835c';ctx.fill();
+ }}
+ ctx.restore();return canvas;
+}
+
+function drawMap(canvas,world,options){return paintMapV89(canvas,world,options);}
 return {create,drawMap,loadMapTerrain,terrainColor,SURFACES};
 });
 
@@ -5832,11 +5961,11 @@ const RegionalTrialsUI=(()=>{
   el('regional-trial-cancel').onclick=()=>{cancel();refresh()};el('regional-trial-exit').onclick=()=>{cancel();rt(false)};el('regional-trial-retry').onclick=restart;el('regional-trial-leave').onclick=leave;
  }
  function openMap(){if(!world||!T.c.world)return;const e=current();if(e)setChoices(opts(e.trial,e.mode,e.difficulty));else{const p=T.c.pose;const near=api.routes(world).find(r=>Math.hypot(r.start.x-p.x,r.start.z-p.y)<140);if(near)el('regional-trial-select').value=near.id;}}
- function render(canvas,view){if(!world)return;const o=stateForPick(),chosen=o?.trial,ctx=canvas.getContext('2d');const xy=p=>{const q=world.worldToMap(p.x,p.z);return [(q.u-view.u)*canvas.width/view.size,(q.v-view.v)*canvas.height/view.size]};pins=[];ctx.save();const r=canvas.getBoundingClientRect(),markerScale=Math.max(.6,Math.min(8,Math.max(canvas.width/Math.max(1,r.width),canvas.height/Math.max(1,r.height))));
-  if(chosen){ctx.beginPath();chosen.route.points.forEach((p,i)=>{const v=xy(p);if(!i)ctx.moveTo(...v);else ctx.lineTo(...v)});ctx.strokeStyle='#122035';ctx.lineWidth=8;ctx.stroke();ctx.strokeStyle='#ffcf65';ctx.lineWidth=4;ctx.stroke();}
-  for(const t of api.routes(world)){const [x,y]=xy(t.start);if(x<0||y<0||x>canvas.width||y>canvas.height)continue;pins.push({id:t.id,x,y});ctx.beginPath();ctx.arc(x,y,(t===chosen?11:9.5)*markerScale,0,Math.PI*2);ctx.fillStyle=t===chosen?'#ffcf65':'#087da4';ctx.fill();ctx.strokeStyle=t===chosen?'#fff0c7':'#d6f6ff';ctx.lineWidth=1.5*markerScale;ctx.stroke();ctx.fillStyle=t===chosen?'#18223b':'#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='bold '+(12*markerScale)+'px Arial';ctx.fillText(t.type==='Hill climb'?'▲':'T',x,y+markerScale*.7);}
-  ctx.restore();el('regional-trial-arm').disabled=!!job||Greenvale.active;el('regional-trial-difficulty').disabled=mode()==='solo';el('regional-trial-cancel').hidden=!current();if(chosen){const condition=T.c.world&&current()?.trial===chosen?current().rules.condition:null;el('regional-trial-info').textContent=Greenvale.active?'Exit Greenvale to enter a regional race':(chosen.length/1000).toFixed(2)+' km · '+chosen.surface+' · '+(chosen.elevation>=0?'+':'')+Math.round(chosen.elevation)+' m · Closed course · T sprint / ▲ climb'+(condition?' · '+condition:'');}}
- function pick(canvas,e){const b=canvas.getBoundingClientRect(),sx=b.width/canvas.width,sy=b.height/canvas.height,x=e.clientX-b.left,y=e.clientY-b.top;let p=null,nearest=14.5;for(const pin of pins){const distance=Math.hypot(pin.x*sx-x,pin.y*sy-y);if(distance<=nearest){p=pin;nearest=distance;}}if(!p)return false;el('regional-trial-select').value=p.id;return true;}
+ function render(canvas,view,showRoute=true){if(!world)return;const o=stateForPick(),chosen=o?.trial,ctx=canvas.getContext('2d');const xy=p=>{const q=world.worldToMap(p.x,p.z);return [(q.u-view.u)*canvas.width/view.size,(q.v-view.v)*canvas.height/view.size]};pins=[];ctx.save();const r=canvas.getBoundingClientRect(),markerScale=Math.max(.6,Math.min(8,Math.max(canvas.width/Math.max(1,r.width),canvas.height/Math.max(1,r.height))));
+  if(showRoute&&chosen){ctx.beginPath();chosen.route.points.forEach((p,i)=>{const v=xy(p);if(!i)ctx.moveTo(...v);else ctx.lineTo(...v)});ctx.strokeStyle='#122035';ctx.lineWidth=7;ctx.stroke();ctx.strokeStyle='#ffcf65';ctx.lineWidth=3.6;ctx.stroke();}
+  for(const t of api.routes(world)){const [x,y]=xy(t.start);if(x<0||y<0||x>canvas.width||y>canvas.height)continue;const selected=showRoute&&t===chosen;pins.push({id:t.id,x,y});ctx.save();ctx.translate(x,y);ctx.scale(markerScale,markerScale);const r=selected?13:11, cy=-5,fill=selected?'#ffcf65':t.surface==='gravel'?'#c95424':t.surface==='snow'?'#dfeaf1':'#087da4',ink=selected||t.surface==='snow'?'#142b3a':'#fff';ctx.beginPath();ctx.moveTo(0,12);ctx.bezierCurveTo(-3,6,-r,3,-r,cy);ctx.arc(0,cy,r,Math.PI,0,false);ctx.bezierCurveTo(r,3,3,6,0,12);ctx.closePath();ctx.fillStyle=fill;ctx.shadowColor='#030c1466';ctx.shadowBlur=selected?8:3;ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle=selected?'#fff6d8':'#e2f5fc';ctx.lineWidth=1.6;ctx.stroke();ctx.fillStyle=ink;if(t.type==='Hill climb'){ctx.beginPath();ctx.moveTo(-5,-1);ctx.lineTo(0,-11);ctx.lineTo(6,-1);ctx.closePath();ctx.fill();}else{ctx.fillRect(-6,-11,1.8,12);ctx.fillRect(-3.7,-10,8.5,6.6);ctx.fillStyle=fill;ctx.fillRect(.55,-10,4.25,3.3);ctx.fillRect(-3.7,-6.7,4.25,3.3);}ctx.restore();}
+  ctx.restore();el('regional-trial-arm').disabled=!!job||Greenvale.active;el('regional-trial-difficulty').disabled=mode()==='solo';el('regional-trial-cancel').hidden=!current();if(chosen){const condition=T.c.world&&current()?.trial===chosen?current().rules.condition:null;el('atlas-race-name').textContent=chosen.name;el('atlas-race-region').textContent=chosen.region.toUpperCase()+' / '+(chosen.type==='Hill climb'?'HILL CLIMB':'TIME TRIAL');el('atlas-race-distance').textContent=(chosen.length/1000).toFixed(2)+' km';el('atlas-race-surface').textContent=chosen.surface.toUpperCase();el('atlas-race-relief').textContent=(chosen.elevation>=0?'+':'')+Math.round(chosen.elevation)+' m';el('regional-trial-info').textContent=Greenvale.active?'Exit Greenvale to enter a regional race':'Closed course · No traffic'+(condition?' · '+condition:'');}}
+ function pick(canvas,e){const b=canvas.getBoundingClientRect(),sx=b.width/canvas.width,sy=b.height/canvas.height,x=e.clientX-b.left,y=e.clientY-b.top;let p=null,nearest=18;for(const pin of pins){const distance=Math.hypot(pin.x*sx-x,pin.y*sy-y);if(distance<=nearest){p=pin;nearest=distance;}}if(!p)return false;el('regional-trial-select').value=p.id;return true;}
  function mini(ctx,xy){const e=current();if(!e||e.phase==='finished')return;const g=e.trial.gates[e.next];if(g){const [x,y]=xy(g.x,g.z);ctx.beginPath();ctx.arc(x,y,5,0,Math.PI*2);ctx.fillStyle='#ffcf65';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='#17222e';ctx.stroke();}const rival=rivalStatus();if(e.mode==='duel'&&rival?.active&&Number.isFinite(rival.x)&&Number.isFinite(rival.z)){const [x,y]=xy(rival.x,rival.z);ctx.beginPath();ctx.arc(x,y,5,0,Math.PI*2);ctx.fillStyle='#ff785f';ctx.fill();}}
  function hud(car){const e=current(),now=performance.now(),p=car.c.pose;if(!e){el('regional-trial-hud').hidden=true;if(now-nearAt<600||!world)return;nearAt=now;const t=api.routes(world).find(r=>Math.hypot(r.start.x-p.x,r.start.z-p.y)<140);const n=el('regional-trial-nearby');n.hidden=!t||Se||!In;if(t)n.textContent=t.name+' nearby · Open map (N)';return;}
   el('regional-trial-nearby').hidden=true;if(e.phase==='preparing'||e.phase==='finished'){el('regional-trial-hud').hidden=true;return;}if(now-hudAt<80&&goAt<0)return;hudAt=now;
@@ -6045,15 +6174,15 @@ const RallyNav=(()=>{
    finally{if(changed)btn.disabled=select.disabled=false;fitting=false;}
   }else launch(start,false,finish);
  }
- function overlay(canvas,view){
+ function overlay(canvas,view,show=true){
   const c=canvas.getContext('2d'),xy=p=>{const b=world.worldToMap(p.x,p.z);return[(b.u-view.u)*canvas.width/view.size,(b.v-view.v)*canvas.height/view.size]};
   c.save();c.lineJoin=c.lineCap='round';
-  if(plan){
+  if(show&&plan){
    c.beginPath();plan.points.forEach(p=>c.lineTo(...xy(p)));
    for(const [size,col] of [[9,'#0a2438'],[5,blue]]){c.strokeStyle=col;c.lineWidth=size;c.stroke()}
   }
   function mark(p,s,col){const [x,y]=xy(p);c.beginPath();c.arc(x,y,13,0,Math.PI*2);c.fillStyle=col;c.fill();c.lineWidth=3;c.strokeStyle='#0a1b26';c.stroke();c.textAlign='center';c.font='bold 16px Arial';c.fillStyle='#071821';c.fillText(s,x,y+6)}
-  mark(start,'A',gold);if(finish)mark(finish,'B',blue);
+  if(show){mark(start,'A',gold);if(finish)mark(finish,'B',blue);}
   c.restore();
   el('nav-info').textContent=finish?(plan?dist(plan.length)+'  ·  '+Math.max(1,Math.round(plan.time/60))+' min  ·  Fastest by road':'No connected road. Pick another point.'):(editing==='from'?'Choose a starting point anywhere':start?.adjustment?'Safe start: '+start.adjustment+' · Pick a destination or drive freely':'Pick a destination or drive freely');
   el('world-map-spawn').disabled=!!finish&&!plan;
@@ -6131,7 +6260,9 @@ const RallyNav=(()=>{
 })();
 
 
+/* RALLY_ATLAS_V89 */
 const WorldMenu=(()=>{
+ let atlasMode="drive",atlasLastTrial=null,driveCursor=null;
  let cursor=null,wasPaused=false,opened=false,canvas,lastRegion="",lastWeather="",lastPad=0,terrainImage=null,zoom=1,zoomCenter={u:.5,v:.5};
  const worldCarIds=["works","i20","gr","a3","bmw","ferrari"];
  function getWorldCar(){const v=V("world-map-car").value;return worldCarIds.includes(v)?v:"works";}
@@ -6141,37 +6272,47 @@ const WorldMenu=(()=>{
  function cycleWorldCar(dir){const el=V("world-map-car"),i=worldCarIds.indexOf(getWorldCar());el.value=worldCarIds[(i+dir+worldCarIds.length)%worldCarIds.length];if(opened)draw();}
  function home(){const u=new URL(location.href);for(const k of ["mode","stage","x","z","start","event","tx","tz","storm","extremeV81","trial","race","difficulty"])u.searchParams.delete(k);location.assign(u.href)}
  function spawn(pos,event=false,destination=null,trial=null){const u=new URL(location.href);for(const k of ['trial','race','difficulty'])u.searchParams.delete(k);if(trial){u.searchParams.set('trial',trial.trial.id);u.searchParams.set('race',trial.mode);u.searchParams.set('difficulty',trial.difficulty);}if(u.searchParams.has("storm")){u.searchParams.delete("storm");u.searchParams.delete("extremeV81");}RallyNav.save(u,destination);if(event)u.searchParams.set("event","greenvale");else u.searchParams.delete("event");u.searchParams.delete("stage");u.searchParams.set("mode","world");u.searchParams.set("x",pos.x.toFixed(3));u.searchParams.set("z",pos.z.toFixed(3));u.searchParams.set("start","1");const id=getWorldCar();u.searchParams.set("car",id);try{localStorage.setItem("firPass.worldCar",id);localStorage.setItem("firPass.car",id)}catch{}rallyFullscreen();location.assign(u.href);}
+ function atlasHint(){V("map-pad-help").textContent=padCommandsV85?"D-pad browse · A select · B map":atlasMode==='race'?"Stick move · X choose pin · Y controls · A race":"Stick move · X place · Y controls · A drive";}
+ function atlasTab(mode,redraw=true,keepCursor=false){
+  if(mode==='race'&&atlasMode!=='race'){driveCursor=cursor&&{...cursor};atlasLastTrial=null;}
+  if(mode==='drive'&&atlasMode!=='drive'&&!keepCursor&&driveCursor){cursor={...driveCursor};if(zoom>1)zoomCenter=RallyWorld.get().worldToMap(cursor.x,cursor.z);}
+  atlasMode=mode;const isRace=mode==='race';V('atlas-drive-pane').hidden=isRace;V('atlas-race-pane').hidden=!isRace;V('atlas-tab-drive').setAttribute('aria-pressed',String(!isRace));V('atlas-tab-race').setAttribute('aria-pressed',String(isRace));V('world-map-panel').dataset.atlasMode=mode;V('atlas-map-mode').textContent=isRace?'REGIONAL RACES':'FREE DRIVE';atlasHint();if(redraw)draw();
+ }
+ function chooseCursor(){const w=RallyWorld.get(),q=w.worldToMap(cursor.x,cursor.z),v=viewport(),b=canvas.getBoundingClientRect();if(RegionalTrialsUI.pick(canvas,{clientX:b.left+(q.u-v.u)/v.size*b.width,clientY:b.top+(q.v-v.v)/v.size*b.height})){atlasTab('race',false);atlasLastTrial=null;draw();return;}atlasTab('drive',false,true);RallyNav.pick(cursor);draw();}
+ function atlasGo(){if(atlasMode==='race'){if(!V('regional-trial-arm').disabled)V('regional-trial-arm').click();}else RallyNav.apply(spawn,close);}
  function viewport(){const h=.5/zoom,u=Math.max(h,Math.min(1-h,zoomCenter.u)),v=Math.max(h,Math.min(1-h,zoomCenter.v));return {u:u-h,v:v-h,size:1/zoom};}
  function fromScreen(u,v){const b=viewport();return RallyWorld.get().spawnFromMap(b.u+u*b.size,b.v+v*b.size);}
  function changeZoom(dir,anchor){const w=RallyWorld.get();zoomCenter=anchor||w.worldToMap(cursor.x,cursor.z);zoom=Math.max(1,Math.min(4,zoom*(dir>0?2:.5)));draw();}
- function draw(){if(!opened)return;const w=RallyWorld.get();globalThis.WorldGeography.drawMap(canvas,w,{selected:cursor,terrainImage});
-  if(T.c.world&&T.c.weather?.extreme?.active){const ctx=canvas.getContext("2d"),e=T.c.weather.extreme;const mark=(x,z,label)=>{const p=w.worldToMap(x,z),a=p.u*canvas.width,b=p.v*canvas.height;if(p.u<0||p.u>1||p.v<0||p.v>1)return;ctx.save();ctx.fillStyle="#ffc95c";ctx.strokeStyle="#131710";ctx.lineWidth=3;ctx.beginPath();ctx.arc(a,b,10,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.textAlign="center";ctx.font="700 15px Arial";ctx.strokeText(label,a,b-16);ctx.fillText(label,a,b-16);ctx.restore();};if(e.tornado.active)mark(e.tornado.x,e.tornado.z,"TORNADO");if(e.sandstorm.active){const t=e.sandstorm;mark((t.x-t.z*(t.ny||.17255))/(t.nx||.985),t.z,"SANDSTORM");}}
-  if(zoom>1){const r=viewport(),ctx=canvas.getContext("2d"),ww=canvas.width,hh=canvas.height;ctx.drawImage(canvas,r.u*ww,r.v*hh,r.size*ww,r.size*hh,0,0,ww,hh);}
-  RallyNav.overlay(canvas,viewport());RegionalTrialsUI.render(canvas,viewport());V("world-map-zoom-level").textContent=zoom+"×";V("world-map-zoom-in").disabled=zoom>=4;V("world-map-zoom-out").disabled=zoom<=1;const s=w.sample(cursor.x,cursor.z);V("world-map-location").textContent=s.region+" · "+s.surface.toUpperCase()+" · "+Math.round(s.height)+" m";}
- function open(){if(opened)return;wasPaused=Se;if(!Se&&!T.done)rt(true);opened=true;padCommandsV85=false;V("map-pad-help").textContent="Map: stick moves • X places • A drives • Y commands • triggers zoom";zoom=1;zoomCenter={u:.5,v:.5};V("world-map-panel").hidden=false;V("world-map-car").value=rememberedWorldCar();canvas=V("world-map-canvas");canvas.width=1280;canvas.height=720;const w=RallyWorld.get(),center=w.nearestRoad(0,0,w.width/3)||w.nodes[0];cursor=T.c.world?{x:T.c.pose.x,z:T.c.pose.y}:{x:center.x,z:center.z};V("world-map-stats").textContent=(w.width*w.depth/1e6)+" km²  /  "+w.edges.length+" roads  /  "+w.regions.length+" regions";RallyNav.setup(w);RegionalTrialsUI.setup(w);RegionalTrialsUI.openMap();RallyNav.begin(cursor,draw);canvas.focus?.();draw();}
- function close(){if(!opened)return;opened=false;V("world-map-panel").hidden=true;if(!wasPaused&&!T.done)rt(false);V(T.c.world?"world-pause":"drive").focus?.();}
+ function draw(){if(!opened)return;const w=RallyWorld.get();if(atlasMode==='race'){const id=V('regional-trial-select').value;if(id!==atlasLastTrial){const t=RallyRegionalTrials.get(w,id);if(t){cursor={x:t.start.x,z:t.start.z};if(zoom>1)zoomCenter=w.worldToMap(cursor.x,cursor.z);}atlasLastTrial=id;}}globalThis.WorldGeography.drawMap(canvas,w,{selected:cursor,terrainImage,view:viewport()});
+  if(T.c.world&&T.c.weather?.extreme?.active){const ctx=canvas.getContext("2d"),e=T.c.weather.extreme;const mark=(x,z,label)=>{const p=w.worldToMap(x,z),v=viewport(),u=(p.u-v.u)/v.size,zp=(p.v-v.v)/v.size,a=u*canvas.width,b=zp*canvas.height;if(u<0||u>1||zp<0||zp>1)return;ctx.save();ctx.fillStyle="#ffc95c";ctx.strokeStyle="#131710";ctx.lineWidth=3;ctx.beginPath();ctx.arc(a,b,10,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.textAlign="center";ctx.font="700 15px Arial";ctx.strokeText(label,a,b-16);ctx.fillText(label,a,b-16);ctx.restore();};if(e.tornado.active)mark(e.tornado.x,e.tornado.z,"TORNADO");if(e.sandstorm.active){const t=e.sandstorm;mark((t.x-t.z*(t.ny||.17255))/(t.nx||.985),t.z,"SANDSTORM");}}
+  RallyNav.overlay(canvas,viewport(),atlasMode==='drive');RegionalTrialsUI.render(canvas,viewport(),atlasMode==='race');V("world-map-zoom-level").textContent=zoom+"×";V("world-map-zoom-in").disabled=zoom>=4;V("world-map-zoom-out").disabled=zoom<=1;const s=w.sample(cursor.x,cursor.z);V("world-map-location").textContent=s.region+" · "+s.surface.toUpperCase()+" · "+Math.round(s.height)+" m";V("atlas-map-region").textContent=s.region.toUpperCase();V("atlas-map-elevation").textContent=Math.round(s.height)+" M";}
+ function open(){if(opened)return;ensureAtlasTerrain();wasPaused=Se;if(!Se&&!T.done)rt(true);opened=true;padCommandsV85=false;V("map-pad-help").textContent="Map: stick moves • X places • A drives • Y commands • triggers zoom";zoom=1;zoomCenter={u:.5,v:.5};V("world-map-panel").hidden=false;V("world-map-car").value=rememberedWorldCar();canvas=V("world-map-canvas");canvas.width=1280;canvas.height=720;const w=RallyWorld.get(),center=w.nearestRoad(0,0,w.width/3)||w.nodes[0];cursor=T.c.world?{x:T.c.pose.x,z:T.c.pose.y}:{x:center.x,z:center.z};V("world-map-stats").textContent=(w.width*w.depth/1e6)+" km²  /  "+w.edges.length+" roads  /  "+w.regions.length+" regions";RallyNav.setup(w);RegionalTrialsUI.setup(w);RegionalTrialsUI.openMap();RallyNav.begin(cursor,draw);atlasMode="drive";atlasLastTrial=null;driveCursor={...cursor};atlasTab(RegionalTrialsUI.current()?"race":"drive",false);canvas.focus?.();draw();}
+ function close(){if(!opened)return;opened=false;atlasPadFocus?.removeAttribute("data-atlas-focus");atlasPadFocus=null;V("world-map-panel").hidden=true;if(!wasPaused&&!T.done)rt(false);V(T.c.world?"world-pause":"drive").focus?.();}
  function move(dx,dy){const w=RallyWorld.get(),step=w.width/(100*zoom);cursor.x=Math.max(w.bounds.minX,Math.min(w.bounds.maxX,cursor.x+dx*step));cursor.z=Math.max(w.bounds.minZ,Math.min(w.bounds.maxZ,cursor.z+dy*step));if(zoom>1)zoomCenter=w.worldToMap(cursor.x,cursor.z);draw();}
- function key(e){if(e.code==="KeyN"&&!e.repeat&&T.c.world&&!V("garage").open&&!document.querySelector("dialog[open]")){e.preventDefault();if(opened)close();else open();return true}if(!opened)return false;if(e.code==="Tab"){const c=[V("world-map-back"),V("nav-from"),V("nav-to"),V("nav-reset"),V("nav-snap"),V("world-map-home"),V("world-map-zoom-out"),V("world-map-zoom-in"),V("world-map-car"),canvas,V("gv-start"),...RegionalTrialsUI.ids.map(V),V("world-map-spawn")].filter(b=>!b.disabled&&!b.hidden),i=c.indexOf(document.activeElement);c[(i+(e.shiftKey?-1:1)+c.length)%c.length]?.focus?.();e.preventDefault();return true;}if(e.target?.id==="nav-snap"&&e.code==="Space")return true;if((e.target?.id==="world-map-car"||RegionalTrialsUI.ids.slice(0,3).includes(e.target?.id))&&e.code!=="Escape"&&e.key!=="Escape")return true;const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.code||e.key];if(d){e.preventDefault();move(...d)}else if(e.code==="Escape"||e.key==="Escape"){e.preventDefault();close()}else if(e.code==="Enter"||e.code==="Space"){if(e.target?.id==="world-map-back")close();else if(e.target?.tagName==="BUTTON")e.target.click();else if(e.code==="Space"){RallyNav.pick(cursor);draw()}else RallyNav.apply(spawn,close);e.preventDefault()}return true;}
+ function key(e){if(e.code==="KeyN"&&!e.repeat&&T.c.world&&!V("garage").open&&!document.querySelector("dialog[open]")){e.preventDefault();if(opened)close();else open();return true}if(!opened)return false;if(e.code==="Tab"){const c=[V("world-map-back"),V("world-map-home"),V("world-map-zoom-out"),V("world-map-zoom-in"),canvas,V("atlas-tab-drive"),V("atlas-tab-race"),V("world-map-car"),...atlasActionIds().map(V),V("gv-start")].filter(b=>!b.disabled&&!b.hidden),i=c.indexOf(document.activeElement);c[(i+(e.shiftKey?-1:1)+c.length)%c.length]?.focus?.();e.preventDefault();return true;}if(e.target?.id==="nav-snap"&&e.code==="Space")return true;if((e.target?.id==="world-map-car"||RegionalTrialsUI.ids.slice(0,3).includes(e.target?.id))&&e.code!=="Escape"&&e.key!=="Escape")return true;const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.code||e.key];if(d){e.preventDefault();move(...d)}else if(e.code==="Escape"||e.key==="Escape"){e.preventDefault();close()}else if(e.code==="Enter"||e.code==="Space"){if(e.target?.id==="world-map-back")close();else if(e.target?.tagName==="BUTTON")e.target.click();else if(e.code==="Space"){chooseCursor()}else atlasGo();e.preventDefault()}return true;}
  let padCommandsV85=false;
- function mapActionsV85(){return ['nav-from','nav-to','nav-reset','nav-snap','world-map-zoom-out','world-map-zoom-in','world-map-car','gv-start',...RegionalTrialsUI.ids,'world-map-spawn','world-map-back','world-map-home'].map(V).filter(e=>e&&!e.disabled&&!e.hidden)}
+ function atlasActionIds(){return atlasMode==='race'?RegionalTrialsUI.ids:['nav-from','nav-to','nav-reset','nav-snap','world-map-spawn'];}
+ function mapActionsV85(){return [...atlasActionIds(),'world-map-zoom-out','world-map-zoom-in','world-map-car','gv-start','world-map-back','world-map-home','atlas-tab-drive','atlas-tab-race'].map(V).filter(e=>e&&!e.disabled&&!e.hidden)}
+ let atlasPadFocus=null;
  function padFocusV85(dir=0){
+  atlasPadFocus?.removeAttribute('data-atlas-focus');atlasPadFocus=null;
   if(!padCommandsV85){canvas?.focus?.();return}
-  const a=mapActionsV85();if(!a.length)return;const i=a.indexOf(document.activeElement);a[(i<0?dir<0?a.length-1:0:(i+dir+a.length)%a.length)]?.focus?.({preventScroll:true});
+  const a=mapActionsV85();if(!a.length)return;const i=a.indexOf(document.activeElement),n=a[(i<0?dir<0?a.length-1:0:(i+dir+a.length)%a.length)];atlasPadFocus=n;n?.setAttribute('data-atlas-focus','true');n?.focus?.({preventScroll:true});n?.scrollIntoView?.({block:'nearest',inline:'nearest'});
  }
  function pad(o,pressed,edges){
-  const toggle=()=>{padCommandsV85=!padCommandsV85;padFocusV85();V('map-pad-help').textContent=padCommandsV85?'Commands: D-pad moves • A selects • B returns to map':'Map: stick moves • X places • A drives • Y commands • triggers zoom'};
+  const toggle=()=>{padCommandsV85=!padCommandsV85;padFocusV85();atlasHint()};
   if(edges[3]){toggle();return}
   if(edges[1]||edges[9]){if(padCommandsV85&&edges[1])toggle();else close();return}
   if(edges[4]||edges[5]){cycleWorldCar(edges[4]?-1:1);return}
   if(edges[6]||edges[7]){changeZoom(edges[6]?-1:1);if(padCommandsV85)padFocusV85();return}
-  if(edges[0]){if(!padCommandsV85)RallyNav.apply(spawn,close);else{const b=document.activeElement;if(b===V('world-map-car'))cycleWorldCar(1);else if(RegionalTrialsUI.ids.slice(0,3).includes(b?.id))RegionalTrialsUI.selectCycle(b.id);else if(b&&!b.disabled&&mapActionsV85().includes(b)){b.click();if(b===V('nav-from')||b===V('nav-to'))toggle()}}return}
-  if(edges[2]){if(padCommandsV85)toggle();RallyNav.pick(cursor);draw();return}
+  if(edges[0]){if(!padCommandsV85)atlasGo();else{const b=document.activeElement;if(b===V('world-map-car'))cycleWorldCar(1);else if(RegionalTrialsUI.ids.slice(0,3).includes(b?.id))RegionalTrialsUI.selectCycle(b.id);else if(b&&!b.disabled&&mapActionsV85().includes(b)){b.click();if(b===V('nav-from')||b===V('nav-to'))toggle()}}return}
+  if(edges[2]){if(padCommandsV85)toggle();chooseCursor();return}
   const now=performance.now(),ddx=+!!pressed[15]-+!!pressed[14],ddy=+!!pressed[13]-+!!pressed[12];
   const x=ddx||(Math.abs(o.axes[0]||0)>.38?Math.sign(o.axes[0]):0),y=ddy||(Math.abs(o.axes[1]||0)>.38?Math.sign(o.axes[1]):0);
   const edge=edges[12]||edges[13]||edges[14]||edges[15];if(!x&&!y||!edge&&now-lastPad<(padCommandsV85?200:105))return;lastPad=now;
   if(padCommandsV85)padFocusV85(x||y);else move(x,y)
  }
- function install(){if(typeof Image!=="undefined"&&globalThis.WorldGeography.loadMapTerrain)globalThis.WorldGeography.loadMapTerrain().then(im=>{terrainImage=im;if(opened)draw()}).catch(()=>{});V("drive").onclick=open;V("world-pause").onclick=open;V("nav-open").onclick=V("mini-wrap").onclick=open;if(T.c.world){RallyNav.setup(RallyWorld.get());RegionalTrialsUI.setup(RallyWorld.get());}RegionalTrialsUI.markup(draw,spawn,close);V("world-map-back").onclick=close;V("world-map-home").onclick=home;V("gv-start").onclick=()=>{RegionalTrialsUI.cancel();spawn(Greenvale.spawn(RallyWorld.get()),true);};const el=V("world-map-canvas");el.addEventListener("click",e=>{if(!opened)return;if(RegionalTrialsUI.pick(el,e)){draw();return;}const b=el.getBoundingClientRect();cursor=fromScreen((e.clientX-b.left)/b.width,(e.clientY-b.top)/b.height);RallyNav.pick(cursor);draw()});el.addEventListener("wheel",e=>{if(!opened)return;e.preventDefault();const b=el.getBoundingClientRect(),r=viewport();changeZoom(e.deltaY<0?1:-1,{u:r.u+(e.clientX-b.left)/b.width*r.size,v:r.v+(e.clientY-b.top)/b.height*r.size})},{passive:false});V("world-map-zoom-in").onclick=()=>changeZoom(1);V("world-map-zoom-out").onclick=()=>changeZoom(-1);V("world-map-car").onchange=draw;V("world-map-spawn").onclick=()=>RallyNav.apply(spawn,close);if(T.c.world){document.title="Open World • Rally World";Ui(".brand b").textContent="Rally World";V("pause-title").textContent="Free drive paused";V("watch").textContent="Main menu";V("restart").textContent="Restart here";V("world-time").hidden=false;hud(T);}}
+ let atlasTerrainJob=null;function ensureAtlasTerrain(){if(!terrainImage&&!atlasTerrainJob&&typeof Image!=="undefined"&&globalThis.WorldGeography.loadMapTerrain){atlasTerrainJob=globalThis.WorldGeography.loadMapTerrain().then(im=>{terrainImage=im;if(opened)draw()}).catch(()=>{}).finally(()=>{atlasTerrainJob=null;});}}function install(){V("drive").onclick=open;V("world-pause").onclick=open;V("nav-open").onclick=V("mini-wrap").onclick=open;if(T.c.world){RallyNav.setup(RallyWorld.get());RegionalTrialsUI.setup(RallyWorld.get());}RegionalTrialsUI.markup(draw,spawn,close);V("atlas-tab-drive").onclick=()=>atlasTab("drive");V("atlas-tab-race").onclick=()=>atlasTab("race");if(typeof ResizeObserver!=="undefined")new ResizeObserver(()=>{if(opened)draw()}).observe(V("world-map-canvas"));V("world-map-back").onclick=close;V("world-map-home").onclick=home;V("gv-start").onclick=()=>{RegionalTrialsUI.cancel();spawn(Greenvale.spawn(RallyWorld.get()),true);};const el=V("world-map-canvas");el.addEventListener("click",e=>{if(!opened)return;if(RegionalTrialsUI.pick(el,e)){atlasTab("race",false);atlasLastTrial=null;draw();return;}atlasTab("drive",false,true);const b=el.getBoundingClientRect();cursor=fromScreen((e.clientX-b.left)/b.width,(e.clientY-b.top)/b.height);RallyNav.pick(cursor);draw()});el.addEventListener("wheel",e=>{if(!opened)return;e.preventDefault();const b=el.getBoundingClientRect(),r=viewport();changeZoom(e.deltaY<0?1:-1,{u:r.u+(e.clientX-b.left)/b.width*r.size,v:r.v+(e.clientY-b.top)/b.height*r.size})},{passive:false});V("world-map-zoom-in").onclick=()=>changeZoom(1);V("world-map-zoom-out").onclick=()=>changeZoom(-1);V("world-map-car").onchange=draw;V("world-map-spawn").onclick=()=>RallyNav.apply(spawn,close);if(T.c.world){document.title="Open World • Rally World";Ui(".brand b").textContent="Rally World";V("pause-title").textContent="Free drive paused";V("watch").textContent="Main menu";V("restart").textContent="Restart here";V("world-time").hidden=false;hud(T);}}
  function distance(car){return (car.worldDistance/1000).toFixed(2)+" km  •  "+(car.c.sample?.surface||"").toUpperCase();}
  function hud(car){RallyNav.tick(car);if(Greenvale.active)Greenvale.hud(car);else RegionalTrialsUI.hud(car);const w=car.c.weather;if(w){const label=w.timeLabel+" · "+w.label;if(label!==lastWeather){lastWeather=label;V("world-time").textContent=label;}}const r=car.c.sample?.region||"Open World";if(r!==lastRegion){lastRegion=r;Ui(".brand .mono").textContent="OPEN WORLD  /  "+r.toUpperCase();Ui("#menu .stamp").textContent="OPEN WORLD  /  "+r.toUpperCase()}}
  return {open,close,home,key,pad,install,distance,hud};
@@ -13904,21 +14045,23 @@ async function rallyProcAsset(n){
 }
 async function Vs(r){
  rallyBootV85.begin();
- let e=0,t={},world=RallyWorld.enabled(),selected=world?RallyStage.find("ouninpohja"):RallyStage.active();
+ let e=0,total=0,t={},world=RallyWorld.enabled(),selected=world?RallyStage.find("ouninpohja"):RallyStage.active();
  const visual=[...new Set(Object.values(RallyStage.maps(world?{...selected,world:true}:selected)))];
  const requested=Ri.concat(visual,RallyStage.sedan.file);if(RallyStage.sedan.paint)requested.push(RallyStage.sedan.paint);
  const wreckPromise=RallyStage.loadWreckSidecarV3(RallyStage.sedan);
  if(globalThis.BUNDLE){
-  await Promise.all(requested.map(async n=>{t[n]=await rallyProcAsset(n);r(++e/requested.length)}));
+  total=requested.length+1+(selected.id!=="fir-pass"?1:0);
+  await Promise.all(requested.map(async n=>{t[n]=await rallyProcAsset(n);r(++e/total,e,total)}));
   checkCockpitMesh(t["cabin.raw"],t["indices.raw"],t["cabin.json"]);
  }else{
-  const custom=selected.id!=="fir-pass",rest=requested.filter(n=>!["cabin.raw","indices.raw","cabin.json"].includes(n)&&(!custom||!RallyStage.files.has(n))),total=rest.length+1+(custom?1:0)+(cockpitVariants[RallyStage.sedan.id]?1:0);
-  const pack=world?Promise.resolve().then(async()=>{Object.assign(t,{"course.json":RallyWorld.createCourse(),"ranges.json":[],"grove.json":Array(19).fill(0),"earth.raw":new ArrayBuffer(0),"grove.raw":new ArrayBuffer(0)});t["world.assets"]=await RallyWorldAssets.load();t["world-assets.json"]=t["world.assets"];t.worldAssets=t["world.assets"];t.worldTraffic=await RallyWorldTrafficRender.load();r(++e/total)}):custom?RallyStage.fetchPack(selected).then(data=>{Object.assign(t,data);r(++e/total)}):null;
-  const id=RallyStage.sedan.id,addendum=cockpitVariants[id]?loadCockpitVariant(id).then(v=>{t["cabin.variant"]=v}).catch(error=>{console.warn("Using original cockpit fallback:",error.message)}).finally(()=>r(++e/total)):null;
-  await Promise.all([pack,addendum,loadCockpitPack().then(mesh=>{Object.assign(t,mesh);r(++e/total)}),...rest.map(async n=>{t[n]=await rallyProcAsset(n);r(++e/total)})]);
+  const custom=selected.id!=="fir-pass",rest=requested.filter(n=>!["cabin.raw","indices.raw","cabin.json"].includes(n)&&(!custom||!RallyStage.files.has(n)));
+  total=rest.length+2+(custom?1:0)+(cockpitVariants[RallyStage.sedan.id]?1:0);
+  const pack=world?Promise.resolve().then(async()=>{Object.assign(t,{"course.json":RallyWorld.createCourse(),"ranges.json":[],"grove.json":Array(19).fill(0),"earth.raw":new ArrayBuffer(0),"grove.raw":new ArrayBuffer(0)});t["world.assets"]=await RallyWorldAssets.load();t["world-assets.json"]=t["world.assets"];t.worldAssets=t["world.assets"];t.worldTraffic=await RallyWorldTrafficRender.load();r(++e/total,e,total)}):custom?RallyStage.fetchPack(selected).then(data=>{Object.assign(t,data);r(++e/total,e,total)}):null;
+  const id=RallyStage.sedan.id,addendum=cockpitVariants[id]?loadCockpitVariant(id).then(v=>{t["cabin.variant"]=v}).catch(error=>{console.warn("Using original cockpit fallback:",error.message)}).finally(()=>r(++e/total,e,total)):null;
+  await Promise.all([pack,addendum,loadCockpitPack().then(mesh=>{Object.assign(t,mesh);r(++e/total,e,total)}),...rest.map(async n=>{t[n]=await rallyProcAsset(n);r(++e/total,e,total)})]);
  }
- if(globalThis.BUNDLE&&selected.id!=="fir-pass")Object.assign(t,await RallyStage.fetchPack(selected));
- const wreck=await wreckPromise;if(wreck)t["wreck.pack"]=wreck;return t;
+ if(globalThis.BUNDLE&&selected.id!=="fir-pass"){Object.assign(t,await RallyStage.fetchPack(selected));r(++e/total,e,total);}
+ const wreck=await wreckPromise;if(wreck)t["wreck.pack"]=wreck;r(++e/total,e,total);return t;
 }
 // Exact original FIRCOCK6 static mounting components: 668 shaft triangles,
 // 1936 receiver/quick-release triangles, 4146 instrument-pod triangles.
@@ -18009,12 +18152,74 @@ vec4 rwLivingWater(vec3 p,vec3 Nloc,float sheen,bool windows){
 /* Local-only lightweight frame counter. Counts actual drawn driving/replay
    frames against wall time. Menu/pause/background periods never enter sample.
    Does not query GL, allocate or update layout per frame. */
+/* V89: monotonic weighted phases. Asset percentages are completed load/decode
+   tasks, not fabricated bytes; known tile/lake counts are actual callbacks.
+   100% is emitted only after the actual ready path commits. */
+const RallyBootProgressV89=(()=>{
+ function create(world,emit){
+  let value=0,finished=false,level=-1;
+  const ranges=world?{assets:[0,25],engine:[27,31],terrain:[32,87],lakes:[87,94],vegetation:[94,96],cockpit:[97,99]}:{assets:[0,80],engine:[82,93],vegetation:[94,96],cockpit:[97,99]};
+  function update(phase,fraction,label){
+   if(finished)return value;const range=ranges[phase];if(!range)throw Error('unknown boot phase: '+phase);const index=Object.keys(ranges).indexOf(phase);if(index<level)return value;
+   const f=Math.max(0,Math.min(1,Number.isFinite(fraction)?fraction:0));const next=range[0]+(range[1]-range[0])*f;
+   if(next<value)return value;level=index;value=next;emit(value,label,phase);return value;
+  }
+  function complete(){if(!finished){finished=true;value=100;emit(value,'Ready to drive','ready');}return value;}
+  return {update,complete,get value(){return value},get finished(){return finished}};
+ }
+ return {create};
+})();
+
+/* V89 PC benchmark. Local-only, disabled until explicitly armed. Measure
+   successful game canvas submissions, not RAF attempts or GPU timer queries.
+   No new timer-query ownership, renderer policy, shader or texture changes. */
+const RallyPCBenchmarkV89=(()=>{
+ const TARGET=120000,CAP=131072,STORE='rallyWorld.pcBenchmarkV89',ARM='rallyWorld.pcBenchmarkArmedV89';
+ const query=typeof location!=='undefined'?new URLSearchParams(location.search):new URLSearchParams();
+ const conflict=query.get('perf')==='1';
+ const finite=v=>Number.isFinite(v)?v:null;
+ let armed=false,run=null,lastReport=null,latestLoaded=false,binding=null,notice=null;
+ function storage(kind,key,value){try{const st=globalThis[kind];if(!st)return null;if(value===undefined)return st.getItem(key);if(value===null){st.removeItem(key);return true;}st.setItem(key,value);return true;}catch{return null;}}
+ function latest(){if(!latestLoaded){latestLoaded=true;try{const q=JSON.parse(storage('localStorage',STORE)||'null');if(q?.schema==='rally-world-pc-benchmark-v89')lastReport=q;}catch{}}return lastReport;}
+ function mode(){return run?'running':armed?'armed':'idle';}
+ function remaining(){return run?Math.max(0,Math.ceil((TARGET-run.activeMs)/1000)):120;}
+ function text(){return conflict?'The legacy perf=1 diagnostic changes a render policy. Reload without perf=1 for a normal-play benchmark.':run?'Recording · '+remaining()+'s active driving remaining. Menus and pauses excluded.':armed?'Armed · return to gameplay to begin. Drive normally for two minutes.':latest()?'Last test saved locally. Download the measured report.':'Record a 2-minute normal-play performance test. Nothing is uploaded.';}
+ function updateControls(){if(typeof document==='undefined')return;const start=document.getElementById('benchmark-start'),download=document.getElementById('benchmark-download'),label=document.getElementById('benchmark-status');if(start){start.disabled=conflict;start.textContent=run?'Stop & save partial test':armed?'Cancel test':'Record 2-minute PC test';}if(download)download.hidden=!latest();if(label)label.textContent=text();}
+ function renderNotice(message,download=false){if(typeof document==='undefined'||!document.body)return;if(!notice){notice=document.createElement('div');notice.id='rally-benchmark-status';notice.setAttribute('role','status');notice.style.cssText='position:fixed;top:max(54px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:25;max-width:90vw;background:#101619e8;color:#f6ffbd;border:1px solid #ffffff38;padding:7px 10px;border-radius:6px;font:600 12px/1.35 system-ui;text-align:center;pointer-events:none';document.body.appendChild(notice);}notice.hidden=false;notice.textContent=message;if(download){const button=document.createElement('button');button.textContent='Download benchmark';button.type='button';button.style.cssText='display:block;margin:6px auto 0;padding:5px 10px;pointer-events:auto;font:inherit;cursor:pointer';button.onclick=downloadReport;notice.appendChild(button);}}
+ function arm(){if(conflict){updateControls();return false;}if(run||armed)return true;armed=true;storage('sessionStorage',ARM,'1');updateControls();return true;}
+ function cancel(){armed=false;run=null;storage('sessionStorage',ARM,null);if(notice)notice.hidden=true;updateControls();}
+ function attach(gl,debug,profile,stage){binding={gl,debug,profile,stage};}
+ function device(){const b=binding||{},g=b.gl,d=b.debug;const get=key=>{try{return g&&key!=null?String(g.getParameter(key)):null;}catch{return null;}};const nav=globalThis.navigator||{};return {renderer:get(d?.UNMASKED_RENDERER_WEBGL??g?.RENDERER),vendor:get(d?.UNMASKED_VENDOR_WEBGL??g?.VENDOR),webglVersion:get(g?.VERSION),shadingLanguage:get(g?.SHADING_LANGUAGE_VERSION),profile:b.profile||null,userAgent:nav.userAgent||null,platform:nav.platform||null,hardwareConcurrency:finite(nav.hardwareConcurrency),deviceMemoryGB:finite(nav.deviceMemory),devicePixelRatio:finite(globalThis.devicePixelRatio),screenWidth:finite(globalThis.screen?.width),screenHeight:finite(globalThis.screen?.height),driverVersion:null,note:'Browser-reported adapter only; exact driver version and physical scanout generally unavailable.'};}
+ function buildIdentity(){try{const tag=Array.from(document.scripts||[]).map(s=>s.src?.split('/').pop()?.split('?')[0]).find(s=>/^rally-[a-f0-9]{16}\.js$/.test(s));return tag||null;}catch{return null;}}
+ function start(now){const b=binding||{},st=b.stage||{};run={startedAt:new Date().toISOString(),build:buildIdentity(),device:device(),mode:st.world?'Open World':'WRC stages',stage:st.stage||null,defaultWeather:st.condition||null,overrides:{roadDepth:query.get('roadDepth'),perfFixed:query.get('perfFixed'),procTrees:query.get('procTrees'),extremeV81:query.get('extremeV81')},samples:new Float32Array(CAP),size:0,overflow:0,count:0,intervalSum:0,activeMs:0,holds:0,presented:0,segments:0,lastAttempt:NaN,lastPresent:NaN,tailMs:0,over33:0,over50:0,over100:0,worst:0,metadata:[],nextMeta:0,heldSincePresent:false};armed=false;storage('sessionStorage',ARM,null);updateControls();renderNotice('PC benchmark · drive for 120 seconds');}
+ function pause(){if(!run)return;const q=run;if(Number.isFinite(q.lastPresent)&&Number.isFinite(q.lastAttempt)&&q.lastAttempt>q.lastPresent)q.tailMs+=q.lastAttempt-q.lastPresent;q.lastPresent=q.lastAttempt=NaN;q.heldSincePresent=false;}
+ function metadata(q,renderer,f,replay){const s=renderer?.stats||{},w=f?.weather;let camera=f?.cinematic?'cinematic':f?.roof?'roof':f?.fp?'driver':f?.chase?'chase':'behind';const m={atMs:Math.round(q.activeMs),graphics:s.graphics||null,effectiveGraphics:s.graphicsLevel||null,renderWidth:finite(s.renderWidth),renderHeight:finite(s.renderHeight),outputWidth:finite(s.width),outputHeight:finite(s.height),scale:finite(s.renderScale),msaa:finite(s.msaa),hdr:typeof s.hdr==='boolean'?s.hdr:null,software:s.cpu??null,camera,replay:!!replay,car:f?.vehicle?.id??null,speedKmh:finite(Math.abs(f?.vel||0)*3.6),condition:w?.condition??q.defaultWeather,timeOfDay:finite(w?.hour),rain:finite(w?.rain??s.airWeather?.rain),snow:finite(w?.snow??s.airWeather?.snow),fog:finite(w?.fog),worldTiles:finite(s.world?.tiles),worldPending:finite(s.world?.pending),workerFallback:finite(s.world?.pcDecor?.fallback),worldDraws:finite(s.world?.draws),roadDepthStatus:s.world?.roadDepth??null,gamePosition:f?.chassis&&Number.isFinite(f.chassis[12])&&Number.isFinite(f.chassis[13])?[Math.round(f.chassis[12]),Math.round(f.chassis[13]),Math.round(f.chassis[14])]:null,lakeCaptures:finite(s.lakes?.passes)};if(q.metadata.length<256)q.metadata.push(m);else q.metadata[q.metadata.length-1]=m;return m;}
+ function finish(reason){if(!run)return null;const q=run;pause();run=null;armed=false;const samples=Array.from(q.samples.subarray(0,q.size)),ordered=samples.slice().sort((a,b)=>a-b),n=ordered.length;
+  const pct=f=>n?ordered[Math.max(0,Math.ceil(n*f)-1)]:null,p99=pct(.99),slow=n?ordered.slice(-Math.max(1,Math.ceil(n*.01))):[],slowMean=slow.length?slow.reduce((a,b)=>a+b,0)/slow.length:0;
+  const report={schema:'rally-world-pc-benchmark-v89',startedAt:q.startedAt,finishedAt:new Date().toISOString(),reason,complete:reason==='elapsed',targetMs:TARGET,activeMs:q.activeMs,build:q.build,mode:q.mode,stage:q.stage,device:q.device,diagnosticOverrides:q.overrides,methods:{clock:'performance.now() after successful render submission; interval between presented frames, including held attempts; pauses/menu/background excluded; not hardware scanout or GPU time',percentile:'nearest rank on captured full-run presented intervals',onePercentLow:'1000 / mean of slowest ceil(1%) captured intervals',source:'normal renderer, no benchmark GPU queries'},counts:{presented:q.presented,held:q.holds,segments:q.segments,completedIntervals:q.count,storedIntervals:q.size,overflow:q.overflow,unpresentedTailMs:q.tailMs},metrics:{fps:q.activeMs>0?q.count*1000/q.activeMs:null,meanFrameMs:q.count?q.intervalSum/q.count:null,p50Ms:pct(.50),p95Ms:pct(.95),p99Ms:p99,onePercentLowFps:slowMean?1000/slowMean:null,p99EquivalentFps:p99?1000/p99:null,maxMs:q.worst,over33Ms:q.over33,over50Ms:q.over50,over100Ms:q.over100,hitchesOver50PerMinute:q.activeMs>0?q.over50*60000/q.activeMs:null,percentilesComplete:q.overflow===0},metadata:q.metadata,frameTimesMs:samples};
+  lastReport=report;latestLoaded=true;storage('sessionStorage',ARM,null);report.savedLocally=true;const stored=storage('localStorage',STORE,JSON.stringify(report));if(!stored)report.savedLocally=false;updateControls();if(reason!=='pagehide')renderNotice((report.complete?'PC test complete':'PC test interrupted')+' · '+(report.metrics.fps??0).toFixed(1)+' FPS average',true);return report;
+ }
+ function present(now,active,renderer,presented,frame,replay=false){if(!armed&&!run)return;if(!active||!Number.isFinite(now)||globalThis.document?.hidden){pause();return;}if(!run){if(!presented)return;start(now);}const q=run;
+  if(!Number.isFinite(q.lastAttempt)||now<q.lastAttempt){q.lastAttempt=now;q.lastPresent=NaN;q.segments++;}
+  const dt=now-q.lastAttempt;if(dt>0){q.activeMs+=dt;q.lastAttempt=now;}if(presented){q.presented++;if(Number.isFinite(q.lastPresent)&&now>q.lastPresent){const interval=now-q.lastPresent;q.count++;q.intervalSum+=interval;q.worst=Math.max(q.worst,interval);if(q.size<CAP)q.samples[q.size++]=interval;else q.overflow++;if(interval>33)q.over33++;if(interval>50)q.over50++;if(interval>100)q.over100++;}q.lastPresent=now;q.heldSincePresent=false;}else{q.holds++;q.heldSincePresent=true;}
+  if(q.activeMs>=q.nextMeta){metadata(q,renderer,frame,replay);q.nextMeta=q.activeMs+1000;renderNotice('PC benchmark · '+remaining()+'s remaining');updateControls();}
+  if(q.activeMs>=TARGET){if(q.metadata.at(-1)?.atMs!==Math.round(q.activeMs))metadata(q,renderer,frame,replay);finish('elapsed');}
+ }
+ function downloadReport(){const r=latest();if(!r||typeof document==='undefined')return false;const url=URL.createObjectURL(new Blob([JSON.stringify(r,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='rally-world-pc-benchmark-'+String(r.finishedAt||'result').replace(/[^0-9TZ]/g,'-')+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);return true;}
+ function install(){if(typeof document==='undefined')return;const button=document.getElementById('benchmark-start'),down=document.getElementById('benchmark-download');if(button)button.onclick=()=>{if(run)finish('stopped');else if(armed)cancel();else arm();};if(down)down.onclick=downloadReport;updateControls();}
+ if(!conflict&&(query.get('benchmark')==='1'||storage('sessionStorage',ARM)==='1'))arm();
+ if(typeof globalThis.addEventListener==='function')globalThis.addEventListener('pagehide',()=>{if(run&&run.activeMs>0)finish('pagehide');});
+ if(typeof document!=='undefined')document.addEventListener?.('visibilitychange',()=>{if(document.hidden)pause();});
+ return {attach,arm,cancel,pause,present,install,updateControls,download:downloadReport,latest,get mode(){return mode()},get active(){return !!run||armed}};
+})();
+
 const RallyFPSIndicator=(()=>{
  const query=typeof location!=='undefined'?new URLSearchParams(location.search):null;
  const enabled=query?.get('perf')!=='0'&&query?.get('perf')!=='1';
  let box=null,start=NaN,count=0,last=NaN,wasActive=false,ring=new Float32Array(300),head=0,size=0;
- function hide(){if(typeof RallyPerfV64!=='undefined'&&RallyPerfV64.enabled)RallyPerfV64.resetPresented();if(wasActive){wasActive=false;start=NaN;count=0;last=NaN;if(box)box.hidden=true;head=size=0;}}
- function tick(now,active,renderer,presented=true){
+ function hide(){if(typeof RallyPCBenchmarkV89!=="undefined"&&RallyPCBenchmarkV89.active)RallyPCBenchmarkV89.pause();if(typeof RallyPerfV64!=='undefined'&&RallyPerfV64.enabled)RallyPerfV64.resetPresented();if(wasActive){wasActive=false;start=NaN;count=0;last=NaN;if(box)box.hidden=true;head=size=0;}}
+ function tick(now,active,renderer,presented=true,frame=null,replay=false){
+  if(typeof RallyPCBenchmarkV89!=="undefined"&&RallyPCBenchmarkV89.active)RallyPCBenchmarkV89.present(performance.now(),active,renderer,presented,frame,replay);
   if(typeof RallyPerfV64!=='undefined'&&RallyPerfV64.enabled)RallyPerfV64.present(now,active,presented);
   if(!enabled||typeof document==='undefined')return;
   if(!active||document.hidden){hide();return;}
@@ -19932,7 +20137,7 @@ function advanceProbe(x,cut){
  M(m.u.reflectionBody,x.chassis);M(m.u.liveReflectionView,x.view);
  t.uniform4f(m.u.previousOrigin,...origins[probeOld],1);t.uniform4f(m.u.currentOrigin,...origins[probeLive],1);
 }
-const worldLens=worldMode?RallyWorldOptics.camera(O):null;let photoExposure=null;const perfV64=RallyPerfV64.make(t,i,s?"software":o?"touch":"desktop");function lakeReflection(x,cut){const due=x.t-lastLakeCapture>.22,allow=cut||!probeWorked&&!worldRender?.stats.streamWork||due&&!probeWorked;const p=lakeRender?.plan(x,cut,allow);if(!p)return;I(p.frame,probePrograms);Qe.use();kn(p.frame,p.matrix,4);Qe.filter();lakeRender.complete(p);lastLakeCapture=x.t;I(x);}
+const worldLens=worldMode?RallyWorldOptics.camera(O):null;let photoExposure=null;const perfV64=RallyPerfV64.make(t,i,s?"software":o?"touch":"desktop");RallyPCBenchmarkV89.attach(t,i,s?"software":o?"touch":"desktop",{world:worldMode,stage:terrain?.id||(!worldMode?"fir-pass":null),condition:terrain?.condition||(!worldMode?"Rain / forest":null)});function lakeReflection(x,cut){const due=x.t-lastLakeCapture>.22,allow=cut||!probeWorked&&!worldRender?.stats.streamWork||due&&!probeWorked;const p=lakeRender?.plan(x,cut,allow);if(!p)return;I(p.frame,probePrograms);Qe.use();kn(p.frame,p.matrix,4);Qe.filter();lakeRender.complete(p);lastLakeCapture=x.t;I(x);}
 const damageFX=rallyFullDamageFX(t),airWeather=(extremeVolume?rallyAirWeather:rallyAirWeatherV80)(t,terrain,l);
 const syncYielding=worldMode?()=>{}:RallyBarriers.propRenderer(t,earthVBO,e["earth.raw"]);function js(x){if(worldMode)updateRidges(x);syncYielding(x);if(worldRender){worldRender.prepare(x);if(!worldRender.pcVisualReady())return false;}if(x.replayReset)At.first=undefined;if(worldMode)At.intensity=x.weather.rain+x.weather.snow*.20;let L=x.chase?null:At.advance(x.t,x.vel,x.drive[2],x.glassMotion);
  const priorShadowV85=solar.generationV85;solar.update(x);shadowChangedV85=priorShadowV85!==solar.generationV85;
@@ -21001,7 +21206,7 @@ function padMenuScope(){
  return null;
 }
 function padMenuItems(scope){
- if(scope==="graphics")return [...graphicsChoices.map(k=>V("graphics-"+k)),V("graphics-apply"),V("graphics-cancel")];
+ if(scope==="graphics")return [...graphicsChoices.map(k=>V("graphics-"+k)),V("benchmark-start"),V("benchmark-download"),V("graphics-apply"),V("graphics-cancel")].filter(b=>b&&!b.hidden&&!b.disabled);
  if(scope==="garage")return [...V("cars").children,V("accept-car"),V("spin-car"),V("close-car")];
  const ids=scope==="trial-result"?["regional-trial-retry","regional-trial-leave"]:scope==="preview"?["drive","menu-music-enable","stage-open","garage-open","graphics-main","damage-main","install-app","mode","camera","camera-adjust","sound","full","pause"]:
  scope==="pause"?["resume","recover","restart","regional-trial-exit","watch","stage-pause","garage-pause","world-pause","mode-pause","brake-assist","vibration","graphics-pause","damage-pause","steering-sensitivity","handling-balance","handling-reset"]:
@@ -21671,7 +21876,7 @@ function syncGraphicsPanel(){
 function graphicsOpen(){
  if(!V("graphics-panel").hidden)return;
  graphicsReturnFocus=document.activeElement;graphicsSelection=GraphicsSettings.requested();
- V("graphics-panel").hidden=false;syncGraphicsPanel();clearPadFocus();V("graphics-"+graphicsSelection).focus?.();
+ V("graphics-panel").hidden=false;syncGraphicsPanel();RallyPCBenchmarkV89.install();clearPadFocus();V("graphics-"+graphicsSelection).focus?.();
 }
 function graphicsClose(){
  V("graphics-panel").hidden=true;clearPadFocus();graphicsReturnFocus?.focus?.({preventScroll:true});graphicsReturnFocus=null;
@@ -21770,28 +21975,29 @@ function Ks(r){let e=Zs(),elapsed=Math.max(0,(r-Tt)*.001),t=Math.min(elapsed,.11
   if(Xt){
    if(replay.audioReset){replayAudioBaseline(replay.state);replay.audioReset=false}
    const frame=replay.frame(innerWidth/innerHeight,cameraTunings.chase,cameraTunings);
-   Cn=[];if(replay.playing)Et.observe(elapsed*1000);RallyFPSIndicator.tick(r,replay.playing,Et,Et.paint(frame)!==false);Xt=false;ee.update(replay.state,!replay.playing);replaySync();
+   Cn=[];if(replay.playing)Et.observe(elapsed*1000);RallyFPSIndicator.tick(r,replay.playing,Et,Et.paint(frame)!==false,frame,true);Xt=false;ee.update(replay.state,!replay.playing);replaySync();
   }
   requestAnimationFrame(Ks);return;
  }
- if(Se||T.done||T.demo||V("garage").open)RallyFPSIndicator.hide();pollChaseCamera(Oe,t,r);T.chaseSettings=cameraTunings.chase;T.interiorSettings=cameraTunings;if(Tt=r,!document.hidden&&!Se&&!T.done&&!V("garage").open){if(T.c.world&&!document.hidden)RallyWorldWeather.advance(T,elapsed);let n=T.hits,land=T.landingCount||0,i=rallyStepCountV85(T,elapsed),contact=0,perfPhysicsStart=RallyPerfV64.enabled?performance.now():0;for(let s=0;s<i&&!T.done;s++){const serial=T.impactSerial||0;T._replayOffsetV85=(T._replayOffsetV85||0)+T._droppedFrameV85/Math.max(1,i);T.tick(1/120,e);if(T._droppedFrameV85>0&&T.running&&!T.demo)T.timingLimitedV85=true;if((T.impactSerial||0)!==serial)contact=Math.max(contact,Y(T.lastImpactStrength||0,0,1));rallyTape?.capture(T)}T._wallStepV85=undefined;T._droppedFrameV85=0;if(RallyPerfV64.enabled)RallyPerfV64.physics(performance.now()-perfPhysicsStart);contact>0?Ln(contact,65+115*contact):T.hits>n&&Ln(.94,180);T.landingCount>land&&Ln(Math.min(.85,.17*T.lastLanding),Math.min(180,70+T.lastLanding*15)),T.done&&Vl(),Xt=!0}syncRallyCrestAdviceV88(T,Se||V("garage").open,!!rallyReplay);updateRoad(performance.now());if(Xt&&!RegionalTrialsUI.loading()){if(!Se&&!T.done&&!V("garage").open)Et.observe(elapsed*1000);let n=T.frame(innerWidth/innerHeight,ze);Cn=n.chase?[]:Es(n,innerWidth,innerHeight),RallyFPSIndicator.tick(r,!Se&&!T.done&&!T.demo&&!V("garage").open,Et,Et.paint(n)!==false),Xt=!1,ee.update(T,Se||T.done||T.demo),T.demo||(V("gear").textContent=T.gear<0?"R":T.gear,V("gear").style.color=T.rev>(T.demo?7420:8250)?"#ff614a":"var(--gold)",V("speed").textContent=Math.round(Math.hypot(T.vel,T.side)*3.6),V("clock").textContent=Di(T.clock),updateDamageMeter(),V("distance").textContent=T.c.world?WorldMenu.distance(T):T.d<0?Math.round(-T.d)+" m before start":(T.d/1e3).toFixed(2)+" / "+(T.c.length/1e3).toFixed(2)+" km",se("roadside",T.off>.86&&Math.abs(T.vel)<2.5&&T.gear>0),V("roadside").textContent=ke?"D-pad \u2193   Recover car":Pn?"Recover car":"Backspace   Recover car",Ui("#progress i").style.width=100*Math.max(0,T.d)/T.c.length+"%",T.c.world?WorldMenu.hud(T):RallyNav.tick(T))}requestAnimationFrame(Ks)}async function Gl(){rallyBootV85.gl(V("road"));let selectedStage=RallyStage.active();Ui("#boot h1").textContent="Rally World";if(RallyWorld.enabled()){Ui("#boot .stamp").textContent="OPEN WORLD";V("message").textContent="Generating world…"}else if(new URLSearchParams(location.search).has("stage")){Ui("#boot .stamp").textContent="WRC STAGES  /  "+selectedStage.name.toUpperCase();V("message").textContent="Loading stage…"}else{Ui("#boot .stamp").textContent="OPEN WORLD  /  WRC STAGES";V("message").textContent="Loading Rally World…"}/* WORLD_BOOT_V64 */ const worldBoot=RallyWorld.enabled(),bar=Ui("#load i"),message=V("message"),progress=(v,label)=>{bar.style.width=Math.max(0,Math.min(100,v)).toFixed(1)+"%";if(label)message.textContent=label;},yieldPaint=()=>new Promise(r=>{let done=false;const finish=()=>{if(done)return;done=true;r()};const timer=setTimeout(finish,32);if(typeof requestAnimationFrame==="function")requestAnimationFrame(()=>{clearTimeout(timer);setTimeout(finish,0)});});
- let r=await Vs(e=>progress(worldBoot?e*25:Math.round(e*100),worldBoot?"Loading game assets · "+Math.round(e*100)+"%":undefined));
- if(worldBoot){progress(27,"Preparing the graphics engine…");await yieldPaint();}
- else message.textContent="Preparing the cockpit…";
+ if(Se||T.done||T.demo||V("garage").open)RallyFPSIndicator.hide();pollChaseCamera(Oe,t,r);T.chaseSettings=cameraTunings.chase;T.interiorSettings=cameraTunings;if(Tt=r,!document.hidden&&!Se&&!T.done&&!V("garage").open){if(T.c.world&&!document.hidden)RallyWorldWeather.advance(T,elapsed);let n=T.hits,land=T.landingCount||0,i=rallyStepCountV85(T,elapsed),contact=0,perfPhysicsStart=RallyPerfV64.enabled?performance.now():0;for(let s=0;s<i&&!T.done;s++){const serial=T.impactSerial||0;T._replayOffsetV85=(T._replayOffsetV85||0)+T._droppedFrameV85/Math.max(1,i);T.tick(1/120,e);if(T._droppedFrameV85>0&&T.running&&!T.demo)T.timingLimitedV85=true;if((T.impactSerial||0)!==serial)contact=Math.max(contact,Y(T.lastImpactStrength||0,0,1));rallyTape?.capture(T)}T._wallStepV85=undefined;T._droppedFrameV85=0;if(RallyPerfV64.enabled)RallyPerfV64.physics(performance.now()-perfPhysicsStart);contact>0?Ln(contact,65+115*contact):T.hits>n&&Ln(.94,180);T.landingCount>land&&Ln(Math.min(.85,.17*T.lastLanding),Math.min(180,70+T.lastLanding*15)),T.done&&Vl(),Xt=!0}syncRallyCrestAdviceV88(T,Se||V("garage").open,!!rallyReplay);updateRoad(performance.now());if(Xt&&!RegionalTrialsUI.loading()){if(!Se&&!T.done&&!V("garage").open)Et.observe(elapsed*1000);let n=T.frame(innerWidth/innerHeight,ze);Cn=n.chase?[]:Es(n,innerWidth,innerHeight),RallyFPSIndicator.tick(r,!Se&&!T.done&&!T.demo&&!V("garage").open,Et,Et.paint(n)!==false,n,false),Xt=!1,ee.update(T,Se||T.done||T.demo),T.demo||(V("gear").textContent=T.gear<0?"R":T.gear,V("gear").style.color=T.rev>(T.demo?7420:8250)?"#ff614a":"var(--gold)",V("speed").textContent=Math.round(Math.hypot(T.vel,T.side)*3.6),V("clock").textContent=Di(T.clock),updateDamageMeter(),V("distance").textContent=T.c.world?WorldMenu.distance(T):T.d<0?Math.round(-T.d)+" m before start":(T.d/1e3).toFixed(2)+" / "+(T.c.length/1e3).toFixed(2)+" km",se("roadside",T.off>.86&&Math.abs(T.vel)<2.5&&T.gear>0),V("roadside").textContent=ke?"D-pad \u2193   Recover car":Pn?"Recover car":"Backspace   Recover car",Ui("#progress i").style.width=100*Math.max(0,T.d)/T.c.length+"%",T.c.world?WorldMenu.hud(T):RallyNav.tick(T))}requestAnimationFrame(Ks)}let rallyBootFailedV89=false;
+async function Gl(){rallyBootV85.gl(V("road"));let selectedStage=RallyStage.active();Ui("#boot h1").textContent="Rally World";if(RallyWorld.enabled()){Ui("#boot .stamp").textContent="OPEN WORLD";V("message").textContent="Generating world…"}else if(new URLSearchParams(location.search).has("stage")){Ui("#boot .stamp").textContent="WRC STAGES  /  "+selectedStage.name.toUpperCase();V("message").textContent="Loading stage…"}else{Ui("#boot .stamp").textContent="OPEN WORLD  /  WRC STAGES";V("message").textContent="Loading Rally World…"}/* WORLD_BOOT_V64 */ const worldBoot=RallyWorld.enabled(),bar=Ui("#load i"),message=V("message"),bootProgress=RallyBootProgressV89.create(worldBoot,(v,label)=>{if(rallyBootFailedV89)return;bar.style.width=v.toFixed(1)+"%";if(label)message.textContent=label;}),yieldPaint=()=>new Promise(r=>{let done=false;const finish=()=>{if(done)return;done=true;r()};const timer=setTimeout(finish,32);if(typeof requestAnimationFrame==="function")requestAnimationFrame(()=>{clearTimeout(timer);setTimeout(finish,0)});});
+ let r=await Vs((fraction,done,total)=>bootProgress.update("assets",fraction,"Loading and decoding assets · "+done+" / "+total+" tasks"));
+ bootProgress.update("engine",0,"Preparing the graphics engine…");await yieldPaint();
  RallyDamagePrototype.setMode(loadDamagePreference());T=new Sn(r["course.json"]);Et=Hs(V("road"),r);Hl();stageUI();garageUI();WorldMenu.install();Ce();
+ bootProgress.update("engine",1,"Graphics engine prepared");await yieldPaint();
  if(worldBoot&&Et.prewarmWorld){
   T.chaseSettings=cameraTunings.chase;T.interiorSettings=cameraTunings;
   const bootFrame=T.frame(innerWidth/innerHeight,ze);
-  progress(32,"Building your world…");await yieldPaint();
-  await Et.prewarmWorld(bootFrame,(done,total)=>progress(32+55*done/Math.max(1,total),"Building terrain and roads · "+done+" / "+total+" tiles"),(done,total)=>progress(87+7*done/Math.max(1,total),"Loading baked lake geometry · "+done+" / "+total));
-  progress(94,"Preparing vegetation and reflections…");await yieldPaint();
-  Et.prewarmDamage(T.frame(innerWidth/innerHeight,"chase"));progress(97,"Warming cockpit, mirrors and dashboard…");await yieldPaint();
+  bootProgress.update("terrain",0,"Building your world…");await yieldPaint();
+  await Et.prewarmWorld(bootFrame,(done,total)=>bootProgress.update("terrain",done/Math.max(1,total),"Building terrain and roads · "+done+" / "+total+" tiles"),(done,total)=>bootProgress.update("lakes",done/Math.max(1,total),"Loading baked lake geometry · "+done+" / "+total));
+  bootProgress.update("vegetation",0,"Preparing vegetation and reflections…");await yieldPaint();
+  Et.prewarmDamage(T.frame(innerWidth/innerHeight,"chase"));bootProgress.update("cockpit",0,"Warming cockpit, mirrors and dashboard…");await yieldPaint();
   if(!Et.prewarmCameraV85(T.frame(innerWidth/innerHeight,true),bootFrame,T.frame(innerWidth/innerHeight,false)))Et.paint(bootFrame);
-  progress(100,"Ready to drive");await yieldPaint();
+  bootProgress.update("cockpit",1,"Finishing world setup…");
  }
- if(!worldBoot){progress(94,"Preparing vehicle shaders…");await yieldPaint();Et.prewarmDamage(T.frame(innerWidth/innerHeight,"chase"));
-  progress(98,"Warming cockpit, mirrors and dashboard…");await yieldPaint();Et.prewarmCameraV85(T.frame(innerWidth/innerHeight,true),T.frame(innerWidth/innerHeight,ze),T.frame(innerWidth/innerHeight,false));}
- rallyBootV85.commit(RallyStage.sedan.id);se("boot",!1);directStageStart&&(directStageStart=false,bt(),(()=>{try{const u=new URL(location.href);u.searchParams.delete("start");history.replaceState(history.state,"",u.href)}catch{}})()),(T.c.world&&RegionalTrialsUI.deepLink()),location.search.includes("qa=1")&&(window.stageTest={run:T,game:Et,get trial(){return RegionalTrialsUI.current()},get trialRival(){return RegionalTrialsUI.rivalStatus()},get trialPins(){return RegionalTrialsUI.pins()},get sound(){return ee.scene},action:wt,controls:Zs,get levers(){return Cn},get chase(){return{...cameraTunings.chase,mode:cameraModes.chase}},get cameras(){return Object.fromEntries(Object.keys(cameraTunings).map(view=>[view,{...cameraTunings[view],mode:cameraModes[view]}]))},get replay(){return rallyReplay?{time:rallyReplay.time,duration:rallyReplay.tape.duration,playing:rallyReplay.playing,view:rallyReplay.view,s:rallyReplay.state.d,clock:rallyReplay.state.clock,hitCount:rallyReplay.state.hits,gear:rallyReplay.state.gear,rpm:rallyReplay.state.rev,length:rallyReplay.tape.length}:null},get tape(){return rallyTape?{length:rallyTape.length,duration:rallyTape.duration,playable:rallyTape.playable,bytes:rallyTape.bytes,damageMode:rallyTape.damageMode,damageBytes:rallyTape.damageBytes,resultDNF:rallyTape.resultDNF}:null},get data(){return{fp:ze===true,view:cameraName(),auto:Be,brakeAssist,feel,handling:{...handlingSettings},paused:Se,hits:T.hits,damageDNF:!!T.damageDNF,damageMode:RallyDamagePrototype.activeMode(T),yaw:T.yaw,off:T.off,lat:T.lat,recoveries:T.recoveries,gear:T.gear,speed:T.vel,rpm:T.rev,d:T.d,demo:T.demo,live:ee.live,hud:In,joy:!!Oe,error:Et.error(),audio:ee.ctx?.state,node:ee.node?.constructor.name}}}),Tt=performance.now(),Ks(Tt)}installMenuMusic();Gl().catch(r=>{menuMusic.sync(false);console.error(r);
+ if(!worldBoot){bootProgress.update("vegetation",0,"Preparing vehicle shaders…");await yieldPaint();Et.prewarmDamage(T.frame(innerWidth/innerHeight,"chase"));
+   bootProgress.update("cockpit",0,"Warming cockpit, mirrors and dashboard…");await yieldPaint();Et.prewarmCameraV85(T.frame(innerWidth/innerHeight,true),T.frame(innerWidth/innerHeight,ze),T.frame(innerWidth/innerHeight,false));bootProgress.update("cockpit",1,"Finishing stage setup…");}
+ rallyBootV85.commit(RallyStage.sedan.id);bootProgress.complete();await yieldPaint();se("boot",!1);directStageStart&&(directStageStart=false,bt(),(()=>{try{const u=new URL(location.href);u.searchParams.delete("start");history.replaceState(history.state,"",u.href)}catch{}})()),(T.c.world&&RegionalTrialsUI.deepLink()),location.search.includes("qa=1")&&(window.stageTest={run:T,game:Et,get trial(){return RegionalTrialsUI.current()},get trialRival(){return RegionalTrialsUI.rivalStatus()},get trialPins(){return RegionalTrialsUI.pins()},get sound(){return ee.scene},action:wt,controls:Zs,get levers(){return Cn},get chase(){return{...cameraTunings.chase,mode:cameraModes.chase}},get cameras(){return Object.fromEntries(Object.keys(cameraTunings).map(view=>[view,{...cameraTunings[view],mode:cameraModes[view]}]))},get replay(){return rallyReplay?{time:rallyReplay.time,duration:rallyReplay.tape.duration,playing:rallyReplay.playing,view:rallyReplay.view,s:rallyReplay.state.d,clock:rallyReplay.state.clock,hitCount:rallyReplay.state.hits,gear:rallyReplay.state.gear,rpm:rallyReplay.state.rev,length:rallyReplay.tape.length}:null},get tape(){return rallyTape?{length:rallyTape.length,duration:rallyTape.duration,playable:rallyTape.playable,bytes:rallyTape.bytes,damageMode:rallyTape.damageMode,damageBytes:rallyTape.damageBytes,resultDNF:rallyTape.resultDNF}:null},get data(){return{fp:ze===true,view:cameraName(),auto:Be,brakeAssist,feel,handling:{...handlingSettings},paused:Se,hits:T.hits,damageDNF:!!T.damageDNF,damageMode:RallyDamagePrototype.activeMode(T),yaw:T.yaw,off:T.off,lat:T.lat,recoveries:T.recoveries,gear:T.gear,speed:T.vel,rpm:T.rev,d:T.d,demo:T.demo,live:ee.live,hud:In,joy:!!Oe,error:Et.error(),audio:ee.ctx?.state,node:ee.node?.constructor.name}}}),Tt=performance.now(),Ks(Tt)}installMenuMusic();Gl().catch(r=>{rallyBootFailedV89=true;menuMusic.sync(false);console.error(r);
  if(r?.rallyAssetKind==="proc-vegetation"&&RallyProcTrees.enabled&&typeof location!=="undefined"){
   try{const u=new URL(location.href);if(u.searchParams.get("procTrees")!=="0"){u.searchParams.set("procTrees","0");V("message").textContent="Vegetation fallback · retrying with previous scenery";se("boot",!0);location.replace(u.href);return;}}catch(fallbackError){console.warn("Vegetation fallback unavailable:",fallbackError.message);}
  }

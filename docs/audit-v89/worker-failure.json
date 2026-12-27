@@ -1,0 +1,226 @@
+{
+  "workerProof": {
+    "mode": "intentional-error",
+    "workerName": "world-geometry-worker-15d2d4773e764916.js",
+    "created": 3,
+    "ready": 0,
+    "submitted": 0,
+    "results": 0,
+    "errors": 3,
+    "accepted": 0,
+    "missing": 1
+  },
+  "sha": "c1fa9c1d812f1c794ecab2960349fad803d733967c7b7bc1df7f1eac0afcf58f",
+  "profile": "Iris Xe / Auto settings; native host V8 context (no instrumented-global proxy); actual source prepare/draw/foliage/contact, WebGL calls stubbed, no GPU/raster FPS. One moving camera main pass; excludes reflections/other forward passes/vehicle/full physics.",
+  "route": "World edge 310; start at 180m; 1.62m/step, position reverses after 1100m; 241.38m cumulative",
+  "cameraReversal": true,
+  "bootMs": 10873.096223999999,
+  "wallMs": 3038.9113739999993,
+  "frameCount": 150,
+  "sprint": true,
+  "counts": {
+    "initial": 293,
+    "final": 305
+  },
+  "requiredMs": [],
+  "visibleHoleSamples": 0,
+  "sampledEvery": 5,
+  "missingDrawFrames": 0,
+  "missingNearUnderCar": 0,
+  "gapMax": 0,
+  "stats": {
+    "slices": 95,
+    "commits": 45,
+    "steps": 210,
+    "maxSliceMs": 98.44802000000163,
+    "maxStepMs": 98.42591700000048,
+    "stage": "terrain source",
+    "deferredEvictions": 0,
+    "lastSliceMs": 6.56235899999956
+  },
+  "pcDecor": {
+    "requested": 26,
+    "ready": 26,
+    "decoded": 26,
+    "fallback": 26,
+    "drawHolds": 0,
+    "residentFallbackFrames": 0,
+    "lateTiles": 0,
+    "peakTiles": 26,
+    "retainedBytes": 10798976
+  },
+  "summary": {
+    "total": {
+      "count": 150,
+      "median": 5.027175999999599,
+      "p95": 40.19282999999996,
+      "p99": 102.82182400000056,
+      "max": 125.79140099999859,
+      "over4": 113,
+      "over12": 26,
+      "over16": 20
+    },
+    "prepare": {
+      "count": 150,
+      "median": 2.023929999999382,
+      "p95": 32.97375499999907,
+      "p99": 87.25415299999986,
+      "max": 99.8791680000013,
+      "over4": 47,
+      "over12": 20,
+      "over16": 14
+    },
+    "objects": {
+      "count": 150,
+      "median": 0.3672259999984817,
+      "p95": 0.6442780000015773,
+      "p99": 3.4138769999990473,
+      "max": 20.511392000000342,
+      "over4": 1,
+      "over12": 1,
+      "over16": 1
+    },
+    "foliage": {
+      "count": 150,
+      "median": 2.422841999999946,
+      "p95": 5.56652799999938,
+      "p99": 17.74825299999975,
+      "max": 24.24696800000129,
+      "over4": 14,
+      "over12": 2,
+      "over16": 2
+    },
+    "contacts": {
+      "count": 150,
+      "median": 0.03309900000022026,
+      "p95": 0.11612199999945005,
+      "p99": 0.23887499999909778,
+      "max": 0.2776029999986349,
+      "over4": 0,
+      "over12": 0,
+      "over16": 0
+    }
+  },
+  "slowest": [
+    {
+      "frame": 132,
+      "d": 393.84000000000003,
+      "parts": {
+        "total": 125.79,
+        "prepare": 87.25,
+        "objects": 20.51,
+        "foliage": 17.75,
+        "contacts": 0.28
+      },
+      "slices": "feature placement"
+    },
+    {
+      "frame": 77,
+      "d": 304.74,
+      "parts": {
+        "total": 102.82,
+        "prepare": 99.88,
+        "objects": 0.62,
+        "foliage": 2.23,
+        "contacts": 0.1
+      },
+      "slices": "terrain source"
+    },
+    {
+      "frame": 120,
+      "d": 374.4,
+      "parts": {
+        "total": 60.64,
+        "prepare": 57.13,
+        "objects": 0.44,
+        "foliage": 3.02,
+        "contacts": 0.05
+      },
+      "slices": "terrain source"
+    },
+    {
+      "frame": 38,
+      "d": 241.56,
+      "parts": {
+        "total": 55.58,
+        "prepare": 52.51,
+        "objects": 0.3,
+        "foliage": 2.64,
+        "contacts": 0.13
+      },
+      "slices": "terrain source"
+    },
+    {
+      "frame": 123,
+      "d": 379.26,
+      "parts": {
+        "total": 55.49,
+        "prepare": 52.81,
+        "objects": 0.46,
+        "foliage": 2.18,
+        "contacts": 0.04
+      },
+      "slices": "terrain source"
+    },
+    {
+      "frame": 134,
+      "d": 397.08000000000004,
+      "parts": {
+        "total": 45.51,
+        "prepare": 41.89,
+        "objects": 0.45,
+        "foliage": 3.13,
+        "contacts": 0.04
+      },
+      "slices": "feature placement"
+    },
+    {
+      "frame": 54,
+      "d": 267.48,
+      "parts": {
+        "total": 42.09,
+        "prepare": 38.24,
+        "objects": 0.52,
+        "foliage": 3.3,
+        "contacts": 0.03
+      },
+      "slices": "feature placement"
+    },
+    {
+      "frame": 50,
+      "d": 261,
+      "parts": {
+        "total": 40.19,
+        "prepare": 32.97,
+        "objects": 0.64,
+        "foliage": 6.55,
+        "contacts": 0.03
+      },
+      "slices": "feature placement"
+    },
+    {
+      "frame": 130,
+      "d": 390.6,
+      "parts": {
+        "total": 32.17,
+        "prepare": 29.76,
+        "objects": 0.34,
+        "foliage": 2.05,
+        "contacts": 0.03
+      },
+      "slices": "feature placement"
+    },
+    {
+      "frame": 140,
+      "d": 406.8,
+      "parts": {
+        "total": 29.82,
+        "prepare": 27.06,
+        "objects": 0.58,
+        "foliage": 2.14,
+        "contacts": 0.04
+      },
+      "slices": "feature placement"
+    }
+  ]
+}

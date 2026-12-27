@@ -1,0 +1,16 @@
+{
+  "trialRouteHashBefore": "7d09df54b71ad3c422de867246694f65ad1c51086992fd207a767f117c2cfabd",
+  "trialRouteHashAfter": "7d09df54b71ad3c422de867246694f65ad1c51086992fd207a767f117c2cfabd",
+  "identicalRaceRoutes": 8,
+  "hashBefore": "761a854dc68ea9af3eaa0af7ee8a99553a7830fbbdf4e5a670c6eade03f281ba",
+  "hashAfter": "761a854dc68ea9af3eaa0af7ee8a99553a7830fbbdf4e5a670c6eade03f281ba",
+  "roadEdges": 562,
+  "nodes": 476,
+  "lakes": 12,
+  "regions": 11,
+  "settlements": 11,
+  "coordinateRoundTrips": 3267,
+  "maxErrorM": 0,
+  "regionTownLakeAnchors": 34,
+  "exactSpawnAndElevationPairs": 121
+}
