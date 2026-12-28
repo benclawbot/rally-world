@@ -4,9 +4,15 @@
 
 *Hero illustration is photorealistic concept art; the gameplay and garage images below are actual engine renders.*
 
-**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=95)** · Desktop and mobile
+**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=96)** · Desktop and mobile
 
 Explore a 576 km² open world based on the supplied map's traced road network, or race eight timed WRC-inspired stages from Welsh mud to Swedish snow. Formerly Fir Pass Rally; the original public URL remains valid.
+
+## V96 · A loading screen that waits for the road
+
+The progress bar now reports actual vehicle-model bytes, finished asset jobs and nearby terrain work. You can cancel a slow load or retry a failed one. The bar reaches 100% only after the selected scene has drawn a complete frame and is ready to use. On the full desktop world, the twelve lake meshes now come from checked precomputed geometry rather than being silently rebuilt at every launch.
+
+[What changed, how to reproduce it, and measurement limits](docs/audit-v96/README.md).
 
 ## V95 — Keep your drive after a graphics interruption
 

@@ -1,0 +1,12 @@
+/* Independent of manifest claims: rebuild source shoreline, terrain elevations,
+   bank/water vertices and both index buffers, then verify every delivered pack. */
+'use strict';const path=require('node:path'),fs=require('node:fs'),vm=require('node:vm'),crypto=require('node:crypto'),zlib=require('node:zlib'),assert=require('node:assert/strict');
+const root=path.resolve(__dirname,'../..'),D=path.join(root,'dist/assets/openworld'),src=fs.readFileSync(path.join(root,'dist/rally.js'),'utf8'),manifest=JSON.parse(fs.readFileSync(path.join(D,'lake-bakes-v1.json')));
+const ctx={console,TextDecoder,URLSearchParams,URL,Float32Array,Float64Array,location:{search:'?mode=world'},document:{createElement:()=>({getContext:()=>({})})},matchMedia:()=>({matches:false}),navigator:{},addEventListener(){},setTimeout,clearTimeout};vm.createContext(ctx);
+vm.runInContext(src.slice(0,src.indexOf('var Cn='))+';globalThis.q={WorldLake,WorldRender,WorldGeography};})();',ctx);const {WorldLake:L,WorldGeography:G,WorldRender:R}=ctx.q,w=G.create(61);
+const fp=x=>{let h=2166136261;for(let i=0;i<x.length;i++)h=Math.imul(h^x.charCodeAt(i),16777619);return h>>>0},sh=x=>crypto.createHash('sha256').update(x).digest('hex');
+const key=fp([L.build,R.lattice,w.terrainHeight,w.biomeMix,w.lakeAt,G.create].join('\n')),meta=src.match(/const bakedLakeIndex=(\{[^;]*\}),bakedCode=(\d+);/);assert(meta);const ix=JSON.parse(meta[1]);assert.equal(+meta[2],key);assert.equal(manifest.codeKey,key);assert.equal(w.lakes.length,12);assert.equal(manifest.lakes.length,12);
+let bytes=0,verts=0,triangles=0;
+for(const lake of w.lakes){const id=String(lake.id??lake.name),e=manifest.lakes.find(v=>v.id===id);assert.deepEqual(ix[id],[e.n,e.bytes,e.sha256,e.shape]);const data=L.build(w,lake,false);assert.equal(data.count,e.n);let i=0;for(const part of ['vertices','land','water']){const a=data[part];assert.equal(sh(Buffer.from(a.buffer,a.byteOffset,a.byteLength)),e.sourceSHA256[i++],id+': canonical '+part);}
+ const body=fs.readFileSync(path.join(D,e.file));assert.equal(body.length,e.bytes);assert.equal(sh(zlib.gunzipSync(body)),e.sha256);assert.equal(e.file,'lake-v1-'+e.sha256.slice(0,20)+'.bin.gz');bytes+=body.length;verts+=data.vertices.length/20;triangles+=(data.land.length+data.water.length)/3;}
+console.log(`PASS seed ${w.seed}, actual generator key ${key}, 12/12 real shoreline meshes and 36/36 canonical GPU buffers; ${verts} vertices and ${triangles} triangles; ${bytes} packed bytes. No change to source terrain, physics or LOD.`);

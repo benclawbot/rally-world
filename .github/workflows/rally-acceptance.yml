@@ -94,3 +94,8 @@ jobs:
           node tools/audit-v95/frame-guard.cjs
           node tools/audit-v95/lifecycle.cjs
           node tools/audit-v95/leaderboards.cjs
+      - name: Verify ENG02 first-frame loading, stream cancellation and actual current lake geometry
+        run: |
+          node tools/audit-v96/test-entry.cjs
+          node tools/audit-v96/verify-bakes.cjs
+          node tools/performance/test-baked-lakes.cjs . .

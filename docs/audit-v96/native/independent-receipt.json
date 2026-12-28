@@ -1,0 +1,365 @@
+{
+  "releaseRuntimeSHA256": "a685ceba9f3bcc3459ca6a0844256f41912269c9737bf1e8120cd4ccf68fe809",
+  "releaseShellSHA256": "2a6511b4162d4299b8fc3b6473b1a5327d870a7e14e4ccda28fcff566265caea",
+  "referenceRuntimeSHA256": "cec9a8873de3149b5502e4c345fbeab2650849dbaa9f21d36a8266597f7ba5ce",
+  "timingCandidateSHA256": "3d470d8039d1cdd01eba57996bd32f90a1af28b4b8e5ee9bd31ebe38f78b3a02",
+  "nativeCasesOnExactRelease": [
+    {
+      "case": "v96shipping-world-badlake-final-driver-full-0",
+      "pass": true,
+      "firstUsableRAFms": 34804,
+      "gpuObservedMs": 34773,
+      "selectedCar": "works",
+      "view": "driver",
+      "pageErrors": 0,
+      "lakeBakedFallback": [
+        11,
+        1
+      ]
+    },
+    {
+      "case": "v96shipping-world-cancelnear-final-driver-0",
+      "pass": true,
+      "firstUsableRAFms": 22933,
+      "gpuObservedMs": 22904,
+      "selectedCar": "works",
+      "view": "driver",
+      "pageErrors": 0,
+      "lakeBakedFallback": [
+        null,
+        null
+      ]
+    },
+    {
+      "case": "v96shipping-world-fencecancel-final-chase-0",
+      "pass": true,
+      "firstUsableRAFms": 22622,
+      "gpuObservedMs": 22596,
+      "selectedCar": "works",
+      "view": "chase",
+      "pageErrors": 0,
+      "lakeBakedFallback": [
+        null,
+        null
+      ],
+      "cancelledPeak": 0,
+      "cancelledNewDraws": 0,
+      "afterRetryEnginePeak": 0.43371081352233887,
+      "directRaceAfterRetry": true
+    },
+    {
+      "case": "v96shipping-world-fenceloss-audio-roof-0",
+      "pass": true,
+      "firstUsableRAFms": 19103,
+      "gpuObservedMs": 19030,
+      "selectedCar": "works",
+      "view": "roof",
+      "pageErrors": 0,
+      "lakeBakedFallback": [
+        null,
+        null
+      ],
+      "cancelledPeak": 0,
+      "cancelledNewDraws": 0,
+      "afterRetryEnginePeak": 0.5632196068763733,
+      "directRaceAfterRetry": true
+    },
+    {
+      "case": "v96shipping-world-normal-approved-chase-full-0",
+      "pass": true,
+      "firstUsableRAFms": 33458,
+      "gpuObservedMs": 33405,
+      "selectedCar": "works",
+      "view": "chase",
+      "pageErrors": 0,
+      "lakeBakedFallback": [
+        12,
+        0
+      ]
+    },
+    {
+      "case": "v96shipping-world-recovery-final-roof-full-0",
+      "pass": true,
+      "firstUsableRAFms": 29872,
+      "gpuObservedMs": 29805,
+      "selectedCar": "works",
+      "view": "roof",
+      "pageErrors": 0,
+      "lakeBakedFallback": [
+        12,
+        0
+      ],
+      "sameRunContextRecovery": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "case": "v96shipping-wrc-bfcache-final-chase-0",
+      "pass": true,
+      "firstUsableRAFms": 6709,
+      "gpuObservedMs": 6684,
+      "selectedCar": "a3",
+      "view": "chase",
+      "pageErrors": 0
+    },
+    {
+      "case": "v96shipping-wrc-failure-final-chase-0",
+      "pass": true,
+      "firstUsableRAFms": 7190,
+      "gpuObservedMs": 7167,
+      "selectedCar": "a3",
+      "view": "chase",
+      "pageErrors": 0
+    },
+    {
+      "case": "v96shipping-wrc-fencecancel-final-chase-0",
+      "pass": true,
+      "firstUsableRAFms": 6968,
+      "gpuObservedMs": 6940,
+      "selectedCar": "a3",
+      "view": "chase",
+      "pageErrors": 0,
+      "cancelledPeak": 0,
+      "cancelledNewDraws": 0,
+      "afterRetryEnginePeak": 0.6520147323608398,
+      "directRaceAfterRetry": true
+    },
+    {
+      "case": "v96shipping-wrc-fenceloss-audio-chase-0",
+      "pass": true,
+      "firstUsableRAFms": 6807,
+      "gpuObservedMs": 6786,
+      "selectedCar": "a3",
+      "view": "chase",
+      "pageErrors": 0,
+      "cancelledPeak": 0,
+      "cancelledNewDraws": 0,
+      "afterRetryEnginePeak": 0.5693625807762146,
+      "directRaceAfterRetry": true
+    },
+    {
+      "case": "v96shipping-wrc-hidden-final-chase-0",
+      "pass": true,
+      "firstUsableRAFms": 9973,
+      "gpuObservedMs": 9950,
+      "selectedCar": "a3",
+      "view": "chase",
+      "pageErrors": 0
+    },
+    {
+      "case": "v96shipping-wrc-menu-final-chase-0",
+      "pass": true,
+      "firstUsableRAFms": 12075,
+      "gpuObservedMs": 12060,
+      "selectedCar": "works",
+      "view": "chase",
+      "pageErrors": 0,
+      "menuTrackPlaying": true,
+      "selectableStages": 8
+    },
+    {
+      "case": "v96shipping-wrc-nofence-final-chase-0",
+      "pass": true,
+      "firstUsableRAFms": 2906,
+      "gpuObservedMs": null,
+      "selectedCar": "a3",
+      "view": "chase",
+      "pageErrors": 0
+    },
+    {
+      "case": "v96shipping-wrc-normal-approved-chase-0",
+      "pass": true,
+      "firstUsableRAFms": 9061,
+      "gpuObservedMs": 9037,
+      "selectedCar": "a3",
+      "view": "chase",
+      "pageErrors": 0
+    },
+    {
+      "case": "v96shipping-wrc-recovery-final-driver-0",
+      "pass": true,
+      "firstUsableRAFms": 9267,
+      "gpuObservedMs": 9245,
+      "selectedCar": "a3",
+      "view": "driver",
+      "pageErrors": 0,
+      "sameRunContextRecovery": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "case": "v96shipping-wrc-slowdecode-final-roof-0",
+      "pass": true,
+      "firstUsableRAFms": 9556,
+      "gpuObservedMs": 9527,
+      "selectedCar": "a3",
+      "view": "roof",
+      "pageErrors": 0,
+      "delayedDecodes": 21
+    },
+    {
+      "case": "v96shipping-wrc-stream-final-driver-0",
+      "pass": true,
+      "firstUsableRAFms": 11463,
+      "gpuObservedMs": 11422,
+      "selectedCar": "a3",
+      "view": "driver",
+      "pageErrors": 0,
+      "streamedMiBStages": [
+        0,
+        0.3,
+        0.6,
+        0.9,
+        1.3,
+        1.6,
+        1.9,
+        2.2,
+        2.5,
+        2.8,
+        3.1,
+        3.4,
+        3.8
+      ]
+    }
+  ],
+  "comparativeSoftwareGPUCompletionMs": [
+    {
+      "mode": "wrc",
+      "full": false,
+      "v95Cold": [
+        8396,
+        3467,
+        4929
+      ],
+      "v95Warm": [
+        10026,
+        3274,
+        6752
+      ],
+      "v96c5Cold": [
+        15675,
+        6221,
+        9454
+      ],
+      "v96c5Warm": [
+        5793,
+        1969,
+        3824
+      ]
+    },
+    {
+      "mode": "world",
+      "full": false,
+      "v95Cold": [
+        25644,
+        11165,
+        14479
+      ],
+      "v95Warm": [
+        24384,
+        10467,
+        13917
+      ],
+      "v96c5Cold": [
+        26416,
+        15641,
+        10775
+      ],
+      "v96c5Warm": [
+        21838,
+        11206,
+        10632
+      ]
+    },
+    {
+      "mode": "world",
+      "full": true,
+      "v95Cold": [
+        49284,
+        19123,
+        30161
+      ],
+      "v95Warm": [
+        48660,
+        19192,
+        29468
+      ],
+      "v96c5Cold": [
+        30392,
+        12509,
+        17883
+      ],
+      "v96c5Warm": [
+        30266,
+        10372,
+        19894
+      ]
+    }
+  ],
+  "comparativeCells": "[first observed completed selected frame ms, submission ms, delta ms]; single cold visit and same-context prefilled Cache Storage. Not physical PC FPS/scan-out or public CDN latency.",
+  "sourceParity": "All twelve candidate lake meshes byte-identical to the actual V95 runtime and same on release.",
+  "matchedNativeScreenshots": [
+    {
+      "view": "Fafe",
+      "matchedCrop": [
+        0,
+        65,
+        960,
+        510
+      ],
+      "old": "v95-wrc-normal-chase-first.png",
+      "shipping": "v96shipping-wrc-normal-chase-first.png",
+      "8bitMeanAbsoluteDifferenceRGB": [
+        0.699,
+        0.7546,
+        0.619
+      ],
+      "fractionPixelsWithLumaDifferenceAbove25": 0.001842
+    },
+    {
+      "view": "Pinehaven",
+      "matchedCrop": [
+        0,
+        65,
+        960,
+        510
+      ],
+      "old": "v95-world-normal-chase-full-first.png",
+      "shipping": "v96shipping-world-normal-chase-full-first.png",
+      "8bitMeanAbsoluteDifferenceRGB": [
+        2.4555,
+        2.6368,
+        2.2305
+      ],
+      "fractionPixelsWithLumaDifferenceAbove25": 0.012013
+    }
+  ],
+  "screenshotCaveat": "Matched initial camera, stage and car; difference includes animated trees/weather, viewport timings and moving sun. Not an image-identity or hardware visual-quality claim.",
+  "plainPublicURLTest": {
+    "runtime": "a685ceba9f3bcc3459ca6a0844256f41912269c9737bf1e8120cd4ccf68fe809",
+    "browser": "158.0.8127.0",
+    "notes": "Exact release bytes through local browser test fixture; no qa=1, no runtime debug API, no WAN or physical GPU.",
+    "errors": [],
+    "httpErrors": [],
+    "drive": {
+      "speedKmh": 6,
+      "brand": "Rally World\nSS 03 / FAFE / 1.88 KM",
+      "distance": "0.00 / 1.88 km",
+      "clock": "00:00.20",
+      "debugPresent": false,
+      "qaMarks": 0,
+      "hasStart": false
+    },
+    "home": {
+      "stageChoices": 8,
+      "menuVisible": true,
+      "search": "",
+      "debugPresent": false
+    },
+    "pass": true
+  }
+}

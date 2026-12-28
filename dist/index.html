@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#0b1013">
-<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><title>Rally World V95 · Open World &amp; WRC Stages</title><script src="pwa.js" defer></script>
+<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><title>Rally World V96 · Open World &amp; WRC Stages</title><script src="pwa.js" defer></script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:none;-webkit-user-select:none;user-select:none}
 :root{color-scheme:dark;--gold:#ffd255;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;--edge:clamp(17px,2.55vw,52px)}
@@ -442,9 +442,13 @@ td:last-child,#pad{color:var(--gold)}
 #world-map-panel .atlas-legend-snow i,#world-map-panel .atlas-legend-sand i{width:18px;height:2px;display:inline-block;background:#a5e7ee;border-radius:4px}#world-map-panel .atlas-legend-sand i{background:#f5c46e}
 @media(max-width:999px){#world-map-panel .atlas-legend-full{display:none}}
 
-</style></head>
+</style><style>
+#boot-metrics{font:500 12px/1.5 system-ui;color:#d4dce0;font-variant-numeric:tabular-nums;max-width:48ch;margin:.4rem auto}#boot-metrics[hidden],#boot-cancel[hidden]{display:none}#boot-percent{color:var(--gold,#ffd454);font-weight:750;margin-right:.65rem}#boot-cancel{border:1px solid #fff5;border-radius:4px;padding:.4rem .8rem;margin:.5rem auto;background:#111b20;color:#e9edef;cursor:pointer}#boot-cancel:focus-visible{outline:2px solid #ffd454;outline-offset:3px}
+#boot-gpu-note{display:none}#boot[aria-busy="true"] #load[aria-valuenow="99"]~#boot-metrics #boot-gpu-note{display:flex;align-items:center;justify-content:center;gap:.55rem;margin-top:.4rem;color:#f1e2b9}#boot-gpu-activity{flex:0 0 .75rem;width:.75rem;height:.75rem;border:2px solid #d5bd79;border-right-color:transparent;border-radius:50%}@media(prefers-reduced-motion:no-preference){#boot-gpu-activity{animation:rally-gpu-wait 1.1s linear infinite}}@keyframes rally-gpu-wait{to{transform:rotate(360deg)}}
+</style>
+</head>
 <body><audio id="menu-track" preload="none" loop data-src="assets/nightly-build-sprint-7b55dc3ddca6999b.mp3"></audio><canvas id="road" aria-label="Rally World 3D driving simulator"></canvas>
-<div id="boot"><section><div class="stamp">OPEN WORLD &nbsp; / &nbsp; WRC STAGES</div><h1>Rally World</h1><div id="load"><i></i></div><p id="message" role="status">Loading Rally World…</p><div id="boot-actions" hidden><p id="boot-help"></p><button type="button" id="boot-retry">Retry</button><button type="button" id="boot-home">Main menu</button></div></section></div>
+<div id="boot"><section><div class="stamp">OPEN WORLD &nbsp; / &nbsp; WRC STAGES</div><h1>Rally World</h1><div id="load" role="progressbar" aria-label="Startup work completed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div><p id="message" role="status">Loading Rally World…</p><div id="boot-metrics" hidden><span id="boot-percent">0%</span><span id="boot-detail"></span><span id="boot-gpu-note"><span id="boot-gpu-activity" aria-hidden="true"></span>Graphics processor: finishing the first frame. You can cancel without losing your saved times.</span></div><button id="boot-cancel" type="button" hidden>Cancel loading</button><div id="boot-actions" hidden><p id="boot-help"></p><button type="button" id="boot-retry">Retry</button><button type="button" id="boot-home">Main menu</button></div></section></div>
 <main id="hud" hidden><button hidden id="mini-wrap" title="Open map (N)" aria-label="Open navigation map"><canvas id="mini-road" width="384" height="384"></canvas><span id="nav-line" hidden></span></button><canvas id="tach" aria-label="Tachometer and speed in kilometres per hour" width="396" height="396" hidden></canvas>
 <header><div class="brand"><b>Rally World</b><span class="mono">OPEN WORLD &nbsp; / &nbsp; WRC STAGES</span></div>
 <div class="tools">
@@ -656,5 +660,5 @@ td:last-child,#pad{color:var(--gold)}
  <footer class="atlas-footer"><span class="atlas-input-desktop">Mouse: choose point or race · Wheel: zoom</span><span id="map-pad-help">Y opens gamepad commands.</span><span class="atlas-footer-mark">RALLY WORLD <i></i> EXPLORATION</span></footer>
 </section>
 
-<script src="rally-cec9a8873de3149b.js"></script>
+<script src="rally-a685ceba9f3bcc34.js"></script>
 </body></html>

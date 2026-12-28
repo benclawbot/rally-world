@@ -24,6 +24,79 @@ THE SOFTWARE.
 const rallyGeometryWorkerFileV85='world-geometry-worker-a030aaa26fbb87cd.js';
 /* V85: track the exact files requested by the loader, even before the SW controls
    first navigation. Never patch window.fetch or cache media, ads or external URLs. */
+const rallyCarPackBytesV96={"a3-wheel-roles-264d62db8917824e.bin.gz":3943653,"gr-wheel-roles-95b898407b889955.bin.gz":3238605,"i20-wheel-roles-a7b51481986b500d.bin.gz":744451,"works-wheel-roles-11621cdce8bed3bb.bin.gz":1323253,"world-traffic/bmw-author-player-487b9c0fb95a.bin.gz":4608468,"world-traffic/ferrari-ao-v66-72a1c2bc0a5a28b0.bin.gz":2275204};
+/* ENG02: one bounded first-entry work ledger. Work weights are not a clock or a
+   promise of a finish time. Only an observed event may advance a gate. */
+let rallyLoadJobV96=null;
+// During startup only the loader/recovery controls own input. Preview rendering
+// may reset or position a car, but must never wake speakers or haptics.
+function rallyInputHeldV96(){return !!rallyLoadJobV96&&rallyLoadJobV96.state!=='ready'}
+function rallyBootSilentV96(){const s=rallyLoadJobV96?.state;return s==='cancelled'||s==='failed'||(typeof rallyBootFailedV89!=='undefined'&&rallyBootFailedV89)}
+
+const RallyLoadingV96=(()=>{
+ const weights={world:{bytes:5,decode:17,car:3,engine:8,near:49,lakes:7,shaders:4,cameras:6,frame:1},stage:{bytes:12,decode:42,car:7,engine:17,near:0,lakes:0,shaders:7,cameras:14,frame:1}};
+ const clamp=f=>Number.isFinite(f)?Math.max(0,Math.min(1,f)):0;
+ // GPU submission is not completion. One fence is allocated at boot only;
+ // zero-timeout polling yields between attempts and never stalls the UI thread.
+ function gpuFence(gl){
+  if(!gl?.fenceSync||!gl.clientWaitSync||!gl.deleteSync||!gl.flush)return null;
+  const sync=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);if(!sync)return null;let closed=false;
+  const close=()=>{if(!closed){closed=true;gl.deleteSync(sync)}};
+  try{gl.flush()}catch(e){close();throw e}
+  return {close,poll(){const state=gl.clientWaitSync(sync,0,0);
+   if(state===gl.CONDITION_SATISFIED||state===gl.ALREADY_SIGNALED)return true;
+   if(state===gl.TIMEOUT_EXPIRED)return false;
+   throw Error('Graphics could not confirm the starting frame. Retry the load.');
+  }};
+ }
+ async function confirmFrame({fence,next,check,now=()=>performance.now(),limit=60000}){
+  let waited=0;
+  try{for(;;){check();const start=now(),foreground=await next();check();if(!foreground)continue;
+   if(!fence||fence.poll())return !!fence; // Even the no-fence compatibility path has a visible animation tick.
+   waited+=Math.max(0,now()-start);if(waited>=limit)throw Error('Graphics did not finish the starting frame within the foreground time limit. Retry or return to the main menu.');
+  }}finally{fence?.close();}
+ }
+ function make({world,emit=()=>{},expected=0,model='Vehicle',variant=false,paint=false,trace=()=>{}}){
+  const w=world?weights.world:weights.stage,v=Object.fromEntries(Object.keys(w).map(k=>[k,0])),needed=new Set(['model','cockpit','damage',...(paint?['paint']:[]),...(variant?['variant']:[])]),parts=new Set();
+  const ctrl=typeof AbortController==='function'?new AbortController():null,clean=[];
+  let phase='assets',state='working',value=0,bytes=0,done=0,total=0,note='',fallback=false;
+  const stopped=()=>Object.assign(Error(state==='cancelled'?'Loading cancelled.':'Loading interrupted.'),{name:'AbortError'});
+  function check(){if(state!=='working')throw stopped()}
+  function push(){if(state!=='working')return;value=Math.min(99,Object.keys(w).reduce((a,k)=>a+w[k]*v[k],0));emit(value,phase,detail());}
+  function detail(){if(phase==='assets')return `${model} model: ${Math.min(bytes/1048576,999).toFixed(1)}${expected?' / '+(expected/1048576).toFixed(1):''} MiB read · ${done}${total?' / '+total:''} asset jobs finished`+(parts.size===needed.size?' · vehicle ready'+(fallback?' (standard cockpit)':''):'');return note;}
+  function fraction(k,f){if(!Object.hasOwn(w,k))throw Error('Unknown startup gate: '+k);v[k]=Math.max(v[k],clamp(f))}
+  function stage(k,label){check();phase=k;note=label;trace(k+'-start');push();}
+  function work(k,f,label){check();fraction(k,f);if(label&&phase===k)note=label;if(f>=1)trace(k+'-ready');push();}
+  function decoded(n,m){check();done=Math.max(done,n);total=m;fraction('decode',n/Math.max(1,m));push();}
+  function carPart(k,useFallback=false){check();if(!needed.has(k)||parts.has(k))return;parts.add(k);fallback||=useFallback;fraction('car',parts.size/needed.size);if(parts.size===needed.size)trace('vehicle-ready');push();}
+  function got(n,last=false){check();bytes=Math.max(bytes,n);if(expected)fraction('bytes',bytes/expected);else if(last)fraction('bytes',1);push();}
+  async function carBody(response){
+   check();if(!expected||!response.body?.getReader){const a=await response.arrayBuffer();if(expected&&a.byteLength!==expected)throw Error('Incomplete vehicle model. Retry the download.');got(a.byteLength,true);return a;}
+   // One final allocation. This is the compressed car pack that SHA-256 and the
+   // existing decompressor already require; do not tee/re-download/mirror it.
+   const reader=response.body.getReader(),out=new Uint8Array(expected);let pos=0,lastSent=0,finished=false;
+   try{for(;;){check();const part=await reader.read();check();if(part.done)break;if(part.value.byteLength>expected-pos)throw Error('Vehicle model exceeds its packaged size.');out.set(part.value,pos);pos+=part.value.byteLength;if(pos-lastSent>=65536&&pos<expected){got(pos);lastSent=pos;}}
+    if(pos!==expected)throw Error('Incomplete vehicle model. Retry the download.');finished=true;got(pos,true);return out.buffer;
+   }finally{if(!finished){try{await reader.cancel()}catch{}}reader.releaseLock();}
+  }
+  function options(options){if(!ctrl)return options;const other=options?.signal;
+   if(!other||other===ctrl.signal)return {...options,signal:ctrl.signal};
+   if(typeof AbortSignal!=='undefined'&&typeof AbortSignal.any==='function')return {...options,signal:AbortSignal.any([ctrl.signal,other])};
+   const both=new AbortController(),abort=()=>both.abort();if(ctrl.signal.aborted||other.aborted)abort();else{ctrl.signal.addEventListener('abort',abort,{once:true});other.addEventListener('abort',abort,{once:true});clean.push(()=>{ctrl.signal.removeEventListener('abort',abort);other.removeEventListener('abort',abort)});}return {...options,signal:both.signal};
+  }
+  function cleanup(){for(const f of clean.splice(0))f();}
+  function stop(cancelled=false){if(state!=='working')return false;state=cancelled?'cancelled':'failed';ctrl?.abort();cleanup();trace(state);return true;}
+  function ready(submitted,reveal){check();if(submitted!==true)throw Error('No playable frame was drawn.');for(const k of Object.keys(w))if(k!=='frame'&&w[k]&&v[k]<1)throw Error('Incomplete startup phase: '+k);
+   // The driving state and chosen camera have already drawn to the game canvas.
+   // Release the visible input surface before emitting the sole 100% event.
+   reveal();state='ready';cleanup();v.frame=1;value=100;trace('ready');emit(value,'ready','');}
+  function onClose(f){clean.push(f);return ()=>{const i=clean.indexOf(f);if(i>=0)clean.splice(i,1)}}
+  return {stage,work,decoded,carPart,carBody,options,ready,stop,check,onClose,get active(){return state==='working'},get state(){return state},get value(){return value}};
+ }
+ return {make,gpuFence,confirmFrame};
+})();
+/* END ENG02 */
+
 const rallyBootV85=(()=>{
  let capture=null,shared=null;
  const base=()=>new URL('./',typeof document!=='undefined'&&document.baseURI||location.href);
@@ -54,9 +127,9 @@ const rallyBootV85=(()=>{
  function gl(canvas){const x=canvas.getContext('webgl2',{antialias:false,alpha:false,powerPreference:'high-performance',depth:false,stencil:false});if(!x){const e=Error('WebGL 2 is unavailable. Enable graphics acceleration in your browser settings, then restart the browser.');e.code='WEBGL2_UNAVAILABLE';throw e}return x}
  function errorUI(e){const a=V('boot-actions');if(!a)return;a.hidden=false;V('boot-retry').onclick=()=>location.reload();V('boot-home').onclick=()=>{const u=new URL('./',location.href);location.assign(u.href)};V('boot-help').textContent=e?.code==='WEBGL2_UNAVAILABLE'?'If acceleration is already on, try an up-to-date Chrome, Edge or Firefox.':'Your settings and saved times have not been erased.'}
  function proc(e){const err=e instanceof Error?e:Error(String(e));err.rallyAssetKind='proc-vegetation';return err}
- return {seen,begin,commit,cancel,gl,errorUI,proc}
+ return {seen,begin,commit,cancel,gl,errorUI,proc,url}
 })();
-function fetch(input,...options){rallyBootV85.seen(input);return globalThis.fetch(input,...options)}
+function fetch(input,...options){rallyBootV85.seen(input);if(rallyLoadJobV96?.active&&rallyBootV85.url(input))return globalThis.fetch(input,rallyLoadJobV96.options(options[0]));return globalThis.fetch(input,...options)}
 /**
  * @license
  * Copyright 2010-2025 Three.js Authors
@@ -6039,7 +6112,7 @@ const RegionalTrialsUI=(()=>{
  function closeAndResume(){closeMap?.();rt(false);}
  async function start(o,prewarm=true){
   if(job||Greenvale.active||!T.c.world)return false;
-  const car=T;let relocated=false;job={};
+  const car=T;let relocated=false;job={};const dismissTrip=()=>{if(typeof rallyLoadJobV96==='undefined'||!rallyLoadJobV96?.active)se('boot',false)};
   try{
    const gap=Math.hypot(car.c.pose.x-o.trial.approach.x,car.c.pose.y-o.trial.approach.z);
    cancel();if(prewarm)rt(true);
@@ -6049,8 +6122,8 @@ const RegionalTrialsUI=(()=>{
    if(prewarm&&gap>160&&Et.prewarmWorld){se('boot',true);el('message').textContent='Preparing race start…';Ui('#load i').style.width='0%';
     const frame=car.frame(innerWidth/innerHeight,ze);await Et.prewarmWorld(frame,(done,total)=>{Ui('#load i').style.width=(90*done/Math.max(1,total))+'%';el('message').textContent='Preparing race start · '+done+' / '+total+' tiles';},(done,total)=>{Ui('#load i').style.width=(90+10*done/Math.max(1,total))+'%'});
    }
-   session.start();se('boot',false);closeAndResume();hud(car);return true;
-  }catch(err){if(relocated&&rallyContextV95.active&&current()?.phase==='preparing'){session.start();se('boot',false);return true;}cancel();se('boot',false);if(relocated)rt(false);st('Unable to stage race: '+(err?.message||err));return false;}
+   session.start();dismissTrip();closeAndResume();hud(car);return true;
+  }catch(err){if(relocated&&rallyContextV95.active&&current()?.phase==='preparing'){session.start();dismissTrip();return true;}cancel();dismissTrip();if(relocated)rt(false);st('Unable to stage race: '+(err?.message||err));return false;}
   finally{job=null;drawMap?.();}
  }
  function deepLink(){const q=new URLSearchParams(location.search),t=api.get(world||RallyWorld.get(),q.get('trial'));if(!t||!T.c.world||Greenvale.active)return;
@@ -14261,9 +14334,9 @@ const lowTextureTierV69=Object.freeze({"flock.webp":{"file":"low-v69/flock-1dc2b
 function lowTextureEntryV69(r){return globalThis.GraphicsSettings?.level?.()===0?lowTextureTierV69[r]||null:null;}
 async function ks(r){
 const tier=lowTextureEntryV69(r),key=globalThis.BUNDLE&&tier&&BUNDLE[tier.file]!=null?tier.file:r;
-if(globalThis.BUNDLE&&BUNDLE[key]!=null){let t=atob(BUNDLE[key]),n=new Uint8Array(t.length);for(let i=0;i<t.length;i++)n[i]=t.charCodeAt(i);return delete BUNDLE[key],new Response(n)}const leaves={"boughs.webp":"boughs-b541578563e352e7.webp","forest.webp":"forest-d76636a6ebdb21ad.webp","bark.jpg":"bark-c8bed663ed7c398c.webp"};const original=leaves[r]||r,small=lowTextureEntryV69(original),chosen=small?.file||original;let e=await fetch("assets/"+chosen+(small||leaves[r]?"":"?b=5"));if(!e.ok)throw Error(r+" could not load");return e}async function kl(r,spec=RallyStage.sedan){
+if(globalThis.BUNDLE&&BUNDLE[key]!=null){let t=atob(BUNDLE[key]),n=new Uint8Array(t.length);for(let i=0;i<t.length;i++)n[i]=t.charCodeAt(i);return delete BUNDLE[key],new Response(n)}const leaves={"boughs.webp":"boughs-b541578563e352e7.webp","forest.webp":"forest-d76636a6ebdb21ad.webp","bark.jpg":"bark-c8bed663ed7c398c.webp"};const original=leaves[r]||r,small=lowTextureEntryV69(original),chosen=small?.file||original;let e=await fetch("assets/"+chosen+(small||leaves[r]?"":"?b=5"));if(!e.ok)throw Error(r+" could not load");return e}async function kl(r,spec=RallyStage.sedan,boot=null){
  if(r===spec.file){
-  const compressed=await (await ks(r)).arrayBuffer();
+  const response=await ks(r),compressed=boot?await boot.carBody(response):await response.arrayBuffer();
   if(globalThis.crypto?.subtle){
    const digest=new Uint8Array(await crypto.subtle.digest("SHA-256",compressed));
    if(Array.from(digest,x=>x.toString(16).padStart(2,"0")).join("")!==spec.sha256)throw Error("Car model failed its integrity check");
@@ -14335,33 +14408,34 @@ async function loadCockpitPack(){
  const stream=new Blob([compressed]).stream().pipeThrough(new DecompressionStream("gzip"));
  return parseCockpitPack(await new Response(stream).arrayBuffer());
 }
-async function rallyProcAsset(n){
- try {let a=await kl(n);
+async function rallyProcAsset(n,boot=null){
+ try {let a=await kl(n,RallyStage.sedan,boot);
  if(n===PROC_MESH){
   if(a.byteLength!==PROC_META.vertices*24)throw Error("Proc foliage mesh byte length mismatch");
   if(globalThis.crypto?.subtle){const d=new Uint8Array(await crypto.subtle.digest("SHA-256",a)),h=Array.from(d,x=>x.toString(16).padStart(2,"0")).join("");if(h!==PROC_META.packedSHA256)throw Error("Proc foliage mesh integrity check failed");}
  }
  return a;}catch(e){if(/^proc[-/]/.test(n))throw rallyBootV85.proc(e);throw e}
 }
-async function Vs(r,residentCourseV95=null){
+async function Vs(r,residentCourseV95=null,boot=null){
  if(!residentCourseV95)rallyBootV85.begin();
  let e=0,total=0,t={},world=RallyWorld.enabled(),selected=world?RallyStage.find("ouninpohja"):RallyStage.active();
  const visual=[...new Set(Object.values(RallyStage.maps(world?{...selected,world:true}:selected)))];
  const requested=Ri.concat(visual,RallyStage.sedan.file);if(RallyStage.sedan.paint)requested.push(RallyStage.sedan.paint);
  const wreckPromise=RallyStage.loadWreckSidecarV3(RallyStage.sedan);
+ async function asset(n){const data=await rallyProcAsset(n,boot);if(boot){boot.check();if(n===RallyStage.sedan.file)boot.carPart('model');if(n===RallyStage.sedan.paint)boot.carPart('paint');}return data;}
  if(globalThis.BUNDLE){
   total=requested.length+1+(selected.id!=="fir-pass"?1:0);
-  await Promise.all(requested.map(async n=>{t[n]=await rallyProcAsset(n);r(++e/total,e,total)}));
-  checkCockpitMesh(t["cabin.raw"],t["indices.raw"],t["cabin.json"]);
+  await Promise.all(requested.map(async n=>{t[n]=await asset(n);r(++e/total,e,total)}));
+  checkCockpitMesh(t["cabin.raw"],t["indices.raw"],t["cabin.json"]);boot?.carPart("cockpit");
  }else{
   const custom=selected.id!=="fir-pass",rest=requested.filter(n=>!["cabin.raw","indices.raw","cabin.json"].includes(n)&&(!custom||!RallyStage.files.has(n)));
   total=rest.length+2+(custom?1:0)+(cockpitVariants[RallyStage.sedan.id]?1:0);
-  const pack=world?Promise.resolve().then(async()=>{Object.assign(t,{"course.json":residentCourseV95||RallyWorld.createCourse(),"ranges.json":[],"grove.json":Array(19).fill(0),"earth.raw":new ArrayBuffer(0),"grove.raw":new ArrayBuffer(0)});t["world.assets"]=await RallyWorldAssets.load();t["world-assets.json"]=t["world.assets"];t.worldAssets=t["world.assets"];t.worldTraffic=await RallyWorldTrafficRender.load();r(++e/total,e,total)}):custom?RallyStage.fetchPack(selected).then(data=>{Object.assign(t,data);r(++e/total,e,total)}):null;
-  const id=RallyStage.sedan.id,addendum=cockpitVariants[id]?loadCockpitVariant(id).then(v=>{t["cabin.variant"]=v}).catch(error=>{console.warn("Using original cockpit fallback:",error.message)}).finally(()=>r(++e/total,e,total)):null;
-  await Promise.all([pack,addendum,loadCockpitPack().then(mesh=>{Object.assign(t,mesh);r(++e/total,e,total)}),...rest.map(async n=>{t[n]=await rallyProcAsset(n);r(++e/total,e,total)})]);
+  const pack=world?Promise.resolve().then(async()=>{Object.assign(t,{"course.json":residentCourseV95||RallyWorld.createCourse(),"ranges.json":[],"grove.json":Array(19).fill(0),"earth.raw":new ArrayBuffer(0),"grove.raw":new ArrayBuffer(0)});if(boot){[t["world.assets"],t.worldTraffic]=await Promise.all([RallyWorldAssets.load(),RallyWorldTrafficRender.load()]);}else{t["world.assets"]=await RallyWorldAssets.load();t.worldTraffic=await RallyWorldTrafficRender.load();}t["world-assets.json"]=t["world.assets"];t.worldAssets=t["world.assets"];r(++e/total,e,total)}):custom?RallyStage.fetchPack(selected).then(data=>{Object.assign(t,data);r(++e/total,e,total)}):null;
+  const id=RallyStage.sedan.id,addendum=cockpitVariants[id]?loadCockpitVariant(id).then(v=>{t["cabin.variant"]=v;boot?.carPart("variant")}).catch(error=>{boot?.check();console.warn("Using original cockpit fallback:",error.message);boot?.carPart("variant",true)}).finally(()=>r(++e/total,e,total)):null;
+  await Promise.all([pack,addendum,loadCockpitPack().then(mesh=>{Object.assign(t,mesh);boot?.carPart("cockpit");r(++e/total,e,total)}),...rest.map(async n=>{t[n]=await asset(n);r(++e/total,e,total)})]);
  }
  if(globalThis.BUNDLE&&selected.id!=="fir-pass"){Object.assign(t,await RallyStage.fetchPack(selected));r(++e/total,e,total);}
- const wreck=await wreckPromise;if(wreck)t["wreck.pack"]=wreck;r(++e/total,e,total);return t;
+ const wreck=await wreckPromise;if(wreck)t["wreck.pack"]=wreck;boot?.carPart("damage");r(++e/total,e,total);return t;
 }
 // Exact original FIRCOCK6 static mounting components: 668 shaft triangles,
 // 1936 receiver/quick-release triangles, 4146 instrument-pod triangles.
@@ -15643,7 +15717,7 @@ function create(gl,world,params={}){
  /* LAKE_GEOMETRY_BAKE_V1_START: inside WorldLake.create.
    The build is independent of light/weather, reflection and player position.
    Content-addressed buffers hold only static IEEE-754 attributes; no visual LOD. */
- const bakedLakeIndex={"0":[981,327884,"11c26f6ab4c0fd97d2703dcc5160c24f6ca0012cc7db29fd3e8cba91a1380eef",1308365841],"1":[1609,507071,"987bb615af5ac3c2dd00b25960e13e507aee22fc9fe15bf8fcb81d1fcbdcfc7a",1125152344],"2":[1760,566715,"c8c24690abbbe15570ebb98580520a94f5c0d256d8e5cdfa9c1c1b129d76a762",1228086095],"3":[2074,677746,"e179533f9666f0e31e84bb97b9cf54e0f9d1ee7558946771f4afad6bc949dace",1245791782],"4":[1835,577503,"9dc55b9fa34f4a291d479749d3e3ba2294312a1736740472a5478ff92b1ac87c",3040996990],"5":[2061,643173,"8a05fa201c3e5240a510e1de50eb509b3abf6c65c780b7d9d62b965461fd69a6",2547089312],"6":[1081,359121,"7e65defa66b0892e86e73721edcb30d9a05bc4d4c98d1706421be59e102ded61",2643124379],"7":[1245,417282,"a9d2056101f613f3d5cd1393d16fb409238b978be3e2e1e1a35ef4c8ccdb3dfc",3824276455],"8":[1157,364426,"30f4d31ae7c9a0e1768c4b474ace6670e8102ab5fce4c3e0c281de86fe3730b3",1681400356],"9":[880,312879,"b1f7733090731c5d0ba058e4666bf47212905db8efd0e0829128ff887af7adbc",490269792],"10":[1131,373019,"03e383fa96abd52253f434dd9ea378a03978f0408e025e8cc1e2f545ee47db8c",3118375576],"11":[830,242795,"7e4c6a981e4bd75d24f63a8e54dd09ee887add9902bdfc12df9472c370c90282",2517834155]},bakedCode=827214841;
+ const bakedLakeIndex={"0":[981,328063,"6b940d1b29345087833645d86bd7d5f418f6168b7673b27ec6ab29769fa931fa",1308365841],"1":[1609,507071,"987bb615af5ac3c2dd00b25960e13e507aee22fc9fe15bf8fcb81d1fcbdcfc7a",1125152344],"2":[1760,566715,"c8c24690abbbe15570ebb98580520a94f5c0d256d8e5cdfa9c1c1b129d76a762",1228086095],"3":[2074,677517,"f5d09ad4b2e13dcc0ccb4816131832e0df70332b3f2614edffddce5a53771314",1245791782],"4":[1835,577503,"9dc55b9fa34f4a291d479749d3e3ba2294312a1736740472a5478ff92b1ac87c",3040996990],"5":[2061,643173,"8a05fa201c3e5240a510e1de50eb509b3abf6c65c780b7d9d62b965461fd69a6",2547089312],"6":[1081,359115,"b56302878dbdd8cbf64d54ccf0ee18ded893b6fa75921e0bbd92185626be179d",2643124379],"7":[1245,417096,"7872076a5dc0ab0ccea0064f9a4fa1d0a9c9668b099c8cc55f36976c9598f89a",3824276455],"8":[1157,364426,"30f4d31ae7c9a0e1768c4b474ace6670e8102ab5fce4c3e0c281de86fe3730b3",1681400356],"9":[880,312879,"b1f7733090731c5d0ba058e4666bf47212905db8efd0e0829128ff887af7adbc",490269792],"10":[1131,373019,"03e383fa96abd52253f434dd9ea378a03978f0408e025e8cc1e2f545ee47db8c",3118375576],"11":[830,242795,"7e4c6a981e4bd75d24f63a8e54dd09ee887add9902bdfc12df9472c370c90282",2517834155]},bakedCode=1996773055;
  const lakeTick=()=>new Promise(r=>setTimeout(r,0));
  const lakeClock=()=>globalThis.performance?.now?.()??Date.now();
  const fingerprint=v=>{let h=2166136261;for(let i=0;i<v.length;i++)h=Math.imul(h^v.charCodeAt(i),16777619);return h>>>0;};
@@ -16837,7 +16911,7 @@ function create(gl,world,loaded,params={}){const assets=loaded['world.assets']||
   // The same exact initial prepare queue is drained in bounded cooperative
   // chunks. Yield often enough that the browser can repaint the loading UI.
   if(tileWorker){tileWorker.close();tileWorker=null;}if(activeLoad){activeLoad.work.return();activeLoad=null;}workerJobs=[];for(const j of pcJobs.values())j.it?.return?.();pcJobs.clear();pcActive=!small&&!!globalThis.WorldUnderstory?.buildSteps;pcBootMode=pcActive;let p=prepare(f,"queue"),notify=0,slice=Date.now();const pool=bootWorkerV95=globalThis.WorldGeometryWorkersV64?.start(pending.slice(),{seed:world.seed,small,assets,event:Greenvale.active,decorRadius:pcActive?pcWake+32:0})||null;
-  try{do{if(abandonedV95)throw Error("Renderer superseded");if(pool&&!pool.failed&&pending.length){const [d,a,b,detail]=pending[0];let generated=null;try{generated=await pool.get(a,b,detail);}catch{}if(abandonedV95)throw Error("Renderer superseded");p=prepare(f,"worker",generated);}else p=prepare(f,true);const now=Date.now();if(now-notify>=60||p.done===p.total){notify=now;progress(pcActive?.97*p.done:p.done,p.total);}
+  try{do{if(abandonedV95)throw Error("Renderer superseded");if(pool&&!pool.failed&&pending.length){const [d,a,b,detail]=pending[0];let generated=null;try{generated=await pool.get(a,b,detail);}catch{}if(abandonedV95)throw Error("Renderer superseded");p=prepare(f,"worker",generated);}else p=prepare(f,true);const now=Date.now();if(now-notify>=60||p.done===p.total){notify=now;progress(pcActive?.97*p.done:p.done,p.total,{kind:"tiles",done:p.done,total:p.total});}
     if(p.done<p.total&&(!pool||pool.failed||Date.now()-slice>=24)){if(typeof scheduler!=='undefined'&&typeof scheduler.yield==='function')await scheduler.yield();else await new Promise(r=>setTimeout(r,0));slice=Date.now();}
   }while(p.done<p.total);
     if(pool?.retain?.())tileWorker=pool;
@@ -16845,7 +16919,7 @@ function create(gl,world,loaded,params={}){const assets=loaded['world.assets']||
      pcPlan();const total=pcTodo.length;let last=0;
      // Worker path usually completed these during tile boot. Without Workers, warm exact
      // visible assets cooperatively. Never push a full deterministic plant build into paint.
-     while(pcTodo.some(e=>!pcReady.has(e.k))){if(abandonedV95)throw Error("Renderer superseded");pcTickDecor(true);const now=Date.now();if(now-last>80){last=now;progress(p.total*(.97+.03*(1-pcTodo.filter(e=>!pcReady.has(e.k)).length/Math.max(1,total))),p.total);}if(typeof scheduler!=='undefined'&&scheduler.yield)await scheduler.yield();else await new Promise(r=>setTimeout(r,1));}
+     while(pcTodo.some(e=>!pcReady.has(e.k))){if(abandonedV95)throw Error("Renderer superseded");pcTickDecor(true);const now=Date.now();if(now-last>80){last=now;const completed=total-pcTodo.filter(e=>!pcReady.has(e.k)).length;progress(p.total*(.97+.03*completed/Math.max(1,total)),p.total,{kind:"decor",done:completed,total});}if(typeof scheduler!=='undefined'&&scheduler.yield)await scheduler.yield();else await new Promise(r=>setTimeout(r,1));}
      pcBootMode=false;progress(p.total,p.total);
     }
    }finally{if(!tileWorker)pool?.close();bootWorkerV95=null;}
@@ -18452,24 +18526,6 @@ vec4 rwLivingWater(vec3 p,vec3 Nloc,float sheen,bool windows){
 /* Local-only lightweight frame counter. Counts actual drawn driving/replay
    frames against wall time. Menu/pause/background periods never enter sample.
    Does not query GL, allocate or update layout per frame. */
-/* V89: monotonic weighted phases. Asset percentages are completed load/decode
-   tasks, not fabricated bytes; known tile/lake counts are actual callbacks.
-   100% is emitted only after the actual ready path commits. */
-const RallyBootProgressV89=(()=>{
- function create(world,emit){
-  let value=0,finished=false,level=-1;
-  const ranges=world?{assets:[0,25],engine:[27,31],terrain:[32,87],lakes:[87,94],vegetation:[94,96],cockpit:[97,99]}:{assets:[0,80],engine:[82,93],vegetation:[94,96],cockpit:[97,99]};
-  function update(phase,fraction,label){
-   if(finished)return value;const range=ranges[phase];if(!range)throw Error('unknown boot phase: '+phase);const index=Object.keys(ranges).indexOf(phase);if(index<level)return value;
-   const f=Math.max(0,Math.min(1,Number.isFinite(fraction)?fraction:0));const next=range[0]+(range[1]-range[0])*f;
-   if(next<value)return value;level=index;value=next;emit(value,label,phase);return value;
-  }
-  function complete(){if(!finished){finished=true;value=100;emit(value,'Ready to drive','ready');}return value;}
-  return {update,complete,get value(){return value},get finished(){return finished}};
- }
- return {create};
-})();
-
 /* V89 PC benchmark. Local-only, disabled until explicitly armed. Measure
    successful game canvas submissions, not RAF attempts or GPU timer queries.
    No new timer-query ownership, renderer policy, shader or texture changes. */
@@ -20481,7 +20537,7 @@ const syncYielding=worldMode?()=>{}:RallyBarriers.propRenderer(t,earthVBO,e["ear
  if(worldMode)RallyWorldWeather.uniforms(t,output.u,x.weather);
  if(worldLens&&x.chase)worldLens.write(t,output.u);
  t.uniform4f(output.u.photoOptics,Math.pow(2,photoExposure.ev/2.2),night?1:0,focus,blur);
- zn(output);je=x;Bn++;return true;}function prewarmDamage(x){
+ zn(output);je=x;Bn++;return true;}function prewarmDamage(x,deferRestore=false){
  if(!x?.chase||!exterior.damageWarmNeeded())return false;
  const saved=x.replayReset;let shown=false;
  try{
@@ -20496,22 +20552,22 @@ const syncYielding=worldMode?()=>{}:RallyBarriers.propRenderer(t,earthVBO,e["ear
   }
  }finally{
   x.damageWarmV2=false;x.wreckWarmV3=false;x.replayReset=saved;
-  if(shown){
+  if(shown&&!deferRestore){
    const restore=x.replayReset;x.replayReset=true;
    try{js(x);}finally{x.replayReset=restore;}
   }
  }
  return shown;
 }
-function prewarmCameraV85(driver,initial,behind){
+function prewarmCameraV85(driver,initial,behind,deferFinal=false){
  // One interior draw warms shader variants, dashboard map and mirrors; no RAF, no gameplay ticks.
  // The boot overlay is opaque. Restore the requested camera and reset history before exposing canvas.
  if(!driver||!initial||s||o)return false;
  const oldDriver=driver.replayReset,oldInitial=initial.replayReset;
- try{if(behind&&!behind.fp&&!behind.chase)captureCabin(behind);driver.replayReset=true;js(driver);initial.replayReset=true;js(initial);return true;}
+ try{if(behind&&!behind.fp&&!behind.chase)captureCabin(behind);driver.replayReset=true;js(driver);if(!deferFinal){initial.replayReset=true;js(initial);}return true;}
  finally{driver.replayReset=oldDriver;initial.replayReset=oldInitial;}
 }
-return{contextLostV95:()=>!!t.isContextLost?.(),abandonV95(){abandonedRendererV95=true;removeEventListener("resize",$t);worldRender?.abandonV95?.();lakeRender?.abandonV95?.();},prewarmDamage,prewarmCameraV85,installWorldCar:worldMode?installWorldCar:null,prewarmWorld:worldRender?async(f,progress,lakes)=>{await worldRender.prewarm(f,progress);await lakeRender.prewarm(lakes);}:null,paint:function(x){if(perfV64)perfV64.begin();try{
+return{startupFenceV96:()=>RallyLoadingV96.gpuFence(t),contextLostV95:()=>!!t.isContextLost?.(),abandonV95(){abandonedRendererV95=true;removeEventListener("resize",$t);worldRender?.abandonV95?.();lakeRender?.abandonV95?.();},prewarmDamage,prewarmCameraV85,installWorldCar:worldMode?installWorldCar:null,prewarmWorld:worldRender?async(f,progress,lakes,onLakes)=>{await worldRender.prewarm(f,progress);onLakes?.(l?0:e["course.json"].world.lakes?.length||0);await lakeRender.prewarm(lakes);}:null,paint:function(x){if(perfV64)perfV64.begin();try{
  if(x.chase&&exterior.damageWarmNeeded()&&!(x.vehicle?.damage?.total>0)){
   if(prewarmDamage(x)){this.lastPresented=true;return true;}
  }
@@ -21124,7 +21180,7 @@ var Rn=class{
   this.send();this.level(true);
  }
  wake(){
-  if(this.muted||document.hidden)return;
+  if((typeof rallyInputHeldV96==='function'&&rallyInputHeldV96())||this.muted||document.hidden)return;
   if(!this.ctx||this.ctx.state==='closed'){
    try{
     // Playback only. Let Android choose the device output and sample rate;
@@ -21223,7 +21279,7 @@ function menuMusicStatus(){
  if(button){button.hidden=!menuMusic?.wanted||!(gate||menuMusic.blocked);button.textContent=gate?"Enter rally":"Enable music";button.setAttribute("data-entry",String(gate));}
  if(drive)drive.hidden=false;
 }
-function syncMenuMusic(gesture=false){if(menuMusic)menuMusic.sync((!directStageStart&&(!T||T.demo&&!T.done))&&!document.hidden,gesture)}
+function syncMenuMusic(gesture=false){if(menuMusic)menuMusic.sync(!(typeof rallyBootSilentV96==='function'&&rallyBootSilentV96())&&(!directStageStart&&(!T||T.demo&&!T.done))&&!document.hidden,gesture)}
 function unlockMenuMusic(){menuEntryUnlocked=true;syncMenuMusic(true);menuMusicStatus();rallyFullscreen()}
 function installMenuMusic(){
  menuMusic=new RallyMenuMusic(V("menu-track"),menuMusicStatus);
@@ -21502,7 +21558,7 @@ function bt(r=!1){T.contextPracticeV95=false;if(rallyReplay)replayExit(false);T.
  st(brakeAssist?"Brake assist on":"Direct brake pressure");Ce();
 }
 function toggleGearbox(){Be=!Be;T.override=0;Xs();st(Be?"Automatic gearbox":"Manual paddles");Ce()}function wt(r){
- if(rallyContextV95.active||rallyReplay||RegionalTrialsUI.loading())return;
+ if((typeof rallyInputHeldV96==='function'&&rallyInputHeldV96())||rallyContextV95.active||rallyReplay||RegionalTrialsUI.loading())return;
  if(RegionalTrialsUI.resultOpen()){if(r==="KeyR"||r==="Enter")RegionalTrialsUI.restart();else if(r==="Escape"||r==="KeyP")RegionalTrialsUI.leave();return;}
  if(RegionalTrialsUI.locked()&&["Backspace","KeyQ","KeyE","KeyV"].includes(r))return;
  if(r==="KeyJ"){cycleVibration();return}
@@ -22373,7 +22429,7 @@ function installGraphicsUI(){
 }
 /* END_GRAPHICS_SETTINGS_UI_V69 */
 
-function Hl(){for(let[r,e]of Object.entries({camera:"KeyC",sound:"KeyM",full:"KeyF",mode:"KeyG",pause:"Escape",drive:"Enter",resume:"Escape",recover:"Backspace",roadside:"Backspace",restart:"KeyR",again:"KeyR"}))V(r).onclick=t=>{t.currentTarget.blur(),wt(e)};V("watch").onclick=()=>T.c.world?WorldMenu.home():bt(!0);installReplayUI();installCameraPanel();installHandlingSettings();installGraphicsUI();ee.pace.installUI();installDamageUI();V("menu-music-enable").onclick=()=>unlockMenuMusic();V("mode-pause").onclick=t=>{t.currentTarget.blur();toggleGearbox()};V("brake-assist").onclick=t=>{t.currentTarget.blur();toggleBrakeAssist()};V("vibration").onclick=()=>cycleVibration();addEventListener("keydown",r=>{if(RegionalTrialsUI.key(r)||graphicsPanelKey(r)||WorldMenu.key(r)||handlingSettingsKey(r)||cameraPanelKey(r)||replayKey(r))return;let e=Gs[r.code]||r.code;r.altKey||r.ctrlKey||r.metaKey||r.repeat||e==="Enter"&&r.target.tagName==="BUTTON"||(["Space","Backspace","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(r.code)&&r.preventDefault(),["KeyW","KeyA","KeyS","KeyD","KeyZ","KeyQ","KeyE","Space","KeyR","Backspace","KeyP","KeyV","KeyF","KeyM","KeyG","KeyC","KeyH","KeyJ","Escape","Enter"].includes(e)&&(ke=!1,clearPadFocus(),fe.add(e),wt(e)))}),addEventListener("keyup",r=>fe.delete(Gs[r.code]||r.code)),addEventListener("blur",()=>{fe.clear(),T.demo||rt(!0)}),document.addEventListener("visibilitychange",()=>{document.hidden&&(fe.clear(),!T.demo&&rt(!0))}),addEventListener("resize",()=>Xt=!0),document.addEventListener("fullscreenchange",()=>Xt=!0),document.addEventListener("webkitfullscreenchange",()=>Xt=!0),addEventListener("pointerdown",r=>{if(r.pointerType==="touch"&&!Pn&&(Pn=!0,ke=!1,Ce()),r.target===V("road")){if(rallyReplay)return;if(!T.demo)ee.wake();let e=Ei(Cn,r.clientX,r.clientY);e&&!T.demo?wt(e):Ce()}}),V("road").addEventListener("pointermove",r=>{let e=T.demo||rallyReplay?null:Ei(Cn,r.clientX,r.clientY);V("road").style.cursor=e?"pointer":"default",V("road").title=e?e==="KeyQ"?"Downshift (Q)":"Upshift (E)":""});for(let r of document.querySelectorAll("[data-key]")){let e=r.dataset.key;r.onpointerdown=t=>{r.setPointerCapture(t.pointerId),fe.add(e),r.classList.add("down"),wt(e)},r.onlostpointercapture=()=>{fe.delete(e),r.classList.remove("down")}}}/* RALLY_V85_FIXED_CLOCK */
+function Hl(){for(let[r,e]of Object.entries({camera:"KeyC",sound:"KeyM",full:"KeyF",mode:"KeyG",pause:"Escape",drive:"Enter",resume:"Escape",recover:"Backspace",roadside:"Backspace",restart:"KeyR",again:"KeyR"}))V(r).onclick=t=>{t.currentTarget.blur(),wt(e)};V("watch").onclick=()=>T.c.world?WorldMenu.home():bt(!0);installReplayUI();installCameraPanel();installHandlingSettings();installGraphicsUI();ee.pace.installUI();installDamageUI();V("menu-music-enable").onclick=()=>unlockMenuMusic();V("mode-pause").onclick=t=>{t.currentTarget.blur();toggleGearbox()};V("brake-assist").onclick=t=>{t.currentTarget.blur();toggleBrakeAssist()};V("vibration").onclick=()=>cycleVibration();addEventListener("keydown",r=>{if(typeof rallyInputHeldV96==='function'&&rallyInputHeldV96())return;if(RegionalTrialsUI.key(r)||graphicsPanelKey(r)||WorldMenu.key(r)||handlingSettingsKey(r)||cameraPanelKey(r)||replayKey(r))return;let e=Gs[r.code]||r.code;r.altKey||r.ctrlKey||r.metaKey||r.repeat||e==="Enter"&&r.target.tagName==="BUTTON"||(["Space","Backspace","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(r.code)&&r.preventDefault(),["KeyW","KeyA","KeyS","KeyD","KeyZ","KeyQ","KeyE","Space","KeyR","Backspace","KeyP","KeyV","KeyF","KeyM","KeyG","KeyC","KeyH","KeyJ","Escape","Enter"].includes(e)&&(ke=!1,clearPadFocus(),fe.add(e),wt(e)))}),addEventListener("keyup",r=>fe.delete(Gs[r.code]||r.code)),addEventListener("blur",()=>{fe.clear(),T.demo||rt(!0)}),document.addEventListener("visibilitychange",()=>{document.hidden&&(fe.clear(),!T.demo&&rt(!0))}),addEventListener("resize",()=>Xt=!0),document.addEventListener("fullscreenchange",()=>Xt=!0),document.addEventListener("webkitfullscreenchange",()=>Xt=!0),addEventListener("pointerdown",r=>{if(typeof rallyInputHeldV96==='function'&&rallyInputHeldV96())return;if(r.pointerType==="touch"&&!Pn&&(Pn=!0,ke=!1,Ce()),r.target===V("road")){if(rallyReplay)return;if(!T.demo)ee.wake();let e=Ei(Cn,r.clientX,r.clientY);e&&!T.demo?wt(e):Ce()}}),V("road").addEventListener("pointermove",r=>{let e=T.demo||rallyReplay?null:Ei(Cn,r.clientX,r.clientY);V("road").style.cursor=e?"pointer":"default",V("road").title=e?e==="KeyQ"?"Downshift (Q)":"Upshift (E)":""});for(let r of document.querySelectorAll("[data-key]")){let e=r.dataset.key;r.onpointerdown=t=>{if(typeof rallyInputHeldV96==='function'&&rallyInputHeldV96())return;r.setPointerCapture(t.pointerId),fe.add(e),r.classList.add("down"),wt(e)},r.onlostpointercapture=()=>{fe.delete(e),r.classList.remove("down")}}}/* RALLY_V85_FIXED_CLOCK */
 function rallyStepCountV85(car,elapsed){
  // Accumulate fractional steps across RAF. Up to 250 ms can be simulated exactly;
  // on severe overload discard whole excess steps, NEVER discard the unpaused clock.
@@ -22520,24 +22576,67 @@ function rallyFrameV95(r){let e=Zs(),elapsed=Math.max(0,(r-Tt)*.001),t=Math.min(
   requestAnimationFrame(Ks);return;
  }
  if(Se||T.done||T.demo||V("garage").open)RallyFPSIndicator.hide();pollChaseCamera(Oe,t,r);T.chaseSettings=cameraTunings.chase;T.interiorSettings=cameraTunings;if(Tt=r,!document.hidden&&!Se&&!T.done&&!V("garage").open){if(T.c.world&&!document.hidden)RallyWorldWeather.advance(T,elapsed);let n=T.hits,land=T.landingCount||0,i=rallyStepCountV85(T,elapsed),contact=0,perfPhysicsStart=RallyPerfV64.enabled?performance.now():0;for(let s=0;s<i&&!T.done;s++){const serial=T.impactSerial||0;T._replayOffsetV85=(T._replayOffsetV85||0)+T._droppedFrameV85/Math.max(1,i);T.tick(1/120,e);if(T._droppedFrameV85>0&&T.running&&!T.demo)T.timingLimitedV85=true;if((T.impactSerial||0)!==serial)contact=Math.max(contact,Y(T.lastImpactStrength||0,0,1));rallyTape?.capture(T)}T._wallStepV85=undefined;T._droppedFrameV85=0;if(RallyPerfV64.enabled)RallyPerfV64.physics(performance.now()-perfPhysicsStart);contact>0?Ln(contact,65+115*contact):T.hits>n&&Ln(.94,180);T.landingCount>land&&Ln(Math.min(.85,.17*T.lastLanding),Math.min(180,70+T.lastLanding*15)),T.done&&Vl(),Xt=!0}syncRallyCrestAdviceV88(T,Se||V("garage").open,!!rallyReplay);updateRoad(performance.now());if(Xt&&!RegionalTrialsUI.loading()){if(!Se&&!T.done&&!V("garage").open)Et.observe(elapsed*1000);let n=T.frame(innerWidth/innerHeight,ze);Cn=n.chase?[]:Es(n,innerWidth,innerHeight),RallyFPSIndicator.tick(r,!Se&&!T.done&&!T.demo&&!V("garage").open,Et,Et.paint(n)!==false,n,false),Xt=!1,ee.update(T,Se||T.done||T.demo),T.demo||(V("gear").textContent=T.gear<0?"R":T.gear,V("gear").style.color=T.rev>(T.demo?7420:8250)?"#ff614a":"var(--gold)",V("speed").textContent=Math.round(Math.hypot(T.vel,T.side)*3.6),V("clock").textContent=Di(T.clock),updateDamageMeter(),V("distance").textContent=T.c.world?WorldMenu.distance(T):T.d<0?Math.round(-T.d)+" m before start":(T.d/1e3).toFixed(2)+" / "+(T.c.length/1e3).toFixed(2)+" km",se("roadside",T.off>.86&&Math.abs(T.vel)<2.5&&T.gear>0),V("roadside").textContent=ke?"D-pad \u2193   Recover car":Pn?"Recover car":"Backspace   Recover car",Ui("#progress i").style.width=100*Math.max(0,T.d)/T.c.length+"%",T.c.world?WorldMenu.hud(T):RallyNav.tick(T))}requestAnimationFrame(Ks)}let rallyBootFailedV89=false;
-async function Gl(){rallyContextV95.install(V("road"));rallyBootV85.gl(V("road"));let selectedStage=RallyStage.active();Ui("#boot h1").textContent="Rally World";if(RallyWorld.enabled()){Ui("#boot .stamp").textContent="OPEN WORLD";V("message").textContent="Generating world…"}else if(new URLSearchParams(location.search).has("stage")){Ui("#boot .stamp").textContent="WRC STAGES  /  "+selectedStage.name.toUpperCase();V("message").textContent="Loading stage…"}else{Ui("#boot .stamp").textContent="OPEN WORLD  /  WRC STAGES";V("message").textContent="Loading Rally World…"}/* WORLD_BOOT_V64 */ const worldBoot=RallyWorld.enabled(),bar=Ui("#load i"),message=V("message"),bootProgress=RallyBootProgressV89.create(worldBoot,(v,label)=>{if(rallyBootFailedV89)return;bar.style.width=v.toFixed(1)+"%";if(label)message.textContent=label;}),yieldPaint=()=>new Promise(r=>{let done=false;const finish=()=>{if(done)return;done=true;r()};const timer=setTimeout(finish,32);if(typeof requestAnimationFrame==="function")requestAnimationFrame(()=>{clearTimeout(timer);setTimeout(finish,0)});});
- let r=await Vs((fraction,done,total)=>bootProgress.update("assets",fraction,"Loading and decoding assets · "+done+" / "+total+" tasks"));
- bootProgress.update("engine",0,"Preparing the graphics engine…");await yieldPaint();
- RallyDamagePrototype.setMode(loadDamagePreference());T=new Sn(r["course.json"]);Et=Hs(V("road"),r);Hl();stageUI();garageUI();WorldMenu.install();Ce();
- bootProgress.update("engine",1,"Graphics engine prepared");await yieldPaint();
+async function Gl(){rallyContextV95.install(V("road"));rallyBootV85.gl(V("road"));let selectedStage=RallyStage.active();Ui("#boot h1").textContent="Rally World";if(RallyWorld.enabled()){Ui("#boot .stamp").textContent="OPEN WORLD";V("message").textContent="Generating world…"}else if(new URLSearchParams(location.search).has("stage")){Ui("#boot .stamp").textContent="WRC STAGES  /  "+selectedStage.name.toUpperCase();V("message").textContent="Loading stage…"}else{Ui("#boot .stamp").textContent="OPEN WORLD  /  WRC STAGES";V("message").textContent="Loading Rally World…"}/* WORLD_BOOT_V64 */
+ const worldBoot=RallyWorld.enabled(),spec=RallyStage.sedan,bar=Ui('#load i'),track=V('load'),message=V('message'),detail=V('boot-detail'),status=V('boot-percent'),cancel=V('boot-cancel'),outer=V('boot');
+ const names={works:'Subaru Impreza 22B STi',i20:'Hyundai i20 WRC',a3:'Audi A3 Sportback',gr:'Toyota GR Yaris Rally1',bmw:'BMW M4 F82',ferrari:'LaFerrari concept'};
+ const labels={assets:'Reading and decoding race assets',engine:'Preparing the graphics engine',near:'Preparing the starting area',lakes:'Preparing waterways',shaders:'Preparing vehicle surfaces and reflections',cameras:'Warming the cockpit and mirrors',frame:'Drawing the first frame',ready:'Ready'};
+ const trace=s=>{if(location.search.includes('qa=1'))globalThis.performance?.mark?.('rally-v96:'+s)};
+ const yieldPaint=()=>new Promise(r=>{let done=false;const finish=()=>{if(done)return;done=true;r()};const timer=setTimeout(finish,32);if(typeof requestAnimationFrame==='function')requestAnimationFrame(()=>{clearTimeout(timer);setTimeout(finish,0)});});
+ let labelWas='',filesMiB=0,files=0,fullDetail='',lastValue=-1;const update=(value,phase,line)=>{
+  if(rallyBootFailedV89)return;const percent=value===100?100:Math.floor(value);
+  if(percent!==lastValue){lastValue=percent;bar.style.width=percent+'%';track.setAttribute('aria-valuenow',percent);status.textContent=percent+'%';}
+  if(phase!==labelWas){labelWas=phase;message.textContent=labels[phase]||phase;}
+  fullDetail=line;detail.textContent=line+(phase==='assets'&&files?' · '+filesMiB.toFixed(1)+' MiB reported across '+files+' finished requests':'');
+ };
+ const job=rallyLoadJobV96=RallyLoadingV96.make({world:worldBoot,model:names[spec.id]||'Vehicle',expected:rallyCarPackBytesV96[spec.file]||0,variant:!!cockpitVariants[spec.id]&&!globalThis.BUNDLE,paint:!!spec.paint,emit:update,trace});
+ const card=V('boot-metrics');card.hidden=false;cancel.hidden=false;outer.setAttribute('aria-busy','true');V('boot-actions').hidden=true;
+ job.onClose(()=>{if(job.state==='ready')return;fe.clear();Wt=[];Cn=[];stopRoad();if(T){Se=true;ee.update(T,true);ee.pace?.reset?.();}menuMusic?.sync(false);});
+ const cancelBoot=(quiet=false)=>{if(!job.stop(true))return;rallyBootV85.cancel();Et?.abandonV95?.();cancel.hidden=true;outer.setAttribute('aria-busy','false');if(quiet)return;message.textContent='Loading cancelled';detail.textContent='Your saved times were not changed.';rallyBootV85.errorUI(new Error('cancelled'));V('boot-retry').focus?.();};
+ cancel.onclick=()=>cancelBoot();const leaving=e=>cancelBoot(!e?.persisted);globalThis.addEventListener?.('pagehide',leaving,{once:true});job.onClose(()=>{globalThis.removeEventListener?.('pagehide',leaving);});
+ // Resource Timing reports completed encoded bodies, including readable cache hits.
+ // It is distinct from wire bytes; no cloned or tee'd request just to monitor UI.
+ if(typeof PerformanceObserver==='function'){try{const start=performance.now(),p=new PerformanceObserver(entries=>{if(!job.active||labelWas!=='assets')return;for(const e of entries.getEntries()){if(e.startTime<start||!(e.encodedBodySize>0)||!rallyBootV85.url(e.name))continue;filesMiB+=e.encodedBodySize/1048576;files++;}if(files)detail.textContent=fullDetail+' · '+filesMiB.toFixed(1)+' MiB reported across '+files+' finished requests';});p.observe({type:'resource',buffered:true});job.onClose(()=>p.disconnect());}catch{}}
+ const whenVisible=()=>{if(!document.hidden)return null;return new Promise((ok,no)=>{const change=()=>{if(!document.hidden){document.removeEventListener('visibilitychange',change);ok();}};document.addEventListener('visibilitychange',change);job.onClose(()=>{document.removeEventListener('visibilitychange',change);if(!job.active)no(Error('Loading interrupted.'));});change();});};
+ const ensure=()=>{job.check();if(rallyContextV95.active||Et?.contextLostV95?.())throw Error('Graphics interrupted during startup.');};
+ job.stage('assets','');let r=await Vs((fraction,done,total)=>job.decoded(done,total),null,job);ensure();
+ job.stage('engine',worldBoot?'Creating the Open World renderer and controls.':'Creating the stage renderer and controls.');await yieldPaint();ensure();
+ RallyDamagePrototype.setMode(loadDamagePreference());T=new Sn(r['course.json']);Et=Hs(V('road'),r);Hl();stageUI();garageUI();WorldMenu.install();Ce();
+ job.work('engine',1);await yieldPaint();ensure();
  if(worldBoot&&Et.prewarmWorld){
   T.chaseSettings=cameraTunings.chase;T.interiorSettings=cameraTunings;
-  const bootFrame=T.frame(innerWidth/innerHeight,ze);
-  bootProgress.update("terrain",0,"Building your world…");await yieldPaint();
-  await Et.prewarmWorld(bootFrame,(done,total)=>bootProgress.update("terrain",done/Math.max(1,total),"Building terrain and roads · "+done+" / "+total+" tiles"),(done,total)=>bootProgress.update("lakes",done/Math.max(1,total),"Loading baked lake geometry · "+done+" / "+total));
-  bootProgress.update("vegetation",0,"Preparing vegetation and reflections…");await yieldPaint();
-  Et.prewarmDamage(T.frame(innerWidth/innerHeight,"chase"));bootProgress.update("cockpit",0,"Warming cockpit, mirrors and dashboard…");await yieldPaint();
-  if(!Et.prewarmCameraV85(T.frame(innerWidth/innerHeight,true),bootFrame,T.frame(innerWidth/innerHeight,false)))Et.paint(bootFrame);
-  bootProgress.update("cockpit",1,"Finishing world setup…");
+  const bootFrame=T.frame(innerWidth/innerHeight,ze);job.stage('near','Building roads and nearby scenery for your starting position.');await yieldPaint();ensure();let lakes=false;
+  await Et.prewarmWorld(bootFrame,(done,total,actual)=>{ensure();const n=actual?.done??Math.floor(done),m=actual?.total??total;job.work('near',done/Math.max(1,total),actual?.kind==='decor'?'Nearby scenery · '+n+' / '+m+' cells':'Terrain and roads · '+n+' / '+m+' tiles');},(done,total)=>{ensure();if(!lakes){lakes=true;job.stage('lakes','Preparing lake geometry.');}job.work('lakes',done/Math.max(1,total),done+' / '+total+' lake meshes ready');},total=>{ensure();lakes=true;job.stage('lakes',total?'Preparing '+total+' shoreline and water meshes.':'No lake preparation is required for this graphics setting.');});
+  ensure();job.work('near',1);job.work('lakes',1); // Returning means done; compact graphics legitimately has no baked lake warmup.
  }
- if(!worldBoot){bootProgress.update("vegetation",0,"Preparing vehicle shaders…");await yieldPaint();Et.prewarmDamage(T.frame(innerWidth/innerHeight,"chase"));
-   bootProgress.update("cockpit",0,"Warming cockpit, mirrors and dashboard…");await yieldPaint();Et.prewarmCameraV85(T.frame(innerWidth/innerHeight,true),T.frame(innerWidth/innerHeight,ze),T.frame(innerWidth/innerHeight,false));bootProgress.update("cockpit",1,"Finishing stage setup…");}
- rallyBootV85.commit(RallyStage.sedan.id);rallyContextV95.bootComplete();bootProgress.complete();await yieldPaint();se("boot",!1);directStageStart&&(directStageStart=false,bt(),(()=>{try{const u=new URL(location.href);u.searchParams.delete("start");history.replaceState(history.state,"",u.href)}catch{}})()),(T.c.world&&RegionalTrialsUI.deepLink()),location.search.includes("qa=1")&&(window.stageTest={run:T,get game(){return Et},get recovery(){return rallyContextV95.state},get trial(){return RegionalTrialsUI.current()},get trialRival(){return RegionalTrialsUI.rivalStatus()},get trialPins(){return RegionalTrialsUI.pins()},get sound(){return ee.scene},action:wt,controls:Zs,get levers(){return Cn},get chase(){return{...cameraTunings.chase,mode:cameraModes.chase}},get cameras(){return Object.fromEntries(Object.keys(cameraTunings).map(view=>[view,{...cameraTunings[view],mode:cameraModes[view]}]))},get replay(){return rallyReplay?{time:rallyReplay.time,duration:rallyReplay.tape.duration,playing:rallyReplay.playing,view:rallyReplay.view,s:rallyReplay.state.d,clock:rallyReplay.state.clock,hitCount:rallyReplay.state.hits,gear:rallyReplay.state.gear,rpm:rallyReplay.state.rev,length:rallyReplay.tape.length}:null},get tape(){return rallyTape?{length:rallyTape.length,duration:rallyTape.duration,playable:rallyTape.playable,bytes:rallyTape.bytes,damageMode:rallyTape.damageMode,damageBytes:rallyTape.damageBytes,resultDNF:rallyTape.resultDNF}:null},get data(){return{fp:ze===true,view:cameraName(),auto:Be,brakeAssist,feel,handling:{...handlingSettings},paused:Se,hits:T.hits,damageDNF:!!T.damageDNF,damageMode:RallyDamagePrototype.activeMode(T),yaw:T.yaw,off:T.off,lat:T.lat,recoveries:T.recoveries,gear:T.gear,speed:T.vel,rpm:T.rev,d:T.d,demo:T.demo,live:ee.live,hud:In,joy:!!Oe,error:Et.error(),audio:ee.ctx?.state,node:ee.node?.constructor.name}}}),Tt=performance.now(),Ks(Tt)}installMenuMusic();Gl().catch(r=>{rallyBootFailedV89=true;menuMusic.sync(false);console.error(r);
+ job.stage('shaders','Priming intact and damaged vehicle materials.');await yieldPaint();ensure();Et.prewarmDamage(T.frame(innerWidth/innerHeight,'chase'),true);job.work('shaders',1);
+ job.stage('cameras','Preparing dashboard, mirrors and the selected camera.');await yieldPaint();ensure();Et.prewarmCameraV85(T.frame(innerWidth/innerHeight,true),T.frame(innerWidth/innerHeight,ze),T.frame(innerWidth/innerHeight,false),true);job.work('cameras',1);
+ job.stage('frame','Waiting for a complete frame at your selected start.');await yieldPaint();ensure();
+ if(document.hidden){await whenVisible();ensure();}
+ const enteredDirectV96=directStageStart;
+ if(enteredDirectV96){directStageStart=false;bt();} // Choose the correct first pose; keep its URL intact for Cancel/Retry or GPU loss.
+ if(T.c.world)RegionalTrialsUI.deepLink();
+ let submitted=false;for(let i=0;i<120&&!submitted;i++){if(document.hidden)await whenVisible();ensure();const f=T.frame(innerWidth/innerHeight,ze);f.replayReset=true;submitted=Et.paint(f)!==false;if(!submitted)await yieldPaint();}
+ ensure();if(!submitted)throw Error('The renderer did not produce a complete starting frame. Retry the load.');trace('frame-submitted');
+ // Wait for this exact frame on the GPU, not an earlier warm-up frame. Never
+ // spin or read pixels. A hidden tab pauses; a cancelled frame wait unsubscribes.
+ const nextVisibleTick=async()=>{
+  if(document.hidden){await whenVisible();ensure();return false;}
+  return new Promise((ok,no)=>{let id=null,ended=false,off=()=>{},timer=false;
+   const clear=()=>{off();document.removeEventListener('visibilitychange',hidden);if(id!==null){if(timer)clearTimeout(id);else globalThis.cancelAnimationFrame?.(id);}};
+   const done=(visible)=>{if(ended)return;ended=true;clear();ok(visible);};
+   const abort=()=>{if(ended)return;ended=true;clear();no(Error('Starting frame interrupted.'));};
+   const hidden=()=>{if(document.hidden)done(false);};
+   off=job.onClose(abort);document.addEventListener('visibilitychange',hidden);
+   if(document.hidden){done(false);return;}
+   if(typeof requestAnimationFrame==='function')id=requestAnimationFrame(()=>done(!document.hidden));else{timer=true;id=setTimeout(()=>done(!document.hidden),16);}
+  });
+ };
+ const verified=await RallyLoadingV96.confirmFrame({fence:Et.startupFenceV96?.(),next:nextVisibleTick,check:ensure});trace(verified?'gpu-frame-ready':'visible-frame-fallback');trace('first-frame');
+ job.ready(submitted,()=>{rallyBootV85.commit(RallyStage.sedan.id);rallyContextV95.bootComplete();se('boot',false);outer.setAttribute('aria-busy','false');card.hidden=cancel.hidden=true;if(enteredDirectV96){try{const u=new URL(location.href);u.searchParams.delete('start');history.replaceState(history.state,'',u.href);}catch{}}});
+ // bt() prepared the pose, not the sound. Unlock it once (normal user input
+ // retries if browser autoplay is blocked), only after READY has really committed.
+ if(enteredDirectV96&&!T.demo&&!T.done&&!Se)ee.wake();
+ location.search.includes("qa=1")&&(window.stageTest={run:T,get game(){return Et},get recovery(){return rallyContextV95.state},get trial(){return RegionalTrialsUI.current()},get trialRival(){return RegionalTrialsUI.rivalStatus()},get trialPins(){return RegionalTrialsUI.pins()},get sound(){return ee.scene},action:wt,controls:Zs,get levers(){return Cn},get chase(){return{...cameraTunings.chase,mode:cameraModes.chase}},get cameras(){return Object.fromEntries(Object.keys(cameraTunings).map(view=>[view,{...cameraTunings[view],mode:cameraModes[view]}]))},get replay(){return rallyReplay?{time:rallyReplay.time,duration:rallyReplay.tape.duration,playing:rallyReplay.playing,view:rallyReplay.view,s:rallyReplay.state.d,clock:rallyReplay.state.clock,hitCount:rallyReplay.state.hits,gear:rallyReplay.state.gear,rpm:rallyReplay.state.rev,length:rallyReplay.tape.length}:null},get tape(){return rallyTape?{length:rallyTape.length,duration:rallyTape.duration,playable:rallyTape.playable,bytes:rallyTape.bytes,damageMode:rallyTape.damageMode,damageBytes:rallyTape.damageBytes,resultDNF:rallyTape.resultDNF}:null},get data(){return{fp:ze===true,view:cameraName(),auto:Be,brakeAssist,feel,handling:{...handlingSettings},paused:Se,hits:T.hits,damageDNF:!!T.damageDNF,damageMode:RallyDamagePrototype.activeMode(T),yaw:T.yaw,off:T.off,lat:T.lat,recoveries:T.recoveries,gear:T.gear,speed:T.vel,rpm:T.rev,d:T.d,demo:T.demo,live:ee.live,hud:In,joy:!!Oe,error:Et.error(),audio:ee.ctx?.state,node:ee.node?.constructor.name}}}),Tt=performance.now(),requestAnimationFrame(Ks)}installMenuMusic();Gl().catch(r=>{rallyBootFailedV89=true;menuMusic.sync(false);if(rallyLoadJobV96?.state==='cancelled')return;const wasGraphics=rallyContextV95.active;rallyLoadJobV96?.stop(false);rallyBootV85.cancel();Et?.abandonV95?.();V('boot-cancel').hidden=true;V('boot').setAttribute('aria-busy','false');V('boot-detail').textContent='';if(wasGraphics)return;console.error(r);
  if(r?.rallyAssetKind==="proc-vegetation"&&RallyProcTrees.enabled&&typeof location!=="undefined"){
   try{const u=new URL(location.href);if(u.searchParams.get("procTrees")!=="0"){u.searchParams.set("procTrees","0");V("message").textContent="Vegetation fallback · retrying with previous scenery";se("boot",!0);location.replace(u.href);return;}}catch(fallbackError){console.warn("Vegetation fallback unavailable:",fallbackError.message);}
  }

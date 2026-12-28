@@ -1,0 +1,23 @@
+{
+  "runtime": "a685ceba9f3bcc3459ca6a0844256f41912269c9737bf1e8120cd4ccf68fe809",
+  "browser": "158.0.8127.0",
+  "notes": "Exact release bytes through local browser test fixture; no qa=1, no runtime debug API, no WAN or physical GPU.",
+  "errors": [],
+  "httpErrors": [],
+  "drive": {
+    "speedKmh": 6,
+    "brand": "Rally World\nSS 03 / FAFE / 1.88 KM",
+    "distance": "0.00 / 1.88 km",
+    "clock": "00:00.20",
+    "debugPresent": false,
+    "qaMarks": 0,
+    "hasStart": false
+  },
+  "home": {
+    "stageChoices": 8,
+    "menuVisible": true,
+    "search": "",
+    "debugPresent": false
+  },
+  "pass": true
+}

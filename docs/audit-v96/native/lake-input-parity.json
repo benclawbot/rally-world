@@ -1,0 +1,257 @@
+{
+  "reason": "Every compressed lake body and the manifest are byte-identical between native C4 and the final shipping assets; the independent solver was also run directly on exact V95 and final release bytes. For each of 12 lakes the V95 runtime fallback matches the 349,536 packed-vertex rows and all land and water inputs in aggregate.",
+  "v95ToMeasuredCandidate": {
+    "referenceRuntime": "cec9a8873de3149b5502e4c345fbeab2650849dbaa9f21d36a8266597f7ba5ce",
+    "candidateRuntime": "a685ceba9f3bcc3459ca6a0844256f41912269c9737bf1e8120cd4ccf68fe809",
+    "priorBakeKey": 827214841,
+    "actualRuntimeKey": 1996773055,
+    "candidateBakeKey": 1996773055,
+    "everyMeshMatchesActualV95RuntimeFallback": true,
+    "result": [
+      {
+        "id": 0,
+        "shoreline": 1308365841,
+        "shoreSamples": 981,
+        "rawVertices": 20602,
+        "rawVertexBytes": 1648160,
+        "landIndices": 64746,
+        "waterIndices": 50031,
+        "packedBytes": 328063,
+        "changedFile": true,
+        "sha": "6b940d1b29345087833645d86bd7d5f418f6168b7673b27ec6ab29769fa931fa",
+        "fullVertexBytesIdenticalToActualV95RuntimeFallback": true,
+        "landAndWaterIndexDigestsMatchBothReleases": true
+      },
+      {
+        "id": 1,
+        "shoreline": 1125152344,
+        "shoreSamples": 1609,
+        "rawVertices": 33790,
+        "rawVertexBytes": 2703200,
+        "landIndices": 106194,
+        "waterIndices": 82059,
+        "packedBytes": 507071,
+        "changedFile": false,
+        "sha": "987bb615af5ac3c2dd00b25960e13e507aee22fc9fe15bf8fcb81d1fcbdcfc7a",
+        "fullVertexBytesIdenticalToActualV95RuntimeFallback": true,
+        "landAndWaterIndexDigestsMatchBothReleases": true
+      },
+      {
+        "id": 2,
+        "shoreline": 1228086095,
+        "shoreSamples": 1760,
+        "rawVertices": 36961,
+        "rawVertexBytes": 2956880,
+        "landIndices": 116160,
+        "waterIndices": 89760,
+        "packedBytes": 566715,
+        "changedFile": false,
+        "sha": "c8c24690abbbe15570ebb98580520a94f5c0d256d8e5cdfa9c1c1b129d76a762",
+        "fullVertexBytesIdenticalToActualV95RuntimeFallback": true,
+        "landAndWaterIndexDigestsMatchBothReleases": true
+      },
+      {
+        "id": 3,
+        "shoreline": 1245791782,
+        "shoreSamples": 2074,
+        "rawVertices": 43555,
+        "rawVertexBytes": 3484400,
+        "landIndices": 136884,
+        "waterIndices": 105774,
+        "packedBytes": 677517,
+        "changedFile": true,
+        "sha": "f5d09ad4b2e13dcc0ccb4816131832e0df70332b3f2614edffddce5a53771314",
+        "fullVertexBytesIdenticalToActualV95RuntimeFallback": true,
+        "landAndWaterIndexDigestsMatchBothReleases": true
+      },
+      {
+        "id": 4,
+        "shoreline": 3040996990,
+        "shoreSamples": 1835,
+        "rawVertices": 38536,
+        "rawVertexBytes": 3082880,
+        "landIndices": 121110,
+        "waterIndices": 93585,
+        "packedBytes": 577503,
+        "changedFile": false,
+        "sha": "9dc55b9fa34f4a291d479749d3e3ba2294312a1736740472a5478ff92b1ac87c",
+        "fullVertexBytesIdenticalToActualV95RuntimeFallback": true,
+        "landAndWaterIndexDigestsMatchBothReleases": true
+      },
+      {
+        "id": 5,
+        "shoreline": 2547089312,
+        "shoreSamples": 2061,
+        "rawVertices": 43282,
+        "rawVertexBytes": 3462560,
+        "landIndices": 136026,
+        "waterIndices": 105111,
+        "packedBytes": 643173,
+        "changedFile": false,
+        "sha": "8a05fa201c3e5240a510e1de50eb509b3abf6c65c780b7d9d62b965461fd69a6",
+        "fullVertexBytesIdenticalToActualV95RuntimeFallback": true,
+        "landAndWaterIndexDigestsMatchBothReleases": true
+      },
+      {
+        "id": 6,
+        "shoreline": 2643124379,
+        "shoreSamples": 1081,
+        "rawVertices": 22702,
+        "rawVertexBytes": 1816160,
+        "landIndices": 71346,
+        "waterIndices": 55131,
+        "packedBytes": 359115,
+        "changedFile": true,
+        "sha": "b56302878dbdd8cbf64d54ccf0ee18ded893b6fa75921e0bbd92185626be179d",
+        "fullVertexBytesIdenticalToActualV95RuntimeFallback": true,
+        "landAndWaterIndexDigestsMatchBothReleases": true
+      },
+      {
+        "id": 7,
+        "shoreline": 3824276455,
+        "shoreSamples": 1245,
+        "rawVertices": 26146,
+        "rawVertexBytes": 2091680,
+        "landIndices": 82170,
+        "waterIndices": 63495,
+        "packedBytes": 417096,
+        "changedFile": true,
+        "sha": "7872076a5dc0ab0ccea0064f9a4fa1d0a9c9668b099c8cc55f36976c9598f89a",
+        "fullVertexBytesIdenticalToActualV95RuntimeFallback": true,
+        "landAndWaterIndexDigestsMatchBothReleases": true
+      },
+      {
+        "id": 8,
+        "shoreline": 1681400356,
+        "shoreSamples": 1157,
+        "rawVertices": 24298,
+        "rawVertexBytes": 1943840,
+        "landIndices": 76362,
+        "waterIndices": 59007,
+        "packedBytes": 364426,
+        "changedFile": false,
+        "sha": "30f4d31ae7c9a0e1768c4b474ace6670e8102ab5fce4c3e0c281de86fe3730b3",
+        "fullVertexBytesIdenticalToActualV95RuntimeFallback": true,
+        "landAndWaterIndexDigestsMatchBothReleases": true
+      },
+      {
+        "id": 9,
+        "shoreline": 490269792,
+        "shoreSamples": 880,
+        "rawVertices": 18481,
+        "rawVertexBytes": 1478480,
+        "landIndices": 58080,
+        "waterIndices": 44880,
+        "packedBytes": 312879,
+        "changedFile": false,
+        "sha": "b1f7733090731c5d0ba058e4666bf47212905db8efd0e0829128ff887af7adbc",
+        "fullVertexBytesIdenticalToActualV95RuntimeFallback": true,
+        "landAndWaterIndexDigestsMatchBothReleases": true
+      },
+      {
+        "id": 10,
+        "shoreline": 3118375576,
+        "shoreSamples": 1131,
+        "rawVertices": 23752,
+        "rawVertexBytes": 1900160,
+        "landIndices": 74646,
+        "waterIndices": 57681,
+        "packedBytes": 373019,
+        "changedFile": false,
+        "sha": "03e383fa96abd52253f434dd9ea378a03978f0408e025e8cc1e2f545ee47db8c",
+        "fullVertexBytesIdenticalToActualV95RuntimeFallback": true,
+        "landAndWaterIndexDigestsMatchBothReleases": true
+      },
+      {
+        "id": 11,
+        "shoreline": 2517834155,
+        "shoreSamples": 830,
+        "rawVertices": 17431,
+        "rawVertexBytes": 1394480,
+        "landIndices": 54780,
+        "waterIndices": 42330,
+        "packedBytes": 242795,
+        "changedFile": false,
+        "sha": "7e4c6a981e4bd75d24f63a8e54dd09ee887add9902bdfc12df9472c370c90282",
+        "fullVertexBytesIdenticalToActualV95RuntimeFallback": true,
+        "landAndWaterIndexDigestsMatchBothReleases": true
+      }
+    ]
+  },
+  "shippingRuntimeSHA256": "a685ceba9f3bcc3459ca6a0844256f41912269c9737bf1e8120cd4ccf68fe809",
+  "identicalC4AndShippingManifestSHA256": "f07381a36b9f0a59b6ed7c8234f7b77a6e8edd3a12a0b146ce69dd4694cd7cf0",
+  "identicalCompressedBodies": [
+    {
+      "id": "0",
+      "file": "lake-v1-6b940d1b293450878336.bin.gz",
+      "compressedBytes": 328063,
+      "compressedSHA256": "355fb870465149aeb27ec87e49b8a3d69aac874c657baea6a9cd1847dda4d801"
+    },
+    {
+      "id": "1",
+      "file": "lake-v1-987bb615af5ac3c2dd00.bin.gz",
+      "compressedBytes": 507071,
+      "compressedSHA256": "92f8dca331b10c6be2c65abfc238dfb4696724c3878e39fe0cdec9e8bc5c9268"
+    },
+    {
+      "id": "2",
+      "file": "lake-v1-c8c24690abbbe15570eb.bin.gz",
+      "compressedBytes": 566715,
+      "compressedSHA256": "f2562e2f4f25c167cbc273742eac88883c2a69d2e304754680ff2c01247a49d6"
+    },
+    {
+      "id": "3",
+      "file": "lake-v1-f5d09ad4b2e13dcc0ccb.bin.gz",
+      "compressedBytes": 677517,
+      "compressedSHA256": "af06f1a7e964f4b5ad2a92f58159238d0d6f5371646ab2500fb678a7746b9943"
+    },
+    {
+      "id": "4",
+      "file": "lake-v1-9dc55b9fa34f4a291d47.bin.gz",
+      "compressedBytes": 577503,
+      "compressedSHA256": "c0a5e41fa7d78a75528aa63a90e98ff05a657afc052bfc644c94e7966a4dbdb6"
+    },
+    {
+      "id": "5",
+      "file": "lake-v1-8a05fa201c3e5240a510.bin.gz",
+      "compressedBytes": 643173,
+      "compressedSHA256": "4a6a6185a04e0ebfe282f11a1a8800877b9018153097171e44fbaff5003d25c5"
+    },
+    {
+      "id": "6",
+      "file": "lake-v1-b56302878dbdd8cbf64d.bin.gz",
+      "compressedBytes": 359115,
+      "compressedSHA256": "33444464124a78084c7808e1b8ca80f0cb52e53d014dc23711979d9a35ee7df5"
+    },
+    {
+      "id": "7",
+      "file": "lake-v1-7872076a5dc0ab0ccea0.bin.gz",
+      "compressedBytes": 417096,
+      "compressedSHA256": "b47ab66f73a1f8f9f4ab3e1e867347301e496eedba79d3433ac3f23239a21c53"
+    },
+    {
+      "id": "8",
+      "file": "lake-v1-30f4d31ae7c9a0e1768c.bin.gz",
+      "compressedBytes": 364426,
+      "compressedSHA256": "16e742ce2ffc1d4e7f56f3117934d63235f45e3e1c004107479db27a84dae01a"
+    },
+    {
+      "id": "9",
+      "file": "lake-v1-b1f7733090731c5d0ba0.bin.gz",
+      "compressedBytes": 312879,
+      "compressedSHA256": "7af76351d1f85ded76ff7af70366f8a90c6c3131d1b4189a26a9b96774324f3a"
+    },
+    {
+      "id": "10",
+      "file": "lake-v1-03e383fa96abd52253f4.bin.gz",
+      "compressedBytes": 373019,
+      "compressedSHA256": "029c4b125e5fbfd20f57949b638e9764541f4252820d7a25a044656200bcbb99"
+    },
+    {
+      "id": "11",
+      "file": "lake-v1-7e4c6a981e4bd75d24f6.bin.gz",
+      "compressedBytes": 242795,
+      "compressedSHA256": "175247cbafb9f506532fd0be3c969100331b67806fbf521b33506a86b6ba1aca"
+    }
+  ]
+}
