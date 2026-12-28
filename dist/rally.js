@@ -15921,8 +15921,18 @@ function start(req,{seed=61,small=false,workerURL,assets={},event=false,decorRad
  const tasks=req.map((q,id)=>({id,ix:q[1],iz:q[2],detail:q[3],opts:{small,full:q[0]<1450,fine:q[0]<630,flora:q[0]<(small?1775:2180),decor:decorRadius>0&&q[0]<=decorRadius,needTerrain:true,needRoad:true}})),byKey=new Map(tasks.map(t=>[t.ix+':'+t.iz+':'+t.detail,t.id]));
  const pool=[],result=new Map(),waiting=new Map(),limit=Math.max(2,count*2+1);
  let next=0,consumed=0,failed=false,closed=false;
+ // Exclusive single-consumer boot path. Both legacy ordered gets and retained live
+ // requests keep their old semantics. A packet is counted only when handed to a consumer.
+ let bootWaiterV97=null,bootReaderV97=false,retainedV97=false;
+ function takeV97(id,value){const t=tasks[id];consumed++;return {id,ix:t.ix,iz:t.iz,detail:t.detail,value};}
+ function takeBootTile(){
+  if(closed||failed||retainedV97||consumed>=tasks.length||waiting.size||bootWaiterV97)return Promise.resolve(null);
+  bootReaderV97=true;
+  const n=result.keys().next();if(!n.done){const id=n.value,value=result.get(id);result.delete(id);const packet=takeV97(id,value);pump();return Promise.resolve(packet);}
+  return new Promise(resolve=>{bootWaiterV97=resolve;pump()});
+ }
  const key=(a,b,d)=>a+':'+b+':'+d;
- function stop(fail=false){if(closed)return;closed=true;failed=failed||fail;for(const state of pool){clearTimeout(state.timer);try{state.worker.terminate()}catch(_){}}for(const resolve of waiting.values())resolve(null);waiting.clear();result.clear();}
+ function stop(fail=false){if(closed)return;closed=true;failed=failed||fail;for(const state of pool){clearTimeout(state.timer);try{state.worker.terminate()}catch(_){}}for(const resolve of waiting.values())resolve(null);waiting.clear();if(bootWaiterV97){const wake=bootWaiterV97;bootWaiterV97=null;wake(null);}result.clear();}
  function arm(state){clearTimeout(state.timer);state.timer=setTimeout(()=>stop(true),20000);}
  function pump(){if(closed)return;for(const state of pool){if(state.ready&&!state.busy&&next<tasks.length&&next-consumed<limit){let t=tasks[next++];state.busy=true;state.id=t.id;arm(state);try{state.worker.postMessage({type:'tile',...t});}catch(_){stop(true);return;}}}}
  function received(state,msg){if(closed)return;
@@ -15933,14 +15943,16 @@ function start(req,{seed=61,small=false,workerURL,assets={},event=false,decorRad
   if(opts.decor&&(!msg.decor||!(msg.decor.rows instanceof Float64Array)||msg.decor.rows.length%16||!(msg.decor.verge instanceof Float64Array)||msg.decor.verge.length%16||!Array.isArray(msg.decor.bins)||msg.decor.bins.length>64)){stop(true);return;}
   msg.terrain.gridN=msg.gridN;msg.terrain.transition=msg.facies;msg.terrain.worldFaciesV65=true;msg.road.transition=msg.transition;
   const value={terrain:opts.needTerrain?msg.terrain:null,road:opts.needRoad?msg.road:null,features:msg.features,objectPack:msg.objectPack,decor:msg.decor||null,opts};const resolve=waiting.get(msg.id);
-  if(resolve){waiting.delete(msg.id);consumed++;resolve(value);}else result.set(msg.id,value);pump();
+  if(resolve){waiting.delete(msg.id);consumed++;resolve(value);}
+  else if(bootWaiterV97){const wake=bootWaiterV97;bootWaiterV97=null;wake(takeV97(msg.id,value));}
+  else result.set(msg.id,value);pump();
  }
  try{const base=root.document?.baseURI||root.location?.href;if(!base&&!workerURL)return null;const url=workerURL||new root.URL(rallyGeometryWorkerFileV85,base);
   for(let i=0;i<count;i++){const worker=new root.Worker(url),state={worker,ready:false,busy:false,timer:null};pool.push(state);worker.onmessage=e=>received(state,e.data);worker.onerror=()=>stop(true);worker.onmessageerror=()=>stop(true);arm(state);worker.postMessage({type:'init',seed,assets,event});}
  }catch(_){stop(true);return null;}
  // Reuse one initialized geography worker once the boot queue drains.
  function retain(){
-  if(failed||closed||consumed!==tasks.length)return false;
+  if(failed||closed||retainedV97||consumed!==tasks.length)return false;retainedV97=true;
   for(const state of pool.splice(Math.min(2,count))){clearTimeout(state.timer);state.worker.terminate();}
   tasks.length=0;byKey.clear();next=consumed=0;
   return true;
@@ -15951,7 +15963,7 @@ function start(req,{seed=61,small=false,workerURL,assets={},event=false,decorRad
   const id=tasks.length;tasks.push({ix,iz,detail,id,opts});
   return new Promise(resolve=>{waiting.set(id,resolve);pump();});
  }
- return {count,retain,generate,get(ix,iz,detail){if(closed||failed)return Promise.resolve(null);const id=byKey.get(key(ix,iz,detail));if(id===undefined||id<consumed)return Promise.resolve(null);
+ return {count,retain,generate,takeBootTile,get(ix,iz,detail){if(closed||failed||bootReaderV97)return Promise.resolve(null);const id=byKey.get(key(ix,iz,detail));if(id===undefined||id<consumed)return Promise.resolve(null);
   if(result.has(id)){const value=result.get(id);result.delete(id);consumed++;pump();return Promise.resolve(value);}
   return new Promise(resolve=>{if(waiting.has(id)){resolve(null);return;}waiting.set(id,resolve);pump();});
  },close:()=>stop(false),get failed(){return failed;},get queued(){return next-consumed;}};
@@ -16910,10 +16922,36 @@ function create(gl,world,loaded,params={}){const assets=loaded['world.assets']||
  async function prewarm(f,progress){
   // The same exact initial prepare queue is drained in bounded cooperative
   // chunks. Yield often enough that the browser can repaint the loading UI.
-  if(tileWorker){tileWorker.close();tileWorker=null;}if(activeLoad){activeLoad.work.return();activeLoad=null;}workerJobs=[];for(const j of pcJobs.values())j.it?.return?.();pcJobs.clear();pcActive=!small&&!!globalThis.WorldUnderstory?.buildSteps;pcBootMode=pcActive;let p=prepare(f,"queue"),notify=0,slice=Date.now();const pool=bootWorkerV95=globalThis.WorldGeometryWorkersV64?.start(pending.slice(),{seed:world.seed,small,assets,event:Greenvale.active,decorRadius:pcActive?pcWake+32:0})||null;
-  try{do{if(abandonedV95)throw Error("Renderer superseded");if(pool&&!pool.failed&&pending.length){const [d,a,b,detail]=pending[0];let generated=null;try{generated=await pool.get(a,b,detail);}catch{}if(abandonedV95)throw Error("Renderer superseded");p=prepare(f,"worker",generated);}else p=prepare(f,true);const now=Date.now();if(now-notify>=60||p.done===p.total){notify=now;progress(pcActive?.97*p.done:p.done,p.total,{kind:"tiles",done:p.done,total:p.total});}
+  if(tileWorker){tileWorker.close();tileWorker=null;}if(activeLoad){activeLoad.work.return();activeLoad=null;}workerJobs=[];for(const j of pcJobs.values())j.it?.return?.();pcJobs.clear();pcActive=!small&&!!globalThis.WorldUnderstory?.buildSteps;pcBootMode=pcActive;let p=prepare(f,"queue"),notify=0,slice=Date.now();const freshV97=tick===1&&tiles.size===0,canonicalV97=pending.slice(),pool=bootWorkerV95=globalThis.WorldGeometryWorkersV64?.start(canonicalV97,{seed:world.seed,small,assets,event:Greenvale.active,decorRadius:pcActive?pcWake+32:0})||null;
+  // Do not reorder live/relocation tile work. All jobs, including the rear and the
+  // complete safety halo, still have to reside before either first-facing camera is shown.
+  const anyV97=freshV97&&typeof pool?.takeBootTile==='function',measureV97=rangeQuery?.get('qa')==='1',beginV97=measureV97?streamClock():0;
+  let reorderedV97=0,workerMsV97=0,installMsV97=0,workerTilesV97=0,fallTilesV97=0;
+  try{do{if(abandonedV95)throw Error("Renderer superseded");if(pool&&!pool.failed&&pending.length){const at=measureV97?streamClock():0;let generated=null;
+    if(anyV97){
+     const packet=await pool.takeBootTile();if(abandonedV95)throw Error("Renderer superseded");
+     if(packet){const q=canonicalV97[packet.id],idx=pending.indexOf(q);
+      if(!q||idx<0||packet.ix!==q[1]||packet.iz!==q[2]||packet.detail!==q[3])throw Error("Tile scheduler returned a mismatched bootstrap packet");
+      if(idx){pending.splice(idx,1);pending.unshift(q);reorderedV97++;}generated=packet.value;
+     }else if(!pool.failed)throw Error("Tile worker stopped during startup");
+    }else{const [,a,b,detail]=pending[0];try{generated=await pool.get(a,b,detail);}catch{}}
+    if(abandonedV95)throw Error("Renderer superseded");
+    const ready=measureV97?streamClock():0;if(measureV97)workerMsV97+=ready-at;
+    p=prepare(f,"worker",generated);if(generated)workerTilesV97++;else fallTilesV97++;
+    if(measureV97)installMsV97+=streamClock()-ready;
+   }else{const before=pending.length,at=measureV97?streamClock():0;p=prepare(f,true);fallTilesV97+=before-pending.length;if(measureV97)installMsV97+=streamClock()-at;}const now=Date.now();if(now-notify>=60||p.done===p.total){notify=now;progress(pcActive?.97*p.done:p.done,p.total,{kind:"tiles",done:p.done,total:p.total});}
     if(p.done<p.total&&(!pool||pool.failed||Date.now()-slice>=24)){if(typeof scheduler!=='undefined'&&typeof scheduler.yield==='function')await scheduler.yield();else await new Promise(r=>setTimeout(r,0));slice=Date.now();}
   }while(p.done<p.total);
+    if(anyV97&&reorderedV97){
+     // Transparent foliage, near-equal depth ties and instance buckets depend on
+     // Map insertion order. Restore the exact V96 order before any draw/PC plan.
+     for(const q of canonicalV97){const k=tileKey(q[1],q[2]),t=tiles.get(k);tiles.delete(k);tiles.set(k,t);}
+     updateDrawBuckets();
+    }
+    if(measureV97){const planes=f.world&&typeof RallyStage!=='undefined'?RallyStage.landscapePlanes(f.world,new Float64Array(24),5):null;
+     const pass=drawBuckets[0];let visible=0;if(planes)for(const t of pass){if([t.terrain,t.road,t.objects].some(m=>m&&RallyStage.insideLandscape(m.bounds,planes)))visible++;}
+     stats.bootScheduleV97={policy:anyV97?"ready-first":"ordered-or-sync",requested:canonicalV97.length,resident:tiles.size,fromWorkers:workerTilesV97,sync:fallTilesV97,reordered:reorderedV97,workers:pool?.count||0,workerWaitMs:workerMsV97,mainTileMs:installMsV97,tileWallMs:streamClock()-beginV97,radialMain:pass.length,initialFrustum:planes?visible:null,drawRadius:farRadius,residentRadius:baseResident+370,guardBeyondBucket:(baseResident+370)-(farRadius+TILE+9)};
+    }
     if(pool?.retain?.())tileWorker=pool;
     if(pcActive){
      pcPlan();const total=pcTodo.length;let last=0;

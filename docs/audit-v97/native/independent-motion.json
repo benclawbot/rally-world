@@ -1,0 +1,33 @@
+{
+  "nativeMovingCoverage": {
+    "V96": {
+      "reference": "v96shipping-world-normal-A-drive-0.json",
+      "edge": 369,
+      "metresOutAndBack": 600,
+      "viewCaseCount": 160,
+      "cellChecks": 42529,
+      "rendererSubmitted": true,
+      "renderedViews": 9,
+      "missingUnderCar": 0,
+      "nearMissing": 0,
+      "non8mNear": 115,
+      "framesWithAnyMissingRadialCell": 90
+    },
+    "V97": {
+      "reference": "candidate-world-normal-B-drive-0.json",
+      "edge": 369,
+      "metresOutAndBack": 600,
+      "viewCaseCount": 160,
+      "cellChecks": 42529,
+      "rendererSubmitted": true,
+      "renderedViews": 9,
+      "missingUnderCar": 0,
+      "nearMissing": 0,
+      "non8mNear": 118,
+      "framesWithAnyMissingRadialCell": 90
+    }
+  },
+  "roadTractionColliderAndFramePositionsSame": true,
+  "sampledContacts": 190,
+  "note": "Scripted fixed road positions/time to exercise production streaming and render, not physics/handling or FPS. Ordinary playing URLs independently verified real throttle; geometric parity at all camera locations considered separately."
+}

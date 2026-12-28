@@ -1,0 +1,1271 @@
+{
+  "scope": "Rally World V97 ENG03/04 independent native regression and benchmark; no production edits or publication by QA.",
+  "base": "a685ceba9f3bcc3459ca6a0844256f41912269c9737bf1e8120cd4ccf68fe809",
+  "baseShell": "2a6511b4162d4299b8fc3b6473b1a5327d870a7e14e4ccda28fcff566265caea",
+  "candidate": "579509b4ba501fdbff1dfb90d42ca8ddbb348fe95a09b442cfe638c2901886d8",
+  "candidateShell": "b4df2de22d4a3073549fa052c102a2332731c0cf048ab7f9285eeeaf4b465f78",
+  "unchangedWorldWorker": "a030aaa26fbb87cdbc5af958bd471ab6ebccb30dd70bcaf382d7f1c95d99328b",
+  "stageManifest": "855aa15201e1bbb05b39b0203304d0e5125785ab50946c34839952dcd191a46e",
+  "nativeRenderer": "Chromium 158.0.8127.0 genuine WebGL2; ANGLE/SwiftShader CPU rasterization, no physical GPU. 960x680 viewport; Chrome reports nine logical threads and 8 GB deviceMemory. High/full suppresses software-renderer discovery explicitly to test the PC branch, without substituting a physical renderer.",
+  "procedures": {
+    "flow": "Exact integrity-checked HTML/JS/asset/worker distribution fulfilled from local fixtures; visual proof separately held live physics only AFTER genuine selected first frame and GPU-complete event, exercised native controls/render. No timing data taken from instrumented visual, failure or recovery fixtures.",
+    "deterministicRegression": "Production V96 bootstrap/progress 90 assertions and orchestration 115; V95 recovery 10 fault scenarios, lost-frame reentrancy guard normal-body SHA 86c6a4a31f0a31c749ee3464487bddcff864d7eeb542f85e054ceb1e2039695c, PB 16 cases. See final-regressions.log.",
+    "evidenceLimits": "Does not measure a user\u2019s physical PC/GPU FPS, WAN, external CDN caches, or all possible locations. Camera coverage based on radius including behind the camera, near LOD, and car cell, not screenshots alone."
+  },
+  "ordinaryPlayerURL": {
+    "world": {
+      "sha": "579509b4ba501fdbff1dfb90d42ca8ddbb348fe95a09b442cfe638c2901886d8",
+      "entry": "rally-579509b4ba501fdb.js",
+      "browser": "158.0.8127.0",
+      "mode": "world",
+      "ordinaryPlayerURL": true,
+      "qaHooks": false,
+      "initial": {
+        "debug": false,
+        "marks": 0,
+        "source": "rally-579509b4ba501fdb.js",
+        "brand": "Rally World\nOPEN WORLD / PINEHAVEN",
+        "view": "chase",
+        "direct": false,
+        "speed": 0,
+        "clock": "00:00.00",
+        "distance": "0.00 km  \u2022  TARMAC"
+      },
+      "drive": {
+        "debug": false,
+        "marks": 0,
+        "source": "rally-579509b4ba501fdb.js",
+        "brand": "Rally World\nOPEN WORLD / PINEHAVEN",
+        "view": "chase",
+        "direct": false,
+        "speed": 13,
+        "clock": "00:00.99",
+        "distance": "0.00 km  \u2022  TARMAC"
+      },
+      "views": [
+        "driver",
+        "behind",
+        "roof",
+        "chase"
+      ],
+      "pass": true,
+      "errors": [],
+      "bad": []
+    },
+    "wrc": {
+      "sha": "579509b4ba501fdbff1dfb90d42ca8ddbb348fe95a09b442cfe638c2901886d8",
+      "entry": "rally-579509b4ba501fdb.js",
+      "browser": "158.0.8127.0",
+      "mode": "wrc",
+      "ordinaryPlayerURL": true,
+      "qaHooks": false,
+      "initial": {
+        "debug": false,
+        "marks": 0,
+        "source": "rally-579509b4ba501fdb.js",
+        "brand": "Rally World\nSS 03 / FAFE / 1.88 KM",
+        "view": "chase",
+        "direct": false,
+        "speed": 0,
+        "clock": "00:00.00",
+        "distance": "0.00 / 1.88 km"
+      },
+      "drive": {
+        "debug": false,
+        "marks": 0,
+        "source": "rally-579509b4ba501fdb.js",
+        "brand": "Rally World\nSS 03 / FAFE / 1.88 KM",
+        "view": "chase",
+        "direct": false,
+        "speed": 12,
+        "clock": "00:00.40",
+        "distance": "0.00 / 1.88 km"
+      },
+      "views": [
+        "driver",
+        "behind",
+        "roof",
+        "chase"
+      ],
+      "pass": true,
+      "errors": [],
+      "bad": []
+    }
+  },
+  "visuals": {
+    "world-full": {
+      "baselineSHA": "a685ceba9f3bcc3459ca6a0844256f41912269c9737bf1e8120cd4ccf68fe809",
+      "candidateSHA": "579509b4ba501fdbff1dfb90d42ca8ddbb348fe95a09b442cfe638c2901886d8",
+      "reference": "full-native-visual.json",
+      "baselineStatus": "PASS",
+      "candidateStatus": "PASS",
+      "residentCells": 953,
+      "canonicalOrderSame": true,
+      "nativeWorldWorkerPools": 1,
+      "workerCount": 3,
+      "reorderedCommitCountWithDelayedProbe": 557,
+      "nearFrustumCells": 181,
+      "outerGuardMeters": 105,
+      "residentRadiusMeters": 4470,
+      "drawRadiusMeters": 4100,
+      "workerBufferSamplesSame": true,
+      "candidateCoverage": {
+        "frames": 12,
+        "requiredCells": 10953,
+        "missing": 0,
+        "nearMissing": 0,
+        "nearWrongLOD": 0,
+        "underCarMissing": 0
+      },
+      "colliderSamplesSame": true,
+      "colliderAndInputCount": [
+        675,
+        2598,
+        75733708
+      ],
+      "wholeGPUBufferSignaturesSame": true,
+      "cameraPoseSame": true,
+      "screenshots": {
+        "boot": {
+          "exactRGB": false,
+          "size": [
+            960,
+            680
+          ],
+          "changedLumaGT2": 0.0,
+          "meanAbsoluteRGB": [
+            6.127450980392157e-06,
+            4.595588235294117e-06,
+            3.0637254901960783e-06
+          ],
+          "candidatePngSha": "eb9baa1b4a2e6b6143ee4bae1c19f25d3683990368574bdde167224d6347c92b",
+          "baselinePngSha": "acaaa33d82b8e9b2b9eabd6ade4c86d9c7ad0c9a120f38fd4b79d2d9cf9a02ba"
+        },
+        "chase": {
+          "exactRGB": false,
+          "size": [
+            960,
+            680
+          ],
+          "changedLumaGT2": 0.0,
+          "meanAbsoluteRGB": [
+            1.0723039215686275e-05,
+            7.659313725490196e-06,
+            7.659313725490196e-06
+          ],
+          "candidatePngSha": "633b417576fb42db3138aa53c9fd4c00a986f3e4e3a7d8e85c6ffcd393b7f4d2",
+          "baselinePngSha": "fb930e54e2a8ba2c89c1b493868f5afe1fe315cd655fd38fa12f1f00426aa72a"
+        },
+        "driver": {
+          "exactRGB": true,
+          "size": [
+            960,
+            680
+          ],
+          "changedLumaGT2": 0.0,
+          "meanAbsoluteRGB": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "candidatePngSha": "1ae78b62deeed5356bccfde599a4ba8ec11243b9f01cc8c3e7939f18a8c1412e",
+          "baselinePngSha": "1ae78b62deeed5356bccfde599a4ba8ec11243b9f01cc8c3e7939f18a8c1412e"
+        },
+        "behind": {
+          "exactRGB": true,
+          "size": [
+            960,
+            680
+          ],
+          "changedLumaGT2": 0.0,
+          "meanAbsoluteRGB": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "candidatePngSha": "b87917dc28aee3652787eb13c19d556b338a033a3e4733d0d95f664521095fd5",
+          "baselinePngSha": "b87917dc28aee3652787eb13c19d556b338a033a3e4733d0d95f664521095fd5"
+        },
+        "roof": {
+          "exactRGB": false,
+          "size": [
+            960,
+            680
+          ],
+          "changedLumaGT2": 0.0,
+          "meanAbsoluteRGB": [
+            6.127450980392157e-06,
+            4.595588235294117e-06,
+            6.127450980392157e-06
+          ],
+          "candidatePngSha": "e2d03aff704987abfa6bfbc3a8efcad39ab204455e28eb439e0b713992b873f4",
+          "baselinePngSha": "6c3d0c5b6745ab13b283a829b130d9e37b055f1dab404cd68f3f8fb372448212"
+        }
+      },
+      "selectedVehicle": "works",
+      "defaultFramebufferSubmitted": true,
+      "nonblockingGPUFence": true,
+      "realInputMovement": {
+        "d": 0,
+        "x": -11245.13383293876,
+        "z": -2602.3162146252507,
+        "speed": 3.967807688429416,
+        "view": "roof",
+        "glError": 0,
+        "paused": false,
+        "demo": false,
+        "context": "idle"
+      },
+      "runtimeErrors": [],
+      "resourceFaults": []
+    },
+    "world-compact": {
+      "baselineSHA": "a685ceba9f3bcc3459ca6a0844256f41912269c9737bf1e8120cd4ccf68fe809",
+      "candidateSHA": "579509b4ba501fdbff1dfb90d42ca8ddbb348fe95a09b442cfe638c2901886d8",
+      "reference": "compact-native-visual.json",
+      "baselineStatus": "PASS",
+      "candidateStatus": "PASS",
+      "residentCells": 292,
+      "canonicalOrderSame": true,
+      "nativeWorldWorkerPools": 1,
+      "workerCount": 1,
+      "reorderedCommitCountWithDelayedProbe": 0,
+      "nearFrustumCells": 60,
+      "outerGuardMeters": 105,
+      "residentRadiusMeters": 2470,
+      "drawRadiusMeters": 2100,
+      "workerBufferSamplesSame": true,
+      "candidateCoverage": {
+        "frames": 11,
+        "requiredCells": 2915,
+        "missing": 0,
+        "nearMissing": 0,
+        "nearWrongLOD": 0,
+        "underCarMissing": 0
+      },
+      "colliderSamplesSame": true,
+      "colliderAndInputCount": [
+        675,
+        676,
+        27857976
+      ],
+      "wholeGPUBufferSignaturesSame": true,
+      "cameraPoseSame": true,
+      "screenshots": {
+        "boot": {
+          "exactRGB": true,
+          "size": [
+            960,
+            680
+          ],
+          "changedLumaGT2": 0.0,
+          "meanAbsoluteRGB": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "candidatePngSha": "11ed217a89a35fd23eb205bdaadbfa1e3ff3df2e9eebc29cc808045171c40502",
+          "baselinePngSha": "11ed217a89a35fd23eb205bdaadbfa1e3ff3df2e9eebc29cc808045171c40502"
+        },
+        "chase": {
+          "exactRGB": true,
+          "size": [
+            960,
+            680
+          ],
+          "changedLumaGT2": 0.0,
+          "meanAbsoluteRGB": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "candidatePngSha": "11ed217a89a35fd23eb205bdaadbfa1e3ff3df2e9eebc29cc808045171c40502",
+          "baselinePngSha": "11ed217a89a35fd23eb205bdaadbfa1e3ff3df2e9eebc29cc808045171c40502"
+        },
+        "driver": {
+          "exactRGB": true,
+          "size": [
+            960,
+            680
+          ],
+          "changedLumaGT2": 0.0,
+          "meanAbsoluteRGB": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "candidatePngSha": "115a07857d5ee1ae0cd70499d1f7a0fbc00c067bb5e8eaf504af7ad6ea1d9a3d",
+          "baselinePngSha": "115a07857d5ee1ae0cd70499d1f7a0fbc00c067bb5e8eaf504af7ad6ea1d9a3d"
+        },
+        "behind": {
+          "exactRGB": true,
+          "size": [
+            960,
+            680
+          ],
+          "changedLumaGT2": 0.0,
+          "meanAbsoluteRGB": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "candidatePngSha": "1a7fd3d7da08eca06eabdc3e1369424f9fdc44d7ae11943f6e070b23fb3abbe6",
+          "baselinePngSha": "1a7fd3d7da08eca06eabdc3e1369424f9fdc44d7ae11943f6e070b23fb3abbe6"
+        },
+        "roof": {
+          "exactRGB": true,
+          "size": [
+            960,
+            680
+          ],
+          "changedLumaGT2": 0.0,
+          "meanAbsoluteRGB": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "candidatePngSha": "a87a4af17543724f9458f3f2a4013b3a896f1afb90ff7ca8b763c210e633dc17",
+          "baselinePngSha": "a87a4af17543724f9458f3f2a4013b3a896f1afb90ff7ca8b763c210e633dc17"
+        }
+      },
+      "selectedVehicle": "works",
+      "defaultFramebufferSubmitted": true,
+      "nonblockingGPUFence": true,
+      "realInputMovement": {
+        "d": 0,
+        "x": -11245.491251451627,
+        "z": -2602.185730604141,
+        "speed": 3.313623791015949,
+        "view": "roof",
+        "glError": 0,
+        "paused": false,
+        "demo": false,
+        "context": "idle"
+      },
+      "runtimeErrors": [],
+      "resourceFaults": []
+    },
+    "wrc-fafe": {
+      "baselineSHA": "a685ceba9f3bcc3459ca6a0844256f41912269c9737bf1e8120cd4ccf68fe809",
+      "candidateSHA": "579509b4ba501fdbff1dfb90d42ca8ddbb348fe95a09b442cfe638c2901886d8",
+      "reference": "wrc-native-visual.json",
+      "baselineStatus": "PASS",
+      "candidateStatus": "PASS",
+      "residentCells": null,
+      "canonicalOrderSame": null,
+      "nativeWorldWorkerPools": 0,
+      "workerCount": null,
+      "reorderedCommitCountWithDelayedProbe": null,
+      "nearFrustumCells": null,
+      "outerGuardMeters": null,
+      "residentRadiusMeters": null,
+      "drawRadiusMeters": null,
+      "workerBufferSamplesSame": true,
+      "candidateCoverage": null,
+      "colliderSamplesSame": null,
+      "colliderAndInputCount": null,
+      "wholeGPUBufferSignaturesSame": null,
+      "cameraPoseSame": true,
+      "screenshots": {
+        "boot": {
+          "exactRGB": true,
+          "size": [
+            960,
+            680
+          ],
+          "changedLumaGT2": 0.0,
+          "meanAbsoluteRGB": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "candidatePngSha": "6ca2a60a328d019b54f00f682ef0e999005e211869d0825655aaf6a15fa09cf6",
+          "baselinePngSha": "6ca2a60a328d019b54f00f682ef0e999005e211869d0825655aaf6a15fa09cf6"
+        },
+        "chase": {
+          "exactRGB": true,
+          "size": [
+            960,
+            680
+          ],
+          "changedLumaGT2": 0.0,
+          "meanAbsoluteRGB": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "candidatePngSha": "6ca2a60a328d019b54f00f682ef0e999005e211869d0825655aaf6a15fa09cf6",
+          "baselinePngSha": "6ca2a60a328d019b54f00f682ef0e999005e211869d0825655aaf6a15fa09cf6"
+        },
+        "driver": {
+          "exactRGB": true,
+          "size": [
+            960,
+            680
+          ],
+          "changedLumaGT2": 0.0,
+          "meanAbsoluteRGB": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "candidatePngSha": "1ffadb2034ecb83ad36ca5be9f853ce00877ee1047a8327d3461fb0892520e5f",
+          "baselinePngSha": "1ffadb2034ecb83ad36ca5be9f853ce00877ee1047a8327d3461fb0892520e5f"
+        },
+        "behind": {
+          "exactRGB": true,
+          "size": [
+            960,
+            680
+          ],
+          "changedLumaGT2": 0.0,
+          "meanAbsoluteRGB": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "candidatePngSha": "82b208277efe7764ceb7aa1bbd6a8b270a192b71b56838b55ac0fbeb735748c4",
+          "baselinePngSha": "82b208277efe7764ceb7aa1bbd6a8b270a192b71b56838b55ac0fbeb735748c4"
+        },
+        "roof": {
+          "exactRGB": true,
+          "size": [
+            960,
+            680
+          ],
+          "changedLumaGT2": 0.0,
+          "meanAbsoluteRGB": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "candidatePngSha": "7e3fce5d762892f71642cf84c4f32691dee6d9c0832bc4625dc4a45acc6fb0e6",
+          "baselinePngSha": "7e3fce5d762892f71642cf84c4f32691dee6d9c0832bc4625dc4a45acc6fb0e6"
+        }
+      },
+      "selectedVehicle": "a3",
+      "defaultFramebufferSubmitted": true,
+      "nonblockingGPUFence": true,
+      "realInputMovement": {
+        "d": 0.5218181616518952,
+        "x": null,
+        "z": null,
+        "speed": 2.8742564605385152,
+        "view": "roof",
+        "glError": 0,
+        "paused": false,
+        "demo": false,
+        "context": "idle"
+      },
+      "runtimeErrors": [],
+      "resourceFaults": []
+    }
+  },
+  "timings": {
+    "ordering": "A2,B1,B2,A3,A4,B3f; each cold sample launches a separate disposable browser. No intentional worker delay; no full geometry hashes/screenshots in timing. Shared software-rendering host, ordinary system variation.",
+    "coldRuns": {
+      "V96": [
+        {
+          "file": "v96shipping-world-normal-A2-full-0.json",
+          "sha256": "a685ceba9f3bcc3459ca6a0844256f41912269c9737bf1e8120cd4ccf68fe809",
+          "status": "PASS",
+          "pool": 3,
+          "jobs": 953,
+          "delivered": 953,
+          "outOfOrderDeliveries": 319,
+          "aggregateWaitMs": 6921.4,
+          "otherResultAvailableWhileWaitingMs": 3956.6,
+          "otherResultWaitOver1ms": 202,
+          "tileStageMs": 8703,
+          "tileStartToRetainMs": 8699.8,
+          "GPUgateMs": 20010,
+          "firstUsableRAFMs": 33994,
+          "label": "A2",
+          "hardwareConcurrency": 9,
+          "navigatorDeviceMemoryGB": 8,
+          "reorderedNativeBootJobs": null,
+          "syncFallbacks": null,
+          "typedWorkerPayloadBytes": 148081912
+        },
+        {
+          "file": "v96shipping-world-normal-A3-full-0.json",
+          "sha256": "a685ceba9f3bcc3459ca6a0844256f41912269c9737bf1e8120cd4ccf68fe809",
+          "status": "PASS",
+          "pool": 3,
+          "jobs": 953,
+          "delivered": 953,
+          "outOfOrderDeliveries": 324,
+          "aggregateWaitMs": 7042.3,
+          "otherResultAvailableWhileWaitingMs": 4296.3,
+          "otherResultWaitOver1ms": 200,
+          "tileStageMs": 9032,
+          "tileStartToRetainMs": 9026.3,
+          "GPUgateMs": 20979,
+          "firstUsableRAFMs": 36147,
+          "label": "A3",
+          "hardwareConcurrency": 9,
+          "navigatorDeviceMemoryGB": 8,
+          "reorderedNativeBootJobs": null,
+          "syncFallbacks": null,
+          "typedWorkerPayloadBytes": 148081912
+        },
+        {
+          "file": "v96shipping-world-normal-A4-full-0.json",
+          "sha256": "a685ceba9f3bcc3459ca6a0844256f41912269c9737bf1e8120cd4ccf68fe809",
+          "status": "PASS",
+          "pool": 3,
+          "jobs": 953,
+          "delivered": 953,
+          "outOfOrderDeliveries": 336,
+          "aggregateWaitMs": 7342.5,
+          "otherResultAvailableWhileWaitingMs": 4509.9,
+          "otherResultWaitOver1ms": 219,
+          "tileStageMs": 8383,
+          "tileStartToRetainMs": 8373.2,
+          "GPUgateMs": 21314,
+          "firstUsableRAFMs": 35394,
+          "label": "A4",
+          "hardwareConcurrency": 9,
+          "navigatorDeviceMemoryGB": 8,
+          "reorderedNativeBootJobs": null,
+          "syncFallbacks": null,
+          "typedWorkerPayloadBytes": 148081912
+        }
+      ],
+      "V97": [
+        {
+          "file": "candidate-world-normal-B1-full-0.json",
+          "sha256": "579509b4ba501fdbff1dfb90d42ca8ddbb348fe95a09b442cfe638c2901886d8",
+          "status": "PASS",
+          "pool": 3,
+          "jobs": 953,
+          "delivered": 953,
+          "outOfOrderDeliveries": 328,
+          "aggregateWaitMs": 6986.7,
+          "otherResultAvailableWhileWaitingMs": 0,
+          "otherResultWaitOver1ms": 0,
+          "tileStageMs": 8097,
+          "tileStartToRetainMs": 8092.2,
+          "GPUgateMs": 22058,
+          "firstUsableRAFMs": 35860,
+          "label": "B1",
+          "hardwareConcurrency": 9,
+          "navigatorDeviceMemoryGB": 8,
+          "reorderedNativeBootJobs": 550,
+          "syncFallbacks": 0,
+          "typedWorkerPayloadBytes": 148081912
+        },
+        {
+          "file": "candidate-world-normal-B2-full-0.json",
+          "sha256": "579509b4ba501fdbff1dfb90d42ca8ddbb348fe95a09b442cfe638c2901886d8",
+          "status": "PASS",
+          "pool": 3,
+          "jobs": 953,
+          "delivered": 953,
+          "outOfOrderDeliveries": 321,
+          "aggregateWaitMs": 6129.3,
+          "otherResultAvailableWhileWaitingMs": 0,
+          "otherResultWaitOver1ms": 0,
+          "tileStageMs": 7388,
+          "tileStartToRetainMs": 7385.4,
+          "GPUgateMs": 19626,
+          "firstUsableRAFMs": 32504,
+          "label": "B2",
+          "hardwareConcurrency": 9,
+          "navigatorDeviceMemoryGB": 8,
+          "reorderedNativeBootJobs": 541,
+          "syncFallbacks": 0,
+          "typedWorkerPayloadBytes": 148081912
+        },
+        {
+          "file": "candidate-world-normal-B3f-full-0.json",
+          "sha256": "579509b4ba501fdbff1dfb90d42ca8ddbb348fe95a09b442cfe638c2901886d8",
+          "status": "PASS",
+          "pool": 3,
+          "jobs": 953,
+          "delivered": 953,
+          "outOfOrderDeliveries": 326,
+          "aggregateWaitMs": 6435.8,
+          "otherResultAvailableWhileWaitingMs": 0,
+          "otherResultWaitOver1ms": 0,
+          "tileStageMs": 7800,
+          "tileStartToRetainMs": 7794.7,
+          "GPUgateMs": 22259,
+          "firstUsableRAFMs": 35571,
+          "label": "B3f",
+          "hardwareConcurrency": 9,
+          "navigatorDeviceMemoryGB": 8,
+          "reorderedNativeBootJobs": 536,
+          "syncFallbacks": 0,
+          "typedWorkerPayloadBytes": 148081912
+        }
+      ]
+    },
+    "coldComparison": [
+      {
+        "metric": "tileStartToRetainMs",
+        "baseline": [
+          8699.8,
+          9026.3,
+          8373.2
+        ],
+        "candidate": [
+          8092.2,
+          7385.4,
+          7794.7
+        ],
+        "medians": [
+          8699.8,
+          7794.7
+        ],
+        "deltaPercent": -10.4
+      },
+      {
+        "metric": "tileStageMs",
+        "baseline": [
+          8703,
+          9032,
+          8383
+        ],
+        "candidate": [
+          8097,
+          7388,
+          7800
+        ],
+        "medians": [
+          8703,
+          7800
+        ],
+        "deltaPercent": -10.38
+      },
+      {
+        "metric": "GPUgateMs",
+        "baseline": [
+          20010,
+          20979,
+          21314
+        ],
+        "candidate": [
+          22058,
+          19626,
+          22259
+        ],
+        "medians": [
+          20979,
+          22058
+        ],
+        "deltaPercent": 5.14
+      },
+      {
+        "metric": "firstUsableRAFMs",
+        "baseline": [
+          33994,
+          36147,
+          35394
+        ],
+        "candidate": [
+          35860,
+          32504,
+          35571
+        ],
+        "medians": [
+          35394,
+          35571
+        ],
+        "deltaPercent": 0.5
+      },
+      {
+        "metric": "otherResultAvailableWhileWaitingMs",
+        "baseline": [
+          3956.6,
+          4296.3,
+          4509.9
+        ],
+        "candidate": [
+          0,
+          0,
+          0
+        ],
+        "medians": [
+          4296.3,
+          0
+        ],
+        "deltaPercent": -100.0
+      },
+      {
+        "metric": "aggregateWaitMs",
+        "baseline": [
+          6921.4,
+          7042.3,
+          7342.5
+        ],
+        "candidate": [
+          6986.7,
+          6129.3,
+          6435.8
+        ],
+        "medians": [
+          7042.3,
+          6435.8
+        ],
+        "deltaPercent": -8.61
+      }
+    ],
+    "cacheStorage": {
+      "V96": [
+        {
+          "file": "v96shipping-world-normal-Aw-full-0.json",
+          "sha256": "a685ceba9f3bcc3459ca6a0844256f41912269c9737bf1e8120cd4ccf68fe809",
+          "status": "PASS",
+          "pool": 3,
+          "jobs": 953,
+          "delivered": 953,
+          "outOfOrderDeliveries": 324,
+          "aggregateWaitMs": 7990.5,
+          "otherResultAvailableWhileWaitingMs": 4688.4,
+          "otherResultWaitOver1ms": 180,
+          "tileStageMs": 9791,
+          "tileStartToRetainMs": 9781.3,
+          "GPUgateMs": 25369,
+          "firstUsableRAFMs": 40298,
+          "cached": 0,
+          "miss": 0,
+          "swControl": false
+        },
+        {
+          "file": "v96shipping-world-normal-Aw-full-1.json",
+          "sha256": "a685ceba9f3bcc3459ca6a0844256f41912269c9737bf1e8120cd4ccf68fe809",
+          "status": "PASS",
+          "pool": 3,
+          "jobs": 953,
+          "delivered": 953,
+          "outOfOrderDeliveries": 316,
+          "aggregateWaitMs": 7311.7,
+          "otherResultAvailableWhileWaitingMs": 4374.0,
+          "otherResultWaitOver1ms": 220,
+          "tileStageMs": 8493,
+          "tileStartToRetainMs": 8488.8,
+          "GPUgateMs": 22973,
+          "firstUsableRAFMs": 34299,
+          "cached": 78,
+          "miss": 0,
+          "swControl": false
+        }
+      ],
+      "V97": [
+        {
+          "file": "candidate-world-normal-Bw-full-0.json",
+          "sha256": "579509b4ba501fdbff1dfb90d42ca8ddbb348fe95a09b442cfe638c2901886d8",
+          "status": "PASS",
+          "pool": 3,
+          "jobs": 953,
+          "delivered": 953,
+          "outOfOrderDeliveries": 315,
+          "aggregateWaitMs": 6657.8,
+          "otherResultAvailableWhileWaitingMs": 0,
+          "otherResultWaitOver1ms": 0,
+          "tileStageMs": 7870,
+          "tileStartToRetainMs": 7859.9,
+          "GPUgateMs": 18189,
+          "firstUsableRAFMs": 32712,
+          "cached": 0,
+          "miss": 0,
+          "swControl": false
+        },
+        {
+          "file": "candidate-world-normal-Bw-full-1.json",
+          "sha256": "579509b4ba501fdbff1dfb90d42ca8ddbb348fe95a09b442cfe638c2901886d8",
+          "status": "PASS",
+          "pool": 3,
+          "jobs": 953,
+          "delivered": 953,
+          "outOfOrderDeliveries": 318,
+          "aggregateWaitMs": 6911.5,
+          "otherResultAvailableWhileWaitingMs": 0,
+          "otherResultWaitOver1ms": 0,
+          "tileStageMs": 8966,
+          "tileStartToRetainMs": 8964.4,
+          "GPUgateMs": 20617,
+          "firstUsableRAFMs": 32543,
+          "cached": 73,
+          "miss": 5,
+          "swControl": false
+        }
+      ]
+    },
+    "typedWorkerPayloadProfile": {
+      "V96": {
+        "through850m": {
+          "count": 32,
+          "typedBytes": 21989944
+        },
+        "through1700m": {
+          "count": 107,
+          "typedBytes": 17878760
+        },
+        "through2650m": {
+          "count": 195,
+          "typedBytes": 24630060
+        },
+        "through4100m": {
+          "count": 473,
+          "typedBytes": 66904036
+        },
+        "through4470m": {
+          "count": 146,
+          "typedBytes": 16679112
+        }
+      },
+      "V97": {
+        "through850m": {
+          "count": 32,
+          "typedBytes": 21989944
+        },
+        "through1700m": {
+          "count": 107,
+          "typedBytes": 17878760
+        },
+        "through2650m": {
+          "count": 195,
+          "typedBytes": 24630060
+        },
+        "through4100m": {
+          "count": 473,
+          "typedBytes": 66904036
+        },
+        "through4470m": {
+          "count": 146,
+          "typedBytes": 16679112
+        }
+      }
+    },
+    "payloadNote": "Noncumulative radial bins by tile centre at the tested Pinehaven spawn. Typed arrays in native Worker result packets; not network transfer or peak RAM. Completion order does not reduce required work.",
+    "reading": "The other-result-while-waiting counter measures overlap opportunity, NOT extra avoidable time. Worker work overlaps, and CPU/GPU resources are shared. Cache Storage visits do not measure native HTTP cache, repeat-launch network time or CDN. n=3 per arm; no p95/sustained FPS claim."
+  },
+  "faultsAndLifecycle": {
+    "world.heldFenceCancelRetry": {
+      "reference": "candidate-world-fencecancel-B-stopped-0.json",
+      "status": "PASS",
+      "selectedVehicle": "works",
+      "selectedView": "chase",
+      "selectedCourse": "open-world",
+      "finalState": {
+        "d": 0,
+        "x": -11243.900570832004,
+        "z": -2602.766445917074,
+        "speed": 6.7610143874712705,
+        "view": "chase",
+        "glError": 0,
+        "paused": false,
+        "demo": false,
+        "context": "idle"
+      },
+      "windowErrors": [],
+      "resourceFaults": [],
+      "nonblockingPresented": true,
+      "cancelledAtPercent": "99%",
+      "retryKeptSelected": {
+        "url": "/?qa=1&graphics=low&view=chase&mode=world&x=-11246&z=-2602&car=works",
+        "stage": "open-world",
+        "world": true,
+        "view": "chase",
+        "paused": false,
+        "demo": false,
+        "menuVisible": false,
+        "selectedCar": "works"
+      },
+      "cancelledBeforeGame": true,
+      "URLWhileCancelled": "/?qa=1&graphics=low&start=1&view=chase&mode=world&x=-11246&z=-2602&car=works",
+      "canRetry": true,
+      "canThrottleOnRetry": true,
+      "cancellationTests": {
+        "testedRealThrottle": true,
+        "additionalWebGLDraws": 0,
+        "liveOrReady": false,
+        "maxObservedWebAudioPeak": 0,
+        "settledPeak": 0,
+        "settledHTMLPlaying": false,
+        "retrySound": {
+          "maxActiveSignal": 0.40716326236724854,
+          "contexts": [
+            "running"
+          ],
+          "menuPlaying": false
+        },
+        "reducedMotion": {
+          "display": "flex",
+          "animation": "none",
+          "percent": "99",
+          "busy": "true",
+          "button": true,
+          "note": "Graphics processor: finishing the first frame. You can cancel without losing your saved times."
+        },
+        "focusOnRetry": true
+      }
+    },
+    "world.earlyCancelRetry": {
+      "reference": "candidate-world-cancelnear-B-near-cancel-full-0.json",
+      "status": "PASS",
+      "selectedVehicle": "works",
+      "selectedView": "chase",
+      "selectedCourse": "open-world",
+      "finalState": {
+        "d": 0,
+        "x": -11244.14469052999,
+        "z": -2602.6773242888476,
+        "speed": 4.034593607737803,
+        "view": "chase",
+        "glError": 0,
+        "paused": false,
+        "demo": false,
+        "context": "idle"
+      },
+      "windowErrors": [],
+      "resourceFaults": [],
+      "nonblockingPresented": true,
+      "cancelledAtPercent": "33%",
+      "retryKeptSelected": {
+        "url": "/?qa=1&graphics=high&view=chase&mode=world&x=-11246&z=-2602&car=works",
+        "stage": "open-world",
+        "world": true,
+        "view": "chase",
+        "paused": false,
+        "demo": false,
+        "menuVisible": false,
+        "selectedCar": "works"
+      },
+      "cancelledBeforeGame": true,
+      "URLWhileCancelled": "/?qa=1&graphics=high&start=1&view=chase&mode=world&x=-11246&z=-2602&car=works",
+      "canRetry": true,
+      "canThrottleOnRetry": true
+    },
+    "world.contextLossRestore": {
+      "reference": "candidate-world-recovery-B-recover-0.json",
+      "status": "PASS",
+      "selectedVehicle": "works",
+      "selectedView": "roof",
+      "selectedCourse": "open-world",
+      "finalState": {
+        "d": 0,
+        "x": -11245.12772618857,
+        "z": -2602.3184440378077,
+        "speed": 4.348322158658201,
+        "view": "roof",
+        "glError": 0,
+        "paused": false,
+        "demo": false,
+        "context": "idle"
+      },
+      "windowErrors": [],
+      "resourceFaults": [],
+      "nonblockingPresented": true,
+      "recovery": {
+        "sameRun": true,
+        "sameCourse": true,
+        "newRenderer": true,
+        "phase": "ready",
+        "before": {
+          "view": "roof",
+          "d": 0,
+          "seq": 0
+        },
+        "losses": 1,
+        "practice": false,
+        "view": "roof",
+        "glError": 0
+      }
+    },
+    "wrc.heldFenceCancelRetry": {
+      "reference": "candidate-wrc-fencecancel-B-fafe-cancel-0.json",
+      "status": "PASS",
+      "selectedVehicle": "a3",
+      "selectedView": "chase",
+      "selectedCourse": "fafe",
+      "finalState": {
+        "d": 3.5837775157891607,
+        "x": null,
+        "z": null,
+        "speed": 5.083522495045089,
+        "view": "chase",
+        "glError": 0,
+        "paused": false,
+        "demo": false,
+        "context": "idle"
+      },
+      "windowErrors": [],
+      "resourceFaults": [],
+      "nonblockingPresented": true,
+      "cancelledAtPercent": "99%",
+      "retryKeptSelected": {
+        "url": "/?qa=1&graphics=low&view=chase&stage=fafe&car=a3",
+        "stage": "fafe",
+        "world": false,
+        "view": "chase",
+        "paused": false,
+        "demo": false,
+        "menuVisible": false,
+        "selectedCar": "a3"
+      },
+      "cancelledBeforeGame": true,
+      "URLWhileCancelled": "/?qa=1&graphics=low&start=1&view=chase&stage=fafe&car=a3",
+      "canRetry": true,
+      "canThrottleOnRetry": true,
+      "cancellationTests": {
+        "testedRealThrottle": true,
+        "additionalWebGLDraws": 0,
+        "liveOrReady": false,
+        "maxObservedWebAudioPeak": 0,
+        "settledPeak": 0,
+        "settledHTMLPlaying": false,
+        "retrySound": {
+          "maxActiveSignal": 0.48955410718917847,
+          "contexts": [
+            "running"
+          ],
+          "menuPlaying": false
+        },
+        "reducedMotion": {
+          "display": "flex",
+          "animation": "none",
+          "percent": "99",
+          "busy": "true",
+          "button": true,
+          "note": "Graphics processor: finishing the first frame. You can cancel without losing your saved times."
+        },
+        "focusOnRetry": true
+      }
+    },
+    "wrc.contextLossRestore": {
+      "reference": "candidate-wrc-recovery-B-fafe-recover-0.json",
+      "status": "PASS",
+      "selectedVehicle": "a3",
+      "selectedView": "driver",
+      "selectedCourse": "fafe",
+      "finalState": {
+        "d": 0.5218181616518952,
+        "x": null,
+        "z": null,
+        "speed": 2.8742564605385152,
+        "view": "driver",
+        "glError": 0,
+        "paused": false,
+        "demo": false,
+        "context": "idle"
+      },
+      "windowErrors": [],
+      "resourceFaults": [],
+      "nonblockingPresented": true,
+      "recovery": {
+        "sameRun": true,
+        "sameCourse": true,
+        "newRenderer": true,
+        "phase": "ready",
+        "before": {
+          "view": "driver",
+          "d": 0,
+          "seq": 0
+        },
+        "losses": 1,
+        "practice": true,
+        "view": "driver",
+        "glError": 0
+      }
+    },
+    "world.partialWorkerFailure": {
+      "reference": "candidate-world-normal-B-failedworker-full-0.json",
+      "status": "PASS",
+      "selectedVehicle": "works",
+      "selectedView": "chase",
+      "selectedCourse": "open-world",
+      "finalState": {
+        "d": 0,
+        "x": -11245.12883755719,
+        "z": -2602.3180383065937,
+        "speed": 4.1603185601435735,
+        "view": "roof",
+        "glError": 0,
+        "paused": false,
+        "demo": false,
+        "context": "idle"
+      },
+      "windowErrors": [],
+      "resourceFaults": [],
+      "nonblockingPresented": true,
+      "fallback": {
+        "schedule": {
+          "policy": "ready-first",
+          "requested": 953,
+          "resident": 953,
+          "fromWorkers": 27,
+          "sync": 926,
+          "reordered": 15,
+          "workers": 3,
+          "workerWaitMs": 2954.199999999255,
+          "mainTileMs": 12732.999999995343,
+          "tileWallMs": 15969.799999999814,
+          "radialMain": 916,
+          "initialFrustum": 181,
+          "drawRadius": 4100,
+          "residentRadius": 4470,
+          "guardBeyondBucket": 105
+        },
+        "workerCreationDeniedCount": 0,
+        "intentionalCorruption": [
+          -43,
+          -8,
+          30
+        ],
+        "observedWorkerErrors": []
+      }
+    },
+    "world.workersUnavailable": {
+      "reference": "candidate-world-normal-B-noworker-0.json",
+      "status": "PASS",
+      "selectedVehicle": "works",
+      "selectedView": "chase",
+      "selectedCourse": "open-world",
+      "finalState": {
+        "d": 0,
+        "x": -11245.195133903499,
+        "z": -2602.2938352685837,
+        "speed": 4.175554376698837,
+        "view": "chase",
+        "glError": 0,
+        "paused": false,
+        "demo": false,
+        "context": "idle"
+      },
+      "windowErrors": [],
+      "resourceFaults": [],
+      "nonblockingPresented": true,
+      "fallback": {
+        "schedule": {
+          "policy": "ordered-or-sync",
+          "requested": 292,
+          "resident": 292,
+          "fromWorkers": 0,
+          "sync": 292,
+          "reordered": 0,
+          "workers": 0,
+          "workerWaitMs": 0,
+          "mainTileMs": 6780.299999997951,
+          "tileWallMs": 6921.5,
+          "radialMain": 266,
+          "initialFrustum": 60,
+          "drawRadius": 2100,
+          "residentRadius": 2470,
+          "guardBeyondBucket": 105
+        },
+        "workerCreationDeniedCount": 1,
+        "intentionalCorruption": null,
+        "observedWorkerErrors": []
+      }
+    }
+  },
+  "streamingMotion": {
+    "nativeMovingCoverage": {
+      "V96": {
+        "reference": "v96shipping-world-normal-A-drive-0.json",
+        "edge": 369,
+        "metresOutAndBack": 600,
+        "viewCaseCount": 160,
+        "cellChecks": 42529,
+        "rendererSubmitted": true,
+        "renderedViews": 9,
+        "missingUnderCar": 0,
+        "nearMissing": 0,
+        "non8mNear": 115,
+        "framesWithAnyMissingRadialCell": 90
+      },
+      "V97": {
+        "reference": "candidate-world-normal-B-drive-0.json",
+        "edge": 369,
+        "metresOutAndBack": 600,
+        "viewCaseCount": 160,
+        "cellChecks": 42529,
+        "rendererSubmitted": true,
+        "renderedViews": 9,
+        "missingUnderCar": 0,
+        "nearMissing": 0,
+        "non8mNear": 118,
+        "framesWithAnyMissingRadialCell": 90
+      }
+    },
+    "roadTractionColliderAndFramePositionsSame": true,
+    "sampledContacts": 190,
+    "note": "Scripted fixed road positions/time to exercise production streaming and render, not physics/handling or FPS. Ordinary playing URLs independently verified real throttle; geometric parity at all camera locations considered separately."
+  },
+  "extraHiddenAndMidWorkerCancellation": {
+    "genuineMidWorkerCancel": {
+      "reference": "candidate-world-cancelnear-B-stress-cancel-full-0.json",
+      "status": "PASS",
+      "selectedVehicle": "works",
+      "fault": {
+        "atURL": "/?qa=1&graphics=high&start=1&view=chase&mode=world&x=-11246&z=-2602&car=works",
+        "ariaBusy": "false",
+        "game": false,
+        "midQueue": {
+          "before": {
+            "posted": 75,
+            "delivered": 72,
+            "workers": 3,
+            "forcedDelays": 3
+          },
+          "stopped": {
+            "posted": 81,
+            "delivered": 78,
+            "retired": 3,
+            "draws": 0,
+            "lateAfterClose": 0,
+            "game": false,
+            "ready": 0
+          },
+          "settled": {
+            "posted": 81,
+            "delivered": 78,
+            "retired": 3,
+            "draws": 0,
+            "lateAfterClose": 1,
+            "game": false,
+            "ready": 0
+          }
+        },
+        "retried": {
+          "url": "/?qa=1&graphics=high&view=chase&mode=world&x=-11246&z=-2602&car=works",
+          "stage": "open-world",
+          "world": true,
+          "view": "chase",
+          "paused": false,
+          "demo": false,
+          "menuVisible": false,
+          "selectedCar": "works"
+        }
+      },
+      "includesRealGPUFence": true,
+      "error": null
+    },
+    "hiddenUntilRevealed": {
+      "reference": "candidate-world-hidden-B-hidden-0.json",
+      "status": "PASS",
+      "selectedVehicle": "works",
+      "fault": {
+        "hidden": true,
+        "overlay": true,
+        "game": false,
+        "pct": "99%",
+        "ready": 0
+      },
+      "includesRealGPUFence": true,
+      "error": null
+    }
+  },
+  "movingNativeImageEvidence": {
+    "framesPerVersion": 6,
+    "nonblankFrames": 6,
+    "byteIdenticalFrames": 6,
+    "maxFrameMeanChannelDifference": 0.0,
+    "maxFractionPixelsLumaDeltaGT25": 0.0,
+    "missedCandidateFarCellsInConservativeFrustum": 13,
+    "sameMissingCoordsAtAllPoses": true
+  }
+}

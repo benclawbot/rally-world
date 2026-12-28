@@ -1,0 +1,179 @@
+{
+  "cellSet": {
+    "equal": true,
+    "baselineSha256": "3819cf28d9863852a6da0ea3658fd9ae23056b0cbc3630f541e1972e848f88f5",
+    "candidateSha256": "3819cf28d9863852a6da0ea3658fd9ae23056b0cbc3630f541e1972e848f88f5",
+    "count": 953
+  },
+  "cellsInDrawOrder": {
+    "equal": true,
+    "baselineSha256": "6d9d06ad323cd834ff955d94aeda71257d51b7bab3fa5c1201fe6812dc2e840a",
+    "candidateSha256": "6d9d06ad323cd834ff955d94aeda71257d51b7bab3fa5c1201fe6812dc2e840a",
+    "count": 953
+  },
+  "contactSamples": {
+    "equal": true,
+    "baselineSha256": "9ca61d00a29e7e6ff90373b2855666c9ffdf34033ee7b202b18d15cf7455193f",
+    "candidateSha256": "9ca61d00a29e7e6ff90373b2855666c9ffdf34033ee7b202b18d15cf7455193f",
+    "count": 49
+  },
+  "terrainSamples": {
+    "equal": true,
+    "baselineSha256": "99065640d780378bc8d0f3249d9a5d1e7e581aa5eca7e5ebda6c7efd8ffa54cb",
+    "candidateSha256": "99065640d780378bc8d0f3249d9a5d1e7e581aa5eca7e5ebda6c7efd8ffa54cb",
+    "count": 49
+  },
+  "start": {
+    "equal": true,
+    "baselineSha256": "a1efc92b9852bbab5538a894ae0b322fc1ab9005959fc3112a77dec95269afe2",
+    "candidateSha256": "a1efc92b9852bbab5538a894ae0b322fc1ab9005959fc3112a77dec95269afe2",
+    "count": 3
+  },
+  "gpuUploadMultiset": {
+    "equal": true,
+    "baselineSha256": "2c3d3f2ed8b1876b62a785ac89b4559a5a18bd4a7b2910252325d9a5237927c7",
+    "candidateSha256": "2c3d3f2ed8b1876b62a785ac89b4559a5a18bd4a7b2910252325d9a5237927c7",
+    "count": 2598
+  },
+  "selectedWorkerMeshSamples": {
+    "equal": false,
+    "baselineSha256": "ce0775a23bb23c80dd342563f43f5f6c8ef547a84892a401d4346b20ea9c6f97",
+    "candidateSha256": "4c328decd60fbec9c6a08120f0ad2eb5db34ab413dbac538ef1189de09f3df8a",
+    "count": 26
+  },
+  "cameraPoses": {
+    "equal": true,
+    "baselineSha256": "f551da8baea50cdf5a5e4c56cdd6b4c3f85e8ead55862c2837bf209c4fd4624c",
+    "candidateSha256": "f551da8baea50cdf5a5e4c56cdd6b4c3f85e8ead55862c2837bf209c4fd4624c",
+    "count": 8
+  },
+  "collisionCount": 675,
+  "totalGPUUploadByteCount": 75733708,
+  "terrainCoverage": {
+    "V96": {
+      "frames": 12,
+      "requiredCells": 10953,
+      "missing": 0,
+      "nearMissing": 0,
+      "nearWrongLOD": 0,
+      "underCarMissing": 0
+    },
+    "candidate": {
+      "frames": 12,
+      "requiredCells": 10953,
+      "missing": 0,
+      "nearMissing": 0,
+      "nearWrongLOD": 0,
+      "underCarMissing": 0
+    }
+  },
+  "pixels": {
+    "boot": {
+      "fileA": "v96shipping-world-A-look-boot.png",
+      "fileB": "candidate-world-B-failedworker-boot.png",
+      "size": [
+        960,
+        680
+      ],
+      "exactRGB": false,
+      "changedLumaGT2": 0.0,
+      "changedLumaGT25": 0.0,
+      "meanAbsoluteRGB": [
+        7.659313725490196e-06,
+        1.5318627450980392e-06,
+        6.127450980392157e-06
+      ],
+      "rmsRGB": [
+        0.0027675465173127977,
+        0.0012376844287208429,
+        0.0024753688574416857
+      ]
+    },
+    "chase": {
+      "fileA": "v96shipping-world-A-look-chase.png",
+      "fileB": "candidate-world-B-failedworker-chase.png",
+      "size": [
+        960,
+        680
+      ],
+      "exactRGB": false,
+      "changedLumaGT2": 0.0,
+      "changedLumaGT25": 0.0,
+      "meanAbsoluteRGB": [
+        6.127450980392157e-06,
+        3.0637254901960783e-06,
+        4.595588235294117e-06
+      ],
+      "rmsRGB": [
+        0.0024753688574416857,
+        0.0017503501050350123,
+        0.0021437323142813602
+      ]
+    },
+    "driver": {
+      "fileA": "v96shipping-world-A-look-driver.png",
+      "fileB": "candidate-world-B-failedworker-driver.png",
+      "size": [
+        960,
+        680
+      ],
+      "exactRGB": true,
+      "changedLumaGT2": 0.0,
+      "changedLumaGT25": 0.0,
+      "meanAbsoluteRGB": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rmsRGB": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "behind": {
+      "fileA": "v96shipping-world-A-look-behind.png",
+      "fileB": "candidate-world-B-failedworker-behind.png",
+      "size": [
+        960,
+        680
+      ],
+      "exactRGB": true,
+      "changedLumaGT2": 0.0,
+      "changedLumaGT25": 0.0,
+      "meanAbsoluteRGB": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rmsRGB": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "roof": {
+      "fileA": "v96shipping-world-A-look-roof.png",
+      "fileB": "candidate-world-B-failedworker-roof.png",
+      "size": [
+        960,
+        680
+      ],
+      "exactRGB": false,
+      "changedLumaGT2": 0.0,
+      "changedLumaGT25": 0.0,
+      "meanAbsoluteRGB": [
+        1.2254901960784313e-05,
+        3.0637254901960783e-06,
+        7.659313725490196e-06
+      ],
+      "rmsRGB": [
+        0.0035007002100700246,
+        0.0017503501050350123,
+        0.0027675465173127977
+      ]
+    }
+  },
+  "baselineRuntime": "a685ceba9f3bcc3459ca6a0844256f41912269c9737bf1e8120cd4ccf68fe809",
+  "candidateRuntime": "579509b4ba501fdbff1dfb90d42ca8ddbb348fe95a09b442cfe638c2901886d8"
+}

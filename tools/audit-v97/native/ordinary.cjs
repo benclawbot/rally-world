@@ -1,0 +1,18 @@
+'use strict';
+// An ordinary player launch of the exact archived distribution. No request interception changes the game: the existing offline fixture serves exact bytes and correct asset types.
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),{chromium}=require('./.ci-browser/node_modules/playwright');
+(async()=>{const dist=path.resolve(process.argv[2]),mode=process.argv[3]||'world',out=path.resolve(process.argv[4]),origin='http://127.0.0.1:21196',errs=[],bad=[],types={'.html':'text/html','.js':'application/javascript','.css':'text/css','.json':'application/json','.webmanifest':'application/manifest+json','.webp':'image/webp','.jpg':'image/jpeg','.png':'image/png','.mp3':'audio/mpeg','.svg':'image/svg+xml','.wasm':'application/wasm','.ogg':'audio/ogg'};
+const pack=(await import('./.ci-browser/node_modules/@sparticuz/chromium/build/index.js')).default;
+const browser=await chromium.launch({executablePath:await pack.executablePath(),args:['--enable-gpu','--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader','--mute-audio','--disable-dev-shm-usage']});try{
+ const c=await browser.newContext({viewport:{width:960,height:680},serviceWorkers:'block'});await c.route(origin+'/**',async route=>{
+ const u=new URL(route.request().url()),rel=decodeURIComponent(u.pathname).slice(1)||'index.html',f=path.resolve(dist,rel);if(!f.startsWith(dist+path.sep))return route.abort();
+ try{const b=await fs.promises.readFile(f);await route.fulfill({status:200,body:b,contentType:types[path.extname(f)]||'application/octet-stream'});}catch(e){if(!fs.existsSync(f)){bad.push(rel);await route.fulfill({status:404,body:''}).catch(()=>{});}}});
+ const p=await c.newPage();p.on('pageerror',e=>errs.push(e.message));const entry=fs.readFileSync(path.join(dist,'index.html'),'utf8').match(/<script src="(rally-[a-f0-9]{16}\.js)"/)[1],sha=crypto.createHash('sha256').update(fs.readFileSync(path.join(dist,entry))).digest('hex');
+ await p.goto(origin+'/?start=1&view=chase&'+(mode==='world'?'mode=world&x=-11246&z=-2602&car=works':'stage=fafe&car=a3'),{waitUntil:'domcontentloaded'});
+ await p.waitForFunction(()=>document.querySelector('#boot')?.hidden&&document.querySelector('#road')?.width>0,{},{timeout:220000});
+ const snap=()=>p.evaluate(()=>({debug:typeof window.stageTest!=='undefined',marks:performance.getEntriesByType('mark').filter(e=>e.name.startsWith('rally-v9')).length,source:[...document.scripts].map(x=>x.getAttribute('src')).find(x=>x?.startsWith('rally-')),brand:document.querySelector('.brand')?.innerText,view:new URL(location.href).searchParams.get('view'),direct:new URL(location.href).searchParams.has('start'),speed:Number(document.getElementById('speed').textContent),clock:document.getElementById('clock').textContent,distance:document.getElementById('distance').textContent}));
+ const initial=await snap();await p.keyboard.down('w');try{await p.waitForFunction(()=>+document.getElementById('speed').textContent>=6,{},{timeout:30000});}finally{await p.keyboard.up('w');}const drive=await snap();
+ let views=[];for(let i=0;i<4;i++){await p.keyboard.press('c');views.push((await snap()).view);}
+ const pass=initial.source===entry&&!initial.debug&&!drive.debug&&!drive.direct&&!drive.marks&&drive.speed>0&&new Set(views).size===4&&!errs.length&&!bad.length;
+ fs.writeFileSync(out,JSON.stringify({sha,entry,browser:browser.version(),mode,ordinaryPlayerURL:true,qaHooks:false,initial,drive,views,pass,errors:errs,bad},null,2));if(!pass)throw Error('ordinary player acceptance failed');console.log(mode,'ordinary PASS',sha,drive.speed,views);
+ }finally{await browser.close();}})().catch(e=>{console.error(e);process.exit(1)});

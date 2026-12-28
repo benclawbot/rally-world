@@ -1,0 +1,179 @@
+{
+  "cellSet": {
+    "equal": true,
+    "baselineSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "candidateSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "count": null
+  },
+  "cellsInDrawOrder": {
+    "equal": true,
+    "baselineSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "candidateSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "count": null
+  },
+  "contactSamples": {
+    "equal": true,
+    "baselineSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "candidateSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "count": null
+  },
+  "terrainSamples": {
+    "equal": true,
+    "baselineSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "candidateSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "count": null
+  },
+  "start": {
+    "equal": true,
+    "baselineSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "candidateSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "count": null
+  },
+  "gpuUploadMultiset": {
+    "equal": true,
+    "baselineSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "candidateSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "count": 0
+  },
+  "selectedWorkerMeshSamples": {
+    "equal": true,
+    "baselineSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "candidateSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "count": 0
+  },
+  "cameraPoses": {
+    "equal": true,
+    "baselineSha256": "666281ccd1357d070c944142a5a963948eef4eabc40169de79fd44b8b5e7fd45",
+    "candidateSha256": "666281ccd1357d070c944142a5a963948eef4eabc40169de79fd44b8b5e7fd45",
+    "count": 4
+  },
+  "collisionCount": 0,
+  "totalGPUUploadByteCount": 0,
+  "terrainCoverage": {
+    "V96": {
+      "frames": 0,
+      "requiredCells": 0,
+      "missing": 0,
+      "nearMissing": 0,
+      "nearWrongLOD": 0,
+      "underCarMissing": 0
+    },
+    "candidate": {
+      "frames": 0,
+      "requiredCells": 0,
+      "missing": 0,
+      "nearMissing": 0,
+      "nearWrongLOD": 0,
+      "underCarMissing": 0
+    }
+  },
+  "pixels": {
+    "boot": {
+      "fileA": "v96shipping-wrc-A-fafe-boot.png",
+      "fileB": "candidate-wrc-B-fafe-boot.png",
+      "size": [
+        960,
+        680
+      ],
+      "exactRGB": true,
+      "changedLumaGT2": 0.0,
+      "changedLumaGT25": 0.0,
+      "meanAbsoluteRGB": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rmsRGB": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "chase": {
+      "fileA": "v96shipping-wrc-A-fafe-chase.png",
+      "fileB": "candidate-wrc-B-fafe-chase.png",
+      "size": [
+        960,
+        680
+      ],
+      "exactRGB": true,
+      "changedLumaGT2": 0.0,
+      "changedLumaGT25": 0.0,
+      "meanAbsoluteRGB": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rmsRGB": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "driver": {
+      "fileA": "v96shipping-wrc-A-fafe-driver.png",
+      "fileB": "candidate-wrc-B-fafe-driver.png",
+      "size": [
+        960,
+        680
+      ],
+      "exactRGB": true,
+      "changedLumaGT2": 0.0,
+      "changedLumaGT25": 0.0,
+      "meanAbsoluteRGB": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rmsRGB": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "behind": {
+      "fileA": "v96shipping-wrc-A-fafe-behind.png",
+      "fileB": "candidate-wrc-B-fafe-behind.png",
+      "size": [
+        960,
+        680
+      ],
+      "exactRGB": true,
+      "changedLumaGT2": 0.0,
+      "changedLumaGT25": 0.0,
+      "meanAbsoluteRGB": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rmsRGB": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "roof": {
+      "fileA": "v96shipping-wrc-A-fafe-roof.png",
+      "fileB": "candidate-wrc-B-fafe-roof.png",
+      "size": [
+        960,
+        680
+      ],
+      "exactRGB": true,
+      "changedLumaGT2": 0.0,
+      "changedLumaGT25": 0.0,
+      "meanAbsoluteRGB": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rmsRGB": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "baselineRuntime": "a685ceba9f3bcc3459ca6a0844256f41912269c9737bf1e8120cd4ccf68fe809",
+  "candidateRuntime": "579509b4ba501fdbff1dfb90d42ca8ddbb348fe95a09b442cfe638c2901886d8"
+}

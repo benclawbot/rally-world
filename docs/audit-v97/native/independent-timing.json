@@ -1,0 +1,381 @@
+{
+  "ordering": "A2,B1,B2,A3,A4,B3f; each cold sample launches a separate disposable browser. No intentional worker delay; no full geometry hashes/screenshots in timing. Shared software-rendering host, ordinary system variation.",
+  "coldRuns": {
+    "V96": [
+      {
+        "file": "v96shipping-world-normal-A2-full-0.json",
+        "sha256": "a685ceba9f3bcc3459ca6a0844256f41912269c9737bf1e8120cd4ccf68fe809",
+        "status": "PASS",
+        "pool": 3,
+        "jobs": 953,
+        "delivered": 953,
+        "outOfOrderDeliveries": 319,
+        "aggregateWaitMs": 6921.4,
+        "otherResultAvailableWhileWaitingMs": 3956.6,
+        "otherResultWaitOver1ms": 202,
+        "tileStageMs": 8703,
+        "tileStartToRetainMs": 8699.8,
+        "GPUgateMs": 20010,
+        "firstUsableRAFMs": 33994,
+        "label": "A2",
+        "hardwareConcurrency": 9,
+        "navigatorDeviceMemoryGB": 8,
+        "reorderedNativeBootJobs": null,
+        "syncFallbacks": null,
+        "typedWorkerPayloadBytes": 148081912
+      },
+      {
+        "file": "v96shipping-world-normal-A3-full-0.json",
+        "sha256": "a685ceba9f3bcc3459ca6a0844256f41912269c9737bf1e8120cd4ccf68fe809",
+        "status": "PASS",
+        "pool": 3,
+        "jobs": 953,
+        "delivered": 953,
+        "outOfOrderDeliveries": 324,
+        "aggregateWaitMs": 7042.3,
+        "otherResultAvailableWhileWaitingMs": 4296.3,
+        "otherResultWaitOver1ms": 200,
+        "tileStageMs": 9032,
+        "tileStartToRetainMs": 9026.3,
+        "GPUgateMs": 20979,
+        "firstUsableRAFMs": 36147,
+        "label": "A3",
+        "hardwareConcurrency": 9,
+        "navigatorDeviceMemoryGB": 8,
+        "reorderedNativeBootJobs": null,
+        "syncFallbacks": null,
+        "typedWorkerPayloadBytes": 148081912
+      },
+      {
+        "file": "v96shipping-world-normal-A4-full-0.json",
+        "sha256": "a685ceba9f3bcc3459ca6a0844256f41912269c9737bf1e8120cd4ccf68fe809",
+        "status": "PASS",
+        "pool": 3,
+        "jobs": 953,
+        "delivered": 953,
+        "outOfOrderDeliveries": 336,
+        "aggregateWaitMs": 7342.5,
+        "otherResultAvailableWhileWaitingMs": 4509.9,
+        "otherResultWaitOver1ms": 219,
+        "tileStageMs": 8383,
+        "tileStartToRetainMs": 8373.2,
+        "GPUgateMs": 21314,
+        "firstUsableRAFMs": 35394,
+        "label": "A4",
+        "hardwareConcurrency": 9,
+        "navigatorDeviceMemoryGB": 8,
+        "reorderedNativeBootJobs": null,
+        "syncFallbacks": null,
+        "typedWorkerPayloadBytes": 148081912
+      }
+    ],
+    "V97": [
+      {
+        "file": "candidate-world-normal-B1-full-0.json",
+        "sha256": "579509b4ba501fdbff1dfb90d42ca8ddbb348fe95a09b442cfe638c2901886d8",
+        "status": "PASS",
+        "pool": 3,
+        "jobs": 953,
+        "delivered": 953,
+        "outOfOrderDeliveries": 328,
+        "aggregateWaitMs": 6986.7,
+        "otherResultAvailableWhileWaitingMs": 0,
+        "otherResultWaitOver1ms": 0,
+        "tileStageMs": 8097,
+        "tileStartToRetainMs": 8092.2,
+        "GPUgateMs": 22058,
+        "firstUsableRAFMs": 35860,
+        "label": "B1",
+        "hardwareConcurrency": 9,
+        "navigatorDeviceMemoryGB": 8,
+        "reorderedNativeBootJobs": 550,
+        "syncFallbacks": 0,
+        "typedWorkerPayloadBytes": 148081912
+      },
+      {
+        "file": "candidate-world-normal-B2-full-0.json",
+        "sha256": "579509b4ba501fdbff1dfb90d42ca8ddbb348fe95a09b442cfe638c2901886d8",
+        "status": "PASS",
+        "pool": 3,
+        "jobs": 953,
+        "delivered": 953,
+        "outOfOrderDeliveries": 321,
+        "aggregateWaitMs": 6129.3,
+        "otherResultAvailableWhileWaitingMs": 0,
+        "otherResultWaitOver1ms": 0,
+        "tileStageMs": 7388,
+        "tileStartToRetainMs": 7385.4,
+        "GPUgateMs": 19626,
+        "firstUsableRAFMs": 32504,
+        "label": "B2",
+        "hardwareConcurrency": 9,
+        "navigatorDeviceMemoryGB": 8,
+        "reorderedNativeBootJobs": 541,
+        "syncFallbacks": 0,
+        "typedWorkerPayloadBytes": 148081912
+      },
+      {
+        "file": "candidate-world-normal-B3f-full-0.json",
+        "sha256": "579509b4ba501fdbff1dfb90d42ca8ddbb348fe95a09b442cfe638c2901886d8",
+        "status": "PASS",
+        "pool": 3,
+        "jobs": 953,
+        "delivered": 953,
+        "outOfOrderDeliveries": 326,
+        "aggregateWaitMs": 6435.8,
+        "otherResultAvailableWhileWaitingMs": 0,
+        "otherResultWaitOver1ms": 0,
+        "tileStageMs": 7800,
+        "tileStartToRetainMs": 7794.7,
+        "GPUgateMs": 22259,
+        "firstUsableRAFMs": 35571,
+        "label": "B3f",
+        "hardwareConcurrency": 9,
+        "navigatorDeviceMemoryGB": 8,
+        "reorderedNativeBootJobs": 536,
+        "syncFallbacks": 0,
+        "typedWorkerPayloadBytes": 148081912
+      }
+    ]
+  },
+  "coldComparison": [
+    {
+      "metric": "tileStartToRetainMs",
+      "baseline": [
+        8699.8,
+        9026.3,
+        8373.2
+      ],
+      "candidate": [
+        8092.2,
+        7385.4,
+        7794.7
+      ],
+      "medians": [
+        8699.8,
+        7794.7
+      ],
+      "deltaPercent": -10.4
+    },
+    {
+      "metric": "tileStageMs",
+      "baseline": [
+        8703,
+        9032,
+        8383
+      ],
+      "candidate": [
+        8097,
+        7388,
+        7800
+      ],
+      "medians": [
+        8703,
+        7800
+      ],
+      "deltaPercent": -10.38
+    },
+    {
+      "metric": "GPUgateMs",
+      "baseline": [
+        20010,
+        20979,
+        21314
+      ],
+      "candidate": [
+        22058,
+        19626,
+        22259
+      ],
+      "medians": [
+        20979,
+        22058
+      ],
+      "deltaPercent": 5.14
+    },
+    {
+      "metric": "firstUsableRAFMs",
+      "baseline": [
+        33994,
+        36147,
+        35394
+      ],
+      "candidate": [
+        35860,
+        32504,
+        35571
+      ],
+      "medians": [
+        35394,
+        35571
+      ],
+      "deltaPercent": 0.5
+    },
+    {
+      "metric": "otherResultAvailableWhileWaitingMs",
+      "baseline": [
+        3956.6,
+        4296.3,
+        4509.9
+      ],
+      "candidate": [
+        0,
+        0,
+        0
+      ],
+      "medians": [
+        4296.3,
+        0
+      ],
+      "deltaPercent": -100.0
+    },
+    {
+      "metric": "aggregateWaitMs",
+      "baseline": [
+        6921.4,
+        7042.3,
+        7342.5
+      ],
+      "candidate": [
+        6986.7,
+        6129.3,
+        6435.8
+      ],
+      "medians": [
+        7042.3,
+        6435.8
+      ],
+      "deltaPercent": -8.61
+    }
+  ],
+  "cacheStorage": {
+    "V96": [
+      {
+        "file": "v96shipping-world-normal-Aw-full-0.json",
+        "sha256": "a685ceba9f3bcc3459ca6a0844256f41912269c9737bf1e8120cd4ccf68fe809",
+        "status": "PASS",
+        "pool": 3,
+        "jobs": 953,
+        "delivered": 953,
+        "outOfOrderDeliveries": 324,
+        "aggregateWaitMs": 7990.5,
+        "otherResultAvailableWhileWaitingMs": 4688.4,
+        "otherResultWaitOver1ms": 180,
+        "tileStageMs": 9791,
+        "tileStartToRetainMs": 9781.3,
+        "GPUgateMs": 25369,
+        "firstUsableRAFMs": 40298,
+        "cached": 0,
+        "miss": 0,
+        "swControl": false
+      },
+      {
+        "file": "v96shipping-world-normal-Aw-full-1.json",
+        "sha256": "a685ceba9f3bcc3459ca6a0844256f41912269c9737bf1e8120cd4ccf68fe809",
+        "status": "PASS",
+        "pool": 3,
+        "jobs": 953,
+        "delivered": 953,
+        "outOfOrderDeliveries": 316,
+        "aggregateWaitMs": 7311.7,
+        "otherResultAvailableWhileWaitingMs": 4374.0,
+        "otherResultWaitOver1ms": 220,
+        "tileStageMs": 8493,
+        "tileStartToRetainMs": 8488.8,
+        "GPUgateMs": 22973,
+        "firstUsableRAFMs": 34299,
+        "cached": 78,
+        "miss": 0,
+        "swControl": false
+      }
+    ],
+    "V97": [
+      {
+        "file": "candidate-world-normal-Bw-full-0.json",
+        "sha256": "579509b4ba501fdbff1dfb90d42ca8ddbb348fe95a09b442cfe638c2901886d8",
+        "status": "PASS",
+        "pool": 3,
+        "jobs": 953,
+        "delivered": 953,
+        "outOfOrderDeliveries": 315,
+        "aggregateWaitMs": 6657.8,
+        "otherResultAvailableWhileWaitingMs": 0,
+        "otherResultWaitOver1ms": 0,
+        "tileStageMs": 7870,
+        "tileStartToRetainMs": 7859.9,
+        "GPUgateMs": 18189,
+        "firstUsableRAFMs": 32712,
+        "cached": 0,
+        "miss": 0,
+        "swControl": false
+      },
+      {
+        "file": "candidate-world-normal-Bw-full-1.json",
+        "sha256": "579509b4ba501fdbff1dfb90d42ca8ddbb348fe95a09b442cfe638c2901886d8",
+        "status": "PASS",
+        "pool": 3,
+        "jobs": 953,
+        "delivered": 953,
+        "outOfOrderDeliveries": 318,
+        "aggregateWaitMs": 6911.5,
+        "otherResultAvailableWhileWaitingMs": 0,
+        "otherResultWaitOver1ms": 0,
+        "tileStageMs": 8966,
+        "tileStartToRetainMs": 8964.4,
+        "GPUgateMs": 20617,
+        "firstUsableRAFMs": 32543,
+        "cached": 73,
+        "miss": 5,
+        "swControl": false
+      }
+    ]
+  },
+  "typedWorkerPayloadProfile": {
+    "V96": {
+      "through850m": {
+        "count": 32,
+        "typedBytes": 21989944
+      },
+      "through1700m": {
+        "count": 107,
+        "typedBytes": 17878760
+      },
+      "through2650m": {
+        "count": 195,
+        "typedBytes": 24630060
+      },
+      "through4100m": {
+        "count": 473,
+        "typedBytes": 66904036
+      },
+      "through4470m": {
+        "count": 146,
+        "typedBytes": 16679112
+      }
+    },
+    "V97": {
+      "through850m": {
+        "count": 32,
+        "typedBytes": 21989944
+      },
+      "through1700m": {
+        "count": 107,
+        "typedBytes": 17878760
+      },
+      "through2650m": {
+        "count": 195,
+        "typedBytes": 24630060
+      },
+      "through4100m": {
+        "count": 473,
+        "typedBytes": 66904036
+      },
+      "through4470m": {
+        "count": 146,
+        "typedBytes": 16679112
+      }
+    }
+  },
+  "payloadNote": "Noncumulative radial bins by tile centre at the tested Pinehaven spawn. Typed arrays in native Worker result packets; not network transfer or peak RAM. Completion order does not reduce required work.",
+  "reading": "The other-result-while-waiting counter measures overlap opportunity, NOT extra avoidable time. Worker work overlaps, and CPU/GPU resources are shared. Cache Storage visits do not measure native HTTP cache, repeat-launch network time or CDN. n=3 per arm; no p95/sustained FPS claim."
+}

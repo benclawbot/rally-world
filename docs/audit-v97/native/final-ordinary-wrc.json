@@ -1,0 +1,39 @@
+{
+  "sha": "579509b4ba501fdbff1dfb90d42ca8ddbb348fe95a09b442cfe638c2901886d8",
+  "entry": "rally-579509b4ba501fdb.js",
+  "browser": "158.0.8127.0",
+  "mode": "wrc",
+  "ordinaryPlayerURL": true,
+  "qaHooks": false,
+  "initial": {
+    "debug": false,
+    "marks": 0,
+    "source": "rally-579509b4ba501fdb.js",
+    "brand": "Rally World\nSS 03 / FAFE / 1.88 KM",
+    "view": "chase",
+    "direct": false,
+    "speed": 0,
+    "clock": "00:00.00",
+    "distance": "0.00 / 1.88 km"
+  },
+  "drive": {
+    "debug": false,
+    "marks": 0,
+    "source": "rally-579509b4ba501fdb.js",
+    "brand": "Rally World\nSS 03 / FAFE / 1.88 KM",
+    "view": "chase",
+    "direct": false,
+    "speed": 12,
+    "clock": "00:00.40",
+    "distance": "0.00 / 1.88 km"
+  },
+  "views": [
+    "driver",
+    "behind",
+    "roof",
+    "chase"
+  ],
+  "pass": true,
+  "errors": [],
+  "bad": []
+}

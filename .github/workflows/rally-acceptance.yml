@@ -99,3 +99,7 @@ jobs:
           node tools/audit-v96/test-entry.cjs
           node tools/audit-v96/verify-bakes.cjs
           node tools/performance/test-baked-lakes.cjs . .
+      - name: Verify ENG03/04 bounded startup work and resident geometry parity
+        run: |
+          node tools/audit-v97/test-scheduler.cjs
+          node tools/audit-v97/verify-geometry.cjs

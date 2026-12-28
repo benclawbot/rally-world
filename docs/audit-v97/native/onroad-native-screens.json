@@ -1,0 +1,184 @@
+{
+  "method": "Six genuine WebGL2 canvas captures along an identical scripted road path, including the 180-degree change of direction. No-generated images, screenshots not used to time the game. Missing far-tile centres counted using the production camera-plane test on bounds from every 32m terrain contact grid vertex with 4m generous vertical padding; per sampled pose, not whole-world assurance.",
+  "baselineRuntime": "a685ceba9f3bcc3459ca6a0844256f41912269c9737bf1e8120cd4ccf68fe809",
+  "candidateRuntime": "579509b4ba501fdbff1dfb90d42ca8ddbb348fe95a09b442cfe638c2901886d8",
+  "details": [
+    {
+      "step": 0,
+      "renderDimensions": [
+        762,
+        540
+      ],
+      "sameCamera": true,
+      "exactRGB": true,
+      "luminanceStdDev": 45.11,
+      "meanAbsoluteRGB": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fractionLumaDeltaGT2": 0.0,
+      "fractionLumaDeltaGT25": 0.0,
+      "baselinePotentiallyVisibleMissingGridCells": 0,
+      "candidatePotentiallyVisibleMissingGridCells": 0,
+      "baselineUnculledMissingCells": 0,
+      "candidateUnculledMissingCells": 0,
+      "sameMissingTileCoordinatesAndVisibility": true,
+      "genuineScreenPair": [
+        "v96shipping-A-image-route-0.png",
+        "candidate-B-image-route-0.png"
+      ],
+      "baselinePngSha": "5fd587dc1579a9703baf479576ed9ba00f3eb15abec0904766904228af518578",
+      "candidatePngSha": "5fd587dc1579a9703baf479576ed9ba00f3eb15abec0904766904228af518578"
+    },
+    {
+      "step": 50,
+      "renderDimensions": [
+        762,
+        540
+      ],
+      "sameCamera": true,
+      "exactRGB": true,
+      "luminanceStdDev": 45.14,
+      "meanAbsoluteRGB": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fractionLumaDeltaGT2": 0.0,
+      "fractionLumaDeltaGT25": 0.0,
+      "baselinePotentiallyVisibleMissingGridCells": 6,
+      "candidatePotentiallyVisibleMissingGridCells": 6,
+      "baselineUnculledMissingCells": 6,
+      "candidateUnculledMissingCells": 6,
+      "sameMissingTileCoordinatesAndVisibility": true,
+      "genuineScreenPair": [
+        "v96shipping-A-image-route-50.png",
+        "candidate-B-image-route-50.png"
+      ],
+      "baselinePngSha": "e554f6ad8ef6ae8d925fc19e9257d4ae2a0357206f02df2cd8a463a1e05f2ee0",
+      "candidatePngSha": "e554f6ad8ef6ae8d925fc19e9257d4ae2a0357206f02df2cd8a463a1e05f2ee0"
+    },
+    {
+      "step": 74,
+      "renderDimensions": [
+        762,
+        540
+      ],
+      "sameCamera": true,
+      "exactRGB": true,
+      "luminanceStdDev": 43.96,
+      "meanAbsoluteRGB": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fractionLumaDeltaGT2": 0.0,
+      "fractionLumaDeltaGT25": 0.0,
+      "baselinePotentiallyVisibleMissingGridCells": 7,
+      "candidatePotentiallyVisibleMissingGridCells": 7,
+      "baselineUnculledMissingCells": 8,
+      "candidateUnculledMissingCells": 8,
+      "sameMissingTileCoordinatesAndVisibility": true,
+      "genuineScreenPair": [
+        "v96shipping-A-image-route-74.png",
+        "candidate-B-image-route-74.png"
+      ],
+      "baselinePngSha": "d8918b891c87103f9aaafdfa800236eaab5eabf8afd088244b58f288e6ffa266",
+      "candidatePngSha": "d8918b891c87103f9aaafdfa800236eaab5eabf8afd088244b58f288e6ffa266"
+    },
+    {
+      "step": 76,
+      "renderDimensions": [
+        762,
+        540
+      ],
+      "sameCamera": true,
+      "exactRGB": true,
+      "luminanceStdDev": 47.69,
+      "meanAbsoluteRGB": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fractionLumaDeltaGT2": 0.0,
+      "fractionLumaDeltaGT25": 0.0,
+      "baselinePotentiallyVisibleMissingGridCells": 0,
+      "candidatePotentiallyVisibleMissingGridCells": 0,
+      "baselineUnculledMissingCells": 8,
+      "candidateUnculledMissingCells": 8,
+      "sameMissingTileCoordinatesAndVisibility": true,
+      "genuineScreenPair": [
+        "v96shipping-A-image-route-76.png",
+        "candidate-B-image-route-76.png"
+      ],
+      "baselinePngSha": "14906766b0994c18385ee0afa7f40a0093e296d0642a3ba5f9ea3159f17949c4",
+      "candidatePngSha": "14906766b0994c18385ee0afa7f40a0093e296d0642a3ba5f9ea3159f17949c4"
+    },
+    {
+      "step": 100,
+      "renderDimensions": [
+        762,
+        540
+      ],
+      "sameCamera": true,
+      "exactRGB": true,
+      "luminanceStdDev": 48.45,
+      "meanAbsoluteRGB": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fractionLumaDeltaGT2": 0.0,
+      "fractionLumaDeltaGT25": 0.0,
+      "baselinePotentiallyVisibleMissingGridCells": 0,
+      "candidatePotentiallyVisibleMissingGridCells": 0,
+      "baselineUnculledMissingCells": 6,
+      "candidateUnculledMissingCells": 6,
+      "sameMissingTileCoordinatesAndVisibility": true,
+      "genuineScreenPair": [
+        "v96shipping-A-image-route-100.png",
+        "candidate-B-image-route-100.png"
+      ],
+      "baselinePngSha": "212fccfaa0c2db18f511e05b15cf0edfca3d7418f325e853a482c4d37cce43e9",
+      "candidatePngSha": "212fccfaa0c2db18f511e05b15cf0edfca3d7418f325e853a482c4d37cce43e9"
+    },
+    {
+      "step": 150,
+      "renderDimensions": [
+        762,
+        540
+      ],
+      "sameCamera": true,
+      "exactRGB": true,
+      "luminanceStdDev": 51.11,
+      "meanAbsoluteRGB": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fractionLumaDeltaGT2": 0.0,
+      "fractionLumaDeltaGT25": 0.0,
+      "baselinePotentiallyVisibleMissingGridCells": 0,
+      "candidatePotentiallyVisibleMissingGridCells": 0,
+      "baselineUnculledMissingCells": 0,
+      "candidateUnculledMissingCells": 0,
+      "sameMissingTileCoordinatesAndVisibility": true,
+      "genuineScreenPair": [
+        "v96shipping-A-image-route-150.png",
+        "candidate-B-image-route-150.png"
+      ],
+      "baselinePngSha": "553514b60604d58d01d84d27ccef5668248eb336a4a7ea9b820ad4d9d48962a6",
+      "candidatePngSha": "553514b60604d58d01d84d27ccef5668248eb336a4a7ea9b820ad4d9d48962a6"
+    }
+  ],
+  "stats": {
+    "framesPerVersion": 6,
+    "nonblankFrames": 6,
+    "byteIdenticalFrames": 6,
+    "maxFrameMeanChannelDifference": 0.0,
+    "maxFractionPixelsLumaDeltaGT25": 0.0,
+    "missedCandidateFarCellsInConservativeFrustum": 13,
+    "sameMissingCoordsAtAllPoses": true
+  }
+}

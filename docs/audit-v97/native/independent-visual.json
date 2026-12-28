@@ -1,0 +1,464 @@
+{
+  "scope": "Rally World V97 ENG03/04 independent native regression and benchmark; no production edits or publication by QA.",
+  "base": "a685ceba9f3bcc3459ca6a0844256f41912269c9737bf1e8120cd4ccf68fe809",
+  "baseShell": "2a6511b4162d4299b8fc3b6473b1a5327d870a7e14e4ccda28fcff566265caea",
+  "candidate": "579509b4ba501fdbff1dfb90d42ca8ddbb348fe95a09b442cfe638c2901886d8",
+  "candidateShell": "b4df2de22d4a3073549fa052c102a2332731c0cf048ab7f9285eeeaf4b465f78",
+  "unchangedWorldWorker": "a030aaa26fbb87cdbc5af958bd471ab6ebccb30dd70bcaf382d7f1c95d99328b",
+  "stageManifest": "855aa15201e1bbb05b39b0203304d0e5125785ab50946c34839952dcd191a46e",
+  "nativeRenderer": "Chromium 158.0.8127.0 genuine WebGL2; ANGLE/SwiftShader CPU rasterization, no physical GPU. 960x680 viewport; Chrome reports nine logical threads and 8 GB deviceMemory. High/full suppresses software-renderer discovery explicitly to test the PC branch, without substituting a physical renderer.",
+  "procedures": {
+    "flow": "Exact integrity-checked HTML/JS/asset/worker distribution fulfilled from local fixtures; visual proof separately held live physics only AFTER genuine selected first frame and GPU-complete event, exercised native controls/render. No timing data taken from instrumented visual, failure or recovery fixtures.",
+    "deterministicRegression": "Production V96 bootstrap/progress 90 assertions and orchestration 115; V95 recovery 10 fault scenarios, lost-frame reentrancy guard normal-body SHA 86c6a4a31f0a31c749ee3464487bddcff864d7eeb542f85e054ceb1e2039695c, PB 16 cases. See final-regressions.log.",
+    "evidenceLimits": "Does not measure a user\u2019s physical PC/GPU FPS, WAN, external CDN caches, or all possible locations. Camera coverage based on radius including behind the camera, near LOD, and car cell, not screenshots alone."
+  },
+  "ordinaryPlayerURL": {
+    "world": {
+      "sha": "579509b4ba501fdbff1dfb90d42ca8ddbb348fe95a09b442cfe638c2901886d8",
+      "entry": "rally-579509b4ba501fdb.js",
+      "browser": "158.0.8127.0",
+      "mode": "world",
+      "ordinaryPlayerURL": true,
+      "qaHooks": false,
+      "initial": {
+        "debug": false,
+        "marks": 0,
+        "source": "rally-579509b4ba501fdb.js",
+        "brand": "Rally World\nOPEN WORLD / PINEHAVEN",
+        "view": "chase",
+        "direct": false,
+        "speed": 0,
+        "clock": "00:00.00",
+        "distance": "0.00 km  \u2022  TARMAC"
+      },
+      "drive": {
+        "debug": false,
+        "marks": 0,
+        "source": "rally-579509b4ba501fdb.js",
+        "brand": "Rally World\nOPEN WORLD / PINEHAVEN",
+        "view": "chase",
+        "direct": false,
+        "speed": 13,
+        "clock": "00:00.99",
+        "distance": "0.00 km  \u2022  TARMAC"
+      },
+      "views": [
+        "driver",
+        "behind",
+        "roof",
+        "chase"
+      ],
+      "pass": true,
+      "errors": [],
+      "bad": []
+    },
+    "wrc": {
+      "sha": "579509b4ba501fdbff1dfb90d42ca8ddbb348fe95a09b442cfe638c2901886d8",
+      "entry": "rally-579509b4ba501fdb.js",
+      "browser": "158.0.8127.0",
+      "mode": "wrc",
+      "ordinaryPlayerURL": true,
+      "qaHooks": false,
+      "initial": {
+        "debug": false,
+        "marks": 0,
+        "source": "rally-579509b4ba501fdb.js",
+        "brand": "Rally World\nSS 03 / FAFE / 1.88 KM",
+        "view": "chase",
+        "direct": false,
+        "speed": 0,
+        "clock": "00:00.00",
+        "distance": "0.00 / 1.88 km"
+      },
+      "drive": {
+        "debug": false,
+        "marks": 0,
+        "source": "rally-579509b4ba501fdb.js",
+        "brand": "Rally World\nSS 03 / FAFE / 1.88 KM",
+        "view": "chase",
+        "direct": false,
+        "speed": 12,
+        "clock": "00:00.40",
+        "distance": "0.00 / 1.88 km"
+      },
+      "views": [
+        "driver",
+        "behind",
+        "roof",
+        "chase"
+      ],
+      "pass": true,
+      "errors": [],
+      "bad": []
+    }
+  },
+  "visuals": {
+    "world-full": {
+      "baselineSHA": "a685ceba9f3bcc3459ca6a0844256f41912269c9737bf1e8120cd4ccf68fe809",
+      "candidateSHA": "579509b4ba501fdbff1dfb90d42ca8ddbb348fe95a09b442cfe638c2901886d8",
+      "reference": "full-native-visual.json",
+      "baselineStatus": "PASS",
+      "candidateStatus": "PASS",
+      "residentCells": 953,
+      "canonicalOrderSame": true,
+      "nativeWorldWorkerPools": 1,
+      "workerCount": 3,
+      "reorderedCommitCountWithDelayedProbe": 557,
+      "nearFrustumCells": 181,
+      "outerGuardMeters": 105,
+      "residentRadiusMeters": 4470,
+      "drawRadiusMeters": 4100,
+      "workerBufferSamplesSame": true,
+      "candidateCoverage": {
+        "frames": 12,
+        "requiredCells": 10953,
+        "missing": 0,
+        "nearMissing": 0,
+        "nearWrongLOD": 0,
+        "underCarMissing": 0
+      },
+      "colliderSamplesSame": true,
+      "colliderAndInputCount": [
+        675,
+        2598,
+        75733708
+      ],
+      "wholeGPUBufferSignaturesSame": true,
+      "cameraPoseSame": true,
+      "screenshots": {
+        "boot": {
+          "exactRGB": false,
+          "size": [
+            960,
+            680
+          ],
+          "changedLumaGT2": 0.0,
+          "meanAbsoluteRGB": [
+            6.127450980392157e-06,
+            4.595588235294117e-06,
+            3.0637254901960783e-06
+          ],
+          "candidatePngSha": "eb9baa1b4a2e6b6143ee4bae1c19f25d3683990368574bdde167224d6347c92b",
+          "baselinePngSha": "acaaa33d82b8e9b2b9eabd6ade4c86d9c7ad0c9a120f38fd4b79d2d9cf9a02ba"
+        },
+        "chase": {
+          "exactRGB": false,
+          "size": [
+            960,
+            680
+          ],
+          "changedLumaGT2": 0.0,
+          "meanAbsoluteRGB": [
+            1.0723039215686275e-05,
+            7.659313725490196e-06,
+            7.659313725490196e-06
+          ],
+          "candidatePngSha": "633b417576fb42db3138aa53c9fd4c00a986f3e4e3a7d8e85c6ffcd393b7f4d2",
+          "baselinePngSha": "fb930e54e2a8ba2c89c1b493868f5afe1fe315cd655fd38fa12f1f00426aa72a"
+        },
+        "driver": {
+          "exactRGB": true,
+          "size": [
+            960,
+            680
+          ],
+          "changedLumaGT2": 0.0,
+          "meanAbsoluteRGB": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "candidatePngSha": "1ae78b62deeed5356bccfde599a4ba8ec11243b9f01cc8c3e7939f18a8c1412e",
+          "baselinePngSha": "1ae78b62deeed5356bccfde599a4ba8ec11243b9f01cc8c3e7939f18a8c1412e"
+        },
+        "behind": {
+          "exactRGB": true,
+          "size": [
+            960,
+            680
+          ],
+          "changedLumaGT2": 0.0,
+          "meanAbsoluteRGB": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "candidatePngSha": "b87917dc28aee3652787eb13c19d556b338a033a3e4733d0d95f664521095fd5",
+          "baselinePngSha": "b87917dc28aee3652787eb13c19d556b338a033a3e4733d0d95f664521095fd5"
+        },
+        "roof": {
+          "exactRGB": false,
+          "size": [
+            960,
+            680
+          ],
+          "changedLumaGT2": 0.0,
+          "meanAbsoluteRGB": [
+            6.127450980392157e-06,
+            4.595588235294117e-06,
+            6.127450980392157e-06
+          ],
+          "candidatePngSha": "e2d03aff704987abfa6bfbc3a8efcad39ab204455e28eb439e0b713992b873f4",
+          "baselinePngSha": "6c3d0c5b6745ab13b283a829b130d9e37b055f1dab404cd68f3f8fb372448212"
+        }
+      },
+      "selectedVehicle": "works",
+      "defaultFramebufferSubmitted": true,
+      "nonblockingGPUFence": true,
+      "realInputMovement": {
+        "d": 0,
+        "x": -11245.13383293876,
+        "z": -2602.3162146252507,
+        "speed": 3.967807688429416,
+        "view": "roof",
+        "glError": 0,
+        "paused": false,
+        "demo": false,
+        "context": "idle"
+      },
+      "runtimeErrors": [],
+      "resourceFaults": []
+    },
+    "world-compact": {
+      "baselineSHA": "a685ceba9f3bcc3459ca6a0844256f41912269c9737bf1e8120cd4ccf68fe809",
+      "candidateSHA": "579509b4ba501fdbff1dfb90d42ca8ddbb348fe95a09b442cfe638c2901886d8",
+      "reference": "compact-native-visual.json",
+      "baselineStatus": "PASS",
+      "candidateStatus": "PASS",
+      "residentCells": 292,
+      "canonicalOrderSame": true,
+      "nativeWorldWorkerPools": 1,
+      "workerCount": 1,
+      "reorderedCommitCountWithDelayedProbe": 0,
+      "nearFrustumCells": 60,
+      "outerGuardMeters": 105,
+      "residentRadiusMeters": 2470,
+      "drawRadiusMeters": 2100,
+      "workerBufferSamplesSame": true,
+      "candidateCoverage": {
+        "frames": 11,
+        "requiredCells": 2915,
+        "missing": 0,
+        "nearMissing": 0,
+        "nearWrongLOD": 0,
+        "underCarMissing": 0
+      },
+      "colliderSamplesSame": true,
+      "colliderAndInputCount": [
+        675,
+        676,
+        27857976
+      ],
+      "wholeGPUBufferSignaturesSame": true,
+      "cameraPoseSame": true,
+      "screenshots": {
+        "boot": {
+          "exactRGB": true,
+          "size": [
+            960,
+            680
+          ],
+          "changedLumaGT2": 0.0,
+          "meanAbsoluteRGB": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "candidatePngSha": "11ed217a89a35fd23eb205bdaadbfa1e3ff3df2e9eebc29cc808045171c40502",
+          "baselinePngSha": "11ed217a89a35fd23eb205bdaadbfa1e3ff3df2e9eebc29cc808045171c40502"
+        },
+        "chase": {
+          "exactRGB": true,
+          "size": [
+            960,
+            680
+          ],
+          "changedLumaGT2": 0.0,
+          "meanAbsoluteRGB": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "candidatePngSha": "11ed217a89a35fd23eb205bdaadbfa1e3ff3df2e9eebc29cc808045171c40502",
+          "baselinePngSha": "11ed217a89a35fd23eb205bdaadbfa1e3ff3df2e9eebc29cc808045171c40502"
+        },
+        "driver": {
+          "exactRGB": true,
+          "size": [
+            960,
+            680
+          ],
+          "changedLumaGT2": 0.0,
+          "meanAbsoluteRGB": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "candidatePngSha": "115a07857d5ee1ae0cd70499d1f7a0fbc00c067bb5e8eaf504af7ad6ea1d9a3d",
+          "baselinePngSha": "115a07857d5ee1ae0cd70499d1f7a0fbc00c067bb5e8eaf504af7ad6ea1d9a3d"
+        },
+        "behind": {
+          "exactRGB": true,
+          "size": [
+            960,
+            680
+          ],
+          "changedLumaGT2": 0.0,
+          "meanAbsoluteRGB": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "candidatePngSha": "1a7fd3d7da08eca06eabdc3e1369424f9fdc44d7ae11943f6e070b23fb3abbe6",
+          "baselinePngSha": "1a7fd3d7da08eca06eabdc3e1369424f9fdc44d7ae11943f6e070b23fb3abbe6"
+        },
+        "roof": {
+          "exactRGB": true,
+          "size": [
+            960,
+            680
+          ],
+          "changedLumaGT2": 0.0,
+          "meanAbsoluteRGB": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "candidatePngSha": "a87a4af17543724f9458f3f2a4013b3a896f1afb90ff7ca8b763c210e633dc17",
+          "baselinePngSha": "a87a4af17543724f9458f3f2a4013b3a896f1afb90ff7ca8b763c210e633dc17"
+        }
+      },
+      "selectedVehicle": "works",
+      "defaultFramebufferSubmitted": true,
+      "nonblockingGPUFence": true,
+      "realInputMovement": {
+        "d": 0,
+        "x": -11245.491251451627,
+        "z": -2602.185730604141,
+        "speed": 3.313623791015949,
+        "view": "roof",
+        "glError": 0,
+        "paused": false,
+        "demo": false,
+        "context": "idle"
+      },
+      "runtimeErrors": [],
+      "resourceFaults": []
+    },
+    "wrc-fafe": {
+      "baselineSHA": "a685ceba9f3bcc3459ca6a0844256f41912269c9737bf1e8120cd4ccf68fe809",
+      "candidateSHA": "579509b4ba501fdbff1dfb90d42ca8ddbb348fe95a09b442cfe638c2901886d8",
+      "reference": "wrc-native-visual.json",
+      "baselineStatus": "PASS",
+      "candidateStatus": "PASS",
+      "residentCells": null,
+      "canonicalOrderSame": null,
+      "nativeWorldWorkerPools": 0,
+      "workerCount": null,
+      "reorderedCommitCountWithDelayedProbe": null,
+      "nearFrustumCells": null,
+      "outerGuardMeters": null,
+      "residentRadiusMeters": null,
+      "drawRadiusMeters": null,
+      "workerBufferSamplesSame": true,
+      "candidateCoverage": null,
+      "colliderSamplesSame": null,
+      "colliderAndInputCount": null,
+      "wholeGPUBufferSignaturesSame": null,
+      "cameraPoseSame": true,
+      "screenshots": {
+        "boot": {
+          "exactRGB": true,
+          "size": [
+            960,
+            680
+          ],
+          "changedLumaGT2": 0.0,
+          "meanAbsoluteRGB": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "candidatePngSha": "6ca2a60a328d019b54f00f682ef0e999005e211869d0825655aaf6a15fa09cf6",
+          "baselinePngSha": "6ca2a60a328d019b54f00f682ef0e999005e211869d0825655aaf6a15fa09cf6"
+        },
+        "chase": {
+          "exactRGB": true,
+          "size": [
+            960,
+            680
+          ],
+          "changedLumaGT2": 0.0,
+          "meanAbsoluteRGB": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "candidatePngSha": "6ca2a60a328d019b54f00f682ef0e999005e211869d0825655aaf6a15fa09cf6",
+          "baselinePngSha": "6ca2a60a328d019b54f00f682ef0e999005e211869d0825655aaf6a15fa09cf6"
+        },
+        "driver": {
+          "exactRGB": true,
+          "size": [
+            960,
+            680
+          ],
+          "changedLumaGT2": 0.0,
+          "meanAbsoluteRGB": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "candidatePngSha": "1ffadb2034ecb83ad36ca5be9f853ce00877ee1047a8327d3461fb0892520e5f",
+          "baselinePngSha": "1ffadb2034ecb83ad36ca5be9f853ce00877ee1047a8327d3461fb0892520e5f"
+        },
+        "behind": {
+          "exactRGB": true,
+          "size": [
+            960,
+            680
+          ],
+          "changedLumaGT2": 0.0,
+          "meanAbsoluteRGB": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "candidatePngSha": "82b208277efe7764ceb7aa1bbd6a8b270a192b71b56838b55ac0fbeb735748c4",
+          "baselinePngSha": "82b208277efe7764ceb7aa1bbd6a8b270a192b71b56838b55ac0fbeb735748c4"
+        },
+        "roof": {
+          "exactRGB": true,
+          "size": [
+            960,
+            680
+          ],
+          "changedLumaGT2": 0.0,
+          "meanAbsoluteRGB": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "candidatePngSha": "7e3fce5d762892f71642cf84c4f32691dee6d9c0832bc4625dc4a45acc6fb0e6",
+          "baselinePngSha": "7e3fce5d762892f71642cf84c4f32691dee6d9c0832bc4625dc4a45acc6fb0e6"
+        }
+      },
+      "selectedVehicle": "a3",
+      "defaultFramebufferSubmitted": true,
+      "nonblockingGPUFence": true,
+      "realInputMovement": {
+        "d": 0.5218181616518952,
+        "x": null,
+        "z": null,
+        "speed": 2.8742564605385152,
+        "view": "roof",
+        "glError": 0,
+        "paused": false,
+        "demo": false,
+        "context": "idle"
+      },
+      "runtimeErrors": [],
+      "resourceFaults": []
+    }
+  }
+}

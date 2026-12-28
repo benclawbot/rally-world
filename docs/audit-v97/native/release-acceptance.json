@@ -1,0 +1,183 @@
+{
+  "runtime": "579509b4ba501fdbff1dfb90d42ca8ddbb348fe95a09b442cfe638c2901886d8",
+  "node": "v24.24.0",
+  "scope": "All 20 named run groups from Rally World release acceptance workflow, enforced shell -e for every command in each group. Historical reference entries reconstructed from their unchanged official Site Git history for this source-only run. These inputs are absent from the shipped V97 stage. Tests run on local cloud; no claim of GitHub-hosted CI success before publication.",
+  "historicalInputs": {
+    "dist/rally-aa18c3600ce2e579.js": {
+      "historySource": "7dd3f884c2a45abf71523f370973ad846f52884b",
+      "sha256": "aa18c3600ce2e5797daad688b53c7c54b1075a5fafb411a24bb9284bfe2631ac",
+      "bytes": 3819508
+    },
+    "dist/rally-c0a30f412471efd8.js": {
+      "historySource": "21158168a7a07b04ef67d99cd2fae7e17c375b53",
+      "sha256": "c0a30f412471efd86d19defed0a05f3711a132ca3da135ee28943438b50ecb69",
+      "bytes": 3785562
+    },
+    "dist/rally-c1fa9c1d812f1c79.js": {
+      "historySource": "39ded09754028dd83d46dbced5927708d6fb019b",
+      "sha256": "c1fa9c1d812f1c794ecab2960349fad803d733967c7b7bc1df7f1eac0afcf58f",
+      "bytes": 3794791
+    },
+    "dist/rally-c7f2d3d2542dd117.js": {
+      "historySource": "d36760aee5f401a9ccfde97bb11772f604cb80ac",
+      "sha256": "c7f2d3d2542dd117f3945c342c8f84fa019dac2429e8c4461b60e7fec9ef23a2",
+      "bytes": 3950616
+    },
+    "dist/rally-d217b26197f7e975.js": {
+      "historySource": "163ea0c81e90d08718ff6326e04c40704158449f",
+      "sha256": "d217b26197f7e9759c01435af184c3caddd646a1eb93d43668b2cb820f2a291e",
+      "bytes": 3829609
+    },
+    "dist/rally-fc515839b2804782.js": {
+      "historySource": "edb5a664290b6bbbe4b8881cb9e8f849d45942bb",
+      "sha256": "fc515839b28047827ac2a91ee07283e948800b71bd2dec60e65f6097beb6f021",
+      "bytes": 3653420
+    }
+  },
+  "groups": [
+    {
+      "step": 1,
+      "result": 0,
+      "seconds": 0.3,
+      "name": "Verify actual index, entry digest, worker identity and controls",
+      "logSHA256": "125cf656288693593e8f15c636d8280740fe5a8cc95848d3adab425f892c8fa6"
+    },
+    {
+      "step": 2,
+      "result": 0,
+      "seconds": 79.2,
+      "name": "Drive every current stage entry, including garage restart and controller navigation",
+      "logSHA256": "79b934c37911897af0ff846dafda0684f635ff3fdde844cf231712b986e84490"
+    },
+    {
+      "step": 3,
+      "result": 0,
+      "seconds": 40.8,
+      "name": "Load all authored stage packs with the production loader",
+      "logSHA256": "dc89bbf56a5c87c6fc842d22bae307fb12294866e37f3b483aca6110dd4ca9cd"
+    },
+    {
+      "step": 4,
+      "result": 0,
+      "seconds": 136.6,
+      "name": "Exercise settings reload, storm position and conditions, map controller and startup failures",
+      "logSHA256": "162fcc92805b3b1c9965e091aa08806fd83509e0d7b19fbd5ec16826f21c55ce"
+    },
+    {
+      "step": 5,
+      "result": 0,
+      "seconds": 0.7,
+      "name": "Check complete offline World/WRC, large atlas and worker, incomplete/quota/eviction recovery",
+      "logSHA256": "e41bc84fe881325773928e6a8432bab6732b1514355674e98283288c95edd233"
+    },
+    {
+      "step": 6,
+      "result": 0,
+      "seconds": 39.9,
+      "name": "Drive and replay every current stage",
+      "logSHA256": "4c4c132dbe2b6e1e68327a20d9ef7d55d463c80ff93b4aba3890dad7c4d61b3e"
+    },
+    {
+      "step": 7,
+      "result": 0,
+      "seconds": 9.9,
+      "name": "Verify six-car profiles and timing/collision regression",
+      "initialResult": 1,
+      "repeatReason": "Pruned historical test-only runtime; restored original Git object after checking its full SHA-256. No production code change.",
+      "repeatSeconds": 54.48,
+      "logSHA256": "7a388239b02849d3bb54bc68e13987a2906116469b24e7845171eeccb6fe2ff7"
+    },
+    {
+      "step": 8,
+      "result": 0,
+      "seconds": 13.7,
+      "name": "Check current worker protocol, geometry parity and vegetation",
+      "logSHA256": "cb7a1c7a8b2b88fc88dc9dbf41b1f05e3d1606257bad371dd6bdc1a207e7171c"
+    },
+    {
+      "step": 9,
+      "result": 0,
+      "seconds": 5.2,
+      "name": "Verify deterministic wet glass, wiper, storm and sound logic",
+      "logSHA256": "b40a0c11974ec5cce835af8b6f566a3f409d5891bbea9bcd8bd40559083c71dd"
+    },
+    {
+      "step": 10,
+      "result": 0,
+      "seconds": 3.0,
+      "name": "Verify exterior rain conservation, direction, state and upload budget",
+      "logSHA256": "70c6640b3358b918e38492eab52fec49e0e95f92765ad9f6c2b50cf91c626edc"
+    },
+    {
+      "step": 11,
+      "result": 0,
+      "seconds": 98.5,
+      "name": "Verify regional event course, countdown, record integrity, markers and one-rival simulation",
+      "logSHA256": "7817f22ed226eb16b17bf12d1d73003bf0d721118ecdf8d92a934c917795ef64"
+    },
+    {
+      "step": 12,
+      "result": 0,
+      "seconds": 17.1,
+      "name": "Verify V88 WRC fairness, audio event lifecycle, weather illumination and GPU AA policy",
+      "logSHA256": "01cdc55e2cec289418a5262d28db00a7341aa30477a6ca3e6169a32dbccef062"
+    },
+    {
+      "step": 13,
+      "result": 0,
+      "seconds": 28.6,
+      "name": "Verify V89 World Atlas geography and UI, monotonic loading and persistent PC benchmark",
+      "logSHA256": "bac2ffefdc722a9ba6b288be3653e22b3be751f57039e877c284416cd3edc5c4"
+    },
+    {
+      "step": 14,
+      "result": 0,
+      "seconds": 17.8,
+      "name": "Verify V90 local four-wheel surface grip and mixed-grip tyre capacity",
+      "logSHA256": "781b55d825bb7c1a7188e654c71f5e2c206ee09f5134665b1ca8161d6b627b40"
+    },
+    {
+      "step": 15,
+      "result": 0,
+      "seconds": 18.1,
+      "name": "Verify V91 connected roads, authored race geometry and shared routing",
+      "logSHA256": "d55a6dcd430d9b4a2d342afe5ccfb92f0658dc4dc614aabe90e8c177e5ca5ccd"
+    },
+    {
+      "step": 16,
+      "result": 0,
+      "seconds": 32.8,
+      "name": "Verify V92 WRC co-driver cadence, replay, settings and offline support",
+      "logSHA256": "326ab3d21f12794d7258043163e3014291653dc8a50a2655ffaae24df899d1d3"
+    },
+    {
+      "step": 17,
+      "result": 0,
+      "seconds": 35.7,
+      "name": "Verify V93 tornado optical weather invariants and exact preview road",
+      "logSHA256": "5f2e47bd071a0097b604d37565952fe11b9f2e42ddf2b75e6b3d271c151ca758"
+    },
+    {
+      "step": 18,
+      "result": 0,
+      "seconds": 0.4,
+      "name": "Verify ENG01 GPU interruption lifecycle and protected personal bests",
+      "logSHA256": "99811310c41caa649ac4769ac4122e5417621c4a493de7d4a691eb0a0820fa3f"
+    },
+    {
+      "step": 19,
+      "result": 0,
+      "seconds": 74.6,
+      "name": "Verify ENG02 first-frame loading, stream cancellation and actual current lake geometry",
+      "logSHA256": "ea0ae044ecd8e358d91cc882f7a7d5ba00cd71a3b87eaf70dae009ab777a453e"
+    },
+    {
+      "step": 20,
+      "result": 0,
+      "seconds": 104.4,
+      "name": "Verify ENG03/04 bounded startup work and resident geometry parity",
+      "logSHA256": "f5b626b3cfec87e0161f77d83cb0ce88fbde82036a38ce4b446d2b5797c7c58a"
+    }
+  ],
+  "pass": true
+}

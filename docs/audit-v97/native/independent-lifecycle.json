@@ -1,0 +1,320 @@
+{
+  "world.heldFenceCancelRetry": {
+    "reference": "candidate-world-fencecancel-B-stopped-0.json",
+    "status": "PASS",
+    "selectedVehicle": "works",
+    "selectedView": "chase",
+    "selectedCourse": "open-world",
+    "finalState": {
+      "d": 0,
+      "x": -11243.900570832004,
+      "z": -2602.766445917074,
+      "speed": 6.7610143874712705,
+      "view": "chase",
+      "glError": 0,
+      "paused": false,
+      "demo": false,
+      "context": "idle"
+    },
+    "windowErrors": [],
+    "resourceFaults": [],
+    "nonblockingPresented": true,
+    "cancelledAtPercent": "99%",
+    "retryKeptSelected": {
+      "url": "/?qa=1&graphics=low&view=chase&mode=world&x=-11246&z=-2602&car=works",
+      "stage": "open-world",
+      "world": true,
+      "view": "chase",
+      "paused": false,
+      "demo": false,
+      "menuVisible": false,
+      "selectedCar": "works"
+    },
+    "cancelledBeforeGame": true,
+    "URLWhileCancelled": "/?qa=1&graphics=low&start=1&view=chase&mode=world&x=-11246&z=-2602&car=works",
+    "canRetry": true,
+    "canThrottleOnRetry": true,
+    "cancellationTests": {
+      "testedRealThrottle": true,
+      "additionalWebGLDraws": 0,
+      "liveOrReady": false,
+      "maxObservedWebAudioPeak": 0,
+      "settledPeak": 0,
+      "settledHTMLPlaying": false,
+      "retrySound": {
+        "maxActiveSignal": 0.40716326236724854,
+        "contexts": [
+          "running"
+        ],
+        "menuPlaying": false
+      },
+      "reducedMotion": {
+        "display": "flex",
+        "animation": "none",
+        "percent": "99",
+        "busy": "true",
+        "button": true,
+        "note": "Graphics processor: finishing the first frame. You can cancel without losing your saved times."
+      },
+      "focusOnRetry": true
+    }
+  },
+  "world.earlyCancelRetry": {
+    "reference": "candidate-world-cancelnear-B-near-cancel-full-0.json",
+    "status": "PASS",
+    "selectedVehicle": "works",
+    "selectedView": "chase",
+    "selectedCourse": "open-world",
+    "finalState": {
+      "d": 0,
+      "x": -11244.14469052999,
+      "z": -2602.6773242888476,
+      "speed": 4.034593607737803,
+      "view": "chase",
+      "glError": 0,
+      "paused": false,
+      "demo": false,
+      "context": "idle"
+    },
+    "windowErrors": [],
+    "resourceFaults": [],
+    "nonblockingPresented": true,
+    "cancelledAtPercent": "33%",
+    "retryKeptSelected": {
+      "url": "/?qa=1&graphics=high&view=chase&mode=world&x=-11246&z=-2602&car=works",
+      "stage": "open-world",
+      "world": true,
+      "view": "chase",
+      "paused": false,
+      "demo": false,
+      "menuVisible": false,
+      "selectedCar": "works"
+    },
+    "cancelledBeforeGame": true,
+    "URLWhileCancelled": "/?qa=1&graphics=high&start=1&view=chase&mode=world&x=-11246&z=-2602&car=works",
+    "canRetry": true,
+    "canThrottleOnRetry": true
+  },
+  "world.contextLossRestore": {
+    "reference": "candidate-world-recovery-B-recover-0.json",
+    "status": "PASS",
+    "selectedVehicle": "works",
+    "selectedView": "roof",
+    "selectedCourse": "open-world",
+    "finalState": {
+      "d": 0,
+      "x": -11245.12772618857,
+      "z": -2602.3184440378077,
+      "speed": 4.348322158658201,
+      "view": "roof",
+      "glError": 0,
+      "paused": false,
+      "demo": false,
+      "context": "idle"
+    },
+    "windowErrors": [],
+    "resourceFaults": [],
+    "nonblockingPresented": true,
+    "recovery": {
+      "sameRun": true,
+      "sameCourse": true,
+      "newRenderer": true,
+      "phase": "ready",
+      "before": {
+        "view": "roof",
+        "d": 0,
+        "seq": 0
+      },
+      "losses": 1,
+      "practice": false,
+      "view": "roof",
+      "glError": 0
+    }
+  },
+  "wrc.heldFenceCancelRetry": {
+    "reference": "candidate-wrc-fencecancel-B-fafe-cancel-0.json",
+    "status": "PASS",
+    "selectedVehicle": "a3",
+    "selectedView": "chase",
+    "selectedCourse": "fafe",
+    "finalState": {
+      "d": 3.5837775157891607,
+      "x": null,
+      "z": null,
+      "speed": 5.083522495045089,
+      "view": "chase",
+      "glError": 0,
+      "paused": false,
+      "demo": false,
+      "context": "idle"
+    },
+    "windowErrors": [],
+    "resourceFaults": [],
+    "nonblockingPresented": true,
+    "cancelledAtPercent": "99%",
+    "retryKeptSelected": {
+      "url": "/?qa=1&graphics=low&view=chase&stage=fafe&car=a3",
+      "stage": "fafe",
+      "world": false,
+      "view": "chase",
+      "paused": false,
+      "demo": false,
+      "menuVisible": false,
+      "selectedCar": "a3"
+    },
+    "cancelledBeforeGame": true,
+    "URLWhileCancelled": "/?qa=1&graphics=low&start=1&view=chase&stage=fafe&car=a3",
+    "canRetry": true,
+    "canThrottleOnRetry": true,
+    "cancellationTests": {
+      "testedRealThrottle": true,
+      "additionalWebGLDraws": 0,
+      "liveOrReady": false,
+      "maxObservedWebAudioPeak": 0,
+      "settledPeak": 0,
+      "settledHTMLPlaying": false,
+      "retrySound": {
+        "maxActiveSignal": 0.48955410718917847,
+        "contexts": [
+          "running"
+        ],
+        "menuPlaying": false
+      },
+      "reducedMotion": {
+        "display": "flex",
+        "animation": "none",
+        "percent": "99",
+        "busy": "true",
+        "button": true,
+        "note": "Graphics processor: finishing the first frame. You can cancel without losing your saved times."
+      },
+      "focusOnRetry": true
+    }
+  },
+  "wrc.contextLossRestore": {
+    "reference": "candidate-wrc-recovery-B-fafe-recover-0.json",
+    "status": "PASS",
+    "selectedVehicle": "a3",
+    "selectedView": "driver",
+    "selectedCourse": "fafe",
+    "finalState": {
+      "d": 0.5218181616518952,
+      "x": null,
+      "z": null,
+      "speed": 2.8742564605385152,
+      "view": "driver",
+      "glError": 0,
+      "paused": false,
+      "demo": false,
+      "context": "idle"
+    },
+    "windowErrors": [],
+    "resourceFaults": [],
+    "nonblockingPresented": true,
+    "recovery": {
+      "sameRun": true,
+      "sameCourse": true,
+      "newRenderer": true,
+      "phase": "ready",
+      "before": {
+        "view": "driver",
+        "d": 0,
+        "seq": 0
+      },
+      "losses": 1,
+      "practice": true,
+      "view": "driver",
+      "glError": 0
+    }
+  },
+  "world.partialWorkerFailure": {
+    "reference": "candidate-world-normal-B-failedworker-full-0.json",
+    "status": "PASS",
+    "selectedVehicle": "works",
+    "selectedView": "chase",
+    "selectedCourse": "open-world",
+    "finalState": {
+      "d": 0,
+      "x": -11245.12883755719,
+      "z": -2602.3180383065937,
+      "speed": 4.1603185601435735,
+      "view": "roof",
+      "glError": 0,
+      "paused": false,
+      "demo": false,
+      "context": "idle"
+    },
+    "windowErrors": [],
+    "resourceFaults": [],
+    "nonblockingPresented": true,
+    "fallback": {
+      "schedule": {
+        "policy": "ready-first",
+        "requested": 953,
+        "resident": 953,
+        "fromWorkers": 27,
+        "sync": 926,
+        "reordered": 15,
+        "workers": 3,
+        "workerWaitMs": 2954.199999999255,
+        "mainTileMs": 12732.999999995343,
+        "tileWallMs": 15969.799999999814,
+        "radialMain": 916,
+        "initialFrustum": 181,
+        "drawRadius": 4100,
+        "residentRadius": 4470,
+        "guardBeyondBucket": 105
+      },
+      "workerCreationDeniedCount": 0,
+      "intentionalCorruption": [
+        -43,
+        -8,
+        30
+      ],
+      "observedWorkerErrors": []
+    }
+  },
+  "world.workersUnavailable": {
+    "reference": "candidate-world-normal-B-noworker-0.json",
+    "status": "PASS",
+    "selectedVehicle": "works",
+    "selectedView": "chase",
+    "selectedCourse": "open-world",
+    "finalState": {
+      "d": 0,
+      "x": -11245.195133903499,
+      "z": -2602.2938352685837,
+      "speed": 4.175554376698837,
+      "view": "chase",
+      "glError": 0,
+      "paused": false,
+      "demo": false,
+      "context": "idle"
+    },
+    "windowErrors": [],
+    "resourceFaults": [],
+    "nonblockingPresented": true,
+    "fallback": {
+      "schedule": {
+        "policy": "ordered-or-sync",
+        "requested": 292,
+        "resident": 292,
+        "fromWorkers": 0,
+        "sync": 292,
+        "reordered": 0,
+        "workers": 0,
+        "workerWaitMs": 0,
+        "mainTileMs": 6780.299999997951,
+        "tileWallMs": 6921.5,
+        "radialMain": 266,
+        "initialFrustum": 60,
+        "drawRadius": 2100,
+        "residentRadius": 2470,
+        "guardBeyondBucket": 105
+      },
+      "workerCreationDeniedCount": 1,
+      "intentionalCorruption": null,
+      "observedWorkerErrors": []
+    }
+  }
+}
