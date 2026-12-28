@@ -1,0 +1,61 @@
+{
+  "errors": [],
+  "routing": {
+    "miss": [],
+    "blocked": []
+  },
+  "journal": [
+    {
+      "e": "held-first-frame",
+      "state": {
+        "boot": false,
+        "actions": true,
+        "msg": "Drawing the first frame",
+        "diag": {
+          "positive": 0,
+          "contexts": [],
+          "n": 4
+        },
+        "ui": false,
+        "pb": "sentinel",
+        "pref": "{\"enabled\":false,\"volume\":0.25}"
+      }
+    },
+    {
+      "e": "cancel",
+      "state": {
+        "boot": false,
+        "actions": false,
+        "msg": "Loading cancelled",
+        "diag": {
+          "positive": 0,
+          "contexts": [],
+          "n": 12
+        },
+        "ui": false,
+        "pb": "sentinel",
+        "pref": "{\"enabled\":false,\"volume\":0.25}"
+      }
+    },
+    {
+      "e": "retry-drive",
+      "state": {
+        "boot": true,
+        "actions": true,
+        "msg": "Ready",
+        "diag": {
+          "positive": 5,
+          "contexts": [
+            "running"
+          ],
+          "n": 0
+        },
+        "ui": true,
+        "stage": "fafe",
+        "playing": true,
+        "pb": "sentinel",
+        "pref": "{\"enabled\":false,\"volume\":0.25}"
+      }
+    }
+  ]
+}

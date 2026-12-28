@@ -1,0 +1,1323 @@
+{
+  "runtime": "19538af1b1d5d1c04add3b25489d4938d1758f6ad17bffed128270cd52087c06",
+  "browser": "158.0.8127.0",
+  "worklet": "35c5b66d841ab8fc60366628af63692d9424f20d1041d4ecb54b31f74c7d9058",
+  "cases": [
+    {
+      "rate": 44100,
+      "backend": "worklet",
+      "controller": "AudioWorkletNode",
+      "filters": [
+        {
+          "live": "driver",
+          "replay": null,
+          "inside": true,
+          "expected": 4100,
+          "actual": 4100,
+          "ramp": 0.05,
+          "recordTarget": 4827.56774054054,
+          "pass": true
+        },
+        {
+          "live": "driver",
+          "replay": "driver",
+          "inside": true,
+          "expected": 4100,
+          "actual": 4100,
+          "ramp": 0.05,
+          "recordTarget": 4827.56774054054,
+          "pass": true
+        },
+        {
+          "live": "driver",
+          "replay": "behind",
+          "inside": true,
+          "expected": 4100,
+          "actual": 4100,
+          "ramp": 0.05,
+          "recordTarget": 4827.56774054054,
+          "pass": true
+        },
+        {
+          "live": "driver",
+          "replay": "roof",
+          "inside": false,
+          "expected": 15500,
+          "actual": 15500,
+          "ramp": 0.05,
+          "recordTarget": 9051.689513513515,
+          "pass": true
+        },
+        {
+          "live": "driver",
+          "replay": "chase",
+          "inside": false,
+          "expected": 15500,
+          "actual": 15500,
+          "ramp": 0.05,
+          "recordTarget": 9051.689513513515,
+          "pass": true
+        },
+        {
+          "live": "driver",
+          "replay": "cinematic",
+          "inside": false,
+          "expected": 15500,
+          "actual": 15500,
+          "ramp": 0.05,
+          "recordTarget": 9051.689513513515,
+          "pass": true
+        },
+        {
+          "live": "behind",
+          "replay": null,
+          "inside": true,
+          "expected": 4100,
+          "actual": 4100,
+          "ramp": 0.05,
+          "recordTarget": 4827.56774054054,
+          "pass": true
+        },
+        {
+          "live": "behind",
+          "replay": "driver",
+          "inside": true,
+          "expected": 4100,
+          "actual": 4100,
+          "ramp": 0.05,
+          "recordTarget": 4827.56774054054,
+          "pass": true
+        },
+        {
+          "live": "behind",
+          "replay": "behind",
+          "inside": true,
+          "expected": 4100,
+          "actual": 4100,
+          "ramp": 0.05,
+          "recordTarget": 4827.56774054054,
+          "pass": true
+        },
+        {
+          "live": "behind",
+          "replay": "roof",
+          "inside": false,
+          "expected": 15500,
+          "actual": 15500,
+          "ramp": 0.05,
+          "recordTarget": 9051.689513513515,
+          "pass": true
+        },
+        {
+          "live": "behind",
+          "replay": "chase",
+          "inside": false,
+          "expected": 15500,
+          "actual": 15500,
+          "ramp": 0.05,
+          "recordTarget": 9051.689513513515,
+          "pass": true
+        },
+        {
+          "live": "behind",
+          "replay": "cinematic",
+          "inside": false,
+          "expected": 15500,
+          "actual": 15500,
+          "ramp": 0.05,
+          "recordTarget": 9051.689513513515,
+          "pass": true
+        },
+        {
+          "live": "roof",
+          "replay": null,
+          "inside": false,
+          "expected": 15500,
+          "actual": 15500,
+          "ramp": 0.05,
+          "recordTarget": 9051.689513513515,
+          "pass": true
+        },
+        {
+          "live": "roof",
+          "replay": "driver",
+          "inside": true,
+          "expected": 4100,
+          "actual": 4100,
+          "ramp": 0.05,
+          "recordTarget": 4827.56774054054,
+          "pass": true
+        },
+        {
+          "live": "roof",
+          "replay": "behind",
+          "inside": true,
+          "expected": 4100,
+          "actual": 4100,
+          "ramp": 0.05,
+          "recordTarget": 4827.56774054054,
+          "pass": true
+        },
+        {
+          "live": "roof",
+          "replay": "roof",
+          "inside": false,
+          "expected": 15500,
+          "actual": 15500,
+          "ramp": 0.05,
+          "recordTarget": 9051.689513513515,
+          "pass": true
+        },
+        {
+          "live": "roof",
+          "replay": "chase",
+          "inside": false,
+          "expected": 15500,
+          "actual": 15500,
+          "ramp": 0.05,
+          "recordTarget": 9051.689513513515,
+          "pass": true
+        },
+        {
+          "live": "roof",
+          "replay": "cinematic",
+          "inside": false,
+          "expected": 15500,
+          "actual": 15500,
+          "ramp": 0.05,
+          "recordTarget": 9051.689513513515,
+          "pass": true
+        },
+        {
+          "live": "chase",
+          "replay": null,
+          "inside": false,
+          "expected": 15500,
+          "actual": 15500,
+          "ramp": 0.05,
+          "recordTarget": 9051.689513513515,
+          "pass": true
+        },
+        {
+          "live": "chase",
+          "replay": "driver",
+          "inside": true,
+          "expected": 4100,
+          "actual": 4100,
+          "ramp": 0.05,
+          "recordTarget": 4827.56774054054,
+          "pass": true
+        },
+        {
+          "live": "chase",
+          "replay": "behind",
+          "inside": true,
+          "expected": 4100,
+          "actual": 4100,
+          "ramp": 0.05,
+          "recordTarget": 4827.56774054054,
+          "pass": true
+        },
+        {
+          "live": "chase",
+          "replay": "roof",
+          "inside": false,
+          "expected": 15500,
+          "actual": 15500,
+          "ramp": 0.05,
+          "recordTarget": 9051.689513513515,
+          "pass": true
+        },
+        {
+          "live": "chase",
+          "replay": "chase",
+          "inside": false,
+          "expected": 15500,
+          "actual": 15500,
+          "ramp": 0.05,
+          "recordTarget": 9051.689513513515,
+          "pass": true
+        },
+        {
+          "live": "chase",
+          "replay": "cinematic",
+          "inside": false,
+          "expected": 15500,
+          "actual": 15500,
+          "ramp": 0.05,
+          "recordTarget": 9051.689513513515,
+          "pass": true
+        }
+      ],
+      "upper": {
+        "shift": 2,
+        "lift": 0,
+        "anti": 0,
+        "impact": 0,
+        "landing": 0,
+        "blip": 1
+      },
+      "at6": 6,
+      "baseRms": 0.20451027764402027,
+      "cuesThroughUpper": 0,
+      "filterResponse": {
+        "cabin7k": 0.35299307107925415,
+        "roof7k": 1.0410867929458618,
+        "noNewGear": {
+          "shift": 0,
+          "lift": 0,
+          "anti": 0,
+          "impact": 0,
+          "landing": 0,
+          "blip": 0
+        }
+      },
+      "seekLow": {
+        "shift": 0,
+        "lift": 0,
+        "anti": 0,
+        "impact": 0,
+        "landing": 0,
+        "blip": 0
+      },
+      "seekHigh": {
+        "shift": 0,
+        "lift": 0,
+        "anti": 0,
+        "impact": 0,
+        "landing": 0,
+        "blip": 0
+      },
+      "sceneEventsSinceSeek": 0,
+      "mutedFx": {
+        "shift": 0,
+        "lift": 0,
+        "anti": 0,
+        "impact": 0,
+        "landing": 0,
+        "blip": 0
+      },
+      "mutedLevel": 0,
+      "muteState": "suspended",
+      "unmuted": "running",
+      "pausedLevel": 0,
+      "pausedState": "suspended",
+      "resume": {
+        "shift": 0,
+        "lift": 0,
+        "anti": 0,
+        "impact": 0,
+        "landing": 0,
+        "blip": 0
+      },
+      "validAfterSeek": {
+        "shift": 1,
+        "lift": 0,
+        "anti": 0,
+        "impact": 0,
+        "landing": 0,
+        "blip": 0
+      },
+      "repeated": {
+        "shift": 0,
+        "lift": 0,
+        "anti": 0,
+        "impact": 0,
+        "landing": 0,
+        "blip": 0
+      },
+      "endRms": 0.2740822228541595,
+      "interceptedWorkletControls": 46,
+      "err": [],
+      "miss": [],
+      "blocked": []
+    },
+    {
+      "rate": 48000,
+      "backend": "worklet",
+      "controller": "AudioWorkletNode",
+      "filters": [
+        {
+          "live": "driver",
+          "replay": null,
+          "inside": true,
+          "expected": 4100,
+          "actual": 4100,
+          "ramp": 0.05,
+          "recordTarget": 4827.56774054054,
+          "pass": true
+        },
+        {
+          "live": "driver",
+          "replay": "driver",
+          "inside": true,
+          "expected": 4100,
+          "actual": 4100,
+          "ramp": 0.05,
+          "recordTarget": 4827.56774054054,
+          "pass": true
+        },
+        {
+          "live": "driver",
+          "replay": "behind",
+          "inside": true,
+          "expected": 4100,
+          "actual": 4100,
+          "ramp": 0.05,
+          "recordTarget": 4827.56774054054,
+          "pass": true
+        },
+        {
+          "live": "driver",
+          "replay": "roof",
+          "inside": false,
+          "expected": 15500,
+          "actual": 15500,
+          "ramp": 0.05,
+          "recordTarget": 9051.689513513515,
+          "pass": true
+        },
+        {
+          "live": "driver",
+          "replay": "chase",
+          "inside": false,
+          "expected": 15500,
+          "actual": 15500,
+          "ramp": 0.05,
+          "recordTarget": 9051.689513513515,
+          "pass": true
+        },
+        {
+          "live": "driver",
+          "replay": "cinematic",
+          "inside": false,
+          "expected": 15500,
+          "actual": 15500,
+          "ramp": 0.05,
+          "recordTarget": 9051.689513513515,
+          "pass": true
+        },
+        {
+          "live": "behind",
+          "replay": null,
+          "inside": true,
+          "expected": 4100,
+          "actual": 4100,
+          "ramp": 0.05,
+          "recordTarget": 4827.56774054054,
+          "pass": true
+        },
+        {
+          "live": "behind",
+          "replay": "driver",
+          "inside": true,
+          "expected": 4100,
+          "actual": 4100,
+          "ramp": 0.05,
+          "recordTarget": 4827.56774054054,
+          "pass": true
+        },
+        {
+          "live": "behind",
+          "replay": "behind",
+          "inside": true,
+          "expected": 4100,
+          "actual": 4100,
+          "ramp": 0.05,
+          "recordTarget": 4827.56774054054,
+          "pass": true
+        },
+        {
+          "live": "behind",
+          "replay": "roof",
+          "inside": false,
+          "expected": 15500,
+          "actual": 15500,
+          "ramp": 0.05,
+          "recordTarget": 9051.689513513515,
+          "pass": true
+        },
+        {
+          "live": "behind",
+          "replay": "chase",
+          "inside": false,
+          "expected": 15500,
+          "actual": 15500,
+          "ramp": 0.05,
+          "recordTarget": 9051.689513513515,
+          "pass": true
+        },
+        {
+          "live": "behind",
+          "replay": "cinematic",
+          "inside": false,
+          "expected": 15500,
+          "actual": 15500,
+          "ramp": 0.05,
+          "recordTarget": 9051.689513513515,
+          "pass": true
+        },
+        {
+          "live": "roof",
+          "replay": null,
+          "inside": false,
+          "expected": 15500,
+          "actual": 15500,
+          "ramp": 0.05,
+          "recordTarget": 9051.689513513515,
+          "pass": true
+        },
+        {
+          "live": "roof",
+          "replay": "driver",
+          "inside": true,
+          "expected": 4100,
+          "actual": 4100,
+          "ramp": 0.05,
+          "recordTarget": 4827.56774054054,
+          "pass": true
+        },
+        {
+          "live": "roof",
+          "replay": "behind",
+          "inside": true,
+          "expected": 4100,
+          "actual": 4100,
+          "ramp": 0.05,
+          "recordTarget": 4827.56774054054,
+          "pass": true
+        },
+        {
+          "live": "roof",
+          "replay": "roof",
+          "inside": false,
+          "expected": 15500,
+          "actual": 15500,
+          "ramp": 0.05,
+          "recordTarget": 9051.689513513515,
+          "pass": true
+        },
+        {
+          "live": "roof",
+          "replay": "chase",
+          "inside": false,
+          "expected": 15500,
+          "actual": 15500,
+          "ramp": 0.05,
+          "recordTarget": 9051.689513513515,
+          "pass": true
+        },
+        {
+          "live": "roof",
+          "replay": "cinematic",
+          "inside": false,
+          "expected": 15500,
+          "actual": 15500,
+          "ramp": 0.05,
+          "recordTarget": 9051.689513513515,
+          "pass": true
+        },
+        {
+          "live": "chase",
+          "replay": null,
+          "inside": false,
+          "expected": 15500,
+          "actual": 15500,
+          "ramp": 0.05,
+          "recordTarget": 9051.689513513515,
+          "pass": true
+        },
+        {
+          "live": "chase",
+          "replay": "driver",
+          "inside": true,
+          "expected": 4100,
+          "actual": 4100,
+          "ramp": 0.05,
+          "recordTarget": 4827.56774054054,
+          "pass": true
+        },
+        {
+          "live": "chase",
+          "replay": "behind",
+          "inside": true,
+          "expected": 4100,
+          "actual": 4100,
+          "ramp": 0.05,
+          "recordTarget": 4827.56774054054,
+          "pass": true
+        },
+        {
+          "live": "chase",
+          "replay": "roof",
+          "inside": false,
+          "expected": 15500,
+          "actual": 15500,
+          "ramp": 0.05,
+          "recordTarget": 9051.689513513515,
+          "pass": true
+        },
+        {
+          "live": "chase",
+          "replay": "chase",
+          "inside": false,
+          "expected": 15500,
+          "actual": 15500,
+          "ramp": 0.05,
+          "recordTarget": 9051.689513513515,
+          "pass": true
+        },
+        {
+          "live": "chase",
+          "replay": "cinematic",
+          "inside": false,
+          "expected": 15500,
+          "actual": 15500,
+          "ramp": 0.05,
+          "recordTarget": 9051.689513513515,
+          "pass": true
+        }
+      ],
+      "upper": {
+        "shift": 2,
+        "lift": 0,
+        "anti": 0,
+        "impact": 0,
+        "landing": 0,
+        "blip": 1
+      },
+      "at6": 6,
+      "baseRms": 0.18594649575934788,
+      "cuesThroughUpper": 0,
+      "filterResponse": {
+        "cabin7k": 0.36087480187416077,
+        "roof7k": 1.0510804653167725,
+        "noNewGear": {
+          "shift": 0,
+          "lift": 0,
+          "anti": 0,
+          "impact": 0,
+          "landing": 0,
+          "blip": 0
+        }
+      },
+      "seekLow": {
+        "shift": 0,
+        "lift": 0,
+        "anti": 0,
+        "impact": 0,
+        "landing": 0,
+        "blip": 0
+      },
+      "seekHigh": {
+        "shift": 0,
+        "lift": 0,
+        "anti": 0,
+        "impact": 0,
+        "landing": 0,
+        "blip": 0
+      },
+      "sceneEventsSinceSeek": 0,
+      "mutedFx": {
+        "shift": 0,
+        "lift": 0,
+        "anti": 0,
+        "impact": 0,
+        "landing": 0,
+        "blip": 0
+      },
+      "mutedLevel": 0,
+      "muteState": "suspended",
+      "unmuted": "running",
+      "pausedLevel": 0,
+      "pausedState": "suspended",
+      "resume": {
+        "shift": 0,
+        "lift": 0,
+        "anti": 0,
+        "impact": 0,
+        "landing": 0,
+        "blip": 0
+      },
+      "validAfterSeek": {
+        "shift": 1,
+        "lift": 0,
+        "anti": 0,
+        "impact": 0,
+        "landing": 0,
+        "blip": 0
+      },
+      "repeated": {
+        "shift": 0,
+        "lift": 0,
+        "anti": 0,
+        "impact": 0,
+        "landing": 0,
+        "blip": 0
+      },
+      "endRms": 0.2574715042736581,
+      "interceptedWorkletControls": 46,
+      "err": [],
+      "miss": [],
+      "blocked": []
+    },
+    {
+      "rate": 44100,
+      "backend": "native",
+      "controller": "RallyNativeAudio",
+      "filters": [
+        {
+          "live": "driver",
+          "replay": null,
+          "inside": true,
+          "expected": 4100,
+          "actual": 4100,
+          "ramp": 0.05,
+          "recordTarget": 4827.56774054054,
+          "pass": true
+        },
+        {
+          "live": "driver",
+          "replay": "driver",
+          "inside": true,
+          "expected": 4100,
+          "actual": 4100,
+          "ramp": 0.05,
+          "recordTarget": 4827.56774054054,
+          "pass": true
+        },
+        {
+          "live": "driver",
+          "replay": "behind",
+          "inside": true,
+          "expected": 4100,
+          "actual": 4100,
+          "ramp": 0.05,
+          "recordTarget": 4827.56774054054,
+          "pass": true
+        },
+        {
+          "live": "driver",
+          "replay": "roof",
+          "inside": false,
+          "expected": 15500,
+          "actual": 15500,
+          "ramp": 0.05,
+          "recordTarget": 9051.689513513515,
+          "pass": true
+        },
+        {
+          "live": "driver",
+          "replay": "chase",
+          "inside": false,
+          "expected": 15500,
+          "actual": 15500,
+          "ramp": 0.05,
+          "recordTarget": 9051.689513513515,
+          "pass": true
+        },
+        {
+          "live": "driver",
+          "replay": "cinematic",
+          "inside": false,
+          "expected": 15500,
+          "actual": 15500,
+          "ramp": 0.05,
+          "recordTarget": 9051.689513513515,
+          "pass": true
+        },
+        {
+          "live": "behind",
+          "replay": null,
+          "inside": true,
+          "expected": 4100,
+          "actual": 4100,
+          "ramp": 0.05,
+          "recordTarget": 4827.56774054054,
+          "pass": true
+        },
+        {
+          "live": "behind",
+          "replay": "driver",
+          "inside": true,
+          "expected": 4100,
+          "actual": 4100,
+          "ramp": 0.05,
+          "recordTarget": 4827.56774054054,
+          "pass": true
+        },
+        {
+          "live": "behind",
+          "replay": "behind",
+          "inside": true,
+          "expected": 4100,
+          "actual": 4100,
+          "ramp": 0.05,
+          "recordTarget": 4827.56774054054,
+          "pass": true
+        },
+        {
+          "live": "behind",
+          "replay": "roof",
+          "inside": false,
+          "expected": 15500,
+          "actual": 15500,
+          "ramp": 0.05,
+          "recordTarget": 9051.689513513515,
+          "pass": true
+        },
+        {
+          "live": "behind",
+          "replay": "chase",
+          "inside": false,
+          "expected": 15500,
+          "actual": 15500,
+          "ramp": 0.05,
+          "recordTarget": 9051.689513513515,
+          "pass": true
+        },
+        {
+          "live": "behind",
+          "replay": "cinematic",
+          "inside": false,
+          "expected": 15500,
+          "actual": 15500,
+          "ramp": 0.05,
+          "recordTarget": 9051.689513513515,
+          "pass": true
+        },
+        {
+          "live": "roof",
+          "replay": null,
+          "inside": false,
+          "expected": 15500,
+          "actual": 15500,
+          "ramp": 0.05,
+          "recordTarget": 9051.689513513515,
+          "pass": true
+        },
+        {
+          "live": "roof",
+          "replay": "driver",
+          "inside": true,
+          "expected": 4100,
+          "actual": 4100,
+          "ramp": 0.05,
+          "recordTarget": 4827.56774054054,
+          "pass": true
+        },
+        {
+          "live": "roof",
+          "replay": "behind",
+          "inside": true,
+          "expected": 4100,
+          "actual": 4100,
+          "ramp": 0.05,
+          "recordTarget": 4827.56774054054,
+          "pass": true
+        },
+        {
+          "live": "roof",
+          "replay": "roof",
+          "inside": false,
+          "expected": 15500,
+          "actual": 15500,
+          "ramp": 0.05,
+          "recordTarget": 9051.689513513515,
+          "pass": true
+        },
+        {
+          "live": "roof",
+          "replay": "chase",
+          "inside": false,
+          "expected": 15500,
+          "actual": 15500,
+          "ramp": 0.05,
+          "recordTarget": 9051.689513513515,
+          "pass": true
+        },
+        {
+          "live": "roof",
+          "replay": "cinematic",
+          "inside": false,
+          "expected": 15500,
+          "actual": 15500,
+          "ramp": 0.05,
+          "recordTarget": 9051.689513513515,
+          "pass": true
+        },
+        {
+          "live": "chase",
+          "replay": null,
+          "inside": false,
+          "expected": 15500,
+          "actual": 15500,
+          "ramp": 0.05,
+          "recordTarget": 9051.689513513515,
+          "pass": true
+        },
+        {
+          "live": "chase",
+          "replay": "driver",
+          "inside": true,
+          "expected": 4100,
+          "actual": 4100,
+          "ramp": 0.05,
+          "recordTarget": 4827.56774054054,
+          "pass": true
+        },
+        {
+          "live": "chase",
+          "replay": "behind",
+          "inside": true,
+          "expected": 4100,
+          "actual": 4100,
+          "ramp": 0.05,
+          "recordTarget": 4827.56774054054,
+          "pass": true
+        },
+        {
+          "live": "chase",
+          "replay": "roof",
+          "inside": false,
+          "expected": 15500,
+          "actual": 15500,
+          "ramp": 0.05,
+          "recordTarget": 9051.689513513515,
+          "pass": true
+        },
+        {
+          "live": "chase",
+          "replay": "chase",
+          "inside": false,
+          "expected": 15500,
+          "actual": 15500,
+          "ramp": 0.05,
+          "recordTarget": 9051.689513513515,
+          "pass": true
+        },
+        {
+          "live": "chase",
+          "replay": "cinematic",
+          "inside": false,
+          "expected": 15500,
+          "actual": 15500,
+          "ramp": 0.05,
+          "recordTarget": 9051.689513513515,
+          "pass": true
+        }
+      ],
+      "upper": {
+        "shift": 2,
+        "lift": 0,
+        "anti": 0,
+        "blip": 1,
+        "impact": 0,
+        "landing": 0
+      },
+      "at6": 6,
+      "baseRms": 0.14086765909944127,
+      "cuesThroughUpper": 0,
+      "filterResponse": {
+        "cabin7k": 0.35316482186317444,
+        "roof7k": 1.0410866737365723,
+        "noNewGear": {
+          "shift": 0,
+          "lift": 0,
+          "anti": 0,
+          "blip": 0,
+          "impact": 0,
+          "landing": 0
+        }
+      },
+      "seekLow": {
+        "shift": 0,
+        "lift": 0,
+        "anti": 0,
+        "blip": 0,
+        "impact": 0,
+        "landing": 0
+      },
+      "seekHigh": {
+        "shift": 0,
+        "lift": 0,
+        "anti": 0,
+        "blip": 0,
+        "impact": 0,
+        "landing": 0
+      },
+      "sceneEventsSinceSeek": 0,
+      "mutedFx": {
+        "shift": 0,
+        "lift": 0,
+        "anti": 0,
+        "blip": 0,
+        "impact": 0,
+        "landing": 0
+      },
+      "mutedLevel": 0,
+      "muteState": "suspended",
+      "unmuted": "running",
+      "pausedLevel": 0,
+      "pausedState": "suspended",
+      "resume": {
+        "shift": 0,
+        "lift": 0,
+        "anti": 0,
+        "blip": 0,
+        "impact": 0,
+        "landing": 0
+      },
+      "validAfterSeek": {
+        "shift": 1,
+        "lift": 0,
+        "anti": 0,
+        "blip": 0,
+        "impact": 0,
+        "landing": 0
+      },
+      "repeated": {
+        "shift": 0,
+        "lift": 0,
+        "anti": 0,
+        "blip": 0,
+        "impact": 0,
+        "landing": 0
+      },
+      "endRms": 0.2697109698403767,
+      "interceptedWorkletControls": 0,
+      "err": [],
+      "miss": [],
+      "blocked": []
+    },
+    {
+      "rate": 48000,
+      "backend": "native",
+      "controller": "RallyNativeAudio",
+      "filters": [
+        {
+          "live": "driver",
+          "replay": null,
+          "inside": true,
+          "expected": 4100,
+          "actual": 4100,
+          "ramp": 0.05,
+          "recordTarget": 4827.56774054054,
+          "pass": true
+        },
+        {
+          "live": "driver",
+          "replay": "driver",
+          "inside": true,
+          "expected": 4100,
+          "actual": 4100,
+          "ramp": 0.05,
+          "recordTarget": 4827.56774054054,
+          "pass": true
+        },
+        {
+          "live": "driver",
+          "replay": "behind",
+          "inside": true,
+          "expected": 4100,
+          "actual": 4100,
+          "ramp": 0.05,
+          "recordTarget": 4827.56774054054,
+          "pass": true
+        },
+        {
+          "live": "driver",
+          "replay": "roof",
+          "inside": false,
+          "expected": 15500,
+          "actual": 15500,
+          "ramp": 0.05,
+          "recordTarget": 9051.689513513515,
+          "pass": true
+        },
+        {
+          "live": "driver",
+          "replay": "chase",
+          "inside": false,
+          "expected": 15500,
+          "actual": 15500,
+          "ramp": 0.05,
+          "recordTarget": 9051.689513513515,
+          "pass": true
+        },
+        {
+          "live": "driver",
+          "replay": "cinematic",
+          "inside": false,
+          "expected": 15500,
+          "actual": 15500,
+          "ramp": 0.05,
+          "recordTarget": 9051.689513513515,
+          "pass": true
+        },
+        {
+          "live": "behind",
+          "replay": null,
+          "inside": true,
+          "expected": 4100,
+          "actual": 4100,
+          "ramp": 0.05,
+          "recordTarget": 4827.56774054054,
+          "pass": true
+        },
+        {
+          "live": "behind",
+          "replay": "driver",
+          "inside": true,
+          "expected": 4100,
+          "actual": 4100,
+          "ramp": 0.05,
+          "recordTarget": 4827.56774054054,
+          "pass": true
+        },
+        {
+          "live": "behind",
+          "replay": "behind",
+          "inside": true,
+          "expected": 4100,
+          "actual": 4100,
+          "ramp": 0.05,
+          "recordTarget": 4827.56774054054,
+          "pass": true
+        },
+        {
+          "live": "behind",
+          "replay": "roof",
+          "inside": false,
+          "expected": 15500,
+          "actual": 15500,
+          "ramp": 0.05,
+          "recordTarget": 9051.689513513515,
+          "pass": true
+        },
+        {
+          "live": "behind",
+          "replay": "chase",
+          "inside": false,
+          "expected": 15500,
+          "actual": 15500,
+          "ramp": 0.05,
+          "recordTarget": 9051.689513513515,
+          "pass": true
+        },
+        {
+          "live": "behind",
+          "replay": "cinematic",
+          "inside": false,
+          "expected": 15500,
+          "actual": 15500,
+          "ramp": 0.05,
+          "recordTarget": 9051.689513513515,
+          "pass": true
+        },
+        {
+          "live": "roof",
+          "replay": null,
+          "inside": false,
+          "expected": 15500,
+          "actual": 15500,
+          "ramp": 0.05,
+          "recordTarget": 9051.689513513515,
+          "pass": true
+        },
+        {
+          "live": "roof",
+          "replay": "driver",
+          "inside": true,
+          "expected": 4100,
+          "actual": 4100,
+          "ramp": 0.05,
+          "recordTarget": 4827.56774054054,
+          "pass": true
+        },
+        {
+          "live": "roof",
+          "replay": "behind",
+          "inside": true,
+          "expected": 4100,
+          "actual": 4100,
+          "ramp": 0.05,
+          "recordTarget": 4827.56774054054,
+          "pass": true
+        },
+        {
+          "live": "roof",
+          "replay": "roof",
+          "inside": false,
+          "expected": 15500,
+          "actual": 15500,
+          "ramp": 0.05,
+          "recordTarget": 9051.689513513515,
+          "pass": true
+        },
+        {
+          "live": "roof",
+          "replay": "chase",
+          "inside": false,
+          "expected": 15500,
+          "actual": 15500,
+          "ramp": 0.05,
+          "recordTarget": 9051.689513513515,
+          "pass": true
+        },
+        {
+          "live": "roof",
+          "replay": "cinematic",
+          "inside": false,
+          "expected": 15500,
+          "actual": 15500,
+          "ramp": 0.05,
+          "recordTarget": 9051.689513513515,
+          "pass": true
+        },
+        {
+          "live": "chase",
+          "replay": null,
+          "inside": false,
+          "expected": 15500,
+          "actual": 15500,
+          "ramp": 0.05,
+          "recordTarget": 9051.689513513515,
+          "pass": true
+        },
+        {
+          "live": "chase",
+          "replay": "driver",
+          "inside": true,
+          "expected": 4100,
+          "actual": 4100,
+          "ramp": 0.05,
+          "recordTarget": 4827.56774054054,
+          "pass": true
+        },
+        {
+          "live": "chase",
+          "replay": "behind",
+          "inside": true,
+          "expected": 4100,
+          "actual": 4100,
+          "ramp": 0.05,
+          "recordTarget": 4827.56774054054,
+          "pass": true
+        },
+        {
+          "live": "chase",
+          "replay": "roof",
+          "inside": false,
+          "expected": 15500,
+          "actual": 15500,
+          "ramp": 0.05,
+          "recordTarget": 9051.689513513515,
+          "pass": true
+        },
+        {
+          "live": "chase",
+          "replay": "chase",
+          "inside": false,
+          "expected": 15500,
+          "actual": 15500,
+          "ramp": 0.05,
+          "recordTarget": 9051.689513513515,
+          "pass": true
+        },
+        {
+          "live": "chase",
+          "replay": "cinematic",
+          "inside": false,
+          "expected": 15500,
+          "actual": 15500,
+          "ramp": 0.05,
+          "recordTarget": 9051.689513513515,
+          "pass": true
+        }
+      ],
+      "upper": {
+        "shift": 2,
+        "lift": 0,
+        "anti": 0,
+        "blip": 1,
+        "impact": 0,
+        "landing": 0
+      },
+      "at6": 6,
+      "baseRms": 0.13501462046772067,
+      "cuesThroughUpper": 0,
+      "filterResponse": {
+        "cabin7k": 0.36087480187416077,
+        "roof7k": 1.0511332750320435,
+        "noNewGear": {
+          "shift": 0,
+          "lift": 0,
+          "anti": 0,
+          "blip": 0,
+          "impact": 0,
+          "landing": 0
+        }
+      },
+      "seekLow": {
+        "shift": 0,
+        "lift": 0,
+        "anti": 0,
+        "blip": 0,
+        "impact": 0,
+        "landing": 0
+      },
+      "seekHigh": {
+        "shift": 0,
+        "lift": 0,
+        "anti": 0,
+        "blip": 0,
+        "impact": 0,
+        "landing": 0
+      },
+      "sceneEventsSinceSeek": 0,
+      "mutedFx": {
+        "shift": 0,
+        "lift": 0,
+        "anti": 0,
+        "blip": 0,
+        "impact": 0,
+        "landing": 0
+      },
+      "mutedLevel": 0,
+      "muteState": "suspended",
+      "unmuted": "running",
+      "pausedLevel": 0,
+      "pausedState": "suspended",
+      "resume": {
+        "shift": 0,
+        "lift": 0,
+        "anti": 0,
+        "blip": 0,
+        "impact": 0,
+        "landing": 0
+      },
+      "validAfterSeek": {
+        "shift": 1,
+        "lift": 0,
+        "anti": 0,
+        "blip": 0,
+        "impact": 0,
+        "landing": 0
+      },
+      "repeated": {
+        "shift": 0,
+        "lift": 0,
+        "anti": 0,
+        "blip": 0,
+        "impact": 0,
+        "landing": 0
+      },
+      "endRms": 0.2762906544184092,
+      "interceptedWorkletControls": 0,
+      "err": [],
+      "miss": [],
+      "blocked": []
+    }
+  ]
+}

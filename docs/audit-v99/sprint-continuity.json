@@ -1,0 +1,47 @@
+[
+  {
+    "rate": 44100,
+    "bedSampleDifference": 0,
+    "idleMaxStep": 0.016326844692230225,
+    "idleStepsOver013": 0,
+    "idleRms": 0.060346667224646225,
+    "dynamicPeak": 0.7771782279014587,
+    "dynamicMaxStep": 0.13936816155910492,
+    "dynamicRms": 0.18938042081507075,
+    "shiftFirstSample": 0.0002888590097427368,
+    "impactFirstSample": 0.000489063560962677,
+    "shiftAttackRms": 0.030372025370547933,
+    "impactAttackRms": 0.06426025401130254,
+    "bitExactAcrossBlocks": true
+  },
+  {
+    "rate": 48000,
+    "bedSampleDifference": 0,
+    "idleMaxStep": 0.01507062604650855,
+    "idleStepsOver013": 0,
+    "idleRms": 0.058874717855867724,
+    "dynamicPeak": 0.7509011626243591,
+    "dynamicMaxStep": 0.1423271745443344,
+    "dynamicRms": 0.18553720928646436,
+    "shiftFirstSample": 0.0002279728651046753,
+    "impactFirstSample": 0.0003867410123348236,
+    "shiftAttackRms": 0.02825909189731039,
+    "impactAttackRms": 0.060289998143275784,
+    "bitExactAcrossBlocks": true
+  },
+  {
+    "rate": 96000,
+    "bedSampleDifference": 0,
+    "idleMaxStep": 0.006006740033626556,
+    "idleStepsOver013": 0,
+    "idleRms": 0.05410570514176914,
+    "dynamicPeak": 0.7025060057640076,
+    "dynamicMaxStep": 0.0506361722946167,
+    "dynamicRms": 0.17140753137879516,
+    "shiftFirstSample": 0.00004738941788673401,
+    "impactFirstSample": 0.0001010596752166748,
+    "shiftAttackRms": 0.013952731683411329,
+    "impactAttackRms": 0.02979180720453241,
+    "bitExactAcrossBlocks": true
+  }
+]

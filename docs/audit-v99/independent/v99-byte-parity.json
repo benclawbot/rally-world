@@ -1,0 +1,19 @@
+{
+  "baseline": "cfb335d48d91ed8f10e7168be262e7308c0861a33f843bba9a5eebd6403085ab",
+  "candidate": "19538af1b1d5d1c04add3b25489d4938d1758f6ad17bffed128270cd52087c06",
+  "worklet": "35c5b66d841ab8fc60366628af63692d9424f20d1041d4ecb54b31f74c7d9058",
+  "changed_input_bytes_only": "Only the unique AudioWorklet content-address changed in the 3,984,964-byte game entry; every other source byte is unchanged.",
+  "code_delta_bytes": 13,
+  "size": 3984964,
+  "shipped_files": 425,
+  "unchanged_files": 422,
+  "changed_files": [
+    "index.html"
+  ],
+  "added_files": [
+    "rally-19538af1b1d5d1c0.js",
+    "assets/rally-audio-35c5b66d841ab8fc.js"
+  ],
+  "old_worker_byte_identical": true,
+  "playable_asset_files": 410
+}

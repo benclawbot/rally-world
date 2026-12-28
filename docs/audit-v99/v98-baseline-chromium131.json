@@ -1,0 +1,365 @@
+{
+  "runtime": "rally-cfb335d48d91ed8f.js",
+  "worklet": "assets/rally-audio-4ff254a4801ba00c.js",
+  "runtimeSHA": "cfb335d48d91ed8f10e7168be262e7308c0861a33f843bba9a5eebd6403085ab",
+  "workletSHA": "4ff254a4801ba00cc4839de9816805090fe3d03957f5c64e47f1e011c8336688",
+  "chromium": "131.0.6778.0",
+  "rows": [
+    {
+      "car": "bmw",
+      "rate": 44100,
+      "velocity": 58.888888888888886,
+      "rpms": {
+        "2": 7600,
+        "3": 7600,
+        "6": 5036.168585365853,
+        "7": 4003.8733658536585
+      },
+      "start": {
+        "counts": {
+          "shift": 0,
+          "lift": 0,
+          "anti": 0,
+          "impact": 0,
+          "landing": 0
+        },
+        "blips": 0,
+        "gear": 6,
+        "peak": 0.7072813510894775,
+        "frames": 8320
+      },
+      "up": {
+        "counts": {
+          "shift": 1,
+          "lift": 0,
+          "anti": 0,
+          "impact": 0,
+          "landing": 0
+        },
+        "blips": 0,
+        "gear": 7,
+        "peak": 0.6414286494255066,
+        "frames": 3584
+      },
+      "down": {
+        "counts": {
+          "shift": 2,
+          "lift": 0,
+          "anti": 0,
+          "impact": 0,
+          "landing": 0
+        },
+        "blips": 1,
+        "gear": 6,
+        "peak": 0.6514433026313782,
+        "frames": 3456
+      },
+      "sought": {
+        "counts": {
+          "shift": 3,
+          "lift": 1,
+          "anti": 0,
+          "impact": 0,
+          "landing": 0
+        },
+        "blips": 2,
+        "gear": 3,
+        "peak": 0.7603453397750854,
+        "frames": 3072
+      },
+      "resumed": {
+        "counts": {
+          "shift": 4,
+          "lift": 1,
+          "anti": 0,
+          "impact": 1,
+          "landing": 0
+        },
+        "blips": 2,
+        "gear": 7,
+        "peak": 0.6671602129936218,
+        "frames": 3456
+      },
+      "realNext": {
+        "counts": {
+          "shift": 5,
+          "lift": 1,
+          "anti": 0,
+          "impact": 2,
+          "landing": 1
+        },
+        "blips": 3,
+        "gear": 6,
+        "peak": 0.7648720145225525,
+        "frames": 3072
+      }
+    },
+    {
+      "car": "bmw",
+      "rate": 48000,
+      "velocity": 58.888888888888886,
+      "rpms": {
+        "2": 7600,
+        "3": 7600,
+        "6": 5036.168585365853,
+        "7": 4003.8733658536585
+      },
+      "start": {
+        "counts": {
+          "shift": 0,
+          "lift": 0,
+          "anti": 0,
+          "impact": 0,
+          "landing": 0
+        },
+        "blips": 0,
+        "gear": 6,
+        "peak": 0.681480348110199,
+        "frames": 9600
+      },
+      "up": {
+        "counts": {
+          "shift": 1,
+          "lift": 0,
+          "anti": 0,
+          "impact": 0,
+          "landing": 0
+        },
+        "blips": 0,
+        "gear": 7,
+        "peak": 0.5968825817108154,
+        "frames": 3328
+      },
+      "down": {
+        "counts": {
+          "shift": 2,
+          "lift": 0,
+          "anti": 0,
+          "impact": 0,
+          "landing": 0
+        },
+        "blips": 1,
+        "gear": 6,
+        "peak": 0.731863796710968,
+        "frames": 3840
+      },
+      "sought": {
+        "counts": {
+          "shift": 3,
+          "lift": 1,
+          "anti": 0,
+          "impact": 0,
+          "landing": 0
+        },
+        "blips": 2,
+        "gear": 3,
+        "peak": 0.7825431227684021,
+        "frames": 3968
+      },
+      "resumed": {
+        "counts": {
+          "shift": 4,
+          "lift": 1,
+          "anti": 0,
+          "impact": 1,
+          "landing": 0
+        },
+        "blips": 2,
+        "gear": 7,
+        "peak": 0.6462721824645996,
+        "frames": 3328
+      },
+      "realNext": {
+        "counts": {
+          "shift": 5,
+          "lift": 1,
+          "anti": 0,
+          "impact": 2,
+          "landing": 1
+        },
+        "blips": 3,
+        "gear": 6,
+        "peak": 0.7276317477226257,
+        "frames": 3712
+      }
+    },
+    {
+      "car": "ferrari",
+      "rate": 44100,
+      "velocity": 75.55555555555556,
+      "rpms": {
+        "2": 9250,
+        "3": 9250,
+        "6": 8133.727577370391,
+        "7": 6719.166259566846
+      },
+      "start": {
+        "counts": {
+          "shift": 0,
+          "lift": 0,
+          "anti": 0,
+          "impact": 0,
+          "landing": 0
+        },
+        "blips": 0,
+        "gear": 6,
+        "peak": 0.7609444260597229,
+        "frames": 8320
+      },
+      "up": {
+        "counts": {
+          "shift": 1,
+          "lift": 0,
+          "anti": 0,
+          "impact": 0,
+          "landing": 0
+        },
+        "blips": 0,
+        "gear": 7,
+        "peak": 0.7508701086044312,
+        "frames": 3584
+      },
+      "down": {
+        "counts": {
+          "shift": 2,
+          "lift": 0,
+          "anti": 0,
+          "impact": 0,
+          "landing": 0
+        },
+        "blips": 1,
+        "gear": 6,
+        "peak": 0.80921870470047,
+        "frames": 3072
+      },
+      "sought": {
+        "counts": {
+          "shift": 3,
+          "lift": 1,
+          "anti": 0,
+          "impact": 0,
+          "landing": 0
+        },
+        "blips": 2,
+        "gear": 3,
+        "peak": 0.7985728979110718,
+        "frames": 3072
+      },
+      "resumed": {
+        "counts": {
+          "shift": 4,
+          "lift": 1,
+          "anti": 0,
+          "impact": 1,
+          "landing": 0
+        },
+        "blips": 2,
+        "gear": 7,
+        "peak": 0.7218325138092041,
+        "frames": 3456
+      },
+      "realNext": {
+        "counts": {
+          "shift": 5,
+          "lift": 1,
+          "anti": 0,
+          "impact": 2,
+          "landing": 1
+        },
+        "blips": 3,
+        "gear": 6,
+        "peak": 0.7889823317527771,
+        "frames": 3072
+      }
+    },
+    {
+      "car": "ferrari",
+      "rate": 48000,
+      "velocity": 75.55555555555556,
+      "rpms": {
+        "2": 9250,
+        "3": 9250,
+        "6": 8133.727577370391,
+        "7": 6719.166259566846
+      },
+      "start": {
+        "counts": {
+          "shift": 0,
+          "lift": 0,
+          "anti": 0,
+          "impact": 0,
+          "landing": 0
+        },
+        "blips": 0,
+        "gear": 6,
+        "peak": 0.7596834897994995,
+        "frames": 9088
+      },
+      "up": {
+        "counts": {
+          "shift": 1,
+          "lift": 0,
+          "anti": 0,
+          "impact": 0,
+          "landing": 0
+        },
+        "blips": 0,
+        "gear": 7,
+        "peak": 0.7327132821083069,
+        "frames": 3968
+      },
+      "down": {
+        "counts": {
+          "shift": 2,
+          "lift": 0,
+          "anti": 0,
+          "impact": 0,
+          "landing": 0
+        },
+        "blips": 1,
+        "gear": 6,
+        "peak": 0.8076095581054688,
+        "frames": 3712
+      },
+      "sought": {
+        "counts": {
+          "shift": 3,
+          "lift": 1,
+          "anti": 0,
+          "impact": 0,
+          "landing": 0
+        },
+        "blips": 2,
+        "gear": 3,
+        "peak": 0.7838722467422485,
+        "frames": 3328
+      },
+      "resumed": {
+        "counts": {
+          "shift": 4,
+          "lift": 1,
+          "anti": 0,
+          "impact": 1,
+          "landing": 0
+        },
+        "blips": 2,
+        "gear": 7,
+        "peak": 0.7581976652145386,
+        "frames": 3840
+      },
+      "realNext": {
+        "counts": {
+          "shift": 5,
+          "lift": 1,
+          "anti": 0,
+          "impact": 2,
+          "landing": 1
+        },
+        "blips": 3,
+        "gear": 6,
+        "peak": 0.7700235843658447,
+        "frames": 3328
+      }
+    }
+  ]
+}

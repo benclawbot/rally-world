@@ -4,9 +4,13 @@
 
 *Hero illustration is photorealistic concept art; the gameplay and garage images below are actual engine renders.*
 
-**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=98)** · Desktop and mobile
+**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=99)** · Desktop and mobile
 
 Explore a 576 km² open world based on the supplied map's traced road network, or race eight timed WRC-inspired stages from Welsh mud to Swedish snow. Formerly Fir Pass Rally; the original public URL remains valid.
+
+## V99 · No phantom shifts when scrubbing a replay
+
+Skipping from sixth to second on the replay timeline now sounds like a cut, not three seconds of driving squeezed into a gear change. Seeking, muting, and resuming no longer manufacture a gearbox clunk, turbo lift, or collision. Real shifts and impacts still trigger, and uninterrupted engine sound is unchanged. [Tests and scope](docs/audit-v99/README.md).
 
 ## V98 · Lighter road loading without cutting the view
 

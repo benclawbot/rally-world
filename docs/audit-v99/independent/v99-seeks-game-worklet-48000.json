@@ -1,0 +1,562 @@
+{
+  "browser": "158.0.8127.0",
+  "backend": "worklet",
+  "rate": 48000,
+  "events": [
+    {
+      "what": "boot",
+      "data": {
+        "boot": true,
+        "view": "chase",
+        "live": false,
+        "running": false,
+        "speed": 0,
+        "k": 1,
+        "time": 0.11666666666666665,
+        "s": 0,
+        "auto": true,
+        "filter": 15500,
+        "proc": {
+          "event": {}
+        },
+        "context": "running",
+        "master": "running",
+        "expectMute": "Sound on",
+        "stage": "fafe",
+        "rep": null,
+        "tape": {
+          "length": 0,
+          "duration": 0,
+          "playable": false,
+          "bytes": 0,
+          "damageMode": "surface",
+          "damageBytes": 512,
+          "resultDNF": false
+        },
+        "recovery": "idle"
+      }
+    },
+    {
+      "what": "loaded-production-entry",
+      "data": {
+        "entry": "rally-19538af1b1d5d1c0.js",
+        "sha": "19538af1b1d5d1c04add3b25489d4938d1758f6ad17bffed128270cd52087c06",
+        "workletState": {
+          "gear": 1,
+          "event": {
+            "shift": 0,
+            "lift": 0,
+            "anti": 0,
+            "impact": 0,
+            "landing": 0,
+            "blip": 0
+          },
+          "active": true
+        }
+      }
+    },
+    {
+      "what": "real-camera-cycle",
+      "data": [
+        [
+          "chase",
+          false,
+          15500
+        ],
+        [
+          "driver",
+          true,
+          4100
+        ],
+        [
+          "behind",
+          true,
+          4100
+        ],
+        [
+          "roof",
+          false,
+          15500
+        ]
+      ]
+    },
+    {
+      "what": "recorded-physics-stage-fixture",
+      "data": [
+        {
+          "t": 5.766666666666743,
+          "k": 2,
+          "s": 47.96094037920852,
+          "tape": {
+            "length": 663,
+            "duration": 27.37500000000016,
+            "playable": false,
+            "bytes": 229376,
+            "damageMode": "surface",
+            "damageBytes": 512,
+            "resultDNF": false
+          }
+        },
+        {
+          "t": 7.6333333333335025,
+          "k": 5,
+          "s": 113.38051632250642,
+          "tape": {
+            "length": 887,
+            "duration": 41.97500000000039,
+            "playable": false,
+            "bytes": 229376,
+            "damageMode": "surface",
+            "damageBytes": 512,
+            "resultDNF": false
+          }
+        },
+        {
+          "t": 9.416666666666773,
+          "k": 2,
+          "s": 144.45846354387746,
+          "tape": {
+            "length": 1101,
+            "duration": 53.808333333333685,
+            "playable": false,
+            "bytes": 458752,
+            "damageMode": "surface",
+            "damageBytes": 512,
+            "resultDNF": false
+          }
+        }
+      ]
+    },
+    {
+      "what": "results",
+      "data": {
+        "boot": true,
+        "view": "chase",
+        "live": true,
+        "running": true,
+        "speed": 21.943894873606293,
+        "k": 2,
+        "time": 9.683333333333424,
+        "s": 1880,
+        "auto": false,
+        "cameraInside": false,
+        "filter": 15500,
+        "proc": {
+          "gear": null,
+          "event": {
+            "shift": 3,
+            "lift": 3,
+            "anti": 1,
+            "impact": 1,
+            "landing": 0,
+            "blip": 1
+          },
+          "active": false
+        },
+        "context": "running",
+        "master": "running",
+        "expectMute": "Sound on",
+        "stage": "fafe",
+        "rep": null,
+        "tape": {
+          "length": 1134,
+          "duration": 55.09722222222259,
+          "playable": true,
+          "bytes": 458752,
+          "damageMode": "surface",
+          "damageBytes": 1024,
+          "resultDNF": false
+        },
+        "recovery": "idle"
+      }
+    },
+    {
+      "what": "replay-view-driver",
+      "data": {
+        "actual": "driver",
+        "paused": true,
+        "listener": false,
+        "filter": 15500
+      }
+    },
+    {
+      "what": "replay-view-behind",
+      "data": {
+        "actual": "behind",
+        "paused": true,
+        "listener": false,
+        "filter": 15500
+      }
+    },
+    {
+      "what": "replay-view-cinematic",
+      "data": {
+        "actual": "cinematic",
+        "paused": true,
+        "listener": false,
+        "filter": 15500
+      }
+    },
+    {
+      "what": "replay-view-roof",
+      "data": {
+        "actual": "roof",
+        "paused": true,
+        "listener": false,
+        "filter": 15500
+      }
+    },
+    {
+      "what": "replay-view-chase",
+      "data": {
+        "actual": "chase",
+        "paused": true,
+        "listener": false,
+        "filter": 15500
+      }
+    },
+    {
+      "what": "real-scrubs-while-paused",
+      "data": [
+        {
+          "rep": {
+            "time": 27.1950000000002,
+            "duration": 55.09722222222259,
+            "playing": false,
+            "view": "chase",
+            "s": 47.549196304813606,
+            "clock": 27.19499999999992,
+            "hitCount": 0,
+            "gear": 2,
+            "rpm": 8900,
+            "length": 1134
+          },
+          "proc": {
+            "gear": null,
+            "event": {
+              "shift": 3,
+              "lift": 3,
+              "anti": 1,
+              "impact": 1,
+              "landing": 0,
+              "blip": 1
+            },
+            "active": false
+          },
+          "ctx": "suspended"
+        },
+        {
+          "rep": {
+            "time": 41.7950000000004,
+            "duration": 55.09722222222259,
+            "playing": false,
+            "view": "chase",
+            "s": 112.33836729630188,
+            "clock": 41.79499999999985,
+            "hitCount": 0,
+            "gear": 5,
+            "rpm": 8416.43418817935,
+            "length": 1134
+          },
+          "proc": {
+            "gear": null,
+            "event": {
+              "shift": 3,
+              "lift": 3,
+              "anti": 1,
+              "impact": 1,
+              "landing": 0,
+              "blip": 1
+            },
+            "active": false
+          },
+          "ctx": "suspended"
+        },
+        {
+          "rep": {
+            "time": 53.6283333333337,
+            "duration": 55.09722222222259,
+            "playing": false,
+            "view": "chase",
+            "s": 144.252381575735,
+            "clock": 53.62833333333311,
+            "hitCount": 0,
+            "gear": 2,
+            "rpm": 8026.584832442432,
+            "length": 1134
+          },
+          "proc": {
+            "gear": null,
+            "event": {
+              "shift": 3,
+              "lift": 3,
+              "anti": 1,
+              "impact": 1,
+              "landing": 0,
+              "blip": 1
+            },
+            "active": false
+          },
+          "ctx": "suspended"
+        }
+      ]
+    },
+    {
+      "what": "resume-high-gear",
+      "data": {
+        "before": {
+          "boot": true,
+          "view": "chase",
+          "live": true,
+          "running": true,
+          "speed": 21.943894873606293,
+          "k": 2,
+          "time": 9.683333333333424,
+          "s": 1880,
+          "auto": false,
+          "cameraInside": false,
+          "filter": 15500,
+          "proc": {
+            "gear": null,
+            "event": {
+              "shift": 3,
+              "lift": 3,
+              "anti": 1,
+              "impact": 1,
+              "landing": 0,
+              "blip": 1
+            },
+            "active": false
+          },
+          "context": "suspended",
+          "master": "suspended",
+          "expectMute": "Sound on",
+          "stage": "fafe",
+          "rep": {
+            "time": 41.7950000000004,
+            "duration": 55.09722222222259,
+            "playing": false,
+            "view": "chase",
+            "s": 112.33836729630188,
+            "clock": 41.79499999999985,
+            "hitCount": 0,
+            "gear": 5,
+            "rpm": 8416.43418817935,
+            "length": 1134
+          },
+          "tape": {
+            "length": 1134,
+            "duration": 55.09722222222259,
+            "playable": true,
+            "bytes": 458752,
+            "damageMode": "surface",
+            "damageBytes": 1024,
+            "resultDNF": false
+          },
+          "recovery": "idle"
+        },
+        "after": {
+          "boot": true,
+          "view": "chase",
+          "live": true,
+          "running": true,
+          "speed": 21.943894873606293,
+          "k": 2,
+          "time": 9.683333333333424,
+          "s": 1880,
+          "auto": false,
+          "cameraInside": false,
+          "filter": 15500,
+          "proc": {
+            "gear": 5,
+            "event": {
+              "shift": 3,
+              "lift": 3,
+              "anti": 1,
+              "impact": 1,
+              "landing": 0,
+              "blip": 1
+            },
+            "active": true
+          },
+          "context": "running",
+          "master": "running",
+          "expectMute": "Sound on",
+          "stage": "fafe",
+          "rep": {
+            "time": 41.819400000000385,
+            "duration": 55.09722222222259,
+            "playing": true,
+            "view": "chase",
+            "s": 112.47977596780525,
+            "clock": 41.81939999999983,
+            "hitCount": 0,
+            "gear": 5,
+            "rpm": 8418.59783372962,
+            "length": 1134
+          },
+          "tape": {
+            "length": 1134,
+            "duration": 55.09722222222259,
+            "playable": true,
+            "bytes": 458752,
+            "damageMode": "surface",
+            "damageBytes": 1024,
+            "resultDNF": false
+          },
+          "recovery": "idle"
+        }
+      }
+    },
+    {
+      "what": "processor-transition-history",
+      "data": [
+        {
+          "i": 35,
+          "active": true,
+          "from": 1,
+          "to": 2,
+          "change": {
+            "shift": 1,
+            "lift": 0,
+            "anti": 0,
+            "impact": 0,
+            "landing": 0,
+            "blip": 0
+          }
+        },
+        {
+          "i": 41,
+          "active": true,
+          "from": 2,
+          "to": 2,
+          "change": {
+            "shift": 0,
+            "lift": 1,
+            "anti": 1,
+            "impact": 0,
+            "landing": 0,
+            "blip": 0
+          }
+        },
+        {
+          "i": 42,
+          "active": true,
+          "from": 2,
+          "to": 5,
+          "change": {
+            "shift": 1,
+            "lift": 0,
+            "anti": -1,
+            "impact": 0,
+            "landing": 0,
+            "blip": 0
+          }
+        },
+        {
+          "i": 51,
+          "active": true,
+          "from": 5,
+          "to": 5,
+          "change": {
+            "shift": 0,
+            "lift": 1,
+            "anti": 1,
+            "impact": 0,
+            "landing": 0,
+            "blip": 0
+          }
+        },
+        {
+          "i": 52,
+          "active": true,
+          "from": 5,
+          "to": 2,
+          "change": {
+            "shift": 1,
+            "lift": 0,
+            "anti": -1,
+            "impact": 0,
+            "landing": 0,
+            "blip": 1
+          }
+        },
+        {
+          "i": 60,
+          "active": true,
+          "from": 2,
+          "to": 2,
+          "change": {
+            "shift": 0,
+            "lift": 1,
+            "anti": 1,
+            "impact": 1,
+            "landing": 0,
+            "blip": 0
+          }
+        },
+        {
+          "i": 61,
+          "active": false,
+          "from": 2,
+          "to": null,
+          "change": {
+            "shift": 0,
+            "lift": 0,
+            "anti": 0,
+            "impact": 0,
+            "landing": 0,
+            "blip": 0
+          }
+        },
+        {
+          "i": 64,
+          "active": true,
+          "from": null,
+          "to": 1,
+          "change": {
+            "shift": 0,
+            "lift": 0,
+            "anti": 0,
+            "impact": 0,
+            "landing": 0,
+            "blip": 0
+          }
+        },
+        {
+          "i": 71,
+          "active": false,
+          "from": 1,
+          "to": null,
+          "change": {
+            "shift": 0,
+            "lift": 0,
+            "anti": 0,
+            "impact": 0,
+            "landing": 0,
+            "blip": 0
+          }
+        },
+        {
+          "i": 90,
+          "active": true,
+          "from": null,
+          "to": 5,
+          "change": {
+            "shift": 0,
+            "lift": 0,
+            "anti": 0,
+            "impact": 0,
+            "landing": 0,
+            "blip": 0
+          }
+        }
+      ]
+    }
+  ],
+  "error": [],
+  "route": {
+    "miss": [],
+    "blocked": []
+  }
+}

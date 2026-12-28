@@ -1,0 +1,2 @@
+44100 Hz: 66304 stereo frames bit-identical while continuously active; exact runtime/worklet identity and 6↔7, seeks, mute, resume, real impact/landing/lift PASS.
+48000 Hz: 66304 stereo frames bit-identical while continuously active; exact runtime/worklet identity and 6↔7, seeks, mute, resume, real impact/landing/lift PASS.

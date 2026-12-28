@@ -21289,7 +21289,7 @@ var Rn=class{
     const useNative=()=>{try{this.fallback(c);}catch(e){console.warn('Rally audio unavailable:',e);}};
     if(c.audioWorklet&&globalThis.AudioWorkletNode){
      // Same-origin static path works on hosts that disallow blob: worklets.
-     c.audioWorklet.addModule('assets/rally-audio-4ff254a4801ba00c.js').then(()=>{
+     c.audioWorklet.addModule('assets/rally-audio-35c5b66d841ab8fc.js').then(()=>{
       if(this.ctx!==c||c.state==='closed')return;
       const n=new AudioWorkletNode(c,'fir-pass-drive',{numberOfInputs:0,numberOfOutputs:1,outputChannelCount:[2]});
       n.connect(this.gain);this.node=n;this.live=true;

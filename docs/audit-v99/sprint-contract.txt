@@ -1,0 +1,25 @@
+{ shifts: 13, down: 5 }
+{
+  "entry": "rally-19538af1b1d5d1c0.js",
+  "worklet": "rally-audio-35c5b66d841ab8fc.js",
+  "viaRealController": 1560,
+  "primary": {
+    "shift": 13,
+    "lift": 9,
+    "anti": 1,
+    "impact": 0,
+    "landing": 0
+  },
+  "measuredPeak": 0.7967798709869385,
+  "measuredMaxStep": 0.15928126871585846,
+  "native": {
+    "persistentSources": 7,
+    "gearCuts": 13,
+    "downBlips": 5,
+    "turboReleases": 9,
+    "antiLagEvents": 1,
+    "maxBoost": 0.9999999999999997
+  },
+  "stageProfilesChecked": 8,
+  "pausedQuietAndResumed": true
+}

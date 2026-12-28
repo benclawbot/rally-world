@@ -64,6 +64,13 @@ class RallySynth{
   let gear=bounded(data.gear,-1,9,1),serial=bounded(data.hitSerial,0,1e12,0);
   const changing=this.gear!==null&&gear!==this.gear;
   const landingSerial=bounded(data.landingSerial,0,1e12,0);
+  // A muted/paused/seek baseline is telemetry, NOT an audible gear change or impact.
+  // Keep continuous oscillator/filter histories for the normal soft master fade. Disarm
+  // all event comparisons; the first active frame establishes the new timeline.
+  if(data.active===false){
+   this.gear=null;this.serial=serial;this.landingSerial=landingSerial;
+   this.gateArmed=false;return;
+  }
   if(this.gear!==null&&landingSerial>this.landingSerial&&data.active!==false){
    this.landingLevel=bounded(data.landingImpact/7,.09,1,.22);this.landingAge=0;this.landingPhase=0;
    this.duckRaw=Math.max(this.duckRaw,.75*this.landingLevel);this.eventCounts.landing++;

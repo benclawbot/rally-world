@@ -1,0 +1,22 @@
+{
+  "independentTestedStatic": 425,
+  "finalStagedStatic": 426,
+  "identicalTestedFiles": 425,
+  "extraLegacyWorker": [
+    "world-geometry-worker-a030aaa26fbb87cd.js"
+  ],
+  "onlyFinalDifferenceFromIndependentTestedStage": "Retained prior distinct V97 world-worker URL; V98 and V99 use its unchanged V98 successor. No tested file changed.",
+  "exactChangesFromV98Manifest": {
+    "changed": [
+      "index.html"
+    ],
+    "added": [
+      "assets/rally-audio-35c5b66d841ab8fc.js",
+      "rally-19538af1b1d5d1c0.js"
+    ],
+    "removed": [
+      "rally-579509b4ba501fdb.js"
+    ],
+    "same": 423
+  }
+}
