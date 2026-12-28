@@ -1,0 +1,298 @@
+{
+  "scenario": "countdown",
+  "status": "PASS: countdown",
+  "pageErrors": [],
+  "networkErrors": [],
+  "events": [
+    {
+      "what": "native-WebGL2-and-hashed-production-entry",
+      "ms": 14196,
+      "pass": true,
+      "sha": "cec9a8873de3149b5502e4c345fbeab2650849dbaa9f21d36a8266597f7ba5ce",
+      "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "data": {
+        "stage": "open-world",
+        "world": true,
+        "d": 0,
+        "time": 0,
+        "sim": 0,
+        "speed": 0,
+        "yaw": 0,
+        "off": 0,
+        "hits": 0,
+        "gear": 1,
+        "demo": false,
+        "paused": false,
+        "done": false,
+        "view": "chase",
+        "err": 0,
+        "limited": false,
+        "pose": {
+          "x": 93.79256762934202,
+          "z": 4803.730956397032,
+          "heading": -2.5039911121182397
+        },
+        "weather": 0.20850000000009278,
+        "trial": {
+          "id": "dunes-sprint",
+          "phase": "countdown",
+          "mode": "duel",
+          "difficulty": "elite",
+          "t": 0,
+          "next": 0,
+          "valid": true,
+          "reason": null
+        },
+        "replay": null,
+        "tape": null,
+        "practice": false,
+        "recovery": {
+          "phase": "idle",
+          "kind": null,
+          "epoch": 0,
+          "losses": 0,
+          "detail": ""
+        }
+      }
+    },
+    {
+      "what": "fresh-rival-countdown-originally-valid",
+      "ms": 14196,
+      "pass": true
+    },
+    {
+      "what": "standard-loss-extension-available",
+      "ms": 14254,
+      "pass": true
+    },
+    {
+      "what": "real-native-context-lost-prevented",
+      "ms": 33206,
+      "pass": true
+    },
+    {
+      "what": "actual-simulation-enters-lost-phase",
+      "ms": 33206,
+      "pass": true,
+      "phase": {
+        "phase": "lost",
+        "kind": "trial",
+        "epoch": 1,
+        "losses": 1,
+        "detail": "Waiting for the graphics device. Your drive is frozen in this tab."
+      }
+    },
+    {
+      "what": "clock-vehicle-weather-rival-frozen-during-loss",
+      "ms": 33526,
+      "pass": true,
+      "state": {
+        "x": 93.79256762934202,
+        "z": 4803.730956397032,
+        "heading": -2.5039911121182397,
+        "d": 0,
+        "vel": 0,
+        "gear": 1,
+        "hits": 0,
+        "clock": 0,
+        "t": 0,
+        "elapsed": 0.20850000000009278,
+        "trial": {
+          "phase": "countdown",
+          "countdown": 2.7916666666666674,
+          "elapsed": 0,
+          "next": 0,
+          "mode": "duel",
+          "difficulty": "elite"
+        },
+        "rival": {
+          "active": true,
+          "finished": false,
+          "elapsed": 0,
+          "progress": 0,
+          "next": 0,
+          "reason": null,
+          "name": "BMW M4",
+          "model": "bmw",
+          "difficulty": "elite",
+          "x": 96.1227924433745,
+          "z": 4802.004673593994,
+          "heading": -2.5039911121182397,
+          "speed": 0,
+          "brake": true,
+          "gateCount": 38,
+          "collisions": 0
+        },
+        "replay": null,
+        "tape": null
+      }
+    },
+    {
+      "what": "new-renderer-presented-clean-frame",
+      "ms": 52768,
+      "pass": true,
+      "recovery": {
+        "phase": "ready",
+        "kind": "trial",
+        "epoch": 2,
+        "losses": 1,
+        "detail": "Graphics restored. Your position is preserved. Continue without a personal best, or start a fresh ranked attempt."
+      },
+      "stats": {
+        "w": 762,
+        "h": 540
+      }
+    },
+    {
+      "what": "same-document-car-course-weather-and-event-identity",
+      "ms": 52768,
+      "pass": true,
+      "sameDocument": true,
+      "sameVehicle": true,
+      "sameCourse": true,
+      "sameWeather": true,
+      "sameRace": true
+    },
+    {
+      "what": "all-physics-weather-race-rival-replay-values-held",
+      "ms": 52785,
+      "pass": true,
+      "held": {
+        "x": 93.79256762934202,
+        "z": 4803.730956397032,
+        "heading": -2.5039911121182397,
+        "d": 0,
+        "vel": 0,
+        "gear": 1,
+        "hits": 0,
+        "clock": 0,
+        "t": 0,
+        "elapsed": 0.20850000000009278,
+        "trial": {
+          "phase": "countdown",
+          "countdown": 2.7916666666666674,
+          "elapsed": 0,
+          "next": 0,
+          "mode": "duel",
+          "difficulty": "elite"
+        },
+        "rival": {
+          "active": true,
+          "finished": false,
+          "elapsed": 0,
+          "progress": 0,
+          "next": 0,
+          "reason": null,
+          "name": "BMW M4",
+          "model": "bmw",
+          "difficulty": "elite",
+          "x": 96.1227924433745,
+          "z": 4802.004673593994,
+          "heading": -2.5039911121182397,
+          "speed": 0,
+          "brake": true,
+          "gateCount": 38,
+          "collisions": 0
+        },
+        "replay": null,
+        "tape": null
+      },
+      "restored": {
+        "x": 93.79256762934202,
+        "z": 4803.730956397032,
+        "heading": -2.5039911121182397,
+        "d": 0,
+        "vel": 0,
+        "gear": 1,
+        "hits": 0,
+        "clock": 0,
+        "t": 0,
+        "elapsed": 0.20850000000009278,
+        "trial": {
+          "phase": "countdown",
+          "countdown": 2.7916666666666674,
+          "elapsed": 0,
+          "next": 0,
+          "mode": "duel",
+          "difficulty": "elite"
+        },
+        "rival": {
+          "active": true,
+          "finished": false,
+          "elapsed": 0,
+          "progress": 0,
+          "next": 0,
+          "reason": null,
+          "name": "BMW M4",
+          "model": "bmw",
+          "difficulty": "elite",
+          "x": 96.1227924433745,
+          "z": 4802.004673593994,
+          "heading": -2.5039911121182397,
+          "speed": 0,
+          "brake": true,
+          "gateCount": 38,
+          "collisions": 0
+        },
+        "replay": null,
+        "tape": null
+      }
+    },
+    {
+      "what": "one-modal-no-duplicate-restore-action",
+      "ms": 52785,
+      "pass": true
+    },
+    {
+      "what": "native-context-restored",
+      "ms": 52785,
+      "pass": true
+    },
+    {
+      "what": "native-loss-itself-invalidates-valid-countdown",
+      "ms": 52786,
+      "pass": true,
+      "before": {
+        "id": "dunes-sprint",
+        "phase": "countdown",
+        "mode": "duel",
+        "difficulty": "elite",
+        "t": 0,
+        "next": 0,
+        "valid": true,
+        "reason": null
+      },
+      "after": {
+        "id": "dunes-sprint",
+        "phase": "countdown",
+        "mode": "duel",
+        "difficulty": "elite",
+        "t": 0,
+        "next": 0,
+        "valid": false,
+        "reason": "Graphics interruption \u00b7 practice"
+      }
+    },
+    {
+      "what": "activated-visible-rw95-restart",
+      "ms": 52787,
+      "pass": true
+    },
+    {
+      "what": "new-rival-countdown-valid",
+      "ms": 52832,
+      "pass": true
+    },
+    {
+      "what": "final-active-context-healthy",
+      "ms": 52833,
+      "pass": true
+    },
+    {
+      "what": "PASSED",
+      "ms": 52833,
+      "which": "countdown"
+    }
+  ]
+}

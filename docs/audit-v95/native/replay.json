@@ -1,0 +1,350 @@
+{
+  "scenario": "replay",
+  "status": "PASS: replay",
+  "pageErrors": [],
+  "networkErrors": [],
+  "events": [
+    {
+      "what": "native-WebGL2-and-hashed-production-entry",
+      "ms": 6074,
+      "pass": true,
+      "sha": "cec9a8873de3149b5502e4c345fbeab2650849dbaa9f21d36a8266597f7ba5ce",
+      "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "data": {
+        "stage": "fafe",
+        "world": false,
+        "d": 0,
+        "time": 0,
+        "sim": 0.075,
+        "speed": 0,
+        "yaw": 0,
+        "off": 0,
+        "hits": 0,
+        "gear": 1,
+        "demo": false,
+        "paused": false,
+        "done": false,
+        "view": "chase",
+        "err": 0,
+        "limited": false,
+        "trial": null,
+        "replay": null,
+        "tape": {
+          "length": 0,
+          "duration": 0,
+          "playable": false,
+          "bytes": 0,
+          "damageMode": "surface",
+          "damageBytes": 512,
+          "resultDNF": false
+        },
+        "practice": false,
+        "recovery": {
+          "phase": "idle",
+          "kind": null,
+          "epoch": 0,
+          "losses": 0,
+          "detail": ""
+        }
+      }
+    },
+    {
+      "what": "actual-simulation-advanced",
+      "ms": 21583,
+      "pass": true,
+      "data": {
+        "stage": "fafe",
+        "world": false,
+        "d": 18.077016877428637,
+        "time": 13.3166666666667,
+        "sim": 2.258333333333328,
+        "speed": 15.296617789316258,
+        "yaw": -0.02350012194065724,
+        "off": 0,
+        "hits": 0,
+        "gear": 2,
+        "demo": false,
+        "paused": false,
+        "done": false,
+        "view": "chase",
+        "err": 0,
+        "limited": true,
+        "trial": null,
+        "replay": null,
+        "tape": {
+          "length": 263,
+          "duration": 13.316666666666636,
+          "playable": false,
+          "bytes": 229376,
+          "damageMode": "surface",
+          "damageBytes": 512,
+          "resultDNF": false
+        },
+        "practice": false,
+        "recovery": {
+          "phase": "idle",
+          "kind": null,
+          "epoch": 0,
+          "losses": 0,
+          "detail": ""
+        }
+      }
+    },
+    {
+      "what": "actual-result-writer-after-seeded-last-28cm",
+      "ms": 21697,
+      "message": "Personal best \u00b7 Audi A3 / clean (no recovery)   /   0 barrier contacts   /   Flying finish 80 km/h   /   Press Enter or A to drive again",
+      "data": {
+        "stage": "fafe",
+        "world": false,
+        "d": 1880,
+        "time": 13.333333333333366,
+        "sim": 2.2749999999999946,
+        "speed": 22.110467597348578,
+        "yaw": 0.00021202369131878562,
+        "off": 0,
+        "hits": 0,
+        "gear": 2,
+        "demo": false,
+        "paused": false,
+        "done": true,
+        "view": "chase",
+        "err": 0,
+        "limited": false,
+        "trial": null,
+        "replay": null,
+        "tape": {
+          "length": 266,
+          "duration": 13.333333333333304,
+          "playable": true,
+          "bytes": 229376,
+          "damageMode": "surface",
+          "damageBytes": 512,
+          "resultDNF": false
+        },
+        "practice": false,
+        "recovery": {
+          "phase": "idle",
+          "kind": null,
+          "epoch": 0,
+          "losses": 0,
+          "detail": ""
+        }
+      }
+    },
+    {
+      "what": "real-run-replay-tape-ready",
+      "ms": 21697,
+      "pass": true,
+      "tape": {
+        "length": 266,
+        "duration": 13.333333333333304,
+        "playable": true,
+        "bytes": 229376,
+        "damageMode": "surface",
+        "damageBytes": 512,
+        "resultDNF": false
+      }
+    },
+    {
+      "what": "standard-loss-extension-available",
+      "ms": 27731,
+      "pass": true
+    },
+    {
+      "what": "real-native-context-lost-prevented",
+      "ms": 48991,
+      "pass": true
+    },
+    {
+      "what": "actual-simulation-enters-lost-phase",
+      "ms": 48991,
+      "pass": true,
+      "phase": {
+        "phase": "lost",
+        "kind": "replay",
+        "epoch": 1,
+        "losses": 1,
+        "detail": "Waiting for the graphics device. Your drive is frozen in this tab."
+      }
+    },
+    {
+      "what": "clock-vehicle-weather-rival-frozen-during-loss",
+      "ms": 49312,
+      "pass": true,
+      "state": {
+        "d": 1880,
+        "vel": 22.110467597348578,
+        "gear": 2,
+        "hits": 0,
+        "clock": 13.333333333333366,
+        "t": 2.2749999999999946,
+        "trial": null,
+        "rival": {
+          "active": false,
+          "finished": false,
+          "elapsed": null,
+          "progress": 0,
+          "next": 0
+        },
+        "replay": {
+          "time": 2.7767999999999518,
+          "duration": 13.333333333333304,
+          "playing": false,
+          "view": "cinematic",
+          "s": 2.1825975868619003,
+          "clock": 2.7767999999999557,
+          "hitCount": 0,
+          "gear": 1,
+          "rpm": 4056.2827337014382,
+          "length": 266
+        },
+        "tape": {
+          "length": 266,
+          "duration": 13.333333333333304,
+          "playable": true,
+          "bytes": 229376,
+          "damageMode": "surface",
+          "damageBytes": 512,
+          "resultDNF": false
+        }
+      }
+    },
+    {
+      "what": "new-renderer-presented-clean-frame",
+      "ms": 54139,
+      "pass": true,
+      "recovery": {
+        "phase": "ready",
+        "kind": "replay",
+        "epoch": 2,
+        "losses": 1,
+        "detail": "Graphics restored. Your recorded run and replay position are intact."
+      },
+      "stats": {
+        "w": 762,
+        "h": 540
+      }
+    },
+    {
+      "what": "same-document-car-course-weather-and-event-identity",
+      "ms": 54139,
+      "pass": true,
+      "sameDocument": true,
+      "sameVehicle": true,
+      "sameCourse": true,
+      "sameWeather": true,
+      "sameRace": true
+    },
+    {
+      "what": "all-physics-weather-race-rival-replay-values-held",
+      "ms": 54141,
+      "pass": true,
+      "held": {
+        "d": 1880,
+        "vel": 22.110467597348578,
+        "gear": 2,
+        "hits": 0,
+        "clock": 13.333333333333366,
+        "t": 2.2749999999999946,
+        "trial": null,
+        "rival": {
+          "active": false,
+          "finished": false,
+          "elapsed": null,
+          "progress": 0,
+          "next": 0
+        },
+        "replay": {
+          "time": 2.7767999999999518,
+          "duration": 13.333333333333304,
+          "playing": false,
+          "view": "cinematic",
+          "s": 2.1825975868619003,
+          "clock": 2.7767999999999557,
+          "hitCount": 0,
+          "gear": 1,
+          "rpm": 4056.2827337014382,
+          "length": 266
+        },
+        "tape": {
+          "length": 266,
+          "duration": 13.333333333333304,
+          "playable": true,
+          "bytes": 229376,
+          "damageMode": "surface",
+          "damageBytes": 512,
+          "resultDNF": false
+        }
+      },
+      "restored": {
+        "d": 1880,
+        "vel": 22.110467597348578,
+        "gear": 2,
+        "hits": 0,
+        "clock": 13.333333333333366,
+        "t": 2.2749999999999946,
+        "trial": null,
+        "rival": {
+          "active": false,
+          "finished": false,
+          "elapsed": null,
+          "progress": 0,
+          "next": 0
+        },
+        "replay": {
+          "time": 2.7767999999999518,
+          "duration": 13.333333333333304,
+          "playing": false,
+          "view": "cinematic",
+          "s": 2.1825975868619003,
+          "clock": 2.7767999999999557,
+          "hitCount": 0,
+          "gear": 1,
+          "rpm": 4056.2827337014382,
+          "length": 266
+        },
+        "tape": {
+          "length": 266,
+          "duration": 13.333333333333304,
+          "playable": true,
+          "bytes": 229376,
+          "damageMode": "surface",
+          "damageBytes": 512,
+          "resultDNF": false
+        }
+      }
+    },
+    {
+      "what": "one-modal-no-duplicate-restore-action",
+      "ms": 54141,
+      "pass": true
+    },
+    {
+      "what": "native-context-restored",
+      "ms": 54141,
+      "pass": true
+    },
+    {
+      "what": "paused-replay-and-tape-preserved",
+      "ms": 54141,
+      "pass": true
+    },
+    {
+      "what": "activated-visible-rw95-resume",
+      "ms": 54142,
+      "pass": true
+    },
+    {
+      "what": "final-active-context-healthy",
+      "ms": 54353,
+      "pass": true
+    },
+    {
+      "what": "PASSED",
+      "ms": 54353,
+      "which": "replay"
+    }
+  ]
+}

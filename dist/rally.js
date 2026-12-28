@@ -5179,7 +5179,7 @@ const Greenvale=(()=>{
  const active=typeof location!=='undefined'&&new URLSearchParams(location.search).get('mode')==='world'&&new URLSearchParams(location.search).get('event')==='greenvale';
  const distances=[205,390,570,755,940,1090,1245,1410,1580,1745];
  const key='rallyWorld.greenvale.310.v1';let recordKey=key,legacyBestV85=0;
- let route,owner,elapsed=0,next=0,best=0,record=false,timingLimitedV85=false,element,summary='';
+ let route,owner,elapsed=0,next=0,best=0,record=false,timingLimitedV85=false,graphicsInvalidV95=false,element,summary='';
  function gates(world){
    if(owner===world)return route;
    const points=world.edges[310].points;
@@ -5196,7 +5196,7 @@ const Greenvale=(()=>{
    return {...world.spawn(p.x,p.z),heading:Math.atan2(a.x-p.x,a.z-p.z)};
  }
  function reset(){
-   next=0;elapsed=0;record=false;timingLimitedV85=false;summary='';
+   next=0;elapsed=0;record=false;timingLimitedV85=false;graphicsInvalidV95=false;summary='';
    const legacyKey=key+(RallyDamagePrototype.getMode()==='full'?'.full':'');recordKey=legacyKey+'.clock-v85';best=0;legacyBestV85=0;try{best=Number(localStorage.getItem(recordKey))||0;legacyBestV85=Number(localStorage.getItem(legacyKey))||0}catch{}
  }
  function tick(car,old,x,z,dt){
@@ -5211,7 +5211,7 @@ const Greenvale=(()=>{
    if(Math.abs(across)>5.05)return;
    if(!next){elapsed=dt*(1-f);timingLimitedV85=car._droppedFrameV85>0;}
    if(++next===distances.length){
-     elapsed-=dt*(1-f);record=!timingLimitedV85&&(!best||elapsed<best);
+     elapsed-=dt*(1-f);record=!graphicsInvalidV95&&!timingLimitedV85&&(!best||elapsed<best);
      if(record){best=elapsed;try{localStorage.setItem(recordKey,String(elapsed))}catch{}}
    }
  }
@@ -5227,7 +5227,7 @@ const Greenvale=(()=>{
    const arrow=Math.abs(delta)>1.9?'TURN BACK':delta<-.22?'↖':delta>.22?'↗':'↑';
    const medal=elapsed<=60?'GOLD':elapsed<=75?'SILVER':elapsed<=95?'BRONZE':'FINISH';
    const top=next===0?'GREENVALE  /  1.54 KM':g?'GREENVALE  /  '+next+' OF '+distances.length:medal+'  /  '+Di(elapsed);
-   const bottom=!next?'Cross the arch to start':g?arrow+'  '+d+' m   ·   '+Di(elapsed):(timingLimitedV85?'No best: long frame interruption':record?'New best · fixed clock':'Best '+Di(best)+' · fixed clock')+(legacyBestV85?' · legacy '+Di(legacyBestV85):'')+'   ·   R to retry';
+   const bottom=!next?'Cross the arch to start':g?arrow+'  '+d+' m   ·   '+Di(elapsed):(graphicsInvalidV95?'Practice · No best: graphics interruption':timingLimitedV85?'No best: long frame interruption':record?'New best · fixed clock':'Best '+Di(best)+' · fixed clock')+(legacyBestV85?' · legacy '+Di(legacyBestV85):'')+'   ·   R to retry';
    if(summary===top+bottom)return;
    summary=top+bottom;
    element.innerHTML='<span style="color:#ffcd68">'+top+'</span><br>'+bottom;
@@ -5274,7 +5274,7 @@ const Greenvale=(()=>{
      }));
    });
  }
- return {active,spawn,tick,hud,geometry,reset,get state(){return {next,elapsed,record,best}}};
+ return {active,spawn,tick,hud,geometry,reset,graphicsInterrupted(){if(next<distances.length)graphicsInvalidV95=true},get state(){return {next,elapsed,record,best,graphicsInvalidV95,finished:next===distances.length}}};
 })();
 
 
@@ -6050,7 +6050,7 @@ const RegionalTrialsUI=(()=>{
     const frame=car.frame(innerWidth/innerHeight,ze);await Et.prewarmWorld(frame,(done,total)=>{Ui('#load i').style.width=(90*done/Math.max(1,total))+'%';el('message').textContent='Preparing race start · '+done+' / '+total+' tiles';},(done,total)=>{Ui('#load i').style.width=(90+10*done/Math.max(1,total))+'%'});
    }
    session.start();se('boot',false);closeAndResume();hud(car);return true;
-  }catch(err){cancel();se('boot',false);if(relocated)rt(false);st('Unable to stage race: '+(err?.message||err));return false;}
+  }catch(err){if(relocated&&rallyContextV95.active&&current()?.phase==='preparing'){session.start();se('boot',false);return true;}cancel();se('boot',false);if(relocated)rt(false);st('Unable to stage race: '+(err?.message||err));return false;}
   finally{job=null;drawMap?.();}
  }
  function deepLink(){const q=new URLSearchParams(location.search),t=api.get(world||RallyWorld.get(),q.get('trial'));if(!t||!T.c.world||Greenvale.active)return;
@@ -6110,7 +6110,7 @@ const RegionalTrialsUI=(()=>{
   const main=e.phase==='countdown'?String(Math.max(1,Math.ceil(e.countdown))):now-goAt<600?'GO!':time(e.elapsed)+' · CP '+Math.min(e.next,e.trial.gates.length)+' / '+e.trial.gates.length+'   '+arrow+' '+d+' m';
   const text=e.trial.name+'\n'+main+'\n'+(e.mode==='duel'?(r?.name||r?.model||'Rival')+' · '+e.difficulty.toUpperCase()+' · '+rank:'SOLO · Closed course')+' · '+(e.valid?'PB '+time(e.best):e.reason);
   const box=el('regional-trial-hud');box.hidden=Se||!In;if(text!==hudLabel){box.textContent=text;hudLabel=text;}}
- return {active,current,locked,setup,markup,openMap,render,pick,mini,hud,preStep,physics,recover,carChanging,deepLink,restart,leave,cancel,resultOpen,key,selectCycle,ids,rivalStatus,loading:()=>!!job,pins:()=>pins.slice()};
+ return {graphicsInterrupted(){session.invalidate('Graphics interruption · practice')},active,current,locked,setup,markup,openMap,render,pick,mini,hud,preStep,physics,recover,carChanging,deepLink,restart,leave,cancel,resultOpen,key,selectCycle,ids,rivalStatus,loading:()=>!!job,pins:()=>pins.slice()};
 })();
 
 const RallyWorld=(()=>{
@@ -6239,7 +6239,7 @@ function switchResidentCar(id){
     cockpitVariants[spec.id]?loadCockpitVariant(spec.id).catch(err=>{console.warn("Using original cockpit fallback:",err.message);return null}):Promise.resolve(null),RallyStage.loadWreckSidecarV3(spec)]);
    if(bitmap.status==="fulfilled")paint=bitmap.value;
    if(mesh.status==="rejected")throw mesh.reason;if(bitmap.status==="rejected")throw bitmap.reason;if(variant.status==="rejected")throw variant.reason;
-   if(T!==car||Et!==renderer||!T.c.world)throw Error("The active drive changed");
+   if(T!==car||Et!==renderer||!T.c.world||rallyContextV95.active)throw Error("The active drive changed");
    renderer.installWorldCar(spec,{mesh:mesh.value,paint,variant:variant.value,wreck:wreck.status==="fulfilled"?wreck.value:null});
    try{renderer.prewarmDamage?.(car.frame(innerWidth/innerHeight,"chase"))}catch(err){console.warn("Vehicle shader warm-up:",err?.message||err)}
    try{ee.changeCar(id)}catch(err){console.warn("Car audio:",err.message)}
@@ -14343,8 +14343,8 @@ async function rallyProcAsset(n){
  }
  return a;}catch(e){if(/^proc[-/]/.test(n))throw rallyBootV85.proc(e);throw e}
 }
-async function Vs(r){
- rallyBootV85.begin();
+async function Vs(r,residentCourseV95=null){
+ if(!residentCourseV95)rallyBootV85.begin();
  let e=0,total=0,t={},world=RallyWorld.enabled(),selected=world?RallyStage.find("ouninpohja"):RallyStage.active();
  const visual=[...new Set(Object.values(RallyStage.maps(world?{...selected,world:true}:selected)))];
  const requested=Ri.concat(visual,RallyStage.sedan.file);if(RallyStage.sedan.paint)requested.push(RallyStage.sedan.paint);
@@ -14356,7 +14356,7 @@ async function Vs(r){
  }else{
   const custom=selected.id!=="fir-pass",rest=requested.filter(n=>!["cabin.raw","indices.raw","cabin.json"].includes(n)&&(!custom||!RallyStage.files.has(n)));
   total=rest.length+2+(custom?1:0)+(cockpitVariants[RallyStage.sedan.id]?1:0);
-  const pack=world?Promise.resolve().then(async()=>{Object.assign(t,{"course.json":RallyWorld.createCourse(),"ranges.json":[],"grove.json":Array(19).fill(0),"earth.raw":new ArrayBuffer(0),"grove.raw":new ArrayBuffer(0)});t["world.assets"]=await RallyWorldAssets.load();t["world-assets.json"]=t["world.assets"];t.worldAssets=t["world.assets"];t.worldTraffic=await RallyWorldTrafficRender.load();r(++e/total,e,total)}):custom?RallyStage.fetchPack(selected).then(data=>{Object.assign(t,data);r(++e/total,e,total)}):null;
+  const pack=world?Promise.resolve().then(async()=>{Object.assign(t,{"course.json":residentCourseV95||RallyWorld.createCourse(),"ranges.json":[],"grove.json":Array(19).fill(0),"earth.raw":new ArrayBuffer(0),"grove.raw":new ArrayBuffer(0)});t["world.assets"]=await RallyWorldAssets.load();t["world-assets.json"]=t["world.assets"];t.worldAssets=t["world.assets"];t.worldTraffic=await RallyWorldTrafficRender.load();r(++e/total,e,total)}):custom?RallyStage.fetchPack(selected).then(data=>{Object.assign(t,data);r(++e/total,e,total)}):null;
   const id=RallyStage.sedan.id,addendum=cockpitVariants[id]?loadCockpitVariant(id).then(v=>{t["cabin.variant"]=v}).catch(error=>{console.warn("Using original cockpit fallback:",error.message)}).finally(()=>r(++e/total,e,total)):null;
   await Promise.all([pack,addendum,loadCockpitPack().then(mesh=>{Object.assign(t,mesh);r(++e/total,e,total)}),...rest.map(async n=>{t[n]=await rallyProcAsset(n);r(++e/total,e,total)})]);
  }
@@ -15701,7 +15701,7 @@ function create(gl,world,params={}){
    return await runLakeSteps(unpackLake(data,n));
   }finally{if(timer)clearTimeout(timer);}
  }
- let warming=null;
+ let warming=null,abandonedLakeV95=false;
  async function prewarm(onProgress){
   if(small)return;
   if(warming)return warming;
@@ -15711,21 +15711,21 @@ function create(gl,world,params={}){
    let next=0,done=0,uploads=Promise.resolve();
    // Two bounded requests, at most one GPU upload per queued turn. Loader waits
    // for completion before accepting driving input, and desktop keeps the VAOs.
-   async function lane(){for(;;){const j=next++;if(j>=all.length)break;const l=all[j],key=l.id??l.name,e=bakedLakeIndex[String(key)];
+   async function lane(){for(;;){if(abandonedLakeV95)throw Error("Renderer superseded");const j=next++;if(j>=all.length)break;const l=all[j],key=l.id??l.name,e=bakedLakeIndex[String(key)];
      if(cache.has(key)){onProgress?.(++done,all.length);continue;}
      let g;
      if(ok&&e&&e[0]===points(l).length&&e[3]===lakeShape(l)){
       try{g=await loadBakedLake(e);stats.baked++;}catch{/* Missing/offline/incompatible pack: same canonical geometry, cooperatively. */}
      }
-     if(!g){stats.bakeFallback++;g=await runLakeSteps(buildLakeFallback(world,l,false));}
-     await (uploads=uploads.then(async()=>{await lakeTick();mesh(l,g);onProgress?.(++done,all.length);}));
+     if(abandonedLakeV95)throw Error("Renderer superseded");if(!g){stats.bakeFallback++;g=await runLakeSteps(buildLakeFallback(world,l,false));}
+     await (uploads=uploads.then(async()=>{await lakeTick();if(abandonedLakeV95)throw Error("Renderer superseded");mesh(l,g);onProgress?.(++done,all.length);}));
    }}
    await Promise.all([lane(),lane()]);
   })();
   try{return await warming;}catch(e){warming=null;throw e;}
  }
  /* LAKE_GEOMETRY_BAKE_V1_END */
- return{plan,complete,uniforms,draw,stats,active:()=>active,prewarm};
+ return{abandonV95(){abandonedLakeV95=true},plan,complete,uniforms,draw,stats,active:()=>active,prewarm};
 }
 const glsl=`
 uniform sampler2D mirrorTex;
@@ -16665,7 +16665,7 @@ function create(gl,world,loaded,params={}){const assets=loaded['world.assets']||
  // replacement is complete. Split CPU generation, packing, GL uploads and
  // disposal across frames. The boot path drains the identical generator.
  const streamClock=()=>typeof performance!=='undefined'?performance.now():Date.now();
- let pending=[],bootTileTotalV64=0,tileWorker=null,workerJobs=[],activeLoad=null,evictQueue=[];
+ let pending=[],bootTileTotalV64=0,tileWorker=null,bootWorkerV95=null,abandonedV95=false,workerJobs=[],activeLoad=null,evictQueue=[];
  let pcActive=false,pcBootMode=false,pcDirty=true,pcLastX=NaN,pcLastZ=NaN,pcTodo=[],pcVisible=[];
  const pcReady=new Map,pcJobs=new Map,pcVisibleRadius=(leanWorld?190:565)+.708*TILE,pcWake=pcVisibleRadius+322,pcKeep=pcWake+224;
  const pcStat=stats.pcDecor={requested:0,ready:0,decoded:0,fallback:0,drawHolds:0,residentFallbackFrames:0,lateTiles:0,peakTiles:0,retainedBytes:0};
@@ -16836,8 +16836,8 @@ function create(gl,world,loaded,params={}){const assets=loaded['world.assets']||
  async function prewarm(f,progress){
   // The same exact initial prepare queue is drained in bounded cooperative
   // chunks. Yield often enough that the browser can repaint the loading UI.
-  if(tileWorker){tileWorker.close();tileWorker=null;}if(activeLoad){activeLoad.work.return();activeLoad=null;}workerJobs=[];for(const j of pcJobs.values())j.it?.return?.();pcJobs.clear();pcActive=!small&&!!globalThis.WorldUnderstory?.buildSteps;pcBootMode=pcActive;let p=prepare(f,"queue"),notify=0,slice=Date.now();const pool=globalThis.WorldGeometryWorkersV64?.start(pending.slice(),{seed:world.seed,small,assets,event:Greenvale.active,decorRadius:pcActive?pcWake+32:0})||null;
-  try{do{if(pool&&!pool.failed&&pending.length){const [d,a,b,detail]=pending[0];let generated=null;try{generated=await pool.get(a,b,detail);}catch{}p=prepare(f,"worker",generated);}else p=prepare(f,true);const now=Date.now();if(now-notify>=60||p.done===p.total){notify=now;progress(pcActive?.97*p.done:p.done,p.total);}
+  if(tileWorker){tileWorker.close();tileWorker=null;}if(activeLoad){activeLoad.work.return();activeLoad=null;}workerJobs=[];for(const j of pcJobs.values())j.it?.return?.();pcJobs.clear();pcActive=!small&&!!globalThis.WorldUnderstory?.buildSteps;pcBootMode=pcActive;let p=prepare(f,"queue"),notify=0,slice=Date.now();const pool=bootWorkerV95=globalThis.WorldGeometryWorkersV64?.start(pending.slice(),{seed:world.seed,small,assets,event:Greenvale.active,decorRadius:pcActive?pcWake+32:0})||null;
+  try{do{if(abandonedV95)throw Error("Renderer superseded");if(pool&&!pool.failed&&pending.length){const [d,a,b,detail]=pending[0];let generated=null;try{generated=await pool.get(a,b,detail);}catch{}if(abandonedV95)throw Error("Renderer superseded");p=prepare(f,"worker",generated);}else p=prepare(f,true);const now=Date.now();if(now-notify>=60||p.done===p.total){notify=now;progress(pcActive?.97*p.done:p.done,p.total);}
     if(p.done<p.total&&(!pool||pool.failed||Date.now()-slice>=24)){if(typeof scheduler!=='undefined'&&typeof scheduler.yield==='function')await scheduler.yield();else await new Promise(r=>setTimeout(r,0));slice=Date.now();}
   }while(p.done<p.total);
     if(pool?.retain?.())tileWorker=pool;
@@ -16845,10 +16845,10 @@ function create(gl,world,loaded,params={}){const assets=loaded['world.assets']||
      pcPlan();const total=pcTodo.length;let last=0;
      // Worker path usually completed these during tile boot. Without Workers, warm exact
      // visible assets cooperatively. Never push a full deterministic plant build into paint.
-     while(pcTodo.some(e=>!pcReady.has(e.k))){pcTickDecor(true);const now=Date.now();if(now-last>80){last=now;progress(p.total*(.97+.03*(1-pcTodo.filter(e=>!pcReady.has(e.k)).length/Math.max(1,total))),p.total);}if(typeof scheduler!=='undefined'&&scheduler.yield)await scheduler.yield();else await new Promise(r=>setTimeout(r,1));}
+     while(pcTodo.some(e=>!pcReady.has(e.k))){if(abandonedV95)throw Error("Renderer superseded");pcTickDecor(true);const now=Date.now();if(now-last>80){last=now;progress(p.total*(.97+.03*(1-pcTodo.filter(e=>!pcReady.has(e.k)).length/Math.max(1,total))),p.total);}if(typeof scheduler!=='undefined'&&scheduler.yield)await scheduler.yield();else await new Promise(r=>setTimeout(r,1));}
      pcBootMode=false;progress(p.total,p.total);
     }
-   }finally{if(!tileWorker)pool?.close();}
+   }finally{if(!tileWorker)pool?.close();bootWorkerV95=null;}
  }
  function bind(program,matrix,pass){gl.useProgram(program.p);if(program.u.vp)gl.uniformMatrix4fv(program.u.vp,false,matrix);if(program.u.passKind)gl.uniform1i(program.u.passKind,pass);if(program.u.worldOrigin)gl.uniform4f(program.u.worldOrigin,cx,cz,0,0);}
  function visible(t,matrix,pass){const x=(t.ix+.5)*TILE,z=(t.iz+.5)*TILE,d=Math.hypot(x-cx,z-cz);if(pass===3)return d<440;if(pass===1||pass===2)return d<1100;return d<farRadius+TILE;}
@@ -17091,7 +17091,7 @@ function create(gl,world,loaded,params={}){const assets=loaded['world.assets']||
  for(let i=0;i<groups.length;i++){const a=groups[i],m=cfg.plantMeta[i];if(!a.length||!m)continue;attributes(cfg.plantVAO,3,48,offsets[i+3]);gl.drawArraysInstanced(gl.TRIANGLES,m[0],m[1],a.length/12);drawCount++;}
  (stats.vegetation??={})[pass]={draws:drawCount,crownInstances:cards.length/16,brushInstances:shrubs.length/16,bladeInstances:vergeCards.length/16,meshInstances:groups.reduce((n,g)=>n+g.length/12,0),streamBytes:floatCount*4,horizonHidden:hidden,horizonRadius:occlusion?horizonRadius:0};
  }
- return{prepare,prewarm,draw,drawRoadDepthV64,drawPlants,pcVisualReady,stats,colliders:(x,z,r)=>colliders(world,x,z,r)};}
+ return{abandonV95(){abandonedV95=true;bootWorkerV95?.close();if(tileWorker!==bootWorkerV95)tileWorker?.close();bootWorkerV95=tileWorker=null;activeLoad?.work.return();activeLoad=null;workerJobs=[];for(const j of pcJobs.values())j.it?.return?.();pcJobs.clear();},prepare,prewarm,draw,drawRoadDepthV64,drawPlants,pcVisualReady,stats,colliders:(x,z,r)=>colliders(world,x,z,r)};}
 function vertexShader(src){if(src.includes("leafNormal=vec3(0.,0.,1.)")&&src.includes("tuft=index==19?1:0;"))src=src.replace('C=tint.rgb*(.44+.66*v.y);','/* WORLD_GRASS_BLADE_NORMAL */ leafNormal=normalize(vec3(vec2(-axis.y,axis.x)*(.62-.18*v.y),.78+.16*v.y)); C=tint.rgb*(.44+.66*v.y);');if(globalThis.WorldUnderstory)src=WorldUnderstory.meshVertex(src);if(!src.includes('layout(location=4) in float surface;')||src.includes('layout(location=5)')||!src.includes('P=point;N=norm;'))return src;return src.replace('layout(location=4) in float surface;','layout(location=4) in float surface;\nlayout(location=5) in float coarseDelta;layout(location=6) in vec4 roadA;layout(location=7) in vec3 roadB;out vec4 worldRoadA;out vec3 worldRoadB;uniform vec4 worldOrigin;').replace('P=point;N=norm;','P=point;N=norm;worldRoadA=roadA;if(surface==2.25)worldRoadA.w=2.;worldRoadB=roadB;P.z+=coarseDelta*smoothstep(385.,540.,length(P.xy-worldOrigin.xy));');}
 // Original WRC colour and light shaders remain untouched; only these world
 // material branches are replaced. The atlas occupies the existing roadScan
@@ -18968,7 +18968,9 @@ globalThis.RallyNaturalTrees=RallyNaturalTrees;
 /* Exact state elision in the private Open World WebGL context. GL locations
    are stable through a linked program; only skip exact identical writes to
    same active program. No changed texture/lighting/pass/lens values. */
+const installedGLCacheV95=new WeakMap();
 function RallyWorldGLCacheV66(gl,canvas){
+ if(installedGLCacheV95.has(gl))return installedGLCacheV95.get(gl);
  const native={},installed=[],cache=new Map();let active;const stats={uniformCalls:0,uniformSkipped:0,programCalls:0,programSkipped:0};
  function wrap(name,fn){const orig=gl[name];if(typeof orig!=='function')return;const descriptor=Object.getOwnPropertyDescriptor(gl,name);Object.defineProperty(gl,name,{configurable:true,writable:true,value:fn(orig.bind(gl))});native[name]=descriptor;installed.push(name);}
  function exact(a,b){return Object.is(a,b);}
@@ -18987,7 +18989,7 @@ function RallyWorldGLCacheV66(gl,canvas){
   for(const name of ['uniform1f','uniform2f','uniform2i','uniform3i','uniform4i','uniform1fv','uniform2fv','uniform1iv','uniform2iv','uniform3iv','uniform4iv','uniform1ui','uniform2ui','uniform3ui','uniform4ui','uniform1uiv','uniform2uiv','uniform3uiv','uniform4uiv','uniformMatrix2fv','uniformMatrix3fv','uniformMatrix2x3fv','uniformMatrix2x4fv','uniformMatrix3x2fv','uniformMatrix3x4fv','uniformMatrix4x2fv','uniformMatrix4x3fv'])wrap(name,call=>function(loc,...args){cache.delete(loc);return call(loc,...args);});
  }catch(_){for(const name of installed.reverse()){const d=native[name];if(d)Object.defineProperty(gl,name,d);else delete gl[name];}return null;}
  canvas?.addEventListener?.('webglcontextrestored',()=>{cache.clear();active=undefined;});
- return stats;
+ installedGLCacheV95.set(gl,stats);return stats;
 }
 
 
@@ -19865,7 +19867,7 @@ const RallyExtremeSharedV81=(()=>{
  return {create,probeShade};
 })();
 
-function Hs(r,e){const worldMode=!!e["course.json"]?.world,perfFixedWorld=worldMode&&new URLSearchParams(typeof location!=="undefined"?location.search:"").get("perfFixed")==="1";if(!worldMode)RallyStage.prepareBackdrop(e);let t=r.getContext("webgl2",{antialias:!1,alpha:!1,powerPreference:"high-performance",depth:!1,stencil:!1});if(!t)throw Error("This game needs WebGL2. Enable hardware acceleration or try a different browser.");let n=t.getExtension("EXT_texture_filter_anisotropic"),i=t.getExtension("WEBGL_debug_renderer_info"),s=!!i&&/swiftshader|llvmpipe|software rasterizer|microsoft basic render/i.test(t.getParameter(i.UNMASKED_RENDERER_WEBGL)),a=t.getParameter(t.MAX_TEXTURE_SIZE),o=matchMedia("(pointer:coarse)").matches||a<=4096,glCacheV66=worldMode&&!o&&!/Android|iPhone|iPad|iPod/i.test(globalThis.navigator?.userAgent||"")?RallyWorldGLCacheV66(t,r):null,l=s||o,hdr=!!t.getExtension("EXT_color_buffer_float"),graphicsConfigured=(GraphicsSettings.configure(o,s,worldMode,i?t.getParameter(i.UNMASKED_RENDERER_WEBGL):'',GraphicsSettings.level()===3&&rallyMsaaSamples(t,hdr?t.RGBA16F:t.RGBA8,1,1,s,o)>0),true),lowOptics=GraphicsSettings.integrated()||GraphicsSettings.level()===0||GraphicsSettings.requested()==='auto',terrain=e["course.json"]?.stage,extra=RallyStage.maps(terrain),c=[...Object.keys(An),"outsideTex","displayTex","mirrorTex","probe","frameTex","drops","wiperTex","cabinProbe","oldProbe","probeScratch",...Object.keys(extra),"sunDepth","carDepth","sceneDepth","livery",...(worldMode?["npcAtlas"]:[])],extremeVolume=worldMode&&new URLSearchParams(typeof location!=="undefined"?location.search:"").get("extremeV81")==="1"?RallyExtremeSharedV81.create(t,e["course.json"].world,l||lowOptics,hdr,c.indexOf("sceneDepth"),c.indexOf("probeScratch")):null,h=(x,L,E)=>{E=RallyStage.shade(x,E,e["course.json"]?.stage);[L,E]=RallyNaturalTrees.shader(x,L,E,e["course.json"]?.stage?.typ,worldMode);if(worldMode){E=RallyWorldWeather.shade(x,globalThis.WorldLake.shade(x,globalThis.WorldRender.shade(x,E)));if(!extremeVolume)E=RallyWorldExtreme.shade(x,E,false,l);else if(x==="Clouds")E=RallyExtremeSharedV81.probeShade(E);L=globalThis.WorldRender.vertexShader(L);L=RallyWorldWeather.shade(x,L,true);}if(worldMode&&E.includes('return mix(textureGrad(houseScan,coord,gx*span,gy*span),vec4(.5,.5,.5,tile<6?1.:.84),farFade);'))E=E.replace('return mix(textureGrad(houseScan,coord,gx*span,gy*span),vec4(.5,.5,.5,tile<6?1.:.84),farFade);','if(farFade>=1.)return vec4(.5,.5,.5,tile<6?1.:.84);return mix(textureGrad(houseScan,coord,gx*span,gy*span),vec4(.5,.5,.5,tile<6?1.:.84),farFade);');if(worldMode)E=RallyWorldOptics.shade(x,E);
+function Hs(r,e){let abandonedRendererV95=false;const worldMode=!!e["course.json"]?.world,perfFixedWorld=worldMode&&new URLSearchParams(typeof location!=="undefined"?location.search:"").get("perfFixed")==="1";if(!worldMode)RallyStage.prepareBackdrop(e);let t=r.getContext("webgl2",{antialias:!1,alpha:!1,powerPreference:"high-performance",depth:!1,stencil:!1});if(!t)throw Error("This game needs WebGL2. Enable hardware acceleration or try a different browser.");let n=t.getExtension("EXT_texture_filter_anisotropic"),i=t.getExtension("WEBGL_debug_renderer_info"),s=!!i&&/swiftshader|llvmpipe|software rasterizer|microsoft basic render/i.test(t.getParameter(i.UNMASKED_RENDERER_WEBGL)),a=t.getParameter(t.MAX_TEXTURE_SIZE),o=matchMedia("(pointer:coarse)").matches||a<=4096,glCacheV66=worldMode&&!o&&!/Android|iPhone|iPad|iPod/i.test(globalThis.navigator?.userAgent||"")?RallyWorldGLCacheV66(t,r):null,l=s||o,hdr=!!t.getExtension("EXT_color_buffer_float"),graphicsConfigured=(GraphicsSettings.configure(o,s,worldMode,i?t.getParameter(i.UNMASKED_RENDERER_WEBGL):'',GraphicsSettings.level()===3&&rallyMsaaSamples(t,hdr?t.RGBA16F:t.RGBA8,1,1,s,o)>0),true),lowOptics=GraphicsSettings.integrated()||GraphicsSettings.level()===0||GraphicsSettings.requested()==='auto',terrain=e["course.json"]?.stage,extra=RallyStage.maps(terrain),c=[...Object.keys(An),"outsideTex","displayTex","mirrorTex","probe","frameTex","drops","wiperTex","cabinProbe","oldProbe","probeScratch",...Object.keys(extra),"sunDepth","carDepth","sceneDepth","livery",...(worldMode?["npcAtlas"]:[])],extremeVolume=worldMode&&new URLSearchParams(typeof location!=="undefined"?location.search:"").get("extremeV81")==="1"?RallyExtremeSharedV81.create(t,e["course.json"].world,l||lowOptics,hdr,c.indexOf("sceneDepth"),c.indexOf("probeScratch")):null,h=(x,L,E)=>{E=RallyStage.shade(x,E,e["course.json"]?.stage);[L,E]=RallyNaturalTrees.shader(x,L,E,e["course.json"]?.stage?.typ,worldMode);if(worldMode){E=RallyWorldWeather.shade(x,globalThis.WorldLake.shade(x,globalThis.WorldRender.shade(x,E)));if(!extremeVolume)E=RallyWorldExtreme.shade(x,E,false,l);else if(x==="Clouds")E=RallyExtremeSharedV81.probeShade(E);L=globalThis.WorldRender.vertexShader(L);L=RallyWorldWeather.shade(x,L,true);}if(worldMode&&E.includes('return mix(textureGrad(houseScan,coord,gx*span,gy*span),vec4(.5,.5,.5,tile<6?1.:.84),farFade);'))E=E.replace('return mix(textureGrad(houseScan,coord,gx*span,gy*span),vec4(.5,.5,.5,tile<6?1.:.84),farFade);','if(farFade>=1.)return vec4(.5,.5,.5,tile<6?1.:.84);return mix(textureGrad(houseScan,coord,gx*span,gy*span),vec4(.5,.5,.5,tile<6?1.:.84),farFade);');if(worldMode)E=RallyWorldOptics.shade(x,E);
  else if(!terrain||terrain.rain||terrain.typ==="fir")E=RallyWorldWeather.stageRain(x,E);
  if(worldMode)E=RallyWorldLightingPerfV64.shade(E);/* RALLY_WORLD_SDR_SKY_ROLL */ if(worldMode&&!hdr&&E.includes('uniform vec4 worldRad,worldSkyDrift;'))E=E.replace('return pow(max(vec3(0.),L),vec3(1./2.2));','float skyPeak=max(max(L.r,L.g),L.b);float skyWhite=.58+.414*(1.-exp(-max(0.,skyPeak-.58)/.53));L*=min(1.,skyWhite/max(.0001,skyPeak));return pow(max(vec3(0.),L),vec3(1./2.2));');E=rallyLensAA(x,rallyHdrShader(x,E,hdr));if(lowOptics)E=RallyLowOpticsV69.shade(x,E);
  if(worldMode&&x==='Forest floor'&&(lowOptics||GraphicsSettings.level()<3)){
@@ -20234,7 +20236,7 @@ if(sampleDepth){
 function attachDepth(){
  $e("sceneDepth");t.bindTexture(U,depthMap);t.texImage2D(U,0,t.DEPTH_COMPONENT24,N,z,0,t.DEPTH_COMPONENT,t.UNSIGNED_INT,null);
  t.framebufferTexture2D(t.FRAMEBUFFER,t.DEPTH_ATTACHMENT,U,depthMap,0);
-}function Z(W,j){if(!(W===N&&j===z)&&(N=W,z=j,$e(x),t.texImage2D(U,0,hdr&&rallyHdrTargets.has(x)?t.RGBA16F:t.RGBA8,N,z,0,t.RGBA,hdr&&rallyHdrTargets.has(x)?t.HALF_FLOAT:t.UNSIGNED_BYTE,null),E&&t.generateMipmap(U),t.bindFramebuffer(t.FRAMEBUFFER,P),t.framebufferTexture2D(t.FRAMEBUFFER,t.COLOR_ATTACHMENT0,U,R,0),sampleDepth&&attachDepth(),A&&(t.bindRenderbuffer(t.RENDERBUFFER,A),t.renderbufferStorage(t.RENDERBUFFER,t.DEPTH_COMPONENT24,N,z),t.framebufferRenderbuffer(t.FRAMEBUFFER,t.DEPTH_ATTACHMENT,t.RENDERBUFFER,A)),t.checkFramebufferStatus(t.FRAMEBUFFER)!==t.FRAMEBUFFER_COMPLETE))throw Error("Could not allocate "+x)}function de(W=0,j=!0,multi=!1,needsDepth=!1){if(multi)prepMsaa();msaaNeedDepth=needsDepth;msaaDrawing=multi&&msaaCount>0&&(!needsDepth||msaaDepthOK);t.bindFramebuffer(t.FRAMEBUFFER,msaaDrawing?msaa:P),t.viewport(0,0,N,z),j&&(t.clearColor(W,W,0,0),t.clear(t.COLOR_BUFFER_BIT|(A||sampleDepth?t.DEPTH_BUFFER_BIT:0)))}function ht(){resolve();if(lowOptics&&x==="frameTex")return;$e(x),t.generateMipmap(U)}return{resize:Z,use:de,filter:ht,resolveScene:resolve,get sceneFramebuffer(){return P},get sceneColor(){return R},get sceneDepth(){return depthMap},get sceneWidth(){return N},get sceneHeight(){return z},bindOpticsDepth(){if(depthMap){$e("sceneDepth");t.bindTexture(U,depthMap);}},get samples(){return msaaCount},get chaseSamples(){return msaaDepthOK?msaaCount:0}}}let It=Ge("outsideTex"),Qe=Ge("mirrorTex",!0,!0),Un=Ge("probe",!0,!0),UnB=Ge("oldProbe",!0,!0),UnC=Ge("probeScratch",!0,!0),cabinAtlas=Ge("cabinProbe",!0,!0),Nn=Ge("frameTex",!0,!lowOptics),Fn=Ge("drops",!1,!0),Ni=Ge("wiperTex");at("displayTex",!0);let Jt=document.createElement("canvas");Jt.width=384,Jt.height=192;let Q=Jt.getContext("2d",{alpha:!1}),Fi="";function Js(x){if(activeCockpitVariant){const car=activeCockpitVariant==="shared"?RallyStage.sedan.id:activeCockpitVariant,gear=x.gear<0?"R":String(x.gear),speed=Math.round(Math.abs(x.vel)*3.6),rpm=Math.max(0,Math.round((x.rpm||0)/125)*125),vkey=car+"/"+gear+"/"+Math.round(speed/2)+"/"+rpm;if(vkey===Fi)return;Fi=vkey;
+}function Z(W,j){if(abandonedRendererV95||t.isContextLost?.())return;if(!(W===N&&j===z)&&(N=W,z=j,$e(x),t.texImage2D(U,0,hdr&&rallyHdrTargets.has(x)?t.RGBA16F:t.RGBA8,N,z,0,t.RGBA,hdr&&rallyHdrTargets.has(x)?t.HALF_FLOAT:t.UNSIGNED_BYTE,null),E&&t.generateMipmap(U),t.bindFramebuffer(t.FRAMEBUFFER,P),t.framebufferTexture2D(t.FRAMEBUFFER,t.COLOR_ATTACHMENT0,U,R,0),sampleDepth&&attachDepth(),A&&(t.bindRenderbuffer(t.RENDERBUFFER,A),t.renderbufferStorage(t.RENDERBUFFER,t.DEPTH_COMPONENT24,N,z),t.framebufferRenderbuffer(t.FRAMEBUFFER,t.DEPTH_ATTACHMENT,t.RENDERBUFFER,A)),t.checkFramebufferStatus(t.FRAMEBUFFER)!==t.FRAMEBUFFER_COMPLETE)&&!abandonedRendererV95&&!t.isContextLost?.())throw Error("Could not allocate "+x)}function de(W=0,j=!0,multi=!1,needsDepth=!1){if(multi)prepMsaa();msaaNeedDepth=needsDepth;msaaDrawing=multi&&msaaCount>0&&(!needsDepth||msaaDepthOK);t.bindFramebuffer(t.FRAMEBUFFER,msaaDrawing?msaa:P),t.viewport(0,0,N,z),j&&(t.clearColor(W,W,0,0),t.clear(t.COLOR_BUFFER_BIT|(A||sampleDepth?t.DEPTH_BUFFER_BIT:0)))}function ht(){resolve();if(lowOptics&&x==="frameTex")return;$e(x),t.generateMipmap(U)}return{resize:Z,use:de,filter:ht,resolveScene:resolve,get sceneFramebuffer(){return P},get sceneColor(){return R},get sceneDepth(){return depthMap},get sceneWidth(){return N},get sceneHeight(){return z},bindOpticsDepth(){if(depthMap){$e("sceneDepth");t.bindTexture(U,depthMap);}},get samples(){return msaaCount},get chaseSamples(){return msaaDepthOK?msaaCount:0}}}let It=Ge("outsideTex"),Qe=Ge("mirrorTex",!0,!0),Un=Ge("probe",!0,!0),UnB=Ge("oldProbe",!0,!0),UnC=Ge("probeScratch",!0,!0),cabinAtlas=Ge("cabinProbe",!0,!0),Nn=Ge("frameTex",!0,!lowOptics),Fn=Ge("drops",!1,!0),Ni=Ge("wiperTex");at("displayTex",!0);let Jt=document.createElement("canvas");Jt.width=384,Jt.height=192;let Q=Jt.getContext("2d",{alpha:!1}),Fi="";function Js(x){if(activeCockpitVariant){const car=activeCockpitVariant==="shared"?RallyStage.sedan.id:activeCockpitVariant,gear=x.gear<0?"R":String(x.gear),speed=Math.round(Math.abs(x.vel)*3.6),rpm=Math.max(0,Math.round((x.rpm||0)/125)*125),vkey=car+"/"+gear+"/"+Math.round(speed/2)+"/"+rpm;if(vkey===Fi)return;Fi=vkey;
  const accent=car==="i20"?"#4ec0ee":car==="gr"?"#df4144":"#f4e6d7",ink="#dbe5ed";
  Q.fillStyle="#172128";Q.fillRect(0,0,384,192);Q.fillStyle="#252f38";Q.fillRect(0,0,384,28);Q.textAlign="left";Q.font="bold 21px monospace";Q.fillStyle=accent;Q.fillText(car==="i20"?"WRC  /  I20":car==="gr"?"RALLY1  /  GR":car==="bmw"?"RALLY SPEC / M4":car==="ferrari"?"RALLY SPEC / HYBRID":car==="works"?"RALLY / 22B":"PEGASUS  /  A3",12,23);
  Q.font="bold 128px monospace";Q.fillStyle=ink;Q.fillText(gear,16,153);Q.font="bold 68px monospace";Q.fillText(String(speed).padStart(2,"0"),150,101);Q.font="bold 24px monospace";Q.fillStyle="#93a5b0";Q.fillText("KM/H",285,101);Q.font="bold 32px monospace";Q.fillStyle=ink;Q.fillText(String(rpm),151,147);Q.font="bold 19px monospace";Q.fillText("RPM",294,147);
@@ -20242,6 +20244,7 @@ function attachDepth(){
  $e("displayTex");t.texImage2D(U,0,t.RGBA,t.RGBA,t.UNSIGNED_BYTE,Jt);t.generateMipmap(U);return}
  let L=x.s>350?"89":"88",E=x.s>400?"104":"103",R=x.gear+"-"+L+E;if(R===Fi)return;Fi=R,Q.fillStyle="#20272f",Q.fillRect(0,0,384,192),Q.textAlign="left",Q.font="bold 196px monospace",Q.fillStyle="#bed1d9",Q.strokeStyle=Q.fillStyle,Q.lineWidth=6,Q.lineJoin="round";let P=x.gear<0?"R":x.gear;Q.fillText(P,10,166),Q.strokeText(P,10,166);for(let[A,N,z]of[[L,"H\u2082O",4],[E,"OIL",99]])Q.fillStyle="#47535f",Q.fillRect(167,z,216,29),Q.textAlign="left",Q.font="bold 25px monospace",Q.fillStyle="#94a8b8",Q.fillText(N,176,z+24),Q.textAlign="right",Q.font="bold 58px monospace",Q.fillStyle="#bdd0dc",Q.fillText(A,370,z+83);$e("displayTex"),t.texImage2D(U,0,t.RGBA,t.RGBA,t.UNSIGNED_BYTE,Jt),t.generateMipmap(U)}let ot,lt,renderW,renderH,preferSharp=new URLSearchParams(location.search).get("graphics")==="sharp",resolution=perfFixedWorld?rallyResolutionStep(null,0,o,s,preferSharp):GraphicsSettings.initial(),On=resolution.scale,Bn=0,We=lowOptics?96:s?96:o?128:192,wing=Math.min(We,160);for(let a of [Un,UnB,UnC])a.resize(We*6,We);cabinAtlas.resize(wing*6,wing);const dryDrops=At===RallyStage.dryRain;let dryGlass=false;
 if(dryDrops){Fn.resize(1,1);Fn.use(.5);Fn.filter();}function $t(){
+ if(abandonedRendererV95||t.isContextLost?.())return;
  let b=perfFixedWorld?rallyPixelBudget(innerWidth,innerHeight,devicePixelRatio,s,o,a,On):GraphicsSettings.budget(innerWidth,innerHeight,devicePixelRatio,a,On);
  if(resolution.msaa)b=rallyPreserveMsaaBudget(t,hdr?t.RGBA16F:t.RGBA8,b,s,o);
  if(r.width!==b.outputW)r.width=b.outputW;if(r.height!==b.outputH)r.height=b.outputH;
@@ -20508,7 +20511,7 @@ function prewarmCameraV85(driver,initial,behind){
  try{if(behind&&!behind.fp&&!behind.chase)captureCabin(behind);driver.replayReset=true;js(driver);initial.replayReset=true;js(initial);return true;}
  finally{driver.replayReset=oldDriver;initial.replayReset=oldInitial;}
 }
-return{prewarmDamage,prewarmCameraV85,installWorldCar:worldMode?installWorldCar:null,prewarmWorld:worldRender?async(f,progress,lakes)=>{await worldRender.prewarm(f,progress);await lakeRender.prewarm(lakes);}:null,paint:function(x){if(perfV64)perfV64.begin();try{
+return{contextLostV95:()=>!!t.isContextLost?.(),abandonV95(){abandonedRendererV95=true;removeEventListener("resize",$t);worldRender?.abandonV95?.();lakeRender?.abandonV95?.();},prewarmDamage,prewarmCameraV85,installWorldCar:worldMode?installWorldCar:null,prewarmWorld:worldRender?async(f,progress,lakes)=>{await worldRender.prewarm(f,progress);await lakeRender.prewarm(lakes);}:null,paint:function(x){if(perfV64)perfV64.begin();try{
  if(x.chase&&exterior.damageWarmNeeded()&&!(x.vehicle?.damage?.total>0)){
   if(prewarmDamage(x)){this.lastPresented=true;return true;}
  }
@@ -21494,12 +21497,12 @@ function rallyFullscreen(manual=false){
   const result=action.call(receiver);if(result?.catch)result.catch(fail);
  }catch{fail()}
 }
-function bt(r=!1){if(rallyReplay)replayExit(false);T.reset(r);ee.pace.reset();rallyTape=r||T.c.world?null:new RallyRunTape(T);Se=!1;Tt=performance.now();se("toast",!1);syncMenuMusic(true);ee.update(T,r);if(!r)ee.wake();rallyFullscreen();if(!r&&ke&&ee.ctx?.state==="suspended")st("Click to enable sound");Ce()}function rt(r){if(rallyReplay){replayPause(r);return}if(r)stopRoad();T.done||(Se=r,fe.clear(),Tt=performance.now(),ee.update(T,r||T.demo),Ce(),r||T.demo||ee.wake())}function toggleBrakeAssist(){
+function bt(r=!1){T.contextPracticeV95=false;if(rallyReplay)replayExit(false);T.reset(r);ee.pace.reset();rallyTape=r||T.c.world?null:new RallyRunTape(T);Se=!1;Tt=performance.now();se("toast",!1);syncMenuMusic(true);ee.update(T,r);if(!r)ee.wake();rallyFullscreen();if(!r&&ke&&ee.ctx?.state==="suspended")st("Click to enable sound");Ce()}function rt(r){if(!r&&rallyContextV95.active)return;if(rallyReplay){replayPause(r);return}if(r)stopRoad();T.done||(Se=r,fe.clear(),Tt=performance.now(),ee.update(T,r||T.demo),Ce(),r||T.demo||ee.wake())}function toggleBrakeAssist(){
  brakeAssist=!brakeAssist;try{localStorage.setItem("firPass.brakeAssist",brakeAssist?"on":"off")}catch{}
  st(brakeAssist?"Brake assist on":"Direct brake pressure");Ce();
 }
 function toggleGearbox(){Be=!Be;T.override=0;Xs();st(Be?"Automatic gearbox":"Manual paddles");Ce()}function wt(r){
- if(rallyReplay||RegionalTrialsUI.loading())return;
+ if(rallyContextV95.active||rallyReplay||RegionalTrialsUI.loading())return;
  if(RegionalTrialsUI.resultOpen()){if(r==="KeyR"||r==="Enter")RegionalTrialsUI.restart();else if(r==="Escape"||r==="KeyP")RegionalTrialsUI.leave();return;}
  if(RegionalTrialsUI.locked()&&["Backspace","KeyQ","KeyE","KeyV"].includes(r))return;
  if(r==="KeyJ"){cycleVibration();return}
@@ -21540,7 +21543,7 @@ const RallyWRCRecordsV88=(()=>{
 function vlWrcResultV88(){
  const full=RallyDamagePrototype.activeMode(T)==="full",mode=full?"full":"surface",car=RallyStage.sedan.id,start=rallyTape?.carId??car;
  const recoveries=Math.max(0,T.recoveries||0),assisted=recoveries>0,keys=RallyWRCRecordsV88.ids(T.c,mode,car,assisted);
- const valid=T.done&&T.running&&start===car&&keys&&Number.isFinite(T.clock)&&T.clock>0;
+ const valid=!T.contextPracticeV95&&T.done&&T.running&&start===car&&keys&&Number.isFinite(T.clock)&&T.clock>0;
  const record=valid?RallyWRCRecordsV88.save(keys,T.clock):null;
  const info=RallyWRCRecordsV88.cars[car],result=record?.persisted?(!record.before||T.clock<record.before?"Personal best":"Best "+Di(record.before)):"Time recorded for this run only";
  const category=assisted?"recovered · "+recoveries+(recoveries===1?" recovery":" recoveries"):"clean (no recovery)";
@@ -21569,6 +21572,7 @@ function syncRallyCrestAdviceV88(car,paused,replaying){
 
 function Vl(){rallyTape?.seal(T);const full=RallyDamagePrototype.activeMode(T)==="full";
  if(T.damageDNF){V("result").textContent="DNF";V("best").textContent="Vehicle wrecked   /   "+T.hits+" barrier contacts   /   No personal best · Press Enter or A to retry";Ce();ee.update(T,!0);Ln(.48,165);return;}
+ if(T.contextPracticeV95&&!T.c.world){V("result").textContent=Di(T.clock);V("best").textContent="Practice finish · No personal best: graphics interruption. Restart for a ranked attempt.";Ce();ee.update(T,true);return;}
  if(T.timingLimitedV85){V("result").textContent=Di(T.clock);V("best").textContent="No personal best: long frame interruption   /   "+T.hits+" barrier contacts   /   Press Enter or A to retry";Ce();ee.update(T,!0);Ln(.48,165);return;}
  if(!T.c.world){vlWrcResultV88();return;}
  let r=rallyDamageRecordKey(T.c,full?"full":"surface"),e=0;try{e=parseFloat(localStorage.getItem(r))||0,(!e||T.clock<e)&&localStorage.setItem(r,T.clock)}catch{}
@@ -22369,7 +22373,7 @@ function installGraphicsUI(){
 }
 /* END_GRAPHICS_SETTINGS_UI_V69 */
 
-function Hl(){for(let[r,e]of Object.entries({camera:"KeyC",sound:"KeyM",full:"KeyF",mode:"KeyG",pause:"Escape",drive:"Enter",resume:"Escape",recover:"Backspace",roadside:"Backspace",restart:"KeyR",again:"KeyR"}))V(r).onclick=t=>{t.currentTarget.blur(),wt(e)};V("watch").onclick=()=>T.c.world?WorldMenu.home():bt(!0);installReplayUI();installCameraPanel();installHandlingSettings();installGraphicsUI();ee.pace.installUI();installDamageUI();V("menu-music-enable").onclick=()=>unlockMenuMusic();V("mode-pause").onclick=t=>{t.currentTarget.blur();toggleGearbox()};V("brake-assist").onclick=t=>{t.currentTarget.blur();toggleBrakeAssist()};V("vibration").onclick=()=>cycleVibration();addEventListener("keydown",r=>{if(RegionalTrialsUI.key(r)||graphicsPanelKey(r)||WorldMenu.key(r)||handlingSettingsKey(r)||cameraPanelKey(r)||replayKey(r))return;let e=Gs[r.code]||r.code;r.altKey||r.ctrlKey||r.metaKey||r.repeat||e==="Enter"&&r.target.tagName==="BUTTON"||(["Space","Backspace","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(r.code)&&r.preventDefault(),["KeyW","KeyA","KeyS","KeyD","KeyZ","KeyQ","KeyE","Space","KeyR","Backspace","KeyP","KeyV","KeyF","KeyM","KeyG","KeyC","KeyH","KeyJ","Escape","Enter"].includes(e)&&(ke=!1,clearPadFocus(),fe.add(e),wt(e)))}),addEventListener("keyup",r=>fe.delete(Gs[r.code]||r.code)),addEventListener("blur",()=>{fe.clear(),T.demo||rt(!0)}),document.addEventListener("visibilitychange",()=>{document.hidden&&(fe.clear(),!T.demo&&rt(!0))}),addEventListener("resize",()=>Xt=!0),document.addEventListener("fullscreenchange",()=>Xt=!0),document.addEventListener("webkitfullscreenchange",()=>Xt=!0),addEventListener("pointerdown",r=>{if(r.pointerType==="touch"&&!Pn&&(Pn=!0,ke=!1,Ce()),r.target===V("road")){if(rallyReplay)return;if(!T.demo)ee.wake();let e=Ei(Cn,r.clientX,r.clientY);e&&!T.demo?wt(e):Ce()}}),V("road").addEventListener("pointermove",r=>{let e=T.demo||rallyReplay?null:Ei(Cn,r.clientX,r.clientY);V("road").style.cursor=e?"pointer":"default",V("road").title=e?e==="KeyQ"?"Downshift (Q)":"Upshift (E)":""});for(let r of document.querySelectorAll("[data-key]")){let e=r.dataset.key;r.onpointerdown=t=>{r.setPointerCapture(t.pointerId),fe.add(e),r.classList.add("down"),wt(e)},r.onlostpointercapture=()=>{fe.delete(e),r.classList.remove("down")}}V("road").addEventListener("webglcontextlost",r=>{r.preventDefault(),rt(!0),st("Graphics interrupted")}),V("road").addEventListener("webglcontextrestored",()=>location.reload())}/* RALLY_V85_FIXED_CLOCK */
+function Hl(){for(let[r,e]of Object.entries({camera:"KeyC",sound:"KeyM",full:"KeyF",mode:"KeyG",pause:"Escape",drive:"Enter",resume:"Escape",recover:"Backspace",roadside:"Backspace",restart:"KeyR",again:"KeyR"}))V(r).onclick=t=>{t.currentTarget.blur(),wt(e)};V("watch").onclick=()=>T.c.world?WorldMenu.home():bt(!0);installReplayUI();installCameraPanel();installHandlingSettings();installGraphicsUI();ee.pace.installUI();installDamageUI();V("menu-music-enable").onclick=()=>unlockMenuMusic();V("mode-pause").onclick=t=>{t.currentTarget.blur();toggleGearbox()};V("brake-assist").onclick=t=>{t.currentTarget.blur();toggleBrakeAssist()};V("vibration").onclick=()=>cycleVibration();addEventListener("keydown",r=>{if(RegionalTrialsUI.key(r)||graphicsPanelKey(r)||WorldMenu.key(r)||handlingSettingsKey(r)||cameraPanelKey(r)||replayKey(r))return;let e=Gs[r.code]||r.code;r.altKey||r.ctrlKey||r.metaKey||r.repeat||e==="Enter"&&r.target.tagName==="BUTTON"||(["Space","Backspace","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(r.code)&&r.preventDefault(),["KeyW","KeyA","KeyS","KeyD","KeyZ","KeyQ","KeyE","Space","KeyR","Backspace","KeyP","KeyV","KeyF","KeyM","KeyG","KeyC","KeyH","KeyJ","Escape","Enter"].includes(e)&&(ke=!1,clearPadFocus(),fe.add(e),wt(e)))}),addEventListener("keyup",r=>fe.delete(Gs[r.code]||r.code)),addEventListener("blur",()=>{fe.clear(),T.demo||rt(!0)}),document.addEventListener("visibilitychange",()=>{document.hidden&&(fe.clear(),!T.demo&&rt(!0))}),addEventListener("resize",()=>Xt=!0),document.addEventListener("fullscreenchange",()=>Xt=!0),document.addEventListener("webkitfullscreenchange",()=>Xt=!0),addEventListener("pointerdown",r=>{if(r.pointerType==="touch"&&!Pn&&(Pn=!0,ke=!1,Ce()),r.target===V("road")){if(rallyReplay)return;if(!T.demo)ee.wake();let e=Ei(Cn,r.clientX,r.clientY);e&&!T.demo?wt(e):Ce()}}),V("road").addEventListener("pointermove",r=>{let e=T.demo||rallyReplay?null:Ei(Cn,r.clientX,r.clientY);V("road").style.cursor=e?"pointer":"default",V("road").title=e?e==="KeyQ"?"Downshift (Q)":"Upshift (E)":""});for(let r of document.querySelectorAll("[data-key]")){let e=r.dataset.key;r.onpointerdown=t=>{r.setPointerCapture(t.pointerId),fe.add(e),r.classList.add("down"),wt(e)},r.onlostpointercapture=()=>{fe.delete(e),r.classList.remove("down")}}}/* RALLY_V85_FIXED_CLOCK */
 function rallyStepCountV85(car,elapsed){
  // Accumulate fractional steps across RAF. Up to 250 ms can be simulated exactly;
  // on severe overload discard whole excess steps, NEVER discard the unpaused clock.
@@ -22380,7 +22384,131 @@ function rallyStepCountV85(car,elapsed){
  car._wallStepV85=steps?h+car._droppedFrameV85/steps:0;
  return steps;
 }
-function Ks(r){let e=Zs(),elapsed=Math.max(0,(r-Tt)*.001),t=Math.min(elapsed,.115);
+/* ENG01: WebGL resources have a different lifetime from an ongoing drive.
+   On interruption keep the authoritative CPU sim, traffic, weather, event and
+   replay tape in this document. Never serialize a PB or tick through downtime. */
+const rallyContextV95=(()=>{
+ let phase="idle",epoch=0,losses=0,kind=null,resumeInfo=null,pendingRenderer=null,dialog,armed=false,navHeld=false,installed=false,booted=false,rebuildQueue=Promise.resolve();
+ let status,proceed,restart,retry,reload,lastDetail="";
+ function note(s){lastDetail=s;if(status)status.textContent=s}
+ function setPhase(p){phase=p;if(dialog)dialog.dataset.phase=p}
+ function panel(){
+  if(dialog)return;
+  dialog=document.createElement("dialog");dialog.id="rw95-recovery";dialog.setAttribute("aria-labelledby","rw95-title");dialog.setAttribute("aria-describedby","rw95-note");
+  dialog.style.cssText="max-width:min(31rem,92vw);box-sizing:border-box;padding:1.55rem;color:#eff4ed;background:#112128;border:1px solid #75919a;border-top:4px solid #ffc854;border-radius:8px;box-shadow:0 12px 70px #000b;text-align:left";
+  dialog.innerHTML='<small style="letter-spacing:.13em">RALLY WORLD / GRAPHICS</small><h2 id="rw95-title" tabindex="-1" style="margin:.5rem 0">Drive paused</h2><p id="rw95-note" role="status" aria-live="polite"></p><div style="display:flex;flex-wrap:wrap;gap:.45rem"><button id="rw95-resume" type="button" hidden>Continue</button><button id="rw95-restart" type="button" hidden>Restart ranked run</button><button id="rw95-retry" type="button" hidden>Retry graphics</button><button id="rw95-reload" type="button" hidden>Leave drive and reload</button></div>';
+  document.body.appendChild(dialog);status=dialog.querySelector("#rw95-note");
+  [proceed,restart,retry,reload]=Array.from(dialog.querySelectorAll("button"));
+  proceed.onclick=()=>accept(false);restart.onclick=()=>accept(true);retry.onclick=()=>{if(phase==="failed")schedule()};reload.onclick=()=>location.reload();
+  dialog.addEventListener("cancel",e=>e.preventDefault());
+  // Native Tab/Enter/Space activate only controls in the modal; the game's
+  // window-level hotkeys must not start a car or a replay behind it.
+  dialog.addEventListener("keydown",e=>e.stopPropagation());dialog.addEventListener("keyup",e=>e.stopPropagation());
+ }
+ function show(s){
+  panel();if(!dialog.open){dialog.showModal();dialog.querySelector("h2").focus()}
+  setPhase(phase);note(s);proceed.hidden=phase!=="ready";restart.hidden=phase!=="ready"||!(kind==="stage"||kind==="trial"||kind==="greenvale");
+  retry.hidden=phase!=="failed"||!booted;reload.hidden=phase!=="failed";if(phase==="ready")proceed.focus();if(phase==="failed")(retry.hidden?reload:retry).focus();
+ }
+ function getKind(){return !booted||!T?"boot":rallyReplay?"replay":RegionalTrialsUI.active()?"trial":T.done||RegionalTrialsUI.resultOpen()?"result":T.demo?"preview":!T.c.world?"stage":Greenvale.active&&!Greenvale.state.finished?"greenvale":"world"}
+ function safeStop(){
+  fe.clear();Wt=[];Cn=[];stopRoad();RallyPerfV64.resetPresented();RallyFPSIndicator.hide();
+  if(rallyReplay)replayPause(true);else if(T){Se=true;ee.update(T,true);ee.pace?.reset?.();Ce();}
+  menuMusic.sync(false);
+ }
+ function lost(e){
+  e.preventDefault();++losses;const token=++epoch;
+  if(!resumeInfo){kind=getKind();resumeInfo={paused:!!Se&&!RegionalTrialsUI.loading(),playing:!!rallyReplay?.playing};}
+  setPhase("lost");armed=navHeld=false;
+  if(booted&&T){
+   if(kind==="stage")T.contextPracticeV95=true;
+   if(kind==="trial")RegionalTrialsUI.graphicsInterrupted();
+   if(kind==="greenvale")Greenvale.graphicsInterrupted();
+   safeStop();
+  }
+  pendingRenderer?.abandonV95?.();if(Et!==pendingRenderer)Et?.abandonV95?.();pendingRenderer=null;
+  show(kind==="boot"?"Graphics were interrupted before a drive started. Waiting for the browser…":"Waiting for the graphics device. Your drive is frozen in this tab.");
+  // Some devices do not emit restoration. Offer an explicit, clearly destructive
+  // fallback without silently discarding the drive or preventing late restoration.
+  setTimeout(()=>{if(epoch===token&&phase==="lost"){reload.hidden=false;note("The graphics device has not returned yet. Keep waiting to preserve your drive, or leave it and reload.");}},15000);
+ }
+ function closeDecoded(a){if(!a)return;for(const v of Object.values(a))if(typeof ImageBitmap!=="undefined"&&v instanceof ImageBitmap)v.close();a.worldTraffic?.atlas?.close?.();}
+ function frame(){return rallyReplay?rallyReplay.frame(innerWidth/innerHeight,cameraTunings.chase,cameraTunings):T.frame(innerWidth/innerHeight,ze)}
+ function schedule(){
+  if(!["lost","failed"].includes(phase))return;
+  if(kind==="boot"||!booted){setPhase("failed");show("Graphics returned before the initial load finished. Reload to start; no drive was in progress.");return}
+  const token=++epoch;setPhase("rebuilding");show("Rebuilding the graphics for this drive…");
+  const alive=()=>token===epoch&&phase==="rebuilding";
+  // Rapid losses serialize decoding and GPU allocation. Superseded tasks cannot
+  // present a frame or dismiss a newer interruption.
+  rebuildQueue=rebuildQueue.catch(()=>{}).then(async()=>{
+   if(!alive())return;let assets,renderer,owned=false;
+   try{
+    const gl=V("road").getContext("webgl2");if(!gl||gl.isContextLost())throw Error("Graphics device is still unavailable");
+    assets=await Vs((v,n,m)=>{if(alive())note("Restoring vehicle, materials and scenery · "+n+" / "+m);},T.c);
+    if(!alive()){closeDecoded(assets);return;}
+    // Fresh packed WRC geometry receives its own preprocessing as at boot. Its
+    // course is for rendering only; T.c, its barriers and all physical state stay.
+    renderer=Hs(V("road"),assets);owned=true;pendingRenderer=renderer;assets=null;
+    const f=frame();
+    if(renderer.prewarmWorld){
+     note("Restoring nearby roads and scenery…");
+     await renderer.prewarmWorld(f,(n,m)=>{if(alive())note("Restoring nearby roads · "+Math.floor(n)+" / "+m)},(n,m)=>{if(alive())note("Restoring lakes · "+n+" / "+m)});
+    }
+    if(!alive())return;
+    if(rallyReplay)rallyReplay.visualReset=true;
+    const first=frame();first.replayReset=true;
+    // A real frame from the new context is required. Never report recovered on
+    // a GL event alone or leave a stale framebuffer visible.
+    let drawn=false;for(let i=0;i<16&&!drawn;i++){
+     if(!alive())return;drawn=renderer.paint(first)!==false;
+     if(!drawn)await new Promise(r=>setTimeout(r,16));
+    }
+    if(!alive())return;
+    if(!drawn||gl.isContextLost()||gl.getError()!==gl.NO_ERROR)throw Error("The new renderer could not present a clean frame");
+    Et=renderer;pendingRenderer=null;owned=false;Xt=true;
+    setPhase("ready");proceed.textContent=kind==="stage"||kind==="trial"||kind==="greenvale"?"Continue in practice":kind==="replay"?"Continue replay":kind==="result"?"Return to results":kind==="preview"?"Return to menu":resumeInfo.paused?"Return to pause menu":"Resume drive";
+    restart.textContent=kind==="stage"?"Restart ranked stage":"Restart ranked event";
+    show(kind==="stage"||kind==="trial"||kind==="greenvale"?"Graphics restored. Your position is preserved. Continue without a personal best, or start a fresh ranked attempt.":kind==="replay"?"Graphics restored. Your recorded run and replay position are intact.":"Graphics restored. Your position and settings are intact.");
+   }catch(err){
+    if(alive()){setPhase("failed");show("Your drive is still held in memory. "+(err?.message||"Graphics restoration failed")+". Retry graphics, or leave this drive.");}
+   }finally{
+    if(assets)closeDecoded(assets);
+    if(owned&&renderer)renderer.abandonV95?.();
+    if(pendingRenderer===renderer)pendingRenderer=null;
+   }
+  });
+ }
+ function accept(fresh){
+  if(phase!=="ready")return;const k=kind,info=resumeInfo;
+  setPhase("idle");resumeInfo=null;kind=null;dialog.close();fe.clear();Tt=performance.now();Xt=true;
+  // Do not turn a held gamepad A into an upshift after accepting.
+  try{const pad=Array.from(navigator.getGamepads?.()||[]).find(p=>p?.connected);Wt=pad?pad.buttons.map(b=>b.value>.52):[]}catch{Wt=[]}
+  if(fresh){if(k==="trial"){RegionalTrialsUI.restart();return}bt(false);return}
+  if(k==="replay"){replayPause(!info.playing);return}
+  Se=info.paused;if(!Se&&!T.done&&!T.demo)ee.wake();ee.update(T,Se||T.done||T.demo);Ce();
+ }
+ function pad(){
+  if(!dialog?.open)return;
+  let p;try{p=Array.from(navigator.getGamepads?.()||[]).find(b=>b?.connected)}catch{return}if(!p)return;
+  const yes=!!p.buttons[0]?.pressed,dir=p.buttons[14]?.pressed||p.buttons[12]?.pressed?-1:p.buttons[15]?.pressed||p.buttons[13]?.pressed?1:0;
+  if(!yes&&!dir){armed=true;navHeld=false;return}if(!armed)return;
+  const bs=[proceed,restart,retry,reload].filter(b=>!b.hidden);if(dir&&!navHeld&&bs.length){const i=bs.indexOf(document.activeElement);bs[(i+dir+bs.length)%bs.length].focus()}
+  navHeld=!!dir;if(yes){armed=false;if(bs.includes(document.activeElement))document.activeElement.click()}
+ }
+ function install(canvas){if(installed)return;installed=true;canvas.addEventListener("webglcontextlost",lost);canvas.addEventListener("webglcontextrestored",schedule)}
+ return {install,bootComplete(){booted=true},pad,get active(){return phase!=="idle"},get state(){return {phase,kind,epoch,losses,detail:lastDetail}}};
+})();
+/* END ENG01 */
+
+function Ks(r){
+ if(rallyContextV95.active||Et?.contextLostV95?.()){Tt=r;if(rallyContextV95.active)rallyContextV95.pad();requestAnimationFrame(Ks);return;}
+ try{rallyFrameV95(r)}catch(error){
+  if(!rallyContextV95.active&&!Et?.contextLostV95?.())throw error;
+  Tt=r;requestAnimationFrame(Ks); // Only a genuinely lost GPU may interrupt a normal paint.
+ }
+}
+function rallyFrameV95(r){let e=Zs(),elapsed=Math.max(0,(r-Tt)*.001),t=Math.min(elapsed,.115);
  if(rallyReplay){
   if(!rallyReplay.playing)RallyFPSIndicator.hide();Tt=r;stopRoad();const replay=rallyReplay;pollChaseCamera(Oe,t,r);
   if(replay.advance(elapsed))Xt=true; // Replay keeps real time even if a graphics frame is late.
@@ -22392,7 +22520,7 @@ function Ks(r){let e=Zs(),elapsed=Math.max(0,(r-Tt)*.001),t=Math.min(elapsed,.11
   requestAnimationFrame(Ks);return;
  }
  if(Se||T.done||T.demo||V("garage").open)RallyFPSIndicator.hide();pollChaseCamera(Oe,t,r);T.chaseSettings=cameraTunings.chase;T.interiorSettings=cameraTunings;if(Tt=r,!document.hidden&&!Se&&!T.done&&!V("garage").open){if(T.c.world&&!document.hidden)RallyWorldWeather.advance(T,elapsed);let n=T.hits,land=T.landingCount||0,i=rallyStepCountV85(T,elapsed),contact=0,perfPhysicsStart=RallyPerfV64.enabled?performance.now():0;for(let s=0;s<i&&!T.done;s++){const serial=T.impactSerial||0;T._replayOffsetV85=(T._replayOffsetV85||0)+T._droppedFrameV85/Math.max(1,i);T.tick(1/120,e);if(T._droppedFrameV85>0&&T.running&&!T.demo)T.timingLimitedV85=true;if((T.impactSerial||0)!==serial)contact=Math.max(contact,Y(T.lastImpactStrength||0,0,1));rallyTape?.capture(T)}T._wallStepV85=undefined;T._droppedFrameV85=0;if(RallyPerfV64.enabled)RallyPerfV64.physics(performance.now()-perfPhysicsStart);contact>0?Ln(contact,65+115*contact):T.hits>n&&Ln(.94,180);T.landingCount>land&&Ln(Math.min(.85,.17*T.lastLanding),Math.min(180,70+T.lastLanding*15)),T.done&&Vl(),Xt=!0}syncRallyCrestAdviceV88(T,Se||V("garage").open,!!rallyReplay);updateRoad(performance.now());if(Xt&&!RegionalTrialsUI.loading()){if(!Se&&!T.done&&!V("garage").open)Et.observe(elapsed*1000);let n=T.frame(innerWidth/innerHeight,ze);Cn=n.chase?[]:Es(n,innerWidth,innerHeight),RallyFPSIndicator.tick(r,!Se&&!T.done&&!T.demo&&!V("garage").open,Et,Et.paint(n)!==false,n,false),Xt=!1,ee.update(T,Se||T.done||T.demo),T.demo||(V("gear").textContent=T.gear<0?"R":T.gear,V("gear").style.color=T.rev>(T.demo?7420:8250)?"#ff614a":"var(--gold)",V("speed").textContent=Math.round(Math.hypot(T.vel,T.side)*3.6),V("clock").textContent=Di(T.clock),updateDamageMeter(),V("distance").textContent=T.c.world?WorldMenu.distance(T):T.d<0?Math.round(-T.d)+" m before start":(T.d/1e3).toFixed(2)+" / "+(T.c.length/1e3).toFixed(2)+" km",se("roadside",T.off>.86&&Math.abs(T.vel)<2.5&&T.gear>0),V("roadside").textContent=ke?"D-pad \u2193   Recover car":Pn?"Recover car":"Backspace   Recover car",Ui("#progress i").style.width=100*Math.max(0,T.d)/T.c.length+"%",T.c.world?WorldMenu.hud(T):RallyNav.tick(T))}requestAnimationFrame(Ks)}let rallyBootFailedV89=false;
-async function Gl(){rallyBootV85.gl(V("road"));let selectedStage=RallyStage.active();Ui("#boot h1").textContent="Rally World";if(RallyWorld.enabled()){Ui("#boot .stamp").textContent="OPEN WORLD";V("message").textContent="Generating world…"}else if(new URLSearchParams(location.search).has("stage")){Ui("#boot .stamp").textContent="WRC STAGES  /  "+selectedStage.name.toUpperCase();V("message").textContent="Loading stage…"}else{Ui("#boot .stamp").textContent="OPEN WORLD  /  WRC STAGES";V("message").textContent="Loading Rally World…"}/* WORLD_BOOT_V64 */ const worldBoot=RallyWorld.enabled(),bar=Ui("#load i"),message=V("message"),bootProgress=RallyBootProgressV89.create(worldBoot,(v,label)=>{if(rallyBootFailedV89)return;bar.style.width=v.toFixed(1)+"%";if(label)message.textContent=label;}),yieldPaint=()=>new Promise(r=>{let done=false;const finish=()=>{if(done)return;done=true;r()};const timer=setTimeout(finish,32);if(typeof requestAnimationFrame==="function")requestAnimationFrame(()=>{clearTimeout(timer);setTimeout(finish,0)});});
+async function Gl(){rallyContextV95.install(V("road"));rallyBootV85.gl(V("road"));let selectedStage=RallyStage.active();Ui("#boot h1").textContent="Rally World";if(RallyWorld.enabled()){Ui("#boot .stamp").textContent="OPEN WORLD";V("message").textContent="Generating world…"}else if(new URLSearchParams(location.search).has("stage")){Ui("#boot .stamp").textContent="WRC STAGES  /  "+selectedStage.name.toUpperCase();V("message").textContent="Loading stage…"}else{Ui("#boot .stamp").textContent="OPEN WORLD  /  WRC STAGES";V("message").textContent="Loading Rally World…"}/* WORLD_BOOT_V64 */ const worldBoot=RallyWorld.enabled(),bar=Ui("#load i"),message=V("message"),bootProgress=RallyBootProgressV89.create(worldBoot,(v,label)=>{if(rallyBootFailedV89)return;bar.style.width=v.toFixed(1)+"%";if(label)message.textContent=label;}),yieldPaint=()=>new Promise(r=>{let done=false;const finish=()=>{if(done)return;done=true;r()};const timer=setTimeout(finish,32);if(typeof requestAnimationFrame==="function")requestAnimationFrame(()=>{clearTimeout(timer);setTimeout(finish,0)});});
  let r=await Vs((fraction,done,total)=>bootProgress.update("assets",fraction,"Loading and decoding assets · "+done+" / "+total+" tasks"));
  bootProgress.update("engine",0,"Preparing the graphics engine…");await yieldPaint();
  RallyDamagePrototype.setMode(loadDamagePreference());T=new Sn(r["course.json"]);Et=Hs(V("road"),r);Hl();stageUI();garageUI();WorldMenu.install();Ce();
@@ -22409,7 +22537,7 @@ async function Gl(){rallyBootV85.gl(V("road"));let selectedStage=RallyStage.acti
  }
  if(!worldBoot){bootProgress.update("vegetation",0,"Preparing vehicle shaders…");await yieldPaint();Et.prewarmDamage(T.frame(innerWidth/innerHeight,"chase"));
    bootProgress.update("cockpit",0,"Warming cockpit, mirrors and dashboard…");await yieldPaint();Et.prewarmCameraV85(T.frame(innerWidth/innerHeight,true),T.frame(innerWidth/innerHeight,ze),T.frame(innerWidth/innerHeight,false));bootProgress.update("cockpit",1,"Finishing stage setup…");}
- rallyBootV85.commit(RallyStage.sedan.id);bootProgress.complete();await yieldPaint();se("boot",!1);directStageStart&&(directStageStart=false,bt(),(()=>{try{const u=new URL(location.href);u.searchParams.delete("start");history.replaceState(history.state,"",u.href)}catch{}})()),(T.c.world&&RegionalTrialsUI.deepLink()),location.search.includes("qa=1")&&(window.stageTest={run:T,game:Et,get trial(){return RegionalTrialsUI.current()},get trialRival(){return RegionalTrialsUI.rivalStatus()},get trialPins(){return RegionalTrialsUI.pins()},get sound(){return ee.scene},action:wt,controls:Zs,get levers(){return Cn},get chase(){return{...cameraTunings.chase,mode:cameraModes.chase}},get cameras(){return Object.fromEntries(Object.keys(cameraTunings).map(view=>[view,{...cameraTunings[view],mode:cameraModes[view]}]))},get replay(){return rallyReplay?{time:rallyReplay.time,duration:rallyReplay.tape.duration,playing:rallyReplay.playing,view:rallyReplay.view,s:rallyReplay.state.d,clock:rallyReplay.state.clock,hitCount:rallyReplay.state.hits,gear:rallyReplay.state.gear,rpm:rallyReplay.state.rev,length:rallyReplay.tape.length}:null},get tape(){return rallyTape?{length:rallyTape.length,duration:rallyTape.duration,playable:rallyTape.playable,bytes:rallyTape.bytes,damageMode:rallyTape.damageMode,damageBytes:rallyTape.damageBytes,resultDNF:rallyTape.resultDNF}:null},get data(){return{fp:ze===true,view:cameraName(),auto:Be,brakeAssist,feel,handling:{...handlingSettings},paused:Se,hits:T.hits,damageDNF:!!T.damageDNF,damageMode:RallyDamagePrototype.activeMode(T),yaw:T.yaw,off:T.off,lat:T.lat,recoveries:T.recoveries,gear:T.gear,speed:T.vel,rpm:T.rev,d:T.d,demo:T.demo,live:ee.live,hud:In,joy:!!Oe,error:Et.error(),audio:ee.ctx?.state,node:ee.node?.constructor.name}}}),Tt=performance.now(),Ks(Tt)}installMenuMusic();Gl().catch(r=>{rallyBootFailedV89=true;menuMusic.sync(false);console.error(r);
+ rallyBootV85.commit(RallyStage.sedan.id);rallyContextV95.bootComplete();bootProgress.complete();await yieldPaint();se("boot",!1);directStageStart&&(directStageStart=false,bt(),(()=>{try{const u=new URL(location.href);u.searchParams.delete("start");history.replaceState(history.state,"",u.href)}catch{}})()),(T.c.world&&RegionalTrialsUI.deepLink()),location.search.includes("qa=1")&&(window.stageTest={run:T,get game(){return Et},get recovery(){return rallyContextV95.state},get trial(){return RegionalTrialsUI.current()},get trialRival(){return RegionalTrialsUI.rivalStatus()},get trialPins(){return RegionalTrialsUI.pins()},get sound(){return ee.scene},action:wt,controls:Zs,get levers(){return Cn},get chase(){return{...cameraTunings.chase,mode:cameraModes.chase}},get cameras(){return Object.fromEntries(Object.keys(cameraTunings).map(view=>[view,{...cameraTunings[view],mode:cameraModes[view]}]))},get replay(){return rallyReplay?{time:rallyReplay.time,duration:rallyReplay.tape.duration,playing:rallyReplay.playing,view:rallyReplay.view,s:rallyReplay.state.d,clock:rallyReplay.state.clock,hitCount:rallyReplay.state.hits,gear:rallyReplay.state.gear,rpm:rallyReplay.state.rev,length:rallyReplay.tape.length}:null},get tape(){return rallyTape?{length:rallyTape.length,duration:rallyTape.duration,playable:rallyTape.playable,bytes:rallyTape.bytes,damageMode:rallyTape.damageMode,damageBytes:rallyTape.damageBytes,resultDNF:rallyTape.resultDNF}:null},get data(){return{fp:ze===true,view:cameraName(),auto:Be,brakeAssist,feel,handling:{...handlingSettings},paused:Se,hits:T.hits,damageDNF:!!T.damageDNF,damageMode:RallyDamagePrototype.activeMode(T),yaw:T.yaw,off:T.off,lat:T.lat,recoveries:T.recoveries,gear:T.gear,speed:T.vel,rpm:T.rev,d:T.d,demo:T.demo,live:ee.live,hud:In,joy:!!Oe,error:Et.error(),audio:ee.ctx?.state,node:ee.node?.constructor.name}}}),Tt=performance.now(),Ks(Tt)}installMenuMusic();Gl().catch(r=>{rallyBootFailedV89=true;menuMusic.sync(false);console.error(r);
  if(r?.rallyAssetKind==="proc-vegetation"&&RallyProcTrees.enabled&&typeof location!=="undefined"){
   try{const u=new URL(location.href);if(u.searchParams.get("procTrees")!=="0"){u.searchParams.set("procTrees","0");V("message").textContent="Vegetation fallback · retrying with previous scenery";se("boot",!0);location.replace(u.href);return;}}catch(fallbackError){console.warn("Vegetation fallback unavailable:",fallbackError.message);}
  }

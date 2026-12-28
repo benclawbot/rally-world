@@ -88,3 +88,9 @@ jobs:
         run: |
           node tools/audit-v93/weather-invariance.cjs dist/rally-c7f2d3d2542dd117.js dist/rally.js "$RUNNER_TEMP/v93-weather.json"
           node tools/audit-v93/anchor-and-phase.cjs dist/rally.js "$RUNNER_TEMP/v93-phase.json"
+
+      - name: Verify ENG01 GPU interruption lifecycle and protected personal bests
+        run: |
+          node tools/audit-v95/frame-guard.cjs
+          node tools/audit-v95/lifecycle.cjs
+          node tools/audit-v95/leaderboards.cjs

@@ -1,0 +1,469 @@
+{
+  "scenario": "world",
+  "status": "PASS: world",
+  "pageErrors": [],
+  "networkErrors": [],
+  "events": [
+    {
+      "what": "native-WebGL2-and-hashed-production-entry",
+      "ms": 25571,
+      "pass": true,
+      "sha": "cec9a8873de3149b5502e4c345fbeab2650849dbaa9f21d36a8266597f7ba5ce",
+      "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "data": {
+        "stage": "open-world",
+        "world": true,
+        "d": 0,
+        "time": 0,
+        "sim": 0.30833333333333346,
+        "speed": 0,
+        "yaw": 0,
+        "off": 0,
+        "hits": 0,
+        "gear": 1,
+        "demo": false,
+        "paused": false,
+        "done": false,
+        "view": "chase",
+        "err": 0,
+        "limited": false,
+        "pose": {
+          "x": -11246,
+          "z": -2602,
+          "heading": 1.9208360240585616
+        },
+        "weather": 0.3102000000000462,
+        "trial": null,
+        "replay": null,
+        "tape": null,
+        "practice": false,
+        "recovery": {
+          "phase": "idle",
+          "kind": null,
+          "epoch": 0,
+          "losses": 0,
+          "detail": ""
+        }
+      }
+    },
+    {
+      "what": "actual-simulation-advanced",
+      "ms": 41362,
+      "pass": true,
+      "data": {
+        "stage": "open-world",
+        "world": true,
+        "d": 0,
+        "time": 22.48333333333329,
+        "sim": 2.1916666666666615,
+        "speed": 16.025062237978798,
+        "yaw": 0,
+        "off": 0,
+        "hits": 0,
+        "gear": 3,
+        "demo": false,
+        "paused": false,
+        "done": false,
+        "view": "chase",
+        "err": 0,
+        "limited": true,
+        "pose": {
+          "x": -11229.931202866763,
+          "z": -2607.866291724831,
+          "heading": 1.9208360240585616
+        },
+        "weather": 22.792700000000053,
+        "trial": null,
+        "replay": null,
+        "tape": null,
+        "practice": false,
+        "recovery": {
+          "phase": "idle",
+          "kind": null,
+          "epoch": 0,
+          "losses": 0,
+          "detail": ""
+        }
+      }
+    },
+    {
+      "what": "standard-loss-extension-available",
+      "ms": 41366,
+      "pass": true
+    },
+    {
+      "what": "real-native-context-lost-prevented",
+      "ms": 56566,
+      "pass": true
+    },
+    {
+      "what": "actual-simulation-enters-lost-phase",
+      "ms": 56566,
+      "pass": true,
+      "phase": {
+        "phase": "lost",
+        "kind": "world",
+        "epoch": 1,
+        "losses": 1,
+        "detail": "Waiting for the graphics device. Your drive is frozen in this tab."
+      }
+    },
+    {
+      "what": "clock-vehicle-weather-rival-frozen-during-loss",
+      "ms": 56886,
+      "pass": true,
+      "state": {
+        "x": -11229.931202866763,
+        "z": -2607.866291724831,
+        "heading": 1.9208360240585616,
+        "d": 0,
+        "vel": 16.025062237978798,
+        "gear": 3,
+        "hits": 0,
+        "clock": 22.48333333333329,
+        "t": 2.1916666666666615,
+        "elapsed": 22.792700000000053,
+        "trial": null,
+        "rival": {
+          "active": false,
+          "finished": false,
+          "elapsed": null,
+          "progress": 0,
+          "next": 0
+        },
+        "replay": null,
+        "tape": null
+      }
+    },
+    {
+      "what": "new-renderer-presented-clean-frame",
+      "ms": 75504,
+      "pass": true,
+      "recovery": {
+        "phase": "ready",
+        "kind": "world",
+        "epoch": 2,
+        "losses": 1,
+        "detail": "Graphics restored. Your position and settings are intact."
+      },
+      "stats": {
+        "w": 762,
+        "h": 540
+      }
+    },
+    {
+      "what": "same-document-car-course-weather-and-event-identity",
+      "ms": 75504,
+      "pass": true,
+      "sameDocument": true,
+      "sameVehicle": true,
+      "sameCourse": true,
+      "sameWeather": true,
+      "sameRace": true
+    },
+    {
+      "what": "all-physics-weather-race-rival-replay-values-held",
+      "ms": 75510,
+      "pass": true,
+      "held": {
+        "x": -11229.931202866763,
+        "z": -2607.866291724831,
+        "heading": 1.9208360240585616,
+        "d": 0,
+        "vel": 16.025062237978798,
+        "gear": 3,
+        "hits": 0,
+        "clock": 22.48333333333329,
+        "t": 2.1916666666666615,
+        "elapsed": 22.792700000000053,
+        "trial": null,
+        "rival": {
+          "active": false,
+          "finished": false,
+          "elapsed": null,
+          "progress": 0,
+          "next": 0
+        },
+        "replay": null,
+        "tape": null
+      },
+      "restored": {
+        "x": -11229.931202866763,
+        "z": -2607.866291724831,
+        "heading": 1.9208360240585616,
+        "d": 0,
+        "vel": 16.025062237978798,
+        "gear": 3,
+        "hits": 0,
+        "clock": 22.48333333333329,
+        "t": 2.1916666666666615,
+        "elapsed": 22.792700000000053,
+        "trial": null,
+        "rival": {
+          "active": false,
+          "finished": false,
+          "elapsed": null,
+          "progress": 0,
+          "next": 0
+        },
+        "replay": null,
+        "tape": null
+      }
+    },
+    {
+      "what": "one-modal-no-duplicate-restore-action",
+      "ms": 75510,
+      "pass": true
+    },
+    {
+      "what": "native-context-restored",
+      "ms": 75510,
+      "pass": true
+    },
+    {
+      "what": "correct-free-drive-surface-camera-and-clock-preserved",
+      "ms": 75510,
+      "pass": true
+    },
+    {
+      "what": "activated-visible-rw95-resume",
+      "ms": 75511,
+      "pass": true
+    },
+    {
+      "what": "actual-simulation-advanced",
+      "ms": 75628,
+      "pass": true,
+      "data": {
+        "stage": "open-world",
+        "world": true,
+        "d": 0,
+        "time": 22.616666666666617,
+        "sim": 2.3249999999999944,
+        "speed": 16.981527110490603,
+        "yaw": 0,
+        "off": 0,
+        "hits": 0,
+        "gear": 3,
+        "demo": false,
+        "paused": false,
+        "done": false,
+        "view": "chase",
+        "err": 0,
+        "limited": true,
+        "pose": {
+          "x": -11227.860368813246,
+          "z": -2608.6222983238886,
+          "heading": 1.9208360240585616
+        },
+        "weather": 22.925900000000066,
+        "trial": null,
+        "replay": null,
+        "tape": null,
+        "practice": false,
+        "recovery": {
+          "phase": "idle",
+          "kind": null,
+          "epoch": 2,
+          "losses": 1,
+          "detail": "Graphics restored. Your position and settings are intact."
+        }
+      }
+    },
+    {
+      "what": "standard-loss-extension-available",
+      "ms": 75630,
+      "pass": true
+    },
+    {
+      "what": "real-native-context-lost-prevented",
+      "ms": 94961,
+      "pass": true
+    },
+    {
+      "what": "actual-simulation-enters-lost-phase",
+      "ms": 94961,
+      "pass": true,
+      "phase": {
+        "phase": "lost",
+        "kind": "world",
+        "epoch": 3,
+        "losses": 2,
+        "detail": "Waiting for the graphics device. Your drive is frozen in this tab."
+      }
+    },
+    {
+      "what": "clock-vehicle-weather-rival-frozen-during-loss",
+      "ms": 95281,
+      "pass": true,
+      "state": {
+        "x": -11227.860368813246,
+        "z": -2608.6222983238886,
+        "heading": 1.9208360240585616,
+        "d": 0,
+        "vel": 16.981527110490603,
+        "gear": 3,
+        "hits": 0,
+        "clock": 22.616666666666617,
+        "t": 2.3249999999999944,
+        "elapsed": 22.925900000000066,
+        "trial": null,
+        "rival": {
+          "active": false,
+          "finished": false,
+          "elapsed": null,
+          "progress": 0,
+          "next": 0
+        },
+        "replay": null,
+        "tape": null
+      }
+    },
+    {
+      "what": "new-renderer-presented-clean-frame",
+      "ms": 117455,
+      "pass": true,
+      "recovery": {
+        "phase": "ready",
+        "kind": "world",
+        "epoch": 4,
+        "losses": 2,
+        "detail": "Graphics restored. Your position and settings are intact."
+      },
+      "stats": {
+        "w": 762,
+        "h": 540
+      }
+    },
+    {
+      "what": "same-document-car-course-weather-and-event-identity",
+      "ms": 117455,
+      "pass": true,
+      "sameDocument": true,
+      "sameVehicle": true,
+      "sameCourse": true,
+      "sameWeather": true,
+      "sameRace": true
+    },
+    {
+      "what": "all-physics-weather-race-rival-replay-values-held",
+      "ms": 117456,
+      "pass": true,
+      "held": {
+        "x": -11227.860368813246,
+        "z": -2608.6222983238886,
+        "heading": 1.9208360240585616,
+        "d": 0,
+        "vel": 16.981527110490603,
+        "gear": 3,
+        "hits": 0,
+        "clock": 22.616666666666617,
+        "t": 2.3249999999999944,
+        "elapsed": 22.925900000000066,
+        "trial": null,
+        "rival": {
+          "active": false,
+          "finished": false,
+          "elapsed": null,
+          "progress": 0,
+          "next": 0
+        },
+        "replay": null,
+        "tape": null
+      },
+      "restored": {
+        "x": -11227.860368813246,
+        "z": -2608.6222983238886,
+        "heading": 1.9208360240585616,
+        "d": 0,
+        "vel": 16.981527110490603,
+        "gear": 3,
+        "hits": 0,
+        "clock": 22.616666666666617,
+        "t": 2.3249999999999944,
+        "elapsed": 22.925900000000066,
+        "trial": null,
+        "rival": {
+          "active": false,
+          "finished": false,
+          "elapsed": null,
+          "progress": 0,
+          "next": 0
+        },
+        "replay": null,
+        "tape": null
+      }
+    },
+    {
+      "what": "one-modal-no-duplicate-restore-action",
+      "ms": 117457,
+      "pass": true
+    },
+    {
+      "what": "native-context-restored",
+      "ms": 117457,
+      "pass": true
+    },
+    {
+      "what": "second-independent-loss-same-session",
+      "ms": 117457,
+      "pass": true
+    },
+    {
+      "what": "activated-visible-rw95-resume",
+      "ms": 117458,
+      "pass": true
+    },
+    {
+      "what": "actual-simulation-advanced",
+      "ms": 117582,
+      "pass": true,
+      "data": {
+        "stage": "open-world",
+        "world": true,
+        "d": 0,
+        "time": 22.749999999999943,
+        "sim": 2.4583333333333273,
+        "speed": 17.928738536268032,
+        "yaw": 0,
+        "off": 0,
+        "hits": 0,
+        "gear": 3,
+        "demo": false,
+        "paused": false,
+        "done": false,
+        "view": "chase",
+        "err": 0,
+        "limited": true,
+        "pose": {
+          "x": -11225.670343046717,
+          "z": -2609.4218186566704,
+          "heading": 1.9208360240585616
+        },
+        "weather": 23.05920000000007,
+        "trial": null,
+        "replay": null,
+        "tape": null,
+        "practice": false,
+        "recovery": {
+          "phase": "idle",
+          "kind": null,
+          "epoch": 4,
+          "losses": 2,
+          "detail": "Graphics restored. Your position and settings are intact."
+        }
+      }
+    },
+    {
+      "what": "final-active-context-healthy",
+      "ms": 117583,
+      "pass": true
+    },
+    {
+      "what": "PASSED",
+      "ms": 117583,
+      "which": "world"
+    }
+  ]
+}

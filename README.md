@@ -4,9 +4,15 @@
 
 *Hero illustration is photorealistic concept art; the gameplay and garage images below are actual engine renders.*
 
-**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=94)** · Desktop and mobile
+**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=95)** · Desktop and mobile
 
 Explore a 576 km² open world based on the supplied map's traced road network, or race eight timed WRC-inspired stages from Welsh mud to Swedish snow. Formerly Fir Pass Rally; the original public URL remains valid.
+
+## V95 — Keep your drive after a graphics interruption
+
+If the graphics device resets, the drive pauses while Rally World rebuilds the scene. The car, weather, event progress and recorded replay stay in this tab. An interrupted timed run can continue as practice or restart as a fresh ranked attempt. Existing personal bests are not changed by an interrupted run. Closing the tab or choosing to reload is different: that discards the in-memory drive.
+
+[Recovery details, checks and limits](docs/audit-v95/README.md).
 
 ## V94 — Natural Voicebox co-driver
 

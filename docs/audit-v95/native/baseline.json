@@ -1,0 +1,193 @@
+{
+  "scenario": "baseline",
+  "status": "PASS: baseline",
+  "pageErrors": [],
+  "networkErrors": [],
+  "events": [
+    {
+      "what": "native-WebGL2-and-hashed-production-entry",
+      "ms": 2593,
+      "pass": true,
+      "sha": "cd70af236c393b43c889055439fb2c917b0cd6f9dca26f65966d2345598bffa6",
+      "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "data": {
+        "stage": "fafe",
+        "world": false,
+        "d": 0,
+        "time": 0,
+        "sim": 0.09166666666666666,
+        "speed": 0,
+        "yaw": 0,
+        "off": 0,
+        "hits": 0,
+        "gear": 1,
+        "demo": false,
+        "paused": false,
+        "done": false,
+        "view": "chase",
+        "err": 0,
+        "limited": false,
+        "trial": null,
+        "replay": null,
+        "tape": {
+          "length": 0,
+          "duration": 0,
+          "playable": false,
+          "bytes": 0,
+          "damageMode": "surface",
+          "damageBytes": 512,
+          "resultDNF": false
+        },
+        "interrupted": null
+      }
+    },
+    {
+      "what": "actual-simulation-advanced",
+      "ms": 8149,
+      "pass": true,
+      "data": {
+        "stage": "fafe",
+        "world": false,
+        "d": 15.61051843199458,
+        "time": 5.1833333333333425,
+        "sim": 2.1083333333333285,
+        "speed": 14.262021844179516,
+        "yaw": -0.020393673961592966,
+        "off": 0,
+        "hits": 0,
+        "gear": 2,
+        "demo": false,
+        "paused": false,
+        "done": false,
+        "view": "chase",
+        "err": 0,
+        "limited": true,
+        "trial": null,
+        "replay": null,
+        "tape": {
+          "length": 243,
+          "duration": 5.183333333333325,
+          "playable": false,
+          "bytes": 229376,
+          "damageMode": "surface",
+          "damageBytes": 512,
+          "resultDNF": false
+        },
+        "interrupted": null
+      }
+    },
+    {
+      "what": "standard-loss-extension-available",
+      "ms": 8323,
+      "pass": true
+    },
+    {
+      "what": "physics-clock-frozen-while-lost",
+      "ms": 15931,
+      "pass": true,
+      "t1": 5.20000000000001,
+      "t2": 5.20000000000001,
+      "sim1": 2.124999999999995,
+      "sim2": 2.124999999999995,
+      "ui": [
+        [
+          "menu",
+          "SS 03 / Fafe\nStage paused.\n\nTake a breath. Tune the car. Return to the road.\n\nRace\n01 / SESSION\nResume\nRecover\nRestart\nStage preview\nStages\nCars\nOpen World Map\nSetup\n02 / ASSISTS\nGearbox: auto\nBrake assist: on\nVibration: Full\nGraphics: Low\n"
+        ]
+      ]
+    },
+    {
+      "what": "genuine-context-transition",
+      "ms": 20046,
+      "before": {
+        "stage": "fafe",
+        "world": false,
+        "d": 15.61051843199458,
+        "time": 5.1833333333333425,
+        "sim": 2.1083333333333285,
+        "speed": 14.262021844179516,
+        "yaw": -0.020393673961592966,
+        "off": 0,
+        "hits": 0,
+        "gear": 2,
+        "demo": false,
+        "paused": false,
+        "done": false,
+        "view": "chase",
+        "err": 0,
+        "limited": true,
+        "trial": null,
+        "replay": null,
+        "tape": {
+          "length": 243,
+          "duration": 5.183333333333325,
+          "playable": false,
+          "bytes": 229376,
+          "damageMode": "surface",
+          "damageBytes": 512,
+          "resultDNF": false
+        },
+        "interrupted": null
+      },
+      "after": {
+        "stage": "fafe",
+        "world": false,
+        "d": 1460.113808229442,
+        "time": 0.008333333333333333,
+        "sim": 0.008333333333333333,
+        "speed": 13.656987508483127,
+        "yaw": 0.001112433613102203,
+        "off": 0,
+        "hits": 0,
+        "gear": 2,
+        "demo": true,
+        "paused": false,
+        "done": false,
+        "view": "chase",
+        "err": 0,
+        "limited": false,
+        "trial": null,
+        "replay": null,
+        "tape": null,
+        "interrupted": null
+      },
+      "events": [
+        {
+          "event": "webglcontextlost",
+          "prevented": true,
+          "contextLost": true
+        },
+        {
+          "event": "webglcontextrestored",
+          "lost": false
+        }
+      ],
+      "reloaded": true,
+      "storageWriteFailures": 0,
+      "ui": []
+    },
+    {
+      "what": "native-loss-prevented-and-restored",
+      "ms": 20047,
+      "pass": true
+    },
+    {
+      "what": "V94-reproduces-loss-of-driven-stage",
+      "ms": 20047,
+      "pass": true,
+      "distanceBefore": 15.61051843199458,
+      "distanceAfter": 1460.113808229442
+    },
+    {
+      "what": "final-active-context-healthy",
+      "ms": 20047,
+      "pass": true
+    },
+    {
+      "what": "PASSED",
+      "ms": 20047,
+      "which": "baseline"
+    }
+  ]
+}
