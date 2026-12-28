@@ -1,0 +1,534 @@
+{
+  "candidate": "cfb335d48d91ed8f10e7168be262e7308c0861a33f843bba9a5eebd6403085ab",
+  "note": "Independent native Chromium WebGL2 on synthetic fault fixtures, real browser workers, DOM/controller input, audio nodes, and WebGL loss/restore extension. A browser without acceleration reaching the unsupported-WebGL working recovery shell is a separate access condition, not a graphics run.",
+  "expectedCases": 6,
+  "completedCases": 6,
+  "ordinary": {
+    "world": {
+      "passed": true,
+      "entry": "rally-cfb335d48d91ed8f.js",
+      "debugHooksEnabled": false,
+      "measureMarks": 0,
+      "views": [
+        "driver",
+        "behind",
+        "roof",
+        "chase"
+      ],
+      "drivenHUDSpeedKphAtCheck": 6,
+      "errors": [],
+      "missingResponses": []
+    },
+    "wrc": {
+      "passed": true,
+      "entry": "rally-cfb335d48d91ed8f.js",
+      "debugHooksEnabled": false,
+      "measureMarks": 0,
+      "views": [
+        "driver",
+        "behind",
+        "roof",
+        "chase"
+      ],
+      "drivenHUDSpeedKphAtCheck": 6,
+      "errors": [],
+      "missingResponses": []
+    }
+  },
+  "cases": {
+    "malformedRoad": {
+      "variant": "normal",
+      "status": "PASS",
+      "errors": [],
+      "controlledResourceFailures": [],
+      "firstFrame": {
+        "firstUsableMs": 16791,
+        "firstFrameGPUCompletedBeforeReady": true,
+        "created": 1,
+        "deleted": 1,
+        "success": 1,
+        "failed": 0,
+        "blockingWait": 0,
+        "glError": 0
+      },
+      "final": {
+        "d": 0,
+        "x": -11244.665530356267,
+        "z": -2602.4871794797805,
+        "speed": 5.3879958423885475,
+        "view": "roof",
+        "glError": 0,
+        "paused": false,
+        "demo": false,
+        "context": "idle"
+      },
+      "passed": true,
+      "firstCorruptTileAndRequestId": [
+        -46,
+        -12,
+        14
+      ],
+      "workerAttemptsBlocked": 0,
+      "terminatedWorkers": 1,
+      "workersWithJobsTerminated": 0,
+      "requested": 292,
+      "resident": 292,
+      "synchronousOriginal": 279,
+      "workerProvided": 13,
+      "renderedFallbackVsV97": {
+        "cells": {
+          "equal": true,
+          "baseline": "98c86de916d1b460def653c76f2c4932ce17ffe62e8395105cc5b9dee7897374",
+          "candidate": "98c86de916d1b460def653c76f2c4932ce17ffe62e8395105cc5b9dee7897374"
+        },
+        "collision": {
+          "equal": true,
+          "baseline": "9ca61d00a29e7e6ff90373b2855666c9ffdf34033ee7b202b18d15cf7455193f",
+          "candidate": "9ca61d00a29e7e6ff90373b2855666c9ffdf34033ee7b202b18d15cf7455193f"
+        },
+        "roadTerrain": {
+          "equal": true,
+          "baseline": "99065640d780378bc8d0f3249d9a5d1e7e581aa5eca7e5ebda6c7efd8ffa54cb",
+          "candidate": "99065640d780378bc8d0f3249d9a5d1e7e581aa5eca7e5ebda6c7efd8ffa54cb"
+        },
+        "gpuUploads": {
+          "equal": true,
+          "baseline": "1a9dce7859adfe9d6c2c0e6edf0e1826ce7ad4960710f552e233a32f716c7f7f",
+          "candidate": "1a9dce7859adfe9d6c2c0e6edf0e1826ce7ad4960710f552e233a32f716c7f7f"
+        },
+        "worldDrawOrder": {
+          "equal": true,
+          "baseline": "f82b2579b76febfcfa00801f46a3aec22c2c3c4db2af02fefc4673d0e526213e",
+          "candidate": "f82b2579b76febfcfa00801f46a3aec22c2c3c4db2af02fefc4673d0e526213e"
+        },
+        "screens": [
+          {
+            "camera": "look-behind-0",
+            "exactRGB": true,
+            "percentLumaOver2": 0.0
+          },
+          {
+            "camera": "look-chase-0",
+            "exactRGB": true,
+            "percentLumaOver2": 0.0
+          },
+          {
+            "camera": "look-driver-0",
+            "exactRGB": true,
+            "percentLumaOver2": 0.0
+          },
+          {
+            "camera": "look-roof--90",
+            "exactRGB": true,
+            "percentLumaOver2": 0.0
+          },
+          {
+            "camera": "look-roof-0",
+            "exactRGB": true,
+            "percentLumaOver2": 0.0
+          },
+          {
+            "camera": "look-roof-180",
+            "exactRGB": true,
+            "percentLumaOver2": 0.0
+          },
+          {
+            "camera": "look-roof-90",
+            "exactRGB": true,
+            "percentLumaOver2": 0.0
+          }
+        ],
+        "missingAtCameras": {
+          "equal": true,
+          "baseline": "e9e0cfedc7be5e27991276301c204f8500b5ff8c32bcf88aaa97d5c87cbdc79e",
+          "candidate": "e9e0cfedc7be5e27991276301c204f8500b5ff8c32bcf88aaa97d5c87cbdc79e"
+        }
+      }
+    },
+    "invalidCompactIndex": {
+      "variant": "normal",
+      "status": "PASS",
+      "errors": [],
+      "controlledResourceFailures": [],
+      "firstFrame": {
+        "firstUsableMs": 17488,
+        "firstFrameGPUCompletedBeforeReady": true,
+        "created": 1,
+        "deleted": 1,
+        "success": 1,
+        "failed": 0,
+        "blockingWait": 0,
+        "glError": 0
+      },
+      "final": {
+        "d": 0,
+        "x": -11245.491095844192,
+        "z": -2602.1857874122857,
+        "speed": 3.3146470088879942,
+        "view": "roof",
+        "glError": 0,
+        "paused": false,
+        "demo": false,
+        "context": "idle"
+      },
+      "passed": true,
+      "firstCorruptTileAndRequestId": [
+        -44,
+        -11,
+        1
+      ],
+      "workerAttemptsBlocked": 0,
+      "terminatedWorkers": 1,
+      "workersWithJobsTerminated": 0,
+      "requested": 292,
+      "resident": 292,
+      "synchronousOriginal": 292,
+      "workerProvided": 0,
+      "renderedFallbackVsV97": {
+        "cells": {
+          "equal": true,
+          "baseline": "98c86de916d1b460def653c76f2c4932ce17ffe62e8395105cc5b9dee7897374",
+          "candidate": "98c86de916d1b460def653c76f2c4932ce17ffe62e8395105cc5b9dee7897374"
+        },
+        "collision": {
+          "equal": true,
+          "baseline": "9ca61d00a29e7e6ff90373b2855666c9ffdf34033ee7b202b18d15cf7455193f",
+          "candidate": "9ca61d00a29e7e6ff90373b2855666c9ffdf34033ee7b202b18d15cf7455193f"
+        },
+        "roadTerrain": {
+          "equal": true,
+          "baseline": "99065640d780378bc8d0f3249d9a5d1e7e581aa5eca7e5ebda6c7efd8ffa54cb",
+          "candidate": "99065640d780378bc8d0f3249d9a5d1e7e581aa5eca7e5ebda6c7efd8ffa54cb"
+        },
+        "gpuUploads": {
+          "equal": true,
+          "baseline": "1a9dce7859adfe9d6c2c0e6edf0e1826ce7ad4960710f552e233a32f716c7f7f",
+          "candidate": "1a9dce7859adfe9d6c2c0e6edf0e1826ce7ad4960710f552e233a32f716c7f7f"
+        },
+        "worldDrawOrder": {
+          "equal": true,
+          "baseline": "f82b2579b76febfcfa00801f46a3aec22c2c3c4db2af02fefc4673d0e526213e",
+          "candidate": "f82b2579b76febfcfa00801f46a3aec22c2c3c4db2af02fefc4673d0e526213e"
+        },
+        "screens": [
+          {
+            "camera": "look-behind-0",
+            "exactRGB": true,
+            "percentLumaOver2": 0.0
+          },
+          {
+            "camera": "look-chase-0",
+            "exactRGB": true,
+            "percentLumaOver2": 0.0
+          },
+          {
+            "camera": "look-driver-0",
+            "exactRGB": true,
+            "percentLumaOver2": 0.0
+          },
+          {
+            "camera": "look-roof--90",
+            "exactRGB": true,
+            "percentLumaOver2": 0.0
+          },
+          {
+            "camera": "look-roof-0",
+            "exactRGB": true,
+            "percentLumaOver2": 0.0
+          },
+          {
+            "camera": "look-roof-180",
+            "exactRGB": true,
+            "percentLumaOver2": 0.0
+          },
+          {
+            "camera": "look-roof-90",
+            "exactRGB": true,
+            "percentLumaOver2": 0.0
+          }
+        ],
+        "missingAtCameras": {
+          "equal": true,
+          "baseline": "e9e0cfedc7be5e27991276301c204f8500b5ff8c32bcf88aaa97d5c87cbdc79e",
+          "candidate": "e9e0cfedc7be5e27991276301c204f8500b5ff8c32bcf88aaa97d5c87cbdc79e"
+        }
+      }
+    },
+    "noWorker": {
+      "variant": "normal",
+      "status": "PASS",
+      "errors": [],
+      "controlledResourceFailures": [],
+      "firstFrame": {
+        "firstUsableMs": 16608,
+        "firstFrameGPUCompletedBeforeReady": true,
+        "created": 1,
+        "deleted": 1,
+        "success": 1,
+        "failed": 0,
+        "blockingWait": 0,
+        "glError": 0
+      },
+      "final": {
+        "d": 0,
+        "x": -11244.48975726561,
+        "z": -2602.551349574069,
+        "speed": 5.734266162006892,
+        "view": "roof",
+        "glError": 0,
+        "paused": false,
+        "demo": false,
+        "context": "idle"
+      },
+      "passed": true,
+      "firstCorruptTileAndRequestId": null,
+      "workerAttemptsBlocked": 1,
+      "terminatedWorkers": 0,
+      "workersWithJobsTerminated": 0,
+      "requested": 292,
+      "resident": 292,
+      "synchronousOriginal": 292,
+      "workerProvided": 0,
+      "renderedFallbackVsV97": {
+        "cells": {
+          "equal": true,
+          "baseline": "98c86de916d1b460def653c76f2c4932ce17ffe62e8395105cc5b9dee7897374",
+          "candidate": "98c86de916d1b460def653c76f2c4932ce17ffe62e8395105cc5b9dee7897374"
+        },
+        "collision": {
+          "equal": true,
+          "baseline": "9ca61d00a29e7e6ff90373b2855666c9ffdf34033ee7b202b18d15cf7455193f",
+          "candidate": "9ca61d00a29e7e6ff90373b2855666c9ffdf34033ee7b202b18d15cf7455193f"
+        },
+        "roadTerrain": {
+          "equal": true,
+          "baseline": "99065640d780378bc8d0f3249d9a5d1e7e581aa5eca7e5ebda6c7efd8ffa54cb",
+          "candidate": "99065640d780378bc8d0f3249d9a5d1e7e581aa5eca7e5ebda6c7efd8ffa54cb"
+        },
+        "gpuUploads": {
+          "equal": true,
+          "baseline": "1a9dce7859adfe9d6c2c0e6edf0e1826ce7ad4960710f552e233a32f716c7f7f",
+          "candidate": "1a9dce7859adfe9d6c2c0e6edf0e1826ce7ad4960710f552e233a32f716c7f7f"
+        },
+        "worldDrawOrder": {
+          "equal": true,
+          "baseline": "f82b2579b76febfcfa00801f46a3aec22c2c3c4db2af02fefc4673d0e526213e",
+          "candidate": "f82b2579b76febfcfa00801f46a3aec22c2c3c4db2af02fefc4673d0e526213e"
+        },
+        "screens": [
+          {
+            "camera": "look-behind-0",
+            "exactRGB": true,
+            "percentLumaOver2": 0.0
+          },
+          {
+            "camera": "look-chase-0",
+            "exactRGB": true,
+            "percentLumaOver2": 0.0
+          },
+          {
+            "camera": "look-driver-0",
+            "exactRGB": true,
+            "percentLumaOver2": 0.0
+          },
+          {
+            "camera": "look-roof--90",
+            "exactRGB": true,
+            "percentLumaOver2": 0.0
+          },
+          {
+            "camera": "look-roof-0",
+            "exactRGB": true,
+            "percentLumaOver2": 0.0
+          },
+          {
+            "camera": "look-roof-180",
+            "exactRGB": true,
+            "percentLumaOver2": 0.0
+          },
+          {
+            "camera": "look-roof-90",
+            "exactRGB": true,
+            "percentLumaOver2": 0.0
+          }
+        ],
+        "missingAtCameras": {
+          "equal": true,
+          "baseline": "e9e0cfedc7be5e27991276301c204f8500b5ff8c32bcf88aaa97d5c87cbdc79e",
+          "candidate": "e9e0cfedc7be5e27991276301c204f8500b5ff8c32bcf88aaa97d5c87cbdc79e"
+        }
+      }
+    },
+    "contextRestore": {
+      "variant": "recovery",
+      "status": "PASS",
+      "errors": [],
+      "controlledResourceFailures": [],
+      "firstFrame": {
+        "firstUsableMs": 18854,
+        "firstFrameGPUCompletedBeforeReady": true,
+        "created": 1,
+        "deleted": 1,
+        "success": 1,
+        "failed": 0,
+        "blockingWait": 0,
+        "glError": 0
+      },
+      "final": {
+        "d": 0,
+        "x": -11244.750119419254,
+        "z": -2602.4562982559955,
+        "speed": 5.211857370108521,
+        "view": "chase",
+        "glError": 0,
+        "paused": false,
+        "demo": false,
+        "context": "idle"
+      },
+      "passed": true,
+      "recovery": {
+        "sameRun": true,
+        "sameCourse": true,
+        "newRenderer": true,
+        "phase": "ready",
+        "view": "chase",
+        "losses": 1,
+        "practice": false,
+        "glError": 0,
+        "before": {
+          "view": "chase",
+          "d": 0,
+          "seq": 0
+        }
+      }
+    },
+    "nearBuildCancel": {
+      "variant": "cancelnear",
+      "status": "PASS",
+      "errors": [],
+      "controlledResourceFailures": [],
+      "firstFrame": {
+        "firstUsableMs": 17865,
+        "firstFrameGPUCompletedBeforeReady": true,
+        "created": 1,
+        "deleted": 1,
+        "success": 1,
+        "failed": 0,
+        "blockingWait": 0,
+        "glError": 0
+      },
+      "final": {
+        "d": 0,
+        "x": -11244.833375167682,
+        "z": -2602.4259037900056,
+        "speed": 4.845024359322745,
+        "view": "chase",
+        "glError": 0,
+        "paused": false,
+        "demo": false,
+        "context": "idle"
+      },
+      "passed": true,
+      "interruption": {
+        "msg": "Loading cancelled",
+        "remainingPct": "33%",
+        "canRetry": true,
+        "game": false,
+        "ariaBusy": "false",
+        "retried": {
+          "url": "/?qa=1&graphics=low&view=chase&mode=world&x=-11246&z=-2602&car=works",
+          "stage": "open-world",
+          "world": true,
+          "view": "chase",
+          "paused": false,
+          "demo": false,
+          "menuVisible": false,
+          "selectedCar": "works"
+        },
+        "workersBeforeRetry": {
+          "created": 1,
+          "terminated": 1,
+          "sends": 1,
+          "delivered": 0,
+          "terminatedWithWork": 1,
+          "failedEvents": []
+        }
+      }
+    },
+    "fenceCancel": {
+      "variant": "fencecancel",
+      "status": "PASS",
+      "errors": [],
+      "controlledResourceFailures": [],
+      "firstFrame": {
+        "firstUsableMs": 5851,
+        "firstFrameGPUCompletedBeforeReady": true,
+        "created": 1,
+        "deleted": 1,
+        "success": 1,
+        "failed": 0,
+        "blockingWait": 0,
+        "glError": 0
+      },
+      "final": {
+        "d": 2.579525280325703,
+        "x": null,
+        "z": null,
+        "speed": 6.363777893146198,
+        "view": "chase",
+        "glError": 0,
+        "paused": false,
+        "demo": false,
+        "context": "idle"
+      },
+      "passed": true,
+      "interruption": {
+        "msg": "Loading cancelled",
+        "remainingPct": "99%",
+        "canRetry": true,
+        "game": false,
+        "ariaBusy": "false",
+        "retried": {
+          "url": "/?qa=1&graphics=low&view=chase&stage=fafe&car=a3",
+          "stage": "fafe",
+          "world": false,
+          "view": "chase",
+          "paused": false,
+          "demo": false,
+          "menuVisible": false,
+          "selectedCar": "a3"
+        },
+        "workersBeforeRetry": {
+          "created": 0,
+          "terminated": 0,
+          "sends": 0,
+          "delivered": 0,
+          "terminatedWithWork": 0,
+          "failedEvents": []
+        },
+        "extraDrawsAfterCancel": 0,
+        "lateReadyOrGame": false,
+        "settledAudiblePeakAfterCancel": 0,
+        "settledMenuPlayingAfterCancel": false,
+        "afterRetryDriveAudioPeak": 0.4720131754875183,
+        "motion": {
+          "display": "flex",
+          "animation": "rally-gpu-wait",
+          "percent": "99",
+          "busy": "true",
+          "button": true,
+          "note": "Graphics processor: finishing the first frame. You can cancel without losing your saved times."
+        },
+        "reducedMotion": {
+          "display": "flex",
+          "animation": "none",
+          "percent": "99",
+          "busy": "true",
+          "button": true,
+          "note": "Graphics processor: finishing the first frame. You can cancel without losing your saved times."
+        }
+      }
+    }
+  },
+  "completeAndPassed": true
+}

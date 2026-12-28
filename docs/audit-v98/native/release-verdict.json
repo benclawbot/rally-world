@@ -1,0 +1,96 @@
+{
+  "status": "PASS",
+  "baseline": "579509b4ba501fdbff1dfb90d42ca8ddbb348fe95a09b442cfe638c2901886d8",
+  "candidate": "cfb335d48d91ed8f10e7168be262e7308c0861a33f843bba9a5eebd6403085ab",
+  "worker": "dc08d8df6ab9e47f6775c2bacdcf410e90713c2de6c09792b2e90731981752a4",
+  "testedFootprint": "Pinehaven 953 full-tier and 292 compact startup tile cases; genuine 960\u00d7680 Chromium/ANGLE SwiftShader frames, Fafe WRC control, real Worker/DOM/GL and synthetic repeatable fault and camera fixtures; not physical PC.",
+  "coldFirstUsableMedianMs": [
+    32394,
+    33235
+  ],
+  "warmFirstUsableOneVisitMs": [
+    30395,
+    29958
+  ],
+  "workerBackingBytes": {
+    "v97": 148081912,
+    "v98": 91972472
+  },
+  "farSubset": {
+    "v97": 83583148,
+    "v98": 45109548
+  },
+  "fullGPUInitialBytesEach": 75733708,
+  "individualPacketBytes": {
+    "method": "nearest-rank over unique matched initial tile coordinate, typed backing-store bytes, not time or memory peak",
+    "sameCoords": true,
+    "v97Bytes": {
+      "p50": 10692,
+      "p95": 651972,
+      "p99": 1138760,
+      "max": 3243652
+    },
+    "v98Bytes": {
+      "p50": 10692,
+      "p95": 372292,
+      "p99": 699988,
+      "max": 2997252
+    },
+    "smaller": 314,
+    "equal": 639,
+    "larger": 0
+  },
+  "actualLiveWindow": {
+    "observationCount": 40,
+    "centerDistanceMetres": [
+      4179.67,
+      4343.4
+    ],
+    "centersInsideNominal4100m": 0,
+    "note": "Full-tier renderer admits eligible cell centers within 4,100 m + 256 m conservative border; a frustum intersection in the far guard band is not by itself proof of a visible hole. Same cell identities/potential visibility at all compared captures are reported separately."
+  },
+  "settledPositions": 9,
+  "residentCellsPerSettledPosition": [
+    953,
+    965,
+    978,
+    988,
+    998,
+    998,
+    998,
+    998,
+    998
+  ],
+  "residentTerrainRoadObjectsAndIndexSignaturesRepeatAtEveryPose": true,
+  "actualWorldAndShadowDrawSequencesRepeatAtEverySettledPose": true,
+  "realGLTimerExtensionExposedOnSoftware": [
+    true,
+    true
+  ],
+  "GPUTimeMeasured": false,
+  "settledChecksAboveLuma2": 0,
+  "settledRouteRGBPerfectCount": 1,
+  "settledRouteTotalFrames": 9,
+  "maximumAnyChannelDeltaOverSettledRoute": 2,
+  "unionAllNonmatchingPixelsSettledRoute_xyxy": [
+    2,
+    649,
+    62,
+    676
+  ],
+  "captureSize": [
+    960,
+    680
+  ],
+  "state": "Measured improvement is transferred typed-buffer size. Peak process memory, PC FPS, network bandwidth, and faster end-to-end startup were not demonstrated. Existing forced-stream far-guard observations and short-lived LOD arrival variance are documented; not a universal zero-pop claim.",
+  "lifecycleAndOrdinary": "6/6 injected cases and 2/2 normal-player launches. Three synchronous fallback scenarios each matched 7/7 compact raw frames, GPU submissions, terrain and colliders.",
+  "receipts": [
+    "timings.json",
+    "look-comparison.json",
+    "settled-comparison.json",
+    "compact-comparison.json",
+    "fafe-comparison.json",
+    "lifecycle.json",
+    "independent-native-receipt.json"
+  ]
+}

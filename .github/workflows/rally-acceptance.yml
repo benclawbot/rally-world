@@ -103,3 +103,7 @@ jobs:
         run: |
           node tools/audit-v97/test-scheduler.cjs
           node tools/audit-v97/verify-geometry.cjs
+      - name: Verify ENG03/04 V98 exact worker road transport and compact fallback
+        run: |
+          node tools/audit-v98/test-wire.cjs
+          node tools/audit-v98/verify-geometry.cjs

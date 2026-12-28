@@ -1,0 +1,167 @@
+{
+  "runtime": "cfb335d48d91ed8f10e7168be262e7308c0861a33f843bba9a5eebd6403085ab",
+  "node": "v24.24.0",
+  "note": "Local cloud run of exact release workflow commands; not a GitHub-hosted result or hardware FPS.",
+  "groups": [
+    {
+      "step": 1,
+      "result": 0,
+      "seconds": 0.2,
+      "name": "Verify actual index, entry digest, worker identity and controls",
+      "logSHA256": "5b89be28c7dc7a1a9c584fb9acd5e75cd5851bb5d03b4c240c8907989f2fb1f5"
+    },
+    {
+      "step": 2,
+      "result": 0,
+      "seconds": 74.7,
+      "name": "Drive every current stage entry, including garage restart and controller navigation",
+      "logSHA256": "79b934c37911897af0ff846dafda0684f635ff3fdde844cf231712b986e84490"
+    },
+    {
+      "step": 3,
+      "result": 0,
+      "seconds": 33.0,
+      "name": "Load all authored stage packs with the production loader",
+      "logSHA256": "ccaabde11dbce64fd8df679b1aae7c2551343f847bd0ce1262b9f6f1db6a251a"
+    },
+    {
+      "step": 4,
+      "result": 0,
+      "seconds": 131.9,
+      "name": "Exercise settings reload, storm position and conditions, map controller and startup failures",
+      "logSHA256": "162fcc92805b3b1c9965e091aa08806fd83509e0d7b19fbd5ec16826f21c55ce"
+    },
+    {
+      "step": 5,
+      "result": 0,
+      "seconds": 1.3,
+      "name": "Check complete offline World/WRC, large atlas and worker, incomplete/quota/eviction recovery",
+      "logSHA256": "a5b71bfa757771e0847ba78ee179b7e179657784faa1087eacb72eaefee908fa"
+    },
+    {
+      "step": 6,
+      "result": 0,
+      "seconds": 39.4,
+      "name": "Drive and replay every current stage",
+      "logSHA256": "4c4c132dbe2b6e1e68327a20d9ef7d55d463c80ff93b4aba3890dad7c4d61b3e"
+    },
+    {
+      "step": 7,
+      "result": 0,
+      "seconds": 49.2,
+      "name": "Verify six-car profiles and timing/collision regression",
+      "logSHA256": "e11b73b6d6524894a2b0775370aab3c4c5288baf443aee32d8ff4388051a38db"
+    },
+    {
+      "step": 8,
+      "result": 0,
+      "seconds": 10.3,
+      "name": "Check current worker protocol, geometry parity and vegetation",
+      "logSHA256": "cb7a1c7a8b2b88fc88dc9dbf41b1f05e3d1606257bad371dd6bdc1a207e7171c"
+    },
+    {
+      "step": 9,
+      "result": 0,
+      "seconds": 4.2,
+      "name": "Verify deterministic wet glass, wiper, storm and sound logic",
+      "logSHA256": "d547bbea95ffa3ef13249da6e8ef31eea307ea618132ec081ab59d9d8bf0e6ad"
+    },
+    {
+      "step": 10,
+      "result": 0,
+      "seconds": 2.6,
+      "name": "Verify exterior rain conservation, direction, state and upload budget",
+      "logSHA256": "28344f7e7c8e623ed388dc467c4d2b4b1fad751c9109bfc1196f1ec9799cc6f0"
+    },
+    {
+      "step": 11,
+      "result": 0,
+      "seconds": 96.4,
+      "name": "Verify regional event course, countdown, record integrity, markers and one-rival simulation",
+      "logSHA256": "7817f22ed226eb16b17bf12d1d73003bf0d721118ecdf8d92a934c917795ef64"
+    },
+    {
+      "step": 12,
+      "result": 0,
+      "seconds": 22.9,
+      "name": "Verify V88 WRC fairness, audio event lifecycle, weather illumination and GPU AA policy",
+      "logSHA256": "974bee92d13c2ca57af90dbe5822ac2c009a9b377058468922339595b0619159"
+    },
+    {
+      "step": 13,
+      "result": 0,
+      "seconds": 25.9,
+      "name": "Verify V89 World Atlas geography and UI, monotonic loading and persistent PC benchmark",
+      "logSHA256": "05dcd0e0cbd19e0ccc472fcd4ea8095d0d364ad7a394b425b005f78b4b031cac"
+    },
+    {
+      "step": 14,
+      "result": 0,
+      "seconds": 15.3,
+      "name": "Verify V90 local four-wheel surface grip and mixed-grip tyre capacity",
+      "logSHA256": "b5380895c71668b0a4ef45b3c9c85ad51960ba582c3916ecf258539d0f100885"
+    },
+    {
+      "step": 15,
+      "result": 0,
+      "seconds": 19.1,
+      "name": "Verify V91 connected roads, authored race geometry and shared routing",
+      "logSHA256": "d55a6dcd430d9b4a2d342afe5ccfb92f0658dc4dc614aabe90e8c177e5ca5ccd"
+    },
+    {
+      "step": 16,
+      "result": 0,
+      "seconds": 28.2,
+      "name": "Verify V92 WRC co-driver cadence, replay, settings and offline support",
+      "logSHA256": "b977a240466340c68499328ccf0d3ae118c722c0aa1e2dca38272e0511544b62"
+    },
+    {
+      "step": 17,
+      "result": 0,
+      "seconds": 32.1,
+      "name": "Verify V93 tornado optical weather invariants and exact preview road",
+      "logSHA256": "5f2e47bd071a0097b604d37565952fe11b9f2e42ddf2b75e6b3d271c151ca758"
+    },
+    {
+      "step": 18,
+      "result": 0,
+      "seconds": 0.3,
+      "name": "Verify ENG01 GPU interruption lifecycle and protected personal bests",
+      "logSHA256": "99811310c41caa649ac4769ac4122e5417621c4a493de7d4a691eb0a0820fa3f"
+    },
+    {
+      "step": 19,
+      "result": 0,
+      "seconds": 64.2,
+      "name": "Verify ENG02 first-frame loading, stream cancellation and actual current lake geometry",
+      "logSHA256": "4f953782df306b952de6b582aa6be8c45922b664d985fcc3197cdee78bf7ba0f"
+    },
+    {
+      "step": 20,
+      "result": 0,
+      "seconds": 78.6,
+      "name": "Verify ENG03/04 bounded startup work and resident geometry parity",
+      "logSHA256": "f5b626b3cfec87e0161f77d83cb0ce88fbde82036a38ce4b446d2b5797c7c58a"
+    },
+    {
+      "step": 21,
+      "result": 0,
+      "seconds": 71.9,
+      "name": "Verify ENG03/04 V98 exact worker road transport and compact fallback",
+      "logSHA256": "22754cf655a2ae20f9cc482b637e3f016cd02becb1dfa4016ed5a8ee90a208d9"
+    }
+  ],
+  "verifiedWorkflowAndSources": {
+    ".github/workflows/rally-acceptance.yml": "898b58a11facefd545c347900aff3d29f31349df1341f336932ae2016b53ba1f",
+    "tools/audit-v98/build.py": "6cae59f2cf01277466f881bbb248fb2e1317eb01d9d8e045e81b8f0aa8a12e25",
+    "tools/audit-v98/profile-fields.cjs": "082accc3d257b11f433f8585342165db3c8f1c4dce693d8cc8143aa6e215057d",
+    "tools/audit-v98/run-acceptance.py": "b4c14aedd1fee1e8905d860df8af67f069428de4012b82bd41b5aab283ed1973",
+    "tools/audit-v98/stage-static.py": "452f0ae36192e19cb1d81ff540d03bc98f15c7ae1f4e8863d86541a86c4b6b3f",
+    "tools/audit-v98/test-wire.cjs": "e3b9aeb87d7a716d56f55cd3a0c5c0d3fa6154d6f87388276dec797903bd8082",
+    "tools/audit-v98/verify-geometry.cjs": "15b3a9318106b5ff8f138d2de858d4ad1999a07397f4aca0cfb61c5b61355322",
+    "dist/index.html": "db263573f99b5618572ba935dad03819779b1921c4dc5dbc9d28bcf231cafdc7",
+    "dist/rally.js": "cfb335d48d91ed8f10e7168be262e7308c0861a33f843bba9a5eebd6403085ab",
+    "dist/world-geometry-worker-dc08d8df6ab9e47f.js": "dc08d8df6ab9e47f6775c2bacdcf410e90713c2de6c09792b2e90731981752a4"
+  },
+  "allPassed": true
+}

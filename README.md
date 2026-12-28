@@ -4,9 +4,15 @@
 
 *Hero illustration is photorealistic concept art; the gameplay and garage images below are actual engine renders.*
 
-**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=97)** · Desktop and mobile
+**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=98)** · Desktop and mobile
 
 Explore a 576 km² open world based on the supplied map's traced road network, or race eight timed WRC-inspired stages from Welsh mud to Swedish snow. Formerly Fir Pass Rally; the original public URL remains valid.
+
+## V98 · Lighter road loading without cutting the view
+
+Open World workers now send road surfaces in the format the graphics card uses. The same 953 tiles around the starting car take 38% fewer worker-buffer bytes, including all roads behind you. Road geometry, camera reach and surface detail are unchanged. This is a startup and streaming optimization, not a claimed increase in driving FPS.
+
+[Exact measurements, precision checks and limitations](docs/audit-v98/README.md).
 
 ## V97 · Ready terrain no longer waits for a slow tile
 

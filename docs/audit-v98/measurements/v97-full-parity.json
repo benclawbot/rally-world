@@ -1,0 +1,71 @@
+{
+  "fieldTotals": {
+    "near": {
+      "jobs": 334,
+      "terrain": 6168240,
+      "facies": 1660680,
+      "road": 22926592,
+      "transition": 12345088,
+      "objV": 7229040,
+      "objI": 417060,
+      "dec": 12023424,
+      "verge": 1728640
+    },
+    "far": {
+      "jobs": 619,
+      "terrain": 5214456,
+      "facies": 1403892,
+      "road": 50015680,
+      "transition": 26931520,
+      "objV": 16640,
+      "objI": 960
+    }
+  },
+  "pageRoad": {
+    "calls": 314,
+    "bytes": 56109440,
+    "reusedBytes": 0,
+    "separateBytes": 56109440
+  },
+  "profile": "full",
+  "runtime": "579509b4ba501fdbff1dfb90d42ca8ddbb348fe95a09b442cfe638c2901886d8",
+  "worker": "world-geometry-worker-a030aaa26fbb87cd.js",
+  "workers": 3,
+  "peakProcessRssMiB": 1792,
+  "adapter": "CPU worker threads + recording (not executing) WebGL uploads; not GPU frame time or FPS",
+  "elapsedMs": 6654.77,
+  "firstDispatchMs": 523.04,
+  "firstTileReadyMs": 855.72,
+  "mainMeshCpuMs": 238.59,
+  "uploadCpuByTileMs": [
+    0.01,
+    0.08,
+    0.85,
+    42.7
+  ],
+  "uploadCalls": 2598,
+  "uploadBytes": 75733708,
+  "waitBeforeTilesMs": 5557.26,
+  "cooperativeYieldMs": 19.74,
+  "yieldCount": 163,
+  "readyQueueTotalMs": 111.75,
+  "boundedWindowIdleWorkerMs": 0,
+  "boundedWindowBlockedWallMs": 0,
+  "peakOutstanding": 5,
+  "peakReady": 2,
+  "summedWorkerRoundTripMs": 18190.49,
+  "tiles": 953,
+  "mainFallbacks": 0,
+  "drawBucketSizes": [
+    916,
+    56,
+    11
+  ],
+  "residentBytes": 75733708,
+  "canonicalOrder": "ed186534adbdcc68eff0e7c38e7a64b04bf0c1082819af6441432aa9ba28d919",
+  "outOfOrderInstalls": 751,
+  "roadMeta": "42fc2d75c4908df34f2522b860fda986498a37f2a1a4d73e7b99d057320bcd62",
+  "geometryUploadsSha": "e8676e43ba4d6ccdfb8965b8ce34066d6f7b061d119db0f900fcf590a177f976",
+  "placementsSha": "40370237ed75e7318199350bb0a59893410ea696c806fb9742a156a8b28152af",
+  "collisionQueriesSha": "dfacc3b1f71942c0c3b78fcf4445b9741c359fbabebc0bb20cb7ba9d1c76e483"
+}

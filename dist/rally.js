@@ -21,7 +21,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
  */
 (()=>{
-const rallyGeometryWorkerFileV85='world-geometry-worker-a030aaa26fbb87cd.js';
+const rallyGeometryWorkerFileV85='world-geometry-worker-dc08d8df6ab9e47f.js';
 /* V85: track the exact files requested by the loader, even before the SW controls
    first navigation. Never patch window.fetch or cache media, ads or external URLs. */
 const rallyCarPackBytesV96={"a3-wheel-roles-264d62db8917824e.bin.gz":3943653,"gr-wheel-roles-95b898407b889955.bin.gz":3238605,"i20-wheel-roles-a7b51481986b500d.bin.gz":744451,"works-wheel-roles-11621cdce8bed3bb.bin.gz":1323253,"world-traffic/bmw-author-player-487b9c0fb95a.bin.gz":4608468,"world-traffic/ferrari-ao-v66-72a1c2bc0a5a28b0.bin.gz":2275204};
@@ -15911,8 +15911,8 @@ return {build,create,shade,reflectedMatrix,landVertex,contact,convexHull,visible
    resident tile queue is complete. Stale worker or any error = sync fallback. */
 (function(root){
 'use strict';
-const fingerprint='5e50e9ac9554c8181e754b65ec0bcd6980069339add68f977e30f6b443dbe407';
-function start(req,{seed=61,small=false,workerURL,assets={},event=false,decorRadius=0}={}){
+const fingerprint='64268f55954159de9fff2d5de4285f90591fe100493452f133f463bdf4c7f6b2';
+function start(req,{seed=61,small=false,workerURL,assets={},event=false,decorRadius=0,roadWireV98=0}={}){
  if(!Array.isArray(req)||!req.length||typeof root.Worker!=='function'||typeof root.URL!=='function')return null;
  const hw=Math.max(1,root.navigator?.hardwareConcurrency||2),mem=root.navigator?.deviceMemory;
  // Low-memory phones and two-core machines retain the exact progressive sync path.
@@ -15935,20 +15935,37 @@ function start(req,{seed=61,small=false,workerURL,assets={},event=false,decorRad
  function stop(fail=false){if(closed)return;closed=true;failed=failed||fail;for(const state of pool){clearTimeout(state.timer);try{state.worker.terminate()}catch(_){}}for(const resolve of waiting.values())resolve(null);waiting.clear();if(bootWaiterV97){const wake=bootWaiterV97;bootWaiterV97=null;wake(null);}result.clear();}
  function arm(state){clearTimeout(state.timer);state.timer=setTimeout(()=>stop(true),20000);}
  function pump(){if(closed)return;for(const state of pool){if(state.ready&&!state.busy&&next<tasks.length&&next-consumed<limit){let t=tasks[next++];state.busy=true;state.id=t.id;arm(state);try{state.worker.postMessage({type:'tile',...t});}catch(_){stop(true);return;}}}}
+ // Fail closed to the existing synchronous tile builder, without partially installing a bad job.
+ function validRoadWireV98(p,requested){
+  if(!requested)return p===null;
+  if(!p||p.roadWireV98!==1||!(p.verts instanceof Float32Array)||p.verts.length%80)return false;
+  const n=p.verts.length/20;
+  if(!n)return p.bounds===null&&p.low===null;
+  const b=p.bounds;
+  if(!Array.isArray(b)||b.length!==6||!b.every(Number.isFinite)||b[0]>b[3]||b[1]>b[4]||b[2]>b[5])return false;
+  if(!p.low)return p.low===null;
+  const d=p.low.indices;
+  if(!(roadWireV98===2&&Number.isFinite(p.low.maxErr)&&p.low.maxErr>=0&&p.low.maxErr<=.16&&
+   (n<65537?d instanceof Uint16Array:d instanceof Uint32Array)&&d.length>0&&d.length%6===0&&d.length<n*1.5))return false;
+  // Only compact shoulder replacements carry this small index patch. The full-detail
+  // index buffer is generated locally and never needs a vertex-by-vertex validation.
+  for(let i=0;i<d.length;i++)if(d[i]>=n)return false;
+  return true;
+ }
  function received(state,msg){if(closed)return;
-  if(msg?.type==='ready'){if(msg.fingerprint!==fingerprint){stop(true);return;}clearTimeout(state.timer);state.ready=true;pump();return;}
-  if(msg?.type!=='result'||!state.busy||msg.id!==state.id||!(msg.terrain instanceof Float64Array)||!(msg.road instanceof Float64Array)||!(msg.transition instanceof Float64Array)){stop(true);return;}
+  if(msg?.type==='ready'){if(msg.fingerprint!==fingerprint||(roadWireV98&&msg.roadWireV98!==roadWireV98)){stop(true);return;}clearTimeout(state.timer);state.ready=true;pump();return;}
+  if(msg?.type!=='result'||!state.busy||msg.id!==state.id||!(msg.terrain instanceof Float64Array)||(!roadWireV98&&(!(msg.road instanceof Float64Array)||!(msg.transition instanceof Float64Array)))){stop(true);return;}
   clearTimeout(state.timer);state.busy=false;const t=tasks[msg.id],N=256/t.detail+1,opts=t.opts;
-  if((opts.needTerrain&&(msg.gridN!==N||msg.terrain.length!==N*N*13||!(msg.facies instanceof Float32Array)||msg.facies.length!==N*N*7))||msg.road.length%52!==0||msg.transition.length!==msg.road.length/13*7||!Array.isArray(msg.features)||!msg.objectPack||!(msg.objectPack.verts instanceof Float32Array)||!ArrayBuffer.isView(msg.objectPack.indices)||msg.objectPack.verts.length!==msg.objectPack.vertices*13||msg.objectPack.indices.length!==msg.objectPack.n*6){stop(true);return;}
+  if((opts.needTerrain&&(msg.gridN!==N||msg.terrain.length!==N*N*13||!(msg.facies instanceof Float32Array)||msg.facies.length!==N*N*7))||(roadWireV98?!validRoadWireV98(msg.roadWire,opts.needRoad):msg.road.length%52!==0||msg.transition.length!==msg.road.length/13*7)||!Array.isArray(msg.features)||!msg.objectPack||!(msg.objectPack.verts instanceof Float32Array)||!ArrayBuffer.isView(msg.objectPack.indices)||msg.objectPack.verts.length!==msg.objectPack.vertices*13||msg.objectPack.indices.length!==msg.objectPack.n*6){stop(true);return;}
   if(opts.decor&&(!msg.decor||!(msg.decor.rows instanceof Float64Array)||msg.decor.rows.length%16||!(msg.decor.verge instanceof Float64Array)||msg.decor.verge.length%16||!Array.isArray(msg.decor.bins)||msg.decor.bins.length>64)){stop(true);return;}
-  msg.terrain.gridN=msg.gridN;msg.terrain.transition=msg.facies;msg.terrain.worldFaciesV65=true;msg.road.transition=msg.transition;
-  const value={terrain:opts.needTerrain?msg.terrain:null,road:opts.needRoad?msg.road:null,features:msg.features,objectPack:msg.objectPack,decor:msg.decor||null,opts};const resolve=waiting.get(msg.id);
+  msg.terrain.gridN=msg.gridN;msg.terrain.transition=msg.facies;msg.terrain.worldFaciesV65=true;if(!roadWireV98)msg.road.transition=msg.transition;
+  const value={terrain:opts.needTerrain?msg.terrain:null,road:opts.needRoad?(roadWireV98?msg.roadWire:msg.road):null,features:msg.features,objectPack:msg.objectPack,decor:msg.decor||null,opts};const resolve=waiting.get(msg.id);
   if(resolve){waiting.delete(msg.id);consumed++;resolve(value);}
   else if(bootWaiterV97){const wake=bootWaiterV97;bootWaiterV97=null;wake(takeV97(msg.id,value));}
   else result.set(msg.id,value);pump();
  }
  try{const base=root.document?.baseURI||root.location?.href;if(!base&&!workerURL)return null;const url=workerURL||new root.URL(rallyGeometryWorkerFileV85,base);
-  for(let i=0;i<count;i++){const worker=new root.Worker(url),state={worker,ready:false,busy:false,timer:null};pool.push(state);worker.onmessage=e=>received(state,e.data);worker.onerror=()=>stop(true);worker.onmessageerror=()=>stop(true);arm(state);worker.postMessage({type:'init',seed,assets,event});}
+  for(let i=0;i<count;i++){const worker=new root.Worker(url),state={worker,ready:false,busy:false,timer:null};pool.push(state);worker.onmessage=e=>received(state,e.data);worker.onerror=()=>stop(true);worker.onmessageerror=()=>stop(true);arm(state);worker.postMessage({type:'init',seed,assets,event,roadWireV98});}
  }catch(_){stop(true);return null;}
  // Reuse one initialized geography worker once the boot queue drains.
  function retain(){
@@ -16466,17 +16483,76 @@ function* uploadObjectsPC(gl,pack,incremental){
  complete=true;return {vao,vbo,ibo,vertices,count:indices.length,indexType:vertices<65537?5123:5125,bytes:verts.byteLength+indices.byteLength,quads:n,bounds};
  }finally{if(!complete){gl.deleteBuffer(vbo);gl.deleteBuffer(ibo);gl.deleteVertexArray(vao);}}
 }
+function certifyRoadShouldersV98(data){
+   const n=data.length/52,ids=[],tag=i=>Math.round(data[i*52+11]);
+   const at=(v,j)=>data[v*13+j],quad=(a,b,c,d)=>ids.push(a,b,c,a,c,d),original=i=>quad(i*4,i*4+1,i*4+2,i*4+3);
+   let reduced=0,maxErr=0;
+   for(let q=0;q<n;){
+    const t=tag(q);let fit=q+14<=n&&t>=50&&t<=56&&tag(q+1)===t;
+    const shoulder=t===55||t===56?58:57;
+    if(fit)for(let r=q+2;r<q+14;r++)if(tag(r)!==shoulder){fit=false;break;}
+    if(!fit){original(q++);continue;}
+    original(q);original(q+1);
+    // Six strips on each side -> two contiguous three-strip bands where the existing
+    // generated endpoints, shared vertices and height error certify it is safe.
+    for(let side=0;side<2;side++)for(let j=0;j<6;j+=3){
+     const v=[0,1,2].map(k=>(q+2+2*(j+k)+side)*4);
+     const from=side?v[0]:v[2],to=side?v[2]:v[0],A=from,B=from+1,C=to+2,D=to+3;
+     let good=true,err=0;
+     // Match both stations in XY, raw height, morphed height, and transverse UV.
+     // Prop/junction rings cannot pass this topology test by accidental material tag.
+     for(let k=0;k<2;k++)for(const [c,d] of (side?[[v[k]+2,v[k+1]+1],[v[k]+3,v[k+1]]]:[[v[k],v[k+1]+3],[v[k]+1,v[k+1]+2]])){
+      for(const t of [0,1,2,6,7,12])if(Math.abs(at(c,t)-at(d,t))>.001)good=false;
+     }
+     const h=(v,blend)=>at(v,2)+blend*at(v,12);
+     for(const blend of [0,1]){
+      const a=h(A,blend),b=h(B,blend),c=h(C,blend),d=h(D,blend);
+      let residual=0;
+      for(let k=0;k<3;k++)for(let u=0;u<4;u++){
+       const x=v[k]+u,distU=(at(x,6)-at(A,6))/(at(D,6)-at(A,6));
+       if(!Number.isFinite(distU)||distU<-.001||distU>1.001){good=false;continue;}
+       const pred=u===0||u===3?a+distU*(d-a):b+distU*(c-b);
+       residual=Math.max(residual,Math.abs(h(x,blend)-pred));
+      }
+      // Conservative bilinear-versus-planar twist allowance for both diagonals.
+      err=Math.max(err,residual+Math.abs((d-a)-(c-b)));
+     }
+     if(good&&err<=.16){quad(A,B,C,D);reduced+=4;maxErr=Math.max(maxErr,err);}
+     else for(const x of v)original(x/4);
+    }
+    q+=14;
+   }
+   if(!reduced)return null;
+   return {indices:data.length/13<65537?new Uint16Array(ids):new Uint32Array(ids),maxErr};
+}
+// OPEN_WORLD_ROAD_WIRE_V98: same original doubles through bounds and shoulder
+// certification; convert only the final 20 GPU attributes as makeMesh already did.
+function packRoadWireV98(data,lean){
+ const n=data.length/13;
+ if(!Number.isInteger(n)||n%4||data.transition.length!==n*7)throw Error('Invalid source road');
+ const verts=new Float32Array(n*20);
+ if(!n)return {roadWireV98:1,verts,bounds:null,low:null};
+ const bounds=[Infinity,Infinity,Infinity,-Infinity,-Infinity,-Infinity];
+ for(let i=0;i<n;++i){const k=i*13,j=i*20,z=data[k+2],dz=Math.abs(data[k+12]);
+  if(data[k]<bounds[0])bounds[0]=data[k];if(data[k]>bounds[3])bounds[3]=data[k];
+  if(data[k+1]<bounds[1])bounds[1]=data[k+1];if(data[k+1]>bounds[4])bounds[4]=data[k+1];
+  if(z-dz<bounds[2])bounds[2]=z-dz;if(z+dz>bounds[5])bounds[5]=z+dz;
+  for(let a=0;a<13;++a)verts[j+a]=data[k+a];for(let a=0;a<7;++a)verts[j+13+a]=data.transition[i*7+a];
+ }
+ return {roadWireV98:1,verts,bounds,low:lean?certifyRoadShouldersV98(data):null};
+}
 function makeMesh(gl,data,skipAnalyticLake=false,pageTarget=null){
- if(!data.length)return null;const lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity],vao=pageTarget?null:gl.createVertexArray(),vbo=pageTarget?null:gl.createBuffer(),ibo=pageTarget?null:gl.createBuffer(),weighted=data.transition?.length===data.length/13*7, stride=weighted?20:13,vertices=data.length/13,N=data.gridN||0,G=N*N,gq=N?(N-1)*(N-1):0,n=gq+(vertices-G)/4;
+ const wire=data.roadWireV98===1;
+ if(!(wire?data.verts.length:data.length))return null;const lo=wire?data.bounds.slice(0,3):[Infinity,Infinity,Infinity],hi=wire?data.bounds.slice(3):[-Infinity,-Infinity,-Infinity],vao=pageTarget?null:gl.createVertexArray(),vbo=pageTarget?null:gl.createBuffer(),ibo=pageTarget?null:gl.createBuffer(),weighted=wire||data.transition?.length===data.length/13*7, stride=weighted?20:13,vertices=wire?data.verts.length/20:data.length/13,N=data.gridN||0,G=N*N,gq=N?(N-1)*(N-1):0,n=gq+(vertices-G)/4;
  if(!Number.isInteger(n))throw Error("incomplete terrain mesh");
- const verts=new Float32Array(vertices*stride),short=vertices<65537,indices=short?new Uint16Array(n*6):new Uint32Array(n*6);
- for(let i=0;i<data.length;i+=13){
+ const verts=wire?data.verts:new Float32Array(vertices*stride),short=vertices<65537,indices=short?new Uint16Array(n*6):new Uint32Array(n*6);
+ if(!wire){for(let i=0;i<data.length;i+=13){
   const dz=Math.abs(data[i+12]),x=data[i],y=data[i+1],z=data[i+2];
   if(x<lo[0])lo[0]=x;if(x>hi[0])hi[0]=x;if(y<lo[1])lo[1]=y;if(y>hi[1])hi[1]=y;
   if(z-dz<lo[2])lo[2]=z-dz;if(z+dz>hi[2])hi[2]=z+dz;
  }
  if(weighted){for(let i=0;i<vertices;i++){for(let j=0;j<13;j++)verts[i*stride+j]=data[i*13+j];for(let j=0;j<7;j++)verts[i*stride+13+j]=data.transition[i*7+j];}}
- else verts.set(data);
+ else verts.set(data);}
  // 2.25 remains material tag 2 under the original nearest-integer decode.
  if(skipAnalyticLake&&N&&(!weighted||data.worldFaciesV65))for(let i=0;i<G;i++)if(verts[i*stride+11]===2)verts[i*stride+11]=2.25;
  let k=0;
@@ -16521,47 +16597,10 @@ function create(gl,world,loaded,params={}){const assets=loaded['world.assets']||
  // No tile load or geometry swap on approach: both IBOs are already resident.
  function roadMeshV69(gl,data){
    const m=makeMesh(gl,data);if(!m||!leanWorld)return m;
-   const n=data.length/52,ids=[],tag=i=>Math.round(data[i*52+11]);
-   const at=(v,j)=>data[v*13+j],quad=(a,b,c,d)=>ids.push(a,b,c,a,c,d),original=i=>quad(i*4,i*4+1,i*4+2,i*4+3);
-   let reduced=0,maxErr=0;
-   for(let q=0;q<n;){
-    const t=tag(q);let fit=q+14<=n&&t>=50&&t<=56&&tag(q+1)===t;
-    const shoulder=t===55||t===56?58:57;
-    if(fit)for(let r=q+2;r<q+14;r++)if(tag(r)!==shoulder){fit=false;break;}
-    if(!fit){original(q++);continue;}
-    original(q);original(q+1);
-    // Six strips on each side -> two contiguous three-strip bands where the existing
-    // generated endpoints, shared vertices and height error certify it is safe.
-    for(let side=0;side<2;side++)for(let j=0;j<6;j+=3){
-     const v=[0,1,2].map(k=>(q+2+2*(j+k)+side)*4);
-     const from=side?v[0]:v[2],to=side?v[2]:v[0],A=from,B=from+1,C=to+2,D=to+3;
-     let good=true,err=0;
-     // Match both stations in XY, raw height, morphed height, and transverse UV.
-     // Prop/junction rings cannot pass this topology test by accidental material tag.
-     for(let k=0;k<2;k++)for(const [c,d] of (side?[[v[k]+2,v[k+1]+1],[v[k]+3,v[k+1]]]:[[v[k],v[k+1]+3],[v[k]+1,v[k+1]+2]])){
-      for(const t of [0,1,2,6,7,12])if(Math.abs(at(c,t)-at(d,t))>.001)good=false;
-     }
-     const h=(v,blend)=>at(v,2)+blend*at(v,12);
-     for(const blend of [0,1]){
-      const a=h(A,blend),b=h(B,blend),c=h(C,blend),d=h(D,blend);
-      let residual=0;
-      for(let k=0;k<3;k++)for(let u=0;u<4;u++){
-       const x=v[k]+u,distU=(at(x,6)-at(A,6))/(at(D,6)-at(A,6));
-       if(!Number.isFinite(distU)||distU<-.001||distU>1.001){good=false;continue;}
-       const pred=u===0||u===3?a+distU*(d-a):b+distU*(c-b);
-       residual=Math.max(residual,Math.abs(h(x,blend)-pred));
-      }
-      // Conservative bilinear-versus-planar twist allowance for both diagonals.
-      err=Math.max(err,residual+Math.abs((d-a)-(c-b)));
-     }
-     if(good&&err<=.16){quad(A,B,C,D);reduced+=4;maxErr=Math.max(maxErr,err);}
-     else for(const x of v)original(x/4);
-    }
-    q+=14;
-   }
-   if(reduced>0){const short=m.indexType===5123,d=short?new Uint16Array(ids):new Uint32Array(ids);
-    m.lowFar=gl.createBuffer();m.lowVAO=gl.createVertexArray();m.lowCount=d.length;m.lowMaxError=maxErr;
-    gl.bindVertexArray(m.lowVAO);gl.bindBuffer(gl.ARRAY_BUFFER,m.vbo);const w=data.transition?.length===data.length/13*7,stride=w?20:13;let off=0;
+   const wire=data.roadWireV98===1,low=wire?data.low:certifyRoadShouldersV98(data);
+   if(low){const d=low.indices;
+    m.lowFar=gl.createBuffer();m.lowVAO=gl.createVertexArray();m.lowCount=d.length;m.lowMaxError=low.maxErr;
+    gl.bindVertexArray(m.lowVAO);gl.bindBuffer(gl.ARRAY_BUFFER,m.vbo);const w=wire||data.transition?.length===data.length/13*7,stride=w?20:13;let off=0;
     for(const [i,len] of (w?[3,3,2,3,1,1,4,3]:[3,3,2,3,1,1]).entries()){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,len,gl.FLOAT,false,stride*4,off);off+=len*4;}
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,m.lowFar);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,d,gl.STATIC_DRAW);
     gl.bindVertexArray(m.vao);
@@ -16922,7 +16961,7 @@ function create(gl,world,loaded,params={}){const assets=loaded['world.assets']||
  async function prewarm(f,progress){
   // The same exact initial prepare queue is drained in bounded cooperative
   // chunks. Yield often enough that the browser can repaint the loading UI.
-  if(tileWorker){tileWorker.close();tileWorker=null;}if(activeLoad){activeLoad.work.return();activeLoad=null;}workerJobs=[];for(const j of pcJobs.values())j.it?.return?.();pcJobs.clear();pcActive=!small&&!!globalThis.WorldUnderstory?.buildSteps;pcBootMode=pcActive;let p=prepare(f,"queue"),notify=0,slice=Date.now();const freshV97=tick===1&&tiles.size===0,canonicalV97=pending.slice(),pool=bootWorkerV95=globalThis.WorldGeometryWorkersV64?.start(canonicalV97,{seed:world.seed,small,assets,event:Greenvale.active,decorRadius:pcActive?pcWake+32:0})||null;
+  if(tileWorker){tileWorker.close();tileWorker=null;}if(activeLoad){activeLoad.work.return();activeLoad=null;}workerJobs=[];for(const j of pcJobs.values())j.it?.return?.();pcJobs.clear();pcActive=!small&&!!globalThis.WorldUnderstory?.buildSteps;pcBootMode=pcActive;let p=prepare(f,"queue"),notify=0,slice=Date.now();const freshV97=tick===1&&tiles.size===0,canonicalV97=pending.slice(),pool=bootWorkerV95=globalThis.WorldGeometryWorkersV64?.start(canonicalV97,{seed:world.seed,small,assets,event:Greenvale.active,decorRadius:pcActive?pcWake+32:0,roadWireV98:leanWorld?2:1})||null;
   // Do not reorder live/relocation tile work. All jobs, including the rear and the
   // complete safety halo, still have to reside before either first-facing camera is shown.
   const anyV97=freshV97&&typeof pool?.takeBootTile==='function',measureV97=rangeQuery?.get('qa')==='1',beginV97=measureV97?streamClock():0;
@@ -17772,7 +17811,7 @@ if(passKind==0&&nearDetail>.004){
  vec3 ripple=vec3(.027,.051,.046)*(.5+.5*sin(P.x*.44+P.y*.18+info.x*.67));
  c=mix(vec3(.064,.151,.176),vec3(.44,.60,.68),fres)*(.88+.24*wave.g)+ripple;
  `+src.slice(end);return src.replace('void main(){',worldGLSL+'\nvoid main(){');}
-return {create,shade,vertexShader,driveHeight,colliders,layout:houses,makeTerrain,makeRoad,features,lattice,roadSupport,worldFaciesSampleV65,packWorldFaciesV65,SHOULDER,objectData,packObjectsPC,pcDecorSource,pcDecodeDecor};
+return {create,shade,vertexShader,driveHeight,colliders,layout:houses,makeTerrain,makeRoad,features,lattice,roadSupport,worldFaciesSampleV65,packWorldFaciesV65,packRoadWireV98,SHOULDER,objectData,packObjectsPC,pcDecorSource,pcDecodeDecor};
 });
 
 /* World-only procedural roadside ground cover. Tiny, non-blocking vegetation,

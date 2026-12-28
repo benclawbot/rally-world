@@ -1,0 +1,503 @@
+{
+  "label": "compact",
+  "mode": "world",
+  "graphics": "low/compact",
+  "entry": [
+    "579509b4ba501fdbff1dfb90d42ca8ddbb348fe95a09b442cfe638c2901886d8",
+    "cfb335d48d91ed8f10e7168be262e7308c0861a33f843bba9a5eebd6403085ab"
+  ],
+  "browser": [
+    "158.0.8127.0",
+    "158.0.8127.0"
+  ],
+  "status": [
+    "PASS",
+    "PASS"
+  ],
+  "failures": [
+    [],
+    []
+  ],
+  "source": "Actual in-engine WebGL2; no GPU or physical PC FPS claim.",
+  "cellSet": {
+    "equal": true,
+    "count": 292,
+    "v97Sha": "98c86de916d1b460def653c76f2c4932ce17ffe62e8395105cc5b9dee7897374",
+    "v98Sha": "98c86de916d1b460def653c76f2c4932ce17ffe62e8395105cc5b9dee7897374"
+  },
+  "cellsInDrawOrder": {
+    "equal": true,
+    "count": 292,
+    "v97Sha": "f59c5c535bbd5d3f9395812f652b6088fbb68c266901a70a702d9c12a106ece6",
+    "v98Sha": "f59c5c535bbd5d3f9395812f652b6088fbb68c266901a70a702d9c12a106ece6"
+  },
+  "contactSamples": {
+    "equal": true,
+    "count": 49,
+    "v97Sha": "9ca61d00a29e7e6ff90373b2855666c9ffdf34033ee7b202b18d15cf7455193f",
+    "v98Sha": "9ca61d00a29e7e6ff90373b2855666c9ffdf34033ee7b202b18d15cf7455193f"
+  },
+  "terrainSamples": {
+    "equal": true,
+    "count": 49,
+    "v97Sha": "99065640d780378bc8d0f3249d9a5d1e7e581aa5eca7e5ebda6c7efd8ffa54cb",
+    "v98Sha": "99065640d780378bc8d0f3249d9a5d1e7e581aa5eca7e5ebda6c7efd8ffa54cb"
+  },
+  "start": {
+    "equal": true,
+    "count": 3,
+    "v97Sha": "a1efc92b9852bbab5538a894ae0b322fc1ab9005959fc3112a77dec95269afe2",
+    "v98Sha": "a1efc92b9852bbab5538a894ae0b322fc1ab9005959fc3112a77dec95269afe2"
+  },
+  "contactObjects": 675,
+  "uploadMultiset": {
+    "equal": true,
+    "count": 676,
+    "v97Sha": "1a9dce7859adfe9d6c2c0e6edf0e1826ce7ad4960710f552e233a32f716c7f7f",
+    "v98Sha": "1a9dce7859adfe9d6c2c0e6edf0e1826ce7ad4960710f552e233a32f716c7f7f"
+  },
+  "uploadedBytes": 27857976,
+  "captureDrawSequence": {
+    "equal": true,
+    "count": 57,
+    "v97Sha": "f82b2579b76febfcfa00801f46a3aec22c2c3c4db2af02fefc4673d0e526213e",
+    "v98Sha": "f82b2579b76febfcfa00801f46a3aec22c2c3c4db2af02fefc4673d0e526213e"
+  },
+  "cameraMatrixEvidence": {
+    "equal": true,
+    "count": 8,
+    "v97Sha": "e8edbb7debbfa950c7096a79c863bb9e53d07e89d766f8c9e9f4c213f656eba9",
+    "v98Sha": "e8edbb7debbfa950c7096a79c863bb9e53d07e89d766f8c9e9f4c213f656eba9"
+  },
+  "potentiallyVisibleMissingTilesAtEveryCapture": {
+    "equal": true,
+    "count": 8,
+    "v97Sha": "e9e0cfedc7be5e27991276301c204f8500b5ff8c32bcf88aaa97d5c87cbdc79e",
+    "v98Sha": "e9e0cfedc7be5e27991276301c204f8500b5ff8c32bcf88aaa97d5c87cbdc79e"
+  },
+  "missingAtEveryCapture": [
+    {
+      "pose": "look-chase-0",
+      "missingIn360": 0,
+      "potentiallyInCamera": 0
+    },
+    {
+      "pose": "look-driver-0",
+      "missingIn360": 0,
+      "potentiallyInCamera": 0
+    },
+    {
+      "pose": "look-behind-0",
+      "missingIn360": 0,
+      "potentiallyInCamera": 0
+    },
+    {
+      "pose": "look-roof-0",
+      "missingIn360": 0,
+      "potentiallyInCamera": 0
+    },
+    {
+      "pose": "look-roof-90",
+      "missingIn360": 0,
+      "potentiallyInCamera": 0
+    },
+    {
+      "pose": "look-roof-180",
+      "missingIn360": 0,
+      "potentiallyInCamera": 0
+    },
+    {
+      "pose": "look-roof--90",
+      "missingIn360": 0,
+      "potentiallyInCamera": 0
+    },
+    {
+      "pose": "look-roof-0",
+      "missingIn360": 0,
+      "potentiallyInCamera": 0
+    }
+  ],
+  "frameQueueGaps": {},
+  "screens": [
+    {
+      "camera": "look-behind-0",
+      "size": [
+        762,
+        540
+      ],
+      "exactRGB": true,
+      "meanAbsoluteRGB": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "percentLumaOver2": 0.0,
+      "imageStdDev": 33.541,
+      "v97PngSHA256": "4e2f8843dcf7accefe62dc2a589a81d744a5dabae339b0ea5f90ac14b13a0ffd",
+      "v98PngSHA256": "4e2f8843dcf7accefe62dc2a589a81d744a5dabae339b0ea5f90ac14b13a0ffd",
+      "fileA": "candidate-world-A-compact-look-behind-0.png",
+      "fileB": "candidate-world-B-compact-look-behind-0.png"
+    },
+    {
+      "camera": "look-chase-0",
+      "size": [
+        762,
+        540
+      ],
+      "exactRGB": true,
+      "meanAbsoluteRGB": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "percentLumaOver2": 0.0,
+      "imageStdDev": 51.394,
+      "v97PngSHA256": "81cc66ca529732ce499648e33e3c2d16bc09e43c60be80be375ee09a7940035c",
+      "v98PngSHA256": "81cc66ca529732ce499648e33e3c2d16bc09e43c60be80be375ee09a7940035c",
+      "fileA": "candidate-world-A-compact-look-chase-0.png",
+      "fileB": "candidate-world-B-compact-look-chase-0.png"
+    },
+    {
+      "camera": "look-driver-0",
+      "size": [
+        762,
+        540
+      ],
+      "exactRGB": true,
+      "meanAbsoluteRGB": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "percentLumaOver2": 0.0,
+      "imageStdDev": 41.275,
+      "v97PngSHA256": "bc6c66a60846ceb3a530c00f374c97d08a1ef11bcb63bd466e4cdae3fe45d2d7",
+      "v98PngSHA256": "bc6c66a60846ceb3a530c00f374c97d08a1ef11bcb63bd466e4cdae3fe45d2d7",
+      "fileA": "candidate-world-A-compact-look-driver-0.png",
+      "fileB": "candidate-world-B-compact-look-driver-0.png"
+    },
+    {
+      "camera": "look-roof--90",
+      "size": [
+        762,
+        540
+      ],
+      "exactRGB": true,
+      "meanAbsoluteRGB": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "percentLumaOver2": 0.0,
+      "imageStdDev": 55.857,
+      "v97PngSHA256": "e903f4d4e0dd6a6fff5f571743727705ecd3fc41ebcbb3ac8144dc1d37339b92",
+      "v98PngSHA256": "e903f4d4e0dd6a6fff5f571743727705ecd3fc41ebcbb3ac8144dc1d37339b92",
+      "fileA": "candidate-world-A-compact-look-roof--90.png",
+      "fileB": "candidate-world-B-compact-look-roof--90.png"
+    },
+    {
+      "camera": "look-roof-0",
+      "size": [
+        762,
+        540
+      ],
+      "exactRGB": true,
+      "meanAbsoluteRGB": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "percentLumaOver2": 0.0,
+      "imageStdDev": 45.149,
+      "v97PngSHA256": "998b92e7cb8360359e0f412bbd77bfd7a46c3ae21d8077615abfd63efc1803b3",
+      "v98PngSHA256": "998b92e7cb8360359e0f412bbd77bfd7a46c3ae21d8077615abfd63efc1803b3",
+      "fileA": "candidate-world-A-compact-look-roof-0.png",
+      "fileB": "candidate-world-B-compact-look-roof-0.png"
+    },
+    {
+      "camera": "look-roof-180",
+      "size": [
+        762,
+        540
+      ],
+      "exactRGB": true,
+      "meanAbsoluteRGB": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "percentLumaOver2": 0.0,
+      "imageStdDev": 51.263,
+      "v97PngSHA256": "ec24295fc220c7f1d70b4f8bc1aab3daa2ff18cf9c7167232b40a9d3987e55bc",
+      "v98PngSHA256": "ec24295fc220c7f1d70b4f8bc1aab3daa2ff18cf9c7167232b40a9d3987e55bc",
+      "fileA": "candidate-world-A-compact-look-roof-180.png",
+      "fileB": "candidate-world-B-compact-look-roof-180.png"
+    },
+    {
+      "camera": "look-roof-90",
+      "size": [
+        762,
+        540
+      ],
+      "exactRGB": true,
+      "meanAbsoluteRGB": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "percentLumaOver2": 0.0,
+      "imageStdDev": 36.037,
+      "v97PngSHA256": "7065830eda5998010848fb451707318e6e0f6164d29dce768f2e61579cb5c15a",
+      "v98PngSHA256": "7065830eda5998010848fb451707318e6e0f6164d29dce768f2e61579cb5c15a",
+      "fileA": "candidate-world-A-compact-look-roof-90.png",
+      "fileB": "candidate-world-B-compact-look-roof-90.png"
+    }
+  ],
+  "transfers": {
+    "v97": {
+      "allWorkerTypedBytes": 44845336,
+      "near": {
+        "terrain": 5814432,
+        "facies": 1565424,
+        "road": 20396896,
+        "transition": 10982944,
+        "objects": 5753696,
+        "objectIndex": 331944,
+        "jobs": 292,
+        "backingBytes": 44845336
+      },
+      "far": {}
+    },
+    "v98": {
+      "allWorkerTypedBytes": 29464116,
+      "near": {
+        "terrain": 5814432,
+        "facies": 1565424,
+        "objects": 5753696,
+        "objectIndex": 331944,
+        "roadWire": 15689920,
+        "roadLow": 308700,
+        "jobs": 292,
+        "backingBytes": 29464116
+      },
+      "far": {}
+    }
+  },
+  "drawsByCapture": [
+    {
+      "camera": "look-chase-0",
+      "mode": "main world pass only, excludes separately-submitted trees, cars, etc. HUD/exposure not included",
+      "draws": 45,
+      "allTriangles": 53228,
+      "drawsAndTrianglesByDistanceAndMesh": {
+        "shared-or-other": [
+          15,
+          4864
+        ],
+        "near:terrain": [
+          11,
+          22528
+        ],
+        "near:road": [
+          6,
+          6216
+        ],
+        "near:objects": [
+          6,
+          16608
+        ],
+        "near:lowroad": [
+          7,
+          3012
+        ]
+      }
+    },
+    {
+      "camera": "look-driver-0",
+      "mode": "main world pass only, excludes separately-submitted trees, cars, etc. HUD/exposure not included",
+      "draws": 52,
+      "allTriangles": 58106,
+      "drawsAndTrianglesByDistanceAndMesh": {
+        "shared-or-other": [
+          18,
+          5888
+        ],
+        "near:terrain": [
+          11,
+          22528
+        ],
+        "near:road": [
+          7,
+          7336
+        ],
+        "near:objects": [
+          7,
+          18110
+        ],
+        "near:lowroad": [
+          9,
+          4244
+        ]
+      }
+    },
+    {
+      "camera": "look-behind-0",
+      "mode": "main world pass only, excludes separately-submitted trees, cars, etc. HUD/exposure not included",
+      "draws": 51,
+      "allTriangles": 57334,
+      "drawsAndTrianglesByDistanceAndMesh": {
+        "shared-or-other": [
+          18,
+          5760
+        ],
+        "near:terrain": [
+          11,
+          22528
+        ],
+        "near:road": [
+          7,
+          7336
+        ],
+        "near:objects": [
+          7,
+          18110
+        ],
+        "near:lowroad": [
+          8,
+          3600
+        ]
+      }
+    },
+    {
+      "camera": "look-roof-0",
+      "mode": "main world pass only, excludes separately-submitted trees, cars, etc. HUD/exposure not included",
+      "draws": 51,
+      "allTriangles": 57206,
+      "drawsAndTrianglesByDistanceAndMesh": {
+        "shared-or-other": [
+          18,
+          5632
+        ],
+        "near:terrain": [
+          11,
+          22528
+        ],
+        "near:road": [
+          7,
+          7336
+        ],
+        "near:objects": [
+          7,
+          18110
+        ],
+        "near:lowroad": [
+          8,
+          3600
+        ]
+      }
+    },
+    {
+      "camera": "look-roof-90",
+      "mode": "main world pass only, excludes separately-submitted trees, cars, etc. HUD/exposure not included",
+      "draws": 27,
+      "allTriangles": 48164,
+      "drawsAndTrianglesByDistanceAndMesh": {
+        "shared-or-other": [
+          8,
+          2432
+        ],
+        "near:terrain": [
+          10,
+          20480
+        ],
+        "near:road": [
+          4,
+          5152
+        ],
+        "near:objects": [
+          4,
+          19404
+        ],
+        "near:lowroad": [
+          1,
+          696
+        ]
+      }
+    },
+    {
+      "camera": "look-roof-180",
+      "mode": "main world pass only, excludes separately-submitted trees, cars, etc. HUD/exposure not included",
+      "draws": 45,
+      "allTriangles": 59488,
+      "drawsAndTrianglesByDistanceAndMesh": {
+        "shared-or-other": [
+          21,
+          7040
+        ],
+        "near:terrain": [
+          13,
+          26624
+        ],
+        "near:road": [
+          4,
+          3836
+        ],
+        "near:objects": [
+          4,
+          20548
+        ],
+        "near:lowroad": [
+          3,
+          1440
+        ]
+      }
+    },
+    {
+      "camera": "look-roof--90",
+      "mode": "main world pass only, excludes separately-submitted trees, cars, etc. HUD/exposure not included",
+      "draws": 52,
+      "allTriangles": 54270,
+      "drawsAndTrianglesByDistanceAndMesh": {
+        "shared-or-other": [
+          14,
+          7040
+        ],
+        "near:terrain": [
+          12,
+          24576
+        ],
+        "near:road": [
+          4,
+          4662
+        ],
+        "near:objects": [
+          4,
+          6376
+        ],
+        "near:lowroad": [
+          18,
+          11616
+        ]
+      }
+    }
+  ],
+  "individualHandoff": {
+    "method": "nearest-rank over unique matched initial tile coordinate, typed backing-store bytes, not time or memory peak",
+    "sameCoords": true,
+    "v97Bytes": {
+      "p50": 10692,
+      "p95": 682052,
+      "p99": 1202368,
+      "max": 1993068
+    },
+    "v98Bytes": {
+      "p50": 10692,
+      "p95": 451200,
+      "p99": 872176,
+      "max": 1751420
+    },
+    "smaller": 90,
+    "equal": 202,
+    "larger": 0
+  }
+}

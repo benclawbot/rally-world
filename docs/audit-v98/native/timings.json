@@ -1,0 +1,388 @@
+{
+  "definitions": {
+    "tileMs": "Total wall time for the initial Open World terrain-prewarm phase.",
+    "mainTileMs": "Accumulated elapsed time around page-side tile preparation/installation. Not a sampled JS CPU profile; includes renderer/driver work on that path.",
+    "workerAwaitMs": "Accumulated elapsed time on the page awaiting a ready worker tile; not the sum of all worker CPU usage.",
+    "firstFrameGPUWaitMs": "Elapsed interval between first frame submitted and its GPU-ready fence on the software renderer; not a per-frame GPU timer.",
+    "firstControllableMs": "Navigation to paint accepted, overlay gone and first genuine drivable control state. Actual keyboard motion was verified separately."
+  },
+  "sensitivity": {
+    "exactPairDesign": "Three cold like-for-like pairs: A2/B2, A3/B3, A-warm/B-warm initial (both enable prime-after-visit instrumentation; neither uses an asset cache hit on first visit). Omits the earlier A1 timing pilot on a different Playwright wrapper. The first pair A1/B1 is retained in raw results for transparency. Different medians show the modest tile timing difference is not stable.",
+    "exactPairs": {
+      "A": {
+        "samples": [
+          "candidate-world-normal-A2-full-0.json",
+          "candidate-world-normal-A3-full-0.json",
+          "candidate-world-normal-A-warm-full-0.json"
+        ],
+        "ms": {
+          "tileMs": {
+            "min": 7507.3,
+            "median": 7713.8,
+            "max": 8270.3
+          },
+          "mainTileMs": {
+            "min": 1001.9,
+            "median": 1146.1,
+            "max": 1822.5
+          },
+          "workerAwaitMs": {
+            "min": 6325.8,
+            "median": 6380.9,
+            "max": 6665.9
+          },
+          "firstControllableMs": {
+            "min": 32286,
+            "median": 32394,
+            "max": 32786
+          },
+          "firstFrameGPUWaitMs": {
+            "min": 18677,
+            "median": 18749,
+            "max": 19564
+          }
+        }
+      },
+      "B": {
+        "samples": [
+          "candidate-world-normal-B2-full-0.json",
+          "candidate-world-normal-B3-full-0.json",
+          "candidate-world-normal-B-warm-full-0.json"
+        ],
+        "ms": {
+          "tileMs": {
+            "min": 7102.6,
+            "median": 8024.8,
+            "max": 9477.4
+          },
+          "mainTileMs": {
+            "min": 658.2,
+            "median": 1519.1,
+            "max": 1694.8
+          },
+          "workerAwaitMs": {
+            "min": 6403.7,
+            "median": 6451.1,
+            "max": 7694.1
+          },
+          "firstControllableMs": {
+            "min": 31698,
+            "median": 33235,
+            "max": 36606
+          },
+          "firstFrameGPUWaitMs": {
+            "min": 19077,
+            "median": 19182,
+            "max": 19811
+          }
+        }
+      }
+    },
+    "allFourColdContextsIncludingPilot": {
+      "A": {
+        "tileMs": {
+          "min": 7507.3,
+          "median": 7992.05,
+          "max": 8870.5
+        },
+        "mainTileMs": {
+          "min": 780.0,
+          "median": 1074.0,
+          "max": 1822.5
+        },
+        "workerAwaitMs": {
+          "min": 6325.8,
+          "median": 6523.4,
+          "max": 8022
+        },
+        "firstControllableMs": {
+          "min": 32286,
+          "median": 32590.0,
+          "max": 37288
+        },
+        "firstFrameGPUWaitMs": {
+          "min": 18677,
+          "median": 19156.5,
+          "max": 20727
+        }
+      },
+      "B": {
+        "tileMs": {
+          "min": 7102.6,
+          "median": 8087.35,
+          "max": 9477.4
+        },
+        "mainTileMs": {
+          "min": 658.2,
+          "median": 1606.95,
+          "max": 1846.4
+        },
+        "workerAwaitMs": {
+          "min": 6263.2,
+          "median": 6427.4,
+          "max": 7694.1
+        },
+        "firstControllableMs": {
+          "min": 31698,
+          "median": 32552.0,
+          "max": 36606
+        },
+        "firstFrameGPUWaitMs": {
+          "min": 18674,
+          "median": 19129.5,
+          "max": 19811
+        }
+      }
+    },
+    "warmIsOnePair": true,
+    "cacheComparability": {
+      "identicalReturnRequestSet": true,
+      "prewarmManifestDifference": [
+        "recorded-engine/works-antilag_bang_3-74e26a1e72d5.wav",
+        "recorded-engine/works-antilag_bang_4-cb824766d9c0.wav",
+        "recorded-engine/works-blowoff_flutter-5c83590b2a45.wav",
+        "recorded-engine/works-blowoff_psh-7a9d7a48b481.wav",
+        "scene-sound-v1/meadow.wav",
+        "scene-sound-v1/wind.wav"
+      ],
+      "baselineExtraMissRequestRelativeToFirstUsableMs": {
+        "/assets/recorded-engine/works-antilag_bang_3-74e26a1e72d5.wav": 148,
+        "/assets/recorded-engine/works-antilag_bang_4-cb824766d9c0.wav": 165,
+        "/assets/recorded-engine/works-blowoff_flutter-5c83590b2a45.wav": 170,
+        "/assets/recorded-engine/works-blowoff_psh-7a9d7a48b481.wav": 171,
+        "/assets/scene-sound-v1/wind.wav": 174,
+        "/assets/scene-sound-v1/meadow.wav": 183
+      },
+      "interpretation": "Both visits served all startup fetches from native Cache Storage; the six additional V97 misses were post-ready ambient/engine WAV fetches. Top-level HTML, scripts and worker scripts still used the identical local route fixture."
+    }
+  },
+  "order": "V97 A1 before C2; then B1,A2,B2,A3,B3 then separate warm fixture A twice then B twice. Software Chromium/ANGLE, not physical PC. A1 pre-pinned Playwright 1.66.1, all other matched harness runs use 1.62.1 with same Chrome 158.0.8127.0.",
+  "raw": {
+    "AcoldWarmSetup": [
+      {
+        "file": "candidate-world-normal-A-warm-full-0.json",
+        "sha256": "579509b4ba501fdbff1dfb90d42ca8ddbb348fe95a09b442cfe638c2901886d8",
+        "status": "PASS",
+        "tileMs": 7713.800000000047,
+        "mainTileMs": 1001.8999999973457,
+        "workerAwaitMs": 6665.900000002817,
+        "firstControllableMs": 32786,
+        "firstFrameGPUWaitMs": 19564,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "assetRequests": 84,
+        "workers": 3,
+        "jobs": 953,
+        "glError": 0,
+        "wallTiming": "coldLike"
+      }
+    ],
+    "Awarm": [
+      {
+        "file": "candidate-world-normal-A-warm-full-1.json",
+        "sha256": "579509b4ba501fdbff1dfb90d42ca8ddbb348fe95a09b442cfe638c2901886d8",
+        "status": "PASS",
+        "tileMs": 7199.299999999814,
+        "mainTileMs": 1052.3999999989755,
+        "workerAwaitMs": 6120.800000002608,
+        "firstControllableMs": 30395,
+        "firstFrameGPUWaitMs": 19495,
+        "cacheHits": 72,
+        "cacheMisses": 6,
+        "assetRequests": 17,
+        "workers": 3,
+        "jobs": 953,
+        "glError": 0,
+        "wallTiming": "Cache Storage-return visit; local fixture, not WAN"
+      }
+    ],
+    "Acold": [
+      {
+        "file": "candidate-world-normal-A1-full-0.json",
+        "sha256": "579509b4ba501fdbff1dfb90d42ca8ddbb348fe95a09b442cfe638c2901886d8",
+        "status": "PASS",
+        "tileMs": 8870.5,
+        "mainTileMs": 779.9999999997963,
+        "workerAwaitMs": 8022,
+        "firstControllableMs": 37288,
+        "firstFrameGPUWaitMs": 20727,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "assetRequests": 84,
+        "workers": 3,
+        "jobs": 953,
+        "glError": 0,
+        "wallTiming": "coldLike"
+      },
+      {
+        "file": "candidate-world-normal-A2-full-0.json",
+        "sha256": "579509b4ba501fdbff1dfb90d42ca8ddbb348fe95a09b442cfe638c2901886d8",
+        "status": "PASS",
+        "tileMs": 7507.29999999993,
+        "mainTileMs": 1146.1000000007916,
+        "workerAwaitMs": 6325.799999999348,
+        "firstControllableMs": 32286,
+        "firstFrameGPUWaitMs": 18677,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "assetRequests": 87,
+        "workers": 3,
+        "jobs": 953,
+        "glError": 0,
+        "wallTiming": "coldLike"
+      },
+      {
+        "file": "candidate-world-normal-A3-full-0.json",
+        "sha256": "579509b4ba501fdbff1dfb90d42ca8ddbb348fe95a09b442cfe638c2901886d8",
+        "status": "PASS",
+        "tileMs": 8270.29999999993,
+        "mainTileMs": 1822.5000000015134,
+        "workerAwaitMs": 6380.899999997346,
+        "firstControllableMs": 32394,
+        "firstFrameGPUWaitMs": 18749,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "assetRequests": 89,
+        "workers": 3,
+        "jobs": 953,
+        "glError": 0,
+        "wallTiming": "coldLike"
+      }
+    ],
+    "BcoldWarmSetup": [
+      {
+        "file": "candidate-world-normal-B-warm-full-0.json",
+        "sha256": "cfb335d48d91ed8f10e7168be262e7308c0861a33f843bba9a5eebd6403085ab",
+        "status": "PASS",
+        "tileMs": 7102.600000000093,
+        "mainTileMs": 658.2000000020489,
+        "workerAwaitMs": 6403.700000000652,
+        "firstControllableMs": 31698,
+        "firstFrameGPUWaitMs": 19077,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "assetRequests": 89,
+        "workers": 3,
+        "jobs": 953,
+        "glError": 0,
+        "wallTiming": "coldLike"
+      }
+    ],
+    "Bwarm": [
+      {
+        "file": "candidate-world-normal-B-warm-full-1.json",
+        "sha256": "cfb335d48d91ed8f10e7168be262e7308c0861a33f843bba9a5eebd6403085ab",
+        "status": "PASS",
+        "tileMs": 6935.90000000014,
+        "mainTileMs": 1049.599999997532,
+        "workerAwaitMs": 5846.600000002421,
+        "firstControllableMs": 29958,
+        "firstFrameGPUWaitMs": 19494,
+        "cacheHits": 78,
+        "cacheMisses": 0,
+        "assetRequests": 11,
+        "workers": 3,
+        "jobs": 953,
+        "glError": 0,
+        "wallTiming": "Cache Storage-return visit; local fixture, not WAN"
+      }
+    ],
+    "Bcold": [
+      {
+        "file": "candidate-world-normal-B1-full-0.json",
+        "sha256": "cfb335d48d91ed8f10e7168be262e7308c0861a33f843bba9a5eebd6403085ab",
+        "status": "PASS",
+        "tileMs": 8149.900000000023,
+        "mainTileMs": 1846.4000000006054,
+        "workerAwaitMs": 6263.199999999255,
+        "firstControllableMs": 31869,
+        "firstFrameGPUWaitMs": 18674,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "assetRequests": 89,
+        "workers": 3,
+        "jobs": 953,
+        "glError": 0,
+        "wallTiming": "coldLike"
+      },
+      {
+        "file": "candidate-world-normal-B2-full-0.json",
+        "sha256": "cfb335d48d91ed8f10e7168be262e7308c0861a33f843bba9a5eebd6403085ab",
+        "status": "PASS",
+        "tileMs": 8024.79999999993,
+        "mainTileMs": 1519.099999998929,
+        "workerAwaitMs": 6451.100000000675,
+        "firstControllableMs": 33235,
+        "firstFrameGPUWaitMs": 19182,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "assetRequests": 89,
+        "workers": 3,
+        "jobs": 953,
+        "glError": 0,
+        "wallTiming": "coldLike"
+      },
+      {
+        "file": "candidate-world-normal-B3-full-0.json",
+        "sha256": "cfb335d48d91ed8f10e7168be262e7308c0861a33f843bba9a5eebd6403085ab",
+        "status": "PASS",
+        "tileMs": 9477.400000000023,
+        "mainTileMs": 1694.8000000000466,
+        "workerAwaitMs": 7694.099999999395,
+        "firstControllableMs": 36606,
+        "firstFrameGPUWaitMs": 19811,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "assetRequests": 89,
+        "workers": 3,
+        "jobs": 953,
+        "glError": 0,
+        "wallTiming": "coldLike"
+      }
+    ]
+  },
+  "medians": {
+    "AcoldWarmSetup": {
+      "tileMs": 7713.800000000047,
+      "mainTileMs": 1001.8999999973457,
+      "workerAwaitMs": 6665.900000002817,
+      "firstControllableMs": 32786,
+      "firstFrameGPUWaitMs": 19564
+    },
+    "Awarm": {
+      "tileMs": 7199.299999999814,
+      "mainTileMs": 1052.3999999989755,
+      "workerAwaitMs": 6120.800000002608,
+      "firstControllableMs": 30395,
+      "firstFrameGPUWaitMs": 19495
+    },
+    "Acold": {
+      "tileMs": 8270.29999999993,
+      "mainTileMs": 1146.1000000007916,
+      "workerAwaitMs": 6380.899999997346,
+      "firstControllableMs": 32394,
+      "firstFrameGPUWaitMs": 18749
+    },
+    "BcoldWarmSetup": {
+      "tileMs": 7102.600000000093,
+      "mainTileMs": 658.2000000020489,
+      "workerAwaitMs": 6403.700000000652,
+      "firstControllableMs": 31698,
+      "firstFrameGPUWaitMs": 19077
+    },
+    "Bwarm": {
+      "tileMs": 6935.90000000014,
+      "mainTileMs": 1049.599999997532,
+      "workerAwaitMs": 5846.600000002421,
+      "firstControllableMs": 29958,
+      "firstFrameGPUWaitMs": 19494
+    },
+    "Bcold": {
+      "tileMs": 8149.900000000023,
+      "mainTileMs": 1694.8000000000466,
+      "workerAwaitMs": 6451.100000000675,
+      "firstControllableMs": 33235,
+      "firstFrameGPUWaitMs": 19182
+    }
+  }
+}

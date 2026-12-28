@@ -1,0 +1,160 @@
+{
+  "label": "fafe",
+  "mode": "wrc",
+  "graphics": "low",
+  "entry": [
+    "579509b4ba501fdbff1dfb90d42ca8ddbb348fe95a09b442cfe638c2901886d8",
+    "cfb335d48d91ed8f10e7168be262e7308c0861a33f843bba9a5eebd6403085ab"
+  ],
+  "browser": [
+    "158.0.8127.0",
+    "158.0.8127.0"
+  ],
+  "status": [
+    "PASS",
+    "PASS"
+  ],
+  "failures": [
+    [],
+    []
+  ],
+  "source": "Actual in-engine WebGL2; no GPU or physical PC FPS claim.",
+  "cellSet": {
+    "equal": true,
+    "count": null,
+    "v97Sha": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "v98Sha": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+  },
+  "cellsInDrawOrder": {
+    "equal": true,
+    "count": null,
+    "v97Sha": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "v98Sha": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+  },
+  "contactSamples": {
+    "equal": true,
+    "count": null,
+    "v97Sha": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "v98Sha": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+  },
+  "terrainSamples": {
+    "equal": true,
+    "count": null,
+    "v97Sha": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "v98Sha": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+  },
+  "start": {
+    "equal": true,
+    "count": null,
+    "v97Sha": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "v98Sha": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+  },
+  "contactObjects": 0,
+  "uploadMultiset": {
+    "equal": true,
+    "count": 0,
+    "v97Sha": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "v98Sha": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "uploadedBytes": 0,
+  "captureDrawSequence": {
+    "equal": true,
+    "count": 0,
+    "v97Sha": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "v98Sha": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "cameraMatrixEvidence": {
+    "equal": true,
+    "count": 4,
+    "v97Sha": "70da6d811af462e0cb3dcf93711822b7520eeb985e43324422656bac951ad89b",
+    "v98Sha": "70da6d811af462e0cb3dcf93711822b7520eeb985e43324422656bac951ad89b"
+  },
+  "potentiallyVisibleMissingTilesAtEveryCapture": {
+    "equal": true,
+    "count": 0,
+    "v97Sha": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "v98Sha": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "missingAtEveryCapture": [],
+  "frameQueueGaps": {},
+  "screens": [
+    {
+      "camera": "look-behind-0",
+      "size": [
+        762,
+        540
+      ],
+      "exactRGB": true,
+      "meanAbsoluteRGB": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "percentLumaOver2": 0.0,
+      "imageStdDev": 53.491,
+      "v97PngSHA256": "c1ee7815659312760303d795f13d32b00e2a72ed6aa6bb5d6145d846fca73893",
+      "v98PngSHA256": "c1ee7815659312760303d795f13d32b00e2a72ed6aa6bb5d6145d846fca73893",
+      "fileA": "candidate-wrc-A-fafe-look-behind-0.png",
+      "fileB": "candidate-wrc-B-fafe-look-behind-0.png"
+    },
+    {
+      "camera": "look-chase-0",
+      "size": [
+        762,
+        540
+      ],
+      "exactRGB": true,
+      "meanAbsoluteRGB": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "percentLumaOver2": 0.0,
+      "imageStdDev": 64.098,
+      "v97PngSHA256": "c554a343c32a0284cbd7da804d43bb95b30e7576d7450647779472fdceeb02be",
+      "v98PngSHA256": "c554a343c32a0284cbd7da804d43bb95b30e7576d7450647779472fdceeb02be",
+      "fileA": "candidate-wrc-A-fafe-look-chase-0.png",
+      "fileB": "candidate-wrc-B-fafe-look-chase-0.png"
+    },
+    {
+      "camera": "look-driver-0",
+      "size": [
+        762,
+        540
+      ],
+      "exactRGB": true,
+      "meanAbsoluteRGB": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "percentLumaOver2": 0.0,
+      "imageStdDev": 62.187,
+      "v97PngSHA256": "8d9c78a2bcacb905408e10809854adb0713cbf0b6b9a6faecfdf35e0bd2e35d2",
+      "v98PngSHA256": "8d9c78a2bcacb905408e10809854adb0713cbf0b6b9a6faecfdf35e0bd2e35d2",
+      "fileA": "candidate-wrc-A-fafe-look-driver-0.png",
+      "fileB": "candidate-wrc-B-fafe-look-driver-0.png"
+    },
+    {
+      "camera": "look-roof-0",
+      "size": [
+        762,
+        540
+      ],
+      "exactRGB": true,
+      "meanAbsoluteRGB": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "percentLumaOver2": 0.0,
+      "imageStdDev": 67.571,
+      "v97PngSHA256": "bcda920dd0f2e01f4b568c8ff35df10483bdf81f027415ef73b3107bbe280b60",
+      "v98PngSHA256": "bcda920dd0f2e01f4b568c8ff35df10483bdf81f027415ef73b3107bbe280b60",
+      "fileA": "candidate-wrc-A-fafe-look-roof-0.png",
+      "fileB": "candidate-wrc-B-fafe-look-roof-0.png"
+    }
+  ],
+  "transfers": {},
+  "drawsByCapture": []
+}
