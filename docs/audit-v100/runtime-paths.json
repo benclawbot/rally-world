@@ -1,0 +1,1468 @@
+{
+  "entries": {
+    "rally-19538af1b1d5d1c0.js": {
+      "actualLoaderRequests": 3918,
+      "aliasCases": 324,
+      "cars": 6,
+      "lakePacks": 12,
+      "roadbookFiles": 16,
+      "stages": 8,
+      "textureScenarios": 108
+    },
+    "rally-cfb335d48d91ed8f.js": {
+      "actualLoaderRequests": 3918,
+      "aliasCases": 324,
+      "cars": 6,
+      "lakePacks": 12,
+      "roadbookFiles": 16,
+      "stages": 8,
+      "textureScenarios": 108
+    }
+  },
+  "files": [
+    {
+      "categories": [
+        "livery"
+      ],
+      "file": "assets/a3-paint.webp"
+    },
+    {
+      "categories": [
+        "garage-thumbnail"
+      ],
+      "file": "assets/a3-view-e77152d74f267883.webp"
+    },
+    {
+      "categories": [
+        "car-model"
+      ],
+      "file": "assets/a3-wheel-roles-264d62db8917824e.bin.gz"
+    },
+    {
+      "categories": [
+        "actual-ks"
+      ],
+      "file": "assets/asphalt.jpg"
+    },
+    {
+      "categories": [
+        "actual-ks"
+      ],
+      "file": "assets/bark-c8bed663ed7c398c.webp"
+    },
+    {
+      "categories": [
+        "actual-ks"
+      ],
+      "file": "assets/boughs-b541578563e352e7.webp"
+    },
+    {
+      "categories": [
+        "cockpit-variant"
+      ],
+      "file": "assets/cabin-variant-a3-c816afb9717732f9.bin.gz"
+    },
+    {
+      "categories": [
+        "cockpit-variant"
+      ],
+      "file": "assets/cabin-variant-gr-132a3af31f8d679c.bin.gz"
+    },
+    {
+      "categories": [
+        "cockpit-variant"
+      ],
+      "file": "assets/cabin-variant-i20-00dc0992d1490fbe.bin.gz"
+    },
+    {
+      "categories": [
+        "cockpit-variant"
+      ],
+      "file": "assets/cabin-variant-works22b-22a72c4942deff44.bin.gz"
+    },
+    {
+      "categories": [
+        "actual-ks"
+      ],
+      "file": "assets/cabin.json"
+    },
+    {
+      "categories": [
+        "actual-ks"
+      ],
+      "file": "assets/cabin.raw.gz"
+    },
+    {
+      "categories": [
+        "literal-network"
+      ],
+      "file": "assets/cockpit-e31025d5f51b9448.bin.gz"
+    },
+    {
+      "categories": [
+        "actual-ks"
+      ],
+      "file": "assets/course.json"
+    },
+    {
+      "categories": [
+        "actual-ks"
+      ],
+      "file": "assets/earth.raw.gz"
+    },
+    {
+      "categories": [
+        "actual-ks"
+      ],
+      "file": "assets/fibre.jpg"
+    },
+    {
+      "categories": [
+        "actual-ks"
+      ],
+      "file": "assets/flock.webp"
+    },
+    {
+      "categories": [
+        "actual-ks"
+      ],
+      "file": "assets/forest-d76636a6ebdb21ad.webp"
+    },
+    {
+      "categories": [
+        "actual-ks"
+      ],
+      "file": "assets/forest.json"
+    },
+    {
+      "categories": [
+        "livery"
+      ],
+      "file": "assets/gr-paint.webp"
+    },
+    {
+      "categories": [
+        "garage-thumbnail"
+      ],
+      "file": "assets/gr-view-249339c5afb7ca66.webp"
+    },
+    {
+      "categories": [
+        "car-model"
+      ],
+      "file": "assets/gr-wheel-roles-95b898407b889955.bin.gz"
+    },
+    {
+      "categories": [
+        "actual-ks"
+      ],
+      "file": "assets/grit.jpg"
+    },
+    {
+      "categories": [
+        "actual-ks"
+      ],
+      "file": "assets/grove.json"
+    },
+    {
+      "categories": [
+        "actual-ks"
+      ],
+      "file": "assets/grove.raw.gz"
+    },
+    {
+      "categories": [
+        "livery"
+      ],
+      "file": "assets/i20-paint.webp"
+    },
+    {
+      "categories": [
+        "garage-thumbnail"
+      ],
+      "file": "assets/i20-view-b87f529044113159.webp"
+    },
+    {
+      "categories": [
+        "car-model"
+      ],
+      "file": "assets/i20-wheel-roles-a7b51481986b500d.bin.gz"
+    },
+    {
+      "categories": [
+        "actual-ks"
+      ],
+      "file": "assets/indices.raw.gz"
+    },
+    {
+      "categories": [
+        "actual-ks"
+      ],
+      "file": "assets/leather.jpg"
+    },
+    {
+      "categories": [
+        "literal-network"
+      ],
+      "file": "assets/limiter-v27.wav"
+    },
+    {
+      "categories": [
+        "low-texture"
+      ],
+      "file": "assets/low-v69/a3-paint-15832bdc3e8f9e65.webp"
+    },
+    {
+      "categories": [
+        "actual-ks",
+        "low-texture"
+      ],
+      "file": "assets/low-v69/aerial_grass_rock-dd6e57b77ce3d2-015db61e49ac7a5e.webp"
+    },
+    {
+      "categories": [
+        "actual-ks",
+        "low-texture"
+      ],
+      "file": "assets/low-v69/architecture-detail-cc0-v63-5120e4ab98b4bb52.webp"
+    },
+    {
+      "categories": [
+        "actual-ks",
+        "low-texture"
+      ],
+      "file": "assets/low-v69/architecture-detail-ground-v66-2508df6065b23923.webp"
+    },
+    {
+      "categories": [
+        "actual-ks",
+        "low-texture"
+      ],
+      "file": "assets/low-v69/bark-c8bed663ed7c398c-8092428a18a71d6d.webp"
+    },
+    {
+      "categories": [
+        "actual-ks",
+        "low-texture"
+      ],
+      "file": "assets/low-v69/boughs-b541578563e352e7-409ef1d332054702.webp"
+    },
+    {
+      "categories": [
+        "actual-ks",
+        "low-texture"
+      ],
+      "file": "assets/low-v69/dry_ground_rocks-93b2e436351d10-bb0ff5d1a73fd53d.webp"
+    },
+    {
+      "categories": [
+        "actual-ks",
+        "low-texture"
+      ],
+      "file": "assets/low-v69/fans-add49c8d852fa6-47420e3909f01126.webp"
+    },
+    {
+      "categories": [
+        "actual-ks",
+        "low-texture"
+      ],
+      "file": "assets/low-v69/fibre-b8f9b7ade9c91a77.webp"
+    },
+    {
+      "categories": [
+        "actual-ks",
+        "low-texture"
+      ],
+      "file": "assets/low-v69/flock-1dc2b3325cb4c8d0.webp"
+    },
+    {
+      "categories": [
+        "actual-ks",
+        "low-texture"
+      ],
+      "file": "assets/low-v69/forest-d76636a6ebdb21ad-9bea33ed140ca476.webp"
+    },
+    {
+      "categories": [
+        "low-texture"
+      ],
+      "file": "assets/low-v69/gr-paint-fdcbd42f0b86c3da.webp"
+    },
+    {
+      "categories": [
+        "actual-ks",
+        "low-texture"
+      ],
+      "file": "assets/low-v69/leather-3e24b672fb81073a.webp"
+    },
+    {
+      "categories": [
+        "actual-ks",
+        "low-texture"
+      ],
+      "file": "assets/low-v69/leaves_forest_ground-93e26a4cdb258c-d81e6e6efbadba81.webp"
+    },
+    {
+      "categories": [
+        "actual-ks",
+        "low-texture"
+      ],
+      "file": "assets/low-v69/shingle-3f5f5cf461f030-9c9e2bb5d670b857.webp"
+    },
+    {
+      "categories": [
+        "actual-ks",
+        "low-texture"
+      ],
+      "file": "assets/low-v69/snow_03-32f93f1a0835c1-a4269ce6c1832750.webp"
+    },
+    {
+      "categories": [
+        "actual-ks",
+        "low-texture"
+      ],
+      "file": "assets/low-v69/soil-37f09343f7914af8.webp"
+    },
+    {
+      "categories": [
+        "actual-ks",
+        "low-texture"
+      ],
+      "file": "assets/low-v69/stone-6a65085fccd80e-e54aa43395ab9f7f.webp"
+    },
+    {
+      "categories": [
+        "low-texture"
+      ],
+      "file": "assets/low-v69/subaru-paint-2d554dea599d3d8b-dc38eff9a812e488.webp"
+    },
+    {
+      "categories": [
+        "low-texture"
+      ],
+      "file": "assets/low-v69/subaru22b-paint-0b433aa3d5c9898a-950243d7dd8a8e54.webp"
+    },
+    {
+      "categories": [
+        "low-texture"
+      ],
+      "file": "assets/low-v69/subaru22b-v52-paint-3ed993d370b199e3-05d451b11baa71fd.webp"
+    },
+    {
+      "categories": [
+        "actual-ks",
+        "low-texture"
+      ],
+      "file": "assets/low-v69/tufts-bb29308ff82cc119-72c41df4dcdf851d.webp"
+    },
+    {
+      "categories": [
+        "lake-hash-dynamic"
+      ],
+      "file": "assets/openworld/lake-v1-03e383fa96abd52253f4.bin.gz"
+    },
+    {
+      "categories": [
+        "lake-hash-dynamic"
+      ],
+      "file": "assets/openworld/lake-v1-30f4d31ae7c9a0e1768c.bin.gz"
+    },
+    {
+      "categories": [
+        "lake-hash-dynamic"
+      ],
+      "file": "assets/openworld/lake-v1-6b940d1b293450878336.bin.gz"
+    },
+    {
+      "categories": [
+        "lake-hash-dynamic"
+      ],
+      "file": "assets/openworld/lake-v1-7872076a5dc0ab0ccea0.bin.gz"
+    },
+    {
+      "categories": [
+        "lake-hash-dynamic"
+      ],
+      "file": "assets/openworld/lake-v1-7e4c6a981e4bd75d24f6.bin.gz"
+    },
+    {
+      "categories": [
+        "lake-hash-dynamic"
+      ],
+      "file": "assets/openworld/lake-v1-8a05fa201c3e5240a510.bin.gz"
+    },
+    {
+      "categories": [
+        "lake-hash-dynamic"
+      ],
+      "file": "assets/openworld/lake-v1-987bb615af5ac3c2dd00.bin.gz"
+    },
+    {
+      "categories": [
+        "lake-hash-dynamic"
+      ],
+      "file": "assets/openworld/lake-v1-9dc55b9fa34f4a291d47.bin.gz"
+    },
+    {
+      "categories": [
+        "lake-hash-dynamic"
+      ],
+      "file": "assets/openworld/lake-v1-b1f7733090731c5d0ba0.bin.gz"
+    },
+    {
+      "categories": [
+        "lake-hash-dynamic"
+      ],
+      "file": "assets/openworld/lake-v1-b56302878dbdd8cbf64d.bin.gz"
+    },
+    {
+      "categories": [
+        "lake-hash-dynamic"
+      ],
+      "file": "assets/openworld/lake-v1-c8c24690abbbe15570eb.bin.gz"
+    },
+    {
+      "categories": [
+        "lake-hash-dynamic"
+      ],
+      "file": "assets/openworld/lake-v1-f5d09ad4b2e13dcc0ccb.bin.gz"
+    },
+    {
+      "categories": [
+        "world-manifest-dynamic-pack"
+      ],
+      "file": "assets/openworld/world-assets-bc07248f3e0443.bin.gz"
+    },
+    {
+      "categories": [
+        "literal-network",
+        "world-manifest"
+      ],
+      "file": "assets/openworld/world-assets.json"
+    },
+    {
+      "categories": [
+        "actual-ks"
+      ],
+      "file": "assets/openworld/world-skylight-five-v63.png"
+    },
+    {
+      "categories": [
+        "actual-ks"
+      ],
+      "file": "assets/openworld/world-surfaces-cc0-v66.webp"
+    },
+    {
+      "categories": [
+        "literal-network",
+        "pace-voice"
+      ],
+      "file": "assets/pace-notes-v1/pace-voice-538d408466876a15.ogg"
+    },
+    {
+      "categories": [
+        "actual-ks"
+      ],
+      "file": "assets/plants.json"
+    },
+    {
+      "categories": [
+        "actual-ks"
+      ],
+      "file": "assets/plants.raw.gz"
+    },
+    {
+      "categories": [
+        "actual-ks"
+      ],
+      "file": "assets/proc-detail-v84-82354084ad3b815f.webp"
+    },
+    {
+      "categories": [
+        "actual-ks"
+      ],
+      "file": "assets/proc-flora-v84-9609e4cf00c266dd.webp"
+    },
+    {
+      "categories": [
+        "actual-ks"
+      ],
+      "file": "assets/proc-forest-cold-v84-f1636cb35fb2745c.webp"
+    },
+    {
+      "categories": [
+        "actual-ks"
+      ],
+      "file": "assets/proc-forest-dry-v84-10e6f1bc3e982a51.webp"
+    },
+    {
+      "categories": [
+        "actual-ks"
+      ],
+      "file": "assets/proc-forest-warm-v84-ccee7b8c0e1efec0.webp"
+    },
+    {
+      "categories": [
+        "actual-ks"
+      ],
+      "file": "assets/proc-mesh-v83-716b0c22f1cab086.raw.gz"
+    },
+    {
+      "categories": [
+        "actual-ks"
+      ],
+      "file": "assets/proc-verge-v84-f91178be29047f0f.webp"
+    },
+    {
+      "categories": [
+        "literal-network"
+      ],
+      "file": "assets/rally-audio-35c5b66d841ab8fc.js"
+    },
+    {
+      "categories": [
+        "literal-network"
+      ],
+      "file": "assets/rally-audio-4ff254a4801ba00c.js"
+    },
+    {
+      "categories": [
+        "actual-ks"
+      ],
+      "file": "assets/ranges.json"
+    },
+    {
+      "categories": [
+        "recorded-engine"
+      ],
+      "file": "assets/recorded-engine/a3-antilag_bang_1-618ca6c561a0.wav"
+    },
+    {
+      "categories": [
+        "recorded-engine"
+      ],
+      "file": "assets/recorded-engine/a3-antilag_bang_2-f28149ac32c9.wav"
+    },
+    {
+      "categories": [
+        "recorded-engine"
+      ],
+      "file": "assets/recorded-engine/a3-antilag_bang_3-11b01a5c5eea.wav"
+    },
+    {
+      "categories": [
+        "recorded-engine"
+      ],
+      "file": "assets/recorded-engine/a3-antilag_bang_4-a07fba7fb69d.wav"
+    },
+    {
+      "categories": [
+        "recorded-engine"
+      ],
+      "file": "assets/recorded-engine/a3-blowoff_flutter-17ea2108d369.wav"
+    },
+    {
+      "categories": [
+        "recorded-engine"
+      ],
+      "file": "assets/recorded-engine/a3-blowoff_psh-23eee99ad133.wav"
+    },
+    {
+      "categories": [
+        "recorded-engine"
+      ],
+      "file": "assets/recorded-engine/a3-derived_coast_2700-95c06bf390ca.wav"
+    },
+    {
+      "categories": [
+        "recorded-engine"
+      ],
+      "file": "assets/recorded-engine/a3-derived_coast_3900-8448daa59d22.wav"
+    },
+    {
+      "categories": [
+        "recorded-engine"
+      ],
+      "file": "assets/recorded-engine/a3-derived_power_5700-d69aaf468560.wav"
+    },
+    {
+      "categories": [
+        "recorded-engine"
+      ],
+      "file": "assets/recorded-engine/a3-derived_power_6400-107880f92451.wav"
+    },
+    {
+      "categories": [
+        "recorded-engine"
+      ],
+      "file": "assets/recorded-engine/a3-derived_power_7300-6a0f3a1ea0cd.wav"
+    },
+    {
+      "categories": [
+        "recorded-engine"
+      ],
+      "file": "assets/recorded-engine/a3-gearbox_whine_loop-16f40d0243b9.wav"
+    },
+    {
+      "categories": [
+        "recorded-engine"
+      ],
+      "file": "assets/recorded-engine/a3-idle_loop-f6b081ce76e0.wav"
+    },
+    {
+      "categories": [
+        "recorded-engine"
+      ],
+      "file": "assets/recorded-engine/a3-launch_limiter_loop-2317763ad57a.wav"
+    },
+    {
+      "categories": [
+        "recorded-engine"
+      ],
+      "file": "assets/recorded-engine/gr-antilag_bang_1-4cb34affcd0a.wav"
+    },
+    {
+      "categories": [
+        "recorded-engine"
+      ],
+      "file": "assets/recorded-engine/gr-antilag_bang_2-a30da18ee687.wav"
+    },
+    {
+      "categories": [
+        "recorded-engine"
+      ],
+      "file": "assets/recorded-engine/gr-antilag_bang_3-410b9f521fac.wav"
+    },
+    {
+      "categories": [
+        "recorded-engine"
+      ],
+      "file": "assets/recorded-engine/gr-antilag_bang_4-504dff9a4e09.wav"
+    },
+    {
+      "categories": [
+        "recorded-engine"
+      ],
+      "file": "assets/recorded-engine/gr-blowoff_flutter-80e98b9e59c9.wav"
+    },
+    {
+      "categories": [
+        "recorded-engine"
+      ],
+      "file": "assets/recorded-engine/gr-blowoff_psh-f7730799a0c6.wav"
+    },
+    {
+      "categories": [
+        "recorded-engine"
+      ],
+      "file": "assets/recorded-engine/gr-derived_coast_3600-cbe24fcfd7da.wav"
+    },
+    {
+      "categories": [
+        "recorded-engine"
+      ],
+      "file": "assets/recorded-engine/gr-derived_coast_4400-514737be4a15.wav"
+    },
+    {
+      "categories": [
+        "recorded-engine"
+      ],
+      "file": "assets/recorded-engine/gr-derived_power_7700-b420f800599b.wav"
+    },
+    {
+      "categories": [
+        "recorded-engine"
+      ],
+      "file": "assets/recorded-engine/gr-derived_power_8500-754eb105de36.wav"
+    },
+    {
+      "categories": [
+        "recorded-engine"
+      ],
+      "file": "assets/recorded-engine/gr-derived_power_8900-9ecdedd5baa6.wav"
+    },
+    {
+      "categories": [
+        "recorded-engine"
+      ],
+      "file": "assets/recorded-engine/gr-gearbox_whine_loop-16f40d0243b9.wav"
+    },
+    {
+      "categories": [
+        "recorded-engine"
+      ],
+      "file": "assets/recorded-engine/gr-hybrid_whine_loop-c0bb766dea82.wav"
+    },
+    {
+      "categories": [
+        "recorded-engine"
+      ],
+      "file": "assets/recorded-engine/gr-idle_loop-fd9f83581443.wav"
+    },
+    {
+      "categories": [
+        "recorded-engine"
+      ],
+      "file": "assets/recorded-engine/gr-launch_demo_excerpt-24719dca1fd9.wav"
+    },
+    {
+      "categories": [
+        "recorded-engine"
+      ],
+      "file": "assets/recorded-engine/i20-antilag_bang_1-f1497e614524.wav"
+    },
+    {
+      "categories": [
+        "recorded-engine"
+      ],
+      "file": "assets/recorded-engine/i20-antilag_bang_2-03caf6086f57.wav"
+    },
+    {
+      "categories": [
+        "recorded-engine"
+      ],
+      "file": "assets/recorded-engine/i20-antilag_bang_3-57cce4491e14.wav"
+    },
+    {
+      "categories": [
+        "recorded-engine"
+      ],
+      "file": "assets/recorded-engine/i20-antilag_bang_4-12c654958112.wav"
+    },
+    {
+      "categories": [
+        "recorded-engine"
+      ],
+      "file": "assets/recorded-engine/i20-blowoff_flutter-9963f6007657.wav"
+    },
+    {
+      "categories": [
+        "recorded-engine"
+      ],
+      "file": "assets/recorded-engine/i20-blowoff_psh-0136e6d3bfcb.wav"
+    },
+    {
+      "categories": [
+        "recorded-engine"
+      ],
+      "file": "assets/recorded-engine/i20-derived_coast_3300-f91040b6251f.wav"
+    },
+    {
+      "categories": [
+        "recorded-engine"
+      ],
+      "file": "assets/recorded-engine/i20-derived_coast_3900-bb887d4536c2.wav"
+    },
+    {
+      "categories": [
+        "recorded-engine"
+      ],
+      "file": "assets/recorded-engine/i20-derived_power_5800-80b679dd9b12.wav"
+    },
+    {
+      "categories": [
+        "recorded-engine"
+      ],
+      "file": "assets/recorded-engine/i20-derived_power_6800-495a66792e5a.wav"
+    },
+    {
+      "categories": [
+        "recorded-engine"
+      ],
+      "file": "assets/recorded-engine/i20-derived_power_7100-c16650d30c07.wav"
+    },
+    {
+      "categories": [
+        "recorded-engine"
+      ],
+      "file": "assets/recorded-engine/i20-gearbox_whine_loop-16f40d0243b9.wav"
+    },
+    {
+      "categories": [
+        "recorded-engine"
+      ],
+      "file": "assets/recorded-engine/i20-idle_loop-5a1aa34efb05.wav"
+    },
+    {
+      "categories": [
+        "recorded-engine"
+      ],
+      "file": "assets/recorded-engine/i20-launch_limiter_loop-58fa09d84d29.wav"
+    },
+    {
+      "categories": [
+        "recorded-engine"
+      ],
+      "file": "assets/recorded-engine/works-antilag_bang_1-109b23a840d2.wav"
+    },
+    {
+      "categories": [
+        "recorded-engine"
+      ],
+      "file": "assets/recorded-engine/works-antilag_bang_2-0cc20ac3dbaa.wav"
+    },
+    {
+      "categories": [
+        "recorded-engine"
+      ],
+      "file": "assets/recorded-engine/works-antilag_bang_3-74e26a1e72d5.wav"
+    },
+    {
+      "categories": [
+        "recorded-engine"
+      ],
+      "file": "assets/recorded-engine/works-antilag_bang_4-cb824766d9c0.wav"
+    },
+    {
+      "categories": [
+        "recorded-engine"
+      ],
+      "file": "assets/recorded-engine/works-blowoff_flutter-5c83590b2a45.wav"
+    },
+    {
+      "categories": [
+        "recorded-engine"
+      ],
+      "file": "assets/recorded-engine/works-blowoff_psh-7a9d7a48b481.wav"
+    },
+    {
+      "categories": [
+        "recorded-engine"
+      ],
+      "file": "assets/recorded-engine/works-derived_coast_2900-5b3d2fe61ae1.wav"
+    },
+    {
+      "categories": [
+        "recorded-engine"
+      ],
+      "file": "assets/recorded-engine/works-derived_coast_3400-c941a064781b.wav"
+    },
+    {
+      "categories": [
+        "recorded-engine"
+      ],
+      "file": "assets/recorded-engine/works-derived_coast_4100-77445ae90b27.wav"
+    },
+    {
+      "categories": [
+        "recorded-engine"
+      ],
+      "file": "assets/recorded-engine/works-derived_power_5500-9373311110a6.wav"
+    },
+    {
+      "categories": [
+        "recorded-engine"
+      ],
+      "file": "assets/recorded-engine/works-derived_power_6500-55c184e1dd79.wav"
+    },
+    {
+      "categories": [
+        "recorded-engine"
+      ],
+      "file": "assets/recorded-engine/works-derived_power_7100-587549c1756e.wav"
+    },
+    {
+      "categories": [
+        "recorded-engine"
+      ],
+      "file": "assets/recorded-engine/works-idle_loop-d5ee66b7602e.wav"
+    },
+    {
+      "categories": [
+        "recorded-engine"
+      ],
+      "file": "assets/recorded-engine/works-launch_limiter_loop-9aa538c59003.wav"
+    },
+    {
+      "categories": [
+        "recorded-engine"
+      ],
+      "file": "assets/recorded-engine/works-off_throttle_2500_loop-1c6671e4fede.wav"
+    },
+    {
+      "categories": [
+        "scene-audio-dynamic"
+      ],
+      "file": "assets/scene-sound-v1/a3.wav"
+    },
+    {
+      "categories": [
+        "scene-audio-dynamic"
+      ],
+      "file": "assets/scene-sound-v1/bmw.wav"
+    },
+    {
+      "categories": [
+        "scene-audio-dynamic"
+      ],
+      "file": "assets/scene-sound-v1/crash.wav"
+    },
+    {
+      "categories": [
+        "scene-audio-dynamic"
+      ],
+      "file": "assets/scene-sound-v1/ferrari.wav"
+    },
+    {
+      "categories": [
+        "scene-audio-dynamic"
+      ],
+      "file": "assets/scene-sound-v1/gr.wav"
+    },
+    {
+      "categories": [
+        "scene-audio-dynamic"
+      ],
+      "file": "assets/scene-sound-v1/gravel.wav"
+    },
+    {
+      "categories": [
+        "scene-audio-dynamic"
+      ],
+      "file": "assets/scene-sound-v1/i20.wav"
+    },
+    {
+      "categories": [
+        "scene-audio-dynamic"
+      ],
+      "file": "assets/scene-sound-v1/jump.wav"
+    },
+    {
+      "categories": [
+        "scene-audio-dynamic"
+      ],
+      "file": "assets/scene-sound-v1/land.wav"
+    },
+    {
+      "categories": [
+        "scene-audio-dynamic"
+      ],
+      "file": "assets/scene-sound-v1/meadow.wav"
+    },
+    {
+      "categories": [
+        "scene-audio-dynamic"
+      ],
+      "file": "assets/scene-sound-v1/rain.wav"
+    },
+    {
+      "categories": [
+        "scene-audio-dynamic"
+      ],
+      "file": "assets/scene-sound-v1/scrape.wav"
+    },
+    {
+      "categories": [
+        "scene-audio-dynamic"
+      ],
+      "file": "assets/scene-sound-v1/skid.wav"
+    },
+    {
+      "categories": [
+        "scene-audio-dynamic"
+      ],
+      "file": "assets/scene-sound-v1/snow.wav"
+    },
+    {
+      "categories": [
+        "scene-audio-dynamic"
+      ],
+      "file": "assets/scene-sound-v1/spray.wav"
+    },
+    {
+      "categories": [
+        "scene-audio-dynamic"
+      ],
+      "file": "assets/scene-sound-v1/wind.wav"
+    },
+    {
+      "categories": [
+        "scene-audio-dynamic"
+      ],
+      "file": "assets/scene-sound-v1/works.wav"
+    },
+    {
+      "categories": [
+        "actual-ks"
+      ],
+      "file": "assets/scenery/aerial_grass_rock-dd6e57b77ce3d2.webp"
+    },
+    {
+      "categories": [
+        "actual-ks"
+      ],
+      "file": "assets/scenery/architecture-detail-cc0-v63.webp"
+    },
+    {
+      "categories": [
+        "actual-ks"
+      ],
+      "file": "assets/scenery/architecture-detail-ground-v66.webp"
+    },
+    {
+      "categories": [
+        "actual-ks"
+      ],
+      "file": "assets/scenery/brown_mud_rocks_01-c45abe0b8ceddc.jpg"
+    },
+    {
+      "categories": [
+        "actual-ks"
+      ],
+      "file": "assets/scenery/dry_ground_rocks-93b2e436351d10.webp"
+    },
+    {
+      "categories": [
+        "actual-ks"
+      ],
+      "file": "assets/scenery/fans-add49c8d852fa6.webp"
+    },
+    {
+      "categories": [
+        "actual-ks"
+      ],
+      "file": "assets/scenery/gravel_road-3876f62cee93e7.jpg"
+    },
+    {
+      "categories": [
+        "actual-ks"
+      ],
+      "file": "assets/scenery/gravelly_sand-76adbb7f6c2122.jpg"
+    },
+    {
+      "categories": [
+        "actual-ks"
+      ],
+      "file": "assets/scenery/leaves_forest_ground-93e26a4cdb258c.webp"
+    },
+    {
+      "categories": [
+        "actual-ks"
+      ],
+      "file": "assets/scenery/radiance-fin-16f8cd0ef9a1c6.png"
+    },
+    {
+      "categories": [
+        "actual-ks"
+      ],
+      "file": "assets/scenery/radiance-fir-bd5922c06500b9.png"
+    },
+    {
+      "categories": [
+        "actual-ks"
+      ],
+      "file": "assets/scenery/radiance-ger-e2e597c1dfd883.png"
+    },
+    {
+      "categories": [
+        "actual-ks"
+      ],
+      "file": "assets/scenery/radiance-por-34720c3359de80.png"
+    },
+    {
+      "categories": [
+        "actual-ks"
+      ],
+      "file": "assets/scenery/radiance-sar-37d35f59402bc7.png"
+    },
+    {
+      "categories": [
+        "actual-ks"
+      ],
+      "file": "assets/scenery/radiance-swe-0e2b82f183ddf9.png"
+    },
+    {
+      "categories": [
+        "actual-ks"
+      ],
+      "file": "assets/scenery/radiance-wal-62d21dedebc44e.png"
+    },
+    {
+      "categories": [
+        "actual-ks"
+      ],
+      "file": "assets/scenery/rocky_trail_02-9ccf4592ef94ac.jpg"
+    },
+    {
+      "categories": [
+        "actual-ks"
+      ],
+      "file": "assets/scenery/shingle-3f5f5cf461f030.webp"
+    },
+    {
+      "categories": [
+        "actual-ks"
+      ],
+      "file": "assets/scenery/sky-alp-bb16ae47408209.jpg"
+    },
+    {
+      "categories": [
+        "actual-ks"
+      ],
+      "file": "assets/scenery/sky-fin-1fdccfc7c45db0.jpg"
+    },
+    {
+      "categories": [
+        "actual-ks"
+      ],
+      "file": "assets/scenery/sky-fir-50f8ffaddf42a7.jpg"
+    },
+    {
+      "categories": [
+        "actual-ks"
+      ],
+      "file": "assets/scenery/sky-ger-b1f4138add7307.jpg"
+    },
+    {
+      "categories": [
+        "actual-ks"
+      ],
+      "file": "assets/scenery/sky-por-445ff3f44f3e83.jpg"
+    },
+    {
+      "categories": [
+        "actual-ks"
+      ],
+      "file": "assets/scenery/sky-sar-b9f97342922448.jpg"
+    },
+    {
+      "categories": [
+        "actual-ks"
+      ],
+      "file": "assets/scenery/sky-swe-9995ec58883e95.jpg"
+    },
+    {
+      "categories": [
+        "actual-ks"
+      ],
+      "file": "assets/scenery/sky-wal-badf11ae6e2392.jpg"
+    },
+    {
+      "categories": [
+        "actual-ks"
+      ],
+      "file": "assets/scenery/snow_03-32f93f1a0835c1.webp"
+    },
+    {
+      "categories": [
+        "actual-ks"
+      ],
+      "file": "assets/scenery/snow_04-8961135a63822c.jpg"
+    },
+    {
+      "categories": [
+        "actual-ks"
+      ],
+      "file": "assets/scenery/stone-6a65085fccd80e.webp"
+    },
+    {
+      "categories": [
+        "actual-ks"
+      ],
+      "file": "assets/scenery/tufts-bb29308ff82cc119.webp"
+    },
+    {
+      "categories": [
+        "actual-ks"
+      ],
+      "file": "assets/scenery/worn_asphalt-b3806a37d4c7cd.jpg"
+    },
+    {
+      "categories": [
+        "actual-ks"
+      ],
+      "file": "assets/soil.jpg"
+    },
+    {
+      "categories": [
+        "stage-pack"
+      ],
+      "file": "assets/stage-tour/fafe-e6425f2373cf71.bin.gz"
+    },
+    {
+      "categories": [
+        "stage-pack"
+      ],
+      "file": "assets/stage-tour/monte-lerno-fee674c815304b.bin.gz"
+    },
+    {
+      "categories": [
+        "stage-pack"
+      ],
+      "file": "assets/stage-tour/ouninpohja-b84de2abe3fcfb.bin.gz"
+    },
+    {
+      "categories": [
+        "stage-pack"
+      ],
+      "file": "assets/stage-tour/panzerplatte-0f7188b598981b.bin.gz"
+    },
+    {
+      "categories": [
+        "roadbook-dynamic"
+      ],
+      "file": "assets/stage-tour/roadbook/fafe-index-f1eb5b2b61b7.webp"
+    },
+    {
+      "categories": [
+        "roadbook-dynamic"
+      ],
+      "file": "assets/stage-tour/roadbook/fafe-scene-26fcfd89540d.webp"
+    },
+    {
+      "categories": [
+        "roadbook-dynamic"
+      ],
+      "file": "assets/stage-tour/roadbook/fir-pass-index-65337fc2142f.webp"
+    },
+    {
+      "categories": [
+        "roadbook-dynamic"
+      ],
+      "file": "assets/stage-tour/roadbook/fir-pass-scene-aa5fe83a8ddc.webp"
+    },
+    {
+      "categories": [
+        "roadbook-dynamic"
+      ],
+      "file": "assets/stage-tour/roadbook/monte-lerno-index-9576f239465d.webp"
+    },
+    {
+      "categories": [
+        "roadbook-dynamic"
+      ],
+      "file": "assets/stage-tour/roadbook/monte-lerno-scene-081524921a81.webp"
+    },
+    {
+      "categories": [
+        "roadbook-dynamic"
+      ],
+      "file": "assets/stage-tour/roadbook/ouninpohja-index-5540f7671b71.webp"
+    },
+    {
+      "categories": [
+        "roadbook-dynamic"
+      ],
+      "file": "assets/stage-tour/roadbook/ouninpohja-scene-54b5bd819ca6.webp"
+    },
+    {
+      "categories": [
+        "roadbook-dynamic"
+      ],
+      "file": "assets/stage-tour/roadbook/panzerplatte-index-59bec838ccec.webp"
+    },
+    {
+      "categories": [
+        "roadbook-dynamic"
+      ],
+      "file": "assets/stage-tour/roadbook/panzerplatte-scene-64d7c917e7ae.webp"
+    },
+    {
+      "categories": [
+        "roadbook-dynamic"
+      ],
+      "file": "assets/stage-tour/roadbook/sweet-lamb-index-5f9be024b408.webp"
+    },
+    {
+      "categories": [
+        "roadbook-dynamic"
+      ],
+      "file": "assets/stage-tour/roadbook/sweet-lamb-scene-970f39431c7c.webp"
+    },
+    {
+      "categories": [
+        "roadbook-dynamic"
+      ],
+      "file": "assets/stage-tour/roadbook/turini-entrevaux-index-529361ceb697.webp"
+    },
+    {
+      "categories": [
+        "roadbook-dynamic"
+      ],
+      "file": "assets/stage-tour/roadbook/turini-entrevaux-scene-01c76ada5c97.webp"
+    },
+    {
+      "categories": [
+        "roadbook-dynamic"
+      ],
+      "file": "assets/stage-tour/roadbook/vargasen-index-f8556224bd6d.webp"
+    },
+    {
+      "categories": [
+        "roadbook-dynamic"
+      ],
+      "file": "assets/stage-tour/roadbook/vargasen-scene-054aca5a5975.webp"
+    },
+    {
+      "categories": [
+        "stage-pack"
+      ],
+      "file": "assets/stage-tour/sweet-lamb-33945f25ff1fa8.bin.gz"
+    },
+    {
+      "categories": [
+        "stage-pack"
+      ],
+      "file": "assets/stage-tour/turini-entrevaux-9bca27817a15aa.bin.gz"
+    },
+    {
+      "categories": [
+        "stage-pack"
+      ],
+      "file": "assets/stage-tour/vargasen-7bf9a75311c966.bin.gz"
+    },
+    {
+      "categories": [
+        "livery"
+      ],
+      "file": "assets/subaru22b-v52-paint-3ed993d370b199e3.webp"
+    },
+    {
+      "categories": [
+        "damage-sidecar"
+      ],
+      "file": "assets/vehicle-wreck/a3-67edd9fedaf999ac.bin.gz"
+    },
+    {
+      "categories": [
+        "damage-sidecar"
+      ],
+      "file": "assets/vehicle-wreck/bmw-4440e18d2958162f.bin.gz"
+    },
+    {
+      "categories": [
+        "damage-sidecar"
+      ],
+      "file": "assets/vehicle-wreck/ferrari-5329a511cb66e163.bin.gz"
+    },
+    {
+      "categories": [
+        "damage-sidecar"
+      ],
+      "file": "assets/vehicle-wreck/gr-44d629e354986a6e.bin.gz"
+    },
+    {
+      "categories": [
+        "damage-sidecar"
+      ],
+      "file": "assets/vehicle-wreck/i20-bb6321931ad0e7da.bin.gz"
+    },
+    {
+      "categories": [
+        "damage-sidecar"
+      ],
+      "file": "assets/vehicle-wreck/works-5424eff991ed69e7.bin.gz"
+    },
+    {
+      "categories": [
+        "garage-thumbnail"
+      ],
+      "file": "assets/works-view-2ea55ac5620c6c4c.webp"
+    },
+    {
+      "categories": [
+        "car-model"
+      ],
+      "file": "assets/works-wheel-roles-11621cdce8bed3bb.bin.gz"
+    },
+    {
+      "categories": [
+        "traffic-model"
+      ],
+      "file": "assets/world-traffic/bmw-author-close-8861ce4fda33.bin.gz"
+    },
+    {
+      "categories": [
+        "car-model",
+        "traffic-model"
+      ],
+      "file": "assets/world-traffic/bmw-author-player-487b9c0fb95a.bin.gz"
+    },
+    {
+      "categories": [
+        "traffic-model"
+      ],
+      "file": "assets/world-traffic/bmw-npc-source-normals-455f30c1f421.bin.gz"
+    },
+    {
+      "categories": [
+        "traffic-model"
+      ],
+      "file": "assets/world-traffic/bmw-npcFar-source-normals-29b13cdc62d6.bin.gz"
+    },
+    {
+      "categories": [
+        "livery",
+        "traffic-livery"
+      ],
+      "file": "assets/world-traffic/bmw-source-livery-a08dead1f4a2.png"
+    },
+    {
+      "categories": [
+        "traffic-dynamic-manifest"
+      ],
+      "file": "assets/world-traffic/bmw.json"
+    },
+    {
+      "categories": [
+        "car-model",
+        "traffic-model"
+      ],
+      "file": "assets/world-traffic/ferrari-ao-v66-72a1c2bc0a5a28b0.bin.gz"
+    },
+    {
+      "categories": [
+        "traffic-model"
+      ],
+      "file": "assets/world-traffic/ferrari-npc-balanced-close-49ae65939195.bin.gz"
+    },
+    {
+      "categories": [
+        "traffic-model"
+      ],
+      "file": "assets/world-traffic/ferrari-npc-body-budget-a9b642a188ce.bin.gz"
+    },
+    {
+      "categories": [
+        "traffic-model"
+      ],
+      "file": "assets/world-traffic/ferrari-npcFar-materials-8d83df124a49.bin.gz"
+    },
+    {
+      "categories": [
+        "traffic-dynamic-manifest"
+      ],
+      "file": "assets/world-traffic/ferrari.json"
+    },
+    {
+      "categories": [
+        "literal-network"
+      ],
+      "file": "assets/world-traffic/npc-optics-atlas-710ecc26b373.png"
+    },
+    {
+      "categories": [
+        "literal-network"
+      ],
+      "file": "assets/world/map-atlas-61-v89.webp"
+    },
+    {
+      "categories": [
+        "entry"
+      ],
+      "file": "rally-19538af1b1d5d1c0.js"
+    },
+    {
+      "categories": [
+        "entry"
+      ],
+      "file": "rally-cfb335d48d91ed8f.js"
+    },
+    {
+      "categories": [
+        "geometry-worker"
+      ],
+      "file": "world-geometry-worker-dc08d8df6ab9e47f.js"
+    }
+  ]
+}

@@ -1,3 +1,7 @@
+## V100 hosted deployment
+
+First run `node tools/release-v85/assemble-assets.cjs`, then `python3 tools/audit-v100/github-build.py build --self-test` to make the audited public projection, then verify it with `--verify`. Keep `dist/` complete for development and authoring; do not deploy the full historical directory. See [REL02 audit](../docs/audit-v100/README.md) for the frozen release policy and deliberate next-release review.
+
 # Cockpit build and regression checks
 The public page loads a content-addressed JS runtime and a single compressed cockpit pack, which contains the vertices, indices, and group counts together. Do not split the cockpit's network loading into independent files: a stale group-count file can assign body indices to the animated steering-wheel and unrelated mesh vertices to the skinned hands.
 

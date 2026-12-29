@@ -10,3 +10,7 @@ traffic-input/
 
 # Reconstructed from exact source chunks by tools/release-v85/assemble-assets.cjs
 /dist/assets/openworld/world-surfaces-cc0-v66.webp
+
+# Generated, sealed hosted projection; keep the full source tree above.
+/build/
+/.rally-world-v100-*/
