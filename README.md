@@ -8,6 +8,10 @@
 
 Explore a 576 km² open world based on the supplied map's traced road network, or race eight timed WRC-inspired stages from Welsh mud to Swedish snow. Formerly Fir Pass Rally; the original public URL remains valid.
 
+## V104 · Erosion-derived terrain geology
+
+One million offline hydraulic droplets, coherent runoff/deposition material masks and slope-aware scanned mineral detail in Open World (Auto/Medium and Ultra) plus WRC steep-bank projection. No extra draw pass, texture fetch, collision or road changes. [Visual report and matched native frames](docs/audit-v104/README.md).
+
 ## V103 · Mobile analogue driving
 
 Mobile driving has one left analogue joystick (up: throttle, down: brake/reverse, left/right: steer) and one right hold-to-handbrake button. Steering uses a progressive curve and neutral dead zone; both pointers can be held independently. Automatic gearing is used for touch without overwriting the saved desktop/manual setting. Physical keyboard and gamepad mappings are unchanged.

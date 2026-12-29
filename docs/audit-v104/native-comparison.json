@@ -1,0 +1,30 @@
+{
+  "views": [
+    {
+      "region": "redstone",
+      "changedPixelsPctAbove2": 24.866666666666667,
+      "maxDelta": 80,
+      "meanAbsRGB": 4.02657037037037,
+      "carRoadCentreExactPct": 97.47297297297297,
+      "drawCallsBefore": 398,
+      "drawCallsAfter": 398,
+      "nativeCommandsBefore": 13616,
+      "nativeCommandsAfter": 13616,
+      "activeLeanGeology": true
+    },
+    {
+      "region": "glacier",
+      "changedPixelsPctAbove2": 18.393888888888892,
+      "maxDelta": 46,
+      "meanAbsRGB": 1.5256527777777777,
+      "carRoadCentreExactPct": 97.45945945945947,
+      "drawCallsBefore": 370,
+      "drawCallsAfter": 370,
+      "nativeCommandsBefore": 8795,
+      "nativeCommandsAfter": 8795,
+      "activeLeanGeology": true
+    }
+  ],
+  "nativeRenderer": "Mesa llvmpipe GLES 3.2",
+  "qualification": "Actual native production draw stream; not physical FPS or browser gameplay."
+}

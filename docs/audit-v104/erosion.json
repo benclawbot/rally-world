@@ -1,0 +1,3 @@
+{
+ "droplets":1000000,"seed":2772265794,"steps":21080707,"maxPath":36,"edgeExits":50671,"uphillStops":585165,"grid":[505,287],"changedCells":144901,"removedCellHeightUnits":72311.7032768,"depositedCellHeightUnits":64394.217074,"exportedCellHeightUnits":7917.48634033,"massAccountingResidual":-0.000137510964123,"scratchMaxHeightDeltaMetres":4.80004882812,"scratchTotalHeightDeltaMetres":-506389.457184,"means":[0.340123963616,0.442836673912,0.307703913249,0.257237612263]
+}
