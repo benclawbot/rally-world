@@ -8,6 +8,12 @@
 
 Explore a 576 km² open world based on the supplied map's traced road network, or race eight timed WRC-inspired stages from Welsh mud to Swedish snow. Formerly Fir Pass Rally; the original public URL remains valid.
 
+## V103 · Mobile analogue driving
+
+Mobile driving has one left analogue joystick (up: throttle, down: brake/reverse, left/right: steer) and one right hold-to-handbrake button. Steering uses a progressive curve and neutral dead zone; both pointers can be held independently. Automatic gearing is used for touch without overwriting the saved desktop/manual setting. Physical keyboard and gamepad mappings are unchanged.
+
+[Mobile input tests and design notes](docs/audit-v103/README.md).
+
 ## V102 · Rainline-inspired road and frame pacing
 
 Retained puddles and local tyre wakes, projected asphalt-repair filtering, a gain-aware desktop Auto quality controller, and less repeated settled-world scheduler work. Original geometry, cars and handling remain intact. [Reproduction and verification](docs/audit-v102/README.md). The native tests use software WebGL; physical-PC frame pacing remains to be verified.

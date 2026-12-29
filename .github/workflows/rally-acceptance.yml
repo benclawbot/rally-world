@@ -118,10 +118,11 @@ jobs:
           node tools/audit-v102/water/test-water.cjs dist/rally.js
           node tools/audit-v102/governor/test_governor.cjs dist/rally-e8f096ff53d45195.js dist/rally.js
           node tools/audit-v102/warmup/test.cjs dist/rally-e8f096ff53d45195.js dist/rally.js
-      - name: Verify V102 immutable assets, headroom and both previous runtimes
+      - name: Verify V103 mobile controls, immutable assets and headroom
         run: |
-          python3 tools/audit-v102/build.py
+          python3 tools/audit-v103/build.py
+          node tools/audit-v103/test-touch.cjs
           node tools/release-v85/release.cjs
-          python3 tools/audit-v102/pack.py "$RUNNER_TEMP/rally-v102-static"
-          python3 tools/audit-v102/pack.py "$RUNNER_TEMP/rally-v102-static" --verify
-          node tools/audit-v101/test-garage.cjs "$RUNNER_TEMP/rally-v102-static"
+          python3 tools/audit-v103/pack.py "$RUNNER_TEMP/rally-v103-static"
+          python3 tools/audit-v103/pack.py "$RUNNER_TEMP/rally-v103-static" --verify
+          node tools/audit-v101/test-garage.cjs "$RUNNER_TEMP/rally-v103-static"

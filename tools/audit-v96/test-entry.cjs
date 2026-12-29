@@ -35,6 +35,6 @@ function fixture(opt={}){
  // first downstream action. Held input must be inert; READY must reach the normal path.
  const rn=s.slice(s.indexOf('Rn=class{'),s.indexOf('// Menu music is a separate')),start=rn.indexOf(' wake(){'),end=rn.indexOf(' toggle(',start),method=rn.slice(start,end).trim().replace(/^wake\(/,'function wake(');assert(start>=0&&end>start);
  for(const state of ['working','failed','cancelled','ready']){const c={document:{hidden:false}};vm.createContext(c);const wake=vm.runInContext(s.slice(j,k)+'\nrallyLoadJobV96={state:'+JSON.stringify(state)+'};('+method+')',c);let reached=false;const receiver={muted:false,get ctx(){reached=true;return {state:'running',resume(){return Promise.resolve()}}}};try{wake.call(receiver)}catch{}assert.equal(reached,state==='ready');n++;}
- assert(s.includes('addEventListener("keydown",r=>{if(typeof rallyInputHeldV96'));assert(s.includes('r.onpointerdown=t=>{if(typeof rallyInputHeldV96'));assert(s.includes('function wt(r){\n if((typeof rallyInputHeldV96'));n+=3;
+ assert(s.includes('addEventListener("keydown",r=>{if(typeof rallyInputHeldV96'));assert(s.includes('&&!rallyInputHeldV96()&&!RegionalTrialsUI.loading()'));assert(s.includes('if(!rallyTouchAllowed()||rallyTouchV103.stick!==null'));assert(s.includes('function wt(r){\n if((typeof rallyInputHeldV96'));n+=3;
  console.log('PASS '+n+' V96 production boot/ready/retry/cancel/hidden/held-renderer, preview and GPU-loss orchestration assertions.');
 })().catch(err=>{console.error(err);process.exitCode=1;});

@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#0b1013">
-<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><title>Rally World V102 · Open World &amp; WRC Stages</title><script src="pwa.js" defer></script>
+<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><title>Rally World V103 · Open World &amp; WRC Stages</title><script src="pwa.js" defer></script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:none;-webkit-user-select:none;user-select:none}
 :root{color-scheme:dark;--gold:#ffd255;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;--edge:clamp(17px,2.55vw,52px)}
@@ -442,6 +442,33 @@ td:last-child,#pad{color:var(--gold)}
 #world-map-panel .atlas-legend-snow i,#world-map-panel .atlas-legend-sand i{width:18px;height:2px;display:inline-block;background:#a5e7ee;border-radius:4px}#world-map-panel .atlas-legend-sand i{background:#f5c46e}
 @media(max-width:999px){#world-map-panel .atlas-legend-full{display:none}}
 
+
+/* Mobile: two controls, safe-area aware. No full-width input interception. */
+#hud{--touch-size:clamp(100px,24vw,150px);--touch-bottom:max(15px,env(safe-area-inset-bottom));--touch-base:calc(var(--touch-size) + var(--touch-bottom) + 12px)}
+#touch{position:absolute;bottom:var(--touch-bottom);left:max(15px,env(safe-area-inset-left));right:max(15px,env(safe-area-inset-right));display:flex;align-items:flex-end;justify-content:space-between;pointer-events:none;z-index:4}
+#mobile-stick,#touch #mobile-handbrake{pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
+#mobile-stick{position:relative;width:var(--touch-size);height:var(--touch-size);flex:none;border:2px solid #e1edf5a8;border-radius:50%;background:radial-gradient(circle,#21314677 0 35%,#101b27b5 80%);box-shadow:0 4px 16px #0008,inset 0 0 0 4px #ffffff15}
+#mobile-stick::before{content:"";position:absolute;inset:18%;border-radius:50%;border:1px solid #fff4;pointer-events:none}
+#mobile-stick .stick-knob{position:absolute;top:50%;left:50%;width:42%;height:42%;border:2px solid #fff9;border-radius:50%;background:linear-gradient(#d4e0eeaa,#7691a5c9);box-shadow:0 2px 10px #0009;transform:translate(calc(-50% + var(--stick-x,0px)),calc(-50% + var(--stick-y,0px)));pointer-events:none}
+#mobile-stick.down .stick-knob{background:linear-gradient(#ffe9a5,#d9a847)}
+#mobile-stick span:not(.stick-knob){position:absolute;color:#fff;font:700 10px/1 var(--mono);text-shadow:0 1px 3px #000;pointer-events:none}
+#mobile-stick .stick-gas{top:6%;left:50%;transform:translateX(-50%)}
+#mobile-stick .stick-brake{bottom:6%;left:50%;transform:translateX(-50%)}
+#mobile-stick .stick-left{left:7%;top:50%;transform:translateY(-50%)}
+#mobile-stick .stick-right{right:7%;top:50%;transform:translateY(-50%)}
+#touch #mobile-handbrake{display:flex;flex-direction:column;gap:3px;width:clamp(74px,18vw,108px);height:clamp(74px,18vw,108px);border:2px solid #f3d685c0;border-radius:50%;background:#201d14bb;color:#ffe199;font:700 10px/1 var(--mono);box-shadow:0 4px 16px #0009}
+#mobile-handbrake b{font:800 25px/1 Arial,sans-serif}
+#touch #mobile-handbrake.down{background:#ffd255;color:#151719;border-color:#fff}
+#hud:has(#touch:not([hidden])){--base:var(--touch-base)}
+#hud.free:has(#touch:not([hidden])){--base:var(--touch-base)}
+#hud #touch:not([hidden])+footer{bottom:var(--touch-base)}
+#hud:has(#touch:not([hidden])) #roadside{bottom:calc(var(--touch-base) + 10px)}
+#hud:has(#touch:not([hidden])) #toast{bottom:calc(var(--touch-base) + 42px)}
+#hud:has(#touch:not([hidden])) #mode{display:none}
+#menu .mobile-control-note{display:none}
+body.touch-drive-v103 #menu .mobile-control-note{display:block;color:#ffdf87;font-size:12px}
+body.touch-drive-v103 #mode-pause{display:none}
+@media(max-height:500px){#hud{--touch-size:clamp(84px,27vh,120px);--touch-bottom:max(9px,env(safe-area-inset-bottom))}#touch #mobile-handbrake{width:clamp(65px,21vh,86px);height:clamp(65px,21vh,86px)}}
 </style><style>
 #boot-metrics{font:500 12px/1.5 system-ui;color:#d4dce0;font-variant-numeric:tabular-nums;max-width:48ch;margin:.4rem auto}#boot-metrics[hidden],#boot-cancel[hidden]{display:none}#boot-percent{color:var(--gold,#ffd454);font-weight:750;margin-right:.65rem}#boot-cancel{border:1px solid #fff5;border-radius:4px;padding:.4rem .8rem;margin:.5rem auto;background:#111b20;color:#e9edef;cursor:pointer}#boot-cancel:focus-visible{outline:2px solid #ffd454;outline-offset:3px}
 #boot-gpu-note{display:none}#boot[aria-busy="true"] #load[aria-valuenow="99"]~#boot-metrics #boot-gpu-note{display:flex;align-items:center;justify-content:center;gap:.55rem;margin-top:.4rem;color:#f1e2b9}#boot-gpu-activity{flex:0 0 .75rem;width:.75rem;height:.75rem;border:2px solid #d5bd79;border-right-color:transparent;border-radius:50%}@media(prefers-reduced-motion:no-preference){#boot-gpu-activity{animation:rally-gpu-wait 1.1s linear infinite}}@keyframes rally-gpu-wait{to{transform:rotate(360deg)}}
@@ -459,8 +486,7 @@ td:last-child,#pad{color:var(--gold)}
 <button class="icon" id="full" title="Fullscreen (F)" aria-label="Fullscreen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
 <button class="icon" id="pause" title="Pause and controls (Esc)" aria-label="Pause and controls"><svg viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3.5"/></svg></button>
 </div></header>
-<div id="touch" hidden><div class="row"><button data-key="KeyA">◀</button><button data-key="KeyD">▶</button><button class="shift" data-key="KeyQ">−</button></div>
-<div class="row pedals"><div class="stack"><button class="shift" data-key="KeyE">+</button><button class="shift" data-key="Space" aria-label="Hold rear handbrake" title="Hold rear handbrake">HB</button></div><div class="stack"><button class="shift" data-key="KeyZ">REV</button><button class="shift" data-key="KeyS">BRK</button></div><button data-key="KeyW">GAS</button></div></div>
+<div id="touch" hidden><div id="mobile-stick" role="group" aria-label="Analogue joystick: up throttle, down brake or reverse, left and right steer"><span class="stick-gas">GAS</span><span class="stick-brake">BRAKE</span><span class="stick-left">◀</span><span class="stick-right">▶</span><span class="stick-knob" aria-hidden="true"></span></div><button id="mobile-handbrake" type="button" aria-label="Hold rear handbrake" aria-pressed="false"><b>HB</b><span>HANDBRAKE</span></button></div>
 <footer>
 <div id="demo"><label><i class="dot"></i>Choose your mode</label><div class="stage-actions"><button class="primary" id="drive">Open World <svg viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></button><button id="menu-music-enable" hidden>Enter rally</button><button id="stage-open">WRC Stages</button><button class="secondary" id="garage-open">CARS</button><button class="secondary" id="graphics-main" type="button">Graphics: Auto</button><button class="secondary" id="damage-main" type="button">Damage: Surface</button><button id="install-app" type="button" hidden>INSTALL APP</button></div><p id="offline-drive" role="status" hidden></p><div id="menu-music-line"><span>Music: <a href="https://neonhusky.dev/tracks/nightly-build-sprint/" target="_blank" rel="noopener noreferrer">Nightly Build Sprint · Neon Husky</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></span></div></div>
 <div id="instruments" hidden><div id="gear">1</div><div class="readout"><b id="speed">0</b>km/h</div></div>
@@ -505,7 +531,7 @@ td:last-child,#pad{color:var(--gold)}
         <p class="pause-advice"><b>Driver notes</b><span>Auto allows shift overrides. Hold the brake alone at a stop to reverse; after launch revving, reverse waits briefly. In manual, shift down from 1st and use throttle. Recovery keeps your time, but WRC recovered runs have separate records. Brake assist modulates pressure; off gives direct braking and wheel lock.</span></p>
       </section>
       <section class="pause-reference" aria-label="Driving commands">
-        <div class="pause-label">Command reference <span>WHILE DRIVING</span></div>
+        <p class="mobile-control-note">Touch joystick: up = throttle, down = brake / reverse, left / right = steering. Hold HB to lock the rear wheels. Automatic gears.</p><div class="pause-label">Command reference <span>WHILE DRIVING</span></div>
         <table>
           <thead><tr><th>Function</th><th>Keyboard</th><th>Joypad</th></tr></thead>
           <tbody>
@@ -660,5 +686,5 @@ td:last-child,#pad{color:var(--gold)}
  <footer class="atlas-footer"><span class="atlas-input-desktop">Mouse: choose point or race · Wheel: zoom</span><span id="map-pad-help">Y opens gamepad commands.</span><span class="atlas-footer-mark">RALLY WORLD <i></i> EXPLORATION</span></footer>
 </section>
 
-<script src="rally-183dbc94bdb47efe.js"></script>
+<script src="rally-40c2d6e1f2497cba.js"></script>
 </body></html>

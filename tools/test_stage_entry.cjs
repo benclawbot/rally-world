@@ -24,7 +24,7 @@ function context(slug,settings={},direct=false,worldSpawn=null,opts={}){const lo
 
  let created=0;doc.createElement=tag=>tag==='canvas'?({getContext:()=>paint}):node('created:'+tag+':'+(++created));const hs=new Map(),store=new Map(Object.entries(settings)),loc=new URL('http://localhost/?qa=1'+(slug?'&stage='+slug:'')+(direct?'&start=1':'')+(worldSpawn?'&mode=world&x='+worldSpawn.x+'&z='+worldSpawn.z:''));if(opts.search)loc.search=opts.search;loc.assign=loc.replace=u=>nav=u;loc.reload=()=>nav=loc.href;
  const pad={connected:true,index:0,id:'QA Standard Mapping',mapping:'standard',axes:[0,0,0,0],buttons:Array.from({length:17},()=>({value:0,pressed:false}))};let connected=false;
- const session=opts.session||new Map();const c={sessionStorage:{getItem:k=>session.get(k)??null,setItem:(k,v)=>session.set(k,String(v)),removeItem:k=>session.delete(k)},innerWidth:949,innerHeight:423,devicePixelRatio:1,performance,console:{log(){},warn(){},error:e=>log.push('ERROR: '+e?.stack)},document:doc,location:loc,history:{state:null,replaceState(_state,_title,u){loc.href=u}},localStorage:{getItem:k=>store.get(k)||null,setItem:(k,v)=>store.set(k,String(v))},navigator:{getGamepads:()=>connected?[pad]:[],userActivation:{isActive:true}},AudioContext:QAContext,AudioWorkletNode:QANode,matchMedia:()=>({matches:true}),addEventListener(k,fn){hs.set(k,fn)},requestAnimationFrame(fn){/* Startup uses genuine scheduled paint opportunities. Driving stays manually stepped. */if(!c.stageTest&&fn.name!=='Ks')return setTimeout(()=>fn(performance.now()),1);c.nextFrame=fn},cancelAnimationFrame:clearTimeout,setTimeout,clearTimeout,URL,URLSearchParams,TextDecoder,TextEncoder,Blob,Response,DecompressionStream,ArrayBuffer,crypto:crypto.webcrypto,Image:class{naturalWidth=1280;naturalHeight=720;set src(v){queueMicrotask(()=>this.onload?.())}},
+ const session=opts.session||new Map();const c={sessionStorage:{getItem:k=>session.get(k)??null,setItem:(k,v)=>session.set(k,String(v)),removeItem:k=>session.delete(k)},innerWidth:949,innerHeight:423,devicePixelRatio:1,performance,console:{log(){},warn(){},error:e=>log.push('ERROR: '+e?.stack)},document:doc,location:loc,history:{state:null,replaceState(_state,_title,u){loc.href=u}},localStorage:{getItem:k=>store.get(k)||null,setItem:(k,v)=>store.set(k,String(v))},navigator:{getGamepads:()=>connected?[pad]:[],userActivation:{isActive:true}},AudioContext:QAContext,AudioWorkletNode:QANode,matchMedia:q=>({matches:q==="(pointer:coarse)"?opts.mobile!==false:true}),addEventListener(k,fn){hs.set(k,fn)},requestAnimationFrame(fn){/* Startup uses genuine scheduled paint opportunities. Driving stays manually stepped. */if(!c.stageTest&&fn.name!=='Ks')return setTimeout(()=>fn(performance.now()),1);c.nextFrame=fn},cancelAnimationFrame:clearTimeout,setTimeout,clearTimeout,URL,URLSearchParams,TextDecoder,TextEncoder,Blob,Response,DecompressionStream,ArrayBuffer,crypto:crypto.webcrypto,Image:class{naturalWidth=1280;naturalHeight=720;set src(v){queueMicrotask(()=>this.onload?.())}},
  fetch:async url=>{const u=new URL(url,'http://localhost/'),f=u.pathname.slice(1);assert.ok(u.origin==='http://localhost'&&f.startsWith('assets/')&&!f.includes('..'));log.push(f);if(opts.fail?.(f))return new Response('Unavailable',{status:503});return new Response(fs.readFileSync(path.join('dist',f)))},createImageBitmap:async()=>({close(){}})};
  c.window=c;vm.createContext(c);vm.runInContext(src,c);return{c,doc,log,draws,node,full,audio,track,pad,touch:controls,keyEvent(name,code,target={tagName:'BODY'}){hs.get(name)?.({code,target,preventDefault(){}})},gesture(name){for(const fn of docEvents[name]||[])fn({isTrusted:true})},rejectAutoplay(){lateReject?.(Object.assign(Error('Autoplay denied late'),{name:'NotAllowedError'}))},connect(){connected=true},disconnect(){connected=false},get plays(){return plays},get pauses(){return pauses},get nav(){return nav},store,session}
 }
@@ -65,7 +65,7 @@ if(require.main===module)(async()=>{
   }
   return;
  }
- for(const slug of process.argv.includes('--early-music')?['fafe']:process.argv.includes('--gamepad')?['','fafe']:process.argv.includes('--replay-quick')?['','fafe']:['',...catalog.map(x=>x.id)]){const sys=context(slug,slug==="sweet-lamb"?{"firPass.brakeAssist":"off","firPass.feel":"0.5","firPass.handling":JSON.stringify({steeringSensitivity:-1,handlingBalance:2}),"firPass.driverCamera":JSON.stringify({yaw:.12,pitch:.04,distance:1.03,offset:.02}),"firPass.behindCamera":JSON.stringify({yaw:-.11,pitch:-.03,distance:.95,offset:-.01})}:{});
+ for(const slug of process.argv.includes('--early-music')?['fafe']:process.argv.includes('--gamepad')?['','fafe']:process.argv.includes('--replay-quick')?['','fafe']:['',...catalog.map(x=>x.id)]){const sys=context(slug,slug==="sweet-lamb"?{"firPass.brakeAssist":"off","firPass.feel":"0.5","firPass.handling":JSON.stringify({steeringSensitivity:-1,handlingBalance:2}),"firPass.driverCamera":JSON.stringify({yaw:.12,pitch:.04,distance:1.03,offset:.02}),"firPass.behindCamera":JSON.stringify({yaw:-.11,pitch:-.03,distance:.95,offset:-.01})}:{},false,null,{mobile:!process.argv.includes("--gamepad")});
  if(process.argv.includes('--early-music')){
   assert.equal(sys.plays,1,'autoplay must be requested before stage fetch completes');
   assert.equal(sys.c.stageTest,undefined,'stage still loading');
@@ -99,8 +99,8 @@ if(require.main===module)(async()=>{
   press(0);assert.ok(sys.nav.includes('stage='+chosen.dataset.id)&&sys.nav.includes('start=1'),'one A loads and starts selected stage');
   // Stub navigation leaves the old document alive. B closes the route dialog.
   press(1);assert.ok(node('#stage-tour').hidden);expect('drive');
-  press(15);expect('stage-open');press(15);expect('garage-open');press(15);expect('mode');const auto=c.stageTest.data.auto;press(0);assert.notEqual(c.stageTest.data.auto,auto);press(0);assert.equal(c.stageTest.data.auto,auto);
-  press(14);expect('garage-open');press(14);expect('stage-open');press(0);assert.ok(route());press(0);assert.equal(c.stageTest.run.demo,false);assert.ok(track.paused);
+  press(15);expect('stage-open');press(15);expect('garage-open');press(15);expect('graphics-main');press(15);expect('damage-main');press(15);expect('mode');const auto=c.stageTest.data.auto;press(0);assert.notEqual(c.stageTest.data.auto,auto);press(0);assert.equal(c.stageTest.data.auto,auto);
+  press(14);expect('damage-main');press(14);expect('graphics-main');press(14);expect('garage-open');press(14);expect('stage-open');press(0);assert.ok(route());press(0);assert.equal(c.stageTest.run.demo,false);assert.ok(track.paused);
   // Normal driving controls remain analog and triggers are untouched.
   pad.axes[0]=.8;pad.buttons[7].value=.85;pad.buttons[1].value=1;const controls=poll();assert.ok(controls.turn>.6&&controls.gas===.85&&controls.slide===1,'B/Circle is handbrake during live driving');release();
   // B/Circle supports graded pressure when the pad reports it. Right stick
@@ -142,13 +142,13 @@ if(require.main===module)(async()=>{
   pad.buttons[11].value=1;frames(55);pad.buttons[11].value=0;frames(1);assert.deepEqual(cameras().behind,beforeSeats.behind);assert.deepEqual(cameras().driver,driverTuned);
   // A mouse/touch range changes only camera data; its arrow keys do not
   // propagate to driving, nor block actual touch pedal input.
-  press(3);assert.equal(c.stageTest.data.view,'chase');press(3);assert.equal(c.stageTest.data.view,'driver');frames(1);
+  press(3);assert.equal(c.stageTest.data.view,'roof');press(3);assert.equal(c.stageTest.data.view,'chase');press(3);assert.equal(c.stageTest.data.view,'driver');frames(1);
   act('camera-adjust');assert.equal(node('#camera-tune-panel').hidden,false);
   const slider=node('#camera-tune-yaw');slider.oninput({target:{value:'0.18'}});assert.equal(cameras().driver.yaw,.18);
   sys.keyEvent('keydown','ArrowLeft',slider);assert.equal(poll().turn,0);sys.keyEvent('keyup','ArrowLeft',slider);
-  sys.touch.KeyW.onpointerdown({pointerId:27});assert.equal(poll().gas,1);sys.touch.KeyW.onlostpointercapture();
+  sys.keyEvent("keydown","KeyW");assert.equal(poll().gas,1);sys.keyEvent("keyup","KeyW");
   act('camera-tune-reset');assert.deepEqual(cameras().driver,beforeSeats.driver);act('camera-tune-close');assert(node('#camera-tune-panel').hidden);
-  press(3);press(3);assert.equal(c.stageTest.data.view,'chase');frames(1);
+  press(3);press(3);press(3);assert.equal(c.stageTest.data.view,'chase');frames(1);
   // Restore wall-clock rAF time before the following shift/menu regression.
   c.nextFrame(c.performance.now());
   console.log('PASS independent chase/driver/behind R3 angle, position, persistence, hold-reset and touch/keyboard camera sliders');
@@ -160,7 +160,7 @@ if(require.main===module)(async()=>{
   car.shift=0;poll();assert.equal(car.gear,3,'shift button hold does not repeat');pad.buttons[0].value=0;poll();assert.equal(car.gear,3,'alias held does not double shift');release();
   prep();pad.buttons[0].value=1;pad.buttons[2].value=1;poll();assert.equal(car.gear,2,'opposing held shift directions cancel');release();
   prep();sys.keyEvent('keydown','KeyE');sys.keyEvent('keyup','KeyE');assert.equal(car.gear,3,'keyboard upshift preserved');
-  prep(3);const downTouch=sys.touch.KeyQ;downTouch.onpointerdown({pointerId:3});downTouch.onlostpointercapture();assert.equal(car.gear,2,'touch downshift preserved');
+  prep(3);sys.keyEvent('keydown','KeyQ');sys.keyEvent('keyup','KeyQ');assert.equal(car.gear,2,'keyboard downshift preserved');
   prep();pad.buttons[6].value=.64;assert.equal(poll().brake,.64,'LT/L2 stays analog');release();
   pad.buttons[6].value=.54;pad.buttons[7].value=.84;
   {const both=poll();assert.equal(both.gas,.84,'RT/R2 still delivered while braking');assert.equal(both.brake,.54,'LT/L2 still delivered while accelerating');}
@@ -168,9 +168,6 @@ if(require.main===module)(async()=>{
   sys.keyEvent('keydown','KeyW');sys.keyEvent('keydown','KeyS');
   {const both=poll();assert.equal(both.gas,1);assert.equal(both.brake,1);}
   sys.keyEvent('keyup','KeyW');sys.keyEvent('keyup','KeyS');
-  sys.touch.KeyW.onpointerdown({pointerId:4});sys.touch.KeyS.onpointerdown({pointerId:5});
-  {const both=poll();assert.equal(both.gas,1);assert.equal(both.brake,1);}
-  sys.touch.KeyW.onlostpointercapture();assert.equal(poll().brake,1);sys.touch.KeyS.onlostpointercapture();release();
   // Actual routed keyboard, touch and analog trigger input all select
   // reverse while steering at rest, independently of brake assist.
   const park=()=>{prep(1,0);Object.assign(car,{d:90,lat:0,yaw:0,side:0,slip:0,steer:0,airborne:false,
@@ -181,9 +178,6 @@ if(require.main===module)(async()=>{
    park();sys.keyEvent('keydown','KeyS');sys.keyEvent('keydown','KeyD');
    for(let i=0;i<65;i++)car.tick(1/120,poll());assert.equal(car.gear,-1,'keyboard brake+steer selects reverse');assert(car.vel<0);
    sys.keyEvent('keyup','KeyS');sys.keyEvent('keyup','KeyD');release();
-   park();const brk=sys.touch.KeyS,left=sys.touch.KeyA;brk.onpointerdown({pointerId:14});left.onpointerdown({pointerId:15});
-   for(let i=0;i<65;i++)car.tick(1/120,poll());assert.equal(car.gear,-1,'touch brake+steer selects reverse');assert(car.vel<0);
-   brk.onlostpointercapture();left.onlostpointercapture();release();
   }
   checkReverseInputs(true);
   sys.keyEvent('keydown','KeyG');sys.keyEvent('keyup','KeyG');assert.equal(c.stageTest.data.auto,false);
@@ -194,10 +188,6 @@ if(require.main===module)(async()=>{
   const oldView=c.stageTest.data.view;press(3);assert.notEqual(c.stageTest.data.view,oldView,'Y/Triangle camera cycle is independent');
   sys.keyEvent('keydown','Space');sys.keyEvent('keydown','KeyD');assert.ok(poll().slide===1&&poll().turn===1,'Space + steer');
   sys.keyEvent('keyup','Space');sys.keyEvent('keyup','KeyD');assert.equal(poll().slide,0);
-  const hand=sys.touch.Space,steer=sys.touch.KeyA;hand.onpointerdown({pointerId:1});steer.onpointerdown({pointerId:2});
-  assert.ok(poll().slide===1&&poll().turn===-1,'touch can hold handbrake and steer together');
-  hand.onlostpointercapture();assert.ok(poll().slide===0&&poll().turn===-1,'release only handbrake');
-  steer.onlostpointercapture();release();
 
   press(9);assert.ok(c.stageTest.data.paused);expect('resume');stick(1,0);expect('recover');stick(1,0);expect('restart');stick(1,0);expect('watch');stick(1,0);expect('stage-pause');press(0);assert.ok(!node('#stage-tour').hidden);press(1);assert.ok(c.stageTest.data.paused);
   expect('resume');for(const id of ['recover','restart','watch','stage-pause','garage-pause','mode-pause']){stick(1,0);expect(id);}
