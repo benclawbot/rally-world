@@ -1,0 +1,71 @@
+{
+  "checkpointsCompared": 1747,
+  "profiles": [
+    {
+      "scenario": "300 resident frames",
+      "baseline": {
+        "readyHas": 22800,
+        "hypot": 9900,
+        "plans": 0
+      },
+      "candidate": {
+        "readyHas": 0,
+        "hypot": 300,
+        "plans": 0
+      }
+    },
+    {
+      "scenario": "worker results out of order / rejection / stale callbacks",
+      "baseline": {
+        "readyHas": 14125,
+        "hypot": 9438,
+        "plans": 3
+      },
+      "candidate": {
+        "readyHas": 5589,
+        "hypot": 5822,
+        "plans": 3
+      }
+    },
+    {
+      "scenario": "no worker, cancellation and large reversal",
+      "baseline": {
+        "readyHas": 57634,
+        "hypot": 27717,
+        "plans": 5
+      },
+      "candidate": {
+        "readyHas": 10076,
+        "hypot": 9797,
+        "plans": 5
+      }
+    },
+    {
+      "scenario": "teleport, full-ring replan, near crossing and renderer inactive",
+      "baseline": {
+        "readyHas": 19704,
+        "hypot": 12278,
+        "plans": 7
+      },
+      "candidate": {
+        "readyHas": 5868,
+        "hypot": 6638,
+        "plans": 7
+      }
+    },
+    {
+      "scenario": "no startup changes (cold no-worker)",
+      "baseline": {
+        "readyHas": 1430,
+        "hypot": 412,
+        "plans": 1
+      },
+      "candidate": {
+        "readyHas": 1430,
+        "hypot": 412,
+        "plans": 1
+      }
+    }
+  ],
+  "verified": "Identical queue, priority, installs, pending jobs and missing-detail counters at every checked tick; no new startup, program compile or GPU work specified."
+}

@@ -1,0 +1,50 @@
+{
+  "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "scene": "material fixture; current production asphalt/grit, synthetic test sky; no driving or FPS claim",
+  "dimensions": [
+    460,
+    330
+  ],
+  "dryRegression": {
+    "pixels": 0,
+    "pixelsAtLeast4": 0,
+    "maxChannelDelta": 0,
+    "percent": 0.0
+  },
+  "noPuddleNoWake": {
+    "pixels": 0,
+    "pixelsAtLeast4": 0,
+    "maxChannelDelta": 0,
+    "percent": 0.0
+  },
+  "wetNoStoreStationary": {
+    "pixels": 0,
+    "pixelsAtLeast4": 0,
+    "maxChannelDelta": 0,
+    "percent": 0.0
+  },
+  "waterAfterRain": {
+    "pixels": 96786,
+    "pixelsAtLeast4": 72913,
+    "maxChannelDelta": 106,
+    "percent": 63.76
+  },
+  "wheelOnly": {
+    "pixels": 2833,
+    "pixelsAtLeast4": 617,
+    "maxChannelDelta": 36,
+    "percent": 1.87
+  },
+  "bridgeOtherLevel": {
+    "pixels": 0,
+    "pixelsAtLeast4": 0,
+    "maxChannelDelta": 0,
+    "percent": 0.0
+  },
+  "subpixelDistance": {
+    "pixels": 0,
+    "pixelsAtLeast4": 0,
+    "maxChannelDelta": 0,
+    "percent": 0.0
+  }
+}

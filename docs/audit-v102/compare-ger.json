@@ -1,0 +1,50 @@
+[
+  {
+    "metres": "105",
+    "anyRGBChanged": 4603,
+    "totalPixels": 531000,
+    "roadRoiPixels": 25252,
+    "roadMeanAbsoluteRGBDelta": 0.03602354973554611,
+    "roadMeanRGBShift": [
+      -0.02720576524734497,
+      -0.029185807332396507,
+      -0.02871059626340866
+    ],
+    "roadMaxChannel99thDelta": 1.0,
+    "roadChanged1OrMorePercent": 1.639474101061302,
+    "startSHA": "before-panzerplatte-high-105.png",
+    "after": "after-panzerplatte-high-105.png"
+  },
+  {
+    "metres": "333",
+    "anyRGBChanged": 4785,
+    "totalPixels": 531000,
+    "roadRoiPixels": 25252,
+    "roadMeanAbsoluteRGBDelta": 0.05614076927304268,
+    "roadMeanRGBShift": [
+      -0.04288769140839577,
+      -0.04573895037174225,
+      -0.04518454149365425
+    ],
+    "roadMaxChannel99thDelta": 1.0,
+    "roadChanged1OrMorePercent": 2.075083161729764,
+    "startSHA": "before-panzerplatte-high-333.png",
+    "after": "after-panzerplatte-high-333.png"
+  },
+  {
+    "metres": "707",
+    "anyRGBChanged": 3391,
+    "totalPixels": 531000,
+    "roadRoiPixels": 25252,
+    "roadMeanAbsoluteRGBDelta": 0.005240508820861578,
+    "roadMeanRGBShift": [
+      -0.004158086609095335,
+      -0.004395691212266684,
+      -0.004158086609095335
+    ],
+    "roadMaxChannel99thDelta": 0.0,
+    "roadChanged1OrMorePercent": 0.7326152383969586,
+    "startSHA": "before-panzerplatte-high-707.png",
+    "after": "after-panzerplatte-high-707.png"
+  }
+]

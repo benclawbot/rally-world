@@ -1,0 +1,144 @@
+{
+  "entry": "rally-183dbc94bdb47efe.js",
+  "sha": "183dbc94bdb47efe7a75dc24e4058cd61b34179dfa8cc55bf4282bfb4b459475",
+  "browser": "158.0.8127.0",
+  "mode": "wrc",
+  "bootMs": 51027,
+  "initial": {
+    "data": {
+      "fp": false,
+      "view": "chase",
+      "auto": true,
+      "brakeAssist": true,
+      "feel": 1,
+      "handling": {
+        "steeringSensitivity": 0,
+        "handlingBalance": 0
+      },
+      "paused": false,
+      "hits": 0,
+      "damageDNF": false,
+      "damageMode": "surface",
+      "yaw": 0,
+      "off": 0,
+      "lat": 0,
+      "recoveries": 0,
+      "gear": 1,
+      "speed": 0,
+      "rpm": 1150,
+      "d": 0,
+      "demo": false,
+      "live": false,
+      "hud": true,
+      "joy": false,
+      "error": 0,
+      "audio": "running"
+    },
+    "stats": {
+      "width": 762,
+      "height": 540,
+      "renderWidth": 610,
+      "renderHeight": 432,
+      "renderScale": 0.8,
+      "graphics": "low",
+      "graphicsLevel": "Low",
+      "msaa": 0,
+      "cpu": true,
+      "hdr": true,
+      "probes": 4,
+      "drops": 3767,
+      "damageFX": {
+        "draws": 0,
+        "smoke": 0,
+        "debris": 0,
+        "peak": 0,
+        "uploadBytes": 0
+      },
+      "airWeather": {
+        "draws": 4,
+        "rain": 0.68,
+        "snow": 0,
+        "dust": 0,
+        "instances": 348,
+        "peak": 348,
+        "uploadedBytes": 0
+      }
+    },
+    "heading": "Rally World\nSS 08 / SWEET LAMB / 1.80 KM",
+    "clock": "00:00.00"
+  },
+  "drive": {
+    "data": {
+      "fp": false,
+      "view": "chase",
+      "auto": true,
+      "brakeAssist": true,
+      "feel": 1,
+      "handling": {
+        "steeringSensitivity": 0,
+        "handlingBalance": 0
+      },
+      "paused": false,
+      "hits": 0,
+      "damageDNF": false,
+      "damageMode": "surface",
+      "yaw": 0.007740257934247777,
+      "off": 0,
+      "lat": 0.04660575379079258,
+      "recoveries": 0,
+      "gear": 3,
+      "speed": 15.539987060363421,
+      "rpm": 7219.323027578873,
+      "d": 21.050322417809724,
+      "demo": false,
+      "live": true,
+      "hud": true,
+      "joy": false,
+      "error": 0,
+      "audio": "running",
+      "node": "RallyNativeAudio"
+    },
+    "stats": {
+      "width": 762,
+      "height": 540,
+      "renderWidth": 396,
+      "renderHeight": 281,
+      "renderScale": 0.52,
+      "graphics": "low",
+      "graphicsLevel": "Low",
+      "msaa": 0,
+      "cpu": true,
+      "hdr": true,
+      "probes": 35,
+      "drops": 3767,
+      "damageFX": {
+        "draws": 0,
+        "smoke": 0,
+        "debris": 0,
+        "peak": 0,
+        "uploadBytes": 0
+      },
+      "airWeather": {
+        "draws": 35,
+        "rain": 0.68,
+        "snow": 0,
+        "dust": 0,
+        "instances": 348,
+        "peak": 348,
+        "uploadedBytes": 0
+      }
+    },
+    "heading": "Rally World\nSS 08 / SWEET LAMB / 1.80 KM",
+    "clock": "00:05.88"
+  },
+  "errors": [],
+  "bad": [],
+  "consoleErrors": [],
+  "frameSample": {
+    "n": 34,
+    "median": 766.6999999999971,
+    "p95": 1933.2000000000044,
+    "p99": 2033.2999999999956
+  },
+  "software": true
+}

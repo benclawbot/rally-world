@@ -1,0 +1,328 @@
+{
+  "type": "Synthetic presented-frame cadence, not hardware FPS or CPU/GPU attribution",
+  "rows": [
+    {
+      "name": "World / unchanged 23 ms",
+      "input": "cadence identical at every scale",
+      "v101": 0.65,
+      "candidate": 0.88,
+      "v101Changes": 3,
+      "candidateChanges": 2,
+      "candidateEvents": [
+        {
+          "frame": 16,
+          "atMs": 368,
+          "from": 0.88,
+          "to": 0.8
+        },
+        {
+          "frame": 94,
+          "atMs": 2162,
+          "from": 0.8,
+          "to": 0.88
+        }
+      ]
+    },
+    {
+      "name": "World / unchanged 29 ms",
+      "input": "cadence identical at every scale",
+      "v101": 0.65,
+      "candidate": 0.88,
+      "v101Changes": 3,
+      "candidateChanges": 2,
+      "candidateEvents": [
+        {
+          "frame": 15,
+          "atMs": 435,
+          "from": 0.88,
+          "to": 0.8
+        },
+        {
+          "frame": 79,
+          "atMs": 2291,
+          "from": 0.8,
+          "to": 0.88
+        }
+      ]
+    },
+    {
+      "name": "World / unchanged 39 ms",
+      "input": "cadence identical at every scale",
+      "v101": 0.65,
+      "candidate": 0.88,
+      "v101Changes": 3,
+      "candidateChanges": 2,
+      "candidateEvents": [
+        {
+          "frame": 15,
+          "atMs": 585,
+          "from": 0.88,
+          "to": 0.8
+        },
+        {
+          "frame": 65,
+          "atMs": 2535,
+          "from": 0.8,
+          "to": 0.88
+        }
+      ]
+    },
+    {
+      "name": "World / unchanged 42 ms",
+      "input": "cadence identical at every scale",
+      "v101": 0.65,
+      "candidate": 0.88,
+      "v101Changes": 3,
+      "candidateChanges": 2,
+      "candidateEvents": [
+        {
+          "frame": 15,
+          "atMs": 630,
+          "from": 0.88,
+          "to": 0.8
+        },
+        {
+          "frame": 63,
+          "atMs": 2646,
+          "from": 0.8,
+          "to": 0.88
+        }
+      ]
+    },
+    {
+      "name": "WRC / unchanged 23 ms",
+      "input": "cadence identical at every scale",
+      "v101": 0.6,
+      "candidate": 0.88,
+      "v101Changes": 4,
+      "candidateChanges": 2,
+      "candidateEvents": [
+        {
+          "frame": 16,
+          "atMs": 368,
+          "from": 0.88,
+          "to": 0.8
+        },
+        {
+          "frame": 94,
+          "atMs": 2162,
+          "from": 0.8,
+          "to": 0.88
+        }
+      ]
+    },
+    {
+      "name": "WRC / unchanged 29 ms",
+      "input": "cadence identical at every scale",
+      "v101": 0.6,
+      "candidate": 0.88,
+      "v101Changes": 4,
+      "candidateChanges": 2,
+      "candidateEvents": [
+        {
+          "frame": 15,
+          "atMs": 435,
+          "from": 0.88,
+          "to": 0.8
+        },
+        {
+          "frame": 79,
+          "atMs": 2291,
+          "from": 0.8,
+          "to": 0.88
+        }
+      ]
+    },
+    {
+      "name": "WRC / unchanged 39 ms",
+      "input": "cadence identical at every scale",
+      "v101": 0.6,
+      "candidate": 0.88,
+      "v101Changes": 4,
+      "candidateChanges": 2,
+      "candidateEvents": [
+        {
+          "frame": 15,
+          "atMs": 585,
+          "from": 0.88,
+          "to": 0.8
+        },
+        {
+          "frame": 65,
+          "atMs": 2535,
+          "from": 0.8,
+          "to": 0.88
+        }
+      ]
+    },
+    {
+      "name": "WRC / unchanged 42 ms",
+      "input": "cadence identical at every scale",
+      "v101": 0.6,
+      "candidate": 0.88,
+      "v101Changes": 4,
+      "candidateChanges": 2,
+      "candidateEvents": [
+        {
+          "frame": 15,
+          "atMs": 630,
+          "from": 0.88,
+          "to": 0.8
+        },
+        {
+          "frame": 63,
+          "atMs": 2646,
+          "from": 0.8,
+          "to": 0.88
+        }
+      ]
+    },
+    {
+      "name": "Every third refresh missed (same after cut)",
+      "input": "cadence identical at every scale",
+      "v101": 0.65,
+      "candidate": 0.88,
+      "v101Changes": 3,
+      "candidateChanges": 2,
+      "candidateEvents": [
+        {
+          "frame": 23,
+          "atMs": 500.1,
+          "from": 0.88,
+          "to": 0.8
+        },
+        {
+          "frame": 103,
+          "atMs": 2283.8,
+          "from": 0.8,
+          "to": 0.88
+        }
+      ]
+    },
+    {
+      "name": "Every third refresh missed only at upper scale",
+      "input": "cadence identical at every scale",
+      "v101": 0.8,
+      "candidate": 0.8,
+      "v101Changes": 1,
+      "candidateChanges": 1,
+      "candidateEvents": [
+        {
+          "frame": 23,
+          "atMs": 500.1,
+          "from": 0.88,
+          "to": 0.8
+        }
+      ]
+    },
+    {
+      "name": "Pixel-bound modeled workload",
+      "input": "illustrative model 7 + 18 * (scale / 0.88)^2 ms",
+      "v101": 0.65,
+      "candidate": 0.65,
+      "v101Changes": 3,
+      "candidateChanges": 3,
+      "candidateEvents": [
+        {
+          "frame": 16,
+          "atMs": 400,
+          "from": 0.88,
+          "to": 0.8
+        },
+        {
+          "frame": 106,
+          "atMs": 2368.8,
+          "from": 0.8,
+          "to": 0.72
+        },
+        {
+          "frame": 211,
+          "atMs": 4369,
+          "from": 0.72,
+          "to": 0.65
+        }
+      ]
+    },
+    {
+      "name": "Vsync threshold takes two cuts",
+      "input": "33.34 ms above 0.75 scale, otherwise 16.67 ms",
+      "v101": 0.72,
+      "candidate": 0.72,
+      "v101Changes": 2,
+      "candidateChanges": 2,
+      "candidateEvents": [
+        {
+          "frame": 15,
+          "atMs": 500.1,
+          "from": 0.88,
+          "to": 0.8
+        },
+        {
+          "frame": 71,
+          "atMs": 2367.1,
+          "from": 0.8,
+          "to": 0.72
+        }
+      ]
+    },
+    {
+      "name": "Hard 30 Hz cap, no gain",
+      "input": "cadence identical at every scale",
+      "v101": 0.65,
+      "candidate": 0.88,
+      "v101Changes": 3,
+      "candidateChanges": 3,
+      "candidateEvents": [
+        {
+          "frame": 15,
+          "atMs": 500.1,
+          "from": 0.88,
+          "to": 0.8
+        },
+        {
+          "frame": 71,
+          "atMs": 2367.1,
+          "from": 0.8,
+          "to": 0.72
+        },
+        {
+          "frame": 127,
+          "atMs": 4234.2,
+          "from": 0.72,
+          "to": 0.88
+        }
+      ]
+    },
+    {
+      "name": "Material change during 60s no-gain lock",
+      "firstReprobeMs": 595,
+      "endingScale": 0.65
+    },
+    {
+      "name": "No-gain retry intervals on unchanged 24ms",
+      "holdsMs": [
+        60120,
+        120240,
+        240120,
+        480240
+      ]
+    },
+    {
+      "name": "Manual, mobile, software and fixed profiles unchanged",
+      "profiles": 24,
+      "comparisons": 23040
+    },
+    {
+      "name": "Real outer renderer observer, synthetic rejected framebuffer allocation",
+      "attemptScales": [
+        0.8,
+        0.88,
+        0.8
+      ],
+      "finalScale": 0.8,
+      "upscaleDisabled": true
+    }
+  ],
+  "cases": 60,
+  "result": "PASS"
+}

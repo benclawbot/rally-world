@@ -1,0 +1,382 @@
+{
+  "entry": "rally-183dbc94bdb47efe.js",
+  "sha": "183dbc94bdb47efe7a75dc24e4058cd61b34179dfa8cc55bf4282bfb4b459475",
+  "browser": "158.0.8127.0",
+  "mode": "world",
+  "bootMs": 62467,
+  "initial": {
+    "data": {
+      "fp": false,
+      "view": "chase",
+      "auto": true,
+      "brakeAssist": true,
+      "feel": 1,
+      "handling": {
+        "steeringSensitivity": 0,
+        "handlingBalance": 0
+      },
+      "paused": false,
+      "hits": 0,
+      "damageDNF": false,
+      "damageMode": "surface",
+      "yaw": 0,
+      "off": 0,
+      "lat": 0,
+      "recoveries": 0,
+      "gear": 1,
+      "speed": 0,
+      "rpm": 1150,
+      "d": 0,
+      "demo": false,
+      "live": false,
+      "hud": true,
+      "joy": false,
+      "error": 0,
+      "audio": "running"
+    },
+    "stats": {
+      "width": 762,
+      "height": 540,
+      "renderWidth": 610,
+      "renderHeight": 432,
+      "renderScale": 0.8,
+      "graphics": "low",
+      "graphicsLevel": "Low",
+      "msaa": 0,
+      "cpu": true,
+      "hdr": true,
+      "probes": 4,
+      "drops": 0,
+      "damageFX": {
+        "draws": 0,
+        "smoke": 0,
+        "debris": 0,
+        "peak": 0,
+        "uploadBytes": 0
+      },
+      "airWeather": {
+        "draws": 0,
+        "rain": 0,
+        "snow": 0,
+        "dust": 0,
+        "instances": 0,
+        "peak": 0,
+        "uploadedBytes": 0
+      },
+      "world": {
+        "tiles": 292,
+        "quads": 126101,
+        "bytes": 27429468,
+        "draws": 45,
+        "drawRange": 2100,
+        "residentRange": 2470,
+        "pcDecor": {
+          "requested": 0,
+          "ready": 0,
+          "decoded": 0,
+          "fallback": 0,
+          "drawHolds": 0,
+          "residentFallbackFrames": 0,
+          "lateTiles": 0,
+          "peakTiles": 0,
+          "retainedBytes": 0
+        },
+        "streamPerf": {
+          "slices": 0,
+          "commits": 0,
+          "steps": 0,
+          "maxSliceMs": 0,
+          "maxStepMs": 0,
+          "stage": "idle",
+          "deferredEvictions": 0
+        },
+        "streamChanged": false,
+        "streamWork": false,
+        "uploadedThisFrame": false,
+        "pending": 0,
+        "bootScheduleV97": {
+          "policy": "ready-first",
+          "requested": 292,
+          "resident": 292,
+          "fromWorkers": 292,
+          "sync": 0,
+          "reordered": 0,
+          "workers": 1,
+          "workerWaitMs": 10914.999999999767,
+          "mainTileMs": 151.20000000088476,
+          "tileWallMs": 11132.699999999953,
+          "radialMain": 266,
+          "initialFrustum": 60,
+          "drawRadius": 2100,
+          "residentRadius": 2470,
+          "guardBeyondBucket": 105
+        },
+        "lowPages": {
+          "allocated": 3015168,
+          "used": 1884480,
+          "count": 26,
+          "mainPageDraws": 15
+        },
+        "floraWarm": {
+          "completed": 0,
+          "required": 5,
+          "requiredMs": 38.5,
+          "sliceMs": 15.100000000093132
+        },
+        "vegetation": {
+          "0": {
+            "draws": 20,
+            "crownInstances": 729,
+            "brushInstances": 35,
+            "bladeInstances": 505,
+            "meshInstances": 75,
+            "streamBytes": 84816,
+            "horizonHidden": 11,
+            "horizonRadius": 700
+          },
+          "1": {
+            "draws": 2,
+            "crownInstances": 3,
+            "brushInstances": 0,
+            "bladeInstances": 98,
+            "meshInstances": 0,
+            "streamBytes": 6464,
+            "horizonHidden": 0,
+            "horizonRadius": 0
+          },
+          "3": {
+            "draws": 13,
+            "crownInstances": 0,
+            "brushInstances": 0,
+            "bladeInstances": 0,
+            "meshInstances": 272,
+            "streamBytes": 13056,
+            "horizonHidden": 0,
+            "horizonRadius": 0
+          }
+        },
+        "horizonBuilds": 1,
+        "horizonTerrainHidden": 20,
+        "lowShoulders": {
+          "tiles": 7,
+          "trianglesSaved": 3316,
+          "conservativeHeightErrorMetres": 0.15866531643564485
+        },
+        "roadDepth": "measuring",
+        "horizonReuses": 3
+      },
+      "lakes": {
+        "passes": 0,
+        "triangles": 0,
+        "bytes": 0,
+        "active": null
+      },
+      "optical": {
+        "faces": 18,
+        "full": 3,
+        "phase": 0
+      },
+      "glCache": {
+        "uniformCalls": 1323,
+        "uniformSkipped": 788,
+        "programCalls": 316,
+        "programSkipped": 57
+      }
+    },
+    "heading": "Rally World\nOPEN WORLD / PINEHAVEN",
+    "clock": "00:00.00"
+  },
+  "drive": {
+    "data": {
+      "fp": false,
+      "view": "chase",
+      "auto": true,
+      "brakeAssist": true,
+      "feel": 1,
+      "handling": {
+        "steeringSensitivity": 0,
+        "handlingBalance": 0
+      },
+      "paused": false,
+      "hits": 0,
+      "damageDNF": false,
+      "damageMode": "surface",
+      "yaw": 0,
+      "off": 0,
+      "lat": 0,
+      "recoveries": 0,
+      "gear": 2,
+      "speed": 12.00858853166765,
+      "rpm": 6500.227136315749,
+      "d": 0,
+      "demo": false,
+      "live": true,
+      "hud": true,
+      "joy": false,
+      "error": 0,
+      "audio": "running",
+      "node": "RallyNativeAudio"
+    },
+    "stats": {
+      "width": 762,
+      "height": 540,
+      "renderWidth": 396,
+      "renderHeight": 281,
+      "renderScale": 0.52,
+      "graphics": "low",
+      "graphicsLevel": "Low",
+      "msaa": 0,
+      "cpu": true,
+      "hdr": true,
+      "probes": 28,
+      "drops": 0,
+      "damageFX": {
+        "draws": 0,
+        "smoke": 0,
+        "debris": 0,
+        "peak": 0,
+        "uploadBytes": 0
+      },
+      "airWeather": {
+        "draws": 0,
+        "rain": 0,
+        "snow": 0,
+        "dust": 0,
+        "instances": 0,
+        "peak": 0,
+        "uploadedBytes": 0
+      },
+      "world": {
+        "tiles": 292,
+        "quads": 126101,
+        "bytes": 27429468,
+        "draws": 45,
+        "drawRange": 2100,
+        "residentRange": 2470,
+        "pcDecor": {
+          "requested": 0,
+          "ready": 0,
+          "decoded": 0,
+          "fallback": 0,
+          "drawHolds": 0,
+          "residentFallbackFrames": 0,
+          "lateTiles": 0,
+          "peakTiles": 0,
+          "retainedBytes": 0
+        },
+        "streamPerf": {
+          "slices": 0,
+          "commits": 0,
+          "steps": 0,
+          "maxSliceMs": 0,
+          "maxStepMs": 0,
+          "stage": "idle",
+          "deferredEvictions": 0
+        },
+        "streamChanged": false,
+        "streamWork": false,
+        "uploadedThisFrame": false,
+        "pending": 0,
+        "bootScheduleV97": {
+          "policy": "ready-first",
+          "requested": 292,
+          "resident": 292,
+          "fromWorkers": 292,
+          "sync": 0,
+          "reordered": 0,
+          "workers": 1,
+          "workerWaitMs": 10914.999999999767,
+          "mainTileMs": 151.20000000088476,
+          "tileWallMs": 11132.699999999953,
+          "radialMain": 266,
+          "initialFrustum": 60,
+          "drawRadius": 2100,
+          "residentRadius": 2470,
+          "guardBeyondBucket": 105
+        },
+        "lowPages": {
+          "allocated": 3015168,
+          "used": 1884480,
+          "count": 26,
+          "mainPageDraws": 16
+        },
+        "floraWarm": {
+          "completed": 0,
+          "required": 6,
+          "requiredMs": 69.5999999998603,
+          "sliceMs": 0.8999999999068677
+        },
+        "vegetation": {
+          "0": {
+            "draws": 20,
+            "crownInstances": 733,
+            "brushInstances": 33,
+            "bladeInstances": 523,
+            "meshInstances": 87,
+            "streamBytes": 86672,
+            "horizonHidden": 13,
+            "horizonRadius": 700
+          },
+          "1": {
+            "draws": 3,
+            "crownInstances": 99,
+            "brushInstances": 36,
+            "bladeInstances": 290,
+            "meshInstances": 0,
+            "streamBytes": 27200,
+            "horizonHidden": 0,
+            "horizonRadius": 0
+          },
+          "3": {
+            "draws": 13,
+            "crownInstances": 0,
+            "brushInstances": 0,
+            "bladeInstances": 0,
+            "meshInstances": 272,
+            "streamBytes": 13056,
+            "horizonHidden": 0,
+            "horizonRadius": 0
+          }
+        },
+        "horizonBuilds": 7,
+        "horizonTerrainHidden": 22,
+        "lowShoulders": {
+          "tiles": 7,
+          "trianglesSaved": 3316,
+          "conservativeHeightErrorMetres": 0.15866531643564485
+        },
+        "roadDepth": "measuring",
+        "horizonReuses": 21
+      },
+      "lakes": {
+        "passes": 0,
+        "triangles": 0,
+        "bytes": 0,
+        "active": null
+      },
+      "optical": {
+        "faces": 21,
+        "full": 3,
+        "phase": 3
+      },
+      "glCache": {
+        "uniformCalls": 5008,
+        "uniformSkipped": 2734,
+        "programCalls": 904,
+        "programSkipped": 166
+      }
+    },
+    "heading": "Rally World\nOPEN WORLD / PINEHAVEN",
+    "clock": "00:05.86"
+  },
+  "errors": [],
+  "bad": [],
+  "consoleErrors": [],
+  "frameSample": {
+    "n": 27,
+    "median": 666.5999999999985,
+    "p95": 1933.300000000003,
+    "p99": 2016.5
+  },
+  "software": true
+}

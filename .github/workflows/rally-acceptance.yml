@@ -18,8 +18,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Restore and hash-check source assets
-        run: node tools/release-v85/assemble-assets.cjs
       - name: Verify actual index, entry digest, worker identity and controls
         run: node tools/release-v85/release.cjs
       - name: Drive every current stage entry, including garage restart and controller navigation
@@ -114,8 +112,16 @@ jobs:
           node tools/audit-v101/test-garage.cjs dist
           node tools/audit-v101/test-ui.cjs
           node tools/test_garage_entry.cjs
-      - name: Verify V101 release headroom, exact archive and preserved V100 source history
+      - name: Verify V102 asphalt filtering, puddle persistence, wake and performance policies
         run: |
-          python3 tools/audit-v101/test-pack.py
-          python3 tools/audit-v101/pack.py "$RUNNER_TEMP/rally-v101-static"
-          node tools/audit-v101/test-garage.cjs "$RUNNER_TEMP/rally-v101-static"
+          python3 tools/audit-v102/tarmac/test-asphalt.py dist/rally-e8f096ff53d45195.js
+          node tools/audit-v102/water/test-water.cjs dist/rally.js
+          node tools/audit-v102/governor/test_governor.cjs dist/rally-e8f096ff53d45195.js dist/rally.js
+          node tools/audit-v102/warmup/test.cjs dist/rally-e8f096ff53d45195.js dist/rally.js
+      - name: Verify V102 immutable assets, headroom and both previous runtimes
+        run: |
+          python3 tools/audit-v102/build.py
+          node tools/release-v85/release.cjs
+          python3 tools/audit-v102/pack.py "$RUNNER_TEMP/rally-v102-static"
+          python3 tools/audit-v102/pack.py "$RUNNER_TEMP/rally-v102-static" --verify
+          node tools/audit-v101/test-garage.cjs "$RUNNER_TEMP/rally-v102-static"
