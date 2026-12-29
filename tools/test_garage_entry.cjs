@@ -1,17 +1,19 @@
 /* Exercise the released HTML entry's garage UI using the same instrumented
  * DOM/Gamepad loader as test_stage_entry. Native visual proof is separate. */
 'use strict';
-const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),crypto=require('node:crypto');
-const harness=fs.readFileSync('tools/test_stage_entry.cjs','utf8');
-const boundary=harness.indexOf('(async()=>');
-assert(boundary>0,'Stage harness boundary missing');
-const context=new Function('require',harness.slice(0,boundary)+';return context;')(require);
+const fs=require('node:fs'),assert=require('node:assert/strict'),crypto=require('node:crypto');
+const {context}=require('./test_stage_entry.cjs'),header=require('./audit-v101/image-header.cjs');
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 async function settle(fn){for(let i=0;i<160;i++){if(fn())return;await wait(20);}throw Error('Timed out waiting for real garage UI');}
 (async()=>{
  const sys=context('fafe'),{c,node,log,draws,doc}=sys;
  c.cancelAnimationFrame=()=>{};
  await settle(()=>c.stageTest);assert(c.stageTest);
+ // This harness has no browser decoder. Report dimensions from the actual PNG/WebP bytes, not the expected manifest.
+ const fallback=c.createImageBitmap;c.createImageBitmap=async(blob,opts)=>{
+  if(blob.type!=='image/webp'&&blob.type!=='image/png')return fallback(blob,opts);
+  const [width,height]=header(Buffer.from(await blob.arrayBuffer()));return {width,height,close(){}};
+ };
  const canvas=node('#showroom'),hint=node('#car-status'),menu=node('#garage');canvas.clientWidth=900;canvas.clientHeight=380;canvas.setPointerCapture=()=>{};
  const cards=node('#cars').children;assert.equal(cards.length,4);
  node('#garage-open').click();assert(menu.open);await settle(()=>hint.textContent===''&&canvas.style.opacity===1);

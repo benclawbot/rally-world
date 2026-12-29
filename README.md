@@ -4,9 +4,13 @@
 
 *Hero illustration is photorealistic concept art; the gameplay and garage images below are actual engine renders.*
 
-**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=100)** · Desktop and mobile
+**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=101)** · Desktop and mobile
 
 Explore a 576 km² open world based on the supplied map's traced road network, or race eight timed WRC-inspired stages from Welsh mud to Swedish snow. Formerly Fir Pass Rally; the original public URL remains valid.
+
+## V101 · Working garage previews on Low
+
+The Subaru, Audi and Toyota now appear on the showroom turntable when Graphics is set to Low. The showroom verifies the exact livery it loads instead of comparing the smaller texture to the full-resolution one. Fitting a car, driving, and the cars’ original artwork are unchanged. [Reproduction and verification](docs/audit-v101/README.md).
 
 ## V100 · Room for future content, same game
 

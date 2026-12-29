@@ -109,5 +109,13 @@ jobs:
           node tools/audit-v98/verify-geometry.cjs
       - name: Verify V99 audio discontinuities and real 6↔7 shifts at 44.1/48 kHz
         run: node tools/audit-v99/worklet-regression.cjs dist
-      - name: Verify V100 exact hosted projection and portable source-history gates
-        run: python3 tools/audit-v100/github-build.py "$RUNNER_TEMP/rally-v100-static" --self-test
+      - name: Verify V101 garage identity, tier changes, races and retry
+        run: |
+          node tools/audit-v101/test-garage.cjs dist
+          node tools/audit-v101/test-ui.cjs
+          node tools/test_garage_entry.cjs
+      - name: Verify V101 release headroom, exact archive and preserved V100 source history
+        run: |
+          python3 tools/audit-v101/test-pack.py
+          python3 tools/audit-v101/pack.py "$RUNNER_TEMP/rally-v101-static"
+          node tools/audit-v101/test-garage.cjs "$RUNNER_TEMP/rally-v101-static"
