@@ -1,0 +1,6 @@
+# V105 photographic optics/contact experiment
+Proposed minimal rendering pass; no release until matched native QA. Based on live V104 hash 9a6a9a5baa7b529e31f4e06c7e9a50b593f55370e45c1e27f4bb2d42f730d270.
+
+Changes: luma-preserving, gamut-bounded, neutral creative grade in the existing 16³ film LUT after calibrated HDR/SDR exposure; static tiny dither instead of animated grain; actual rounded body-contact volume and narrow wheel patches; cheap lean shadow penumbra based on car envelope and weather, same comparison tap count. Full quality real PCSS untouched. WRC fixed tap PCF uses receiver footprint. No modifications to baked terrain, worker, physical contact, roads, world, car meshes, assets, weather, loading, sounds, controls or DOM HUD.
+
+Reproduce `python tools/audit-v105/build.py dist/rally-9a6a9a5baa7b529e.js /tmp/candidate.js`, then `node --check /tmp/candidate.js`. Match current Auto and Ultra world camera pose and WRC daytime/night. Use production trace harness and native GLES replay; inspect identical draw/state streams apart from shaders and grade upload, compare imagery and shadow/white/black legibility. Validate physical PC FPS separately. Preserve V104 runtime/worker and all published paths. 
