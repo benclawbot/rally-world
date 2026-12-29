@@ -26,8 +26,11 @@ swap(''' const y=.2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2];
  const y=.2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2];
  const t=Math.max(0,Math.min(1,y/.12)),toe=t*t*(3-2*t);
  const q=Math.max(0,Math.min(1,(y-.68)/.32)),roll=q*q*(3-2*q);
- const l=Math.max(0,Math.min(1,y+1.06*y*(1-y)*(y-.51)*toe-.032*roll));
  const upper=Math.max(...rgb)-y,lower=y-Math.min(...rgb);
+ const band=Math.max(0,Math.min(1,((upper+lower)-.32)/.58));
+ // Protect strongly saturated livery and signal colours from gamut compression.
+ const protect=1-.94*band*band*(3-2*band);
+ const l=Math.max(0,Math.min(1,y+protect*(1.06*y*(1-y)*(y-.51)*toe-.032*roll)));
  // Organic colour, restrained at the toe and near the highlight ceiling.
  const vivid=1.045+.04*toe*(1-roll);
  const sat=Math.min(vivid,upper>1e-7?(1-l)/upper:Infinity,lower>1e-7?l/lower:Infinity);
