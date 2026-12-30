@@ -18897,7 +18897,8 @@ const RallyPCBenchmarkV89=(()=>{
 
 const RallyFPSIndicator=(()=>{
  const query=typeof location!=='undefined'?new URLSearchParams(location.search):null;
- const enabled=query?.get('perf')!=='0'&&query?.get('perf')!=='1';
+ // The small HUD was a temporary testing overlay. Explicit diagnostic URLs may still opt in.
+ const enabled=query?.get('fps')==='1'&&query?.get('perf')!=='0'&&query?.get('perf')!=='1';
  let box=null,start=NaN,count=0,last=NaN,wasActive=false,ring=new Float32Array(300),head=0,size=0;
  function hide(){if(typeof RallyPCBenchmarkV89!=="undefined"&&RallyPCBenchmarkV89.active)RallyPCBenchmarkV89.pause();if(typeof RallyPerfV64!=='undefined'&&RallyPerfV64.enabled)RallyPerfV64.resetPresented();if(wasActive){wasActive=false;start=NaN;count=0;last=NaN;if(box)box.hidden=true;head=size=0;}}
  function tick(now,active,renderer,presented=true,frame=null,replay=false){
