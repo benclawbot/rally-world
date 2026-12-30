@@ -4,9 +4,13 @@
 
 *Hero illustration is photorealistic concept art; the gameplay and garage images below are actual engine renders.*
 
-**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=106)** · Desktop and mobile
+**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=107)** · Desktop and mobile
 
 Explore a 576 km² open world based on the supplied map's traced road network, or race eight timed WRC-inspired stages from Welsh mud to Swedish snow. Formerly Fir Pass Rally; the original public URL remains valid.
+
+## V107 · WebGL startup fix
+
+The renderer now fits within 32 texture units in both WRC Stages and Open World. Foliage and cockpit materials share two units across separate drawing passes. This fixes the 61% loading failure on affected GPUs without changing graphics preferences or saved times.
 
 ## V106 · Clean driving HUD
 
