@@ -1,0 +1,107 @@
+{
+  "terrainTests": [
+    {
+      "name": "Glacier",
+      "ix": -32,
+      "iz": -22,
+      "step": 32,
+      "vertices": 81,
+      "changedHeightVertices": 8,
+      "maxDelta": 0.375,
+      "roadVertices": 5428,
+      "roadHashExact": true,
+      "workerMeshAndTransitionHashExact": true,
+      "ms": [
+        24.14,
+        29.13,
+        29.93
+      ]
+    },
+    {
+      "name": "Redstone",
+      "ix": 15,
+      "iz": 19,
+      "step": 32,
+      "vertices": 81,
+      "changedHeightVertices": 0,
+      "maxDelta": 0,
+      "roadVertices": 4476,
+      "roadHashExact": true,
+      "workerMeshAndTransitionHashExact": true,
+      "ms": [
+        20.83,
+        21.39,
+        21.89
+      ]
+    },
+    {
+      "name": "Pinehaven",
+      "ix": -44,
+      "iz": -11,
+      "step": 32,
+      "vertices": 81,
+      "changedHeightVertices": 22,
+      "maxDelta": 2.5625,
+      "roadVertices": 2296,
+      "roadHashExact": true,
+      "workerMeshAndTransitionHashExact": true,
+      "ms": [
+        24.81,
+        28.84,
+        30.42
+      ]
+    },
+    {
+      "name": "Highland",
+      "ix": -9,
+      "iz": -18,
+      "step": 32,
+      "vertices": 81,
+      "changedHeightVertices": 71,
+      "maxDelta": 2.5625,
+      "roadVertices": 0,
+      "roadHashExact": true,
+      "workerMeshAndTransitionHashExact": true,
+      "ms": [
+        33.96,
+        33.77,
+        36.01
+      ]
+    },
+    {
+      "name": "Sunset Mesa",
+      "ix": 55,
+      "iz": 7,
+      "step": 32,
+      "vertices": 81,
+      "changedHeightVertices": 0,
+      "maxDelta": 0,
+      "roadVertices": 0,
+      "roadHashExact": true,
+      "workerMeshAndTransitionHashExact": true,
+      "ms": [
+        32.08,
+        35.59,
+        44.13
+      ]
+    },
+    {
+      "name": "Greenvale",
+      "ix": -15,
+      "iz": 3,
+      "step": 32,
+      "vertices": 81,
+      "changedHeightVertices": 12,
+      "maxDelta": 0.5625,
+      "roadVertices": 4192,
+      "roadHashExact": true,
+      "workerMeshAndTransitionHashExact": true,
+      "ms": [
+        76.2,
+        80.85,
+        80.13
+      ]
+    }
+  ],
+  "pass": true
+}

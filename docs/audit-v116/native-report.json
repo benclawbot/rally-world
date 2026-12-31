@@ -1,0 +1,25 @@
+{
+  "nativeGLES": "Mesa llvmpipe OpenGL ES 3.2",
+  "actualEngineFramePx": [
+    1600,
+    900
+  ],
+  "pose": "Redstone x4022.68 z5078.76, identical engine start camera",
+  "changedPixels_gt5_pct": 0.34965277777777776,
+  "changedPixels_any_pct": 1.6252777777777778,
+  "counts": {
+    "V114": {
+      "commands": 43909,
+      "drawCalls": 574,
+      "textureUnits": 30,
+      "traceBufferBytes": 143415000
+    },
+    "candidate": {
+      "commands": 43903,
+      "drawCalls": 571,
+      "textureUnits": 30,
+      "traceBufferBytes": 143415000
+    }
+  },
+  "physicalDeviceFPS": "not measured"
+}

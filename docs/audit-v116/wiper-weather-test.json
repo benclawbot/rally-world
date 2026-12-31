@@ -1,0 +1,180 @@
+{
+  "source": "2cd5150c971b2ebf482207f5ce214f9f50f034b25f37c99007c4840cd7110a18",
+  "motor": {
+    "parkedInvisibleBeadSurvives": true,
+    "hysteresis": true,
+    "finishedThenParked": true,
+    "WRCcurveChecks": 1801
+  },
+  "seek": {
+    "0": {
+      "coldMs": {
+        "median": 0,
+        "p95": 0.15,
+        "max": 0.15
+      },
+      "steadyMs": {
+        "median": 0,
+        "p95": 0.01,
+        "max": 0.01
+      },
+      "lateMs": {
+        "median": 0,
+        "p95": 0.02,
+        "max": 0.02
+      },
+      "instances": 0
+    },
+    "1": {
+      "coldMs": {
+        "median": 0.67,
+        "p95": 0.9,
+        "max": 0.9
+      },
+      "steadyMs": {
+        "median": 1.87,
+        "p95": 2.44,
+        "max": 2.44
+      },
+      "lateMs": {
+        "median": 4.54,
+        "p95": 5.49,
+        "max": 5.49
+      },
+      "instances": 4172
+    },
+    "0.15": {
+      "coldMs": {
+        "median": 0.23,
+        "p95": 1.17,
+        "max": 1.17
+      },
+      "steadyMs": {
+        "median": 0.44,
+        "p95": 1.23,
+        "max": 1.23
+      },
+      "lateMs": {
+        "median": 0.95,
+        "p95": 1.96,
+        "max": 1.96
+      },
+      "instances": 773
+    },
+    "0.68": {
+      "coldMs": {
+        "median": 0.77,
+        "p95": 7.37,
+        "max": 7.37
+      },
+      "steadyMs": {
+        "median": 1.38,
+        "p95": 2.17,
+        "max": 2.17
+      },
+      "lateMs": {
+        "median": 3.39,
+        "p95": 4.67,
+        "max": 4.67
+      },
+      "instances": 2997
+    }
+  },
+  "sound": {
+    "quiet": {
+      "birds": 1,
+      "relative": 0,
+      "wind": {
+        "g": 0.012,
+        "r": 0.76
+      },
+      "meadow": {
+        "g": 0.135,
+        "r": 1
+      },
+      "windMps": 0
+    },
+    "tornado": {
+      "birds": 0,
+      "relative": 66.48029709157153,
+      "wind": {
+        "g": 0.35200000000000004,
+        "r": 1.27
+      },
+      "meadow": {
+        "g": 0,
+        "r": 1
+      },
+      "windMps": 66.48029709157153
+    },
+    "tailWind": {
+      "birds": 0,
+      "relative": 20.480297091571526,
+      "wind": {
+        "g": 0.15442127537667377,
+        "r": 1.0032948215440667
+      },
+      "meadow": {
+        "g": 0,
+        "r": 1
+      },
+      "windMps": 66.48029709157153
+    },
+    "headWind": {
+      "birds": 0,
+      "relative": 112.48029709157153,
+      "wind": {
+        "g": 0.35200000000000004,
+        "r": 1.27
+      },
+      "meadow": {
+        "g": 0,
+        "r": 1
+      },
+      "windMps": 66.48029709157153
+    },
+    "haboob": {
+      "birds": 0,
+      "relative": 28.999978286241877,
+      "wind": {
+        "g": 0.19717771166209486,
+        "r": 1.075384431652816
+      },
+      "meadow": {
+        "g": 0,
+        "r": 1
+      },
+      "windMps": 28.999978286241877
+    },
+    "nightWRC": {
+      "birds": 0,
+      "relative": 0,
+      "wind": {
+        "g": 0.012,
+        "r": 0.76
+      },
+      "meadow": {
+        "g": 0,
+        "r": 1
+      }
+    }
+  },
+  "terrain": {
+    "idleSamples": 240,
+    "idleQueries": 0,
+    "queriesPerActiveEvent": 1
+  },
+  "storm": {
+    "same32FloatUniformsAcrossThreeHistories": true,
+    "phase": [
+      85.64795684814453,
+      63.6230583190918,
+      37.64845275878906,
+      14.922780990600586,
+      0.864534854888916,
+      0.34369441866874695,
+      0.262046217918396,
+      6.124567985534668
+    ]
+  }
+}

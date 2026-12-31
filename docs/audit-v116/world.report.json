@@ -1,0 +1,3 @@
+{
+"grid":[505,287],"spacing_m":64,"hydraulic_passes":36,"wind_passes":40,"thermal_passes":32,"changed_grid_cells":101002,"max_abs_delta_m":7.5,"rms_delta_m":2.05961260761,"hydraulic_rms_m":0.900686692219,"wind_rms_m":1.0476860187,"thermal_rms_m":1.13094846325,"water_eroded_m3":180268981.64,"water_deposited_m3":92965062.3804,"water_exported_m3":87303919.2595,"wind_transport_m3":344435616.766,"thermal_transport_m3":203442854.954
+}

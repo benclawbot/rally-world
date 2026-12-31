@@ -1,0 +1,37 @@
+{
+  "houses": 171,
+  "housesByteExact": true,
+  "trees": 4517,
+  "changedTrees": 2396,
+  "rootMaxDelta": 5.745656066237416,
+  "rootBaseSeatError": 0,
+  "rootNewSeatError": 0,
+  "counts": [
+    {
+      "name": "Pinehaven",
+      "matchedTrees": 1622,
+      "reseatedTrees": 970
+    },
+    {
+      "name": "Highland",
+      "matchedTrees": 642,
+      "reseatedTrees": 579
+    },
+    {
+      "name": "Glacier",
+      "matchedTrees": 284,
+      "reseatedTrees": 136
+    },
+    {
+      "name": "LakeDistrict",
+      "matchedTrees": 418,
+      "reseatedTrees": 8
+    },
+    {
+      "name": "Greenvale",
+      "matchedTrees": 1551,
+      "reseatedTrees": 703
+    }
+  ],
+  "pass": true
+}

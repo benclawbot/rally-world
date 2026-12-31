@@ -65,3 +65,7 @@ Acceptance: same camera/weather/resolution, native shader validation and physica
 
 ### V113 weather surfaces and budget
 Prefer metre-scale irregular packed lanes, local broken ice/slush masks, dirty plough bank faces and contact/velocity-driven wet-spray or snow wakes. Reuse existing scan textures, existing particle caps, ribbon buffers and spare uniform components rather than adding passes. Inspect matched native motion captures at the same weather/position. Reject additional visual variants until tested; no claims of hardware FPS based on Mesa.
+
+
+### V116 weather: actual moving rain particles
+Use fixed-capacity world-space particle storage, seeded respawn outside faded volume edges, droplet-size-dependent terminal velocity under gravity/quadratic drag, and wind-relative motion. Project head and tail with the real view transform and relative camera XYZ velocity. Reuse the existing precipitation pass, depth test, and vertex buffer; do not allocate per drop or upload in dry weather. Surface runoff remains a separate contact-line/adhesion simulation; puddle impact normals are damped, expanding short-lived rings. Local-plane recycling is an inexpensive approximation, not a claim of complete polygon collision or CFD. Measure dry, rain-only and mixed precipitation separately; preserve wipers, storm particles and snow cover.

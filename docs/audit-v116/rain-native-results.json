@@ -1,0 +1,27 @@
+{
+  "method": "actual game draw stream, native Mesa GLES3 1600x900, no GL errors, 23 programs each",
+  "sweetLamb": {
+    "changedMoreThan5": 0.005165277777777778,
+    "changedMoreThan20": 0.0018833333333333334,
+    "drawCalls": [
+      1011,
+      1011
+    ],
+    "commands": [
+      3965,
+      3982
+    ]
+  },
+  "firPassCabin": {
+    "changedMoreThan5": 0.00426875,
+    "changedMoreThan20": 0.0010375,
+    "drawCalls": [
+      477,
+      477
+    ],
+    "commands": [
+      2226,
+      2239
+    ]
+  }
+}

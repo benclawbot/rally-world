@@ -4,9 +4,15 @@
 
 *Hero illustration is photorealistic concept art; the gameplay and garage images below are actual engine renders.*
 
-**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=115)** · Desktop and mobile
+**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=116)** · Desktop and mobile
 
 Explore a 576 km² open world based on the supplied map's traced road network, or race eight timed WRC-inspired stages from Welsh mud to Swedish snow. Formerly Fir Pass Rally; the original public URL remains valid.
+
+## V116 · Live rain particles and world-scale erosion
+
+- Actual pooled 3D rain particles use droplet-size-dependent terminal velocity, drag and wind/gusts; streaks project their motion relative to the camera. Car-surface runoff persists longer and cockpit droplets respond to wind and acceleration. Puddles get short-lived expanding impact ripples. One existing precipitation draw, no added texture units; local ground-plane recycling and depth occlusion rather than full per-triangle fluid collision.
+- Open World now uses a compact offline hydraulic, wind and thermal signed-height bake generated from the actual seeded world. Terrain and streamed worker share identical samples, with exact road, lake and settlement guards. Existing drainage facies enriched with incision and deposition; scenery remains grounded through the same terrain-height function. WRC V114 erosion remains unchanged.
+- [Technical audit and actual render comparisons](docs/audit-v116/README.md).
 
 ## V115 · Snow settles on the car
 

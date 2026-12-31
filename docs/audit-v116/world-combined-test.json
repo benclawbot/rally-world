@@ -1,0 +1,16 @@
+{
+  "nodes": 488,
+  "edges": 684,
+  "roadLengthKm": 537.0553834000032,
+  "lakes": 12,
+  "roadSamples": 265149,
+  "roadDeltaMax": 0,
+  "shoreSamples": 66576,
+  "shoreDeltaMax": 0,
+  "contactN": 22230,
+  "nativeContactMax": 0,
+  "worldMax": 7.5,
+  "worldChanged": 17331,
+  "workerMax": 0,
+  "pass": true
+}

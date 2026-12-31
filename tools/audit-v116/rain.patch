@@ -1,0 +1,454 @@
+--- a/dist/rally.js
++++ b/dist/rally.js
+@@ -9068,11 +9068,17 @@
+    ${raining?`
+     // Small independent rain-drop rings affect the mirror normal only.
+     // The basin locations and boundaries never animate or swim.
+-    vec2 dropCell=floor(P.xy*2.4),drop=fract(P.xy*2.4)-.5;
+-    float phase=poolRand(dot(dropCell,vec2(17.2,47.9)))*6.283185;
+-    float radius=length(drop),wave=sin(37.*radius-7.1*info.x+phase);
+-    vec2 waveNormal=drop/max(.08,radius)*wave*(1.-smoothstep(.34,.70,radius));
+-    ripple=mix(ripple,.027*waveNormal,.94*puddle);
++    vec2 rainGrid=P.xy*3.1,dropCell=floor(rainGrid);
++    float salt=dot(dropCell,vec2(17.2,47.9)),phase=poolRand(salt);
++    float age=fract(info.x*(1.25+.8*phase)+phase);
++    float cycle=floor(info.x*(1.25+.8*phase)+phase);
++    vec2 origin=.24+.52*vec2(poolRand(salt+11.9+cycle*.927),poolRand(salt+47.2+cycle*.927));
++    vec2 drop=(fract(rainGrid)-origin)/3.1;
++    float radius=length(drop),front=age*.144,band=(radius-front)*94.;
++    float attenuation=(1.-age)*(1.-smoothstep(.008,.055,footprintM));
++    float pulse=sin(band)*exp(-.19*band*band)*attenuation;
++    vec2 waveNormal=drop/max(.001,radius)*pulse;
++    ripple+=.044*waveNormal*puddle;
+     // Bend the existing reflected image in the actual mirror camera basis.
+     vec2 wake=rwWetWakeV102(P,${k==="wal"?"max(puddle,ford)":"puddle"},footprintM);
+     if(dot(wake,wake)>0.){
+@@ -11201,7 +11207,7 @@
+   if(m<.40){t.evaporated+=m;kill(s,i,false);continue;}
+   if(s.hold[i]>0){s.hold[i]-=dt;if(s.hold[i]<=0)t.edgeReleased++;}
+   const mov=s.hold[i]<=0&&tan>pin*(s.motion[i]?.55:1);s.motion[i]=mov?1:0;
+-  let drive=mov?Math.min(.36,.11*Math.pow(m/20,.28)*Math.max(0,tan-.29*pin))/Math.max(.0001,tan):0;
++  let drive=mov?Math.min(.45,.137*Math.pow(m/20,.28)*Math.max(0,tan-.29*pin))/Math.max(.0001,tan):0;
+   let gu=a[q]*fx+a[q+1]*fy+a[q+2]*fz,gv=a[q+3]*fx+a[q+4]*fy+a[q+5]*fz;
+   // Contact line inertia smooths changes of direction; it does not remap or rotate the field.
+   let du=s.du[i]+(gu*drive-s.du[i])*(mov?.26:.57),dv=s.dv[i]+(gv*drive-s.dv[i])*(mov?.26:.57);
+@@ -11218,7 +11224,7 @@
+     s.hold[i]=.32+1.05*rand(s);s.du[i]*=.14;s.dv[i]*=.14;t.edgeHolds++;
+    }else if(s.hold[i]<0)s.hold[i]=0;
+    const mx=(nu-s.markU[i])*a[q+9],my=(nv-s.markV[i])*a[q+10];
+-   if(sqr(mx)+sqr(my)>.00020){record(s,i,f,s.markU[i],s.markV[i],nu,nv,approxR(m)*(.34+.11*s.stick[i]));}
++   if(sqr(mx)+sqr(my)>.00011){record(s,i,f,s.markU[i],s.markV[i],nu,nv,approxR(m)*(.38+.13*s.stick[i]));}
+    // Tangential physical transport components, for deterministic direction tests.
+    const disp=dt*drive;t.transportX+=(fx-normal*nx)*disp;t.transportY+=(fy-normal*ny)*disp;t.transportZ+=(fz-normal*nz)*disp;
+   }
+@@ -11238,7 +11244,7 @@
+   s.chain[i]=s.bins[bin];s.bins[bin]=i;massLeft+=m;
+  }
+  t.storage=massLeft;
+- for(let i=0;i<TRAILS;i++)if(s.life[i]>0)s.life[i]=Math.max(0,s.life[i]-dt*(rain>.10?.43:.71));
++ for(let i=0;i<TRAILS;i++)if(s.life[i]>0)s.life[i]=Math.max(0,s.life[i]-dt*(rain>.10?.34:.71));
+ }
+ const enc=x=>clamp(Math.round((x+.65)*(255/2.3)),0,255);
+ function raster(s){
+@@ -13683,7 +13689,8 @@
+  const rpmScale=rallyDrive().scale;this.rev=ne(this.rev,Math.min(8900*rpmScale,this.burnSpeed?Mt(this.burnSpeed,this.gear):Mt(this.vel,this.gear)+(this.shift>0&&this.dir<0?320*rpmScale:0)+(this.airborne?this.gas*700*rpmScale:0)),1-Ms(-e*20));
+  this.limiting=!this.demo&&!this.done&&this.gas>.25&&this.shift<=0&&this.rev>=(this.limiting?8390:8600)*rpmScale;
+  }}frame(e,t=!1){const cinemaMode=t,cinema=t==="cinematic"||t==="television"||t==="dynamic"||t==="finish",roof=t==="roof",body=t==="body",chase=t==="chase"||cinema||roof||body;if(chase)t=false;let[n,i,s,a,o]=ie(this.c,this.d),l=ie(this.c,this.d+1.24),c=ie(this.c,this.d-1.24),h=Math.atan((l[2]-c[2])/2.48),u=this.t,f=xl(this.vel),feedback=RallyStage.roadFeelProfile(this,Math.hypot(this.vel,this.side)),d=Math.min(1,f/14)*feedback.visual,p=feedback.lift+d*(.004*le(this.d*.84)+.002*le(this.d*2.04)+.0028*le(this.d*.45))+.018*this.crash*le(u*85)+.025*(this.landingShake||0)*le(u*47),g=d*(.0024*le(49*u)+.002*le(69*u)+.0036*le(17.7*u))+.019*this.crash*le(u*71)+.022*(this.landingShake||0)*le(u*58),m=h+this.grade+this.pitch*.62+g*.6+(this.airTrim||0),_=it(n+vs(a)*this.lat,i-le(a)*this.lat,s+1.334+o*this.lat+p+this.heave+this.rough+(this.air||0)-(this.bump||0)).multiply(Re(Mn,-a-this.yaw)).multiply(Re(wi,m)).multiply(Re(Ss,-o-this.crossfall+this.roll+this.rough*.76+g*.6)).multiply(it(.137,-.43,0)),y=null,b=this.d+50,S=Math.floor(b),M=this.c.lights?ne(this.c.lights[S],this.c.lights[S+1],b-S):1,I=t?new C(-.518+.014*le(u*3)*d,.463,.026+p):new C(0,.067,.001+p*.28),w=t?this.steer*.052+g*1.2:-.035+(y?-y.dx/1420:g+.004*le(u*3.2)*d),D=t?-.179+g*1.6:-.065+(y?y.dy/1400:g*.65),icView=t?"driver":"behind",sourceRhd=activeCockpitVariant==="works"&&!chase,behindClose=(!chase&&!t)?(sourceRhd?(I.x=-.02,I.y=.06,I.z=.14+p*.28,D=-.135+g*.65):activeCockpitVariant==="gr"?(I.x=-.16,I.y=.105,I.z=.065+p*.28,D=-.137+g*.65):I.x=-.18,1):0,icPose=chase?null:interiorCameraPose(icView,(sourceRhd&&t?I.x+=.828:I.x,I),sourceRhd&&!t?-w:w,D,this.interiorSettings?.[icView]),U=it(...I.toArray()).multiply(Re(Mn,-(icPose?.yaw??w))).multiply(Re(wi,ys/2+(icPose?.pitch??D))).multiply(Re(Mn,g*.53)),J=new O,X=.043,q=t?.51:sourceRhd?.51:.466;e<1.68&&(q*=Math.min(1.68/e,1.53)),J.makePerspective(-q*e*X,q*e*X,q*X,-q*X,X,4096);let $=J.clone().multiply(U.clone().invert()),k=$.clone().multiply(_.clone().invert()),ce=bs(-.518,1,-.315,Re(ws(vs(.237),-le(.237)),this.steer+(this.rackTrim||0))),he=Y(this.steer*.8+this.slip*.29,-.43,.87),[be,Ie,Ve,we,He,qt]=y?.head??[-.517+.03*he+.0025*d*le(u*3),.395-.018*he,.004+1.36*p,-.411-.39*he-.034*d*le(u*2),-.165+this.pitch*.65+.019*le(u*4)*d,-.069+.223*he+this.roll],Pe=it(be+(activeCockpitVariant==="works"?.047:activeCockpitVariant==="i20"?-.025:-.047),Ie-.017,Ve).multiply(Re(Mn,we)).multiply(Re(wi,He)).multiply(Re(Ss,qt)),glassMotorV85=rallyWiperMotorV85(this,u,this.c.world?(this.c.weather?.rain||0)+.25*(this.c.weather?.snow||0):(this.c.stage?.rain!==false||this.c.stage?.typ==='swe'),!!this.c.world,!!this.replaySeeking),{angle:Yt,extension:Ke,rate:Zt}=rallyWiperPoseV85(glassMotorV85,u),Kt=bs(-.072,1.546,-.329,Re(ws(.822,.57),Yt)),At=y?y.press:le(ys*Y(this.shift/.182,0,1)),Dn=adaptCockpitPose([new O,ce,Pe,Kt,...xs(ce,y?y.hand:this.dir,At),Kt.clone().multiply(it(0,-.57*Ke,.822*Ke))]),Je=I.clone().applyMatrix4(_),Rt=$.clone().invert(),Ct=Qe=>Qe.applyMatrix4($),Le=Ct(new C(0,1e3,0)),$e=Ct(new C(1e3,1e3,0)),at=($e.y-Le.y)/($e.x-Le.x),Ge=(1+Le.y-Le.x*at)*.5,It={s:this.d,t:u,stageClock:this.demo?0:Math.min(599999,Math.max(0,Math.floor((this.clock||0)*100))),gear:this.gear,rpm:this.rev,gas:this.gas,vel:f,shift:this.shift,dir:this.dir,cam:U.elements,chassis:_.elements,eye:[...Je.toArray(),f],local:[...I.toArray(),Yt],info:[u,this.d,Ge,at],ambient:this.c.stage?((this.c.stage.typ==="alp"?.37:.20)+(this.c.stage.typ==="alp"?.18:.82)*M):(y?.light??.26+.81*M),led:y?Math.min(14,Math.floor((y.led+8)/23)):Y(Math.floor((this.rev-5500)/214),0,14),press:At,rate:Zt,extension:Ke,world:k.elements,view:$.elements,inv:Rt.elements,parts:Dn.map(Qe=>Qe.elements),fp:t,drive:[Le.x*.5+.5,Le.y*.5+.5,this.steer,M],yaw:this.yaw};if(chase)RallyStage.chaseFrame(It,this,e,feedback);else {It.cabinDamage=RallyDamagePrototype.state(this);
+- It.glassMotion={forward:this.vel,side:this.side,yawRate:this.slip,roll:this.roll,steer:this.steer,motor:glassMotorV85};
++ const wind=this.c.weather?.wind,storm=this.c.weather?.extreme?.wind,wx=(wind?.[0]||0)+(storm?.[0]||0),wy=(wind?.[1]||0)+(storm?.[1]||0),m=It.chassis;
++ It.glassMotion={forward:this.vel-(m[4]*wx+m[5]*wy),side:this.side-(m[0]*wx+m[1]*wy),yawRate:this.slip,roll:this.roll,steer:this.steer,motor:glassMotorV85,accel:Y(-this.pitch/.0028,-15,15)};
+  }
+  It.rwSignedV102=this.vel;It.rwContactV102=!this.airborne&&!(this.off>.7);
+  if(roof)roofCameraFrame(It,this,e);if(body)bodyCameraFrameV112(It,this,e);if(cinema)RallyStage.cinematicFrame(It,this,e,cinemaMode);if(this.c.world){It.weather=this.c.weather;It.ambient=.27+.73*It.weather.daylight*(1-.38*It.weather.cover);}It.propRun=this._propRun||this.replayTimeline?.propRun;return Object.assign(It,cs(It,this.c,this.d,this.yaw,this.lat))}};// Centre-top windscreen action-camera, anchored to the real chassis and
+@@ -13899,7 +13906,7 @@
+    }
+   }
+   const key=rand(),slip=rand()*.00168+.00227,slide=wn((r-slip+.00074*ff)*1410,0,1),drag=wn((r-.0024)*424,0,1);
+-  const dx=slide*(side?-.33*ff+cross*.30:x*.185*ff+cross),dy=slide*((side?.015:.403)*ff-.062-drag*.205);
++  const dx=slide*(side?-.33*ff+cross*.30:x*.185*ff+cross),dy=slide*((side?.015:.403)*ff-.062-drag*.205+(side?0:.0038*wn(motion?.accel||0,-15,15)));
+   const head=place(x,y,r,side,dx,dy,false,key,1.71+key*7.6,En(age,1.69+key*7.5),slip);if(slide>.22)active.push(head);
+  }
+  const n=active.length;
+@@ -13924,7 +13931,7 @@
+  // does not falsely produce the same forward-wind upward runoff.
+  const cross=wn(-side*.043-yawRate*.105-.027*n*speed+.11*Fe(roll),-.62,.62);
+  for(this.credit+=(e*(820+1280*speed)*(.86+.16*Fe(this.t*1.86)+.084*Fe(this.t*5.71)))*this.intensity;this.credit>1;)this.fall(),this.credit--;let h=this.beads,u=this.cells,f=this.links;u.fill(-1);let d=0,p=h.length;for(let g=0;g<p;g++){let m=h[g];if(m.age+=e,m.age>=m.life||m.r<32e-5)continue;let _=wn((m.r-m.slip+.00074*c)*1410,0,1),y=wn(.424*(m.r-.0024)*1e3,0,1);if(!m.trail){let b=m.side?-.330*c+cross*.30:m.x*.185*c+cross,
+- S=.023*Fe(m.age*6+m.key*27+m.y*32)+.010*Fe(m.age*17+m.y*115);if(m.dx+=e*8*(_*(b+S)-m.dx),m.dy+=e*8*(_*((m.side?.015:.403)*c-.062-y*.205+.012*St(m.age*4+m.key*25))-m.dy),_>.22&&this.rand()<.045+.23*_&&this.add(m.x,m.y,m.r*(.34+.24*this.rand()),m.side,!0,m.dx*.48,m.dy*.48),m.r-=e*(49e-6+409e-6*_),m.x+=m.dx*e,m.y+=m.dy*e,m.y<-.018||m.y>.778||m.x<-.844||!m.side&&m.x>.768||m.side&&m.x<.85)continue}else{
++ S=.023*Fe(m.age*6+m.key*27+m.y*32)+.010*Fe(m.age*17+m.y*115);if(m.dx+=e*8*(_*(b+S)-m.dx),m.dy+=e*8*(_*((m.side?.015:.403)*c-.062-y*.205+.012*St(m.age*4+m.key*25)+(m.side?0:.0038*wn(motion?.accel||0,-15,15)))-m.dy),_>.22&&this.rand()<.045+.23*_&&this.add(m.x,m.y,m.r*(.34+.24*this.rand()),m.side,!0,m.dx*.48,m.dy*.48),m.r-=e*(49e-6+409e-6*_),m.x+=m.dx*e,m.y+=m.dy*e,m.y<-.018||m.y>.778||m.x<-.844||!m.side&&m.x>.768||m.side&&m.x<.85)continue}else{
+  m.x+=m.dx*e*.27;m.y+=m.dy*e*.27;
+  if(m.y<-.018||m.y>.778||m.x<-.844||!m.side&&m.x>.768||m.side&&m.x<.85)continue;
+  }if(!m.side){let b=As(m.x*m.x+m.y*m.y),S=Sl(m.x,m.y);
+@@ -19350,14 +19357,14 @@
+  vec2 sm=(fract(beadGrid)-jitter)/(windows?80.:73.);
+  float exist=smoothstep(.09,.22,seed.z+.23*supply-.14*(1.-top));
+  vec2 fall=normalize(vec2(.20*(seed.y-.5),1.));
+- vec3 mic=rwCap(sm,smallR,fall,mix(.86,1.28,seed.x),mpx,exist*(1.-wake*.93));
++ vec3 mic=rwCap(sm,smallR,fall,mix(.86,1.28,seed.x),mpx,exist*(1.-wake*.93)*(1.-.35*smoothstep(.065,.17,bodyWaterFlow.w)));
+  float angle=head.w*6.2831853-3.14159265;vec2 axis=vec2(cos(angle),sin(angle));float speed=aux.x*.45;
+  vec2 d=(sub-(head.xy*2.3-.65))*mCell-axis*speed*rwRainMeta.x;
+  float radius=head.z*255./17000.;vec3 cap=rwCap(d,max(.0004,radius),axis,1.+1.45*speed+aux.w*.18,px,step(.0003,radius));
+  cap*=shellOK;vec2 flowSlope=cap.xy+lineGrad;
+  vec2 ss=vec2(dot(flowSlope,gu)+dot(mic.xy,mx),dot(flowSlope,gv)+dot(mic.xy,my));
+  float coverage=clamp(max(run,max(mic.z,cap.z)),0.,1.)*sheen*exposed;
+- return vec4(ss*sheen*exposed,coverage,clamp(.68*run*aux.z+.62*mic.z+.83*cap.z,0.,1.)*sheen*exposed);
++ return vec4(ss*sheen*exposed,coverage,clamp(.95*run*aux.z+.52*mic.z+.83*cap.z,0.,1.)*sheen*exposed);
+ }
+ 
+  vec3 rwFlowHash(vec3 cell){
+@@ -20386,12 +20393,83 @@
+  out[1]=(Number(normal?.[1])||0)+(Number(extreme?.[1])||0)-.18+.28*Math.cos(t*.017);
+  return out;
+ }
++
++/* RALLY_RAIN_PARTICLES_V115_BEGIN
++ * Bounded actual XYZ + velocity droplets. World space (not camera sprites).
++ * Terminal fall speed follows diameter-dependent air drag. Falling drops
++ * respawn above local ground; lateral boundaries wrap with invisible fades.
++ * Existing single precipitation draw, no textures, no per-frame GL resources.
++ */
++const RallyRainParticlesV115=(()=>{
++ const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
++ const smooth=(a,b,t)=>{const x=clamp((t-a)/(b-a),0,1);return x*x*(3-2*x);};
++ // Diameter in millimetres, Atlas terminal velocity approximation (m/s).
++ function terminal(d){return Math.max(.75,9.65-10.3*Math.exp(-.6*d));}
++ function pool(cap){
++  const data=new Float32Array(cap*8),span=new Float32Array(cap),height=new Float32Array(cap),target=new Float32Array(cap);
++  const basePhase=new Float32Array(cap);let seed=0x90ba5ec1,active=0,previous=NaN,ex=0,ey=0,ez=0;
++  const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
++  function init(i,x,y,z,ground,wx,wy){
++   const q=i*8,r=rand(),s=span[i]=r<.77?13.5:38,h=height[i]=r<.77?8.5:17;
++   const diameter=.65+3.15*Math.pow(rand(),1.9),vt=target[i]=terminal(diameter);
++   basePhase[i]=rand();data[q]=x+(rand()-.5)*s;data[q+1]=y+(rand()-.5)*s;
++   data[q+2]=Math.max(ground-.25,z-h*.35)+(rand()*h);data[q+3]=diameter;
++   data[q+4]=wx;data[q+5]=wy;data[q+6]=-vt;data[q+7]=0;
++  }
++  function update(count,frame,wx,wy,cut){
++   const x=frame.eye[0],y=frame.eye[1],z=frame.eye[2],t=frame.t??0;
++   // Exterior uses actual wheel/terrain contact height. Cabin approximates
++   // the immediate road from its real chassis transform, never screen Y.
++   let ground=frame.vehicle?.ground;
++   if(!Number.isFinite(ground))ground=(frame.chassis?.[14]??z)-1.334;
++   const dt=t-previous,reset=cut||!Number.isFinite(previous)||dt<-.001||dt>.32||Math.hypot(x-ex,y-ey,z-ez)>45;
++   if(reset){seed=0x90ba5ec1;active=0;}
++   for(let i=active;i<count;i++)init(i,x,y,z,ground,wx,wy);
++   active=count;
++   const hdt=reset?0:clamp(dt,0,.12),response=1-Math.exp(-hdt*3.5);
++   let impacts=0,wrapped=0,mean=0;
++   for(let i=0;i<count;i++){
++    const q=i*8,s=span[i],h=height[i],vt=target[i],p=basePhase[i],low=Math.max(ground-.25,z-h*.35),top=low+h;
++    // Terminal settling is the result of gravity balanced by quadratic drag.
++    // Real rain entering the local field has mostly reached terminal speed.
++    const down=-data[q+6],g=9.81*(1-down*Math.abs(down)/(vt*vt));
++    data[q+6]=-clamp(down+g*hdt,vt*.60,vt*1.25);
++    const gust=.33*Math.sin(t*.91+p*6.283+data[q+2]*.07);
++    data[q+4]+=(wx+gust-data[q+4])*response;
++    data[q+5]+=(wy+.29*Math.cos(t*.77+p*6.283)-data[q+5])*response;
++    data[q]+=data[q+4]*hdt;data[q+1]+=data[q+5]*hdt;data[q+2]+=data[q+6]*hdt;
++    // Translating the volume never drags particles along with the car;
++    // wrapping happens only outside its faded edge. The wet road hides
++    // below-grade drops; the local ground anchor also recycles them.
++    const dx=data[q]-x,dy=data[q+1]-y;
++    if(Math.abs(dx)>s*.5){data[q]-=Math.floor(dx/s+.5)*s;wrapped++;}
++    if(Math.abs(dy)>s*.5){data[q+1]-=Math.floor(dy/s+.5)*s;wrapped++;}
++    if(data[q+2]<low){if(data[q+2]<ground+.08)impacts++;data[q+2]+=h*Math.ceil((low-data[q+2])/h);}
++    else if(data[q+2]>top)data[q+2]-=h*Math.ceil((data[q+2]-top)/h);
++    const relX=data[q]-x,relY=data[q+1]-y,relZ=data[q+2]-z;
++    const edge=1-smooth(s*.39,s*.50,Math.max(Math.abs(relX),Math.abs(relY)));
++    const floor=smooth(low,low+.52,data[q+2]),ceil=1-smooth(top-.72,top,data[q+2]);
++    const near=smooth(.9,1.75,Math.hypot(relX,relY,relZ));
++    data[q+7]=edge*floor*ceil*near;
++    mean+=-data[q+6];
++   }
++   previous=t;ex=x;ey=y;ez=z;
++   return {data,count,impacts,wrapped,meanTerminal:count?mean/count:0};
++  }
++  return {update};
++ }
++ return {pool,terminal};
++})();
++// RALLY_RAIN_PARTICLES_V115_END
++
+ function rallyAirWeatherV80(gl,stage,small){
+  const stats={draws:0,rain:0,snow:0,dust:0,instances:0,peak:0,uploadedBytes:0};
+  const vs=`#version 300 es
+  precision highp float;
+  uniform mat4 vp,prevVP;
+  uniform vec4 eyeTime,windOffset,airCounts,viewportTime;
++ layout(location=0) in vec4 rainPosition;
++ layout(location=1) in vec4 rainVelocity;
+  uniform vec2 ambientWind;
+  ${rallyWxLampShaderV85}
+  out vec2 uv;
+@@ -20403,6 +20481,36 @@
+   uint id=uint(gl_InstanceID);
+   int kind=float(gl_InstanceID)<airCounts.x?0:(float(gl_InstanceID)<airCounts.x+airCounts.y?1:2);
+   float a=seed(id,1u),b=seed(id,2u),c=seed(id,3u),d=seed(id,4u);
++  if(kind==0){
++   vec3 pos=rainPosition.xyz,v=rainVelocity.xyz-vec3(windOffset.zw,viewportTime.w);
++   // Each quad spans the actual 3D head and trailing position during the
++   // effective camera exposure. Perspective/depth differ at either end.
++   float shutter=mix(.022,.031,d);
++   vec4 head=vp*vec4(pos,1.),tail=vp*vec4(pos-v*shutter,1.);
++   vec2 q=vec2(float(gl_VertexID&1),float(gl_VertexID>>1));
++   if(head.w<.16||tail.w<.16||rainVelocity.w<.003){gl_Position=vec4(2.,2.,2.,1.);look=vec4(0.);uv=vec2(0.);return;}
++   vec2 from=pixels(head),motion=pixels(tail)-from;
++   float travel=length(motion),unit=clamp(viewportTime.y/720.,.65,1.65);
++   vec2 axis=travel>.0001?motion/travel:vec2(0.,1.);
++   // Camera is translating, but there is no screen-space rotational smear.
++   // Keep intense near drops measured in perspective rather than giant lines.
++   float cap=viewportTime.y*.077,keep=min(1.,cap/max(.001,travel));
++   vec4 end=mix(head,tail,keep),p=mix(head,end,q.y);
++   vec2 projected=pixels(p);
++   float focal=length(vec3(vp[0].y,vp[1].y,vp[2].y))*viewportTime.y*.5;
++   float dia=rainPosition.w*.001,diamPx=dia*focal/max(.20,p.w);
++   float halfWidth=max(.55*unit,min(1.28*unit,.5*diamPx+.22*unit));
++   vec2 perpendicular=vec2(axis.y,-axis.x);
++   // Antialias unresolved diameters by conserving integrated coverage;
++   // vary optical brightness naturally with droplet size, sky and headlamp.
++   float opacity=rainVelocity.w*mix(.49,.95,c)*clamp(diamPx/(halfWidth*2.)+.44,.40,1.);
++   opacity*=mix(.22,.96,airCounts.w)*mix(.72,1.,smoothstep(0.,7.*unit,travel));
++   float lamp=rwWxLampV85(pos);
++   vec2 dp=projected+perpendicular*(q.x*2.-1.)*halfWidth+axis*(q.y<.5?-1.:1.)*.42*unit;
++   gl_Position=vec4(dp*(2./viewportTime.xy)*p.w,p.z,p.w);
++   uv=q*2.-1.;look=vec4(0.,opacity*(1.+lamp*1.6),d,airCounts.w+lamp*.88);
++   return;
++  }
+   // Two local volumes. Wrap occurs outside the visible near field, so a
+   // passing vehicle actually crosses the particles instead of dragging them.
+   float span=a<.47?19.:49.;
+@@ -20441,15 +20549,7 @@
+   float ambient=airCounts.w;
+   float opacity;
+   vec2 delta;
+-  if(kind==0){
+-   // Physical shutter trail. Width is subpixel-to-one pixel independent of
+-   // screen aspect; projected fall length increases naturally near the eye.
+-   float unit=clamp(viewportTime.y/720.,.72,1.35);
+-   float lengthPx=clamp(travel,5.0*unit,viewportTime.y*.105);
+-   float widthPx=max(.62,unit*mix(.53,1.02,d));
+-   delta=vec2(axis.y,-axis.x)*quad.x*widthPx+axis*(quad.y+.72)*lengthPx*.5;
+-   opacity=volumeFade*mix(.28,.59,c)*mix(.45,1.,ambient);
+-  }else{
++  {
+    // Snow and airborne dust are gently drifting volumes, never long rain
+    // needles. A flake gets modest depth-scaled diameter and soft irregular rim.
+    float size=kind==1?clamp(viewportTime.y*(.024+.028*d)/max(1.7,here.w),.85,4.8):clamp(viewportTime.y*.037/max(2.5,here.w),.85,2.7);
+@@ -20467,9 +20567,11 @@
+   float k=look.x,a;
+   vec3 c;
+   if(k<.5){
+-   float profile=1.-smoothstep(.08,1.,abs(uv.x));
+-   float tip=smoothstep(-1.,-.48,uv.y)*(1.-smoothstep(.44,1.,uv.y));
+-   a=look.y*profile*tip;c=vec3(.68,.76,.84)*(.62+.38*look.w);
++   float profile=1.-smoothstep(.02,1.,abs(uv.x));
++   // Bright refractive head and a smoothly tapered transparent tail.
++   float tip=smoothstep(-1.,-.74,uv.y)*(1.-smoothstep(.48,1.,uv.y));
++   float streak=mix(1.,.44,smoothstep(-.65,.94,uv.y));
++   a=look.y*profile*tip*streak;c=mix(vec3(.60,.67,.72),vec3(.83,.87,.90),look.z)*(.52+.48*min(1.5,look.w));
+   }else if(k<1.5){
+    float petal=.07*sin(atan(uv.y,uv.x)*5.+look.z*17.);
+    float r=length(uv);
+@@ -20482,15 +20584,21 @@
+   if(a<.008)discard;pixel=vec4(c,a);
+  }`;
+  let program=null,vao=null,ready=false,last=-Infinity,windX=0,windY=0;
+- const wind=new Float64Array(2),prev=new Float32Array(16),prevEye=new Float64Array(2),uniforms={};
++ const rainCap=small?512:1152,rainPool=RallyRainParticlesV115.pool(rainCap);
++ let rainBuffer=null;
++ const wind=new Float64Array(2),prev=new Float32Array(16),prevEye=new Float64Array(3),uniforms={};
+  const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+  function shader(k,s){const a=gl.createShader(k);gl.shaderSource(a,s);gl.compileShader(a);
+   if(!gl.getShaderParameter(a,gl.COMPILE_STATUS)){const e=gl.getShaderInfoLog(a);gl.deleteShader(a);throw Error(e);}return a;}
+  try{const a=shader(gl.VERTEX_SHADER,vs),b=shader(gl.FRAGMENT_SHADER,fs);program=gl.createProgram();gl.attachShader(program,a);gl.attachShader(program,b);gl.linkProgram(program);gl.deleteShader(a);gl.deleteShader(b);
+   if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+   for(const n of ['vp','prevVP','eyeTime','windOffset','airCounts','viewportTime','ambientWind','rwWxLampPos','rwWxLampAim'])uniforms[n]=gl.getUniformLocation(program,n);
+-  vao=gl.createVertexArray();ready=true;
+- }catch(err){if(program)gl.deleteProgram(program);if(vao)gl.deleteVertexArray(vao);console.warn('Airborne weather renderer unavailable',err);}
++  vao=gl.createVertexArray();rainBuffer=gl.createBuffer();
++  gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,rainBuffer);
++  gl.bufferData(gl.ARRAY_BUFFER,rainCap*8*4,gl.DYNAMIC_DRAW);
++  for(let j=0;j<2;j++){gl.enableVertexAttribArray(j);gl.vertexAttribPointer(j,4,gl.FLOAT,false,32,j*16);gl.vertexAttribDivisor(j,1);}
++  gl.bindVertexArray(null);ready=true;
++ }catch(err){if(program)gl.deleteProgram(program);if(vao)gl.deleteVertexArray(vao);if(rainBuffer)gl.deleteBuffer(rainBuffer);console.warn('Airborne weather renderer unavailable',err);}
+  function draw(frame,cut,width,height){
+   if(!ready)return;
+   const w=frame.weather,typ=stage?.typ,ow=!!w;
+@@ -20520,18 +20628,23 @@
+   gl.useProgram(program);gl.bindVertexArray(vao);
+   gl.uniformMatrix4fv(uniforms.vp,false,frame.world);gl.uniformMatrix4fv(uniforms.prevVP,false,prev);
+   gl.uniform4f(uniforms.eyeTime,frame.eye[0],frame.eye[1],frame.eye[2],t%16384);
+-  let cvx=0,cvy=0;
++  let cvx=0,cvy=0,cvz=0;
+   if(reset){const m=frame.vehicle?.model||frame.chassis,vel=frame.vehicle?.velocity??((frame.gear<0?-1:1)*(frame.vel||0));if(m){cvx=m[4]*vel+m[0]*(frame.vehicle?.side||0);cvy=m[5]*vel+m[1]*(frame.vehicle?.side||0);}}
+-  else {cvx=clamp((frame.eye[0]-prevEye[0])/dt,-85,85);cvy=clamp((frame.eye[1]-prevEye[1])/dt,-85,85);}
++  else {cvx=clamp((frame.eye[0]-prevEye[0])/dt,-85,85);cvy=clamp((frame.eye[1]-prevEye[1])/dt,-85,85);cvz=clamp((frame.eye[2]-prevEye[2])/dt,-22,22);}
++  if(nr){
++   const drops=rainPool.update(nr,frame,wind[0],wind[1],reset);
++   gl.bindBuffer(gl.ARRAY_BUFFER,rainBuffer);gl.bufferSubData(gl.ARRAY_BUFFER,0,drops.data,0,nr*8);
++   stats.uploadedBytes+=nr*32;stats.rainMeanFall=drops.meanTerminal;stats.rainLocalImpacts=drops.impacts;
++  }else rainPool.update(0,frame,wind[0],wind[1],reset);
+   gl.uniform4f(uniforms.windOffset,windX,windY,cvx,cvy);
+   gl.uniform2f(uniforms.ambientWind,wind[0],wind[1]);
+   // Reuse the mounted dipped-beam field; bright daylight writes a zero field.
+    rallyWxLampV85(gl,uniforms,frame,stage);
+    gl.uniform4f(uniforms.airCounts,nr,ns,nd,light);
+-  gl.uniform4f(uniforms.viewportTime,width,height,reset?.030:dt,0);
++  gl.uniform4f(uniforms.viewportTime,width,height,reset?.030:dt,cvz);
+   gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
+   gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,total);stats.draws++;
+-  gl.depthMask(true);gl.disable(gl.BLEND);prev.set(frame.world);prevEye[0]=frame.eye[0];prevEye[1]=frame.eye[1];last=frame.t;
++  gl.depthMask(true);gl.disable(gl.BLEND);prev.set(frame.world);prevEye[0]=frame.eye[0];prevEye[1]=frame.eye[1];prevEye[2]=frame.eye[2];last=frame.t;
+  }
+  return {draw,stats};
+ }
+@@ -20562,6 +20675,8 @@
+  precision highp float;
+  uniform mat4 vp,prevVP;
+  uniform vec4 eyeTime,windOffset,airCounts,viewportTime;
++ layout(location=0) in vec4 rainPosition;
++ layout(location=1) in vec4 rainVelocity;
+  uniform vec2 ambientWind,saltOffset,soilSlope;
+  ${rallyWxLampShaderV85}
+  uniform vec4 habSoil; // x,y actual sampled ground anchor; z elevation; w saltation instance count
+@@ -20574,6 +20689,36 @@
+   uint id=uint(gl_InstanceID);
+   int kind=float(gl_InstanceID)<airCounts.x?0:(float(gl_InstanceID)<airCounts.x+airCounts.y?1:2);
+   float a=seed(id,1u),b=seed(id,2u),c=seed(id,3u),d=seed(id,4u);
++  if(kind==0){
++   vec3 pos=rainPosition.xyz,v=rainVelocity.xyz-vec3(windOffset.zw,viewportTime.w);
++   // Each quad spans the actual 3D head and trailing position during the
++   // effective camera exposure. Perspective/depth differ at either end.
++   float shutter=mix(.022,.031,d);
++   vec4 head=vp*vec4(pos,1.),tail=vp*vec4(pos-v*shutter,1.);
++   vec2 q=vec2(float(gl_VertexID&1),float(gl_VertexID>>1));
++   if(head.w<.16||tail.w<.16||rainVelocity.w<.003){gl_Position=vec4(2.,2.,2.,1.);look=vec4(0.);uv=vec2(0.);return;}
++   vec2 from=pixels(head),motion=pixels(tail)-from;
++   float travel=length(motion),unit=clamp(viewportTime.y/720.,.65,1.65);
++   vec2 axis=travel>.0001?motion/travel:vec2(0.,1.);
++   // Camera is translating, but there is no screen-space rotational smear.
++   // Keep intense near drops measured in perspective rather than giant lines.
++   float cap=viewportTime.y*.077,keep=min(1.,cap/max(.001,travel));
++   vec4 end=mix(head,tail,keep),p=mix(head,end,q.y);
++   vec2 projected=pixels(p);
++   float focal=length(vec3(vp[0].y,vp[1].y,vp[2].y))*viewportTime.y*.5;
++   float dia=rainPosition.w*.001,diamPx=dia*focal/max(.20,p.w);
++   float halfWidth=max(.55*unit,min(1.28*unit,.5*diamPx+.22*unit));
++   vec2 perpendicular=vec2(axis.y,-axis.x);
++   // Antialias unresolved diameters by conserving integrated coverage;
++   // vary optical brightness naturally with droplet size, sky and headlamp.
++   float opacity=rainVelocity.w*mix(.49,.95,c)*clamp(diamPx/(halfWidth*2.)+.44,.40,1.);
++   opacity*=mix(.22,.96,airCounts.w)*mix(.72,1.,smoothstep(0.,7.*unit,travel));
++   float lamp=rwWxLampV85(pos);
++   vec2 dp=projected+perpendicular*(q.x*2.-1.)*halfWidth+axis*(q.y<.5?-1.:1.)*.42*unit;
++   gl_Position=vec4(dp*(2./viewportTime.xy)*p.w,p.z,p.w);
++   uv=q*2.-1.;look=vec4(0.,opacity*(1.+lamp*1.6),d,airCounts.w+lamp*.88);
++   return;
++  }
+   // Two local volumes. Wrap occurs outside the visible near field, so a
+   // passing vehicle actually crosses the particles instead of dragging them.
+   bool salt=kind==2&&float(gl_InstanceID)-airCounts.x-airCounts.y<habSoil.w;
+@@ -20627,15 +20772,7 @@
+   float ambient=airCounts.w;
+   float opacity;
+   vec2 delta;
+-  if(kind==0){
+-   // Physical shutter trail. Width is subpixel-to-one pixel independent of
+-   // screen aspect; projected fall length increases naturally near the eye.
+-   float unit=clamp(viewportTime.y/720.,.72,1.35);
+-   float lengthPx=clamp(travel,5.0*unit,viewportTime.y*.105);
+-   float widthPx=max(.62,unit*mix(.53,1.02,d));
+-   delta=vec2(axis.y,-axis.x)*quad.x*widthPx+axis*(quad.y+.72)*lengthPx*.5;
+-   opacity=volumeFade*mix(.28,.59,c)*mix(.45,1.,ambient);
+-  }else if(kind==1){
++  if(kind==1){
+    // Ordinary rain/snow path is unchanged.
+    float size=clamp(viewportTime.y*(.024+.028*d)/max(1.7,here.w),.85,4.8);
+    delta=quad*size;
+@@ -20661,9 +20798,11 @@
+   float k=look.x,a;
+   vec3 c;
+   if(k<.5){
+-   float profile=1.-smoothstep(.08,1.,abs(uv.x));
+-   float tip=smoothstep(-1.,-.48,uv.y)*(1.-smoothstep(.44,1.,uv.y));
+-   a=look.y*profile*tip;c=vec3(.68,.76,.84)*(.62+.38*look.w);
++   float profile=1.-smoothstep(.02,1.,abs(uv.x));
++   // Bright refractive head and a smoothly tapered transparent tail.
++   float tip=smoothstep(-1.,-.74,uv.y)*(1.-smoothstep(.48,1.,uv.y));
++   float streak=mix(1.,.44,smoothstep(-.65,.94,uv.y));
++   a=look.y*profile*tip*streak;c=mix(vec3(.60,.67,.72),vec3(.83,.87,.90),look.z)*(.52+.48*min(1.5,look.w));
+   }else if(k<1.5){
+    float petal=.07*sin(atan(uv.y,uv.x)*5.+look.z*17.);
+    float r=length(uv);
+@@ -20678,15 +20817,21 @@
+   if(a<.008)discard;pixel=vec4(c,a);
+  }`;
+  let program=null,vao=null,ready=false,last=-Infinity,windX=0,windY=0,saltX=0,saltY=0;
+- const wind=new Float64Array(2),prev=new Float32Array(16),prevEye=new Float64Array(2),uniforms={};
++ const rainCap=small?512:1152,rainPool=RallyRainParticlesV115.pool(rainCap);
++ let rainBuffer=null;
++ const wind=new Float64Array(2),prev=new Float32Array(16),prevEye=new Float64Array(3),uniforms={};
+  const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+  function shader(k,s){const a=gl.createShader(k);gl.shaderSource(a,s);gl.compileShader(a);
+   if(!gl.getShaderParameter(a,gl.COMPILE_STATUS)){const e=gl.getShaderInfoLog(a);gl.deleteShader(a);throw Error(e);}return a;}
+  try{const a=shader(gl.VERTEX_SHADER,vs),b=shader(gl.FRAGMENT_SHADER,fs);program=gl.createProgram();gl.attachShader(program,a);gl.attachShader(program,b);gl.linkProgram(program);gl.deleteShader(a);gl.deleteShader(b);
+   if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+   for(const n of ['vp','prevVP','eyeTime','windOffset','airCounts','viewportTime','ambientWind','saltOffset','soilSlope','habSoil','rwWxLampPos','rwWxLampAim'])uniforms[n]=gl.getUniformLocation(program,n);
+-  vao=gl.createVertexArray();ready=true;
+- }catch(err){if(program)gl.deleteProgram(program);if(vao)gl.deleteVertexArray(vao);console.warn('Airborne weather renderer unavailable',err);}
++  vao=gl.createVertexArray();rainBuffer=gl.createBuffer();
++  gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,rainBuffer);
++  gl.bufferData(gl.ARRAY_BUFFER,rainCap*8*4,gl.DYNAMIC_DRAW);
++  for(let j=0;j<2;j++){gl.enableVertexAttribArray(j);gl.vertexAttribPointer(j,4,gl.FLOAT,false,32,j*16);gl.vertexAttribDivisor(j,1);}
++  gl.bindVertexArray(null);ready=true;
++ }catch(err){if(program)gl.deleteProgram(program);if(vao)gl.deleteVertexArray(vao);if(rainBuffer)gl.deleteBuffer(rainBuffer);console.warn('Airborne weather renderer unavailable',err);}
+  function draw(frame,cut,width,height){
+   if(!ready)return;
+   const w=frame.weather,typ=stage?.typ,ow=!!w;
+@@ -20720,9 +20865,14 @@
+   gl.useProgram(program);gl.bindVertexArray(vao);
+   gl.uniformMatrix4fv(uniforms.vp,false,frame.world);gl.uniformMatrix4fv(uniforms.prevVP,false,prev);
+   gl.uniform4f(uniforms.eyeTime,frame.eye[0],frame.eye[1],frame.eye[2],t%16384);
+-  let cvx=0,cvy=0;
++  let cvx=0,cvy=0,cvz=0;
+   if(reset){const m=frame.vehicle?.model||frame.chassis,vel=frame.vehicle?.velocity??((frame.gear<0?-1:1)*(frame.vel||0));if(m){cvx=m[4]*vel+m[0]*(frame.vehicle?.side||0);cvy=m[5]*vel+m[1]*(frame.vehicle?.side||0);}}
+-  else {cvx=clamp((frame.eye[0]-prevEye[0])/dt,-85,85);cvy=clamp((frame.eye[1]-prevEye[1])/dt,-85,85);}
++  else {cvx=clamp((frame.eye[0]-prevEye[0])/dt,-85,85);cvy=clamp((frame.eye[1]-prevEye[1])/dt,-85,85);cvz=clamp((frame.eye[2]-prevEye[2])/dt,-22,22);}
++  if(nr){
++   const drops=rainPool.update(nr,frame,wind[0],wind[1],reset);
++   gl.bindBuffer(gl.ARRAY_BUFFER,rainBuffer);gl.bufferSubData(gl.ARRAY_BUFFER,0,drops.data,0,nr*8);
++   stats.uploadedBytes+=nr*32;stats.rainMeanFall=drops.meanTerminal;stats.rainLocalImpacts=drops.impacts;
++  }else rainPool.update(0,frame,wind[0],wind[1],reset);
+   gl.uniform4f(uniforms.windOffset,windX,windY,cvx,cvy);
+   gl.uniform2f(uniforms.ambientWind,wind[0],wind[1]);
+   rallyWxLampV85(gl,uniforms,frame,stage);
+@@ -20732,10 +20882,10 @@
+    gl.uniform4f(uniforms.habSoil,soil?.x??frame.eye[0],soil?.y??frame.eye[1],soil?.h??frame.eye[2]-1.3,stats.saltation);}
+   else gl.uniform4f(uniforms.habSoil,0,0,0,0);
+   gl.uniform4f(uniforms.airCounts,nr,ns,nd,light);
+-  gl.uniform4f(uniforms.viewportTime,width,height,reset?.030:dt,0);
++  gl.uniform4f(uniforms.viewportTime,width,height,reset?.030:dt,cvz);
+   gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
+   gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,total);stats.draws++;
+-  gl.depthMask(true);gl.disable(gl.BLEND);prev.set(frame.world);prevEye[0]=frame.eye[0];prevEye[1]=frame.eye[1];last=frame.t;
++  gl.depthMask(true);gl.disable(gl.BLEND);prev.set(frame.world);prevEye[0]=frame.eye[0];prevEye[1]=frame.eye[1];prevEye[2]=frame.eye[2];last=frame.t;
+  }
+  return {draw,stats};
+ }
+@@ -21408,7 +21558,16 @@
+  water=max(water,standing);
+  float nearFade=1.-smoothstep(38.,135.,dist);
+  vec2 ripples=texture(grit,point*1.8+vec2(worldSky.w*.066,0.)).rg-.5;
+- vec2 perturb=slope*mix(.17,.026,water)+ripples*.042*worldWeather.y+rwWetWakeV102(P,depth,foot);
++ vec2 perturb=slope*mix(.17,.026,water)+ripples*.025*worldWeather.y+rwWetWakeV102(P,depth,foot);
++ if(worldWeather.y>.01&&depth>.035&&dist<48.){
++  vec2 grid=point*3.1,cell=floor(grid);
++  float h=fract(sin(dot(cell,vec2(17.2,47.9)))*43758.5453),tau=worldSky.w*(1.25+.8*h)+h;
++  float age=fract(tau),cycle=floor(tau),seed=dot(cell,vec2(113.71,31.97))+cycle*.927;
++  vec2 origin=.24+.52*fract(sin(seed+vec2(11.9,47.2))*43758.5453);
++  vec2 r=(fract(grid)-origin)/3.1;float radius=length(r),band=(radius-age*.144)*94.;
++  float atten=(1.-age)*(1.-smoothstep(.008,.055,foot));
++  perturb+=r/max(.001,radius)*(sin(band)*exp(-.19*band*band))*atten*.064*worldWeather.y*depth;
++ }
+  vec3 n=normalize(normal+vec3(perturb*nearFade,0.));
+  vec3 dir=reflect(ray,n);
+  float facing=clamp(-dot(n,ray),0.,1.);

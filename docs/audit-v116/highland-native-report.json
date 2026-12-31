@@ -1,0 +1,26 @@
+{
+  "nativeGLES": "Mesa llvmpipe OpenGL ES 3.2",
+  "actualEngineFramePx": [
+    1600,
+    900
+  ],
+  "pose": "Highland Pass x=-5481.5 z=-6769.2 heading=2.66424727121607",
+  "changedPixels_gt5_pct": 9.517083333333334,
+  "changedPixels_any_pct": 20.05291666666667,
+  "upperTerrainChangedPixels_gt5_pct": 22.54046052631579,
+  "counts": {
+    "V114": {
+      "commands": 25751,
+      "drawCalls": 262,
+      "textureUnits": 30,
+      "traceBufferBytes": 73076660
+    },
+    "candidate": {
+      "commands": 25751,
+      "drawCalls": 262,
+      "textureUnits": 30,
+      "traceBufferBytes": 73076660
+    }
+  },
+  "physicalDeviceFPS": "not measured"
+}
