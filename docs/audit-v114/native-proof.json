@@ -1,0 +1,97 @@
+{
+  "fafe-415": {
+    "mae": 0.6410271604938271,
+    "pctGT5": 4.27641975308642,
+    "max": 143,
+    "base": {
+      "commands": 3380,
+      "draws": 648,
+      "submittedTriangles": 914769,
+      "maxTextureUnit": 31,
+      "bufferDataBytes": 41690660
+    },
+    "final": {
+      "commands": 3383,
+      "draws": 651,
+      "submittedTriangles": 913233,
+      "maxTextureUnit": 31,
+      "bufferDataBytes": 41690660
+    }
+  },
+  "fir-pass-180": {
+    "mae": 0.0011613168724279835,
+    "pctGT5": 0.003827160493827161,
+    "max": 15,
+    "base": {
+      "commands": 4256,
+      "draws": 1279,
+      "submittedTriangles": 1744236,
+      "maxTextureUnit": 31,
+      "bufferDataBytes": 37395068
+    },
+    "final": {
+      "commands": 4256,
+      "draws": 1279,
+      "submittedTriangles": 1744224,
+      "maxTextureUnit": 31,
+      "bufferDataBytes": 37395068
+    }
+  },
+  "sweet-lamb-525": {
+    "mae": 0.24267736625514402,
+    "pctGT5": 2.563456790123457,
+    "max": 36,
+    "base": {
+      "commands": 3729,
+      "draws": 939,
+      "submittedTriangles": 1139518,
+      "maxTextureUnit": 31,
+      "bufferDataBytes": 41470556
+    },
+    "final": {
+      "commands": 3726,
+      "draws": 936,
+      "submittedTriangles": 1139518,
+      "maxTextureUnit": 31,
+      "bufferDataBytes": 41470556
+    }
+  },
+  "sweet-lamb-812": {
+    "mae": 0.09736460905349795,
+    "pctGT5": 0.6141975308641976,
+    "max": 51,
+    "base": {
+      "commands": 3532,
+      "draws": 801,
+      "submittedTriangles": 1051449,
+      "maxTextureUnit": 31,
+      "bufferDataBytes": 41470556
+    },
+    "final": {
+      "commands": 3532,
+      "draws": 801,
+      "submittedTriangles": 1051455,
+      "maxTextureUnit": 31,
+      "bufferDataBytes": 41470556
+    }
+  },
+  "turini-entrevaux-425": {
+    "mae": 0.0030465020576131686,
+    "pctGT5": 0.001851851851851852,
+    "max": 14,
+    "base": {
+      "commands": 3609,
+      "draws": 863,
+      "submittedTriangles": 1161770,
+      "maxTextureUnit": 30,
+      "bufferDataBytes": 45654476
+    },
+    "final": {
+      "commands": 3606,
+      "draws": 860,
+      "submittedTriangles": 1161008,
+      "maxTextureUnit": 30,
+      "bufferDataBytes": 45654476
+    }
+  }
+}

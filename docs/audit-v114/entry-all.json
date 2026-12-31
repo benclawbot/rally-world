@@ -1,0 +1,99 @@
+{
+  "passed": true,
+  "stages": [
+    {
+      "stage": "fir-pass",
+      "speedKmh": 71.23795169695829,
+      "draws": 1687,
+      "maxTextureUnit": 31
+    },
+    {
+      "stage": "ouninpohja",
+      "speedKmh": 63.45825617947129,
+      "draws": 1207,
+      "maxTextureUnit": 31
+    },
+    {
+      "stage": "fafe",
+      "speedKmh": 58.28144413172999,
+      "draws": 858,
+      "maxTextureUnit": 31
+    },
+    {
+      "stage": "monte-lerno",
+      "speedKmh": 55.90074630920282,
+      "draws": 1239,
+      "maxTextureUnit": 31
+    },
+    {
+      "stage": "turini-entrevaux",
+      "speedKmh": 67.17831912629089,
+      "draws": 1345,
+      "maxTextureUnit": 30
+    },
+    {
+      "stage": "vargasen",
+      "speedKmh": 55.78171618898736,
+      "draws": 1416,
+      "maxTextureUnit": 31
+    },
+    {
+      "stage": "panzerplatte",
+      "speedKmh": 65.77970244082925,
+      "draws": 1226,
+      "maxTextureUnit": 31
+    },
+    {
+      "stage": "sweet-lamb",
+      "speedKmh": 56.021718433782446,
+      "draws": 1325,
+      "maxTextureUnit": 31
+    }
+  ],
+  "cars": [
+    {
+      "id": "works",
+      "speedKmh": 60.67823104588795,
+      "draws": 835,
+      "maxTextureUnit": 31
+    },
+    {
+      "id": "a3",
+      "speedKmh": 61.066372512353134,
+      "draws": 1313,
+      "maxTextureUnit": 31
+    },
+    {
+      "id": "gr",
+      "speedKmh": 64.97288979531675,
+      "draws": 1785,
+      "maxTextureUnit": 31
+    },
+    {
+      "id": "i20",
+      "speedKmh": 57.32383563669934,
+      "draws": 2251,
+      "maxTextureUnit": 31
+    },
+    {
+      "id": "bmw",
+      "speedKmh": 51.215695631339266,
+      "draws": 2723,
+      "maxTextureUnit": 31
+    },
+    {
+      "id": "ferrari",
+      "speedKmh": 69.70753883263174,
+      "draws": 3192,
+      "maxTextureUnit": 31
+    },
+    {
+      "id": "supra",
+      "speedKmh": 39.92533889245037,
+      "draws": 3193,
+      "maxTextureUnit": 31
+    }
+  ],
+  "uniqueShaderPairs": 128,
+  "method": "production HTML asset loading, physics and garage with instrumented WebGL; hard 32-unit activeTexture gate; native image checks separate"
+}

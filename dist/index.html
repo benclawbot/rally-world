@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#0b1013">
-<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><title>Rally World V113 · Open World &amp; WRC Stages</title><script src="pwa-v109.js" defer></script>
+<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><title>Rally World V114 · Open World &amp; WRC Stages</title><script src="pwa-v109.js" defer></script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:none;-webkit-user-select:none;user-select:none}
 :root{color-scheme:dark;--gold:#ffd255;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;--edge:clamp(17px,2.55vw,52px)}
@@ -167,6 +167,22 @@ td:last-child,#pad{color:var(--gold)}
 @media(max-height:520px) and (min-width:691px){#cars img,#cars span{display:none}#garage #showroom{height:38dvh}#bay{margin:6px 0}#garage{padding:10px}#garage footer{margin-top:6px}}
 
 /* PLAYER_REPLAY_CSS */
+/* V114 cinematic finish, restrained rally broadcast overlay. */
+#finish-cinema{position:fixed;inset:0;z-index:8;isolation:isolate;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;color:#fff;background:linear-gradient(180deg,#0009,transparent 24%,transparent 70%,#000b);padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));font-family:Arial,sans-serif}
+#finish-cinema[hidden]{display:none!important}
+#finish-cinema-fade{position:absolute;inset:0;background:#000;opacity:0;z-index:-1;pointer-events:none}
+#finish-cinema .finish-bar{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+#finish-cinema .finish-kicker{display:inline-block;margin:8px 0 4px;padding:5px 8px;background:var(--gold);color:#121519;font:900 italic 11px Arial;letter-spacing:.12em}
+#finish-cinema h2{font:900 italic clamp(21px,4vw,44px)/1.03 Arial;margin:4px 0 0;text-shadow:0 1px 6px #000;overflow-wrap:anywhere}
+#finish-cinema-time{font:900 italic clamp(21px,4vw,42px)/1 var(--mono);margin-top:12px;color:#fff;text-shadow:0 2px 6px #000;white-space:nowrap}
+#finish-cinema .finish-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+#finish-cinema .finish-progress{width:min(190px,35vw);height:3px;background:#ffffff45;overflow:hidden;margin:0 0 8px}
+#finish-cinema-progress{display:block;height:100%;width:0;background:var(--gold);transition:width .12s linear}
+#finish-cinema small{font:700 10px var(--mono);letter-spacing:.08em;text-shadow:0 2px 4px #000}
+#finish-cinema-skip{pointer-events:auto;touch-action:manipulation;min-height:44px;padding:0 16px;background:#101b24ed;color:#fff;border:1px solid #ffffff9c;border-bottom:2px solid var(--gold);font:800 13px Arial;white-space:nowrap}
+#finish-cinema-skip:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){#finish-cinema-progress{transition:none}}
+@media(max-height:430px){#finish-cinema h2{font-size:22px}#finish-cinema-time{font-size:22px}#finish-cinema-skip{min-height:38px}}
 #replay-panel{position:fixed;inset:0;z-index:7;pointer-events:none;color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(9px,2.4vw,22px);text-shadow:0 2px 7px #000}
 #replay-panel .replay-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
 #replay-panel .replay-tag{display:inline-flex;align-items:center;gap:7px;font:700 10px var(--mono);letter-spacing:.12em;color:var(--gold);background:#081015d9;padding:7px 10px;border-left:2px solid var(--gold)}
@@ -574,6 +590,11 @@ body.touch-drive-v103 #mode-pause{display:none}
     </div>
   </article>
 </div>
+<section id="finish-cinema" hidden aria-label="Finishing cinematic">
+ <div id="finish-cinema-fade" aria-hidden="true"></div>
+ <div class="finish-bar"><div><span class="finish-kicker">STAGE COMPLETE</span><h2 id="finish-cinema-stage"></h2></div><strong id="finish-cinema-time"></strong></div>
+ <div class="finish-foot"><div><div class="finish-progress" aria-hidden="true"><i id="finish-cinema-progress"></i></div><small>FLYING FINISH · ACTUAL RUN</small></div><button id="finish-cinema-skip" type="button" aria-label="Skip cinematic and show results">Results ▸</button></div>
+</section>
 <div id="finish" hidden><article><div class="stamp">RALLY WORLD &nbsp; / &nbsp; FINISH</div><h1 id="result"></h1><p id="best"></p><p id="finish-replay-note"></p><p class="pad-guide">Joypad: stick / D-pad to move · A / ✕ to select · B / ○ to replay</p><div class="actions"><button class="primary" id="again">Drive again</button><button class="secondary" id="replay" disabled>Replay run</button><button class="secondary" id="stage-finish">Stages</button><button class="secondary" id="garage-finish">Cars</button></div></article></div>
 <section id="regional-trial-result" role="dialog" aria-modal="true" aria-labelledby="regional-trial-result-title" hidden><article class="trial-result-card"><div class="stamp">RALLY WORLD · REGIONAL RACE</div><h2 id="regional-trial-result-title"></h2><p id="regional-trial-result-name"></p><strong id="regional-trial-result-time"></strong><p id="regional-trial-result-note"></p><div class="actions"><button class="primary" id="regional-trial-retry">Race again</button><button class="secondary" id="regional-trial-leave">Resume free drive</button></div></article></section>
 <section id="replay-panel" aria-label="Completed rally replay" hidden>
@@ -702,5 +723,5 @@ body.touch-drive-v103 #mode-pause{display:none}
  <footer class="atlas-footer"><span class="atlas-input-desktop">Mouse: choose point or race · Wheel: zoom</span><span id="map-pad-help">Y opens gamepad commands.</span><span class="atlas-footer-mark">RALLY WORLD <i></i> EXPLORATION</span></footer>
 </section>
 
-<script src="rally-8be07272451bed04.js"></script>
+<script src="rally-1f3230700dbbe31d.js"></script>
 </body></html>

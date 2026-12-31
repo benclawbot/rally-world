@@ -4,9 +4,19 @@
 
 *Hero illustration is photorealistic concept art; the gameplay and garage images below are actual engine renders.*
 
-**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=113)** · Desktop and mobile
+**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=114)** · Desktop and mobile
 
 Explore a 576 km² open world based on the supplied map's traced road network, or race eight timed WRC-inspired stages from Welsh mud to Swedish snow. Formerly Fir Pass Rally; the original public URL remains valid.
+
+## V114 · Eroded terrain and flying finish
+
+- Removed all 32 decorative numbered marshal panels and posts; preserved real navigation and pace notes, tape, spectators and shelters. Offset canopy crossing braces to avoid overlapping depth surfaces.
+- Offline hydraulic runoff/sediment transport, wind deflation/deposition and thermal erosion for all eight rally stages, applied to the real stage terrain meshes, with terrain-adapted material facies. Road and collision-array geometry stay exact; existing vegetation roots stay seated and Sweet Lamb's LiDAR-derived detail remains. Erosion is baked compactly, not a new per-frame graphics pass.
+- At the finish, one stationary trackside pass-by of the actual recorded run, then fade to results. Skippable by keyboard, controller or touch. Original result and full replay preserved.
+
+![Actual native pass-by frames from the finish sequence](docs/audit-v114/finish-pass-by-native.jpg)
+
+[Technical audit and actual comparison images](docs/audit-v114/README.md). No physical integrated GPU FPS claim.
 
 ## V113 · Rally road, winter, chassis and sound realism
 

@@ -1,0 +1,226 @@
+{
+  "fir": {
+    "id": "fir-pass",
+    "typ": "fir",
+    "origin": [
+      -88,
+      -48
+    ],
+    "NX": 102,
+    "NZ": 469,
+    "step": 4,
+    "stagePack": "earth.raw.gz",
+    "sourceVertices": 150944,
+    "unit": 0.04,
+    "packedBytes": 11514,
+    "changed": 8672,
+    "minDelta": -2.56,
+    "maxDelta": 2.7600000000000002,
+    "rmsDelta": 0.5772315887091047,
+    "hydraulicErodedM3": 87675.3,
+    "hydraulicDepositedM3": 14084.3,
+    "windMovedM3": 3538.39,
+    "thermalMovedM3": 2067.38,
+    "passes": [
+      36,
+      24
+    ],
+    "streamPower": 1.1
+  },
+  "fin": {
+    "id": "ouninpohja",
+    "typ": "fin",
+    "origin": [
+      -228,
+      -156
+    ],
+    "NX": 124,
+    "NZ": 601,
+    "step": 4,
+    "stagePack": "ouninpohja-b84de2abe3fcfb.bin.gz",
+    "sourceVertices": 270916,
+    "unit": 0.04,
+    "packedBytes": 26089,
+    "changed": 22473,
+    "minDelta": -1.32,
+    "maxDelta": 2.36,
+    "rmsDelta": 0.5425537987776121,
+    "hydraulicErodedM3": 140344.0,
+    "hydraulicDepositedM3": 52357.4,
+    "windMovedM3": 15625.3,
+    "thermalMovedM3": 108.96,
+    "passes": [
+      39,
+      26
+    ],
+    "streamPower": 1.22
+  },
+  "por": {
+    "id": "fafe",
+    "typ": "por",
+    "origin": [
+      -356,
+      -156
+    ],
+    "NX": 129,
+    "NZ": 525,
+    "step": 4,
+    "stagePack": "fafe-e6425f2373cf71.bin.gz",
+    "sourceVertices": 247372,
+    "unit": 0.04,
+    "packedBytes": 23021,
+    "changed": 19706,
+    "minDelta": -1.8800000000000001,
+    "maxDelta": 3.64,
+    "rmsDelta": 0.5942778933992527,
+    "hydraulicErodedM3": 139690.0,
+    "hydraulicDepositedM3": 44343.8,
+    "windMovedM3": 50558.8,
+    "thermalMovedM3": 189.062,
+    "passes": [
+      48,
+      32
+    ],
+    "streamPower": 1.58
+  },
+  "sar": {
+    "id": "monte-lerno",
+    "typ": "sar",
+    "origin": [
+      -200,
+      -156
+    ],
+    "NX": 148,
+    "NZ": 505,
+    "step": 4,
+    "stagePack": "monte-lerno-fee674c815304b.bin.gz",
+    "sourceVertices": 315452,
+    "unit": 0.04,
+    "packedBytes": 23579,
+    "changed": 20392,
+    "minDelta": -1.48,
+    "maxDelta": 3.48,
+    "rmsDelta": 0.542895914959266,
+    "hydraulicErodedM3": 120544.0,
+    "hydraulicDepositedM3": 46227.6,
+    "windMovedM3": 67925.2,
+    "thermalMovedM3": 112.087,
+    "passes": [
+      48,
+      32
+    ],
+    "streamPower": 1.7
+  },
+  "alp": {
+    "id": "turini-entrevaux",
+    "typ": "alp",
+    "origin": [
+      -108,
+      -156
+    ],
+    "NX": 233,
+    "NZ": 313,
+    "step": 4,
+    "stagePack": "turini-entrevaux-9bca27817a15aa.bin.gz",
+    "sourceVertices": 317000,
+    "unit": 0.04,
+    "packedBytes": 21598,
+    "changed": 18786,
+    "minDelta": -3.92,
+    "maxDelta": 3.92,
+    "rmsDelta": 1.229782902166022,
+    "hydraulicErodedM3": 258935.0,
+    "hydraulicDepositedM3": 99041.9,
+    "windMovedM3": 37195.1,
+    "thermalMovedM3": 7956.39,
+    "passes": [
+      48,
+      32
+    ],
+    "streamPower": 1.6
+  },
+  "swe": {
+    "id": "vargasen",
+    "typ": "swe",
+    "origin": [
+      -488,
+      -156
+    ],
+    "NX": 150,
+    "NZ": 607,
+    "step": 4,
+    "stagePack": "vargasen-7bf9a75311c966.bin.gz",
+    "sourceVertices": 360520,
+    "unit": 0.04,
+    "packedBytes": 24369,
+    "changed": 20028,
+    "minDelta": -0.48,
+    "maxDelta": 1.48,
+    "rmsDelta": 0.1856762524710883,
+    "hydraulicErodedM3": 41352.4,
+    "hydraulicDepositedM3": 18350.6,
+    "windMovedM3": 48937.5,
+    "thermalMovedM3": 53.8902,
+    "passes": [
+      37,
+      24
+    ],
+    "streamPower": 1.15
+  },
+  "ger": {
+    "id": "panzerplatte",
+    "typ": "ger",
+    "origin": [
+      -256,
+      -156
+    ],
+    "NX": 204,
+    "NZ": 417,
+    "step": 4,
+    "stagePack": "panzerplatte-0f7188b598981b.bin.gz",
+    "sourceVertices": 245488,
+    "unit": 0.04,
+    "packedBytes": 23344,
+    "changed": 20046,
+    "minDelta": -1.84,
+    "maxDelta": 2.64,
+    "rmsDelta": 0.6123820298178095,
+    "hydraulicErodedM3": 141934.0,
+    "hydraulicDepositedM3": 48880.9,
+    "windMovedM3": 12330.9,
+    "thermalMovedM3": 0.00740436,
+    "passes": [
+      43,
+      28
+    ],
+    "streamPower": 1.45
+  },
+  "wal": {
+    "id": "sweet-lamb",
+    "typ": "wal",
+    "origin": [
+      -172,
+      -156
+    ],
+    "NX": 111,
+    "NZ": 480,
+    "step": 4,
+    "stagePack": "sweet-lamb-lidar-v113-5892a4599df9ca.bin.gz",
+    "sourceVertices": 226416,
+    "unit": 0.04,
+    "packedBytes": 22637,
+    "changed": 19788,
+    "minDelta": -3.84,
+    "maxDelta": 3.84,
+    "rmsDelta": 1.3522266338915065,
+    "hydraulicErodedM3": 370066.0,
+    "hydraulicDepositedM3": 64798.9,
+    "windMovedM3": 18455.8,
+    "thermalMovedM3": 139.7,
+    "passes": [
+      54,
+      36
+    ],
+    "streamPower": 1.72
+  }
+}

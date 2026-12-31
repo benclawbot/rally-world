@@ -59,18 +59,7 @@ function stageStoryV113(a){
    const q=at(u,v,z(u,v)-.055),n=number%8,u0=(n+.012)/8,u1=(n+.988)/8,v0=(+p.cold+.012)*.5,v1=(+p.cold+.987)*.5,h=size*1.905,w=h*.225;
    quad([q,q,q,q],[.97,.98,.96],30,[[u0,v1],[u1,v1],[u1,v0],[u0,v0]],[[-w,0,0],[w,0,0],[w,h,0],[-w,h,0]]);
   }
-  // A real-size numbered marshal checkpoint board: panel, powder-coated frame,
-  // leg, diagonal high visibility paint and black-over-white stencil digits.
-  const boardU=sign*(compact?-.2:-1.5),boardV=compact?-.68:-2.8,bottom=z(boardU,boardV)+(p.style==="snow"?.89:.64);
-  pole(boardU,boardV+.03,z(boardU,boardV)-.07,bottom+.72,.055,steel);
-  rect(boardU,boardV+.025,.68,.045,.0+bottom,.63,dark);
-  face(boardU,boardV-.003,.64,.59,bottom+.02,white);
-  face(boardU,boardV-.013,.64,.12,bottom+.49,p.posts,40);
-  const bits=[63,6,91,79,102,109,125,7,127,111],seg=[[0,1,1,1],[1,1,1,.5],[1,.5,1,0],[0,0,1,0],[0,.5,0,0],[0,1,0,.5],[0,.5,1,.5]];
-  function digit(v,off){for(let j=0;j<7;j++)if(bits[v]&(1<<j)){const [x,y,X,Y]=seg[j],u=boardU+off+(x-.5)*.15,vv=boardU+off+(X-.5)*.15,h=bottom+.09+y*.29,H=bottom+.09+Y*.29;
-    face((u+vv)/2,boardV-.018,Math.abs(vv-u)+.022,Math.abs(H-h)+.022,Math.min(h,H)-.011,dark);
-  }}
-  digit(Math.floor((ordinal+1)/10),-.11);digit((ordinal+1)%10,.11);
+  // V114: marshal pockets intentionally have no decorative numbered boards.
   // Barrier ribbon stretched along the event pocket only, safely outside all
   // road corridors. The tape visually ties the marshals and fans to a viewing zone.
   for(const v of compact?[-.7,.8]:[-1.8,.2,2.2]){
@@ -86,7 +75,7 @@ function stageStoryV113(a){
    // sloped sewn fabric, real overhang, tabletop, radio case, and operator.
    const A=1.03,B=.85,top=1.88;
    for(const u of [-A,A])for(const v of [-B,B])pole(u,v,z(u,v)-.05,top,.044,steel);
-   for(const v of [-B,B]){rod([-A,v,top-.42],[A,v,top],.033,steel);rod([A,v,top-.42],[-A,v,top],.033,steel);}
+   for(const v of [-B,B]){rod([-A,v,top-.42],[A,v,top],.033,steel);rod([A,v+.02,top-.42],[-A,v+.02,top],.033,steel);}
    const ring=[[-A-.13,-B-.13,top],[A+.13,-B-.13,top],[A+.13,B+.13,top],[-A-.13,B+.13,top]];
    for(let i=0;i<4;i++){const j=(i+1)%4,m0=ring[i],m1=ring[j],color=p.cover.map(v=>v*(.9+.055*i));q([m0,m1,[0,0,top+.43],[0,0,top+.43]],color);
     q([[m0[0],m0[1],top-.19],[m1[0],m1[1],top-.19],m1,m0],color.map(v=>v*.80));

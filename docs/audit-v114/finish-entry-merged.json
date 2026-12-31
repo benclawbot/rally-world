@@ -1,0 +1,53 @@
+{
+  "passed": true,
+  "report": [
+    {
+      "method": "auto",
+      "actualFinalSectorTicks": 291,
+      "finishClock": 9.683333333333424,
+      "replayDuration": 9.683333333333422,
+      "clipStart": 4.658861959068505,
+      "clipLength": 5.024471374264917,
+      "maxTextureUnit": 31,
+      "finishImmutable": true,
+      "normalReplayFromStart": true,
+      "hits": 0
+    },
+    {
+      "method": "keyboard",
+      "actualFinalSectorTicks": 291,
+      "finishClock": 9.683333333333424,
+      "replayDuration": 9.683333333333422,
+      "clipStart": 4.658861959068505,
+      "clipLength": 5.024471374264917,
+      "maxTextureUnit": 31,
+      "finishImmutable": true,
+      "normalReplayFromStart": true,
+      "hits": 0
+    },
+    {
+      "method": "controller",
+      "actualFinalSectorTicks": 291,
+      "finishClock": 9.683333333333424,
+      "replayDuration": 9.683333333333422,
+      "clipStart": 4.658861959068505,
+      "clipLength": 5.024471374264917,
+      "maxTextureUnit": 31,
+      "finishImmutable": true,
+      "normalReplayFromStart": true,
+      "hits": 0
+    },
+    {
+      "method": "touch",
+      "actualFinalSectorTicks": 291,
+      "finishClock": 9.683333333333424,
+      "replayDuration": 9.683333333333422,
+      "clipStart": 4.658861959068505,
+      "clipLength": 5.024471374264917,
+      "maxTextureUnit": 31,
+      "finishImmutable": true,
+      "normalReplayFromStart": true,
+      "hits": 0
+    }
+  ]
+}

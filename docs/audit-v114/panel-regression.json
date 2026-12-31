@@ -1,0 +1,94 @@
+{
+  "status": "PASS",
+  "count": 32,
+  "stages": [
+    {
+      "stage": "fir-pass",
+      "pockets": 4,
+      "panelsRemoved": 4,
+      "verticesRemoved": 336,
+      "facesRemoved": 84,
+      "bytesRemoved": 16128,
+      "remainingFixturesIdenticalExceptStaggeredBraceVertices": 0,
+      "originalGeometryByteIdentical": true,
+      "collisionIDsIdentical": true
+    },
+    {
+      "stage": "ouninpohja",
+      "pockets": 4,
+      "panelsRemoved": 4,
+      "verticesRemoved": 336,
+      "facesRemoved": 84,
+      "bytesRemoved": 16128,
+      "remainingFixturesIdenticalExceptStaggeredBraceVertices": 64,
+      "originalGeometryByteIdentical": true,
+      "collisionIDsIdentical": true
+    },
+    {
+      "stage": "fafe",
+      "pockets": 4,
+      "panelsRemoved": 4,
+      "verticesRemoved": 336,
+      "facesRemoved": 84,
+      "bytesRemoved": 16128,
+      "remainingFixturesIdenticalExceptStaggeredBraceVertices": 32,
+      "originalGeometryByteIdentical": true,
+      "collisionIDsIdentical": true
+    },
+    {
+      "stage": "monte-lerno",
+      "pockets": 4,
+      "panelsRemoved": 4,
+      "verticesRemoved": 336,
+      "facesRemoved": 84,
+      "bytesRemoved": 16128,
+      "remainingFixturesIdenticalExceptStaggeredBraceVertices": 64,
+      "originalGeometryByteIdentical": true,
+      "collisionIDsIdentical": true
+    },
+    {
+      "stage": "turini-entrevaux",
+      "pockets": 4,
+      "panelsRemoved": 4,
+      "verticesRemoved": 336,
+      "facesRemoved": 84,
+      "bytesRemoved": 16128,
+      "remainingFixturesIdenticalExceptStaggeredBraceVertices": 0,
+      "originalGeometryByteIdentical": true,
+      "collisionIDsIdentical": true
+    },
+    {
+      "stage": "vargasen",
+      "pockets": 4,
+      "panelsRemoved": 4,
+      "verticesRemoved": 336,
+      "facesRemoved": 84,
+      "bytesRemoved": 16128,
+      "remainingFixturesIdenticalExceptStaggeredBraceVertices": 64,
+      "originalGeometryByteIdentical": true,
+      "collisionIDsIdentical": true
+    },
+    {
+      "stage": "panzerplatte",
+      "pockets": 4,
+      "panelsRemoved": 4,
+      "verticesRemoved": 336,
+      "facesRemoved": 84,
+      "bytesRemoved": 16128,
+      "remainingFixturesIdenticalExceptStaggeredBraceVertices": 64,
+      "originalGeometryByteIdentical": true,
+      "collisionIDsIdentical": true
+    },
+    {
+      "stage": "sweet-lamb",
+      "pockets": 4,
+      "panelsRemoved": 4,
+      "verticesRemoved": 336,
+      "facesRemoved": 84,
+      "bytesRemoved": 16128,
+      "remainingFixturesIdenticalExceptStaggeredBraceVertices": 32,
+      "originalGeometryByteIdentical": true,
+      "collisionIDsIdentical": true
+    }
+  ]
+}

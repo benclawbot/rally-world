@@ -1,0 +1,12 @@
+#include <bits/stdc++.h>
+using namespace std;
+vector<float> readf(string p){ifstream f(p,ios::binary|ios::ate);vector<float> a(f.tellg()/4);f.seekg(0);f.read((char*)a.data(),a.size()*4);return a;}
+int main(int n,char**a){if(n!=7)return 1;string p=a[1];float x0=stof(a[2]),y0=stof(a[3]),step=stof(a[6]);int nx=stoi(a[4]),ny=stoi(a[5]),N=nx*ny;vector<float> v=readf(p+".verts"),r=readf(p+".road"),H(N,-INFINITY),D(N,INFINITY),P(N,INFINITY);int valid=0;auto tri=[&](const float *q,const float*t,const float*u){double ax=t[0]-q[0],ay=t[1]-q[1],bx=u[0]-q[0],by=u[1]-q[1],det=ax*by-ay*bx;if(abs(det)<.000001)return;int lx=max(0,(int)ceil((min({q[0],t[0],u[0]})-x0)/step-1e-5)),ux=min(nx-1,(int)floor((max({q[0],t[0],u[0]})-x0)/step+1e-5)),ly=max(0,(int)ceil((min({q[1],t[1],u[1]})-y0)/step-1e-5)),uy=min(ny-1,(int)floor((max({q[1],t[1],u[1]})-y0)/step+1e-5));for(int y=ly;y<=uy;y++)for(int x=lx;x<=ux;x++){double dx=x0+x*step-q[0],dy=y0+y*step-q[1],s=(dx*by-dy*bx)/det,t0=(ax*dy-ay*dx)/det;if(s>=-1e-5&&t0>=-1e-5&&s+t0<=1.00001){int k=y*nx+x;float h=q[2]+s*(t[2]-q[2])+t0*(u[2]-q[2]);H[k]=max(H[k],h);}}};
+for(size_t i=0;i+47<v.size();i+=48){float tag=v[i+11];if(tag==2){tri(&v[i],&v[i+12],&v[i+24]);tri(&v[i],&v[i+24],&v[i+36]);}else if(tag!=0&&tag!=1){ // Protect solid props / signage / existing nonterrain quads from erosion; story props harmless but protected too.
+ float lx=INFINITY,ly=INFINITY,ux=-INFINITY,uy=-INFINITY;for(int k=0;k<4;k++){const float*q=&v[i+12*k];lx=min(lx,q[0]);ly=min(ly,q[1]);ux=max(ux,q[0]);uy=max(uy,q[1]);}if(ux-lx>100||uy-ly>100)continue;for(int y=max(0,(int)floor((ly-12-y0)/step));y<=min(ny-1,(int)ceil((uy+12-y0)/step));y++)for(int x=max(0,(int)floor((lx-12-x0)/step));x<=min(nx-1,(int)ceil((ux+12-x0)/step));x++){float xx=x0+x*step,yy=y0+y*step;P[y*nx+x]=min(P[y*nx+x],hypot(max({0.f,lx-xx,xx-ux}),max({0.f,ly-yy,yy-uy})));}
+ }}
+// Exact distance to all road samples with 120m support; subtract authored halfwidth.
+for(size_t i=0;i+2<r.size();i+=3){float xx=r[i],yy=r[i+1],w=r[i+2];for(int y=max(0,(int)floor((yy-140-y0)/step));y<=min(ny-1,(int)ceil((yy+140-y0)/step));y++)for(int x=max(0,(int)floor((xx-140-x0)/step));x<=min(nx-1,(int)ceil((xx+140-x0)/step));x++){D[y*nx+x]=min(D[y*nx+x],hypot(x0+x*step-xx,y0+y*step-yy)-w);}}
+for(int i=0;i<N;i++){if(!isfinite(H[i])){H[i]=NAN;D[i]=0;P[i]=0;}else{valid++;if(!isfinite(D[i]))D[i]=140;if(!isfinite(P[i]))P[i]=999;}}
+ofstream o(p+".raw",ios::binary);o.write((char*)H.data(),N*4);o.write((char*)D.data(),N*4);o.write((char*)P.data(),N*4);cout<<valid<<" valid nodes, "<<N<<" grid\n";
+}

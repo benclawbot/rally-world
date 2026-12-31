@@ -1,0 +1,23 @@
+# V114 Flying Finish — single pass-by view and fade
+
+A private finish-only replay director renders the actual last section of the sealed player tape. It plans one stationary trackside tripod, checks the recorded approach, passing and departure against the existing terrain and solid/foliage clearance, then uses the original low-pass panning optics for the entire shot. No chase shot, no camera cut, no synthetic car motion, no external video or music. It adapts to actual recorded speed, shortening or widening the stationary placement search if needed. The original finish time and personal best are committed immediately; a short black fade during the final .60 seconds followed by a .16-second end hold reveals the unchanged result menu. Keyboard Escape/Space/Enter/P, controller A/B/Menu and touch Results button can skip. The full replay remains selectable from the beginning, audio preference and fullscreen unchanged. DNF, unplayable tape, non-genuine pass (under 10m movement or recovery during the clip) and no safe camera bypass the presentation. No new shaders, texture units or render passes, no added simulation work during a live stage.
+
+## Reproduction
+
+- For a new checkout: `python apply-finish.py <input dist dir> <output dir>` then `python fast-finish.py <output/rally.js> <new JS>`. For the V113 base retained here, apply apply-finish.py, then refine-finish.py, then fast-finish.py (each once).
+- If the earlier d8025af patch is already integrated, run `refine-finish.py` then `fast-finish.py` once on that merged JS.
+- Isolated final optimized candidate SHA256 74cb6916507231feada3770a0460ef2510b5c14beabedb500ef12af786df13e3.
+- Portable test scripts are retained in tools/audit-v114. `node tools/audit-v114/test-finish-cinema.cjs` exercises actual release HTML/entry, real Fafe final 124m, normal production UI and fade.
+- `node tools/audit-v114/test-finish-all-stages.cjs` runs actual complete stages with native game physics and real tape, camera projection checks, and original replay event/audio suite.
+- `RALLY_TEST_SOURCE=dist/rally.js node tools/audit-v114/test-finish-speed-matrix.cjs` creates three independently controlled genuine final-sector approaches per stage, using actual terrain/foliage and the car's physics.
+- trace-finish.cjs extends the original actual renderer-command recorder. Use RALLY_WIDTH=1600 RALLY_HEIGHT=900 RALLY_GPU_PROFILE=hardware RALLY_RENDER_SCALE=1 RALLY_FINISH_TRACE_V114=1 node trace-finish.cjs 0 <outprefix> dist/rally.js fafe; then python tools/audit-v109/replay-supra.py <outprefix> normal.
+
+## Observed verification
+
+- All eight complete WRC recordings: 15,940 m, 587 retained physical keyframes, normal replay/event/audio tests passed. 792 full-car projections across 16:9, 19.5:9 and 9:16, zero camera cuts, exact fixed tripod position, no full-body clipping. This first proof was with the same single-camera logic before expanded/fast fallback; final combined root should rerun.
+- Final optimized search: 24 actual completed final-sector approaches (8 stages × 3 speed requests, actual finish 30.77–75.89 km/h, all zero contacts). 2,952 full-car projections, three aspects, all static low-pass cameras with visible approach and receding distance, no cuts or clipping. Adaptive clips 1.65–6.4s. Dense slow Fir Pass required expanded placement. No arbitrary fallback camera. See fast-matrix.json.
+- Actual production-entry Fafe four variants: auto, keyboard, controller, touch; each drove real last 124m in 291 frames/9.683s physical time, zero contacts. Chosen single clip 5.024s; auto fade increased monotonically to black before results; finished physical state, personal best, audio/fullscreen settings immutable, ordinary full replay starts at zero. Highest active texture index 31. Entry test was rerun against the single-shot version before fast search; final integrated root reruns.
+- Native Mesa GLES3 actual real Fafe finish 1600×900: five authentic frames from the same stationary pan, approaching then close side profile then checkered finish marker departure. 23 programs, 5,912 recorded commands, zero GL errors. Viewed native-fast-0001, 0003, 0005-low-pass.jpg. Native captures are actual game render without DOM overlay; fade/skip overlay verified by instrumented production entry, not a physical browser image.
+- One-time finish camera plan median paired matrix 343.2ms exhaustive vs 206.9ms optimized; worst 1320.8→980.0ms, best optimized 10.7ms in cloud VM. This is not a physical-PC performance measurement, and zero new live driving work. Native GPU compatibility, controller feel and target FPS remain physical-PC testing.
+
+No source art or music added. Fade only affects a CSS overlay; no new GPU rendering pipeline.
