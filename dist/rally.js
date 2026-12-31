@@ -11351,6 +11351,45 @@ return {renderer,create,advance,update,raster,forces,profile,mapFace,geoIndex,sp
 })();
 // RALLY_BODY_WATER_V86_END
 
+// RALLY_SNOW_COVER_V113_BEGIN
+// Falling snow settles on the car, airflow strips it and a warm bonnet melts it.
+// Visual only: one bounded state per car and one uniform; no textures, draws or physics.
+const RallySnowCoverV113=(()=>{
+ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+ const smooth=(a,b,v)=>{const q=clamp((v-a)/(b-a),0,1);return q*q*(3-2*q);};
+ // Same source as the airborne flakes, so cover never appears without snowfall.
+ function snowfall(x,stage,k){const w=x.weather;return clamp(w?w.snow||0:(k==='swe'?.64:0),0,1);}
+ function rates(fall,speed){return {gain:.11*fall,loss:.00007*speed*speed+(fall>.02?.002:.018)};}
+ // Exact exponential step: the same result at 30, 60 or 144 Hz.
+ function step(load,dt,fall,speed){
+  const {gain,loss}=rates(fall,speed),total=gain+loss,eq=gain/total;
+  return eq+(load-eq)*Math.exp(-total*dt);
+ }
+ function update(s,time,fall,speed){
+  if(!Number.isFinite(time))return s;
+  const dt=time-s.time;s.time=time;
+  // First sight, restart or replay seek: a light dusting matched to conditions.
+  if(!(dt>=-.04&&dt<=1.5)){const r=rates(fall,speed);s.load=.55*r.gain/(r.gain+r.loss);s.warm=.35;return s;}
+  if(dt<=0)return s;
+  s.load=step(s.load,dt,fall,speed);
+  s.warm=1-(1-s.warm)*Math.exp(-dt/70);
+  return s;
+ }
+ const create=()=>({time:NaN,load:0,warm:.35});
+ function renderer(gl,k,stage){
+  const states=new Map();
+  return {set(u,v,x,id){
+   if(u.rwSnowCar==null)return;
+   let s=states.get(id);if(!s)states.set(id,s=create());
+   const speed=Math.hypot(v.velocity||0,v.side||0);
+   update(s,x.t??x.info?.[0]??0,snowfall(x,stage,k),speed);
+   gl.uniform4f(u.rwSnowCar,s.load,smooth(4,28,speed),s.warm,0);
+  }};
+ }
+ return {renderer,create,update,step,snowfall};
+})();
+// RALLY_SNOW_COVER_V113_END
+
  function makeVehicle(gl,mesh,stage,small,bind,compile,wreckRaw,waterUnitV86){
  const k=stage?.typ||"fir",axis=climates[k][0],res=stage?.world?(small?384:768):(small?256:512);
  // World, trail, shadows, probes and environment pipelines outlive the player's body.
@@ -11359,6 +11398,7 @@ return {renderer,create,advance,update,raster,forces,profile,mapFace,geoIndex,sp
  const dz=new Float32Array(4),wz=new Float32Array(4),damagedQA=new URLSearchParams(typeof location!=='undefined'?location.search:'').get('qa')==='1';
  const stats={active:false,applied:0,updates:0,shadowInvalidations:0,depthDraws:0,damageDraws:0,warmRenders:0,wreckWarmRenders:0,wreckDepthDraws:0,wreckDraws:0,wreckBufferBytes:0,wrecked:false,wreckActive:false,car:null,zones:[0,0,0,0],wreckZones:[0,0,0,0],maxDisplacementBound:.25};
  const bodyRain86=RallyBodyRainV86.renderer(gl,bind,k,damagedQA,waterUnitV86,stage);
+ const snowCover113=RallySnowCoverV113.renderer(gl,k,stage);
  if(damagedQA)globalThis.RallyDamageRenderQA={set(state){override=state||null},get stats(){return {...stats,zones:stats.zones.slice(),wreckZones:stats.wreckZones.slice()}}};
  function stageBody(bytes,spec,wreckRaw){
   const buffers=unpackSedan(bytes,spec),roofCull=roofCullRanges(buffers,spec);
@@ -11522,7 +11562,7 @@ return {renderer,create,advance,update,raster,forces,profile,mapFace,geoIndex,sp
   gl.uniform4fv(u.eye,x.eye);gl.uniform4fv(u.info,x.info);
   gl.uniform4f(u.state,v.brake,x.gear<0?1:0,x.ambient,Math.min(1,Math.max(0,x.s*.002)));
   gl.uniform4fv(u.soilState,v.soilState||[0,0,0,0]);
-  updateBodyWaterFlow(gl,u,v);bodyRain86.set(u,v,x,currentBody.vehicleID);
+  updateBodyWaterFlow(gl,u,v);bodyRain86.set(u,v,x,currentBody.vehicleID);snowCover113.set(u,v,x,currentBody.vehicleID);
   if(u.playerLampPower!=null){
    const light=Math.max(0,Math.min(1,x.weather?.lamps??(k==="alp"?1:0)));
    // Severe front impact stays damaged. Lenses on an intact running car are
@@ -11676,6 +11716,12 @@ uniform vec4 probeBlend,previousOrigin,currentOrigin;
 in vec3 P,N;centroid in vec3 C,rest;
 flat in int part;
 uniform vec4 eye,info,state,soilState;
+uniform vec4 rwSnowCar;
+float rwSnowNoise(vec2 p){
+ vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+ vec4 h=fract(sin(vec4(dot(i,vec2(12.99,78.23)),dot(i+vec2(1,0),vec2(12.99,78.23)),dot(i+vec2(0,1),vec2(12.99,78.23)),dot(i+vec2(1,1),vec2(12.99,78.23))))*43758.5453);
+ return mix(mix(h.x,h.y,f.x),mix(h.z,h.w,f.x),f.y);
+}
 uniform mat4 body;uniform highp vec4 bodyWaterFlow;uniform vec4 playerLampPower;
 uniform sampler2D grit;
 out vec4 pixel;
@@ -11868,6 +11914,18 @@ void main(){
  float groundAO=mix(.61,1.,smoothstep(.025,.61,rest.z));
  float ao=localAO*groundAO;
  if(part==6||part==7)ao*=.52;
+ // V113 settled snow: gravity keeps it on upward faces, clumps follow the body,
+ // airflow scours the nose and engine heat clears the bonnet first.
+ float rwSnowM=0.;
+ if(rwSnowCar.x>.004&&paint){
+  float up=smoothstep(.50,.90,normalize(N).z);
+  float nose=smoothstep(-.40,1.60,rest.y),bonnet=smoothstep(.70,1.20,rest.y);
+  float cover=rwSnowCar.x*(1.-.65*rwSnowCar.y*nose)*(1.-.75*rwSnowCar.z*bonnet);
+  float clump=.68*rwSnowNoise(rest.xy*5.3)+.32*rwSnowNoise(rest.xy*19.);
+  rwSnowM=up*smoothstep(-.05,.09,cover*1.15-clump);
+  albedo=mix(albedo,vec3(.90,.94,1.0)*(.88+.20*rwSnowNoise(rest.xy*63.)),rwSnowM);
+  rough=mix(rough,.90,rwSnowM);metalness*=1.-rwSnowM;blueBody*=1.-rwSnowM;
+ }
  // Keep diffuse/coat energies distinct: diffuse uses both sky and floor
  // bounce, whereas the glossy coat mirrors the REAL local scenery.
  vec3 env=linearColour(localIBL(R,filteredLobe(rough,n),reflectionMip));
@@ -11895,6 +11953,7 @@ void main(){
  // Vehicle paint has a thin clear coat over the actual livery; a gentle
  // orange-peel modulation breaks perfect toy-like plastic highlights.
  float clear=paint?pow(1.-mud,2.35)*mix(.14,.79,gloss)*mix(1.,${rain?"1.00":"0.820"},blueBody):0.;
+ clear*=1.-rwSnowM;
  float clearRough=filteredLobe(clamp(mix(${wet?".147":".183"},0.105,blueBody)+.48*mud+.24*(1.-gloss)+(fine.b-.5)*.030,.125,.68),n);
  vec3 Fcoat=min(fresnel(vec3(${rain?".046":".036"}),nV)*clear,vec3(.40));
  vec3 coated=vec3(0.);
@@ -12038,6 +12097,7 @@ function makeTracks(gl,k,compile){
  precision highp float;
  in vec3 mark;
  uniform sampler2D grit;
+ uniform float snowDaylight;
  out vec4 pixel;
  void main(){
    float l=abs(mark.x);
@@ -12057,11 +12117,12 @@ function makeTracks(gl,k,compile){
       style<2.5?mix(vec3(.22,.19,.16),vec3(.60,.63,.63),shoulder):
       style<3.5?vec3(.18,.133,.10):mix(vec3(.26,.37,.45),vec3(.65,.75,.80),shoulder);
     a=force*(core*.73*treadV113+shoulder*.48)*(.57+.63*grain.g);
+    if(style<2.5||style>3.5)pigment*=snowDaylight;
    }
    pixel=vec4(pigment,a);
  }`);
  const vao=gl.createVertexArray(),vbo=gl.createBuffer();
- const count=120,vertices=new Float32Array(6*6*count*2);
+ const count=120,snowCount=260,vertices=new Float32Array(6*6*snowCount*2);
  const previous=[];
  gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,vbo);
  gl.bufferData(gl.ARRAY_BUFFER,vertices.byteLength,gl.DYNAMIC_DRAW);
@@ -12078,15 +12139,16 @@ function makeTracks(gl,k,compile){
   const winter=surface==="swe"||surface==="alp"&&v.grip<.65||(weather?.snowCover||0)>.13;
   const gravel=surface==="fin"||surface==="sar"||(surface==="por"&&v.rough>.57);
   const style=winter?((weather?.temperature??-5)>-.9&&muddy?2:v.grip<.49?4:1):gravel&&muddy||surface==="wal"?3:0;
-  const imprint=style===1?.43:style===2?.38:style===4?.30:style===3?.30:gravel?.207:surface==="alp"?.066:0;
+  const imprint=style===1?.52:style===2?.38:style===4?.30:style===3?.30:gravel?.207:surface==="alp"?.066:0;
   const force=v.grounded&&!v.ford?Math.min(1,imprint+.49*press):0;
   const step=last?Math.hypot(v.pivots[0][0]-last.hub[0][0],v.pivots[0][1]-last.hub[0][1]):0;
-  if(!last||step>.096||last.touch!==v.grounded){
+  if(!last||step>(winter?.55:.096)||last.touch!==v.grounded||last.style!==style){
    const width=.116+.072*press;
-   previous.push({t:x.t,hub:v.pivots,force,style,travel:(last?.travel||0)+step,touch:v.grounded,
+   previous.push({t:x.t,hub:v.pivots,force,style,life:winter?22:6.8,travel:(last?.travel||0)+step,touch:v.grounded,
      cross:[v.model[0]*width,v.model[1]*width,v.model[2]*width]});
   }
-  while(previous.length>count||previous.length&&x.t-previous[0].t>6.8)previous.shift();
+  // Snow segments may remain for up to 22 seconds within the fixed history budget.
+  while(previous.length>(winter?snowCount:count)||previous.length&&x.t-previous[0].t>previous[0].life)previous.shift();
   let n=0;
   for(let i=1;i<previous.length;i++){
    const a=previous[i-1],b=previous[i];
@@ -12094,7 +12156,7 @@ function makeTracks(gl,k,compile){
    for(let j=0;j<2;j++){
     function corner(sample,d){
      const p=sample.hub[j],across=sample.cross;
-     const fade=Math.min(1,(6.8-x.t+sample.t)*.8);
+     const fade=Math.max(0,Math.min(1,(sample.life-x.t+sample.t)*.8));
      vertices[n++]=p[0]+across[0]*d;
      vertices[n++]=p[1]+across[1]*d;
      vertices[n++]=p[2]+across[2]*d+.017;
@@ -12108,6 +12170,7 @@ function makeTracks(gl,k,compile){
   gl.useProgram(pipeline.p);gl.bindVertexArray(vao);
   gl.bindBuffer(gl.ARRAY_BUFFER,vbo);gl.bufferSubData(gl.ARRAY_BUFFER,0,vertices,0,n);
   gl.uniformMatrix4fv(pipeline.u.vp,false,x.world);
+  if(pipeline.u.snowDaylight!=null)gl.uniform1f(pipeline.u.snowDaylight,Math.max(.14,Math.min(1,x.weather?.daylight??1)));
   gl.drawArrays(gl.TRIANGLES,0,n/6);
  };
 }
@@ -13619,7 +13682,7 @@ var{sin:le,cos:vs,abs:xl,sqrt:om,PI:ys,exp:Ms}=Math,wi=new C(1,0,0),Ss=new C(0,1
  this.rearSpin=(this.rearSpin-(this.burnSpeed?e*this.burnSpeed/.339:this.skid?e*this.skid.wheel/.339:travel*(1-this.rearLock)))%6.283185307179586;
  const rpmScale=rallyDrive().scale;this.rev=ne(this.rev,Math.min(8900*rpmScale,this.burnSpeed?Mt(this.burnSpeed,this.gear):Mt(this.vel,this.gear)+(this.shift>0&&this.dir<0?320*rpmScale:0)+(this.airborne?this.gas*700*rpmScale:0)),1-Ms(-e*20));
  this.limiting=!this.demo&&!this.done&&this.gas>.25&&this.shift<=0&&this.rev>=(this.limiting?8390:8600)*rpmScale;
- }}frame(e,t=!1){const cinemaMode=t,cinema=t==="cinematic"||t==="television"||t==="dynamic"||t==="finish",roof=t==="roof",body=t==="body",chase=t==="chase"||cinema||roof||body;if(chase)t=false;let[n,i,s,a,o]=ie(this.c,this.d),l=ie(this.c,this.d+1.24),c=ie(this.c,this.d-1.24),h=Math.atan((l[2]-c[2])/2.48),u=this.t,f=xl(this.vel),feedback=RallyStage.roadFeelProfile(this,Math.hypot(this.vel,this.side)),d=Math.min(1,f/14)*feedback.visual,p=feedback.lift+d*(.004*le(this.d*.84)+.002*le(this.d*2.04)+.0028*le(this.d*.45))+.018*this.crash*le(u*85)+.025*(this.landingShake||0)*le(u*47),g=d*(.0024*le(49*u)+.002*le(69*u)+.0036*le(17.7*u))+.019*this.crash*le(u*71)+.022*(this.landingShake||0)*le(u*58),m=h+this.grade+this.pitch*.62+g*.6+(this.airTrim||0),_=it(n+vs(a)*this.lat,i-le(a)*this.lat,s+1.334+o*this.lat+p+this.heave+this.rough+(this.air||0)-(this.bump||0)).multiply(Re(Mn,-a-this.yaw)).multiply(Re(wi,m)).multiply(Re(Ss,-o-this.crossfall+this.roll+this.rough*.76+g*.6)).multiply(it(.137,-.43,0)),y=null,b=this.d+50,S=Math.floor(b),M=this.c.lights?ne(this.c.lights[S],this.c.lights[S+1],b-S):1,I=t?new C(-.518+.014*le(u*3)*d,.463,.026+p):new C(0,.067,.001+p*.28),w=t?this.steer*.052+g*1.2:-.035+(y?-y.dx/1420:g+.004*le(u*3.2)*d),D=t?-.179+g*1.6:-.065+(y?y.dy/1400:g*.65),icView=t?"driver":"behind",sourceRhd=activeCockpitVariant==="works"&&!chase,behindClose=(!chase&&!t)?(sourceRhd?(I.x=-.02,I.y=.06,I.z=.14+p*.28,D=-.135+g*.65):activeCockpitVariant==="gr"?(I.x=-.16,I.y=.105,I.z=.065+p*.28,D=-.137+g*.65):I.x=-.18,1):0,icPose=chase?null:interiorCameraPose(icView,(sourceRhd&&t?I.x+=.828:I.x,I),sourceRhd&&!t?-w:w,D,this.interiorSettings?.[icView]),U=it(...I.toArray()).multiply(Re(Mn,-(icPose?.yaw??w))).multiply(Re(wi,ys/2+(icPose?.pitch??D))).multiply(Re(Mn,g*.53)),J=new O,X=.043,q=t?.51:sourceRhd?.51:.466;e<1.68&&(q*=Math.min(1.68/e,1.53)),J.makePerspective(-q*e*X,q*e*X,q*X,-q*X,X,4096);let $=J.clone().multiply(U.clone().invert()),k=$.clone().multiply(_.clone().invert()),ce=bs(-.518,1,-.315,Re(ws(vs(.237),-le(.237)),this.steer+(this.rackTrim||0))),he=Y(this.steer*.8+this.slip*.29,-.43,.87),[be,Ie,Ve,we,He,qt]=y?.head??[-.517+.03*he+.0025*d*le(u*3),.395-.018*he,.004+1.36*p,-.411-.39*he-.034*d*le(u*2),-.165+this.pitch*.65+.019*le(u*4)*d,-.069+.223*he+this.roll],Pe=it(be+(activeCockpitVariant==="works"?.047:activeCockpitVariant==="i20"?-.025:-.047),Ie-.017,Ve).multiply(Re(Mn,we)).multiply(Re(wi,He)).multiply(Re(Ss,qt)),glassMotorV85=rallyWiperMotorV85(this,u,this.c.world?(this.c.weather?.rain||0)+.25*(this.c.weather?.snow||0):(this.c.stage?.rain!==false),!!this.c.world,!!this.replaySeeking),{angle:Yt,extension:Ke,rate:Zt}=rallyWiperPoseV85(glassMotorV85,u),Kt=bs(-.072,1.546,-.329,Re(ws(.822,.57),Yt)),At=y?y.press:le(ys*Y(this.shift/.182,0,1)),Dn=adaptCockpitPose([new O,ce,Pe,Kt,...xs(ce,y?y.hand:this.dir,At),Kt.clone().multiply(it(0,-.57*Ke,.822*Ke))]),Je=I.clone().applyMatrix4(_),Rt=$.clone().invert(),Ct=Qe=>Qe.applyMatrix4($),Le=Ct(new C(0,1e3,0)),$e=Ct(new C(1e3,1e3,0)),at=($e.y-Le.y)/($e.x-Le.x),Ge=(1+Le.y-Le.x*at)*.5,It={s:this.d,t:u,stageClock:this.demo?0:Math.min(599999,Math.max(0,Math.floor((this.clock||0)*100))),gear:this.gear,rpm:this.rev,gas:this.gas,vel:f,shift:this.shift,dir:this.dir,cam:U.elements,chassis:_.elements,eye:[...Je.toArray(),f],local:[...I.toArray(),Yt],info:[u,this.d,Ge,at],ambient:this.c.stage?((this.c.stage.typ==="alp"?.37:.20)+(this.c.stage.typ==="alp"?.18:.82)*M):(y?.light??.26+.81*M),led:y?Math.min(14,Math.floor((y.led+8)/23)):Y(Math.floor((this.rev-5500)/214),0,14),press:At,rate:Zt,extension:Ke,world:k.elements,view:$.elements,inv:Rt.elements,parts:Dn.map(Qe=>Qe.elements),fp:t,drive:[Le.x*.5+.5,Le.y*.5+.5,this.steer,M],yaw:this.yaw};if(chase)RallyStage.chaseFrame(It,this,e,feedback);else {It.cabinDamage=RallyDamagePrototype.state(this);
+ }}frame(e,t=!1){const cinemaMode=t,cinema=t==="cinematic"||t==="television"||t==="dynamic"||t==="finish",roof=t==="roof",body=t==="body",chase=t==="chase"||cinema||roof||body;if(chase)t=false;let[n,i,s,a,o]=ie(this.c,this.d),l=ie(this.c,this.d+1.24),c=ie(this.c,this.d-1.24),h=Math.atan((l[2]-c[2])/2.48),u=this.t,f=xl(this.vel),feedback=RallyStage.roadFeelProfile(this,Math.hypot(this.vel,this.side)),d=Math.min(1,f/14)*feedback.visual,p=feedback.lift+d*(.004*le(this.d*.84)+.002*le(this.d*2.04)+.0028*le(this.d*.45))+.018*this.crash*le(u*85)+.025*(this.landingShake||0)*le(u*47),g=d*(.0024*le(49*u)+.002*le(69*u)+.0036*le(17.7*u))+.019*this.crash*le(u*71)+.022*(this.landingShake||0)*le(u*58),m=h+this.grade+this.pitch*.62+g*.6+(this.airTrim||0),_=it(n+vs(a)*this.lat,i-le(a)*this.lat,s+1.334+o*this.lat+p+this.heave+this.rough+(this.air||0)-(this.bump||0)).multiply(Re(Mn,-a-this.yaw)).multiply(Re(wi,m)).multiply(Re(Ss,-o-this.crossfall+this.roll+this.rough*.76+g*.6)).multiply(it(.137,-.43,0)),y=null,b=this.d+50,S=Math.floor(b),M=this.c.lights?ne(this.c.lights[S],this.c.lights[S+1],b-S):1,I=t?new C(-.518+.014*le(u*3)*d,.463,.026+p):new C(0,.067,.001+p*.28),w=t?this.steer*.052+g*1.2:-.035+(y?-y.dx/1420:g+.004*le(u*3.2)*d),D=t?-.179+g*1.6:-.065+(y?y.dy/1400:g*.65),icView=t?"driver":"behind",sourceRhd=activeCockpitVariant==="works"&&!chase,behindClose=(!chase&&!t)?(sourceRhd?(I.x=-.02,I.y=.06,I.z=.14+p*.28,D=-.135+g*.65):activeCockpitVariant==="gr"?(I.x=-.16,I.y=.105,I.z=.065+p*.28,D=-.137+g*.65):I.x=-.18,1):0,icPose=chase?null:interiorCameraPose(icView,(sourceRhd&&t?I.x+=.828:I.x,I),sourceRhd&&!t?-w:w,D,this.interiorSettings?.[icView]),U=it(...I.toArray()).multiply(Re(Mn,-(icPose?.yaw??w))).multiply(Re(wi,ys/2+(icPose?.pitch??D))).multiply(Re(Mn,g*.53)),J=new O,X=.043,q=t?.51:sourceRhd?.51:.466;e<1.68&&(q*=Math.min(1.68/e,1.53)),J.makePerspective(-q*e*X,q*e*X,q*X,-q*X,X,4096);let $=J.clone().multiply(U.clone().invert()),k=$.clone().multiply(_.clone().invert()),ce=bs(-.518,1,-.315,Re(ws(vs(.237),-le(.237)),this.steer+(this.rackTrim||0))),he=Y(this.steer*.8+this.slip*.29,-.43,.87),[be,Ie,Ve,we,He,qt]=y?.head??[-.517+.03*he+.0025*d*le(u*3),.395-.018*he,.004+1.36*p,-.411-.39*he-.034*d*le(u*2),-.165+this.pitch*.65+.019*le(u*4)*d,-.069+.223*he+this.roll],Pe=it(be+(activeCockpitVariant==="works"?.047:activeCockpitVariant==="i20"?-.025:-.047),Ie-.017,Ve).multiply(Re(Mn,we)).multiply(Re(wi,He)).multiply(Re(Ss,qt)),glassMotorV85=rallyWiperMotorV85(this,u,this.c.world?(this.c.weather?.rain||0)+.25*(this.c.weather?.snow||0):(this.c.stage?.rain!==false||this.c.stage?.typ==='swe'),!!this.c.world,!!this.replaySeeking),{angle:Yt,extension:Ke,rate:Zt}=rallyWiperPoseV85(glassMotorV85,u),Kt=bs(-.072,1.546,-.329,Re(ws(.822,.57),Yt)),At=y?y.press:le(ys*Y(this.shift/.182,0,1)),Dn=adaptCockpitPose([new O,ce,Pe,Kt,...xs(ce,y?y.hand:this.dir,At),Kt.clone().multiply(it(0,-.57*Ke,.822*Ke))]),Je=I.clone().applyMatrix4(_),Rt=$.clone().invert(),Ct=Qe=>Qe.applyMatrix4($),Le=Ct(new C(0,1e3,0)),$e=Ct(new C(1e3,1e3,0)),at=($e.y-Le.y)/($e.x-Le.x),Ge=(1+Le.y-Le.x*at)*.5,It={s:this.d,t:u,stageClock:this.demo?0:Math.min(599999,Math.max(0,Math.floor((this.clock||0)*100))),gear:this.gear,rpm:this.rev,gas:this.gas,vel:f,shift:this.shift,dir:this.dir,cam:U.elements,chassis:_.elements,eye:[...Je.toArray(),f],local:[...I.toArray(),Yt],info:[u,this.d,Ge,at],ambient:this.c.stage?((this.c.stage.typ==="alp"?.37:.20)+(this.c.stage.typ==="alp"?.18:.82)*M):(y?.light??.26+.81*M),led:y?Math.min(14,Math.floor((y.led+8)/23)):Y(Math.floor((this.rev-5500)/214),0,14),press:At,rate:Zt,extension:Ke,world:k.elements,view:$.elements,inv:Rt.elements,parts:Dn.map(Qe=>Qe.elements),fp:t,drive:[Le.x*.5+.5,Le.y*.5+.5,this.steer,M],yaw:this.yaw};if(chase)RallyStage.chaseFrame(It,this,e,feedback);else {It.cabinDamage=RallyDamagePrototype.state(this);
  It.glassMotion={forward:this.vel,side:this.side,yawRate:this.slip,roll:this.roll,steer:this.steer,motor:glassMotorV85};
  }
  It.rwSignedV102=this.vel;It.rwContactV102=!this.airborne&&!(this.off>.7);
@@ -20432,7 +20495,7 @@ function rallyAirWeatherV80(gl,stage,small){
   if(!ready)return;
   const w=frame.weather,typ=stage?.typ,ow=!!w;
   const rain=clamp(ow?w.rain||0:((typ!=='swe'&&(stage?.rain||typ==='fir'||!stage)) ? .68 : 0)),
-        snow=clamp(ow?w.snow||0:((typ==='swe'&&stage?.rain) ? .64 : 0)),
+        snow=clamp(ow?w.snow||0:(typ==='swe' ? .64 : 0)),
         dust=clamp(w?.extreme?.sandstorm?.local||0);
   stats.rain=rain;stats.snow=snow;stats.dust=dust;
   // Completely dry views submit no GPU commands and no new allocations.
@@ -20628,7 +20691,7 @@ function rallyAirWeather(gl,stage,small){
   if(!ready)return;
   const w=frame.weather,typ=stage?.typ,ow=!!w;
   const rain=clamp(ow?w.rain||0:((typ!=='swe'&&(stage?.rain||typ==='fir'||!stage)) ? .68 : 0)),
-        snow=clamp(ow?w.snow||0:((typ==='swe'&&stage?.rain) ? .64 : 0)),
+        snow=clamp(ow?w.snow||0:(typ==='swe' ? .64 : 0)),
         dust=clamp(w?.extreme?.sandstorm?.local||0);
   stats.rain=rain;stats.snow=snow;stats.dust=dust;
   const soil=w?.extreme?.sandstorm?.soil;

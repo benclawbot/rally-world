@@ -4,9 +4,13 @@
 
 *Hero illustration is photorealistic concept art; the gameplay and garage images below are actual engine renders.*
 
-**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=114)** · Desktop and mobile
+**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=115)** · Desktop and mobile
 
 Explore a 576 km² open world based on the supplied map's traced road network, or race eight timed WRC-inspired stages from Welsh mud to Swedish snow. Formerly Fir Pass Rally; the original public URL remains valid.
+
+## V115 · Snow settles on the car
+
+Integrated [feature/snow-on-car](https://github.com/benclawbot/rally-world/tree/feature/snow-on-car) into V114. Falling snow accumulates on upward-facing painted bodywork; airflow scours it and engine warmth clears the bonnet. Vargåsen has falling snow and active wipers. Winter wheel impressions retain the existing compacted-snow, slush and ice shading while extending their bounded history to up to 22 seconds. All V114 terrain and finish changes remain. No added render passes or texture units. [Merge audit](docs/audit-v115/README.md).
 
 ## V114 · Eroded terrain and flying finish
 
