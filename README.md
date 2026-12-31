@@ -8,6 +8,10 @@
 
 Explore a 576 km² open world based on the supplied map's traced road network, or race eight timed WRC-inspired stages from Welsh mud to Swedish snow. Formerly Fir Pass Rally; the original public URL remains valid.
 
+## V113 · Snow settles on the car
+
+Falling snow now builds up on upward-facing paint in Open World and on Vargåsen, thins with airflow, melts first off the warm bonnet, and leaves blue-grey tyre tracks that last about 22 seconds. Vargåsen also gets visible snowfall and working wipers. Visual only: no physics, texture or draw-pass changes. Test: `node tools/weather-v113/test.cjs`.
+
 ## V112 · Rally pace notes and broadcast replay cameras
 
 Original icon-driven rally co-driver HUD and two distinct automatic replay directors (TV Broadcast and Dynamic), including telephoto trackside, low passes, body-mounted views, and deliberate shot continuity. [Native replay and HUD evidence](docs/audit-v112/README.md) · [Comparative reference audit](docs/audit-v112/REFERENCE-AUDIT.md).
