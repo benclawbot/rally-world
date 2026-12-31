@@ -35,7 +35,7 @@ function rallyAudioAssetV88(ctx,url,priority=2,valid=()=>true,retain=false){
 }
 class RallyRecordedEngine {
  constructor(ctx,out,id,onReady){
-  this.ctx=ctx;this.id=id;this.definition=rallyRecordedProfiles[id];this.tracks=new Map();
+  this.ctx=ctx;this.id=id;this.definition=rallyRecordedProfiles[id];this.tracks=new Map();this.kindCache=new Map();
   this.events=[];this.voices=new Set();this.bangIndex=0;this.flutterIndex=0;this.boost=0;
   this.prevGear=null;this.prevPedal=0;this.downshift=false;this.lastEvent=-10;this.lastTick=null;this.armed=false;
   this.bus=ctx.createGain();this.bus.gain.value=1;
@@ -55,7 +55,7 @@ class RallyRecordedEngine {
      }else s.connect(g);g.connect(this.bus);
      s.start();entry.source=s;entry.gain=g.gain;entry.lastGain=0;entry.lastRate=1;
     }
-    this.tracks.set(t.name,entry);
+    this.tracks.set(t.name,entry);this.kindCache.delete(t.kind);
    })).then(result=>{
     this.failed=result.filter(r=>r.status==='rejected').length;
     if(ctx.state!=='closed'&&!this.disposed){this.ready=true;onReady();}return this;
@@ -67,7 +67,7 @@ class RallyRecordedEngine {
   for(const v of this.voices){try{v.s.stop()}catch{}}
   this.tracks.clear();this.bus.disconnect();this.compressor?.disconnect();
  }
- get(kind){return Array.from(this.tracks.values()).filter(t=>t.kind===kind);}
+ get(kind){let t=this.kindCache.get(kind);if(!t){t=Array.from(this.tracks.values()).filter(v=>v.kind===kind).sort((a,b)=>(a.rpm||0)-(b.rpm||0));this.kindCache.set(kind,t)}return t;}
  clamp(v,a=0,b=1){return Math.min(b,Math.max(a,v));}
  smooth(x){x=this.clamp(x);return x*x*(3-2*x);}
  bind(t,gain,rate,now,cutoff=9500){
@@ -99,7 +99,7 @@ class RallyRecordedEngine {
  // neighbor, expose the uncovered interval to V30's existing sound rather
  // than extending a single idle file into an invented high-load engine.
  bands(list,rpm){
-  list=list.filter(t=>t.rpm).sort((a,b)=>a.rpm-b.rpm);if(!list.length)return [];
+  if(!list.length)return [];
   let lo=null,hi=null;for(const t of list){if(t.rpm<=rpm)lo=t;if(!hi&&t.rpm>=rpm)hi=t;}
   const edge=t=>{const ratio=rpm/t.rpm,derived=t.kind==='power'&&t.edit;
     const coast=t.kind==='coast'&&t.edit;
@@ -116,7 +116,7 @@ class RallyRecordedEngine {
  // an overshoot, and retain the actual free rev / launch / shift signal.
  sampleRPM(d,gear,pedal,speed){
   const gauge=this.clamp(d.rpm||1250,850,9000);
-  if(gear<1||gear>6||!Number.isInteger(gear)||d.airborne||(d.launch||0)>.01||(d.shift||0)>.04||speed<2||pedal<=.25)return gauge;
+  if(gear<1||gear>7||!Number.isInteger(gear)||d.airborne||(d.launch||0)>.01||(d.shift||0)>.04||speed<2||pedal<=.25)return gauge;
   const shaft=Number.isFinite(d.sampleRPM)?d.sampleRPM:typeof rallyRawRPM==='function'?rallyRawRPM(speed,gear):gauge;
   if(!Number.isFinite(shaft))return gauge;
   const load=this.smooth((pedal-.25)/.40),target=this.clamp(shaft,850,8900);
@@ -149,7 +149,11 @@ class RallyRecordedEngine {
   // The launch clip is a limiter, not a backing track for the entire rev
   // rise. Play the actual power bands until physical redline, then crossfade.
   const limMix=limiter&&d.limiting?1:0;
+  // 28ms native audio gain ramps already handle the genuine on/off-load crossfade.
+  // Do not double-filter load or obscure quick sequential shifts. The cut/recovery
+  // follows the actual physical shift window rather than an arbitrary audio delay.
   const load=this.smooth((effective-.08)/.46),powerLoad=Math.max(load,.83*match);
+  const engaged=shift?.25+.75*this.smooth((.14-d.shift)/.096):1;
   // A labeled idle clip is appropriate near idle, not under a racing load.
   const idleMix=idle?this.smooth((2300-rpm)/740)*(1-this.smooth((speed-3)/7)*load*.64):0;
   put(idle,idleMix*(1-limMix),.17+.05*load,this.clamp(rpm/(idle?.rpm||1250),.72,1.44));
@@ -158,7 +162,7 @@ class RallyRecordedEngine {
   const realCoast=this.clamp(coast.reduce((sum,p)=>sum+p.w,0))*(1-powerLoad);
   // When no isolated off-load recording exists, use the same genuine
   // accelerating source at a softer level and filter its upper harmonics.
-  const throttleGain=shift?.48+.42*match:1;
+  const throttleGain=shift?Math.max(.33+.47*engaged,.48+.42*match):1;
   // The previous sprint sound became more forceful approaching the
   // shift. Restore a modest upper-range load crescendo using gain on the
   // actual supplied PCM, not a new oscillator or louder generic whine.
@@ -177,7 +181,7 @@ class RallyRecordedEngine {
   // The supplied 1.4 kHz whine is byte-identical for A3, Yaris and i20.
   // Subordinate that shared tone to the genuine combustion recording,
   // especially on-throttle, rather than inventing a distinct transmission.
-  put(whine,meshMix,.024+Math.min(1,speed/32)*(.028+.018*load)*(shift?.30:1),
+  put(whine,meshMix,(.024+Math.min(1,speed/32)*(.028+.018*load))*(.30+.70*engaged)*(d.inside?1.10:1),
    this.clamp((rpm/5200)*(.86+.035*Math.max(1,gear)),.46,1.82));
   const hybrid=this.get('hybrid')[0],elec=hybrid?this.smooth((speed-1)/3)*this.smooth((pedal-.1)/.56):0;
   put(hybrid,elec,.022+Math.min(1,speed/35)*.043,this.clamp(.68+speed/38,.58,1.7));
@@ -205,6 +209,6 @@ class RallyRecordedEngine {
    }
   }
   this.prevPedal=effective;this.prevGear=gear;
-  return {engine:this.clamp(coverage),whine:whine?meshMix:this.clamp(coverage)*this.smooth(speed/4)*(1-.3*limMix),release:recordRelease?1:0,limiter:limMix,turbo:this.clamp(coverage)*.92};
+  return {engine:this.clamp(coverage),whine:whine?meshMix:0,release:recordRelease?1:0,limiter:limMix,turbo:this.clamp(coverage)*.92};
  }
 }

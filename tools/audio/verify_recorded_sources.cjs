@@ -94,7 +94,7 @@ function load(fail){const requested=[],fakeFetch=async file=>{requested.push(fil
    update({rpm:clip.rpm,gas:1});assert(eOf('coast')<1e-9&&eOf('power')>0);
   }
   const whine=update({rpm:5500,gas:1,vel:31,shift:0},22);
-  assert(whine.whine>.96);
+  assert(id==='works'?whine.whine===0:whine.whine>.96,'coverage must describe actual gearbox recordings');
   let sharedWhineDb=null;
   const mesh=rec.get('gearbox')[0];
   if(mesh){const newGain=mesh.lastGain*mesh.rms,oldGain=.032+31/32*(.045+.025);

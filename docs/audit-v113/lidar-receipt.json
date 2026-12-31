@@ -1,0 +1,43 @@
+{
+  "sourceURL": "https://dmwproductionblob.blob.core.windows.net/cogs/lidar/wales_dtm_32bit_cog.tif",
+  "sourceLicense": "Open Government Licence",
+  "cropCRS": "EPSG:27700",
+  "cropBounds": [
+    281000,
+    283000,
+    285000,
+    287000
+  ],
+  "resolutionM": 4,
+  "terrainSampleSHA256": "102f65dbe04cdd9dfd5ba02427bfd4fee757313d830eb0484885b2ed071e2a45",
+  "basePackSHA256": "33945f25ff1fa8797add2bb41994a72d3213bfb3fd613b90160e59ac31be7749",
+  "pack": "sweet-lamb-lidar-v113-5892a4599df9ca.bin.gz",
+  "sha": "5892a4599df9caa7f6fcc1b60ed14a6b997bc48f3d1cd78fec3edc49e041c935",
+  "bytes": 4150467,
+  "oldBytes": 4151781,
+  "roadMetadataUnchanged": true,
+  "roadVerticesUnchanged": true,
+  "preservedCorridorM": 16,
+  "warpedQuads": 27784,
+  "shiftedTrees": 3861,
+  "sameVertexCounts": true,
+  "maxDeltaM": 10.0,
+  "heightPercentilesOriginal": [
+    -1.3539507389068604,
+    24.093550205230713,
+    36.41935729980469,
+    45.79289245605469,
+    90.95692443847656
+  ],
+  "heightPercentilesNew": [
+    -1.3539507389068604,
+    24.066265106201172,
+    37.03376388549805,
+    47.168155670166016,
+    90.95692443847656
+  ],
+  "dtmHeightRangeM": [
+    318.8589179103824,
+    626.807771893085
+  ]
+}

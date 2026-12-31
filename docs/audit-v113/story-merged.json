@@ -1,0 +1,78 @@
+{
+  "status": "PASS",
+  "stages": [
+    {
+      "id": "fir-pass",
+      "stories": 4,
+      "extraBytes": 24960,
+      "extraTriangles": 780,
+      "minRoadGap": 2.48,
+      "baselinePrepareMs": 116.3,
+      "candidatePrepareMs": 346
+    },
+    {
+      "id": "ouninpohja",
+      "stories": 4,
+      "extraBytes": 56064,
+      "extraTriangles": 1752,
+      "minRoadGap": 3.62,
+      "baselinePrepareMs": 1004,
+      "candidatePrepareMs": 1021.2
+    },
+    {
+      "id": "fafe",
+      "stories": 4,
+      "extraBytes": 42624,
+      "extraTriangles": 1332,
+      "minRoadGap": 5.02,
+      "baselinePrepareMs": 978.7,
+      "candidatePrepareMs": 843.6
+    },
+    {
+      "id": "monte-lerno",
+      "stories": 4,
+      "extraBytes": 55296,
+      "extraTriangles": 1728,
+      "minRoadGap": 3.6,
+      "baselinePrepareMs": 949.9,
+      "candidatePrepareMs": 1172
+    },
+    {
+      "id": "turini-entrevaux",
+      "stories": 4,
+      "extraBytes": 23808,
+      "extraTriangles": 744,
+      "minRoadGap": 2.45,
+      "baselinePrepareMs": 1263.6,
+      "candidatePrepareMs": 1754.6
+    },
+    {
+      "id": "vargasen",
+      "stories": 4,
+      "extraBytes": 56064,
+      "extraTriangles": 1752,
+      "minRoadGap": 3.55,
+      "baselinePrepareMs": 1472.4,
+      "candidatePrepareMs": 1501.2
+    },
+    {
+      "id": "panzerplatte",
+      "stories": 4,
+      "extraBytes": 56064,
+      "extraTriangles": 1752,
+      "minRoadGap": 3.43,
+      "baselinePrepareMs": 974.8,
+      "candidatePrepareMs": 891.2
+    },
+    {
+      "id": "sweet-lamb",
+      "stories": 4,
+      "extraBytes": 38400,
+      "extraTriangles": 1200,
+      "minRoadGap": 2.52,
+      "baselinePrepareMs": 673,
+      "candidatePrepareMs": 1139.6
+    }
+  ],
+  "contract": "original conditioned terrain and props, grove roots, road, solid list, collision shape IDs and ranges byte-identical; four appended culling ranges; no repeated append"
+}

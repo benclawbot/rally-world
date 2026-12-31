@@ -1,0 +1,295 @@
+--- a/dist/rally.js
++++ b/dist/rally.js
+@@ -5340,7 +5340,7 @@
+    src=src.replace('return fill+key;','return fill+key+headlamps(p)*max(0.18,n.z);').replace('vec3 fill=mix(ground,ambientLight,hemi);','ground*=mix(.045,1.,worldSky.x);vec3 fill=mix(ground,ambientLight,hemi);');
+    src=src.replace(/float f=1\.-exp\(-[^;]+;/,'float f=1.-exp(-(.000115+.023*worldSky.z+.0017*worldWeather.y+.0019*worldWeather.z)*dist-.000000045*far*far);');
+    src=src.replace('if(cabinNight)fill=vec3(.020)+ambientLight*.11+passive*.24;','fill=mix(vec3(.020)+ambientLight*.11+passive*.24,fill,worldSky.x);');
+-   if(kind==='Forest floor')src=src.replace('vec3 normal=tag==2','if(tag==2||(tag>=50&&tag<=58)){c*=1.-worldSky.y*.25;/* LAND_DEPOSITION_V63 */if(tag==2){landWetness=worldSky.y;if(worldSnow.x>.001)c=landDepositedSnow(c,n,P,worldSnow.x,clamp(C.r,0.,1.));}else{c=mix(c,vec3(.75,.80,.86),worldSnow.x*.54);}if(worldSky.y>0.&&tag>=50&&tag<=58){vec3 rr=reflect(normalize(ray),normalize(n));float glint=pow(1.-abs(dot(normalize(n),normalize(ray))),4.);c=mix(c,tourLandscape(rr)*.65,worldSky.y*glint*.36);}}vec3 normal=tag==2');
++   if(kind==='Forest floor')src=src.replace('vec3 normal=tag==2','if(tag==2||(tag>=50&&tag<=58)){c*=1.-worldSky.y*.25;/* LAND_DEPOSITION_V63 */if(tag==2){landWetness=worldSky.y;if(worldSnow.x>.001)c=landDepositedSnow(c,n,P,worldSnow.x,clamp(C.r,0.,1.));}else{/* winter facies already integrated into road layer */}if(worldSky.y>0.&&tag>=50&&tag<=58){vec3 rr=reflect(normalize(ray),normalize(n));float glint=pow(1.-abs(dot(normalize(n),normalize(ray))),4.);c=mix(c,tourLandscape(rr)*.65,worldSky.y*glint*.36);}}vec3 normal=tag==2');
+    if(kind==='Works paint')src=src.replace(/float activeLight=[^;]+;/,'float activeLight=mix(.05,.48,worldWeather.w);');
+   }
+   src=RallyWorldVehicleShadowV63.shade(kind,RallyWorldLightingV63.shade(kind,src,replaceFn));
+@@ -5365,7 +5365,7 @@
+   }
+   return src;
+  }
+- function uniforms(gl,u,w){if(!w)return;RallyWorldLightingV63.uniforms(gl,u,w);const put=(n,a)=>{if(u[n]!=null)gl.uniform4f(u[n],a[0],a[1],a[2],a[3]||0)};put('worldSun',w.sun);put('worldLight',w.lightDir);put('worldAmbient',w.ambient);put('worldKey',w.key);if(u.worldAir!=null)gl.uniform4f(u.worldAir,w.air[0],w.air[1],w.air[2],w.airBase??0);put('worldWeather',[w.cover,w.rain,w.snow,w.lamps]);put('worldSky',[w.daylight,w.wetness,w.fog,w.elapsed%8192]);put('worldSnow',[w.snowCover,w.standingWater||0,0,0]);if(typeof RallyWorldExtreme!=='undefined')RallyWorldExtreme.uniforms(gl,u,w);}
++ function uniforms(gl,u,w){if(!w)return;RallyWorldLightingV63.uniforms(gl,u,w);const put=(n,a)=>{if(u[n]!=null)gl.uniform4f(u[n],a[0],a[1],a[2],a[3]||0)};put('worldSun',w.sun);put('worldLight',w.lightDir);put('worldAmbient',w.ambient);put('worldKey',w.key);if(u.worldAir!=null)gl.uniform4f(u.worldAir,w.air[0],w.air[1],w.air[2],w.airBase??0);put('worldWeather',[w.cover,w.rain,w.snow,w.lamps]);put('worldSky',[w.daylight,w.wetness,w.fog,w.elapsed%8192]);put('worldSnow',[w.snowCover,w.standingWater||0,Number.isFinite(w.temperature)?w.temperature:0,0]);if(typeof RallyWorldExtreme!=='undefined')RallyWorldExtreme.uniforms(gl,u,w);}
+  function stageRain(kind,src){
+   // Timed stages have authored weather. Drive the same material and air
+   // effects from race time, including during replay seeks.
+@@ -8563,8 +8563,14 @@
+   c=mix(crust,polish*(.85+.26*grain+.16*(fine.g-.5)),clamp(dirty,.0,.93));
+   c*=1.-.097*threads-.079*stripes;
+   c=mix(c,crust,smoothstep(.72,1.,edge+.068*(grain-.5)));
+-  water=.025+.164*groove+.18*C.g;
+-  smoothFilm=.43+.35*C.g;
++  float slushV113=groove*smoothstep(.30,.76,.54*large.r+.35*rough.g+.22*fine.g)*(.35+.65*C.g);
++  float glazeV113=groove*smoothstep(.36,.77,.62*C.g+.33*rough.b+.18*large.g)*(1.-.70*slushV113);
++  float churnV113=smoothstep(.59,.83,.57*large.g+.43*rough.r)*(1.-smoothstep(.23,.58,band))*groove;
++  vec3 brownV113=mix(vec3(.36,.31,.26),vec3(.58,.55,.49),rough.g);
++  c=mix(c,brownV113*(.89+.19*grain),slushV113*.66+churnV113*.18);
++  c=mix(c,vec3(.47,.58,.65)*(.87+.25*rough.g),glazeV113*.31);
++  water=.025+.134*groove+.15*C.g+.19*glazeV113+.09*slushV113;
++  smoothFilm=.35+.22*C.g+.39*glazeV113+.18*slushV113;
+  `,
+  alp:`
+   float ice=smoothstep(.13,.76,C.g+.24*(large.g-.5)+.19*(rough.g-.49));
+@@ -8577,8 +8583,12 @@
+      (1.-smoothstep(.88,1.01,abs(mod(p.y,4.)-2.)));
+   base=mix(base,vec3(.812,.813,.77),mark*(.48+.41*grain));
+   c=mix(base,vec3(.56,.649,.767)*(.76+.34*grain+.16*rough.g),crust);
+-  water=.045+.192*ice+.122*dirty*layerMask;
+-  smoothFilm=.26+.48*ice;
++  float frozenV113=ice*smoothstep(.25,.78,.58*large.g+.42*rough.b)*(.32+.68*rut);
++  float slushV113=layerMask*dirty*smoothstep(.35,.79,.45*rough.r+.55*large.b);
++  c=mix(c,vec3(.39,.355,.31)*(.84+.32*grain),slushV113*.38);
++  c=mix(c,vec3(.43,.54,.64)*(.82+.30*grain),frozenV113*.23);
++  water=.045+.156*ice+.122*dirty*layerMask+.13*frozenV113+.10*slushV113;
++  smoothFilm=.23+.40*ice+.28*frozenV113;
+  `};
+  return `#version 300 es
+ precision highp float;
+@@ -9047,6 +9057,13 @@
+    float dirty=(.33+.56*smoothstep(.33,.79,gr.g))*(1.-plough);
+    c=mix(vec3(.875,.92,.965)*(.82+.192*coarse+.141*(grain.r-.5)),earth,dirty*.81);
+    c*=.852+.153*smoothstep(.0,1.23,uv.x)+.074*(gr.r-.5);
++   // Ploughed banks have a low dirty face and loose clean cap. Coherent
++   // chunks use existing surface scans, not random charcoal speckles.
++   float bankFaceV113=(1.-smoothstep(.72,2.80,abs(uv.x)))*
++      smoothstep(.25,.76,.47*gr.g+.33*grain.r+.20*detailLum);
++   float greyClodV113=smoothstep(.32,.72,.63*detailLum+.37*soilLum);
++   vec3 dirtyCryoV113=mix(vec3(.39,.37,.34),vec3(.72,.77,.80),greyClodV113);
++   c=mix(c,dirtyCryoV113*(.84+.21*grain.g),bankFaceV113*.51);
+   `:k==="fir"?`
+    c=mix(c,landSample*(.54+.31*ground),.51+.43*(1.-smoothstep(.035,.571,path)));
+    c*=.772+.198*C.r;
+@@ -11694,8 +11711,20 @@
+    vec3 grain=texture(grit,vec2(mark.x*.093,mark.y*.761)).rgb;
+    float lug=sin(mark.y*53.+l*3.8);
+    float tread=1.-.275*smoothstep(.18,.871,lug);
+-   float a=mark.z*mask*clamp(.25+1.47*grain.r,.0,1.15)*tread;
+-   pixel=vec4(.086,.067,.052,a);
++   float style=floor(mark.z*.5),force=mark.z-style*2.;
++   float a=force*mask*clamp(.25+1.47*grain.r,.0,1.15)*tread;
++   vec3 pigment=vec3(.086,.067,.052);
++   if(style>.5){float core=1.-smoothstep(.56,.85,l);
++    float shoulder=smoothstep(.52,.72,l)*(1.-smoothstep(.77,.99,l));
++    // Contact pressure compacts snow, leaving displaced pale side ridges.
++    // Tight staggered tread blocks are visible only when resolved.
++    float treadV113=1.-.30*smoothstep(.29,.77,lug)*(1.-smoothstep(.07,.24,fwidth(mark.y)*53.));
++    pigment=style<1.5?mix(vec3(.42,.50,.55),vec3(.82,.89,.92),shoulder):
++      style<2.5?mix(vec3(.22,.19,.16),vec3(.60,.63,.63),shoulder):
++      style<3.5?vec3(.18,.133,.10):mix(vec3(.26,.37,.45),vec3(.65,.75,.80),shoulder);
++    a=force*(core*.73*treadV113+shoulder*.48)*(.57+.63*grain.g);
++   }
++   pixel=vec4(pigment,a);
+  }`);
+  const vao=gl.createVertexArray(),vbo=gl.createBuffer();
+  const count=120,vertices=new Float32Array(6*6*count*2);
+@@ -11710,13 +11739,17 @@
+   const v=x.vehicle,last=previous.at(-1);
+   const sweep=Math.abs(v.side-v.slip*1.275);
+   const press=Math.min(1,v.rearLock*1.13+sweep*.144);
+-  const gravel=k==="fin"||k==="sar"||(k==="por"&&v.rough>.57);
+-  const imprint=gravel?.207:k==="swe"?.26:k==="wal"?.193:k==="alp"?.066:0;
++  const surface=v.worldMaterial?.typ||k,weather=x.weather;
++  const muddy=(weather?.wetness||0)>.18 || surface==="wal"||surface==="fir";
++  const winter=surface==="swe"||surface==="alp"&&v.grip<.65||(weather?.snowCover||0)>.13;
++  const gravel=surface==="fin"||surface==="sar"||(surface==="por"&&v.rough>.57);
++  const style=winter?((weather?.temperature??-5)>-.9&&muddy?2:v.grip<.49?4:1):gravel&&muddy||surface==="wal"?3:0;
++  const imprint=style===1?.43:style===2?.38:style===4?.30:style===3?.30:gravel?.207:surface==="alp"?.066:0;
+   const force=v.grounded&&!v.ford?Math.min(1,imprint+.49*press):0;
+   const step=last?Math.hypot(v.pivots[0][0]-last.hub[0][0],v.pivots[0][1]-last.hub[0][1]):0;
+   if(!last||step>.096||last.touch!==v.grounded){
+    const width=.116+.072*press;
+-   previous.push({t:x.t,hub:v.pivots,force,travel:(last?.travel||0)+step,touch:v.grounded,
++   previous.push({t:x.t,hub:v.pivots,force,style,travel:(last?.travel||0)+step,touch:v.grounded,
+      cross:[v.model[0]*width,v.model[1]*width,v.model[2]*width]});
+   }
+   while(previous.length>count||previous.length&&x.t-previous[0].t>6.8)previous.shift();
+@@ -11731,7 +11764,7 @@
+      vertices[n++]=p[0]+across[0]*d;
+      vertices[n++]=p[1]+across[1]*d;
+      vertices[n++]=p[2]+across[2]*d+.017;
+-     vertices[n++]=d;vertices[n++]=sample.travel;vertices[n++]=sample.force*fade;
++     vertices[n++]=d;vertices[n++]=sample.travel;vertices[n++]=b.style*2+sample.force*fade;
+     }
+     corner(a,-1);corner(a,1);corner(b,1);
+     corner(a,-1);corner(b,1);corner(b,-1);
+@@ -11748,12 +11781,24 @@
+ // V34 contact-plume system. The simulation's chassis/tyre pose and slip are
+ // the sole emission source. Dust/powder, solid grains, and atomised liquid
+ // have separate optical density, launch distributions and air drag.
+-function sprayMaterial(k,v){
++function sprayMaterial(k,v,w){
+  const off=Math.min(1,Math.max(0,v.off||0)),ice=k==="swe"?v.grip<.49:v.grip<.65;
+  if(v.ford)return {kind:"water",material:2,rgb:[.69,.73,.70],base:1.52,life:1.12,rise:3.85,growth:.72,alpha:.54,grit:3,depth:v.sprayDepth??.15};
++ const wetness=Math.max(w?.wetness||0,v.worldMaterial?.wet||0),cover=Math.max(w?.snowCover||0,v.worldMaterial?.snow||0),rain=w?.rain||0;
++ const loose=v.rough>.48||off>.17,thaw=(w?.temperature??-5)>-1.5;
++ // Dynamic wet gravel must emit damp mineral droplets, not amber dry dust.
++ // Falling snow and accumulation stay separate; thawed deep snow is slush.
++ if(w&&cover>.105&&thaw&&wetness>.14)
++   return {kind:"slush",material:1,rgb:[.64,.67,.68],base:.78+cover*.46,life:.92,rise:1.65,growth:.69,alpha:.42,grit:2,depth:.024+cover*.054};
++ if(w&&cover>.105)
++   return {kind:"snow",material:1,rgb:[.87,.92,.97],base:.54+cover*.77,life:1.48,rise:1.84,growth:1.06,alpha:.45,grit:2,depth:.025+cover*.061};
++ if(w&&loose&&wetness>.12)
++   return {kind:"mud",liquid:true,material:3,rgb:[.49,.41,.31],base:.65+wetness*.79,life:1.16,rise:1.77,growth:.71,alpha:.40,grit:3,depth:.019+wetness*.061};
++ if(w&&(wetness>.17||rain>.14)&&!loose)
++   return {kind:"water",material:2,rgb:[.70,.77,.80],base:.48+wetness*.76,life:.91,rise:1.48,growth:.74,alpha:.37,grit:3,depth:.009+wetness*.04};
+  if(k==="fir"&&off<.38)return {kind:"water",material:2,rgb:[.73,.81,.85],base:.74+off*.15,life:.79,rise:1.6,growth:.57,alpha:.35,grit:3,depth:.009+off*.027};
+  if(k==="swe"||(k==="alp"&&ice))return {kind:"snow",material:1,rgb:[.92,.96,1.0],base:ice?.36:.98,life:1.62,rise:2.05,growth:.94,alpha:ice?.29:.49,grit:2,depth:ice?.018:.072};
+- if(k==="wal"||k==="fir")return {kind:"mud",material:3,rgb:[.40,.32,.235],base:.88,life:.94,rise:1.32,growth:.49,alpha:.25,grit:1,depth:.04+off*.045};
++ if(k==="wal"||k==="fir")return {kind:"mud",liquid:true,material:3,rgb:[.45,.36,.27],base:.96,life:1.02,rise:1.64,growth:.62,alpha:.36,grit:3,depth:.04+off*.045};
+  if(k==="fin"||k==="sar"||(k==="por"&&v.rough>.52)||off>.17)
+    return {kind:"dust",material:0,rgb:k==="fin"?[.70,.62,.49]:k==="sar"?[.77,.61,.42]:[.79,.67,.48],
+       base:1.04,life:2.38,rise:1.28,growth:1.17,alpha:.53,grit:1,depth:.035+off*.045};
+@@ -11790,8 +11835,9 @@
+  // inside the V34 material classifier (a clean paved road is still clean).
+  function oldVolume(material,v){
+   if(material.kind==="water")return v.ford?{rgb:[.77,.78,.74],life:.70,rise:3.2,growth:.84,alpha:.28}:{rgb:[.67,.75,.79],life:.83,rise:1.55,growth:.82,alpha:.30};
++  if(material.kind==="slush")return {rgb:[.70,.72,.73],life:1.04,rise:1.62,growth:.86,alpha:.40};
+   if(material.kind==="snow")return k==="swe"?{rgb:[.88,.93,.98],life:1.42,rise:2.1,growth:1.29,alpha:v.grip<.49?.27:.46}:{rgb:[.85,.90,.97],life:1.14,rise:1.65,growth:.95,alpha:.37};
+-  if(material.kind==="mud")return {rgb:[.49,.415,.31],life:1.04,rise:1.45,growth:.86,alpha:.35};
++  if(material.kind==="mud")return material.liquid?{rgb:[.63,.61,.56],life:1.15,rise:1.79,growth:.91,alpha:.46}:{rgb:[.49,.415,.31],life:1.04,rise:1.45,growth:.86,alpha:.35};
+   return {rgb:k==="fin"?[.72,.62,.48]:k==="sar"?[.81,.64,.43]:[.83,.69,.49],life:1.98,rise:1.04,growth:1.82,alpha:.46};
+  }
+  const effect=compile("Tyre trail",`#version 300 es
+@@ -11983,7 +12029,8 @@
+   return Number.isFinite(f)?f:p[2]-.05;
+  }
+  function source(x){
+-  const v=x.vehicle,material=sprayMaterial(v.worldMaterial?.typ||k,v),wet=material.kind==="water",snow=material.kind==="snow",mud=material.kind==="mud",old=oldVolume(material,v);
++  const v=x.vehicle,material=sprayMaterial(v.worldMaterial?.typ||k,v,x.weather),wet=material.kind==="water"||material.liquid||material.kind==="slush",snow=material.kind==="snow"||material.kind==="slush",mud=material.kind==="mud",old=oldVolume(material,v);
++  const wetSnow=wet&&snow;
+   const speed=clamp((Math.max(v.speed,v.burnSpeed||0)-.75)/23,0,1);
+   if(!v.grounded||speed<=0||material.base<=0){offset.fill(0);return}
+   const dt=prev?x.t-prev.t:0;
+@@ -12027,8 +12074,8 @@
+      // more structured V34 mist. The faster ballistic subdivisions then
+      // produce 2×/4× as many fine fragments per sampled physical contact.
+      if(legacy){const period=v.ford?(small?.043:.032):(small?.029:.024);if(born-broadClock[i]<period)continue;broadClock[i]=born;}
+-     else if(cloud){const period=(v.ford?(small?.068:.051):snow?(small?.065:.047):(small?.051:.039));if(born-cloudClock[i]<period)continue;cloudClock[i]=born;}
+-     const type=legacy?5:cloud?0:wet&&deep>.22&&rand()<.23?4:material.grit;
++     else if(cloud){const period=(v.ford?(small?.068:.051):snow?(small?.055:.040):wet?(small?.050:.036):(small?.051:.039));if(born-cloudClock[i]<period)continue;cloudClock[i]=born;}
++     const type=legacy?5:cloud?0:wetSnow&&rand()<.54?2:mud&&wet&&rand()<.32?1:wet&&deep>.14&&rand()<(mud?.32:.26)?4:wetSnow?3:material.grit;
+      const sideKick=rawForce.side*(legacy?.42+rand()*1.04+speed*.62+(deep*2.2):.24+rand()*(wet?1.0+4.3*deep:.86)+speed*(wet?1.05:.62));
+      const sideways=sideKick+lat*(legacy?.50:cloud?.39:.73)+(rand()-.5)*(wet?1.3:.78);
+      const longitudinal=-((legacy?.44:.20)+rolling*(legacy?.10:cloud?.064:wet?.13:.18)+.10*Math.abs(rawForce.longitudinal-(v.rearWheelSpeed??v.velocity))+rand()*(.7+shear*1.9)+deep*(.8+rand()*2.8))*dir;
+@@ -12036,7 +12083,7 @@
+      // Slow broad aerosols rapidly transfer momentum to air; dense grains
+      // retain more initial contact velocity. Backward tread ejection and
+      // the existing side kick still govern direction relative to the car.
+-     const inherited=legacy?.16:cloud?.25:wet?.43:.40;
++     const inherited=legacy?.10:cloud?.18:wet?.38:.40;
+      const fore=longitudinal+inherited*(rear?rawForce.longitudinal:v.velocity),
+       across=sideways+inherited*.52*lat;
+      const vx=across*ca+fore*sa,vy=fore*ca-across*sa;
+@@ -12050,10 +12097,10 @@
+       size=.24+rand()*(snow?.39:wet?.26:.40);
+       life=old.life*(.65+.65*r);
+       alpha=Math.min(.92,old.alpha*Math.min(1.38,amount)*(.88+.12*speed)*(mud?.83:wet&&!v.ford?.88:1.13));
+-      aspect=.76;drag=wet?1.78:snow?1.12:.83;grav=wet?1.62:snow?.67:.42;
++      aspect=wet||snow?1.32+.24*speed:.76;drag=wet?1.78:snow?1.12:.83;grav=wet?1.62:snow?.67:.42;
+      }else if(cloud){
+       vz=material.rise*(.24+rand()*.47)+.35*shear+deep*.65;size=(snow?.19:wet?.115:.17)+rand()*(snow?.25:wet?.19:.24);
+-      life=material.life*(.66+.58*r);alpha=material.alpha*Math.min(1.30,amount)*(.69+.31*speed)*.79;aspect=.68+.45*r2;drag=wet?3.0:snow?1.48:1.16;grav=snow?.62:wet?1.4:.33;
++      life=material.life*(.66+.58*r);alpha=material.alpha*Math.min(1.30,amount)*(.69+.31*speed)*.79;aspect=wet||snow?1.12+.59*r2+.18*speed:.68+.45*r2;drag=wet?3.0:snow?1.48:1.16;grav=snow?.62:wet?1.4:.33;
+      }else if(wet){
+       // Mixed coarse spray streaks, small ballistic beads and bright breakup
+       // in the high-speed lateral bow wave of a real ford.
+@@ -12067,7 +12114,7 @@
+      const grainShade=cloud?1:snow?.99:mud?.78:.70+.28*r;
+      const obj={raw,vx,vy,vz,windX,windY,life,size,born,type,cloud,seed:rand(),spin:(rand()-.5)*(wet?.2:7.1),alpha,aspect,drag,grav,
+        growth:legacy?old.growth*(.65+.50*speed+.22*shear):cloud?material.growth*(.73+.27*speed+.15*shear):0,mat:material.material,
+-       rgb:(legacy?old.rgb:material.rgb).map(c=>c*shade*grainShade),floor};
++       rgb:(legacy?old.rgb:cloud&&mud&&wet?[.60,.57,.51]:material.rgb).map(c=>c*shade*grainShade),floor};
+      (legacy?broad:cloud?dust:bits).push(obj);
+     }
+    }
+@@ -12106,7 +12153,9 @@
+    const vz=(p.vz+p.grav/p.drag)*decay-p.grav/p.drag;
+    const vx=p.windX+(p.vx-p.windX)*decay,vy=p.windY+(p.vy-p.windY)*decay;
+    const xx=(vx*dx[0]+vy*dx[1]+vz*dx[2])/lx,yy=(vx*dy[0]+vy*dy[1]+vz*dy[2])/ly;
+-   const angle=Math.atan2(yy,xx)+(!p.cloud&&p.type<3?p.seed*6.283+p.spin*t:p.cloud?p.spin*t*.12:0);
++   // The quad long axis is aligned to actual projected velocity. Its
++   // camera basis and countersteer direction are unchanged.
++   const angle=Math.atan2(yy,xx)+(!p.cloud&&p.type<3?p.seed*6.283+p.spin*t:p.cloud?p.spin*t*.10:0);
+    const asp=p.type>=3&&p.type<5?p.aspect*clamp(.75+.058*Math.hypot(vx,vy,vz),.75,1.45):p.aspect;
+    const packed=p.cloud?Math.floor(clamp((z-floor)/Math.max(.01,radius),0,7)*128)*16+asp:asp;
+    visible.push({dist,px,py,z,radius,opacity,p,angle,asp:packed,seed:(p.seed+.023*t)%1});
+@@ -17718,6 +17767,46 @@
+ 
+ // Dynamic snow is not a uniform RGB glaze. Wind strips steep/exposed faces,
+ // leaves underlying dark aggregate readable, and settles in the low areas.
++
++// WINTER_MATERIAL_V113: packed/glazed contact lanes, grey slush, dirty raised edge.
++// All grain is sampled by existing road shader; no additional sampler or pass.
++vec4 rwWinterRoadV113(vec3 base,float cover,float natural,float wet,float temp,
++ vec2 route,float width,float chip,float wear,float pixelWidth,float apron,bool verge){
++ float intensity=max(natural,smoothstep(.035,.88,cover));
++ if(intensity<.003)return vec4(base,0.);
++ float lateral=abs(route.x),side=sign(route.x);
++ float drift=.19*sin(route.y*.071+side*1.5+.8*sin(route.y*.023))+.09*sin(route.y*.199+side*.9);
++ float bend=.31*sin(route.y*.029+side*1.5)+drift+.27*(wear-.5)+.19*(chip-.5);
++ float lane=abs(lateral-width*.51-bend)-(.79+.07*sin(route.y*.172+side));
++ // Repeated traffic takes different lines and interrupted stretches of
++ // loose snow soften the tracks. The distance-filtered bed breaks into
++ // compact patches instead of four uninterrupted painted blue stripes.
++ float continuity=.52+.48*smoothstep(.23,.75,.49*wear+.27*chip+.24*sin(route.y*.071+side*1.7));
++ float bed=(1.-smoothstep(.13,.49+pixelWidth*.65+.18*wear,abs(lane)))*apron*continuity;
++ float shoulder=smoothstep(width*.77,width*1.01,lateral+.19*(wear-.5));
++ float powder=smoothstep(.12,.83,.42+.52*wear+.32*(chip-.5)+.32*shoulder-.61*bed);
++ float thaw=clamp(.24+.18*temp+.71*wet,0.,1.);
++ float freeze=1.-smoothstep(-3.2,1.7,temp);
++ float slush=bed*smoothstep(.27,.79,.63*wear+.37*chip+.28*thaw)*(.22+.78*thaw);
++ float glaze=bed*freeze*(1.-.74*slush)*smoothstep(.23,.74,.49*wear+.51*chip);
++ vec3 fresh=vec3(.86,.91,.95)*(.91+.20*chip+.08*(wear-.5));
++ vec3 compressed=mix(vec3(.59,.65,.69),vec3(.79,.83,.86),.20+.73*wear);
++ vec3 ice=mix(vec3(.41,.50,.57),vec3(.68,.75,.80),chip);
++ vec3 dirty=mix(vec3(.275,.238,.195),vec3(.57,.55,.51),wear)*(.86+.28*chip);
++ vec3 snowy=mix(compressed,fresh,powder);
++ snowy=mix(snowy,ice,glaze*.75);
++ snowy=mix(snowy,dirty,slush*.84);
++ // Plough throws contaminated grey/brown clods toward the bank, not an
++ // evenly white verge. Coherent broken lobes are strongest near road edge.
++ if(verge){float reach=1.-smoothstep(width+.24,width+2.00,lateral);
++  float gritBand=reach*smoothstep(.23,.70,.59*wear+.41*chip);
++  snowy=mix(fresh,mix(compressed,dirty,.31+.26*thaw),gritBand*.77);
++  glaze*=.04;
++ }
++ float deposited=clamp(intensity*(.66+.34*powder)+natural*.21,0.,1.);
++ return vec4(mix(base,snowy,deposited),intensity*glaze);
++}
++
+ vec3 landDepositedSnow(vec3 base,vec3 normal,vec3 position,float cover,float already){
+  vec2 p=position.xy;
+  float broad=worldNoise(landTurn*p*.023+vec2(1.27,-9.3));
+@@ -18209,6 +18298,12 @@
+  float asphaltWeight=clamp((worldRoadA.x+worldRoadA.y)/total,0.,1.);
+  float wear=smoothstep(.03,.92,asphaltWeight+.14*(variation-.5));
+  c=mix(c,vec3(.84,.83,.76)*(.85+.23*fine.g),max(lane,side)*wear*(.75+.24*fine.g)*float(!verge));
++ float winterBase=clamp((worldRoadB.y+worldRoadB.z)/total,0.,1.);
++ if(max(winterBase,worldSnow.x)>.003){
++  vec4 winter=rwWinterRoadV113(c,worldSnow.x,winterBase,worldSky.y,worldSnow.z,route,halfWidth,fine.g,variation,aa,apron,verge);
++  c=winter.rgb;landRoughness=mix(landRoughness,.26,winter.a*.85);landWetness=max(landWetness,winter.a*.53);
++  n=normalize(mix(n,normalize(N),winter.a*.48));
++ }
+  }else if(tag==59){
+  vec2 p=P.xy*.14;vec3 wave=texture(grit,p+vec2(info.x*.014,0.)).rgb;float fres=pow(1.-max(0.,abs(dot(normalize(N),normalize(ray)))),3.);
+  vec3 ripple=vec3(.027,.051,.046)*(.5+.5*sin(P.x*.44+P.y*.18+info.x*.67));
+@@ -20719,6 +20814,14 @@
+    float line=max(dash*(1.-smoothstep(.044,.067+aa,abs(across))),1.-smoothstep(.035,.062+aa,abs(abs(across)-scale+.25)));
+    c=mix(c,vec3(.89,.86,.77)*(.81+.31*aggregate),asphalt*line*clamp(C.b,0.,1.)/(1.+aa*2.));
+  }
++ float winterBase=clamp(worldRoadB.y+worldRoadB.z,0.,1.);
++ if(max(winterBase,worldSnow.x)>.003){
++  vec4 winter=rwWinterRoadV113(c,worldSnow.x,winterBase,worldSky.y,worldSnow.z,vec2(across,uv.y),scale,chip,wearMask,aa,step(0.,C.r),tag>=57);
++  c=winter.rgb;n=normalize(mix(n,normalize(N),winter.a*.48));
++#ifdef RW_NEAR_SCANS_V85
++  rwRoughV85=mix(rwRoughV85,.26,winter.a*.88);
++#endif
++ }
+ }
+ if(tag==2||(tag>=50&&tag<=58)){
+  if(n.z<0.)n=-n;

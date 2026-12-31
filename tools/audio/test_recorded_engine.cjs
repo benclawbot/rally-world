@@ -72,7 +72,7 @@ for(const [id,p] of Object.entries(profiles))for(const t of p.tracks.filter(t=>t
   await page.evaluate(()=>{meter.port.postMessage('reset');push({rev:5500,vel:28,gas:1,gear:3});});
   for(let j=0;j<12;j++){await ms(35);await page.evaluate(()=>push({}));}
   const load=await page.evaluate(()=>({mix:{...rallyQA.recordedMix},events:rallyQA.recorded.events.length}));assert(load.mix.engine>.96);
-  assert(load.mix.whine>.96);
+  assert(id==='works'?load.mix.whine===0:load.mix.whine>.96,'coverage must describe actual gearbox recordings');
   await page.evaluate(()=>push({rev:7800,vel:35,gear:4,shift:.16,gas:1}));await ms(210);
   const shift=await page.evaluate(()=>({events:rallyQA.recorded.events.slice()}));
   assert(shift.events.some(e=>e.kind==='psh'||e.kind==='flutter'),'no authentic shift release '+id);

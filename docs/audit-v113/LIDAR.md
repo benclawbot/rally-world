@@ -1,0 +1,14 @@
+# Real terrain data study — Sweet Lamb
+Source: [Welsh Government LiDAR Data download](https://datamap.gov.wales/maps/lidar-data-download/), Welsh Government 2020–2023, 1 m DTM. Rally complex vicinity and [organizer grid reference](https://newtown-mc.co.uk/images/user/Supplementary%20Regulations%20GGSL%20Time%20Trial%202026.pdf) informed the 4×4 km bounding box. The named in-game stage remains a compressed authored analogue, not a GPS/survey reconstruction.
+
+Contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
+
+## Reproduce
+From repository root, GDAL + NumPy/SciPy/Pillow:
+```sh
+GDAL_DISABLE_READDIR_ON_OPEN=EMPTY_DIR CPL_VSIL_CURL_ALLOWED_EXTENSIONS=.tif gdal_translate -projwin 281000 287000 285000 283000 -outsize 1000 1000 -r average -of GTiff /vsicurl/https://dmwproductionblob.blob.core.windows.net/cogs/lidar/wales_dtm_32bit_cog.tif /tmp/sweet-lamb-dtm.tif
+python tools/audit-v113/bake-lidar.py dist/assets/stage-tour/sweet-lamb-33945f25ff1fa8.bin.gz /tmp/sweet-lamb-dtm.tif /tmp/lidar-stage/dist/assets/stage-tour
+```
+The first crop SHA256 and pack hashes are in lidar-receipt.json. A dated source raster may change at the provider, so preserve this receipt. Original source is a 1m DTM, averaged to 4m, not a LiDAR point cloud at runtime. Translate its relative relief without falsely mapping the authored road to real coordinates. The first replacement of the far slopes was rejected because it flattened the horizon and exposed panorama seams. The second pass preserves regional base slope and extracts actual LiDAR rills, banks and gullies (high-pass), fades from zero at 16m and returns to the old silhouette before the outer edge. Existing road geometry, course collision list, roadbook, pace notes and every vertex position within 16m stay exact. Tree roots and nearby geometry displaced continuously with matching terrain; normals rebuilt on revised faces. All triangle and tree counts stay identical. The selected pack is 1,314 bytes smaller. No new runtime draws, shaders or texture requests; culling can vary with the revised heights.
+
+Native matched 1600×900 capture (before/after isolated terrain pass) from 525m: RGB MAE 0.676/255, 6.52% pixels changed by more than 5 RGB values, 998 draw submissions before and after. At 812m: 0.204/255, 1.10% pixels changed by more than 5, 854→851 draw submissions. Both linked 23 shader programs without GL errors. The visible improvement is modest, not a simulation of the real rally stage's entire actual geometry. Full geographic accuracy would require a georeferenced road route and measured road-surface/camber data and a corresponding new stage; it is explicitly not claimed. Images are actual native gameplay streams rendered through Mesa, not hardware FPS measurements.

@@ -1,0 +1,314 @@
+{
+  "base.js": {
+    "cases": {
+      "ordinary_high_speed_bend": {
+        "sliding": 0.22000000000000003,
+        "slipEnergy": 0,
+        "level": {
+          "skid": 0.07424079691637117,
+          "snow": 0,
+          "spray": 0,
+          "gravel": 0
+        }
+      },
+      "held_lever_parked": {
+        "sliding": 1,
+        "slipEnergy": 0,
+        "level": {
+          "skid": 0,
+          "snow": 0,
+          "spray": 0,
+          "gravel": 0
+        }
+      },
+      "real_locked_rear": {
+        "sliding": 0,
+        "slipEnergy": 0,
+        "level": {
+          "skid": 0,
+          "snow": 0,
+          "spray": 0,
+          "gravel": 0
+        }
+      },
+      "burnout": {
+        "sliding": 0.8,
+        "slipEnergy": 0,
+        "level": {
+          "skid": 0,
+          "snow": 0,
+          "spray": 0,
+          "gravel": 0
+        }
+      },
+      "airborne": {
+        "sliding": 2.7199999999999998,
+        "slipEnergy": 0,
+        "level": {
+          "skid": 0,
+          "snow": 0,
+          "spray": 0,
+          "gravel": 0
+        }
+      },
+      "dry_hard_slide": {
+        "sliding": 1.1199999999999999,
+        "slipEnergy": 0,
+        "level": {
+          "skid": 0.28364326840926823,
+          "snow": 0,
+          "spray": 0,
+          "gravel": 0
+        }
+      },
+      "gravel_slide": {
+        "sliding": 1.1199999999999999,
+        "slipEnergy": 0,
+        "level": {
+          "skid": 0.028364326840926816,
+          "snow": 0,
+          "spray": 0,
+          "gravel": 0.7326100418342243
+        }
+      },
+      "snow_slide": {
+        "sliding": 1.1199999999999999,
+        "slipEnergy": 0,
+        "level": {
+          "skid": 0,
+          "snow": 0.7942011515459511,
+          "spray": 0,
+          "gravel": 0
+        }
+      },
+      "wet_slide": {
+        "sliding": 1.1199999999999999,
+        "slipEnergy": 0,
+        "level": {
+          "skid": 0.13331233615235608,
+          "snow": 0,
+          "spray": 0.36468420224048775,
+          "gravel": 0
+        }
+      }
+    },
+    "perspectives": {
+      "chase": {
+        "inside": false,
+        "cutoff": null,
+        "shelf": null,
+        "ambient": 15500
+      },
+      "true": {
+        "inside": true,
+        "cutoff": null,
+        "shelf": null,
+        "ambient": 4100
+      },
+      "false": {
+        "inside": true,
+        "cutoff": null,
+        "shelf": null,
+        "ambient": 4100
+      },
+      "roof": {
+        "inside": false,
+        "cutoff": null,
+        "shelf": null,
+        "ambient": 15500
+      }
+    },
+    "shift": [
+      {
+        "phase": "load",
+        "gain": 0.30920495100889084
+      },
+      {
+        "phase": 0.164,
+        "gain": 0.14311772018125804
+      },
+      {
+        "phase": 0.11,
+        "gain": 0.14311772018125804
+      },
+      {
+        "phase": 0.07,
+        "gain": 0.14311772018125804
+      },
+      {
+        "phase": 0.041,
+        "gain": 0.14311772018125804
+      },
+      {
+        "phase": 0,
+        "gain": 0.30920495100889084
+      }
+    ],
+    "worksWhine": 1,
+    "created": 109,
+    "addedDuring4000": 0,
+    "operations": 93047,
+    "msControl4000": 136.69272899999999,
+    "recordedPCMCount": 14,
+    "scenePCMCount": 12,
+    "events": [
+      "jump"
+    ]
+  },
+  "release.js": {
+    "cases": {
+      "ordinary_high_speed_bend": {
+        "sliding": 0.0296752399838294,
+        "slipEnergy": 0.0296752399838294,
+        "level": {
+          "skid": 0.012303101168651222,
+          "snow": 0,
+          "spray": 0,
+          "gravel": 0
+        }
+      },
+      "held_lever_parked": {
+        "sliding": 0,
+        "slipEnergy": 0,
+        "level": {
+          "skid": 0,
+          "snow": 0,
+          "spray": 0,
+          "gravel": 0
+        }
+      },
+      "real_locked_rear": {
+        "sliding": 1,
+        "slipEnergy": 1,
+        "level": {
+          "skid": 0.34847601547424384,
+          "snow": 0,
+          "spray": 0,
+          "gravel": 0
+        }
+      },
+      "burnout": {
+        "sliding": 1,
+        "slipEnergy": 1,
+        "level": {
+          "skid": 0.2838,
+          "snow": 0,
+          "spray": 0,
+          "gravel": 0
+        }
+      },
+      "airborne": {
+        "sliding": 0,
+        "slipEnergy": 0,
+        "level": {
+          "skid": 0,
+          "snow": 0,
+          "spray": 0,
+          "gravel": 0
+        }
+      },
+      "dry_hard_slide": {
+        "sliding": 0.8720348123468424,
+        "slipEnergy": 0.8720348123468424,
+        "level": {
+          "skid": 0.30388321676145763,
+          "snow": 0,
+          "spray": 0,
+          "gravel": 0
+        }
+      },
+      "gravel_slide": {
+        "sliding": 0.8720348123468424,
+        "slipEnergy": 0.8720348123468424,
+        "level": {
+          "skid": 0.018232993005687474,
+          "snow": 0,
+          "spray": 0,
+          "gravel": 0.9072122469879654
+        }
+      },
+      "snow_slide": {
+        "sliding": 0.8720348123468424,
+        "slipEnergy": 0.8720348123468424,
+        "level": {
+          "skid": 0,
+          "snow": 0.7998466787457784,
+          "spray": 0,
+          "gravel": 0
+        }
+      },
+      "wet_slide": {
+        "sliding": 0.8720348123468424,
+        "slipEnergy": 0.8720348123468424,
+        "level": {
+          "skid": 0.11851445453696847,
+          "snow": 0,
+          "spray": 0.47775702708196033,
+          "gravel": 0
+        }
+      }
+    },
+    "perspectives": {
+      "chase": {
+        "inside": false,
+        "cutoff": 15500,
+        "shelf": -0.7,
+        "ambient": 15500
+      },
+      "true": {
+        "inside": true,
+        "cutoff": 5200,
+        "shelf": 2.1,
+        "ambient": 4100
+      },
+      "false": {
+        "inside": true,
+        "cutoff": 5200,
+        "shelf": 2.1,
+        "ambient": 4100
+      },
+      "roof": {
+        "inside": false,
+        "cutoff": 15500,
+        "shelf": -0.7,
+        "ambient": 15500
+      }
+    },
+    "shift": [
+      {
+        "phase": "load",
+        "gain": 0.30920495100889084
+      },
+      {
+        "phase": 0.164,
+        "gain": 0.10910517557028004
+      },
+      {
+        "phase": 0.11,
+        "gain": 0.13707403161246612
+      },
+      {
+        "phase": 0.07,
+        "gain": 0.20795027499422417
+      },
+      {
+        "phase": 0.041,
+        "gain": 0.2296951064637475
+      },
+      {
+        "phase": 0,
+        "gain": 0.30920495100889084
+      }
+    ],
+    "worksWhine": 0,
+    "created": 111,
+    "addedDuring4000": 0,
+    "operations": 93047,
+    "msControl4000": 144.30409499999996,
+    "recordedPCMCount": 14,
+    "scenePCMCount": 12,
+    "events": [
+      "jump"
+    ]
+  }
+}

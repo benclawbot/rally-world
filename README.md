@@ -4,9 +4,21 @@
 
 *Hero illustration is photorealistic concept art; the gameplay and garage images below are actual engine renders.*
 
-**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=112)** · Desktop and mobile
+**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=113)** · Desktop and mobile
 
 Explore a 576 km² open world based on the supplied map's traced road network, or race eight timed WRC-inspired stages from Welsh mud to Swedish snow. Formerly Fir Pass Rally; the original public URL remains valid.
+
+## V113 · Rally road, winter, chassis and sound realism
+
+- More natural gravel/tarmac transitions, irregular drainage and worn shoulders, smoother physical Swedish snowbanks, broken compacted ruts and mixed slush, tyre-velocity aligned powder and wet gravel wakes. Shared changes cover WRC and Open World without a new render pass or textures.
+- Individual tyre loads and load-sensitive grip, proper inner/outer wheel speed, damped pitch and roll. Straight acceleration, top speed and braking calibration retained; steering/oversteer controls preserved.
+- 32 terrain-adapted WRC marshal/checkpoint pockets with numbered boards, shelters and event furniture, no new textures or collisions on the route.
+- Existing authentic recordings retained. Subaru straight-cut synthetic gearbox restored; real shift-window gain, cockpit/exterior acoustic filtering, directional tyre slide/contact sounds.
+- Sweet Lamb terrain includes a modest offline **Welsh Government LiDAR-derived relief pilot**, preserving the existing authored road and surrounding 16 m. Not an exact geographically surveyed route. OGL attribution: [terrain data](dist/assets/stage-tour/LIDAR-SOURCES.txt).
+
+![Working stage reference comparison, native engine render](docs/audit-v113/stage-story-before-after-native.jpg)
+
+See [V113 audit](docs/audit-v113/README.md) and [LiDAR study](docs/audit-v113/LIDAR.md). Native renders and automation are software compatibility/functional checks, not a physical integrated-GPU FPS measurement.
 
 ## V112 · Rally pace notes and broadcast replay cameras
 

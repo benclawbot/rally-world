@@ -1,0 +1,183 @@
+Decoded asset proof {"samples":58,"loops":34,"maxSeam":0.00299072265625,"minRms":0.034049963438150095,"minDerived":0.36818360241635356,"derived":12,"coastDerived":9}
+[
+  {
+    "actualGears": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "maximumActualRPM": 8452,
+    "minActualSourceCoverage": 1,
+    "id": "works",
+    "clips": 15,
+    "minCoverage": 1,
+    "minLoadCoverage": 1,
+    "minRate": 0.294,
+    "maxRate": 1.268,
+    "estimatedTransitionRmsMax": 0.058,
+    "coverageCount": 468,
+    "coastProof": [
+      {
+        "rpm": 2900,
+        "coastEnergyFraction": 1,
+        "relativeRMS": 0.155
+      },
+      {
+        "rpm": 3383,
+        "coastEnergyFraction": 1,
+        "relativeRMS": 0.155
+      },
+      {
+        "rpm": 4056,
+        "coastEnergyFraction": 1,
+        "relativeRMS": 0.155
+      }
+    ],
+    "sharedWhineDb": null,
+    "flutterTrimDb": 0.3006344722620975,
+    "events": [
+      "psh",
+      "psh",
+      "psh",
+      "psh",
+      "psh",
+      "flutter",
+      "bang",
+      "bang"
+    ]
+  },
+  {
+    "actualGears": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "maximumActualRPM": 8458,
+    "minActualSourceCoverage": 1,
+    "id": "a3",
+    "clips": 14,
+    "minCoverage": 1,
+    "minLoadCoverage": 1,
+    "minRate": 0.28,
+    "maxRate": 1.236,
+    "estimatedTransitionRmsMax": 0.058,
+    "coverageCount": 468,
+    "coastProof": [
+      {
+        "rpm": 2713,
+        "coastEnergyFraction": 1,
+        "relativeRMS": 0.155
+      },
+      {
+        "rpm": 3943,
+        "coastEnergyFraction": 1,
+        "relativeRMS": 0.155
+      }
+    ],
+    "sharedWhineDb": -3.261965771275437,
+    "flutterTrimDb": 2.2788670461367353,
+    "events": [
+      "psh",
+      "psh",
+      "psh",
+      "psh",
+      "psh",
+      "flutter",
+      "bang",
+      "bang"
+    ]
+  },
+  {
+    "actualGears": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "maximumActualRPM": 8658,
+    "minActualSourceCoverage": 1,
+    "id": "gr",
+    "clips": 15,
+    "minCoverage": 0.92,
+    "minLoadCoverage": 1,
+    "minRate": 0.23,
+    "maxRate": 1.099,
+    "estimatedTransitionRmsMax": 0.058,
+    "coverageCount": 468,
+    "coastProof": [
+      {
+        "rpm": 3603,
+        "coastEnergyFraction": 1,
+        "relativeRMS": 0.155
+      },
+      {
+        "rpm": 4359,
+        "coastEnergyFraction": 1,
+        "relativeRMS": 0.155
+      }
+    ],
+    "sharedWhineDb": -3.261965771275437,
+    "flutterTrimDb": 2.194705974404354,
+    "events": [
+      "psh",
+      "psh",
+      "psh",
+      "psh",
+      "flutter",
+      "bang",
+      "bang"
+    ]
+  },
+  {
+    "actualGears": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "maximumActualRPM": 8462,
+    "minActualSourceCoverage": 1,
+    "id": "i20",
+    "clips": 14,
+    "minCoverage": 1,
+    "minLoadCoverage": 1,
+    "minRate": 0.277,
+    "maxRate": 1.271,
+    "estimatedTransitionRmsMax": 0.058,
+    "coverageCount": 468,
+    "coastProof": [
+      {
+        "rpm": 3267,
+        "coastEnergyFraction": 1,
+        "relativeRMS": 0.155
+      },
+      {
+        "rpm": 3930,
+        "coastEnergyFraction": 1,
+        "relativeRMS": 0.155
+      }
+    ],
+    "sharedWhineDb": -3.261965771275437,
+    "flutterTrimDb": 2.2788670461367353,
+    "events": [
+      "psh",
+      "psh",
+      "psh",
+      "psh",
+      "psh",
+      "flutter",
+      "bang",
+      "bang"
+    ]
+  }
+]
+PASS 58 actual WAV decodes, 34 seamless loops, 12 measured power and nine measured coasting excerpts, 1,872 sample-coverage checkpoints, four independent profiles, RPM/throttle/limit/shift/lift/one-shot routing and failed-file fallback.

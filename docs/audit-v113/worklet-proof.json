@@ -1,0 +1,16 @@
+{
+  "subaru-fallback-before": {
+    "rms": 0.09135951961867891,
+    "peak": 0.34330666065216064,
+    "frames": 336000,
+    "clip": false,
+    "source": "Actual unmodified production RallySynth fallback layer only; engine recording and masters not mixed here"
+  },
+  "subaru-fallback-after": {
+    "rms": 0.10468064904035312,
+    "peak": 0.3746975064277649,
+    "frames": 336000,
+    "clip": false,
+    "source": "Actual unmodified production RallySynth fallback layer only; engine recording and masters not mixed here"
+  }
+}

@@ -20,3 +20,6 @@ Start by listening to the same manoeuvre twice: once with the engine soloed, onc
 
 ## Performance integration
 Follow the [game-performance checklist](../game-performance/SKILL.md#twelve-technique-implementation-checklist-johan-agentic-reel-v108). Synthesize original motor harmonics, tyre noise and turbo/gear effects on the audio thread and pool voices; retain recorded car-specific engine loops where they improve realism. Audio asset size and audio CPU are separate from graphics FPS; never trade the approved sound for a generic oscillator solely to claim optimization.
+
+### V113 verified acoustic improvements
+Never let missing decoded sample coverage mute a procedural fallback. Use real torque-cut/shift timing and phase-continuous engine load ramps, slip/contact energy rather than lever position for tyre noise, and surface/contact/airborne gates. Cabin/exterior perspective uses two persistent native biquads with smoothed parameters; cache RPM-sorted sample buffers. Verify actual PCM decode, graph routing, steady-state allocations and audio-clock automation. A mock graph and worklet audition do not prove physical listening quality.

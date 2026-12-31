@@ -1,0 +1,1084 @@
+works fir-pass {
+  id: 'works',
+  stage: 'fir-pass',
+  shots: [
+    'follow',
+    'telephoto',
+    'orbit',
+    'low-track',
+    'aerial',
+    'side-track',
+    'head-on'
+  ],
+  tripodFrames: 36,
+  clipped: 0,
+  maxEyeSpeed: 22.6
+}
+works ouninpohja {
+  id: 'works',
+  stage: 'ouninpohja',
+  shots: [
+    'rear-gimbal',
+    'telephoto',
+    'low-track',
+    'low-pass',
+    'aerial',
+    'side-track',
+    'head-on',
+    'follow'
+  ],
+  tripodFrames: 45,
+  clipped: 0,
+  maxEyeSpeed: 21.2
+}
+works fafe {
+  id: 'works',
+  stage: 'fafe',
+  shots: [
+    'follow',
+    'telephoto',
+    'orbit',
+    'low-track',
+    'aerial',
+    'side-track',
+    'head-on'
+  ],
+  tripodFrames: 36,
+  clipped: 0,
+  maxEyeSpeed: 21
+}
+works monte-lerno {
+  id: 'works',
+  stage: 'monte-lerno',
+  shots: [
+    'follow',
+    'telephoto',
+    'orbit',
+    'low-track',
+    'low-pass',
+    'aerial',
+    'side-track',
+    'head-on'
+  ],
+  tripodFrames: 45,
+  clipped: 0,
+  maxEyeSpeed: 23.3
+}
+works turini-entrevaux {
+  id: 'works',
+  stage: 'turini-entrevaux',
+  shots: [
+    'follow',
+    'telephoto',
+    'orbit',
+    'low-pass',
+    'rear-gimbal',
+    'side-track',
+    'head-on'
+  ],
+  tripodFrames: 53,
+  clipped: 0,
+  maxEyeSpeed: 23.3
+}
+works vargasen {
+  id: 'works',
+  stage: 'vargasen',
+  shots: [
+    'follow',
+    'telephoto',
+    'orbit',
+    'low-pass',
+    'aerial',
+    'side-track',
+    'head-on'
+  ],
+  tripodFrames: 53,
+  clipped: 0,
+  maxEyeSpeed: 20.8
+}
+works panzerplatte {
+  id: 'works',
+  stage: 'panzerplatte',
+  shots: [
+    'follow',
+    'telephoto',
+    'orbit',
+    'low-pass',
+    'rear-gimbal',
+    'side-track',
+    'head-on'
+  ],
+  tripodFrames: 53,
+  clipped: 0,
+  maxEyeSpeed: 21.6
+}
+works sweet-lamb {
+  id: 'works',
+  stage: 'sweet-lamb',
+  shots: [
+    'rear-gimbal',
+    'telephoto',
+    'orbit',
+    'low-pass',
+    'low-track',
+    'aerial',
+    'side-track',
+    'head-on',
+    'follow'
+  ],
+  tripodFrames: 44,
+  clipped: 0,
+  maxEyeSpeed: 21.2
+}
+i20 fir-pass {
+  id: 'i20',
+  stage: 'fir-pass',
+  shots: [
+    'follow',
+    'telephoto',
+    'orbit',
+    'low-track',
+    'aerial',
+    'side-track',
+    'head-on'
+  ],
+  tripodFrames: 36,
+  clipped: 0,
+  maxEyeSpeed: 24.6
+}
+i20 ouninpohja {
+  id: 'i20',
+  stage: 'ouninpohja',
+  shots: [
+    'rear-gimbal',
+    'telephoto',
+    'orbit',
+    'low-pass',
+    'aerial',
+    'side-track',
+    'head-on',
+    'head-track',
+    'follow'
+  ],
+  tripodFrames: 44,
+  clipped: 0,
+  maxEyeSpeed: 33.3
+}
+i20 fafe {
+  id: 'i20',
+  stage: 'fafe',
+  shots: [
+    'follow',
+    'telephoto',
+    'rear-gimbal',
+    'low-track',
+    'aerial',
+    'side-track',
+    'head-on'
+  ],
+  tripodFrames: 36,
+  clipped: 0,
+  maxEyeSpeed: 23.6
+}
+i20 monte-lerno {
+  id: 'i20',
+  stage: 'monte-lerno',
+  shots: [
+    'follow',
+    'telephoto',
+    'orbit',
+    'low-pass',
+    'low-track',
+    'aerial',
+    'side-track',
+    'high-track'
+  ],
+  tripodFrames: 26,
+  clipped: 0,
+  maxEyeSpeed: 22.8
+}
+i20 turini-entrevaux {
+  id: 'i20',
+  stage: 'turini-entrevaux',
+  shots: [
+    'follow',
+    'telephoto',
+    'orbit',
+    'low-pass',
+    'high-track',
+    'side-track',
+    'head-on'
+  ],
+  tripodFrames: 53,
+  clipped: 0,
+  maxEyeSpeed: 25.5
+}
+i20 vargasen {
+  id: 'i20',
+  stage: 'vargasen',
+  shots: [
+    'follow',
+    'telephoto',
+    'orbit',
+    'low-pass',
+    'aerial',
+    'side-track',
+    'head-on'
+  ],
+  tripodFrames: 53,
+  clipped: 0,
+  maxEyeSpeed: 22.8
+}
+i20 panzerplatte {
+  id: 'i20',
+  stage: 'panzerplatte',
+  shots: [
+    'follow',
+    'telephoto',
+    'orbit',
+    'low-pass',
+    'rear-gimbal',
+    'side-track',
+    'head-track',
+    'head-on'
+  ],
+  tripodFrames: 44,
+  clipped: 0,
+  maxEyeSpeed: 23.1
+}
+i20 sweet-lamb {
+  id: 'i20',
+  stage: 'sweet-lamb',
+  shots: [
+    'rear-gimbal', 'telephoto',
+    'orbit',       'low-track',
+    'low-pass',    'aerial',
+    'side-track',  'head-on',
+    'head-track',  'follow'
+  ],
+  tripodFrames: 36,
+  clipped: 0,
+  maxEyeSpeed: 23.2
+}
+a3 fir-pass {
+  id: 'a3',
+  stage: 'fir-pass',
+  shots: [
+    'follow',
+    'telephoto',
+    'orbit',
+    'low-track',
+    'aerial',
+    'side-track',
+    'head-on'
+  ],
+  tripodFrames: 36,
+  clipped: 0,
+  maxEyeSpeed: 22.6
+}
+a3 ouninpohja {
+  id: 'a3',
+  stage: 'ouninpohja',
+  shots: [
+    'rear-gimbal',
+    'telephoto',
+    'low-track',
+    'low-pass',
+    'aerial',
+    'side-track',
+    'head-on',
+    'follow'
+  ],
+  tripodFrames: 45,
+  clipped: 0,
+  maxEyeSpeed: 21.2
+}
+a3 fafe {
+  id: 'a3',
+  stage: 'fafe',
+  shots: [
+    'follow',
+    'telephoto',
+    'orbit',
+    'low-track',
+    'aerial',
+    'side-track',
+    'head-on'
+  ],
+  tripodFrames: 36,
+  clipped: 0,
+  maxEyeSpeed: 21
+}
+a3 monte-lerno {
+  id: 'a3',
+  stage: 'monte-lerno',
+  shots: [
+    'follow',
+    'telephoto',
+    'orbit',
+    'low-track',
+    'low-pass',
+    'aerial',
+    'side-track',
+    'head-on'
+  ],
+  tripodFrames: 45,
+  clipped: 0,
+  maxEyeSpeed: 23.4
+}
+a3 turini-entrevaux {
+  id: 'a3',
+  stage: 'turini-entrevaux',
+  shots: [
+    'follow',
+    'telephoto',
+    'orbit',
+    'low-pass',
+    'rear-gimbal',
+    'side-track',
+    'head-on'
+  ],
+  tripodFrames: 53,
+  clipped: 0,
+  maxEyeSpeed: 23.3
+}
+a3 vargasen {
+  id: 'a3',
+  stage: 'vargasen',
+  shots: [
+    'follow',
+    'telephoto',
+    'orbit',
+    'low-pass',
+    'aerial',
+    'side-track',
+    'head-on'
+  ],
+  tripodFrames: 53,
+  clipped: 0,
+  maxEyeSpeed: 20.8
+}
+a3 panzerplatte {
+  id: 'a3',
+  stage: 'panzerplatte',
+  shots: [
+    'follow',
+    'telephoto',
+    'orbit',
+    'low-pass',
+    'rear-gimbal',
+    'side-track',
+    'head-on'
+  ],
+  tripodFrames: 53,
+  clipped: 0,
+  maxEyeSpeed: 21.5
+}
+a3 sweet-lamb {
+  id: 'a3',
+  stage: 'sweet-lamb',
+  shots: [
+    'rear-gimbal',
+    'telephoto',
+    'orbit',
+    'low-pass',
+    'low-track',
+    'aerial',
+    'side-track',
+    'head-on',
+    'follow'
+  ],
+  tripodFrames: 44,
+  clipped: 0,
+  maxEyeSpeed: 21.2
+}
+gr fir-pass {
+  id: 'gr',
+  stage: 'fir-pass',
+  shots: [
+    'follow',
+    'telephoto',
+    'orbit',
+    'low-track',
+    'aerial',
+    'side-track',
+    'head-on'
+  ],
+  tripodFrames: 36,
+  clipped: 0,
+  maxEyeSpeed: 24.7
+}
+gr ouninpohja {
+  id: 'gr',
+  stage: 'ouninpohja',
+  shots: [
+    'rear-gimbal',
+    'telephoto',
+    'low-pass',
+    'aerial',
+    'side-track',
+    'head-on',
+    'head-track',
+    'follow'
+  ],
+  tripodFrames: 44,
+  clipped: 0,
+  maxEyeSpeed: 24.4
+}
+gr fafe {
+  id: 'gr',
+  stage: 'fafe',
+  shots: [
+    'follow',
+    'telephoto',
+    'rear-gimbal',
+    'low-track',
+    'aerial',
+    'side-track',
+    'head-on'
+  ],
+  tripodFrames: 36,
+  clipped: 0,
+  maxEyeSpeed: 23.6
+}
+gr monte-lerno {
+  id: 'gr',
+  stage: 'monte-lerno',
+  shots: [
+    'follow',     'long-track',
+    'telephoto',  'orbit',
+    'low-pass',   'low-track',
+    'aerial',     'side-track',
+    'head-track', 'head-on'
+  ],
+  tripodFrames: 26,
+  clipped: 0,
+  maxEyeSpeed: 24.4
+}
+gr turini-entrevaux {
+  id: 'gr',
+  stage: 'turini-entrevaux',
+  shots: [
+    'follow',
+    'telephoto',
+    'orbit',
+    'low-pass',
+    'high-track',
+    'side-track',
+    'head-on',
+    'rear-gimbal'
+  ],
+  tripodFrames: 53,
+  clipped: 0,
+  maxEyeSpeed: 23.3
+}
+gr vargasen {
+  id: 'gr',
+  stage: 'vargasen',
+  shots: [
+    'follow',
+    'telephoto',
+    'orbit',
+    'low-pass',
+    'aerial',
+    'side-track',
+    'head-on'
+  ],
+  tripodFrames: 53,
+  clipped: 0,
+  maxEyeSpeed: 22.8
+}
+gr panzerplatte {
+  id: 'gr',
+  stage: 'panzerplatte',
+  shots: [
+    'follow',
+    'telephoto',
+    'orbit',
+    'low-pass',
+    'rear-gimbal',
+    'side-track',
+    'head-track',
+    'head-on'
+  ],
+  tripodFrames: 44,
+  clipped: 0,
+  maxEyeSpeed: 23.1
+}
+gr sweet-lamb {
+  id: 'gr',
+  stage: 'sweet-lamb',
+  shots: [
+    'rear-gimbal', 'telephoto',
+    'orbit',       'low-track',
+    'low-pass',    'aerial',
+    'side-track',  'head-on',
+    'head-track',  'follow'
+  ],
+  tripodFrames: 36,
+  clipped: 0,
+  maxEyeSpeed: 23.2
+}
+{
+  "total": 14976,
+  "clipped": 0,
+  "minDepth": 1.2367653281652338,
+  "ground": 0.9599999999999991,
+  "staticDrift": 0,
+  "movingSpeed": 33.30103998463868,
+  "maxPitch": 55.00000000005085,
+  "steep": 0,
+  "shots": {
+    "follow": 816,
+    "telephoto": 567,
+    "orbit": 594,
+    "low-track": 220,
+    "aerial": 672,
+    "side-track": 672,
+    "head-on": 495,
+    "rear-gimbal": 478,
+    "low-pass": 324,
+    "head-track": 63,
+    "high-track": 82,
+    "long-track": 9
+  },
+  "exceptions": [],
+  "rows": [
+    {
+      "id": "works",
+      "stage": "fir-pass",
+      "shots": [
+        "follow",
+        "telephoto",
+        "orbit",
+        "low-track",
+        "aerial",
+        "side-track",
+        "head-on"
+      ],
+      "tripodFrames": 36,
+      "clipped": 0,
+      "maxEyeSpeed": 22.6
+    },
+    {
+      "id": "works",
+      "stage": "ouninpohja",
+      "shots": [
+        "rear-gimbal",
+        "telephoto",
+        "low-track",
+        "low-pass",
+        "aerial",
+        "side-track",
+        "head-on",
+        "follow"
+      ],
+      "tripodFrames": 45,
+      "clipped": 0,
+      "maxEyeSpeed": 21.2
+    },
+    {
+      "id": "works",
+      "stage": "fafe",
+      "shots": [
+        "follow",
+        "telephoto",
+        "orbit",
+        "low-track",
+        "aerial",
+        "side-track",
+        "head-on"
+      ],
+      "tripodFrames": 36,
+      "clipped": 0,
+      "maxEyeSpeed": 21
+    },
+    {
+      "id": "works",
+      "stage": "monte-lerno",
+      "shots": [
+        "follow",
+        "telephoto",
+        "orbit",
+        "low-track",
+        "low-pass",
+        "aerial",
+        "side-track",
+        "head-on"
+      ],
+      "tripodFrames": 45,
+      "clipped": 0,
+      "maxEyeSpeed": 23.3
+    },
+    {
+      "id": "works",
+      "stage": "turini-entrevaux",
+      "shots": [
+        "follow",
+        "telephoto",
+        "orbit",
+        "low-pass",
+        "rear-gimbal",
+        "side-track",
+        "head-on"
+      ],
+      "tripodFrames": 53,
+      "clipped": 0,
+      "maxEyeSpeed": 23.3
+    },
+    {
+      "id": "works",
+      "stage": "vargasen",
+      "shots": [
+        "follow",
+        "telephoto",
+        "orbit",
+        "low-pass",
+        "aerial",
+        "side-track",
+        "head-on"
+      ],
+      "tripodFrames": 53,
+      "clipped": 0,
+      "maxEyeSpeed": 20.8
+    },
+    {
+      "id": "works",
+      "stage": "panzerplatte",
+      "shots": [
+        "follow",
+        "telephoto",
+        "orbit",
+        "low-pass",
+        "rear-gimbal",
+        "side-track",
+        "head-on"
+      ],
+      "tripodFrames": 53,
+      "clipped": 0,
+      "maxEyeSpeed": 21.6
+    },
+    {
+      "id": "works",
+      "stage": "sweet-lamb",
+      "shots": [
+        "rear-gimbal",
+        "telephoto",
+        "orbit",
+        "low-pass",
+        "low-track",
+        "aerial",
+        "side-track",
+        "head-on",
+        "follow"
+      ],
+      "tripodFrames": 44,
+      "clipped": 0,
+      "maxEyeSpeed": 21.2
+    },
+    {
+      "id": "i20",
+      "stage": "fir-pass",
+      "shots": [
+        "follow",
+        "telephoto",
+        "orbit",
+        "low-track",
+        "aerial",
+        "side-track",
+        "head-on"
+      ],
+      "tripodFrames": 36,
+      "clipped": 0,
+      "maxEyeSpeed": 24.6
+    },
+    {
+      "id": "i20",
+      "stage": "ouninpohja",
+      "shots": [
+        "rear-gimbal",
+        "telephoto",
+        "orbit",
+        "low-pass",
+        "aerial",
+        "side-track",
+        "head-on",
+        "head-track",
+        "follow"
+      ],
+      "tripodFrames": 44,
+      "clipped": 0,
+      "maxEyeSpeed": 33.3
+    },
+    {
+      "id": "i20",
+      "stage": "fafe",
+      "shots": [
+        "follow",
+        "telephoto",
+        "rear-gimbal",
+        "low-track",
+        "aerial",
+        "side-track",
+        "head-on"
+      ],
+      "tripodFrames": 36,
+      "clipped": 0,
+      "maxEyeSpeed": 23.6
+    },
+    {
+      "id": "i20",
+      "stage": "monte-lerno",
+      "shots": [
+        "follow",
+        "telephoto",
+        "orbit",
+        "low-pass",
+        "low-track",
+        "aerial",
+        "side-track",
+        "high-track"
+      ],
+      "tripodFrames": 26,
+      "clipped": 0,
+      "maxEyeSpeed": 22.8
+    },
+    {
+      "id": "i20",
+      "stage": "turini-entrevaux",
+      "shots": [
+        "follow",
+        "telephoto",
+        "orbit",
+        "low-pass",
+        "high-track",
+        "side-track",
+        "head-on"
+      ],
+      "tripodFrames": 53,
+      "clipped": 0,
+      "maxEyeSpeed": 25.5
+    },
+    {
+      "id": "i20",
+      "stage": "vargasen",
+      "shots": [
+        "follow",
+        "telephoto",
+        "orbit",
+        "low-pass",
+        "aerial",
+        "side-track",
+        "head-on"
+      ],
+      "tripodFrames": 53,
+      "clipped": 0,
+      "maxEyeSpeed": 22.8
+    },
+    {
+      "id": "i20",
+      "stage": "panzerplatte",
+      "shots": [
+        "follow",
+        "telephoto",
+        "orbit",
+        "low-pass",
+        "rear-gimbal",
+        "side-track",
+        "head-track",
+        "head-on"
+      ],
+      "tripodFrames": 44,
+      "clipped": 0,
+      "maxEyeSpeed": 23.1
+    },
+    {
+      "id": "i20",
+      "stage": "sweet-lamb",
+      "shots": [
+        "rear-gimbal",
+        "telephoto",
+        "orbit",
+        "low-track",
+        "low-pass",
+        "aerial",
+        "side-track",
+        "head-on",
+        "head-track",
+        "follow"
+      ],
+      "tripodFrames": 36,
+      "clipped": 0,
+      "maxEyeSpeed": 23.2
+    },
+    {
+      "id": "a3",
+      "stage": "fir-pass",
+      "shots": [
+        "follow",
+        "telephoto",
+        "orbit",
+        "low-track",
+        "aerial",
+        "side-track",
+        "head-on"
+      ],
+      "tripodFrames": 36,
+      "clipped": 0,
+      "maxEyeSpeed": 22.6
+    },
+    {
+      "id": "a3",
+      "stage": "ouninpohja",
+      "shots": [
+        "rear-gimbal",
+        "telephoto",
+        "low-track",
+        "low-pass",
+        "aerial",
+        "side-track",
+        "head-on",
+        "follow"
+      ],
+      "tripodFrames": 45,
+      "clipped": 0,
+      "maxEyeSpeed": 21.2
+    },
+    {
+      "id": "a3",
+      "stage": "fafe",
+      "shots": [
+        "follow",
+        "telephoto",
+        "orbit",
+        "low-track",
+        "aerial",
+        "side-track",
+        "head-on"
+      ],
+      "tripodFrames": 36,
+      "clipped": 0,
+      "maxEyeSpeed": 21
+    },
+    {
+      "id": "a3",
+      "stage": "monte-lerno",
+      "shots": [
+        "follow",
+        "telephoto",
+        "orbit",
+        "low-track",
+        "low-pass",
+        "aerial",
+        "side-track",
+        "head-on"
+      ],
+      "tripodFrames": 45,
+      "clipped": 0,
+      "maxEyeSpeed": 23.4
+    },
+    {
+      "id": "a3",
+      "stage": "turini-entrevaux",
+      "shots": [
+        "follow",
+        "telephoto",
+        "orbit",
+        "low-pass",
+        "rear-gimbal",
+        "side-track",
+        "head-on"
+      ],
+      "tripodFrames": 53,
+      "clipped": 0,
+      "maxEyeSpeed": 23.3
+    },
+    {
+      "id": "a3",
+      "stage": "vargasen",
+      "shots": [
+        "follow",
+        "telephoto",
+        "orbit",
+        "low-pass",
+        "aerial",
+        "side-track",
+        "head-on"
+      ],
+      "tripodFrames": 53,
+      "clipped": 0,
+      "maxEyeSpeed": 20.8
+    },
+    {
+      "id": "a3",
+      "stage": "panzerplatte",
+      "shots": [
+        "follow",
+        "telephoto",
+        "orbit",
+        "low-pass",
+        "rear-gimbal",
+        "side-track",
+        "head-on"
+      ],
+      "tripodFrames": 53,
+      "clipped": 0,
+      "maxEyeSpeed": 21.5
+    },
+    {
+      "id": "a3",
+      "stage": "sweet-lamb",
+      "shots": [
+        "rear-gimbal",
+        "telephoto",
+        "orbit",
+        "low-pass",
+        "low-track",
+        "aerial",
+        "side-track",
+        "head-on",
+        "follow"
+      ],
+      "tripodFrames": 44,
+      "clipped": 0,
+      "maxEyeSpeed": 21.2
+    },
+    {
+      "id": "gr",
+      "stage": "fir-pass",
+      "shots": [
+        "follow",
+        "telephoto",
+        "orbit",
+        "low-track",
+        "aerial",
+        "side-track",
+        "head-on"
+      ],
+      "tripodFrames": 36,
+      "clipped": 0,
+      "maxEyeSpeed": 24.7
+    },
+    {
+      "id": "gr",
+      "stage": "ouninpohja",
+      "shots": [
+        "rear-gimbal",
+        "telephoto",
+        "low-pass",
+        "aerial",
+        "side-track",
+        "head-on",
+        "head-track",
+        "follow"
+      ],
+      "tripodFrames": 44,
+      "clipped": 0,
+      "maxEyeSpeed": 24.4
+    },
+    {
+      "id": "gr",
+      "stage": "fafe",
+      "shots": [
+        "follow",
+        "telephoto",
+        "rear-gimbal",
+        "low-track",
+        "aerial",
+        "side-track",
+        "head-on"
+      ],
+      "tripodFrames": 36,
+      "clipped": 0,
+      "maxEyeSpeed": 23.6
+    },
+    {
+      "id": "gr",
+      "stage": "monte-lerno",
+      "shots": [
+        "follow",
+        "long-track",
+        "telephoto",
+        "orbit",
+        "low-pass",
+        "low-track",
+        "aerial",
+        "side-track",
+        "head-track",
+        "head-on"
+      ],
+      "tripodFrames": 26,
+      "clipped": 0,
+      "maxEyeSpeed": 24.4
+    },
+    {
+      "id": "gr",
+      "stage": "turini-entrevaux",
+      "shots": [
+        "follow",
+        "telephoto",
+        "orbit",
+        "low-pass",
+        "high-track",
+        "side-track",
+        "head-on",
+        "rear-gimbal"
+      ],
+      "tripodFrames": 53,
+      "clipped": 0,
+      "maxEyeSpeed": 23.3
+    },
+    {
+      "id": "gr",
+      "stage": "vargasen",
+      "shots": [
+        "follow",
+        "telephoto",
+        "orbit",
+        "low-pass",
+        "aerial",
+        "side-track",
+        "head-on"
+      ],
+      "tripodFrames": 53,
+      "clipped": 0,
+      "maxEyeSpeed": 22.8
+    },
+    {
+      "id": "gr",
+      "stage": "panzerplatte",
+      "shots": [
+        "follow",
+        "telephoto",
+        "orbit",
+        "low-pass",
+        "rear-gimbal",
+        "side-track",
+        "head-track",
+        "head-on"
+      ],
+      "tripodFrames": 44,
+      "clipped": 0,
+      "maxEyeSpeed": 23.1
+    },
+    {
+      "id": "gr",
+      "stage": "sweet-lamb",
+      "shots": [
+        "rear-gimbal",
+        "telephoto",
+        "orbit",
+        "low-track",
+        "low-pass",
+        "aerial",
+        "side-track",
+        "head-on",
+        "head-track",
+        "follow"
+      ],
+      "tripodFrames": 36,
+      "clipped": 0,
+      "maxEyeSpeed": 23.2
+    }
+  ]
+}

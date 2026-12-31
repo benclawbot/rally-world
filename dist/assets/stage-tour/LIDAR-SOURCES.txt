@@ -1,0 +1,7 @@
+Sweet Lamb terrain relief trial (V113), derived from Welsh Government 2020–2023 LiDAR DTM.
+Contains public sector information licensed under the Open Government Licence v3.0.
+Source: https://datamap.gov.wales/maps/lidar-data-download/
+Licence: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+Data: https://dmwproductionblob.blob.core.windows.net/cogs/lidar/wales_dtm_32bit_cog.tif
+The 4 m averaged crop is from a 4 km by 4 km area surrounding Sweet Lamb in EPSG:27700.
+Relative relief adapted to the authored stage, not a georeferenced replica of the real rally route.

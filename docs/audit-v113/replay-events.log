@@ -1,0 +1,5 @@
+[]
+PASS 0 complete loaded stage replays, 0 m actual live driving; 0 measured keyframes retained.
+{"jumpHeight":2.7952996855147147,"airborneSubsteps":185,"landingCount":1,"recordedLanding":9.359587669372559,"driftLock":1,"recoveryBoundary":0.9999999999999989,"maxTapeMinutes":30.008888888888887}
+PASS actual jump/landing, wheel phase, handbrake, recovery cut, finite cameras, both-way seek, pause/restart, immutable finished state and bounded memory.
+PASS replay audio bridge: existing RPM/gear and actual landing telemetry, no skipped-event sounds, exactly one real landing, silence at pause/finish.

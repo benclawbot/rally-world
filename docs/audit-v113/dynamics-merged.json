@@ -1,0 +1,1698 @@
+{
+  "sha": "cc4a51c18e5119c196fd2a36df38a2723b31193b666e477708f4a3ee3708578a",
+  "rows": [
+    {
+      "id": "works",
+      "sprints": [
+        {
+          "name": "tarmac",
+          "before": {
+            "peak": 231.09633,
+            "at100": 3.33333,
+            "gear": 6
+          },
+          "after": {
+            "peak": 231.09633,
+            "at100": 3.33333,
+            "gear": 6
+          }
+        },
+        {
+          "name": "gravel",
+          "before": {
+            "peak": 209.55098,
+            "at100": 3.99167,
+            "gear": 6
+          },
+          "after": {
+            "peak": 209.55098,
+            "at100": 3.99167,
+            "gear": 6
+          }
+        },
+        {
+          "name": "snow",
+          "before": {
+            "peak": 152.71503,
+            "at100": 5.94167,
+            "gear": 6
+          },
+          "after": {
+            "peak": 152.71503,
+            "at100": 5.94167,
+            "gear": 6
+          }
+        }
+      ],
+      "stops": [
+        {
+          "name": "tarmac",
+          "before": {
+            "m": 26.69843,
+            "sec": 1.98333
+          },
+          "after": {
+            "m": 26.69843,
+            "sec": 1.98333
+          }
+        },
+        {
+          "name": "gravel",
+          "before": {
+            "m": 32.99489,
+            "sec": 2.45833
+          },
+          "after": {
+            "m": 32.99489,
+            "sec": 2.45833
+          }
+        },
+        {
+          "name": "snow",
+          "before": {
+            "m": 48.64931,
+            "sec": 3.66667
+          },
+          "after": {
+            "m": 48.64931,
+            "sec": 3.66667
+          }
+        }
+      ],
+      "slalom": [
+        {
+          "name": "tarmac",
+          "before": {
+            "minLoad": 0.1848,
+            "maxImbalance": 0,
+            "maxRoll": 1.99654,
+            "maxBeta": 1.72851,
+            "maxYawRate": 37.42608,
+            "maxSpinDiff": 0,
+            "rollTravel": 0.2361,
+            "maxSlipSpread": 0,
+            "forceChecks": 0,
+            "endKmh": 36.19977,
+            "yaw": 0.60106,
+            "lat": 32.79275
+          },
+          "after": {
+            "minLoad": 0.10327,
+            "maxImbalance": 0.42334,
+            "maxRoll": 2.05872,
+            "maxBeta": 1.24104,
+            "maxYawRate": 37.41626,
+            "maxSpinDiff": 1.75466,
+            "rollTravel": 0.24603,
+            "maxSlipSpread": 0.0021,
+            "forceChecks": 3840,
+            "endKmh": 36.46893,
+            "yaw": 0.68086,
+            "lat": 36.88862
+          },
+          "mirror": {
+            "minLoad": 0.10327,
+            "maxImbalance": 0.42334,
+            "maxRoll": 2.05872,
+            "maxBeta": 1.24104,
+            "maxYawRate": 37.41626,
+            "maxSpinDiff": 1.75466,
+            "rollTravel": 0.24603,
+            "maxSlipSpread": 0.0021,
+            "forceChecks": 3840,
+            "endKmh": 36.46893,
+            "yaw": -0.68086,
+            "lat": -36.88862
+          }
+        },
+        {
+          "name": "gravel",
+          "before": {
+            "minLoad": 0.18103,
+            "maxImbalance": 0,
+            "maxRoll": 1.88911,
+            "maxBeta": 5.5239,
+            "maxYawRate": 36.86722,
+            "maxSpinDiff": 0,
+            "rollTravel": 0.21991,
+            "maxSlipSpread": 0,
+            "forceChecks": 0,
+            "endKmh": 32.37029,
+            "yaw": 0.50069,
+            "lat": 27.37136
+          },
+          "after": {
+            "minLoad": 0.10568,
+            "maxImbalance": 0.39855,
+            "maxRoll": 1.92603,
+            "maxBeta": 3.01617,
+            "maxYawRate": 36.83511,
+            "maxSpinDiff": 1.76896,
+            "rollTravel": 0.22869,
+            "maxSlipSpread": 0.00276,
+            "forceChecks": 3840,
+            "endKmh": 33.18301,
+            "yaw": 0.66921,
+            "lat": 35.17815
+          },
+          "mirror": {
+            "minLoad": 0.10568,
+            "maxImbalance": 0.39855,
+            "maxRoll": 1.92603,
+            "maxBeta": 3.01617,
+            "maxYawRate": 36.83511,
+            "maxSpinDiff": 1.76896,
+            "rollTravel": 0.22869,
+            "maxSlipSpread": 0.00276,
+            "forceChecks": 3840,
+            "endKmh": 33.18301,
+            "yaw": -0.66921,
+            "lat": -35.17815
+          }
+        },
+        {
+          "name": "snow",
+          "before": {
+            "minLoad": 0.18616,
+            "maxImbalance": 0,
+            "maxRoll": 1.23464,
+            "maxBeta": 8.24781,
+            "maxYawRate": 36.06503,
+            "maxSpinDiff": 0,
+            "rollTravel": 0.17347,
+            "maxSlipSpread": 0,
+            "forceChecks": 0,
+            "endKmh": 29.78797,
+            "yaw": 0.50857,
+            "lat": 24.15871
+          },
+          "after": {
+            "minLoad": 0.14513,
+            "maxImbalance": 0.26686,
+            "maxRoll": 1.24002,
+            "maxBeta": 5.31279,
+            "maxYawRate": 35.86222,
+            "maxSpinDiff": 1.68784,
+            "rollTravel": 0.17714,
+            "maxSlipSpread": 0.00337,
+            "forceChecks": 3840,
+            "endKmh": 29.8359,
+            "yaw": 0.60138,
+            "lat": 27.9902
+          },
+          "mirror": {
+            "minLoad": 0.14513,
+            "maxImbalance": 0.26686,
+            "maxRoll": 1.24002,
+            "maxBeta": 5.31279,
+            "maxYawRate": 35.86222,
+            "maxSpinDiff": 1.68784,
+            "rollTravel": 0.17714,
+            "maxSlipSpread": 0.00337,
+            "forceChecks": 3840,
+            "endKmh": 29.8359,
+            "yaw": -0.60138,
+            "lat": -27.9902
+          }
+        }
+      ],
+      "lever": [
+        {
+          "before": {
+            "lock": 1,
+            "yaw": 0.15477,
+            "endBeta": 0.0087,
+            "speed": 74.71778,
+            "rearLock": 0
+          },
+          "after": {
+            "lock": 1,
+            "yaw": 0.14079,
+            "endBeta": 0.00665,
+            "speed": 74.8455,
+            "rearLock": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "sprints": [
+        {
+          "name": "tarmac",
+          "before": {
+            "peak": 225.98188,
+            "at100": 3.30833,
+            "gear": 6
+          },
+          "after": {
+            "peak": 225.98188,
+            "at100": 3.30833,
+            "gear": 6
+          }
+        },
+        {
+          "name": "gravel",
+          "before": {
+            "peak": 204.98391,
+            "at100": 3.95833,
+            "gear": 6
+          },
+          "after": {
+            "peak": 204.98391,
+            "at100": 3.95833,
+            "gear": 6
+          }
+        },
+        {
+          "name": "snow",
+          "before": {
+            "peak": 153.01908,
+            "at100": 5.88333,
+            "gear": 6
+          },
+          "after": {
+            "peak": 153.01908,
+            "at100": 5.88333,
+            "gear": 6
+          }
+        }
+      ],
+      "stops": [
+        {
+          "name": "tarmac",
+          "before": {
+            "m": 26.58752,
+            "sec": 1.975
+          },
+          "after": {
+            "m": 26.58752,
+            "sec": 1.975
+          }
+        },
+        {
+          "name": "gravel",
+          "before": {
+            "m": 32.85486,
+            "sec": 2.45
+          },
+          "after": {
+            "m": 32.85486,
+            "sec": 2.45
+          }
+        },
+        {
+          "name": "snow",
+          "before": {
+            "m": 48.45112,
+            "sec": 3.65
+          },
+          "after": {
+            "m": 48.45112,
+            "sec": 3.65
+          }
+        }
+      ],
+      "slalom": [
+        {
+          "name": "tarmac",
+          "before": {
+            "minLoad": 0.16898,
+            "maxImbalance": 0,
+            "maxRoll": 1.89301,
+            "maxBeta": 1.69722,
+            "maxYawRate": 35.41027,
+            "maxSpinDiff": 0,
+            "rollTravel": 0.22408,
+            "maxSlipSpread": 0,
+            "forceChecks": 0,
+            "endKmh": 36.40521,
+            "yaw": 0.55712,
+            "lat": 30.72567
+          },
+          "after": {
+            "minLoad": 0.09633,
+            "maxImbalance": 0.41623,
+            "maxRoll": 1.95207,
+            "maxBeta": 1.03602,
+            "maxYawRate": 35.39781,
+            "maxSpinDiff": 1.77254,
+            "rollTravel": 0.23329,
+            "maxSlipSpread": 0.00216,
+            "forceChecks": 3840,
+            "endKmh": 36.64266,
+            "yaw": 0.63499,
+            "lat": 34.75256
+          },
+          "mirror": {
+            "minLoad": 0.09633,
+            "maxImbalance": 0.41623,
+            "maxRoll": 1.95207,
+            "maxBeta": 1.03602,
+            "maxYawRate": 35.39781,
+            "maxSpinDiff": 1.77254,
+            "rollTravel": 0.23329,
+            "maxSlipSpread": 0.00216,
+            "forceChecks": 3840,
+            "endKmh": 36.64266,
+            "yaw": -0.63499,
+            "lat": -34.75256
+          }
+        },
+        {
+          "name": "gravel",
+          "before": {
+            "minLoad": 0.16528,
+            "maxImbalance": 0,
+            "maxRoll": 1.85309,
+            "maxBeta": 4.96056,
+            "maxYawRate": 34.89472,
+            "maxSpinDiff": 0,
+            "rollTravel": 0.21134,
+            "maxSlipSpread": 0,
+            "forceChecks": 0,
+            "endKmh": 32.74817,
+            "yaw": 0.47873,
+            "lat": 26.71923
+          },
+          "after": {
+            "minLoad": 0.09798,
+            "maxImbalance": 0.39039,
+            "maxRoll": 1.89998,
+            "maxBeta": 2.62723,
+            "maxYawRate": 34.85192,
+            "maxSpinDiff": 1.80382,
+            "rollTravel": 0.21961,
+            "maxSlipSpread": 0.00284,
+            "forceChecks": 3840,
+            "endKmh": 33.38021,
+            "yaw": 0.63062,
+            "lat": 33.8072
+          },
+          "mirror": {
+            "minLoad": 0.09798,
+            "maxImbalance": 0.39039,
+            "maxRoll": 1.89998,
+            "maxBeta": 2.62723,
+            "maxYawRate": 34.85192,
+            "maxSpinDiff": 1.80382,
+            "rollTravel": 0.21961,
+            "maxSlipSpread": 0.00284,
+            "forceChecks": 3840,
+            "endKmh": 33.38021,
+            "yaw": -0.63062,
+            "lat": -33.8072
+          }
+        },
+        {
+          "name": "snow",
+          "before": {
+            "minLoad": 0.17039,
+            "maxImbalance": 0,
+            "maxRoll": 1.24028,
+            "maxBeta": 8.4539,
+            "maxYawRate": 34.42603,
+            "maxSpinDiff": 0,
+            "rollTravel": 0.16874,
+            "maxSlipSpread": 0,
+            "forceChecks": 0,
+            "endKmh": 29.82997,
+            "yaw": 0.47302,
+            "lat": 23.25085
+          },
+          "after": {
+            "minLoad": 0.13316,
+            "maxImbalance": 0.26005,
+            "maxRoll": 1.24568,
+            "maxBeta": 5.41682,
+            "maxYawRate": 34.25195,
+            "maxSpinDiff": 1.719,
+            "rollTravel": 0.17261,
+            "maxSlipSpread": 0.00372,
+            "forceChecks": 3840,
+            "endKmh": 29.90803,
+            "yaw": 0.56307,
+            "lat": 27.0028
+          },
+          "mirror": {
+            "minLoad": 0.13316,
+            "maxImbalance": 0.26005,
+            "maxRoll": 1.24568,
+            "maxBeta": 5.41682,
+            "maxYawRate": 34.25195,
+            "maxSpinDiff": 1.719,
+            "rollTravel": 0.17261,
+            "maxSlipSpread": 0.00372,
+            "forceChecks": 3840,
+            "endKmh": 29.90803,
+            "yaw": -0.56307,
+            "lat": -27.0028
+          }
+        }
+      ],
+      "lever": [
+        {
+          "before": {
+            "lock": 1,
+            "yaw": 0.13117,
+            "endBeta": 0.00584,
+            "speed": 75.00734,
+            "rearLock": 0
+          },
+          "after": {
+            "lock": 1,
+            "yaw": 0.11916,
+            "endBeta": 0.00428,
+            "speed": 75.04188,
+            "rearLock": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "gr",
+      "sprints": [
+        {
+          "name": "tarmac",
+          "before": {
+            "peak": 201.07148,
+            "at100": 2.84167,
+            "gear": 5
+          },
+          "after": {
+            "peak": 201.07148,
+            "at100": 2.84167,
+            "gear": 5
+          }
+        },
+        {
+          "name": "gravel",
+          "before": {
+            "peak": 199.65999,
+            "at100": 3.39167,
+            "gear": 5
+          },
+          "after": {
+            "peak": 199.65999,
+            "at100": 3.39167,
+            "gear": 5
+          }
+        },
+        {
+          "name": "snow",
+          "before": {
+            "peak": 171.71411,
+            "at100": 4.95,
+            "gear": 5
+          },
+          "after": {
+            "peak": 171.71411,
+            "at100": 4.95,
+            "gear": 5
+          }
+        }
+      ],
+      "stops": [
+        {
+          "name": "tarmac",
+          "before": {
+            "m": 25.97352,
+            "sec": 1.925
+          },
+          "after": {
+            "m": 25.97352,
+            "sec": 1.925
+          }
+        },
+        {
+          "name": "gravel",
+          "before": {
+            "m": 32.12715,
+            "sec": 2.39167
+          },
+          "after": {
+            "m": 32.12715,
+            "sec": 2.39167
+          }
+        },
+        {
+          "name": "snow",
+          "before": {
+            "m": 47.47415,
+            "sec": 3.575
+          },
+          "after": {
+            "m": 47.47415,
+            "sec": 3.575
+          }
+        }
+      ],
+      "slalom": [
+        {
+          "name": "tarmac",
+          "before": {
+            "minLoad": 0.187,
+            "maxImbalance": 0,
+            "maxRoll": 2.06633,
+            "maxBeta": 1.75026,
+            "maxYawRate": 38.56203,
+            "maxSpinDiff": 0,
+            "rollTravel": 0.25358,
+            "maxSlipSpread": 0,
+            "forceChecks": 0,
+            "endKmh": 39.70091,
+            "yaw": 0.63013,
+            "lat": 35.40254
+          },
+          "after": {
+            "minLoad": 0.10271,
+            "maxImbalance": 0.42517,
+            "maxRoll": 2.13533,
+            "maxBeta": 1.21131,
+            "maxYawRate": 38.58223,
+            "maxSpinDiff": 1.83972,
+            "rollTravel": 0.26469,
+            "maxSlipSpread": 0.00197,
+            "forceChecks": 3840,
+            "endKmh": 39.97033,
+            "yaw": 0.71057,
+            "lat": 39.86998
+          },
+          "mirror": {
+            "minLoad": 0.10271,
+            "maxImbalance": 0.42517,
+            "maxRoll": 2.13533,
+            "maxBeta": 1.21131,
+            "maxYawRate": 38.58223,
+            "maxSpinDiff": 1.83972,
+            "rollTravel": 0.26469,
+            "maxSlipSpread": 0.00197,
+            "forceChecks": 3840,
+            "endKmh": 39.97033,
+            "yaw": -0.71057,
+            "lat": -39.86998
+          }
+        },
+        {
+          "name": "gravel",
+          "before": {
+            "minLoad": 0.18321,
+            "maxImbalance": 0,
+            "maxRoll": 1.94958,
+            "maxBeta": 5.14293,
+            "maxYawRate": 38.06638,
+            "maxSpinDiff": 0,
+            "rollTravel": 0.23524,
+            "maxSlipSpread": 0,
+            "forceChecks": 0,
+            "endKmh": 35.40013,
+            "yaw": 0.5393,
+            "lat": 29.80923
+          },
+          "after": {
+            "minLoad": 0.10478,
+            "maxImbalance": 0.40578,
+            "maxRoll": 1.9918,
+            "maxBeta": 2.91745,
+            "maxYawRate": 38.05001,
+            "maxSpinDiff": 1.86465,
+            "rollTravel": 0.24482,
+            "maxSlipSpread": 0.00259,
+            "forceChecks": 3840,
+            "endKmh": 36.13323,
+            "yaw": 0.70639,
+            "lat": 38.05215
+          },
+          "mirror": {
+            "minLoad": 0.10478,
+            "maxImbalance": 0.40578,
+            "maxRoll": 1.9918,
+            "maxBeta": 2.91745,
+            "maxYawRate": 38.05001,
+            "maxSpinDiff": 1.86465,
+            "rollTravel": 0.24482,
+            "maxSlipSpread": 0.00259,
+            "forceChecks": 3840,
+            "endKmh": 36.13323,
+            "yaw": -0.70639,
+            "lat": -38.05215
+          }
+        },
+        {
+          "name": "snow",
+          "before": {
+            "minLoad": 0.18728,
+            "maxImbalance": 0,
+            "maxRoll": 1.27381,
+            "maxBeta": 8.14458,
+            "maxYawRate": 36.54395,
+            "maxSpinDiff": 0,
+            "rollTravel": 0.18245,
+            "maxSlipSpread": 0,
+            "forceChecks": 0,
+            "endKmh": 31.3289,
+            "yaw": 0.53041,
+            "lat": 25.5143
+          },
+          "after": {
+            "minLoad": 0.14495,
+            "maxImbalance": 0.27291,
+            "maxRoll": 1.28168,
+            "maxBeta": 5.16863,
+            "maxYawRate": 36.32394,
+            "maxSpinDiff": 1.76683,
+            "rollTravel": 0.18643,
+            "maxSlipSpread": 0.00324,
+            "forceChecks": 3840,
+            "endKmh": 31.40997,
+            "yaw": 0.62802,
+            "lat": 29.76037
+          },
+          "mirror": {
+            "minLoad": 0.14495,
+            "maxImbalance": 0.27291,
+            "maxRoll": 1.28168,
+            "maxBeta": 5.16863,
+            "maxYawRate": 36.32394,
+            "maxSpinDiff": 1.76683,
+            "rollTravel": 0.18643,
+            "maxSlipSpread": 0.00324,
+            "forceChecks": 3840,
+            "endKmh": 31.40997,
+            "yaw": -0.62802,
+            "lat": -29.76037
+          }
+        }
+      ],
+      "lever": [
+        {
+          "before": {
+            "lock": 1,
+            "yaw": 0.16603,
+            "endBeta": 0.00787,
+            "speed": 76.32661,
+            "rearLock": 0
+          },
+          "after": {
+            "lock": 1,
+            "yaw": 0.15047,
+            "endBeta": 0.00607,
+            "speed": 76.85305,
+            "rearLock": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "i20",
+      "sprints": [
+        {
+          "name": "tarmac",
+          "before": {
+            "peak": 204.6638,
+            "at100": 3.58333,
+            "gear": 6
+          },
+          "after": {
+            "peak": 204.6638,
+            "at100": 3.58333,
+            "gear": 6
+          }
+        },
+        {
+          "name": "gravel",
+          "before": {
+            "peak": 185.63052,
+            "at100": 4.31667,
+            "gear": 6
+          },
+          "after": {
+            "peak": 185.63052,
+            "at100": 4.31667,
+            "gear": 6
+          }
+        },
+        {
+          "name": "snow",
+          "before": {
+            "peak": 141.7938,
+            "at100": 6.525,
+            "gear": 6
+          },
+          "after": {
+            "peak": 141.7938,
+            "at100": 6.525,
+            "gear": 6
+          }
+        }
+      ],
+      "stops": [
+        {
+          "name": "tarmac",
+          "before": {
+            "m": 26.64298,
+            "sec": 1.98333
+          },
+          "after": {
+            "m": 26.64298,
+            "sec": 1.98333
+          }
+        },
+        {
+          "name": "gravel",
+          "before": {
+            "m": 32.93114,
+            "sec": 2.45833
+          },
+          "after": {
+            "m": 32.93114,
+            "sec": 2.45833
+          }
+        },
+        {
+          "name": "snow",
+          "before": {
+            "m": 48.56758,
+            "sec": 3.65833
+          },
+          "after": {
+            "m": 48.56758,
+            "sec": 3.65833
+          }
+        }
+      ],
+      "slalom": [
+        {
+          "name": "tarmac",
+          "before": {
+            "minLoad": 0.1902,
+            "maxImbalance": 0,
+            "maxRoll": 2.09745,
+            "maxBeta": 1.9539,
+            "maxYawRate": 39.29086,
+            "maxSpinDiff": 0,
+            "rollTravel": 0.24239,
+            "maxSlipSpread": 0,
+            "forceChecks": 0,
+            "endKmh": 33.71548,
+            "yaw": 0.63061,
+            "lat": 33.84129
+          },
+          "after": {
+            "minLoad": 0.10379,
+            "maxImbalance": 0.43594,
+            "maxRoll": 2.16072,
+            "maxBeta": 1.38305,
+            "maxYawRate": 39.25297,
+            "maxSpinDiff": 1.78974,
+            "rollTravel": 0.25261,
+            "maxSlipSpread": 0.00216,
+            "forceChecks": 3840,
+            "endKmh": 34.02464,
+            "yaw": 0.71737,
+            "lat": 37.99491
+          },
+          "mirror": {
+            "minLoad": 0.10379,
+            "maxImbalance": 0.43594,
+            "maxRoll": 2.16072,
+            "maxBeta": 1.38305,
+            "maxYawRate": 39.25297,
+            "maxSpinDiff": 1.78974,
+            "rollTravel": 0.25261,
+            "maxSlipSpread": 0.00216,
+            "forceChecks": 3840,
+            "endKmh": 34.02464,
+            "yaw": -0.71737,
+            "lat": -37.99491
+          }
+        },
+        {
+          "name": "gravel",
+          "before": {
+            "minLoad": 0.18643,
+            "maxImbalance": 0,
+            "maxRoll": 1.91645,
+            "maxBeta": 6.12634,
+            "maxYawRate": 38.67417,
+            "maxSpinDiff": 0,
+            "rollTravel": 0.22252,
+            "maxSlipSpread": 0,
+            "forceChecks": 0,
+            "endKmh": 30.38293,
+            "yaw": 0.50384,
+            "lat": 27.24171
+          },
+          "after": {
+            "minLoad": 0.10747,
+            "maxImbalance": 0.40635,
+            "maxRoll": 1.94399,
+            "maxBeta": 3.20005,
+            "maxYawRate": 38.63916,
+            "maxSpinDiff": 1.78605,
+            "rollTravel": 0.23151,
+            "maxSlipSpread": 0.00277,
+            "forceChecks": 3840,
+            "endKmh": 30.97522,
+            "yaw": 0.6941,
+            "lat": 35.58311
+          },
+          "mirror": {
+            "minLoad": 0.10747,
+            "maxImbalance": 0.40635,
+            "maxRoll": 1.94399,
+            "maxBeta": 3.20005,
+            "maxYawRate": 38.63916,
+            "maxSpinDiff": 1.78605,
+            "rollTravel": 0.23151,
+            "maxSlipSpread": 0.00277,
+            "forceChecks": 3840,
+            "endKmh": 30.97522,
+            "yaw": -0.6941,
+            "lat": -35.58311
+          }
+        },
+        {
+          "name": "snow",
+          "before": {
+            "minLoad": 0.19169,
+            "maxImbalance": 0,
+            "maxRoll": 1.2427,
+            "maxBeta": 8.28439,
+            "maxYawRate": 37.17541,
+            "maxSpinDiff": 0,
+            "rollTravel": 0.17537,
+            "maxSlipSpread": 0,
+            "forceChecks": 0,
+            "endKmh": 28.55609,
+            "yaw": 0.53016,
+            "lat": 24.53125
+          },
+          "after": {
+            "minLoad": 0.14894,
+            "maxImbalance": 0.27209,
+            "maxRoll": 1.24699,
+            "maxBeta": 5.31284,
+            "maxYawRate": 36.92601,
+            "maxSpinDiff": 1.69579,
+            "rollTravel": 0.17871,
+            "maxSlipSpread": 0.00326,
+            "forceChecks": 3840,
+            "endKmh": 28.59893,
+            "yaw": 0.62531,
+            "lat": 28.31645
+          },
+          "mirror": {
+            "minLoad": 0.14894,
+            "maxImbalance": 0.27209,
+            "maxRoll": 1.24699,
+            "maxBeta": 5.31284,
+            "maxYawRate": 36.92601,
+            "maxSpinDiff": 1.69579,
+            "rollTravel": 0.17871,
+            "maxSlipSpread": 0.00326,
+            "forceChecks": 3840,
+            "endKmh": 28.59893,
+            "yaw": -0.62531,
+            "lat": -28.31645
+          }
+        }
+      ],
+      "lever": [
+        {
+          "before": {
+            "lock": 1,
+            "yaw": 0.1741,
+            "endBeta": 0.01069,
+            "speed": 73.25507,
+            "rearLock": 0
+          },
+          "after": {
+            "lock": 1,
+            "yaw": 0.15837,
+            "endBeta": 0.00842,
+            "speed": 73.91289,
+            "rearLock": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "bmw",
+      "sprints": [
+        {
+          "name": "tarmac",
+          "before": {
+            "peak": 250,
+            "at100": 3.1,
+            "gear": 5
+          },
+          "after": {
+            "peak": 250,
+            "at100": 3.1,
+            "gear": 5
+          }
+        },
+        {
+          "name": "gravel",
+          "before": {
+            "peak": 250,
+            "at100": 3.53333,
+            "gear": 5
+          },
+          "after": {
+            "peak": 250,
+            "at100": 3.53333,
+            "gear": 5
+          }
+        },
+        {
+          "name": "snow",
+          "before": {
+            "peak": 225.24593,
+            "at100": 4.975,
+            "gear": 5
+          },
+          "after": {
+            "peak": 225.24593,
+            "at100": 4.975,
+            "gear": 5
+          }
+        }
+      ],
+      "stops": [
+        {
+          "name": "tarmac",
+          "before": {
+            "m": 26.28872,
+            "sec": 1.925
+          },
+          "after": {
+            "m": 26.28872,
+            "sec": 1.925
+          }
+        },
+        {
+          "name": "gravel",
+          "before": {
+            "m": 32.87834,
+            "sec": 2.40833
+          },
+          "after": {
+            "m": 32.87834,
+            "sec": 2.40833
+          }
+        },
+        {
+          "name": "snow",
+          "before": {
+            "m": 50.0161,
+            "sec": 3.66667
+          },
+          "after": {
+            "m": 50.0161,
+            "sec": 3.66667
+          }
+        }
+      ],
+      "slalom": [
+        {
+          "name": "tarmac",
+          "before": {
+            "minLoad": 0.19609,
+            "maxImbalance": 0,
+            "maxRoll": 1.98213,
+            "maxBeta": 1.44644,
+            "maxYawRate": 36.73378,
+            "maxSpinDiff": 0,
+            "rollTravel": 0.24392,
+            "maxSlipSpread": 0,
+            "forceChecks": 0,
+            "endKmh": 38.53894,
+            "yaw": 0.59086,
+            "lat": 33.94658
+          },
+          "after": {
+            "minLoad": 0.0829,
+            "maxImbalance": 0.54747,
+            "maxRoll": 2.03776,
+            "maxBeta": 0.95807,
+            "maxYawRate": 36.6038,
+            "maxSpinDiff": 1.55577,
+            "rollTravel": 0.25307,
+            "maxSlipSpread": 0.00163,
+            "forceChecks": 3840,
+            "endKmh": 38.81544,
+            "yaw": 0.6559,
+            "lat": 37.59993
+          },
+          "mirror": {
+            "minLoad": 0.0829,
+            "maxImbalance": 0.54747,
+            "maxRoll": 2.03776,
+            "maxBeta": 0.95807,
+            "maxYawRate": 36.6038,
+            "maxSpinDiff": 1.55577,
+            "rollTravel": 0.25307,
+            "maxSlipSpread": 0.00163,
+            "forceChecks": 3840,
+            "endKmh": 38.81544,
+            "yaw": -0.6559,
+            "lat": -37.59993
+          }
+        },
+        {
+          "name": "gravel",
+          "before": {
+            "minLoad": 0.19264,
+            "maxImbalance": 0,
+            "maxRoll": 1.94487,
+            "maxBeta": 3.69586,
+            "maxYawRate": 36.38934,
+            "maxSpinDiff": 0,
+            "rollTravel": 0.23471,
+            "maxSlipSpread": 0,
+            "forceChecks": 0,
+            "endKmh": 36.24665,
+            "yaw": 0.55159,
+            "lat": 31.70398
+          },
+          "after": {
+            "minLoad": 0.08712,
+            "maxImbalance": 0.52586,
+            "maxRoll": 1.98938,
+            "maxBeta": 2.42553,
+            "maxYawRate": 36.22827,
+            "maxSpinDiff": 1.60585,
+            "rollTravel": 0.24291,
+            "maxSlipSpread": 0.00208,
+            "forceChecks": 3840,
+            "endKmh": 36.95274,
+            "yaw": 0.66611,
+            "lat": 37.69878
+          },
+          "mirror": {
+            "minLoad": 0.08712,
+            "maxImbalance": 0.52586,
+            "maxRoll": 1.98938,
+            "maxBeta": 2.42553,
+            "maxYawRate": 36.22827,
+            "maxSpinDiff": 1.60585,
+            "rollTravel": 0.24291,
+            "maxSlipSpread": 0.00208,
+            "forceChecks": 3840,
+            "endKmh": 36.95274,
+            "yaw": -0.66611,
+            "lat": -37.69878
+          }
+        },
+        {
+          "name": "snow",
+          "before": {
+            "minLoad": 0.19534,
+            "maxImbalance": 0,
+            "maxRoll": 1.30676,
+            "maxBeta": 7.73513,
+            "maxYawRate": 35.07688,
+            "maxSpinDiff": 0,
+            "rollTravel": 0.18829,
+            "maxSlipSpread": 0,
+            "forceChecks": 0,
+            "endKmh": 33.22134,
+            "yaw": 0.51425,
+            "lat": 26.56485
+          },
+          "after": {
+            "minLoad": 0.13796,
+            "maxImbalance": 0.34769,
+            "maxRoll": 1.30934,
+            "maxBeta": 5.00867,
+            "maxYawRate": 34.83401,
+            "maxSpinDiff": 1.53875,
+            "rollTravel": 0.19236,
+            "maxSlipSpread": 0.0026,
+            "forceChecks": 3840,
+            "endKmh": 33.46446,
+            "yaw": 0.60139,
+            "lat": 30.65743
+          },
+          "mirror": {
+            "minLoad": 0.13796,
+            "maxImbalance": 0.34769,
+            "maxRoll": 1.30934,
+            "maxBeta": 5.00867,
+            "maxYawRate": 34.83401,
+            "maxSpinDiff": 1.53875,
+            "rollTravel": 0.19236,
+            "maxSlipSpread": 0.0026,
+            "forceChecks": 3840,
+            "endKmh": 33.46446,
+            "yaw": -0.60139,
+            "lat": -30.65743
+          }
+        }
+      ],
+      "lever": [
+        {
+          "before": {
+            "lock": 1,
+            "yaw": 0.13996,
+            "endBeta": 0.00449,
+            "speed": 73.03281,
+            "rearLock": 0
+          },
+          "after": {
+            "lock": 1,
+            "yaw": 0.12617,
+            "endBeta": 0.00312,
+            "speed": 73.44832,
+            "rearLock": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "ferrari",
+      "sprints": [
+        {
+          "name": "tarmac",
+          "before": {
+            "peak": 349.34693,
+            "at100": 2.175,
+            "gear": 7
+          },
+          "after": {
+            "peak": 349.34693,
+            "at100": 2.175,
+            "gear": 7
+          }
+        },
+        {
+          "name": "gravel",
+          "before": {
+            "peak": 328.38086,
+            "at100": 2.44167,
+            "gear": 7
+          },
+          "after": {
+            "peak": 328.38086,
+            "at100": 2.44167,
+            "gear": 7
+          }
+        },
+        {
+          "name": "snow",
+          "before": {
+            "peak": 283.65361,
+            "at100": 3.4,
+            "gear": 6
+          },
+          "after": {
+            "peak": 283.65361,
+            "at100": 3.4,
+            "gear": 6
+          }
+        }
+      ],
+      "stops": [
+        {
+          "name": "tarmac",
+          "before": {
+            "m": 25.18372,
+            "sec": 1.85
+          },
+          "after": {
+            "m": 25.18372,
+            "sec": 1.85
+          }
+        },
+        {
+          "name": "gravel",
+          "before": {
+            "m": 31.54038,
+            "sec": 2.31667
+          },
+          "after": {
+            "m": 31.54038,
+            "sec": 2.31667
+          }
+        },
+        {
+          "name": "snow",
+          "before": {
+            "m": 48.07371,
+            "sec": 3.53333
+          },
+          "after": {
+            "m": 48.07371,
+            "sec": 3.53333
+          }
+        }
+      ],
+      "slalom": [
+        {
+          "name": "tarmac",
+          "before": {
+            "minLoad": 0.20465,
+            "maxImbalance": 0,
+            "maxRoll": 2.14731,
+            "maxBeta": 1.81161,
+            "maxYawRate": 38.85814,
+            "maxSpinDiff": 0,
+            "rollTravel": 0.29776,
+            "maxSlipSpread": 0,
+            "forceChecks": 0,
+            "endKmh": 54.17905,
+            "yaw": 0.67788,
+            "lat": 44.32611
+          },
+          "after": {
+            "minLoad": 0.1369,
+            "maxImbalance": 0.33376,
+            "maxRoll": 2.22232,
+            "maxBeta": 1.4288,
+            "maxYawRate": 38.91583,
+            "maxSpinDiff": 2.21622,
+            "rollTravel": 0.31088,
+            "maxSlipSpread": 0.00168,
+            "forceChecks": 3840,
+            "endKmh": 54.39552,
+            "yaw": 0.73836,
+            "lat": 48.55603
+          },
+          "mirror": {
+            "minLoad": 0.1369,
+            "maxImbalance": 0.33376,
+            "maxRoll": 2.22232,
+            "maxBeta": 1.4288,
+            "maxYawRate": 38.91583,
+            "maxSpinDiff": 2.21622,
+            "rollTravel": 0.31088,
+            "maxSlipSpread": 0.00168,
+            "forceChecks": 3840,
+            "endKmh": 54.39552,
+            "yaw": -0.73836,
+            "lat": -48.55603
+          }
+        },
+        {
+          "name": "gravel",
+          "before": {
+            "minLoad": 0.2053,
+            "maxImbalance": 0,
+            "maxRoll": 2.04551,
+            "maxBeta": 3.37069,
+            "maxYawRate": 38.46677,
+            "maxSpinDiff": 0,
+            "rollTravel": 0.28155,
+            "maxSlipSpread": 0,
+            "forceChecks": 0,
+            "endKmh": 50.75615,
+            "yaw": 0.6709,
+            "lat": 42.40594
+          },
+          "after": {
+            "minLoad": 0.13634,
+            "maxImbalance": 0.32452,
+            "maxRoll": 2.0986,
+            "maxBeta": 2.59744,
+            "maxYawRate": 38.49728,
+            "maxSpinDiff": 2.28418,
+            "rollTravel": 0.29204,
+            "maxSlipSpread": 0.00208,
+            "forceChecks": 3840,
+            "endKmh": 51.18119,
+            "yaw": 0.75477,
+            "lat": 47.95194
+          },
+          "mirror": {
+            "minLoad": 0.13634,
+            "maxImbalance": 0.32452,
+            "maxRoll": 2.0986,
+            "maxBeta": 2.59744,
+            "maxYawRate": 38.49728,
+            "maxSpinDiff": 2.28418,
+            "rollTravel": 0.29204,
+            "maxSlipSpread": 0.00208,
+            "forceChecks": 3840,
+            "endKmh": 51.18119,
+            "yaw": -0.75477,
+            "lat": -47.95194
+          }
+        },
+        {
+          "name": "snow",
+          "before": {
+            "minLoad": 0.2055,
+            "maxImbalance": 0,
+            "maxRoll": 1.33743,
+            "maxBeta": 6.8701,
+            "maxYawRate": 35.92093,
+            "maxSpinDiff": 0,
+            "rollTravel": 0.20695,
+            "maxSlipSpread": 0,
+            "forceChecks": 0,
+            "endKmh": 43.29295,
+            "yaw": 0.55992,
+            "lat": 30.27732
+          },
+          "after": {
+            "minLoad": 0.16299,
+            "maxImbalance": 0.22009,
+            "maxRoll": 1.34933,
+            "maxBeta": 4.4332,
+            "maxYawRate": 35.7252,
+            "maxSpinDiff": 2.02782,
+            "rollTravel": 0.21058,
+            "maxSlipSpread": 0.00254,
+            "forceChecks": 3840,
+            "endKmh": 43.53764,
+            "yaw": 0.65382,
+            "lat": 35.62108
+          },
+          "mirror": {
+            "minLoad": 0.16299,
+            "maxImbalance": 0.22009,
+            "maxRoll": 1.34933,
+            "maxBeta": 4.4332,
+            "maxYawRate": 35.7252,
+            "maxSpinDiff": 2.02782,
+            "rollTravel": 0.21058,
+            "maxSlipSpread": 0.00254,
+            "forceChecks": 3840,
+            "endKmh": 43.53764,
+            "yaw": -0.65382,
+            "lat": -35.62108
+          }
+        }
+      ],
+      "lever": [
+        {
+          "before": {
+            "lock": 1,
+            "yaw": 0.16762,
+            "endBeta": 0.00584,
+            "speed": 82.39035,
+            "rearLock": 0
+          },
+          "after": {
+            "lock": 1,
+            "yaw": 0.15253,
+            "endBeta": 0.00422,
+            "speed": 83.07366,
+            "rearLock": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "supra",
+      "sprints": [
+        {
+          "name": "tarmac",
+          "before": {
+            "peak": 217.16145,
+            "at100": 3.99167,
+            "gear": 5
+          },
+          "after": {
+            "peak": 217.16145,
+            "at100": 3.99167,
+            "gear": 5
+          }
+        },
+        {
+          "name": "gravel",
+          "before": {
+            "peak": 199.49209,
+            "at100": 4.775,
+            "gear": 5
+          },
+          "after": {
+            "peak": 199.49209,
+            "at100": 4.775,
+            "gear": 5
+          }
+        },
+        {
+          "name": "snow",
+          "before": {
+            "peak": 170.04476,
+            "at100": 6.93333,
+            "gear": 4
+          },
+          "after": {
+            "peak": 170.04476,
+            "at100": 6.93333,
+            "gear": 4
+          }
+        }
+      ],
+      "stops": [
+        {
+          "name": "tarmac",
+          "before": {
+            "m": 27.558,
+            "sec": 2.01667
+          },
+          "after": {
+            "m": 27.558,
+            "sec": 2.01667
+          }
+        },
+        {
+          "name": "gravel",
+          "before": {
+            "m": 34.38033,
+            "sec": 2.525
+          },
+          "after": {
+            "m": 34.38033,
+            "sec": 2.525
+          }
+        },
+        {
+          "name": "snow",
+          "before": {
+            "m": 51.92787,
+            "sec": 3.81667
+          },
+          "after": {
+            "m": 51.92787,
+            "sec": 3.81667
+          }
+        }
+      ],
+      "slalom": [
+        {
+          "name": "tarmac",
+          "before": {
+            "minLoad": 0.19005,
+            "maxImbalance": 0,
+            "maxRoll": 2.08075,
+            "maxBeta": 2.02315,
+            "maxYawRate": 38.78926,
+            "maxSpinDiff": 0,
+            "rollTravel": 0.24878,
+            "maxSlipSpread": 0,
+            "forceChecks": 0,
+            "endKmh": 33.81074,
+            "yaw": 0.6163,
+            "lat": 34.9157
+          },
+          "after": {
+            "minLoad": 0.11197,
+            "maxImbalance": 0.38716,
+            "maxRoll": 2.13988,
+            "maxBeta": 1.3742,
+            "maxYawRate": 38.59105,
+            "maxSpinDiff": 2.11918,
+            "rollTravel": 0.25863,
+            "maxSlipSpread": 0.00225,
+            "forceChecks": 3840,
+            "endKmh": 34.1912,
+            "yaw": 0.7005,
+            "lat": 39.32971
+          },
+          "mirror": {
+            "minLoad": 0.11197,
+            "maxImbalance": 0.38716,
+            "maxRoll": 2.13988,
+            "maxBeta": 1.3742,
+            "maxYawRate": 38.59105,
+            "maxSpinDiff": 2.11918,
+            "rollTravel": 0.25863,
+            "maxSlipSpread": 0.00225,
+            "forceChecks": 3840,
+            "endKmh": 34.1912,
+            "yaw": -0.7005,
+            "lat": -39.32971
+          }
+        },
+        {
+          "name": "gravel",
+          "before": {
+            "minLoad": 0.18635,
+            "maxImbalance": 0,
+            "maxRoll": 1.92351,
+            "maxBeta": 5.34912,
+            "maxYawRate": 38.42826,
+            "maxSpinDiff": 0,
+            "rollTravel": 0.23194,
+            "maxSlipSpread": 0,
+            "forceChecks": 0,
+            "endKmh": 31.18993,
+            "yaw": 0.53351,
+            "lat": 30.10138
+          },
+          "after": {
+            "minLoad": 0.11525,
+            "maxImbalance": 0.36214,
+            "maxRoll": 1.95037,
+            "maxBeta": 2.98785,
+            "maxYawRate": 38.16405,
+            "maxSpinDiff": 2.14983,
+            "rollTravel": 0.24053,
+            "maxSlipSpread": 0.00284,
+            "forceChecks": 3840,
+            "endKmh": 32.10684,
+            "yaw": 0.6961,
+            "lat": 37.88776
+          },
+          "mirror": {
+            "minLoad": 0.11525,
+            "maxImbalance": 0.36214,
+            "maxRoll": 1.95037,
+            "maxBeta": 2.98785,
+            "maxYawRate": 38.16405,
+            "maxSpinDiff": 2.14983,
+            "rollTravel": 0.24053,
+            "maxSlipSpread": 0.00284,
+            "forceChecks": 3840,
+            "endKmh": 32.10684,
+            "yaw": -0.6961,
+            "lat": -37.88776
+          }
+        },
+        {
+          "name": "snow",
+          "before": {
+            "minLoad": 0.19074,
+            "maxImbalance": 0,
+            "maxRoll": 1.2443,
+            "maxBeta": 7.82243,
+            "maxYawRate": 36.59081,
+            "maxSpinDiff": 0,
+            "rollTravel": 0.18222,
+            "maxSlipSpread": 0,
+            "forceChecks": 0,
+            "endKmh": 30.33274,
+            "yaw": 0.51588,
+            "lat": 25.83374
+          },
+          "after": {
+            "minLoad": 0.15263,
+            "maxImbalance": 0.24063,
+            "maxRoll": 1.24664,
+            "maxBeta": 4.983,
+            "maxYawRate": 36.38924,
+            "maxSpinDiff": 1.98607,
+            "rollTravel": 0.18531,
+            "maxSlipSpread": 0.00338,
+            "forceChecks": 3840,
+            "endKmh": 30.42797,
+            "yaw": 0.6062,
+            "lat": 29.87748
+          },
+          "mirror": {
+            "minLoad": 0.15263,
+            "maxImbalance": 0.24063,
+            "maxRoll": 1.24664,
+            "maxBeta": 4.983,
+            "maxYawRate": 36.38924,
+            "maxSpinDiff": 1.98607,
+            "rollTravel": 0.18531,
+            "maxSlipSpread": 0.00338,
+            "forceChecks": 3840,
+            "endKmh": 30.42797,
+            "yaw": -0.6062,
+            "lat": -29.87748
+          }
+        }
+      ],
+      "lever": [
+        {
+          "before": {
+            "lock": 1,
+            "yaw": 0.15393,
+            "endBeta": 0.00931,
+            "speed": 73.28787,
+            "rearLock": 0
+          },
+          "after": {
+            "lock": 1,
+            "yaw": 0.13918,
+            "endBeta": 0.00659,
+            "speed": 73.87403,
+            "rearLock": 0
+          }
+        }
+      ]
+    }
+  ],
+  "replay": {
+    "passed": true,
+    "duration": 5.000000000000038,
+    "bytes": 237568
+  },
+  "travel": [
+    {
+      "stage": "fir-pass",
+      "min": -0.01447,
+      "max": 0.01715,
+      "maxIndividualSpread": 0.02972
+    },
+    {
+      "stage": "ouninpohja",
+      "min": -0.01068,
+      "max": 0.01313,
+      "maxIndividualSpread": 0.02215
+    },
+    {
+      "stage": "fafe",
+      "min": -0.01767,
+      "max": 0.01602,
+      "maxIndividualSpread": 0.03369
+    },
+    {
+      "stage": "monte-lerno",
+      "min": -0.0212,
+      "max": 0.02688,
+      "maxIndividualSpread": 0.04329
+    },
+    {
+      "stage": "turini-entrevaux",
+      "min": -0.01129,
+      "max": 0.01279,
+      "maxIndividualSpread": 0.02408
+    },
+    {
+      "stage": "vargasen",
+      "min": -0.01361,
+      "max": 0.01307,
+      "maxIndividualSpread": 0.02662
+    },
+    {
+      "stage": "panzerplatte",
+      "min": -0.01088,
+      "max": 0.01106,
+      "maxIndividualSpread": 0.02195
+    },
+    {
+      "stage": "sweet-lamb",
+      "min": -0.01649,
+      "max": 0.01559,
+      "maxIndividualSpread": 0.03169
+    }
+  ]
+}

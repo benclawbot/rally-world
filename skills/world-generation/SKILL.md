@@ -48,3 +48,9 @@ The [full six-prompt companion](https://www.itsflxkzy.com/free/jet-prompts/?s=yt
 
 ## Engine performance integration
 See the [12-technique optimization checklist](../game-performance/SKILL.md#twelve-technique-implementation-checklist-johan-agentic-reel-v108). Stable seeded generation, hierarchical frustum and conservative occlusion, same-source LOD/impostors, quantized local geometry, compatible batches/instancing and shared trim-sheet atlases should be planned at source-asset creation, not by stripping visual detail after the world ships.
+
+### Verified terrain-corridor detail (V113)
+- Distinguish a geographically unregistered authored analogue from a surveyed route. Public DTM/LiDAR data can supply relative terrain detail without misleading claims.
+- Bake an attributable, bounded DEM crop offline; use high-pass detail with a protected road corridor and a gradual return to the original horizon. Move far tree roots and props with terrain, rebuild normals, then verify ground contact and unchanged road metadata.
+- Use one shared conditioned geometry/contact index for snowbanks. Match the road edge at both ends of the blend. Test on-road contacts and bound modifications outside the road.
+- Place stage furniture in sparse terrain-safe pockets beyond all road branches, not uniform roadside clutter. Keep existing collision shapes and route data invariant. Test original byte-prefix + IDs and non-duplicating renderer reinit.

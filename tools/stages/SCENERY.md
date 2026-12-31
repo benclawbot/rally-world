@@ -18,7 +18,7 @@ The [Poly Haven CC0 library](https://polyhaven.com/license) provided these origi
 | Sardinia | [Autumn Hill View](https://polyhaven.com/a/autumn_hill_view) | [Rocky Trail 02](https://polyhaven.com/a/rocky_trail_02) | [Dry Ground Rocks](https://polyhaven.com/a/dry_ground_rocks) |
 | Monte Carlo | [Alps Field](https://polyhaven.com/a/alps_field) | Worn Asphalt | [Mossy Rock](https://polyhaven.com/a/mossy_rock) |
 | Sweden | [Horn-Koppe Snow](https://polyhaven.com/a/horn-koppe_snow) | [Snow 04](https://polyhaven.com/a/snow_04) | [Snow 03](https://polyhaven.com/a/snow_03) |
-| Germany | [Belfast Open Field](https://polyhaven.com/a/belfast_open_field) | [Worn Asphalt](https://polyhaven.com/a/worn_asphalt) | Aerial Grass Rock |
+| Germany | [Belfast Open Field](https://polyhaven.com/a/belfast_open_field) | [Gravel Concrete 02](https://polyhaven.com/a/gravel_concrete_02) | Aerial Grass Rock |
 | Wales | [Kloofendal Overcast](https://polyhaven.com/a/kloofendal_overcast) | [Brown Mud Rocks 01](https://polyhaven.com/a/brown_mud_rocks_01) | Aerial Grass Rock |
 
 [Rock Ground 02](https://polyhaven.com/a/rock_ground_02) and Mossy Rock supply shared roadside stone. The remaining two atlases are original AI-generated illustrations in photographic style, created with the built-in image generator in transparent-background mode. They represent generic people and vegetation. The following generation briefs summarize the prompts.
@@ -54,3 +54,8 @@ node tools/capture_stages.cjs captures fafe:1713 monte-lerno:800
 ```
 
 Browser tests need Playwright and Chrome. Set `RALLY_SEAT=chase` for exterior captures and `RALLY_PRIOR=15` to warm up the particle history. The browser test opens the hashed entry, checks the actual GPU error state, changes all three views on eight stages and exercises a touch-sized viewport. Its mobile run uses Chrome emulation.
+
+## V113 LiDAR-derived terrain study
+
+Sweet Lamb uses a bounded offline terrain warp from the Welsh Government's [2020–2023 LiDAR DTM](https://datamap.gov.wales/maps/lidar-data-download/), averaged from 1 m to 4 m and high-pass filtered to preserve the existing road valley and skyline. The real regional relief outside an untouched 16 m road corridor varies the slopes and small gullies; the compressed authored route is still not a surveyed replica. No runtime terrain asset or draw pass is added; geometry and tree counts are unchanged. See the reproducible crop and bake in audit-v113.
+Contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).

@@ -5340,7 +5340,7 @@ function skyline(eye,row,start){
    src=src.replace('return fill+key;','return fill+key+headlamps(p)*max(0.18,n.z);').replace('vec3 fill=mix(ground,ambientLight,hemi);','ground*=mix(.045,1.,worldSky.x);vec3 fill=mix(ground,ambientLight,hemi);');
    src=src.replace(/float f=1\.-exp\(-[^;]+;/,'float f=1.-exp(-(.000115+.023*worldSky.z+.0017*worldWeather.y+.0019*worldWeather.z)*dist-.000000045*far*far);');
    src=src.replace('if(cabinNight)fill=vec3(.020)+ambientLight*.11+passive*.24;','fill=mix(vec3(.020)+ambientLight*.11+passive*.24,fill,worldSky.x);');
-   if(kind==='Forest floor')src=src.replace('vec3 normal=tag==2','if(tag==2||(tag>=50&&tag<=58)){c*=1.-worldSky.y*.25;/* LAND_DEPOSITION_V63 */if(tag==2){landWetness=worldSky.y;if(worldSnow.x>.001)c=landDepositedSnow(c,n,P,worldSnow.x,clamp(C.r,0.,1.));}else{c=mix(c,vec3(.75,.80,.86),worldSnow.x*.54);}if(worldSky.y>0.&&tag>=50&&tag<=58){vec3 rr=reflect(normalize(ray),normalize(n));float glint=pow(1.-abs(dot(normalize(n),normalize(ray))),4.);c=mix(c,tourLandscape(rr)*.65,worldSky.y*glint*.36);}}vec3 normal=tag==2');
+   if(kind==='Forest floor')src=src.replace('vec3 normal=tag==2','if(tag==2||(tag>=50&&tag<=58)){c*=1.-worldSky.y*.25;/* LAND_DEPOSITION_V63 */if(tag==2){landWetness=worldSky.y;if(worldSnow.x>.001)c=landDepositedSnow(c,n,P,worldSnow.x,clamp(C.r,0.,1.));}else{/* winter facies already integrated into road layer */}if(worldSky.y>0.&&tag>=50&&tag<=58){vec3 rr=reflect(normalize(ray),normalize(n));float glint=pow(1.-abs(dot(normalize(n),normalize(ray))),4.);c=mix(c,tourLandscape(rr)*.65,worldSky.y*glint*.36);}}vec3 normal=tag==2');
    if(kind==='Works paint')src=src.replace(/float activeLight=[^;]+;/,'float activeLight=mix(.05,.48,worldWeather.w);');
   }
   src=RallyWorldVehicleShadowV63.shade(kind,RallyWorldLightingV63.shade(kind,src,replaceFn));
@@ -5365,7 +5365,7 @@ function skyline(eye,row,start){
   }
   return src;
  }
- function uniforms(gl,u,w){if(!w)return;RallyWorldLightingV63.uniforms(gl,u,w);const put=(n,a)=>{if(u[n]!=null)gl.uniform4f(u[n],a[0],a[1],a[2],a[3]||0)};put('worldSun',w.sun);put('worldLight',w.lightDir);put('worldAmbient',w.ambient);put('worldKey',w.key);if(u.worldAir!=null)gl.uniform4f(u.worldAir,w.air[0],w.air[1],w.air[2],w.airBase??0);put('worldWeather',[w.cover,w.rain,w.snow,w.lamps]);put('worldSky',[w.daylight,w.wetness,w.fog,w.elapsed%8192]);put('worldSnow',[w.snowCover,w.standingWater||0,0,0]);if(typeof RallyWorldExtreme!=='undefined')RallyWorldExtreme.uniforms(gl,u,w);}
+ function uniforms(gl,u,w){if(!w)return;RallyWorldLightingV63.uniforms(gl,u,w);const put=(n,a)=>{if(u[n]!=null)gl.uniform4f(u[n],a[0],a[1],a[2],a[3]||0)};put('worldSun',w.sun);put('worldLight',w.lightDir);put('worldAmbient',w.ambient);put('worldKey',w.key);if(u.worldAir!=null)gl.uniform4f(u.worldAir,w.air[0],w.air[1],w.air[2],w.airBase??0);put('worldWeather',[w.cover,w.rain,w.snow,w.lamps]);put('worldSky',[w.daylight,w.wetness,w.fog,w.elapsed%8192]);put('worldSnow',[w.snowCover,w.standingWater||0,Number.isFinite(w.temperature)?w.temperature:0,0]);if(typeof RallyWorldExtreme!=='undefined')RallyWorldExtreme.uniforms(gl,u,w);}
  function stageRain(kind,src){
   // Timed stages have authored weather. Drive the same material and air
   // effects from race time, including during replay seeks.
@@ -7501,7 +7501,7 @@ function planSourceBudget(cars,previous=null,opts={}){
 
 
 var RallyStage=(()=>{
- const catalogue=[{"id":"ouninpohja","name":"Ouninpohja","event":"Rally Finland","country":"Finland","surface":"Fast gravel","condition":"Summer daylight","summary":"Thread blind Finnish forest crests. Brake before the yellow house brow: 75 km/h is the safer centreline approach. Then follow the farm junction.","length":2160,"typ":"fin","grip":0.78,"rain":false,"marks":[[170,"First flying crest"],[565,"Yellow house crest"],[1207,"Farm junction"]],"preview":415,"palette":[[0.86,0.8,0.64],[0.43,0.53,0.26],[0.7,0.79,0.82],[0.28,0.49,0.68],[0.87,0.88,0.76]],"pack":"ouninpohja-b84de2abe3fcfb.bin.gz","sha":"b84de2abe3fcfb8e38baac8b73dab47a64438ffc9f174f817b30d0ef3c774716","path":"59.4,52.5 59.4,52.1 59.4,51.6 59.4,51.2 59.4,50.8 59.4,50.4 59.5,49.9 59.7,49.5 59.8,49.1 60.0,48.7 60.2,48.3 60.3,47.9 60.4,47.5 60.5,47.1 60.5,46.7 60.4,46.2 60.3,45.8 60.3,45.4 60.2,45.0 60.2,44.5 60.3,44.1 60.4,43.7 60.6,43.3 60.7,42.9 60.8,42.5 60.9,42.0 60.8,41.6 60.7,41.2 60.5,40.8 60.3,40.5 60.1,40.1 59.9,39.7 59.7,39.3 59.6,38.9 59.6,38.5 59.6,38.0 59.6,37.6 59.6,37.2 59.7,36.7 59.9,36.3 60.1,36.0 60.4,35.7 60.7,35.4 61.1,35.2 61.4,34.9 61.8,34.6 62.1,34.4 62.4,34.0 62.6,33.6 62.7,33.2 62.8,32.8 62.9,32.4 63.0,32.0 63.1,31.6 63.1,31.1 63.0,30.7 62.9,30.3 62.7,29.9 62.5,29.5 62.3,29.1 62.2,28.7 62.2,28.3 62.2,27.9 62.4,27.5 62.6,27.1 62.8,26.7 63.0,26.3 63.1,25.9 63.0,25.5 62.7,25.2 62.4,24.8 62.2,24.5 61.9,24.2 61.6,23.9 61.4,23.5 61.3,23.1 61.2,22.7 61.2,22.2 61.3,21.8 61.3,21.4 61.3,20.9 61.4,20.5 61.4,20.1 61.3,19.7 61.1,19.3 60.9,18.9 60.6,18.6 60.2,18.3 59.9,18.1 59.6,17.8 59.3,17.5 59.0,17.2 58.8,16.8 58.7,16.4 58.6,16.0 58.6,15.5 58.7,15.1 58.9,14.7 59.1,14.3 59.2,13.9 59.3,13.5 59.4,13.1 59.4,12.6 59.3,12.2 59.2,11.8 59.0,11.4 58.8,11.1 58.5,10.7 58.3,10.3 58.1,10.0 57.8,9.6 57.6,9.3 57.4,8.9 57.2,8.5 57.1,8.1 57.0,7.6 57.0,7.2 57.0,6.8 56.9,6.4 56.9,5.9 56.9,5.5","zones":[],"geometryVertices":269748,"instances":26482,"props":{"wrapped bales":7,"chevrons":1,"spectators":55,"gates":2,"buildings":2}},{"id":"fafe","name":"Fafe","event":"Rally de Portugal","country":"Portugal","surface":"Gravel / tarmac link","condition":"Sunny and dry","summary":"Drop from open scrubland onto the dark tarmac link at Confurco, then crest into the crowd-lined Fafe finish.","length":1880,"typ":"por","grip":0.73,"rain":false,"marks":[[786,"Confurco tarmac link"],[1763,"Pedra Sentada finish jump"]],"preview":1600,"palette":[[0.75,0.53,0.33],[0.52,0.48,0.23],[0.8,0.78,0.65],[0.28,0.54,0.77],[0.94,0.86,0.64]],"pack":"fafe-e6425f2373cf71.bin.gz","sha":"e6425f2373cf7134fd3b0bb33e591e01d3617d88686f9a1c0de4313aad1f2551","path":"62.4,52.5 62.4,52.0 62.4,51.5 62.4,51.0 62.4,50.5 62.4,49.9 62.4,49.4 62.2,48.9 62.0,48.5 61.7,48.1 61.4,47.7 61.1,47.3 60.7,46.9 60.5,46.4 60.3,46.0 60.2,45.4 60.3,44.9 60.3,44.4 60.4,43.9 60.5,43.4 60.5,42.9 60.6,42.4 60.8,41.9 61.0,41.5 61.4,41.1 61.8,40.8 62.2,40.5 62.6,40.2 63.1,39.9 63.4,39.6 63.6,39.1 63.8,38.6 63.8,38.1 63.8,37.6 63.7,37.1 63.7,36.6 63.7,36.1 63.6,35.6 63.3,35.1 63.0,34.7 62.7,34.3 62.3,34.0 62.0,33.6 61.8,33.1 61.7,32.6 61.9,32.1 62.1,31.7 62.3,31.2 62.5,30.7 62.6,30.2 62.7,29.7 62.8,29.2 62.8,28.7 62.8,28.2 62.8,27.7 62.8,27.2 62.6,26.7 62.3,26.3 61.9,26.0 61.4,25.8 60.9,25.6 60.5,25.4 60.0,25.2 59.5,25.0 59.1,24.8 58.7,24.4 58.4,24.0 58.2,23.5 58.0,23.1 57.8,22.6 57.7,22.1 57.6,21.6 57.6,21.1 57.7,20.6 57.9,20.1 58.1,19.6 58.3,19.2 58.5,18.7 58.6,18.2 58.7,17.7 58.6,17.2 58.4,16.7 58.2,16.3 57.9,15.8 57.6,15.4 57.3,15.0 57.1,14.5 56.8,14.1 56.7,13.6 56.6,13.1 56.6,12.6 56.6,12.1 56.6,11.6 56.7,11.1 56.8,10.6 56.9,10.0 56.9,9.5 56.8,9.0 56.7,8.5 56.6,8.0 56.5,7.5 56.4,7.0 56.4,6.5 56.3,6.0 56.2,5.5","zones":[[735,856,6]],"geometryVertices":246484,"instances":25387,"props":{"guardrail metres":68,"chevrons":1,"ridge turbines":9,"spectators":1236,"jump boards":12,"gates":2,"boulders":125}},{"id":"monte-lerno","name":"Monte Lerno","event":"Rally d’Italia Sardegna","country":"Italy","surface":"Rocky gravel","condition":"Dry and dusty","summary":"Pick a line through jagged granite and low Mediterranean scrub. Micky’s Jump hides its landing beyond the brow.","length":2050,"typ":"sar","grip":0.68,"rain":false,"marks":[[825,"Micky’s Jump"],[1508,"Rock-cut hairpin"]],"preview":655,"palette":[[0.72,0.53,0.41],[0.47,0.43,0.26],[0.8,0.72,0.6],[0.34,0.61,0.77],[0.93,0.81,0.6]],"pack":"monte-lerno-fee674c815304b.bin.gz","sha":"fee674c815304b62384bdaab4db4e075b5bd419a0683bbd3b8be35730d1989dc","path":"56.0,52.5 56.0,52.0 56.0,51.5 56.0,51.0 56.0,50.4 56.0,49.9 56.2,49.4 56.4,49.0 56.7,48.6 57.0,48.2 57.3,47.7 57.6,47.3 57.8,46.9 57.9,46.3 57.8,45.8 57.6,45.4 57.4,44.9 57.3,44.4 57.2,43.9 57.3,43.4 57.6,43.0 57.9,42.5 58.2,42.1 58.5,41.7 58.8,41.3 59.3,41.1 59.8,41.0 60.3,41.0 60.8,41.0 61.3,41.0 61.8,40.8 62.1,40.4 62.2,39.9 62.2,39.4 62.3,38.8 62.3,38.3 62.3,37.8 62.4,37.3 62.7,36.9 63.1,36.6 63.6,36.3 63.9,35.9 64.0,35.4 64.0,34.9 63.9,34.4 63.9,33.9 63.8,33.4 63.8,32.9 63.8,32.4 63.7,31.9 63.7,31.4 63.5,30.9 63.2,30.4 62.8,30.1 62.4,29.9 61.9,29.6 61.5,29.4 61.1,29.0 60.9,28.6 60.8,28.1 60.9,27.6 61.1,27.1 61.2,26.6 61.3,26.1 61.5,25.6 61.8,25.1 62.1,24.8 62.5,24.5 62.9,24.2 63.4,23.9 63.7,23.5 63.9,23.0 63.8,22.5 63.7,22.0 63.5,21.5 63.4,21.1 63.2,20.6 63.0,20.1 62.7,19.7 62.3,19.4 61.8,19.2 61.4,18.9 60.9,18.7 60.5,18.4 60.3,17.9 60.5,17.5 60.8,17.1 61.1,16.7 61.4,16.3 61.7,15.9 62.1,15.4 62.2,15.0 62.1,14.5 61.8,14.1 61.5,13.7 61.1,13.4 60.7,13.0 60.4,12.6 60.1,12.2 60.0,11.7 59.9,11.2 59.9,10.7 60.0,10.1 60.0,9.6 60.0,9.1 60.0,8.6 60.0,8.1 59.9,7.6 59.7,7.1 59.4,6.7 59.0,6.4 58.6,6.1 58.2,5.8 57.8,5.5","zones":[],"geometryVertices":314300,"instances":27301,"props":{"fire lookout":1,"dry wall metres":120,"spectators":88,"chevrons":1,"gates":2,"boulders":560}},{"id":"turini-entrevaux","name":"Col de Turini / Entrevaux","event":"Rallye Monte-Carlo","country":"France","surface":"Tarmac / patchy ice","condition":"Alpine night","summary":"Climb stacked switchbacks in the headlights. Long shaded strips of ice cut the grip between clear asphalt stretches.","length":1960,"typ":"alp","grip":0.94,"rain":false,"marks":[[284,"First switchback"],[735,"Shaded ice"],[1555,"Summit approach"]],"preview":175,"palette":[[0.57,0.58,0.59],[0.39,0.47,0.42],[0.14,0.18,0.25],[0.055,0.09,0.17],[0.25,0.3,0.37]],"pack":"turini-entrevaux-9bca27817a15aa.bin.gz","sha":"9bca27817a15aa0231d3c6d3753dde86502a9852b70a62f567870fd24fdf13f7","path":"39.3,52.5 39.2,51.4 39.2,50.4 39.2,49.3 39.3,48.3 39.4,47.3 39.7,46.2 40.1,45.3 40.6,44.4 41.2,43.5 41.7,42.6 42.3,41.7 42.8,40.8 43.3,39.8 43.8,38.9 44.5,38.1 45.5,38.0 46.1,38.8 46.3,39.8 46.4,40.9 46.5,41.9 46.6,43.0 46.8,44.0 46.9,45.0 47.0,46.1 47.1,47.1 47.2,48.2 47.4,49.2 48.2,49.8 49.2,49.6 49.8,48.7 50.3,47.8 50.8,46.8 51.2,45.9 51.7,45.0 52.2,44.0 52.7,43.1 53.2,42.2 53.7,41.3 54.2,40.3 54.9,39.5 55.9,39.4 56.6,40.1 57.0,41.1 57.2,42.1 57.5,43.1 57.9,44.1 58.2,45.1 58.5,46.1 58.7,47.1 59.0,48.1 59.4,49.1 60.0,49.9 61.0,50.2 62.0,50.0 62.9,49.5 63.8,48.9 64.7,48.3 65.5,47.7 66.3,47.0 67.0,46.2 67.4,45.2 67.7,44.2 68.0,43.2 68.3,42.2 68.6,41.2 68.9,40.2 69.2,39.2 69.7,38.2 70.4,37.5 71.4,37.1 72.4,37.0 73.5,36.9 74.5,36.9 75.6,36.8 76.6,36.7 77.7,36.5 78.6,36.0 79.3,35.2 79.6,34.2 79.8,33.2 80.0,32.1 80.1,31.1 80.2,30.1 80.3,29.0 80.4,28.0 80.4,26.9 80.2,25.9 79.8,24.9 79.3,24.0 78.7,23.1 78.1,22.2 77.6,21.3 77.3,20.3 77.3,19.3 77.5,18.2 78.0,17.3 78.5,16.4 79.0,15.5 79.5,14.6 80.0,13.6 80.5,12.7 80.7,11.7 80.8,10.6 80.6,9.6 80.4,8.5 80.1,7.5 79.8,6.5 79.6,5.5","zones":[[122,170,6],[425,489,8],[660,815,10],[1100,1200,12],[1482,1559,10],[1735,1842,10]],"geometryVertices":316504,"instances":10483,"props":{"guardrail metres":1336,"dry wall metres":348,"spectators":130,"flares":3,"gates":2,"buildings":6}},{"id":"vargasen","name":"Vargåsen","event":"Rally Sweden","country":"Sweden","surface":"Packed snow / ice","condition":"Winter daylight","summary":"Follow the dark studded ruts between ploughed banks and snow-dusted spruce. Colin’s Crest rises over an open glade.","length":2240,"typ":"swe","grip":0.57,"rain":false,"marks":[[360,"Winter sweep"],[985,"Colin’s Crest"],[1815,"Last rise"]],"preview":812,"palette":[[0.89,0.92,0.95],[0.76,0.83,0.87],[0.73,0.81,0.88],[0.35,0.54,0.7],[0.88,0.92,0.96]],"pack":"vargasen-7bf9a75311c966.bin.gz","sha":"7bf9a75311c966decc412b0b8756be190690c933d33ec9eab5c987d3ddb02310","path":"64.4,52.5 64.5,52.1 64.5,51.7 64.5,51.2 64.5,50.8 64.4,50.4 64.3,50.0 64.2,49.6 64.0,49.2 63.8,48.8 63.6,48.5 63.3,48.2 63.0,47.9 62.7,47.6 62.4,47.3 62.1,47.0 61.8,46.6 61.6,46.3 61.3,45.9 61.2,45.6 61.0,45.2 60.9,44.7 60.9,44.3 60.8,43.9 60.8,43.5 60.7,43.1 60.6,42.7 60.6,42.2 60.6,41.8 60.7,41.4 60.8,41.0 61.0,40.6 61.1,40.2 61.3,39.8 61.6,39.5 61.8,39.1 61.9,38.7 62.1,38.3 62.3,37.9 62.3,37.5 62.3,37.1 62.3,36.7 62.2,36.3 62.0,35.9 61.9,35.5 61.7,35.1 61.5,34.7 61.4,34.3 61.2,33.9 61.0,33.5 60.9,33.1 60.8,32.7 60.7,32.3 60.8,31.9 60.9,31.5 61.0,31.1 61.1,30.7 61.2,30.2 61.4,29.8 61.5,29.4 61.6,29.0 61.7,28.6 61.8,28.2 61.8,27.8 61.7,27.4 61.7,27.0 61.5,26.6 61.4,26.1 61.3,25.7 61.2,25.3 61.0,24.9 60.8,24.6 60.6,24.2 60.3,23.9 60.0,23.7 59.6,23.4 59.2,23.2 58.9,23.0 58.5,22.8 58.1,22.6 57.7,22.4 57.4,22.2 57.1,21.9 56.8,21.6 56.5,21.3 56.4,20.9 56.2,20.5 56.0,20.1 55.9,19.7 55.7,19.3 55.6,18.9 55.5,18.5 55.5,18.1 55.6,17.6 55.8,17.3 56.0,16.9 56.2,16.5 56.5,16.2 56.7,15.9 57.0,15.5 57.2,15.2 57.4,14.8 57.6,14.4 57.7,14.0 57.7,13.6 57.7,13.2 57.7,12.7 57.6,12.3 57.5,11.9 57.5,11.5 57.4,11.1 57.3,10.7 57.3,10.2 57.3,9.8 57.4,9.4 57.5,9.0 57.6,8.6 57.8,8.2 57.9,7.8 58.1,7.4 58.3,7.0 58.5,6.7 58.6,6.3 58.8,5.9 59.0,5.5","zones":[[398,477,8],[1134,1225,10]],"geometryVertices":359352,"instances":13950,"props":{"spectators":387,"gates":2}},{"id":"panzerplatte","name":"Panzerplatte","event":"Rallye Deutschland","country":"Germany","surface":"Tarmac","condition":"Overcast","summary":"Brake on the continuous weathered asphalt for square junctions. Rough hinkelsteins mark the edges and resurfaced stretches change the grip.","length":2000,"typ":"ger","grip":0.84,"rain":false,"marks":[[360,"Tarmac junction"],[817,"Right junction"],[1380,"Stone-lined cut"]],"preview":220,"palette":[[0.57,0.55,0.48],[0.44,0.48,0.29],[0.61,0.68,0.71],[0.43,0.53,0.61],[0.75,0.76,0.73]],"pack":"panzerplatte-0f7188b598981b.bin.gz","sha":"0f7188b598981bccaeb1108201de81975a2f99e6e64021deb2098b244180eb5c","path":"54.3,52.5 54.2,51.8 54.2,51.1 54.1,50.4 54.1,49.8 54.1,49.1 54.1,48.4 54.1,47.7 54.1,47.0 54.4,46.4 54.7,45.8 55.0,45.1 55.3,44.5 55.6,43.9 55.9,43.3 56.2,42.7 56.5,42.1 56.8,41.4 57.1,40.8 57.4,40.2 57.4,39.5 57.0,39.0 56.4,38.7 55.7,38.4 55.1,38.1 54.5,37.8 53.9,37.4 53.3,37.1 52.7,36.8 52.1,36.5 51.4,36.2 50.8,35.9 50.2,35.6 49.6,35.4 49.0,35.0 48.6,34.5 48.7,33.8 49.0,33.2 49.3,32.5 49.5,31.9 49.8,31.3 50.1,30.6 50.4,30.0 50.7,29.4 51.0,28.8 51.4,28.3 52.1,28.1 52.7,28.3 53.4,28.5 54.0,28.8 54.6,29.1 55.2,29.4 55.9,29.7 56.5,30.0 57.1,30.3 57.8,30.5 58.4,30.3 58.8,29.7 59.1,29.1 59.4,28.5 59.8,27.9 60.1,27.3 60.4,26.7 60.7,26.1 61.0,25.4 61.5,24.9 62.1,24.7 62.8,24.8 63.5,24.9 64.1,25.0 64.8,25.2 65.5,25.3 66.1,25.5 66.8,25.6 67.5,25.8 68.2,26.0 68.8,26.1 69.4,25.8 69.8,25.2 70.0,24.6 70.2,23.9 70.4,23.3 70.6,22.6 70.8,21.9 71.0,21.3 71.1,20.6 71.3,19.9 71.4,19.3 71.2,18.6 70.7,18.1 70.1,17.7 69.6,17.3 69.0,16.9 68.4,16.5 67.9,16.1 67.3,15.7 66.8,15.3 66.6,14.6 66.7,14.0 67.1,13.3 67.4,12.7 67.7,12.1 68.0,11.5 68.3,10.9 68.6,10.3 68.7,9.6 68.7,8.9 68.7,8.2 68.6,7.5 68.5,6.9 68.4,6.2 68.3,5.5","zones":[[562,736,7],[1272,1360,6],[1683,1814,9]],"geometryVertices":244320,"instances":16277,"props":{"chevrons":9,"gates":2,"hinkelsteins":229}},{"id":"sweet-lamb","name":"Sweet Lamb","event":"Rally GB","country":"Wales","surface":"Wet gravel","condition":"Rain and low cloud","summary":"Dive into the open bowl, cross a shallow splash and climb back through a wet, heather-lined Welsh hillside.","length":1800,"typ":"wal","grip":0.64,"rain":true,"marks":[[620,"Bowl jump"],[840,"Water splash"],[1254,"Moorland climb"]],"preview":525,"palette":[[0.49,0.4,0.32],[0.46,0.47,0.28],[0.51,0.59,0.63],[0.41,0.49,0.55],[0.66,0.69,0.69]],"pack":"sweet-lamb-33945f25ff1fa8.bin.gz","sha":"33945f25ff1fa8797add2bb41994a72d3213bfb3fd613b90160e59ac31be7749","path":"58.5,52.5 58.5,51.9 58.6,51.4 58.6,50.8 58.6,50.2 58.5,49.7 58.4,49.1 58.1,48.6 57.8,48.1 57.6,47.6 57.3,47.1 57.0,46.6 56.8,46.1 56.7,45.6 56.8,45.0 57.0,44.5 57.2,44.0 57.5,43.5 57.7,42.9 57.9,42.4 57.9,41.8 57.7,41.3 57.5,40.8 57.2,40.3 56.9,39.8 56.7,39.3 56.6,38.7 56.6,38.1 56.7,37.6 57.0,37.1 57.3,36.6 57.7,36.2 58.0,35.7 58.4,35.3 58.8,34.9 59.3,34.6 59.8,34.4 60.4,34.3 60.9,34.1 61.5,33.9 62.0,33.7 62.4,33.3 62.5,32.8 62.4,32.2 62.1,31.7 61.9,31.2 61.7,30.7 61.5,30.1 61.5,29.6 61.7,29.0 61.9,28.5 62.3,28.1 62.7,27.6 63.0,27.2 63.3,26.7 63.5,26.2 63.4,25.6 63.1,25.1 62.8,24.6 62.5,24.2 62.2,23.7 61.9,23.2 61.4,22.9 61.0,22.5 60.4,22.3 59.9,22.2 59.3,22.1 58.8,21.9 58.3,21.7 57.8,21.4 57.4,21.0 57.1,20.5 56.9,20.0 56.8,19.4 56.7,18.9 56.6,18.3 56.5,17.8 56.5,17.2 56.6,16.6 56.8,16.1 57.2,15.7 57.5,15.2 57.9,14.8 58.4,14.4 58.8,14.0 59.1,13.6 59.3,13.0 59.3,12.5 59.2,11.9 58.9,11.4 58.7,10.9 58.4,10.4 58.2,9.9 57.9,9.4 57.7,8.8 57.7,8.3 57.7,7.7 57.8,7.2 57.9,6.6 58.0,6.0 58.2,5.5","zones":[[814,858,7]],"geometryVertices":225616,"instances":25028,"props":{"spectators":144,"footbridge":1,"gates":2,"buildings":1}}];
+ const catalogue=[{"id":"ouninpohja","name":"Ouninpohja","event":"Rally Finland","country":"Finland","surface":"Fast gravel","condition":"Summer daylight","summary":"Thread blind Finnish forest crests. Brake before the yellow house brow: 75 km/h is the safer centreline approach. Then follow the farm junction.","length":2160,"typ":"fin","grip":0.78,"rain":false,"marks":[[170,"First flying crest"],[565,"Yellow house crest"],[1207,"Farm junction"]],"preview":415,"palette":[[0.86,0.8,0.64],[0.43,0.53,0.26],[0.7,0.79,0.82],[0.28,0.49,0.68],[0.87,0.88,0.76]],"pack":"ouninpohja-b84de2abe3fcfb.bin.gz","sha":"b84de2abe3fcfb8e38baac8b73dab47a64438ffc9f174f817b30d0ef3c774716","path":"59.4,52.5 59.4,52.1 59.4,51.6 59.4,51.2 59.4,50.8 59.4,50.4 59.5,49.9 59.7,49.5 59.8,49.1 60.0,48.7 60.2,48.3 60.3,47.9 60.4,47.5 60.5,47.1 60.5,46.7 60.4,46.2 60.3,45.8 60.3,45.4 60.2,45.0 60.2,44.5 60.3,44.1 60.4,43.7 60.6,43.3 60.7,42.9 60.8,42.5 60.9,42.0 60.8,41.6 60.7,41.2 60.5,40.8 60.3,40.5 60.1,40.1 59.9,39.7 59.7,39.3 59.6,38.9 59.6,38.5 59.6,38.0 59.6,37.6 59.6,37.2 59.7,36.7 59.9,36.3 60.1,36.0 60.4,35.7 60.7,35.4 61.1,35.2 61.4,34.9 61.8,34.6 62.1,34.4 62.4,34.0 62.6,33.6 62.7,33.2 62.8,32.8 62.9,32.4 63.0,32.0 63.1,31.6 63.1,31.1 63.0,30.7 62.9,30.3 62.7,29.9 62.5,29.5 62.3,29.1 62.2,28.7 62.2,28.3 62.2,27.9 62.4,27.5 62.6,27.1 62.8,26.7 63.0,26.3 63.1,25.9 63.0,25.5 62.7,25.2 62.4,24.8 62.2,24.5 61.9,24.2 61.6,23.9 61.4,23.5 61.3,23.1 61.2,22.7 61.2,22.2 61.3,21.8 61.3,21.4 61.3,20.9 61.4,20.5 61.4,20.1 61.3,19.7 61.1,19.3 60.9,18.9 60.6,18.6 60.2,18.3 59.9,18.1 59.6,17.8 59.3,17.5 59.0,17.2 58.8,16.8 58.7,16.4 58.6,16.0 58.6,15.5 58.7,15.1 58.9,14.7 59.1,14.3 59.2,13.9 59.3,13.5 59.4,13.1 59.4,12.6 59.3,12.2 59.2,11.8 59.0,11.4 58.8,11.1 58.5,10.7 58.3,10.3 58.1,10.0 57.8,9.6 57.6,9.3 57.4,8.9 57.2,8.5 57.1,8.1 57.0,7.6 57.0,7.2 57.0,6.8 56.9,6.4 56.9,5.9 56.9,5.5","zones":[],"geometryVertices":269748,"instances":26482,"props":{"wrapped bales":7,"chevrons":1,"spectators":55,"gates":2,"buildings":2}},{"id":"fafe","name":"Fafe","event":"Rally de Portugal","country":"Portugal","surface":"Gravel / tarmac link","condition":"Sunny and dry","summary":"Drop from open scrubland onto the dark tarmac link at Confurco, then crest into the crowd-lined Fafe finish.","length":1880,"typ":"por","grip":0.73,"rain":false,"marks":[[786,"Confurco tarmac link"],[1763,"Pedra Sentada finish jump"]],"preview":1600,"palette":[[0.75,0.53,0.33],[0.52,0.48,0.23],[0.8,0.78,0.65],[0.28,0.54,0.77],[0.94,0.86,0.64]],"pack":"fafe-e6425f2373cf71.bin.gz","sha":"e6425f2373cf7134fd3b0bb33e591e01d3617d88686f9a1c0de4313aad1f2551","path":"62.4,52.5 62.4,52.0 62.4,51.5 62.4,51.0 62.4,50.5 62.4,49.9 62.4,49.4 62.2,48.9 62.0,48.5 61.7,48.1 61.4,47.7 61.1,47.3 60.7,46.9 60.5,46.4 60.3,46.0 60.2,45.4 60.3,44.9 60.3,44.4 60.4,43.9 60.5,43.4 60.5,42.9 60.6,42.4 60.8,41.9 61.0,41.5 61.4,41.1 61.8,40.8 62.2,40.5 62.6,40.2 63.1,39.9 63.4,39.6 63.6,39.1 63.8,38.6 63.8,38.1 63.8,37.6 63.7,37.1 63.7,36.6 63.7,36.1 63.6,35.6 63.3,35.1 63.0,34.7 62.7,34.3 62.3,34.0 62.0,33.6 61.8,33.1 61.7,32.6 61.9,32.1 62.1,31.7 62.3,31.2 62.5,30.7 62.6,30.2 62.7,29.7 62.8,29.2 62.8,28.7 62.8,28.2 62.8,27.7 62.8,27.2 62.6,26.7 62.3,26.3 61.9,26.0 61.4,25.8 60.9,25.6 60.5,25.4 60.0,25.2 59.5,25.0 59.1,24.8 58.7,24.4 58.4,24.0 58.2,23.5 58.0,23.1 57.8,22.6 57.7,22.1 57.6,21.6 57.6,21.1 57.7,20.6 57.9,20.1 58.1,19.6 58.3,19.2 58.5,18.7 58.6,18.2 58.7,17.7 58.6,17.2 58.4,16.7 58.2,16.3 57.9,15.8 57.6,15.4 57.3,15.0 57.1,14.5 56.8,14.1 56.7,13.6 56.6,13.1 56.6,12.6 56.6,12.1 56.6,11.6 56.7,11.1 56.8,10.6 56.9,10.0 56.9,9.5 56.8,9.0 56.7,8.5 56.6,8.0 56.5,7.5 56.4,7.0 56.4,6.5 56.3,6.0 56.2,5.5","zones":[[735,856,6]],"geometryVertices":246484,"instances":25387,"props":{"guardrail metres":68,"chevrons":1,"ridge turbines":9,"spectators":1236,"jump boards":12,"gates":2,"boulders":125}},{"id":"monte-lerno","name":"Monte Lerno","event":"Rally d’Italia Sardegna","country":"Italy","surface":"Rocky gravel","condition":"Dry and dusty","summary":"Pick a line through jagged granite and low Mediterranean scrub. Micky’s Jump hides its landing beyond the brow.","length":2050,"typ":"sar","grip":0.68,"rain":false,"marks":[[825,"Micky’s Jump"],[1508,"Rock-cut hairpin"]],"preview":655,"palette":[[0.72,0.53,0.41],[0.47,0.43,0.26],[0.8,0.72,0.6],[0.34,0.61,0.77],[0.93,0.81,0.6]],"pack":"monte-lerno-fee674c815304b.bin.gz","sha":"fee674c815304b62384bdaab4db4e075b5bd419a0683bbd3b8be35730d1989dc","path":"56.0,52.5 56.0,52.0 56.0,51.5 56.0,51.0 56.0,50.4 56.0,49.9 56.2,49.4 56.4,49.0 56.7,48.6 57.0,48.2 57.3,47.7 57.6,47.3 57.8,46.9 57.9,46.3 57.8,45.8 57.6,45.4 57.4,44.9 57.3,44.4 57.2,43.9 57.3,43.4 57.6,43.0 57.9,42.5 58.2,42.1 58.5,41.7 58.8,41.3 59.3,41.1 59.8,41.0 60.3,41.0 60.8,41.0 61.3,41.0 61.8,40.8 62.1,40.4 62.2,39.9 62.2,39.4 62.3,38.8 62.3,38.3 62.3,37.8 62.4,37.3 62.7,36.9 63.1,36.6 63.6,36.3 63.9,35.9 64.0,35.4 64.0,34.9 63.9,34.4 63.9,33.9 63.8,33.4 63.8,32.9 63.8,32.4 63.7,31.9 63.7,31.4 63.5,30.9 63.2,30.4 62.8,30.1 62.4,29.9 61.9,29.6 61.5,29.4 61.1,29.0 60.9,28.6 60.8,28.1 60.9,27.6 61.1,27.1 61.2,26.6 61.3,26.1 61.5,25.6 61.8,25.1 62.1,24.8 62.5,24.5 62.9,24.2 63.4,23.9 63.7,23.5 63.9,23.0 63.8,22.5 63.7,22.0 63.5,21.5 63.4,21.1 63.2,20.6 63.0,20.1 62.7,19.7 62.3,19.4 61.8,19.2 61.4,18.9 60.9,18.7 60.5,18.4 60.3,17.9 60.5,17.5 60.8,17.1 61.1,16.7 61.4,16.3 61.7,15.9 62.1,15.4 62.2,15.0 62.1,14.5 61.8,14.1 61.5,13.7 61.1,13.4 60.7,13.0 60.4,12.6 60.1,12.2 60.0,11.7 59.9,11.2 59.9,10.7 60.0,10.1 60.0,9.6 60.0,9.1 60.0,8.6 60.0,8.1 59.9,7.6 59.7,7.1 59.4,6.7 59.0,6.4 58.6,6.1 58.2,5.8 57.8,5.5","zones":[],"geometryVertices":314300,"instances":27301,"props":{"fire lookout":1,"dry wall metres":120,"spectators":88,"chevrons":1,"gates":2,"boulders":560}},{"id":"turini-entrevaux","name":"Col de Turini / Entrevaux","event":"Rallye Monte-Carlo","country":"France","surface":"Tarmac / patchy ice","condition":"Alpine night","summary":"Climb stacked switchbacks in the headlights. Long shaded strips of ice cut the grip between clear asphalt stretches.","length":1960,"typ":"alp","grip":0.94,"rain":false,"marks":[[284,"First switchback"],[735,"Shaded ice"],[1555,"Summit approach"]],"preview":175,"palette":[[0.57,0.58,0.59],[0.39,0.47,0.42],[0.14,0.18,0.25],[0.055,0.09,0.17],[0.25,0.3,0.37]],"pack":"turini-entrevaux-9bca27817a15aa.bin.gz","sha":"9bca27817a15aa0231d3c6d3753dde86502a9852b70a62f567870fd24fdf13f7","path":"39.3,52.5 39.2,51.4 39.2,50.4 39.2,49.3 39.3,48.3 39.4,47.3 39.7,46.2 40.1,45.3 40.6,44.4 41.2,43.5 41.7,42.6 42.3,41.7 42.8,40.8 43.3,39.8 43.8,38.9 44.5,38.1 45.5,38.0 46.1,38.8 46.3,39.8 46.4,40.9 46.5,41.9 46.6,43.0 46.8,44.0 46.9,45.0 47.0,46.1 47.1,47.1 47.2,48.2 47.4,49.2 48.2,49.8 49.2,49.6 49.8,48.7 50.3,47.8 50.8,46.8 51.2,45.9 51.7,45.0 52.2,44.0 52.7,43.1 53.2,42.2 53.7,41.3 54.2,40.3 54.9,39.5 55.9,39.4 56.6,40.1 57.0,41.1 57.2,42.1 57.5,43.1 57.9,44.1 58.2,45.1 58.5,46.1 58.7,47.1 59.0,48.1 59.4,49.1 60.0,49.9 61.0,50.2 62.0,50.0 62.9,49.5 63.8,48.9 64.7,48.3 65.5,47.7 66.3,47.0 67.0,46.2 67.4,45.2 67.7,44.2 68.0,43.2 68.3,42.2 68.6,41.2 68.9,40.2 69.2,39.2 69.7,38.2 70.4,37.5 71.4,37.1 72.4,37.0 73.5,36.9 74.5,36.9 75.6,36.8 76.6,36.7 77.7,36.5 78.6,36.0 79.3,35.2 79.6,34.2 79.8,33.2 80.0,32.1 80.1,31.1 80.2,30.1 80.3,29.0 80.4,28.0 80.4,26.9 80.2,25.9 79.8,24.9 79.3,24.0 78.7,23.1 78.1,22.2 77.6,21.3 77.3,20.3 77.3,19.3 77.5,18.2 78.0,17.3 78.5,16.4 79.0,15.5 79.5,14.6 80.0,13.6 80.5,12.7 80.7,11.7 80.8,10.6 80.6,9.6 80.4,8.5 80.1,7.5 79.8,6.5 79.6,5.5","zones":[[122,170,6],[425,489,8],[660,815,10],[1100,1200,12],[1482,1559,10],[1735,1842,10]],"geometryVertices":316504,"instances":10483,"props":{"guardrail metres":1336,"dry wall metres":348,"spectators":130,"flares":3,"gates":2,"buildings":6}},{"id":"vargasen","name":"Vargåsen","event":"Rally Sweden","country":"Sweden","surface":"Packed snow / ice","condition":"Winter daylight","summary":"Follow the dark studded ruts between ploughed banks and snow-dusted spruce. Colin’s Crest rises over an open glade.","length":2240,"typ":"swe","grip":0.57,"rain":false,"marks":[[360,"Winter sweep"],[985,"Colin’s Crest"],[1815,"Last rise"]],"preview":812,"palette":[[0.89,0.92,0.95],[0.76,0.83,0.87],[0.73,0.81,0.88],[0.35,0.54,0.7],[0.88,0.92,0.96]],"pack":"vargasen-7bf9a75311c966.bin.gz","sha":"7bf9a75311c966decc412b0b8756be190690c933d33ec9eab5c987d3ddb02310","path":"64.4,52.5 64.5,52.1 64.5,51.7 64.5,51.2 64.5,50.8 64.4,50.4 64.3,50.0 64.2,49.6 64.0,49.2 63.8,48.8 63.6,48.5 63.3,48.2 63.0,47.9 62.7,47.6 62.4,47.3 62.1,47.0 61.8,46.6 61.6,46.3 61.3,45.9 61.2,45.6 61.0,45.2 60.9,44.7 60.9,44.3 60.8,43.9 60.8,43.5 60.7,43.1 60.6,42.7 60.6,42.2 60.6,41.8 60.7,41.4 60.8,41.0 61.0,40.6 61.1,40.2 61.3,39.8 61.6,39.5 61.8,39.1 61.9,38.7 62.1,38.3 62.3,37.9 62.3,37.5 62.3,37.1 62.3,36.7 62.2,36.3 62.0,35.9 61.9,35.5 61.7,35.1 61.5,34.7 61.4,34.3 61.2,33.9 61.0,33.5 60.9,33.1 60.8,32.7 60.7,32.3 60.8,31.9 60.9,31.5 61.0,31.1 61.1,30.7 61.2,30.2 61.4,29.8 61.5,29.4 61.6,29.0 61.7,28.6 61.8,28.2 61.8,27.8 61.7,27.4 61.7,27.0 61.5,26.6 61.4,26.1 61.3,25.7 61.2,25.3 61.0,24.9 60.8,24.6 60.6,24.2 60.3,23.9 60.0,23.7 59.6,23.4 59.2,23.2 58.9,23.0 58.5,22.8 58.1,22.6 57.7,22.4 57.4,22.2 57.1,21.9 56.8,21.6 56.5,21.3 56.4,20.9 56.2,20.5 56.0,20.1 55.9,19.7 55.7,19.3 55.6,18.9 55.5,18.5 55.5,18.1 55.6,17.6 55.8,17.3 56.0,16.9 56.2,16.5 56.5,16.2 56.7,15.9 57.0,15.5 57.2,15.2 57.4,14.8 57.6,14.4 57.7,14.0 57.7,13.6 57.7,13.2 57.7,12.7 57.6,12.3 57.5,11.9 57.5,11.5 57.4,11.1 57.3,10.7 57.3,10.2 57.3,9.8 57.4,9.4 57.5,9.0 57.6,8.6 57.8,8.2 57.9,7.8 58.1,7.4 58.3,7.0 58.5,6.7 58.6,6.3 58.8,5.9 59.0,5.5","zones":[[398,477,8],[1134,1225,10]],"geometryVertices":359352,"instances":13950,"props":{"spectators":387,"gates":2}},{"id":"panzerplatte","name":"Panzerplatte","event":"Rallye Deutschland","country":"Germany","surface":"Tarmac","condition":"Overcast","summary":"Brake on the continuous weathered asphalt for square junctions. Rough hinkelsteins mark the edges and resurfaced stretches change the grip.","length":2000,"typ":"ger","grip":0.84,"rain":false,"marks":[[360,"Tarmac junction"],[817,"Right junction"],[1380,"Stone-lined cut"]],"preview":220,"palette":[[0.57,0.55,0.48],[0.44,0.48,0.29],[0.61,0.68,0.71],[0.43,0.53,0.61],[0.75,0.76,0.73]],"pack":"panzerplatte-0f7188b598981b.bin.gz","sha":"0f7188b598981bccaeb1108201de81975a2f99e6e64021deb2098b244180eb5c","path":"54.3,52.5 54.2,51.8 54.2,51.1 54.1,50.4 54.1,49.8 54.1,49.1 54.1,48.4 54.1,47.7 54.1,47.0 54.4,46.4 54.7,45.8 55.0,45.1 55.3,44.5 55.6,43.9 55.9,43.3 56.2,42.7 56.5,42.1 56.8,41.4 57.1,40.8 57.4,40.2 57.4,39.5 57.0,39.0 56.4,38.7 55.7,38.4 55.1,38.1 54.5,37.8 53.9,37.4 53.3,37.1 52.7,36.8 52.1,36.5 51.4,36.2 50.8,35.9 50.2,35.6 49.6,35.4 49.0,35.0 48.6,34.5 48.7,33.8 49.0,33.2 49.3,32.5 49.5,31.9 49.8,31.3 50.1,30.6 50.4,30.0 50.7,29.4 51.0,28.8 51.4,28.3 52.1,28.1 52.7,28.3 53.4,28.5 54.0,28.8 54.6,29.1 55.2,29.4 55.9,29.7 56.5,30.0 57.1,30.3 57.8,30.5 58.4,30.3 58.8,29.7 59.1,29.1 59.4,28.5 59.8,27.9 60.1,27.3 60.4,26.7 60.7,26.1 61.0,25.4 61.5,24.9 62.1,24.7 62.8,24.8 63.5,24.9 64.1,25.0 64.8,25.2 65.5,25.3 66.1,25.5 66.8,25.6 67.5,25.8 68.2,26.0 68.8,26.1 69.4,25.8 69.8,25.2 70.0,24.6 70.2,23.9 70.4,23.3 70.6,22.6 70.8,21.9 71.0,21.3 71.1,20.6 71.3,19.9 71.4,19.3 71.2,18.6 70.7,18.1 70.1,17.7 69.6,17.3 69.0,16.9 68.4,16.5 67.9,16.1 67.3,15.7 66.8,15.3 66.6,14.6 66.7,14.0 67.1,13.3 67.4,12.7 67.7,12.1 68.0,11.5 68.3,10.9 68.6,10.3 68.7,9.6 68.7,8.9 68.7,8.2 68.6,7.5 68.5,6.9 68.4,6.2 68.3,5.5","zones":[[562,736,7],[1272,1360,6],[1683,1814,9]],"geometryVertices":244320,"instances":16277,"props":{"chevrons":9,"gates":2,"hinkelsteins":229}},{"id":"sweet-lamb","name":"Sweet Lamb","event":"Rally GB","country":"Wales","surface":"Wet gravel","condition":"Rain and low cloud","summary":"Dive into the open bowl, cross a shallow splash and climb back through a wet, heather-lined Welsh hillside.","length":1800,"typ":"wal","grip":0.64,"rain":true,"marks":[[620,"Bowl jump"],[840,"Water splash"],[1254,"Moorland climb"]],"preview":525,"palette":[[0.49,0.4,0.32],[0.46,0.47,0.28],[0.51,0.59,0.63],[0.41,0.49,0.55],[0.66,0.69,0.69]],"pack":"sweet-lamb-lidar-v113-5892a4599df9ca.bin.gz","sha":"5892a4599df9caa7f6fcc1b60ed14a6b997bc48f3d1cd78fec3edc49e041c935","path":"58.5,52.5 58.5,51.9 58.6,51.4 58.6,50.8 58.6,50.2 58.5,49.7 58.4,49.1 58.1,48.6 57.8,48.1 57.6,47.6 57.3,47.1 57.0,46.6 56.8,46.1 56.7,45.6 56.8,45.0 57.0,44.5 57.2,44.0 57.5,43.5 57.7,42.9 57.9,42.4 57.9,41.8 57.7,41.3 57.5,40.8 57.2,40.3 56.9,39.8 56.7,39.3 56.6,38.7 56.6,38.1 56.7,37.6 57.0,37.1 57.3,36.6 57.7,36.2 58.0,35.7 58.4,35.3 58.8,34.9 59.3,34.6 59.8,34.4 60.4,34.3 60.9,34.1 61.5,33.9 62.0,33.7 62.4,33.3 62.5,32.8 62.4,32.2 62.1,31.7 61.9,31.2 61.7,30.7 61.5,30.1 61.5,29.6 61.7,29.0 61.9,28.5 62.3,28.1 62.7,27.6 63.0,27.2 63.3,26.7 63.5,26.2 63.4,25.6 63.1,25.1 62.8,24.6 62.5,24.2 62.2,23.7 61.9,23.2 61.4,22.9 61.0,22.5 60.4,22.3 59.9,22.2 59.3,22.1 58.8,21.9 58.3,21.7 57.8,21.4 57.4,21.0 57.1,20.5 56.9,20.0 56.8,19.4 56.7,18.9 56.6,18.3 56.5,17.8 56.5,17.2 56.6,16.6 56.8,16.1 57.2,15.7 57.5,15.2 57.9,14.8 58.4,14.4 58.8,14.0 59.1,13.6 59.3,13.0 59.3,12.5 59.2,11.9 58.9,11.4 58.7,10.9 58.4,10.4 58.2,9.9 57.9,9.4 57.7,8.8 57.7,8.3 57.7,7.7 57.8,7.2 57.9,6.6 58.0,6.0 58.2,5.5","zones":[[814,858,7]],"geometryVertices":225616,"instances":25028,"props":{"spectators":144,"footbridge":1,"gates":2,"buildings":1}}];
  const fir={id:"fir-pass",name:"Fir Pass",event:"Original forest stage",country:"Fir Pass",condition:"Rain",surface:"Wet tarmac",summary:"The original wet forest run. Thread the narrow switchbacks in one uninterrupted stage.",length:1850,typ:"fir",path:"56.8,52.5 56.7,52.0 56.7,51.5 56.6,51.0 56.5,50.5 56.5,50.0 56.5,49.5 56.5,49.0 56.5,48.5 56.7,48.0 57.0,47.5 57.2,47.1 57.3,46.6 57.4,46.1 57.5,45.6 57.5,45.0 57.4,44.5 57.5,44.0 57.6,43.5 57.7,43.0 57.8,42.5 57.9,42.0 58.1,41.5 58.3,41.1 58.5,40.6 58.7,40.2 59.0,39.7 59.1,39.2 59.2,38.7 59.3,38.2 59.3,37.7 59.3,37.2 59.4,36.7 59.5,36.2 59.5,35.7 59.6,35.2 59.6,34.7 59.6,34.2 59.7,33.7 59.9,33.2 60.2,32.8 60.5,32.4 60.9,32.1 61.4,31.8 61.7,31.5 62.0,31.0 62.2,30.6 62.2,30.0 62.1,29.5 61.9,29.1 61.6,28.7 61.3,28.3 61.0,27.9 60.7,27.5 60.4,27.0 60.3,26.5 60.3,26.0 60.4,25.5 60.5,25.0 60.6,24.5 60.7,24.0 60.8,23.5 60.9,23.0 61.1,22.5 61.3,22.1 61.7,21.7 62.1,21.5 62.6,21.2 63.0,20.9 63.3,20.6 63.5,20.1 63.5,19.6 63.4,19.1 63.2,18.6 62.9,18.2 62.6,17.8 62.2,17.5 61.9,17.1 61.7,16.6 61.6,16.1 61.7,15.6 61.9,15.1 62.1,14.7 62.3,14.2 62.4,13.7 62.5,13.2 62.4,12.7 62.3,12.2 62.1,11.7 61.9,11.2 61.6,10.8 61.4,10.3 61.1,9.9 61.0,9.4 60.8,8.9 60.8,8.4 61.0,7.9 61.2,7.5 61.6,7.1 62.0,6.8 62.3,6.4 62.6,6.0 62.8,5.5"};
  const all=[fir,...catalogue], files=new Set(["earth.raw","grove.raw","course.json","ranges.json","grove.json"]);
  function find(id){return all.find(x=>x.id===id)||fir}
@@ -7692,11 +7692,193 @@ function supportFloor(car){
  car.heave=Math.max(car.heave,floor-base);
  return car.heave;
 }
+// RW113_BERM_PROFILE: bounded transverse conditioning of authored Swedish plough banks.
+// Road surface/control points, near shoulder edge, far berm seam, collisions and
+// all other stage geometry stay exact; shared heightAt sees the revised bank.
+const rwBermPrepared113=new WeakSet();
+function rwBermProfile113(a){
+ const raw=a["earth.raw"],course=a["course.json"];
+ if(course?.stage?.typ!=="swe"||!raw||rwBermPrepared113.has(raw))return;
+ const p=new Float32Array(raw),rows=new Map(),uMax=2.6901;
+ const station=(i)=>p[i+7],off=(i)=>Math.round(p[i+6]*1000)/1000;
+ const where=(i)=>{const u=off(i),d=station(i),r=course.road[Math.round(d)+50];if(!r||u<0||u>uMax||Math.abs(d-Math.round(d))>.001)return null;
+  const cx=Math.cos(r[3]),cy=-Math.sin(r[3]),side=(p[i]-r[0])*cx+(p[i+1]-r[1])*cy;
+  if(Math.abs(Math.abs(side)-(r[5]+u))>.42)return null;
+  return {key:Math.round(d)+":"+(side<0?-1:1),u,cx,cy,side:side<0?-1:1};};
+ for(let i=0;i<p.length;i+=12){if(p[i+11]!==2)continue;const q=where(i);if(!q)continue;let m=rows.get(q.key);if(!m){m=new Map;rows.set(q.key,m);}if(!m.has(q.u))m.set(q.u,{u:q.u,z:p[i+2],delta:0,deriv:0});}
+ for(const m of rows.values()){
+  const r=Array.from(m.values()).sort((a,b)=>a.u-b.u);if(r.length<7||r[0].u>.005||Math.abs(r.at(-1).u-2.69)>.01)continue;
+  for(let j=1;j<r.length-1;j++){
+   const l=r[j-1],v=r[j],h=r[j+1],f=(v.u-l.u)/(h.u-l.u),fit=l.z+(h.z-l.z)*f;
+   const gate=Math.min(1,v.u/.48,(2.69-v.u)/.48);
+   // At most 10 cm correction: smooth only over-exaggerated curvature;
+   // retain the ploughed road's real safety boundary and original peak profile.
+   v.delta=Math.max(-.10,Math.min(.10,(fit-v.z)*.84))*gate;
+  }
+  for(let j=0;j<r.length;j++){const l=r[Math.max(0,j-1)],h=r[Math.min(r.length-1,j+1)];r[j].deriv=(h.delta-l.delta)/Math.max(.02,h.u-l.u);}
+ }
+ for(let i=0;i<p.length;i+=12){if(p[i+11]!==2)continue;const q=where(i),r=q&&rows.get(q.key)?.get(q.u);if(!r||q.u<=.005||q.u>=2.6899)continue;
+  p[i+2]+=r.delta;const nx=p[i+3]-q.cx*q.side*r.deriv*p[i+5],ny=p[i+4]-q.cy*q.side*r.deriv*p[i+5],nz=p[i+5],inv=1/Math.hypot(nx,ny,nz);p[i+3]=nx*inv;p[i+4]=ny*inv;p[i+5]=nz*inv;
+ }
+ rwBermPrepared113.add(raw);
+}
+/* Stage story V113. Existing immutable course packs, road/grip, collisions,
+ * face IDs, crowd atlas and terrain cells remain intact. Add only small,
+ * terrain-anchored soft event equipment after the collision snapshot. */
+const storyPreparedV113=new WeakSet();
+function stageStoryV113(a){
+ const c=a["course.json"],buf=a["earth.raw"],ranges=a["ranges.json"];
+ if(!c||c.world||!c.heightAt||!buf||!Array.isArray(ranges)||storyPreparedV113.has(c))return;
+ const type=c.stage?.typ||"fir";
+ const profiles={
+  fir:{nodes:[[132,1],[502,-1],[1090,1],[1600,-1]],cover:[.18,.27,.23],posts:[.85,.22,.13],tape:[.84,.15,.12],style:"wood",cold:false},
+  fin:{nodes:[[188,-1],[544,1],[1191,-1],[1690,1]],cover:[.16,.29,.48],posts:[.91,.20,.10],tape:[.83,.15,.12],style:"wood",cold:false},
+  por:{nodes:[[214,1],[750,-1],[1675,1],[1781,-1]],cover:[.79,.24,.10],posts:[.94,.63,.13],tape:[.86,.20,.10],style:"net",cold:false},
+  sar:{nodes:[[249,-1],[804,1],[1490,-1],[1795,1]],cover:[.57,.32,.17],posts:[.86,.23,.08],tape:[.88,.19,.11],style:"wood",cold:false},
+  alp:{nodes:[[275,1],[718,-1],[990,1],[1536,-1]],cover:[.20,.28,.42],posts:[.93,.27,.13],tape:[.83,.15,.12],style:"poles",cold:true},
+  swe:{nodes:[[356,1],[966,-1],[1230,1],[1817,-1]],cover:[.14,.34,.61],posts:[.95,.31,.07],tape:[.91,.30,.08],style:"snow",cold:true},
+  ger:{nodes:[[277,1],[348,-1],[804,1],[1364,-1]],cover:[.28,.37,.22],posts:[.89,.29,.12],tape:[.89,.20,.11],style:"net",cold:false},
+  wal:{nodes:[[430,-1],[604,1],[804,-1],[1243,1]],cover:[.24,.37,.27],posts:[.88,.25,.12],tape:[.91,.26,.12],style:"wood",cold:true}
+ };
+ const p=profiles[type];if(!p)return;
+ const pos=(s,t)=>{const r=c.road[Math.max(0,Math.min(c.road.length-1,Math.round(s+50)))],h=r[3],x=r[0]+Math.cos(h)*t,y=r[1]-Math.sin(h)*t;return [x,y,c.heightAt(x,y),h,r[5]];};
+ // Spatial checks across every stacked/switchback branch. Use the existing
+ // roadside index and trees' actual root positions; no clearing or moving trees.
+ const treeLimit=(a["grove.json"]||[]).slice(0,10).reduce((n,x)=>n+x,0)*12,treeData=new Float32Array(a["grove.raw"]||new ArrayBuffer(0));
+ const road=c.road.filter((_,i)=>i%2===0),used=[],clusters=[],metadata=[],fans=[];
+ const earth=new Float32Array(buf);
+ for(let i=0;i<earth.length;i+=48)if(earth[i+11]===30)fans.push([earth[i],earth[i+1]]);
+ function safe(x,y,radius,clearance=1.8){
+  if(!Number.isFinite(c.heightAt(x,y)))return false;
+  for(const q of road){const w=q[5]+clearance+radius+1.;if((q[0]-x)**2+(q[1]-y)**2<w*w)return false;}
+  for(let j=0;j<Math.min(treeLimit,treeData.length);j+=12){const r=radius+Math.hypot(treeData[j+4],treeData[j+5])*.55+.45;if((treeData[j]-x)**2+(treeData[j+1]-y)**2<r*r)return false;}
+  const key=(u,v)=>u*1048576+v;
+  for(let u=Math.floor((x-radius)/10);u<=Math.floor((x+radius)/10);u++)for(let v=Math.floor((y-radius)/10);v<=Math.floor((y+radius)/10);v++){
+   for(const o of c.roadside?.cells?.get(key(u,v))||[]){const b=o.b,dx=Math.max(0,b[0]-x,x-b[1]),dy=Math.max(0,b[2]-y,y-b[3]);if(dx*dx+dy*dy<(radius+.12)**2)return false;}
+  }
+  for(const q of fans)if(Math.hypot(q[0]-x,q[1]-y)<radius+.5)return false;
+  for(const q of used)if(Math.hypot(q[0]-x,q[1]-y)<q[2]+radius)return false;
+  return true;
+ }
+ function frame(site){const [x,y,z,h]=site,co=Math.cos(h),si=Math.sin(h);return (u,v,w)=>[x+co*u+si*v,y-si*u+co*v,z+w];}
+ const white=[.86,.88,.84],steel=[.44,.48,.48],dark=[.10,.13,.13],wood=[.36,.29,.20];
+ const U=[[0,0],[1,0],[1,1],[0,1]],norm=(a,b,d)=>{const x=b.map((v,i)=>v-a[i]),y=d.map((v,i)=>v-a[i]),n=[x[1]*y[2]-x[2]*y[1],x[2]*y[0]-x[0]*y[2],x[0]*y[1]-x[1]*y[0]],l=Math.hypot(...n)||1;return n.map(v=>v/l);};
+ function kit(site,station,sign,ordinal,shelter,compact=false){
+  const at=frame(site),geo=[],z=(u,v)=>{const q=at(u,v,0);return (c.heightAt(q[0],q[1])??site[2])-site[2];};
+  const quad=(pts,col,tag=20,uv=U,N=null)=>{const n=N||norm(pts[0],pts[1],pts[3]);for(let i=0;i<4;i++)geo.push(...pts[i],...(Array.isArray(n[0])?n[i]:n),...uv[i],...col,tag);};
+  const q=(v,col,tag=20)=>quad(v.map(t=>at(...t)),col,tag);
+  const rect=(u,v,dx,dy,z0,h,color)=>{
+   const X=dx*.5,Y=dy*.5,b=[[u-X,v-Y,z0],[u+X,v-Y,z0],[u+X,v+Y,z0],[u-X,v+Y,z0]],t=b.map(s=>[s[0],s[1],s[2]+h]);
+   for(let j=0;j<4;j++)q([b[j],b[(j+1)%4],t[(j+1)%4],t[j]],color.map(k=>k*(.83+j*.04)));
+   q(t,color);
+  };
+  const rod=(a,b,w,col)=>{const delta=b.map((x,i)=>x-a[i]),l=Math.hypot(...delta);if(l<.01)return;
+   const d=delta.map(x=>x/l),cross=(x,y)=>[x[1]*y[2]-x[2]*y[1],x[2]*y[0]-x[0]*y[2],x[0]*y[1]-x[1]*y[0]];
+   const n0=cross(d,Math.abs(d[2])>.9?[1,0,0]:[0,0,1]),n=n0.map(x=>x/Math.hypot(...n0)*w/2),m=cross(d,n);
+   const ring=p=>[p.map((x,i)=>x+n[i]+m[i]),p.map((x,i)=>x-n[i]+m[i]),p.map((x,i)=>x-n[i]-m[i]),p.map((x,i)=>x+n[i]-m[i])];
+   const A=ring(a),B=ring(b);for(let i=0;i<4;i++)q([A[i],A[(i+1)%4],B[(i+1)%4],B[i]],col);};
+  const pole=(u,v,base,top,width,col)=>rod([u,v,base],[u,v,top],width,col);
+  const face=(u,v,w,h,bottom,col,tag=20)=>q([[u-w/2,v,bottom],[u+w/2,v,bottom],[u+w/2,v,bottom+h],[u-w/2,v,bottom+h]],col,tag);
+  function volunteer(u,v,number,size=1){
+   const q=at(u,v,z(u,v)-.055),n=number%8,u0=(n+.012)/8,u1=(n+.988)/8,v0=(+p.cold+.012)*.5,v1=(+p.cold+.987)*.5,h=size*1.905,w=h*.225;
+   quad([q,q,q,q],[.97,.98,.96],30,[[u0,v1],[u1,v1],[u1,v0],[u0,v0]],[[-w,0,0],[w,0,0],[w,h,0],[-w,h,0]]);
+  }
+  // A real-size numbered marshal checkpoint board: panel, powder-coated frame,
+  // leg, diagonal high visibility paint and black-over-white stencil digits.
+  const boardU=sign*(compact?-.2:-1.5),boardV=compact?-.68:-2.8,bottom=z(boardU,boardV)+(p.style==="snow"?.89:.64);
+  pole(boardU,boardV+.03,z(boardU,boardV)-.07,bottom+.72,.055,steel);
+  rect(boardU,boardV+.025,.68,.045,.0+bottom,.63,dark);
+  face(boardU,boardV-.003,.64,.59,bottom+.02,white);
+  face(boardU,boardV-.013,.64,.12,bottom+.49,p.posts,40);
+  const bits=[63,6,91,79,102,109,125,7,127,111],seg=[[0,1,1,1],[1,1,1,.5],[1,.5,1,0],[0,0,1,0],[0,.5,0,0],[0,1,0,.5],[0,.5,1,.5]];
+  function digit(v,off){for(let j=0;j<7;j++)if(bits[v]&(1<<j)){const [x,y,X,Y]=seg[j],u=boardU+off+(x-.5)*.15,vv=boardU+off+(X-.5)*.15,h=bottom+.09+y*.29,H=bottom+.09+Y*.29;
+    face((u+vv)/2,boardV-.018,Math.abs(vv-u)+.022,Math.abs(H-h)+.022,Math.min(h,H)-.011,dark);
+  }}
+  digit(Math.floor((ordinal+1)/10),-.11);digit((ordinal+1)%10,.11);
+  // Barrier ribbon stretched along the event pocket only, safely outside all
+  // road corridors. The tape visually ties the marshals and fans to a viewing zone.
+  for(const v of compact?[-.7,.8]:[-1.8,.2,2.2]){
+   const u=sign*(compact?-.8:-1.65),base=z(u,v);
+   pole(u,v,base-.06,base+.98,.048,p.style==="wood"?wood:steel);
+   if(v===(compact?.8:2.2))continue;
+   const n=v+(compact?1.5:2),h0=base+.85,h1=z(u,n)+.85;
+   q([[u,v,h0],[u,n,h1],[u,n,h1+.055],[u,v,h0+.055]],p.tape,32);
+   if(p.style==="net")q([[u,v,base+.05],[u,n,z(u,n)+.05],[u,n,h1],[u,v,h0]],p.tape,33);
+  }
+  if(shelter){
+   // Small folding timing/safety canopy. Slim aluminum legs and X-braces,
+   // sloped sewn fabric, real overhang, tabletop, radio case, and operator.
+   const A=1.03,B=.85,top=1.88;
+   for(const u of [-A,A])for(const v of [-B,B])pole(u,v,z(u,v)-.05,top,.044,steel);
+   for(const v of [-B,B]){rod([-A,v,top-.42],[A,v,top],.033,steel);rod([A,v,top-.42],[-A,v,top],.033,steel);}
+   const ring=[[-A-.13,-B-.13,top],[A+.13,-B-.13,top],[A+.13,B+.13,top],[-A-.13,B+.13,top]];
+   for(let i=0;i<4;i++){const j=(i+1)%4,m0=ring[i],m1=ring[j],color=p.cover.map(v=>v*(.9+.055*i));q([m0,m1,[0,0,top+.43],[0,0,top+.43]],color);
+    q([[m0[0],m0[1],top-.19],[m1[0],m1[1],top-.19],m1,m0],color.map(v=>v*.80));
+   }
+   // Weather-dark metal edge and canvas bag on a portable table.
+   for(const u of [-.39,.39])for(const v of [-.21,.21])pole(u,v,z(u,v),.76,.037,steel);
+   rect(0,0,.95,.56,.76,.04,[.55,.57,.51]);rect(.13,.04,.30,.26,.80,.20,dark);pole(.16,.04,1.,1.25,.015,dark);
+   volunteer(sign*.69,.30,7,.99);
+  }else volunteer(sign*(compact?.55:.15),compact?.38:.2,7,.98);
+  // Position one or two spectators behind tape with varied pose/stature rather
+  // than a cloned wall of cards. Never populate spectator zones on the road.
+  if(!compact&&type!=="ger"){volunteer(sign*.9,1.6,(ordinal*3+2)%7,.92+.04*(ordinal%3));if(type==="por"||type==="fin"||type==="swe")volunteer(sign*.72,-1.1,(ordinal*5+1)%7,1.03);}
+  clusters.push({station,data:geo});metadata.push({station,x:site[0],y:site[1],z:site[2],side:sign,shelter,compact,vertices:geo.length/12});
+ }
+ for(let k=0;k<p.nodes.length;k++){
+  const [target,preferred]=p.nodes[k];let placed=false;
+  // Try only neighbouring authored locations rather than scattering at uniform intervals.
+  for(const shift of [0,-5,5,-10,10,-16,16]){
+   const s=target+shift;if(s<30||s>c.length-25)continue;
+   const width=pos(s,0)[4];
+   for(const side of [preferred,-preferred]){
+    for(const margin of [4.2,5.4,6.8,8.2,10]){
+     const site=pos(s,side*(width+margin));
+     const [x,y,h]=site,level=[[-1.5,-2.9],[1.5,-2.9],[-1.5,2.4],[1.5,2.4]].map(([u,v])=>{const q=frame(site)(u,v,0);return c.heightAt(q[0],q[1]);});
+     if(!safe(x,y,2.7,1.4)||level.some(z=>!Number.isFinite(z))||Math.max(...level)-Math.min(...level)>.9)continue;
+     // The board and taped pocket fit a 6×4 m clearing; no root needs moving.
+     const corners=[[-1.65,-2.8],[1.65,-2.8],[-1.65,2.3],[1.65,2.3]].map(([u,v])=>frame(site)(u,v,0));
+     if(corners.some(q=>!safe(q[0],q[1],.3,1.5)))continue;
+     kit(site,s,side,k,k===1||k===3);used.push([x,y,4]);placed=true;break;
+    }if(placed)break;
+   }if(placed)break;
+  }
+  // Alpine snow cuts, Scottish banks and original forest often cannot fit
+  // a canopy. A narrow marked marshal checkpoint on a stable roadside shelf
+  // carries the story without excavating the hill or adding unsafe solid props.
+  if(!placed)for(const shift of [0,-5,5,-10,10,-16,16,-24,24,-35,35]){
+   const s=target+shift;if(s<30||s>c.length-25)continue;
+   const width=pos(s,0)[4];for(const side of [preferred,-preferred]){
+    for(const margin of [3.3,4.2,5.2,6.7,8,9.8]){
+     const site=pos(s,side*(width+margin)),[x,y]=site;
+     const check=[[-.8,-.7],[.6,.4],[-.8,.8]].map(([u,v])=>frame(site)(u,v,0));
+     const levels=check.map(q=>c.heightAt(q[0],q[1]));
+     if(!safe(x,y,1.04,.65)||levels.some(z=>!Number.isFinite(z))||Math.max(...levels)-Math.min(...levels)>1.15||check.some(q=>!safe(q[0],q[1],.28,.62)))continue;
+     kit(site,s,side,k,false,true);used.push([x,y,2.0]);placed=true;break;
+    }if(placed)break;
+   }if(placed)break;
+  }
+ }
+ if(!clusters.length){storyPreparedV113.add(c);return;}
+ const extra=clusters.reduce((n,x)=>n+x.data.length,0),old=new Float32Array(buf),out=new Float32Array(old.length+extra);out.set(old);
+ let offset=old.length;
+ for(const g of clusters){
+  out.set(g.data,offset);let minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;
+  for(let i=0;i<g.data.length;i+=12){minX=Math.min(minX,g.data[i]);maxX=Math.max(maxX,g.data[i]);minY=Math.min(minY,g.data[i+1]);maxY=Math.max(maxY,g.data[i+1]);}
+  ranges.push([g.station,offset/12,0,g.data.length/12,Math.floor(minX),Math.floor(minY),Math.ceil(maxX),Math.ceil(maxY)]);offset+=g.data.length;
+ }
+ // Old byte offsets and terrain closures stay valid; a new range per cluster
+ // joins the existing frustum-culling and merged draw system without textures.
+ a["earth.raw"]=out.buffer;preparedBackdrops.add(out.buffer);
+ storyPreparedV113.add(c);Object.defineProperty(c,"storyV113",{value:Object.freeze(metadata),configurable:true});
+}
+
 function prepareBackdrop(a){
- if(a["course.json"]?.world)return;conditionBackdrop(a);
+ if(a["course.json"]?.world)return;conditionBackdrop(a);rwBermProfile113(a);
  RallyBarriers.prepare(a);
  if(a["earth.raw"]&&a["course.json"]&&!a["course.json"].heightAt)indexTerrain(a["course.json"],a["earth.raw"]);
  RallyBarriers.finishTerrain(a["course.json"]);
+ stageStoryV113(a);
  if(a["course.json"]&&a["grove.raw"])cineSceneAssets.set(a["course.json"],Object.fromEntries(["grove.raw","grove.json","forest.json","plants.json"].map(k=>[k,a[k]])));
 }
 function conditionBackdrop(a){
@@ -8563,8 +8745,14 @@ function roadShader(k){
   c=mix(crust,polish*(.85+.26*grain+.16*(fine.g-.5)),clamp(dirty,.0,.93));
   c*=1.-.097*threads-.079*stripes;
   c=mix(c,crust,smoothstep(.72,1.,edge+.068*(grain-.5)));
-  water=.025+.164*groove+.18*C.g;
-  smoothFilm=.43+.35*C.g;
+  float slushV113=groove*smoothstep(.30,.76,.54*large.r+.35*rough.g+.22*fine.g)*(.35+.65*C.g);
+  float glazeV113=groove*smoothstep(.36,.77,.62*C.g+.33*rough.b+.18*large.g)*(1.-.70*slushV113);
+  float churnV113=smoothstep(.59,.83,.57*large.g+.43*rough.r)*(1.-smoothstep(.23,.58,band))*groove;
+  vec3 brownV113=mix(vec3(.36,.31,.26),vec3(.58,.55,.49),rough.g);
+  c=mix(c,brownV113*(.89+.19*grain),slushV113*.66+churnV113*.18);
+  c=mix(c,vec3(.47,.58,.65)*(.87+.25*rough.g),glazeV113*.31);
+  water=.025+.134*groove+.15*C.g+.19*glazeV113+.09*slushV113;
+  smoothFilm=.35+.22*C.g+.39*glazeV113+.18*slushV113;
  `,
  alp:`
   float ice=smoothstep(.13,.76,C.g+.24*(large.g-.5)+.19*(rough.g-.49));
@@ -8577,8 +8765,12 @@ function roadShader(k){
      (1.-smoothstep(.88,1.01,abs(mod(p.y,4.)-2.)));
   base=mix(base,vec3(.812,.813,.77),mark*(.48+.41*grain));
   c=mix(base,vec3(.56,.649,.767)*(.76+.34*grain+.16*rough.g),crust);
-  water=.045+.192*ice+.122*dirty*layerMask;
-  smoothFilm=.26+.48*ice;
+  float frozenV113=ice*smoothstep(.25,.78,.58*large.g+.42*rough.b)*(.32+.68*rut);
+  float slushV113=layerMask*dirty*smoothstep(.35,.79,.45*rough.r+.55*large.b);
+  c=mix(c,vec3(.39,.355,.31)*(.84+.32*grain),slushV113*.38);
+  c=mix(c,vec3(.43,.54,.64)*(.82+.30*grain),frozenV113*.23);
+  water=.045+.156*ice+.122*dirty*layerMask+.13*frozenV113+.10*slushV113;
+  smoothFilm=.23+.40*ice+.28*frozenV113;
  `};
  return `#version 300 es
 precision highp float;
@@ -8804,6 +8996,13 @@ void main(){
  float pavedShare=${k==="por"?"black*(1.-deposits)":k==="alp"?"1.-crust":k==="fir"?"1.-spill":"1."};
  vec2 resolvedBump=(scan.rb-.5)*(.19+.81*visibleStone)+coarseNormal*(.24+.66*visibleBeds*drySolid);
  bump=mix(bump,resolvedBump,clamp(pavedShare,0.,1.));`:""}
+ ${k!=="swe"?`
+ // RW113_ROAD_FRINGE: granular road-edge spill at a varying width measured
+ // in metres, not a geometric widening or a fake new wheel rut.
+ float rwEdgeM=max(0.,${glFloat(width)}-abs(p.x)),rwWidth=.07+.21*smoothstep(.27,.72,.50*large.g+.30*rough.r+.20*chips.g);
+ float rwSpill=(1.-smoothstep(.025,rwWidth+footprintM*.4,rwEdgeM))*smoothstep(.23,.76,.39*chippings.g+.33*rough.r+.28*large.b);
+ c=mix(c,chippings*vec3(${k==="fir"?".57,.51,.43":k==="alp"?".86,.84,.80":"1.01,.96,.88"}),rwSpill*.39);
+ `:""}
  vec3 micro=normalize(n+vec3(bump*(1.-.938*smoothFilm),0.));
  float shadow=sceneryVisibility(P,n,passKind);
  c=sceneryDiffuse(c,incident(P,micro,shadow,.16));
@@ -9047,6 +9246,13 @@ function terrainMaterial(k){
    float dirty=(.33+.56*smoothstep(.33,.79,gr.g))*(1.-plough);
    c=mix(vec3(.875,.92,.965)*(.82+.192*coarse+.141*(grain.r-.5)),earth,dirty*.81);
    c*=.852+.153*smoothstep(.0,1.23,uv.x)+.074*(gr.r-.5);
+   // Ploughed banks have a low dirty face and loose clean cap. Coherent
+   // chunks use existing surface scans, not random charcoal speckles.
+   float bankFaceV113=(1.-smoothstep(.72,2.80,abs(uv.x)))*
+      smoothstep(.25,.76,.47*gr.g+.33*grain.r+.20*detailLum);
+   float greyClodV113=smoothstep(.32,.72,.63*detailLum+.37*soilLum);
+   vec3 dirtyCryoV113=mix(vec3(.39,.37,.34),vec3(.72,.77,.80),greyClodV113);
+   c=mix(c,dirtyCryoV113*(.84+.21*grain.g),bankFaceV113*.51);
   `:k==="fir"?`
    c=mix(c,landSample*(.54+.31*ground),.51+.43*(1.-smoothstep(.035,.571,path)));
    c*=.772+.198*C.r;
@@ -9223,6 +9429,29 @@ function terrainMaterial(k){
    c=mix(c,rw110Ground,rw110Bank*(.78+.14*facPatch));
    c*=1.-.11*rw110Bank*smoothstep(.32,.72,duff)*dampSite;
   `:""}
+  // RW113_WRC_VERGE: the plough/tyre line is a broken physical-width mixture,
+  // not one straight paint seam. Existing scan samples supply mineral/soil
+  // detail. Leave road positions/tags and drainage physics unaffected.
+  float rwEdge=max(0.,uv.x),rwRag=.60*(gr.g-.5)+.25*(grain.g-.5)+.12*(detailLum-.5);
+  float rwBand=(1.-smoothstep(.06,.73+.55*gr.r,rwEdge+.44*rwRag))*smoothstep(.28,.70,.44*gr.b+.28*grain.g+.28*coarse);
+  float rwDetritus=smoothstep(.34,.70,.42*detailLum+.37*gr.g+.21*grain.r);
+  ${k==="swe"?`
+   // Plough compresses contaminated snow at the toe; dry rounded berm
+   // crowns are brighter, with a sparse granular seam of dirty melt snow.
+   float toe=(1.-smoothstep(.10,.70,rwEdge+.18*rwRag))*(.40+.46*rwDetritus);
+   vec3 slushy=mix(vec3(.47,.53,.57),vec3(.77,.82,.85),.31+.62*detailLum);
+   c=mix(c,slushy,toe*.46);
+  `:`
+   vec3 rwLoose=clods*vec3(${k==="fir"?".74,.70,.65":k==="por"||k==="sar"?"1.13,1.06,.87":k==="alp"?".84,.82,.80":".94,.90,.83"});
+   vec3 rwSoil=mix(earth,soilDetail*vec3(.78,.64,.50),${k==="fir"?".24":".45"});
+   vec3 rwSweep=mix(rwSoil,rwLoose,${k==="fir"?".20+.25*rwDetritus":".31+.39*rwDetritus"});
+   c=mix(c,rwSweep,rwBand*(.44+.28*rwDetritus));
+   // Drainage collects in disconnected shallow streaks away from tyre contact.
+   // Pigment/material relief only, not an invisible geometric trench.
+   float rwDitch=(1.-smoothstep(.16,.66,abs(rwEdge-(1.18+.51*rwRag))))*
+      smoothstep(.43,.76,.61*fw+.26*gr.r+.13*coarse)*(1.-.65*steep);
+   c=mix(c,rwSoil*.68,rwDitch*.28);
+  `}
   // Facies alter physical roughness and scan relief on off-road tag2 only.
   // Retain measured Poly Haven roughness when its exposed layer already
   // dominates; damp soil/compact snow change just a restrained response.
@@ -9818,7 +10047,7 @@ function chaseFrame(frame,car,aspect,profile=roadFeelProfile(car,Math.hypot(car.
   const world=new C(x,y,r).applyMatrix4(model);
   const dz=car.airborne?-Math.min(.097,.046+air*.21):clamp(ground+(wheelR??r)-world.z,-.116,.14);
   const pivot=it(x,y,r+dz).multiply(Re(Ss,-car.roll)).multiply(Re(Mn,-turn));
-  tyre.push(pivot.multiply(Re(wi,row>0?car.frontSpin:car.rearSpin)).multiply(it(-x,-y,-r)).elements);
+  tyre.push(pivot.multiply(Re(wi,row>0?car.frontSpin+s*(car.frontDiffV113||0):car.rearSpin+s*(car.rearDiffV113||0))).multiply(it(-x,-y,-r)).elements);
   pivots.push([world.x,world.y,world.z+dz-(wheelR??r)]);
  }
  // Track the velocity along the road. A slip angle is the difference between
@@ -11694,8 +11923,20 @@ function makeTracks(gl,k,compile){
    vec3 grain=texture(grit,vec2(mark.x*.093,mark.y*.761)).rgb;
    float lug=sin(mark.y*53.+l*3.8);
    float tread=1.-.275*smoothstep(.18,.871,lug);
-   float a=mark.z*mask*clamp(.25+1.47*grain.r,.0,1.15)*tread;
-   pixel=vec4(.086,.067,.052,a);
+   float style=floor(mark.z*.5),force=mark.z-style*2.;
+   float a=force*mask*clamp(.25+1.47*grain.r,.0,1.15)*tread;
+   vec3 pigment=vec3(.086,.067,.052);
+   if(style>.5){float core=1.-smoothstep(.56,.85,l);
+    float shoulder=smoothstep(.52,.72,l)*(1.-smoothstep(.77,.99,l));
+    // Contact pressure compacts snow, leaving displaced pale side ridges.
+    // Tight staggered tread blocks are visible only when resolved.
+    float treadV113=1.-.30*smoothstep(.29,.77,lug)*(1.-smoothstep(.07,.24,fwidth(mark.y)*53.));
+    pigment=style<1.5?mix(vec3(.42,.50,.55),vec3(.82,.89,.92),shoulder):
+      style<2.5?mix(vec3(.22,.19,.16),vec3(.60,.63,.63),shoulder):
+      style<3.5?vec3(.18,.133,.10):mix(vec3(.26,.37,.45),vec3(.65,.75,.80),shoulder);
+    a=force*(core*.73*treadV113+shoulder*.48)*(.57+.63*grain.g);
+   }
+   pixel=vec4(pigment,a);
  }`);
  const vao=gl.createVertexArray(),vbo=gl.createBuffer();
  const count=120,vertices=new Float32Array(6*6*count*2);
@@ -11710,13 +11951,17 @@ function makeTracks(gl,k,compile){
   const v=x.vehicle,last=previous.at(-1);
   const sweep=Math.abs(v.side-v.slip*1.275);
   const press=Math.min(1,v.rearLock*1.13+sweep*.144);
-  const gravel=k==="fin"||k==="sar"||(k==="por"&&v.rough>.57);
-  const imprint=gravel?.207:k==="swe"?.26:k==="wal"?.193:k==="alp"?.066:0;
+  const surface=v.worldMaterial?.typ||k,weather=x.weather;
+  const muddy=(weather?.wetness||0)>.18 || surface==="wal"||surface==="fir";
+  const winter=surface==="swe"||surface==="alp"&&v.grip<.65||(weather?.snowCover||0)>.13;
+  const gravel=surface==="fin"||surface==="sar"||(surface==="por"&&v.rough>.57);
+  const style=winter?((weather?.temperature??-5)>-.9&&muddy?2:v.grip<.49?4:1):gravel&&muddy||surface==="wal"?3:0;
+  const imprint=style===1?.43:style===2?.38:style===4?.30:style===3?.30:gravel?.207:surface==="alp"?.066:0;
   const force=v.grounded&&!v.ford?Math.min(1,imprint+.49*press):0;
   const step=last?Math.hypot(v.pivots[0][0]-last.hub[0][0],v.pivots[0][1]-last.hub[0][1]):0;
   if(!last||step>.096||last.touch!==v.grounded){
    const width=.116+.072*press;
-   previous.push({t:x.t,hub:v.pivots,force,travel:(last?.travel||0)+step,touch:v.grounded,
+   previous.push({t:x.t,hub:v.pivots,force,style,travel:(last?.travel||0)+step,touch:v.grounded,
      cross:[v.model[0]*width,v.model[1]*width,v.model[2]*width]});
   }
   while(previous.length>count||previous.length&&x.t-previous[0].t>6.8)previous.shift();
@@ -11731,7 +11976,7 @@ function makeTracks(gl,k,compile){
      vertices[n++]=p[0]+across[0]*d;
      vertices[n++]=p[1]+across[1]*d;
      vertices[n++]=p[2]+across[2]*d+.017;
-     vertices[n++]=d;vertices[n++]=sample.travel;vertices[n++]=sample.force*fade;
+     vertices[n++]=d;vertices[n++]=sample.travel;vertices[n++]=b.style*2+sample.force*fade;
     }
     corner(a,-1);corner(a,1);corner(b,1);
     corner(a,-1);corner(b,1);corner(b,-1);
@@ -11748,12 +11993,24 @@ function makeTracks(gl,k,compile){
 // V34 contact-plume system. The simulation's chassis/tyre pose and slip are
 // the sole emission source. Dust/powder, solid grains, and atomised liquid
 // have separate optical density, launch distributions and air drag.
-function sprayMaterial(k,v){
+function sprayMaterial(k,v,w){
  const off=Math.min(1,Math.max(0,v.off||0)),ice=k==="swe"?v.grip<.49:v.grip<.65;
  if(v.ford)return {kind:"water",material:2,rgb:[.69,.73,.70],base:1.52,life:1.12,rise:3.85,growth:.72,alpha:.54,grit:3,depth:v.sprayDepth??.15};
+ const wetness=Math.max(w?.wetness||0,v.worldMaterial?.wet||0),cover=Math.max(w?.snowCover||0,v.worldMaterial?.snow||0),rain=w?.rain||0;
+ const loose=v.rough>.48||off>.17,thaw=(w?.temperature??-5)>-1.5;
+ // Dynamic wet gravel must emit damp mineral droplets, not amber dry dust.
+ // Falling snow and accumulation stay separate; thawed deep snow is slush.
+ if(w&&cover>.105&&thaw&&wetness>.14)
+   return {kind:"slush",material:1,rgb:[.64,.67,.68],base:.78+cover*.46,life:.92,rise:1.65,growth:.69,alpha:.42,grit:2,depth:.024+cover*.054};
+ if(w&&cover>.105)
+   return {kind:"snow",material:1,rgb:[.87,.92,.97],base:.54+cover*.77,life:1.48,rise:1.84,growth:1.06,alpha:.45,grit:2,depth:.025+cover*.061};
+ if(w&&loose&&wetness>.12)
+   return {kind:"mud",liquid:true,material:3,rgb:[.49,.41,.31],base:.65+wetness*.79,life:1.16,rise:1.77,growth:.71,alpha:.40,grit:3,depth:.019+wetness*.061};
+ if(w&&(wetness>.17||rain>.14)&&!loose)
+   return {kind:"water",material:2,rgb:[.70,.77,.80],base:.48+wetness*.76,life:.91,rise:1.48,growth:.74,alpha:.37,grit:3,depth:.009+wetness*.04};
  if(k==="fir"&&off<.38)return {kind:"water",material:2,rgb:[.73,.81,.85],base:.74+off*.15,life:.79,rise:1.6,growth:.57,alpha:.35,grit:3,depth:.009+off*.027};
  if(k==="swe"||(k==="alp"&&ice))return {kind:"snow",material:1,rgb:[.92,.96,1.0],base:ice?.36:.98,life:1.62,rise:2.05,growth:.94,alpha:ice?.29:.49,grit:2,depth:ice?.018:.072};
- if(k==="wal"||k==="fir")return {kind:"mud",material:3,rgb:[.40,.32,.235],base:.88,life:.94,rise:1.32,growth:.49,alpha:.25,grit:1,depth:.04+off*.045};
+ if(k==="wal"||k==="fir")return {kind:"mud",liquid:true,material:3,rgb:[.45,.36,.27],base:.96,life:1.02,rise:1.64,growth:.62,alpha:.36,grit:3,depth:.04+off*.045};
  if(k==="fin"||k==="sar"||(k==="por"&&v.rough>.52)||off>.17)
    return {kind:"dust",material:0,rgb:k==="fin"?[.70,.62,.49]:k==="sar"?[.77,.61,.42]:[.79,.67,.48],
       base:1.04,life:2.38,rise:1.28,growth:1.17,alpha:.53,grit:1,depth:.035+off*.045};
@@ -11790,8 +12047,9 @@ function makeTrail(gl,k,small,compile){
  // inside the V34 material classifier (a clean paved road is still clean).
  function oldVolume(material,v){
   if(material.kind==="water")return v.ford?{rgb:[.77,.78,.74],life:.70,rise:3.2,growth:.84,alpha:.28}:{rgb:[.67,.75,.79],life:.83,rise:1.55,growth:.82,alpha:.30};
+  if(material.kind==="slush")return {rgb:[.70,.72,.73],life:1.04,rise:1.62,growth:.86,alpha:.40};
   if(material.kind==="snow")return k==="swe"?{rgb:[.88,.93,.98],life:1.42,rise:2.1,growth:1.29,alpha:v.grip<.49?.27:.46}:{rgb:[.85,.90,.97],life:1.14,rise:1.65,growth:.95,alpha:.37};
-  if(material.kind==="mud")return {rgb:[.49,.415,.31],life:1.04,rise:1.45,growth:.86,alpha:.35};
+  if(material.kind==="mud")return material.liquid?{rgb:[.63,.61,.56],life:1.15,rise:1.79,growth:.91,alpha:.46}:{rgb:[.49,.415,.31],life:1.04,rise:1.45,growth:.86,alpha:.35};
   return {rgb:k==="fin"?[.72,.62,.48]:k==="sar"?[.81,.64,.43]:[.83,.69,.49],life:1.98,rise:1.04,growth:1.82,alpha:.46};
  }
  const effect=compile("Tyre trail",`#version 300 es
@@ -11983,7 +12241,8 @@ function makeTrail(gl,k,small,compile){
   return Number.isFinite(f)?f:p[2]-.05;
  }
  function source(x){
-  const v=x.vehicle,material=sprayMaterial(v.worldMaterial?.typ||k,v),wet=material.kind==="water",snow=material.kind==="snow",mud=material.kind==="mud",old=oldVolume(material,v);
+  const v=x.vehicle,material=sprayMaterial(v.worldMaterial?.typ||k,v,x.weather),wet=material.kind==="water"||material.liquid||material.kind==="slush",snow=material.kind==="snow"||material.kind==="slush",mud=material.kind==="mud",old=oldVolume(material,v);
+  const wetSnow=wet&&snow;
   const speed=clamp((Math.max(v.speed,v.burnSpeed||0)-.75)/23,0,1);
   if(!v.grounded||speed<=0||material.base<=0){offset.fill(0);return}
   const dt=prev?x.t-prev.t:0;
@@ -12027,8 +12286,8 @@ function makeTrail(gl,k,small,compile){
      // more structured V34 mist. The faster ballistic subdivisions then
      // produce 2×/4× as many fine fragments per sampled physical contact.
      if(legacy){const period=v.ford?(small?.043:.032):(small?.029:.024);if(born-broadClock[i]<period)continue;broadClock[i]=born;}
-     else if(cloud){const period=(v.ford?(small?.068:.051):snow?(small?.065:.047):(small?.051:.039));if(born-cloudClock[i]<period)continue;cloudClock[i]=born;}
-     const type=legacy?5:cloud?0:wet&&deep>.22&&rand()<.23?4:material.grit;
+     else if(cloud){const period=(v.ford?(small?.068:.051):snow?(small?.055:.040):wet?(small?.050:.036):(small?.051:.039));if(born-cloudClock[i]<period)continue;cloudClock[i]=born;}
+     const type=legacy?5:cloud?0:wetSnow&&rand()<.54?2:mud&&wet&&rand()<.32?1:wet&&deep>.14&&rand()<(mud?.32:.26)?4:wetSnow?3:material.grit;
      const sideKick=rawForce.side*(legacy?.42+rand()*1.04+speed*.62+(deep*2.2):.24+rand()*(wet?1.0+4.3*deep:.86)+speed*(wet?1.05:.62));
      const sideways=sideKick+lat*(legacy?.50:cloud?.39:.73)+(rand()-.5)*(wet?1.3:.78);
      const longitudinal=-((legacy?.44:.20)+rolling*(legacy?.10:cloud?.064:wet?.13:.18)+.10*Math.abs(rawForce.longitudinal-(v.rearWheelSpeed??v.velocity))+rand()*(.7+shear*1.9)+deep*(.8+rand()*2.8))*dir;
@@ -12036,7 +12295,7 @@ function makeTrail(gl,k,small,compile){
      // Slow broad aerosols rapidly transfer momentum to air; dense grains
      // retain more initial contact velocity. Backward tread ejection and
      // the existing side kick still govern direction relative to the car.
-     const inherited=legacy?.16:cloud?.25:wet?.43:.40;
+     const inherited=legacy?.10:cloud?.18:wet?.38:.40;
      const fore=longitudinal+inherited*(rear?rawForce.longitudinal:v.velocity),
       across=sideways+inherited*.52*lat;
      const vx=across*ca+fore*sa,vy=fore*ca-across*sa;
@@ -12050,10 +12309,10 @@ function makeTrail(gl,k,small,compile){
       size=.24+rand()*(snow?.39:wet?.26:.40);
       life=old.life*(.65+.65*r);
       alpha=Math.min(.92,old.alpha*Math.min(1.38,amount)*(.88+.12*speed)*(mud?.83:wet&&!v.ford?.88:1.13));
-      aspect=.76;drag=wet?1.78:snow?1.12:.83;grav=wet?1.62:snow?.67:.42;
+      aspect=wet||snow?1.32+.24*speed:.76;drag=wet?1.78:snow?1.12:.83;grav=wet?1.62:snow?.67:.42;
      }else if(cloud){
       vz=material.rise*(.24+rand()*.47)+.35*shear+deep*.65;size=(snow?.19:wet?.115:.17)+rand()*(snow?.25:wet?.19:.24);
-      life=material.life*(.66+.58*r);alpha=material.alpha*Math.min(1.30,amount)*(.69+.31*speed)*.79;aspect=.68+.45*r2;drag=wet?3.0:snow?1.48:1.16;grav=snow?.62:wet?1.4:.33;
+      life=material.life*(.66+.58*r);alpha=material.alpha*Math.min(1.30,amount)*(.69+.31*speed)*.79;aspect=wet||snow?1.12+.59*r2+.18*speed:.68+.45*r2;drag=wet?3.0:snow?1.48:1.16;grav=snow?.62:wet?1.4:.33;
      }else if(wet){
       // Mixed coarse spray streaks, small ballistic beads and bright breakup
       // in the high-speed lateral bow wave of a real ford.
@@ -12067,7 +12326,7 @@ function makeTrail(gl,k,small,compile){
      const grainShade=cloud?1:snow?.99:mud?.78:.70+.28*r;
      const obj={raw,vx,vy,vz,windX,windY,life,size,born,type,cloud,seed:rand(),spin:(rand()-.5)*(wet?.2:7.1),alpha,aspect,drag,grav,
        growth:legacy?old.growth*(.65+.50*speed+.22*shear):cloud?material.growth*(.73+.27*speed+.15*shear):0,mat:material.material,
-       rgb:(legacy?old.rgb:material.rgb).map(c=>c*shade*grainShade),floor};
+       rgb:(legacy?old.rgb:cloud&&mud&&wet?[.60,.57,.51]:material.rgb).map(c=>c*shade*grainShade),floor};
      (legacy?broad:cloud?dust:bits).push(obj);
     }
    }
@@ -12106,7 +12365,9 @@ function makeTrail(gl,k,small,compile){
    const vz=(p.vz+p.grav/p.drag)*decay-p.grav/p.drag;
    const vx=p.windX+(p.vx-p.windX)*decay,vy=p.windY+(p.vy-p.windY)*decay;
    const xx=(vx*dx[0]+vy*dx[1]+vz*dx[2])/lx,yy=(vx*dy[0]+vy*dy[1]+vz*dy[2])/ly;
-   const angle=Math.atan2(yy,xx)+(!p.cloud&&p.type<3?p.seed*6.283+p.spin*t:p.cloud?p.spin*t*.12:0);
+   // The quad long axis is aligned to actual projected velocity. Its
+   // camera basis and countersteer direction are unchanged.
+   const angle=Math.atan2(yy,xx)+(!p.cloud&&p.type<3?p.seed*6.283+p.spin*t:p.cloud?p.spin*t*.10:0);
    const asp=p.type>=3&&p.type<5?p.aspect*clamp(.75+.058*Math.hypot(vx,vy,vz),.75,1.45):p.aspect;
    const packed=p.cloud?Math.floor(clamp((z-floor)/Math.max(.01,radius),0,7)*128)*16+asp:asp;
    visible.push({dist,px,py,z,radius,opacity,p,angle,asp:packed,seed:(p.seed+.023*t)%1});
@@ -12431,7 +12692,7 @@ const RallyBarriers=(()=>{
  }
  return {prepare,begin,reset,resolve,finishTerrain,propRenderer,dimensions};
 })();
-/* END_WORLD_BARRIER_CONTACTS */function ie(r,e){if(r.world)return RallyWorld.point(r,e);let t=Y(e+50,0,r.road.length-1.001),n=Math.floor(t);return r.road[n].map((i,s)=>ne(i,r.road[n+1][s],t-n))}function yi(){return{_wheelMaterialV90:null,t:0,d:0,lat:0,yaw:0,slip:0,vel:0,side:0,steer:0,rackTrim:0,dirtFront:0,dirtRear:0,dirtWake:0,roadWheelAngle:null,rearLock:0,handPressure:0,skid:null,brake:0,frontSpin:0,rearSpin:0,burnSpeed:0,limiting:false,landingCount:0,landingShake:0,bumpV:0,lastGroundY:null,airPitch:0,airPitchV:0,lastLandingTime:0,roll:0,pitch:0,gear:1,shift:0,dir:0,rev:1150,gas:0,hits:0,crash:0,deny:0,clock:0,reverse:0,reverseByBrake:false,launchHold:false,launchBrakeOnly:0,override:0,off:0,heave:0,grade:0,crossfall:0,rough:0,cooldown:0,recoveries:0,rested:0}}function rs(r){let e=new Map;for(let[t,n,i=.16]of r.solid||[]){let[s,a,o,l]=ie(r,t),c={x:s+Ne(l)*n,y:a-Ae(l)*n,r:i},h=Math.floor(t/6);for(let u=h-1;u<=h+1;u++)e.has(u)||e.set(u,[]),e.get(u).push(c)}return e}function as(r,e=!1){if(this.shift>0||this.done||!r)return!1;let t=this.gear+Math.sign(r);return t||(t+=Math.sign(r)),t>=rallyDrive().gears.length||t<-1||(t===-1||this.gear===-1)&&_e(this.vel)>.58||rallyRawRPM(this.vel,t)>8900*rallyDrive().scale?(this.deny=.35,!1):((t===-1||this.gear===-1)&&(this.vel=0),this.gear=t,this.shift=.164,this.dir=r,this.deny=0,this.override=e?1.6:0,this.reverse=0,this.reverseByBrake=false,this.launchHold=false,this.launchBrakeOnly=0,!0)}function os(){if(this.demo||this.done)return!1;this.airWorld=null;this.airV=0;this.air=0;this.bump=0;this.airborne=false;this.airTrim=0;this.lastLanding=0;let{t:r,d:e,clock:t,hits:n,running:i,recoveries:s}=this;return Object.assign(this,yi(),{t:r,d:e,clock:t,hits:n,running:i,recoveries:s+1}),!0}function al(r,e){e>1.5&&r.cooldown<=0&&(r.hits++,r.cooldown=.26,r.crash=Y(.068*e,.18,1))}function ol(r,e,t){if(r.c.world)return RallyWorld.contact(r,e);if(r.c.roadside)return RallyBarriers.resolve(r,e,t);let[n,i,s,a,o,l]=t,c=r.cells.get(Math.floor(r.d/6))||[],h=Ae(a),u=Ne(a),f=Ae(r.yaw),d=Ne(r.yaw),p=f*r.vel+d*r.side,g=d*r.vel-f*r.side,m=r.d;function _(b,S,M,I){let w=I*(d*b-f*S),D=p*b+g*S+r.slip*w;if(r.lat+=M*b,r.d+=M*S,D>=0)return;al(r,-D);let U=-D*1.07/(1+w*w*.47);p+=U*b,g+=U*S,r.slip=Y(r.slip+U*w*.47,-2.6,2.6)}if(_e(r.lat)>l-.85)for(let b of c){let S=b.x-n,M=b.y-i,I=r.lat-(u*S-h*M),w=r.d-m-(h*S+u*M);if(_e(I)>3.1||_e(w)>3.1)continue;let D=Y(-(I*f+w*d),-1.152,1.194);I+=D*f,w+=D*d;let U=ss(I,w);U<.835+b.r&&_(I/ge(1e-5,U),w/ge(1e-5,U),.835+b.r-U,D)}let y=l+10.65;_e(r.lat)>y&&_(-vi(r.lat),0,_e(r.lat)-y,0),r.d<-24&&_(0,1,-24-r.d,0),r.vel=f*p+d*g,r.side=d*p-f*g}function ll(r,e,t){let n=vi(e),i=ge(0,_e(e)-t);return-.114*kt(i*2,1)+kt(1,i/3)*(.24*Ae(r*.23+2*n+e*.31)+.2*Ae(1.3*e+r*.58)+.09*Ne(r*1.2+e*4))+i*(.119+.142*Ae(r*.04+n*1.4)+.09*Ne(r*.078)+.064*Ae(e*.7))}function yn(r,e,t){if(r.c.world)return RallyWorld.point(r.c,r.d+e,r.lat+t)[2];let n=r.d+e,i=r.lat+t,[s,a,o,l,c,h]=ie(r.c,n);if(r.c.heightAt&&Math.abs(r.lat)>h-1.25){
+/* END_WORLD_BARRIER_CONTACTS */function ie(r,e){if(r.world)return RallyWorld.point(r,e);let t=Y(e+50,0,r.road.length-1.001),n=Math.floor(t);return r.road[n].map((i,s)=>ne(i,r.road[n+1][s],t-n))}function yi(){return{_wheelMaterialV90:null,latAccelV113:0,rollV113:0,pitchV113:0,frontDiffV113:0,rearDiffV113:0,t:0,d:0,lat:0,yaw:0,slip:0,vel:0,side:0,steer:0,rackTrim:0,dirtFront:0,dirtRear:0,dirtWake:0,roadWheelAngle:null,rearLock:0,handPressure:0,skid:null,brake:0,frontSpin:0,rearSpin:0,burnSpeed:0,limiting:false,landingCount:0,landingShake:0,bumpV:0,lastGroundY:null,airPitch:0,airPitchV:0,lastLandingTime:0,roll:0,pitch:0,gear:1,shift:0,dir:0,rev:1150,gas:0,hits:0,crash:0,deny:0,clock:0,reverse:0,reverseByBrake:false,launchHold:false,launchBrakeOnly:0,override:0,off:0,heave:0,grade:0,crossfall:0,rough:0,cooldown:0,recoveries:0,rested:0}}function rs(r){let e=new Map;for(let[t,n,i=.16]of r.solid||[]){let[s,a,o,l]=ie(r,t),c={x:s+Ne(l)*n,y:a-Ae(l)*n,r:i},h=Math.floor(t/6);for(let u=h-1;u<=h+1;u++)e.has(u)||e.set(u,[]),e.get(u).push(c)}return e}function as(r,e=!1){if(this.shift>0||this.done||!r)return!1;let t=this.gear+Math.sign(r);return t||(t+=Math.sign(r)),t>=rallyDrive().gears.length||t<-1||(t===-1||this.gear===-1)&&_e(this.vel)>.58||rallyRawRPM(this.vel,t)>8900*rallyDrive().scale?(this.deny=.35,!1):((t===-1||this.gear===-1)&&(this.vel=0),this.gear=t,this.shift=.164,this.dir=r,this.deny=0,this.override=e?1.6:0,this.reverse=0,this.reverseByBrake=false,this.launchHold=false,this.launchBrakeOnly=0,!0)}function os(){if(this.demo||this.done)return!1;this.airWorld=null;this.airV=0;this.air=0;this.bump=0;this.airborne=false;this.airTrim=0;this.lastLanding=0;let{t:r,d:e,clock:t,hits:n,running:i,recoveries:s}=this;return Object.assign(this,yi(),{t:r,d:e,clock:t,hits:n,running:i,recoveries:s+1}),!0}function al(r,e){e>1.5&&r.cooldown<=0&&(r.hits++,r.cooldown=.26,r.crash=Y(.068*e,.18,1))}function ol(r,e,t){if(r.c.world)return RallyWorld.contact(r,e);if(r.c.roadside)return RallyBarriers.resolve(r,e,t);let[n,i,s,a,o,l]=t,c=r.cells.get(Math.floor(r.d/6))||[],h=Ae(a),u=Ne(a),f=Ae(r.yaw),d=Ne(r.yaw),p=f*r.vel+d*r.side,g=d*r.vel-f*r.side,m=r.d;function _(b,S,M,I){let w=I*(d*b-f*S),D=p*b+g*S+r.slip*w;if(r.lat+=M*b,r.d+=M*S,D>=0)return;al(r,-D);let U=-D*1.07/(1+w*w*.47);p+=U*b,g+=U*S,r.slip=Y(r.slip+U*w*.47,-2.6,2.6)}if(_e(r.lat)>l-.85)for(let b of c){let S=b.x-n,M=b.y-i,I=r.lat-(u*S-h*M),w=r.d-m-(h*S+u*M);if(_e(I)>3.1||_e(w)>3.1)continue;let D=Y(-(I*f+w*d),-1.152,1.194);I+=D*f,w+=D*d;let U=ss(I,w);U<.835+b.r&&_(I/ge(1e-5,U),w/ge(1e-5,U),.835+b.r-U,D)}let y=l+10.65;_e(r.lat)>y&&_(-vi(r.lat),0,_e(r.lat)-y,0),r.d<-24&&_(0,1,-24-r.d,0),r.vel=f*p+d*g,r.side=d*p-f*g}function ll(r,e,t){let n=vi(e),i=ge(0,_e(e)-t);return-.114*kt(i*2,1)+kt(1,i/3)*(.24*Ae(r*.23+2*n+e*.31)+.2*Ae(1.3*e+r*.58)+.09*Ne(r*1.2+e*4))+i*(.119+.142*Ae(r*.04+n*1.4)+.09*Ne(r*.078)+.064*Ae(e*.7))}function yn(r,e,t){if(r.c.world)return RallyWorld.point(r.c,r.d+e,r.lat+t)[2];let n=r.d+e,i=r.lat+t,[s,a,o,l,c,h]=ie(r.c,n);if(r.c.heightAt&&Math.abs(r.lat)>h-1.25){
  const [x,y,,angle]=ie(r.c,r.d);
  const z=r.c.heightAt(x+Math.cos(angle)*i+Math.sin(angle)*e,y-Math.sin(angle)*i+Math.cos(angle)*e);
  if(z!=null)return z;
@@ -12581,6 +12842,34 @@ const RallyChassisV90=(()=>{
 })();
 
 
+/* V113 mass-normalized left/right contact load and critically damped sprung body.
+ * Positive chassis lateral acceleration transfers load to left (negative X).
+ * The axle's static force budget, gearbox, longitudinal grip and controls
+ * retain their previous calibrated values at zero lateral acceleration.
+ */
+function rallySpringV113(car,key,target,dt,paved=0){
+ if(!(dt>0))return;
+ const vkey=key==="pitch"?"pitchV113":"rollV113",omega=13.8+1.7*paved;
+ const x=car[key]-target,v=car[vkey]||0,b=v+omega*x,k=Math.exp(-omega*dt);
+ car[key]=target+(x+b*dt)*k;car[vkey]=(v-omega*b*dt)*k;
+}
+function rallyLoadShareV113(chassis,frontShare,ay,pavement,rear=false){
+ const transfer=ay*(chassis.cg-.03*pavement)/(9.81*2*chassis.track);
+ // Near-neutral roll distribution proportional to axle static load. A
+ // modest front anti-roll share avoids a sudden rear-biased setup change.
+ const frontRoll=Y(chassis.front+.035,.42,.66);
+ return rear?Y(2*transfer*(1-frontRoll)/Math.max(.05,1-frontShare),-.78,.78):Y(2*transfer*frontRoll/Math.max(.05,frontShare),-.78,.78);
+}
+function rallyRollingLoadV113(car,wheels,chassis,paved,dt,oldV,oldU){
+ if(!(dt>0))return;
+ const ax=(car.vel-oldU)/dt,ay=(car.side-oldV)/dt+car.slip*car.vel;
+ car.latAccelV113=ne(car.latAccelV113||0,Y(ay,-17,17),1-yt(-dt*12));
+ const frontShare=Y(chassis.front-(chassis.cg-.03*paved)/chassis.wb*ax/9.81,.32,.79);
+ const front=rallyLoadShareV113(chassis,frontShare,car.latAccelV113,paved),rear=rallyLoadShareV113(chassis,frontShare,car.latAccelV113,paved,true);
+ const a=car.rollingLoadsV113||(car.rollingLoadsV113=new Float64Array(4));
+ a[0]=frontShare*(1+front)*.5;a[1]=frontShare-a[0];
+ a[2]=(1-frontShare)*(1+rear)*.5;a[3]=1-frontShare-a[2];
+}
 function rallySkidStep(car,dt,S,cmd){
  const {steer,drive,pedal,pressure,grip,rough,grade,resist,assist=true,balance=0,powerTurn=0}=cmd;const damage=cmd.damage||RallyDamagePrototype.mechanical(car);
  const state=car.skid,chassis=RallyChassisV90.profile(),{af,ar,wb,iz,track}=chassis,wheels=cmd.wheels;
@@ -12589,7 +12878,7 @@ function rallySkidStep(car,dt,S,cmd){
  // locked-rear force response while a real handbrake slide is caught.
  const roadBalance=(1-(state.drift||0))*Y((Math.abs(S)-12)/10,0,1);
  const substeps=Math.max(1,Math.ceil(dt*600-1e-8)),h=dt/substeps;
- let u=S,v=car.side,rate=car.slip,omega=state.wheel,omegaF=state.frontWheel??S,dyaw=0;
+ let u=S,v=car.side,rate=car.slip,omega=state.wheel,omegaF=state.frontWheel??S,dyaw=0,latAccel=car.latAccelV113||0;
  const sw=Math.sin(steer),cw=Math.cos(steer),mu=1.38*grip*(1-.39*rough);
  // Steering demand consumes the outside-front tyre's reserve under load.
  // Leave straight-line brake balance and the rolling / locked hub state intact.
@@ -12618,6 +12907,15 @@ function rallySkidStep(car,dt,S,cmd){
   const axleTune=balance*Y((Math.abs(steer)*Math.abs(u)+Math.abs(v)+1.2*Math.abs(rate))/2.6,0,1);
   let cf=9.81*(.945+(-.021+.111*bite)*roadBalance+.045*pressure)*(1-.095*trailLoad-.16*leverLoad)*mu*frontShare*(1+.13*axleTune),cr=9.81*(1.08+.23*roadBalance*(1-powerTurn-.15*turnBrake)-.05*powerTurn)*mu*(1-frontShare)*(1-.13*axleTune);
   cf*=wheels?.frontRatio??1;cr*=wheels?.rearRatio??1;
+  // Normal-load sensitivity: overloaded outside tyres gain less traction
+  // than the unloaded inside tyres lose. Material and normal load together
+  // determine each contact's reserve. This mild linearized sensitivity
+  // leaves the established homogeneous, straight-line brakes unchanged.
+  const loadF=rallyLoadShareV113(chassis,frontShare,latAccel,pavement),loadR=rallyLoadShareV113(chassis,frontShare,latAccel,pavement,true);
+  const matF=wheels?.frontSplit??0,matR=wheels?.rearSplit??0;
+  const fL=(1+loadF)*.5*(1-.08*loadF)*(1+matF),fR=(1-loadF)*.5*(1+.08*loadF)*(1-matF);
+  const rL=(1+loadR)*.5*(1-.08*loadR)*(1+matR),rR=(1-loadR)*.5*(1+.08*loadR)*(1-matR);
+  cf*=fL+fR;cr*=rL+rR;
   if(damage.affected){cf*=damage.frontGrip;cr*=damage.rearGrip;}
   const stiffnessF=(9.2+2.7*bite*roadBalance)*(1+.16*axleTune);
   const frontV=v+af*rate,rearV=v-ar*rate;
@@ -12731,7 +13029,7 @@ function rallySkidStep(car,dt,S,cmd){
   // budget. The two shares sum exactly to the original axle force. Use the
   // longitudinal body components at +/- the actual half-track to generate
   // the signed moment; braking pulls toward the higher grip side.
-  const splitF=wheels?.frontSplit??0,splitR=wheels?.rearSplit??0;
+  const splitF=(fL-fR)/Math.max(.0001,fL+fR),splitR=(rL-rR)/Math.max(.0001,rL+rR);
   const frontLeft=fxF*(1+splitF)*.5,frontRight=fxF-frontLeft;
   const rearLeft=fxR*(1+splitR)*.5,rearRight=fxR-rearLeft;
   const frontYLeft=fyF*(1+splitF)*.5,frontYRight=fyF-frontYLeft;
@@ -12745,7 +13043,17 @@ function rallySkidStep(car,dt,S,cmd){
   const fx=state.wheelForcesV90||(state.wheelForcesV90=new Float64Array(4)),fy=state.wheelLateralV90||(state.wheelLateralV90=new Float64Array(4)),loads=state.wheelLoadsV90||(state.wheelLoadsV90=new Float64Array(4)),caps=state.wheelCapsV90||(state.wheelCapsV90=new Float64Array(4));
   fx[0]=frontLeft;fx[1]=frontRight;fx[2]=rearLeft;fx[3]=rearRight;
   fy[0]=frontYLeft;fy[1]=frontYRight;fy[2]=rearYLeft;fy[3]=rearYRight;
-  loads[0]=loads[1]=.5*frontShare;loads[2]=loads[3]=.5*(1-frontShare);
+  loads[0]=frontShare*(1+loadF)*.5;loads[1]=frontShare-loads[0];
+  loads[2]=(1-frontShare)*(1+loadR)*.5;loads[3]=1-frontShare-loads[2];
+  const slip=state.wheelSlipV113||(state.wheelSlipV113=new Float64Array(4));
+  // Axle hubs retain their tested mean angular states, but geometric
+  // differential speed yields individual contact travel and slip telemetry.
+  const geoF=rate*track*cw,geoR=rate*track,spinF=geoF*(1-lockedF),spinR=geoR*(1-Y(1-Math.abs(omega)/Math.max(.01,Math.abs(u)),0,1));
+  slip[0]=(omegaF+spinF-longF-geoF)/Math.max(3.8,Math.abs(longF+geoF));
+  slip[1]=(omegaF-spinF-longF+geoF)/Math.max(3.8,Math.abs(longF-geoF));
+  slip[2]=(omega+spinR-u-geoR)/Math.max(3.8,Math.abs(u+geoR));
+  slip[3]=(omega-spinR-u+geoR)/Math.max(3.8,Math.abs(u-geoR));
+  latAccel=ne(latAccel,Y(ay,-17,17),1-yt(-h*12));
   caps[0]=cf*(1+splitF)*.5;caps[1]=cf-caps[0];caps[2]=cr*(1+splitR)*.5;caps[3]=cr-caps[2];
   const angle=h*(rate+nextRate)*.5,co=Math.cos(angle),si=Math.sin(angle);
   // Integrate forces, then express the SAME inertial velocity in the rotated
@@ -12759,7 +13067,7 @@ function rallySkidStep(car,dt,S,cmd){
  car.rearLock=Y(1-Math.abs(omega)/Math.max(.01,Math.abs(u)),0,1);
  // A tyre slide, descent or collision cannot teleport velocity to an
  // electronic limit. Speed control belongs to the drivetrain, not the axle.
- car.vel=u;car.side=v;car.slip=rate;
+ car.vel=u;car.side=v;car.slip=rate;car.latAccelV113=latAccel;
  return dyaw;
 }
 function ls(r,e){
@@ -12768,7 +13076,7 @@ function ls(r,e){
  // remaps only an unavailable gear; it never zeros, clamps or snaps chassis speed.
  if(this.gear>top){this.gear=top;this.shift=0;this.dir=0;this.override=0;}
  let{gas:t=0,brake:n=0,turn:i=0,slide:s=0,auto:a=!0,back:o=0,brakeAssist:assist=true}=e;t=Y(t,0,1),n=Y(n,0,1),i=Y(i,-1,1),s=Y(s,0,1),this.cooldown=ge(0,this.cooldown-r),this.override=ge(0,this.override-r);let stageTyre=this.c.stage?RallyStage.surface(this.c.stage,this.d):null,grip=(stageTyre?.grip??1)*RallyStage.sedan.adhesion,contact=this.airborne?0:1;let l=ie(this.c,this.d),c=_e(this.vel);
- const chassisV90=RallyChassisV90.profile(),wheelsV90=r>0&&!this.airborne?RallyChassisV90.sample(this,l,stageTyre):null;
+ const chassisV90=RallyChassisV90.profile(),wheelsV90=r>0&&!this.airborne?RallyChassisV90.sample(this,l,stageTyre):null,oldSideV113=this.side,pavedV113=wheelsV90?.pavement??RallyChassisV90.localPavement(this.c,stageTyre);
  if(wheelsV90)grip=wheelsV90.average*RallyStage.sedan.adhesion;
  // Sensitivity changes input shape and approach speed, not the tyre setup.
  // Keep full low-speed steering lock and explicit neutral at every setting.
@@ -12805,8 +13113,8 @@ function ls(r,e){
   this.steer=ne(this.steer,i*1.43,1-yt(-8*r*response));
   this.roadWheelAngle=this.steer*.465/1.43;
   this.burnSpeed=ne(this.burnSpeed,t*f.gears[this.gear]*.30,1-yt(-6*r));
-  this.pitch=ne(this.pitch,-.009*t,1-yt(-7*r));
-  this.roll*=yt(-7*r);
+  rallySpringV113(this,"pitch",-.009*t,r,pavedV113);
+  rallySpringV113(this,"roll",0,r,pavedV113);
   if(this.running)this.clock+=this._wallStepV85??r;
   cl(this,r);RallyStage.suspension(this,r);return;
  }
@@ -12873,7 +13181,7 @@ function ls(r,e){
  const m=ie(this.c,this.d+1.25),prev=ie(this.c,this.d-1.25),curve=(m[3]-prev[3])*.4,q=Ae(this.yaw),co=Ne(this.yaw);
  this.lat+=(q*this.vel+co*this.side)*r;this.d+=(co*this.vel-q*this.side)*r/ge(.48,1-this.lat*curve);
  let road=ie(this.c,this.d);this.yaw-=road[3]-l[3];ol(this,r,road);this.yaw+=road[3]-ie(this.c,this.d)[3];
- this.pitch=ne(this.pitch,0,1-yt(-r*1.1));this.roll=ne(this.roll,0,1-yt(-r*.7));cl(this,r);RallyStage.suspension(this,r);
+ this.latAccelV113=0;this.rollV113=this.pitchV113=0;this.pitch=ne(this.pitch,0,1-yt(-r*1.1));this.roll=ne(this.roll,0,1-yt(-r*.7));cl(this,r);RallyStage.suspension(this,r);
  if(this.d>=this.c.length){this.done=true;this.d=this.c.length}return;
 }
 let d=this.gear<0;
@@ -12964,7 +13272,7 @@ let d=this.gear<0;
    const side=ne(beforeSideV85,-(.019+.12*(1-grip)+.072*h)*rate*v*(1+.42*setup)*(damage.affected?1+.55*(1-damage.rearGrip):1),1-yt(-r*(12.5-6.3*h)*grip));
    this.vel=ne(v,this.vel,weight);this.side=ne(side,this.side,weight);this.slip=ne(rate,this.slip,weight);yawStep=ne(rate*r,yawStep,weight);
   }
-  this.pitch=ne(this.pitch,Y(-this.skid.accel*.0028,-.025,.053),1-yt(-6*r));
+  rallySpringV113(this,"pitch",Y(-this.skid.accel*.0028,-.025,.053),r,pavedV113);
   const speed=Math.hypot(this.vel,this.side),beta=Math.abs(Math.atan2(this.side,Math.max(.01,this.vel)));
   const setup=balance*Y((c-2)/12,0,1),steadyLimit=15.8*grip/ge(2,c)*(1+.10*setup)*(damage.affected?Math.min(damage.frontGrip,damage.rearGrip):1);
   const ordinaryRate=Y(this.vel*Math.tan(w)/chassisV90.wb/(1-.20*setup),-steadyLimit,steadyLimit);
@@ -12987,7 +13295,7 @@ let d=this.gear<0;
   this.vel=vi(b)*ge(0,_e(b)-r*g);
   if(d)this.vel=ge(-9.5,this.vel);
   const M=(this.vel-S)/ge(.001,r);
-  this.pitch=ne(this.pitch,Y(-M*.0028,-.025,.053),1-yt(-6*r));
+  rallySpringV113(this,"pitch",Y(-M*.0028,-.025,.053),r,pavedV113);
   // The non-skidding branch estimates steady-state cornering; the skid
   // branch above resolves individual axle forces. Both honor the same
   // understeer gradient without inventing lateral velocity at zero steer.
@@ -12996,10 +13304,11 @@ let d=this.gear<0;
   this.slip=ne(this.slip,Y(D,-U,U),1-yt(-(9-h*2.6)*r*(.50+.50*grip)*contact));
   this.side=ne(this.side,-(.019+.12*(1-grip)+.072*h)*this.slip*this.vel*(1+.42*setup)*(damage.affected?1+.55*(1-damage.rearGrip):1),1-yt(-r*(12.5-6.3*h)*grip));
   this.rearLock=s>.98&&c<.1?1:0;
+  rallyRollingLoadV113(this,wheelsV90,chassisV90,pavedV113,r,oldSideV113,S);
   yawStep=this.slip*r;
  }
  this.roadWheelAngle=w;
-this.yaw+=yawStep;let q=Ae(this.yaw),$=Ne(this.yaw),k=(m[3]-_[3])*.4;this.lat+=(q*this.vel+$*this.side)*r,this.d+=($*this.vel-q*this.side)*r/ge(.48,1-this.lat*k);let ce=ie(this.c,this.d);this.yaw-=ce[3]-l[3],ol(this,r,ce),this.yaw+=ce[3]-ie(this.c,this.d)[3],this.roll=ne(this.roll,-this.slip*this.vel*.003,1-yt(-r*6)),cl(this,r),RallyStage.suspension(this,r),this.c.stage&&(this.rough+=stageTyre.rough*kt(1,c/15)*(.0028*Ae((this.worldDistance??this.d)*2.89)+.002*Ne((this.worldDistance??this.d)*4.12))),this.d>=this.c.length&&(this.done=!0,this.d=this.c.length)}// A full six-face environment, captured in chassis-local axes at the animated helmet.
+this.yaw+=yawStep;let q=Ae(this.yaw),$=Ne(this.yaw),k=(m[3]-_[3])*.4;this.lat+=(q*this.vel+$*this.side)*r,this.d+=($*this.vel-q*this.side)*r/ge(.48,1-this.lat*k);let ce=ie(this.c,this.d);this.yaw-=ce[3]-l[3],ol(this,r,ce),this.yaw+=ce[3]-ie(this.c,this.d)[3],rallySpringV113(this,"roll",-this.slip*this.vel*.003,r,pavedV113),cl(this,r),RallyStage.suspension(this,r),this.c.stage&&(this.rough+=stageTyre.rough*kt(1,c/15)*(.0028*Ae((this.worldDistance??this.d)*2.89)+.002*Ne((this.worldDistance??this.d)*4.12))),this.d>=this.c.length&&(this.done=!0,this.d=this.c.length)}// A full six-face environment, captured in chassis-local axes at the animated helmet.
 var Vt=.06,hl=new O().makePerspective(-Vt*1.06,Vt*1.06,Vt*1.06,-Vt*1.06,Vt,110),
 ul=[0,1,2,3].map(i=>new O().makeRotationZ(-i*Math.PI/2).multiply(new O().makeRotationX(Math.PI/2)));
 ul.push(new O().makeRotationX(Math.PI),new O());
@@ -13178,6 +13487,11 @@ var{sin:le,cos:vs,abs:xl,sqrt:om,PI:ys,exp:Ms}=Math,wi=new C(1,0,0),Ss=new C(0,1
  if(e>0){RallyBarriers.begin(this);ls.call(this,e,rallyPreviewInput(this));if(this.done){this.reset(!0);return}}
  }else{RallyBarriers.begin(this);ls.call(this,e,t);RallyDamagePrototype.applyWreck(this);}
  const travel=e*this.vel/.339;
+ // A differential lets the outside hub travel farther through a turn.
+ // Mean axle velocity and lock remain the calibrated solver values.
+ const halfTrack=RallyStage.sedan.track||.785,geo=e*this.slip*halfTrack/.339;
+ const fLock=this.skid?Y(Math.abs(this.skid.frontWheel-(this.skid.frontContact??this.vel))/Math.max(3.8,Math.abs(this.vel)),0,1):0;
+ if(!this.airborne){this.frontDiffV113=((this.frontDiffV113||0)+geo*(1-fLock))%6.283185307179586;this.rearDiffV113=((this.rearDiffV113||0)+geo*(1-this.rearLock))%6.283185307179586;}
  rallyDirtTick(this,e);
  this.frontSpin=(this.frontSpin-(this.skid?e*this.skid.frontWheel/.339:travel))%6.283185307179586;
  this.rearSpin=(this.rearSpin-(this.burnSpeed?e*this.burnSpeed/.339:this.skid?e*this.skid.wheel/.339:travel*(1-this.rearLock)))%6.283185307179586;
@@ -13226,13 +13540,13 @@ function bodyCameraFrameV112(frame,car,aspect,inDirector=false,side=-1){
  * It never presents a truncated run as a completed replay.
  */
 const rallyReplayFields=["clock","d","lat","yaw","slip","vel","side","steer","roadWheelAngle",
- "rearLock","handPressure","brake","gas","frontSpin","rearSpin","burnSpeed","limiting","landingCount",
+ "rearLock","handPressure","brake","gas","frontSpin","rearSpin","frontDiffV113","rearDiffV113","burnSpeed","limiting","landingCount",
  "lastLanding","landingShake","dirtFront","dirtRear","dirtWake","bumpV","air","airTrim","airborne","bump","airPitch","airPitchV","airV",
  "roll","pitch","gear","shift","dir","rev","hits","crash","deny","off","heave","grade","crossfall",
  "rough","recoveries","running","done","skidWheel","skidFront","skidPresent","rackTrim"];
 const rallyReplayFlags=new Set(["limiting","airborne","running","done","skidPresent"]);
 const rallyReplayDiscrete=new Set(["gear","dir","hits","landingCount","recoveries",...rallyReplayFlags]);
-const rallyReplayAngles=new Set(["frontSpin","rearSpin"]);
+const rallyReplayAngles=new Set(["frontSpin","rearSpin","frontDiffV113","rearDiffV113"]);
 const rallyReplayStride=rallyReplayFields.length, rallyReplayChunk=1024;
 const rallyReplayMaxChunks=Math.floor(48*1024*1024/(rallyReplayChunk*(16+4*rallyReplayStride)));
 class RallyRunTape {
@@ -17718,6 +18032,46 @@ vec4 landFields(vec2 q,vec2 warp,float footprint){
 
 // Dynamic snow is not a uniform RGB glaze. Wind strips steep/exposed faces,
 // leaves underlying dark aggregate readable, and settles in the low areas.
+
+// WINTER_MATERIAL_V113: packed/glazed contact lanes, grey slush, dirty raised edge.
+// All grain is sampled by existing road shader; no additional sampler or pass.
+vec4 rwWinterRoadV113(vec3 base,float cover,float natural,float wet,float temp,
+ vec2 route,float width,float chip,float wear,float pixelWidth,float apron,bool verge){
+ float intensity=max(natural,smoothstep(.035,.88,cover));
+ if(intensity<.003)return vec4(base,0.);
+ float lateral=abs(route.x),side=sign(route.x);
+ float drift=.19*sin(route.y*.071+side*1.5+.8*sin(route.y*.023))+.09*sin(route.y*.199+side*.9);
+ float bend=.31*sin(route.y*.029+side*1.5)+drift+.27*(wear-.5)+.19*(chip-.5);
+ float lane=abs(lateral-width*.51-bend)-(.79+.07*sin(route.y*.172+side));
+ // Repeated traffic takes different lines and interrupted stretches of
+ // loose snow soften the tracks. The distance-filtered bed breaks into
+ // compact patches instead of four uninterrupted painted blue stripes.
+ float continuity=.52+.48*smoothstep(.23,.75,.49*wear+.27*chip+.24*sin(route.y*.071+side*1.7));
+ float bed=(1.-smoothstep(.13,.49+pixelWidth*.65+.18*wear,abs(lane)))*apron*continuity;
+ float shoulder=smoothstep(width*.77,width*1.01,lateral+.19*(wear-.5));
+ float powder=smoothstep(.12,.83,.42+.52*wear+.32*(chip-.5)+.32*shoulder-.61*bed);
+ float thaw=clamp(.24+.18*temp+.71*wet,0.,1.);
+ float freeze=1.-smoothstep(-3.2,1.7,temp);
+ float slush=bed*smoothstep(.27,.79,.63*wear+.37*chip+.28*thaw)*(.22+.78*thaw);
+ float glaze=bed*freeze*(1.-.74*slush)*smoothstep(.23,.74,.49*wear+.51*chip);
+ vec3 fresh=vec3(.86,.91,.95)*(.91+.20*chip+.08*(wear-.5));
+ vec3 compressed=mix(vec3(.59,.65,.69),vec3(.79,.83,.86),.20+.73*wear);
+ vec3 ice=mix(vec3(.41,.50,.57),vec3(.68,.75,.80),chip);
+ vec3 dirty=mix(vec3(.275,.238,.195),vec3(.57,.55,.51),wear)*(.86+.28*chip);
+ vec3 snowy=mix(compressed,fresh,powder);
+ snowy=mix(snowy,ice,glaze*.75);
+ snowy=mix(snowy,dirty,slush*.84);
+ // Plough throws contaminated grey/brown clods toward the bank, not an
+ // evenly white verge. Coherent broken lobes are strongest near road edge.
+ if(verge){float reach=1.-smoothstep(width+.24,width+2.00,lateral);
+  float gritBand=reach*smoothstep(.23,.70,.59*wear+.41*chip);
+  snowy=mix(fresh,mix(compressed,dirty,.31+.26*thaw),gritBand*.77);
+  glaze*=.04;
+ }
+ float deposited=clamp(intensity*(.66+.34*powder)+natural*.21,0.,1.);
+ return vec4(mix(base,snowy,deposited),intensity*glaze);
+}
+
 vec3 landDepositedSnow(vec3 base,vec3 normal,vec3 position,float cover,float already){
  vec2 p=position.xy;
  float broad=worldNoise(landTurn*p*.023+vec2(1.27,-9.3));
@@ -17739,13 +18093,20 @@ vec4 worldRoadLayer(int code,vec2 q,vec2 route,vec2 warp,float variation,float e
  vec3 base=code==0?vec3(.29,.30,.305):code==1?vec3(.225,.24,.25):code==2?vec3(.59,.51,.405):code==3?vec3(.56,.39,.25):code==4?vec3(.69,.50,.31):code==5?vec3(.83,.877,.91):vec3(.57,.67,.74);
  vec3 c=base*(.75+.76*aggregate+.13*(variation-.5));
  if(verge){
-  float u=clamp((edge-1.)*max(3.,abs(C.r))/3.6,0.,1.),outer=smoothstep(.05,.83,u+.10*(variation-.5));
+  // RW113_WORLD_VERGE: irregular mineral shoulder and drainage, width in metres.
+  float ed=max(0.,(edge-1.)*max(3.,abs(C.r))),u=clamp(ed/3.6,0.,1.);
+  float rag=.39*(variation-.5)+.15*(chips.g-.5)+.12*(fine.g-.5);
+  float outer=smoothstep(.03,2.1+.78*variation,ed+rag);
   vec3 vergeEarth=worldScan(q*.42+warp*.28,snowPacked?5:8),grass=rwNaturalGround(landCross*q*.27+warp*.13,0);
   float g=dot(grass,vec3(.26,.63,.11));vec3 green=mix(grass*vec3(.98,1.16,1.44)+vec3(.015,.016,.025),vergeEarth*vec3(.72,.72,.68),.20+.25*variation);
   vec3 dry=worldScan(q*.42+warp*.28,8)*vec3(1.07,.94,.83),snow=mix(vec3(.64,.69,.73),vec3(.91,.94,.96),dot(worldScan(q*.24,5),vec3(.3,.59,.11)));
   vec3 natural=mix(mix(green,dry,clamp(C.g,0.,1.)),snow,clamp(C.b,0.,1.));
   vec3 edgeColor=paved?vec3(.32,.32,.30)*(.75+.42*chips.g):snowPacked?snow:vec3(.55,.46,.35)*(.72+.46*chips.g);
-  c=mix(edgeColor,natural,outer);
+  float swept=(1.-smoothstep(.11,1.28+.52*variation,ed+rag))*smoothstep(.26,.73,.48*chips.g+.33*variation+.19*fine.g);
+  vec3 gravel=mix(mineral*vec3(.87,.84,.74),vergeEarth*vec3(.78,.73,.65),.36+.26*chips.g);
+  c=mix(mix(edgeColor,natural,outer),gravel,swept*(snowPacked?.18:.48));
+  float drainage=(1.-smoothstep(.18,.71,abs(ed-(1.28+.6*rag))))*smoothstep(.41,.76,.57*variation+.43*chips.g);
+  c*=1.-drainage*(snowPacked?.035:.16);
  }else if(paved){
   float patchWear=smoothstep(.37,.78,.64*variation+.36*chips.g);
   c*=.87+.22*patchWear-.10*rut-.04*stripe;
@@ -18209,6 +18570,12 @@ if(passKind==0&&nearDetail>.004){
  float asphaltWeight=clamp((worldRoadA.x+worldRoadA.y)/total,0.,1.);
  float wear=smoothstep(.03,.92,asphaltWeight+.14*(variation-.5));
  c=mix(c,vec3(.84,.83,.76)*(.85+.23*fine.g),max(lane,side)*wear*(.75+.24*fine.g)*float(!verge));
+ float winterBase=clamp((worldRoadB.y+worldRoadB.z)/total,0.,1.);
+ if(max(winterBase,worldSnow.x)>.003){
+  vec4 winter=rwWinterRoadV113(c,worldSnow.x,winterBase,worldSky.y,worldSnow.z,route,halfWidth,fine.g,variation,aa,apron,verge);
+  c=winter.rgb;landRoughness=mix(landRoughness,.26,winter.a*.85);landWetness=max(landWetness,winter.a*.53);
+  n=normalize(mix(n,normalize(N),winter.a*.48));
+ }
  }else if(tag==59){
  vec2 p=P.xy*.14;vec3 wave=texture(grit,p+vec2(info.x*.014,0.)).rgb;float fres=pow(1.-max(0.,abs(dot(normalize(N),normalize(ray)))),3.);
  vec3 ripple=vec3(.027,.051,.046)*(.5+.5*sin(P.x*.44+P.y*.18+info.x*.67));
@@ -20709,15 +21076,33 @@ if(tag==2){
   c*=1.-rwPaved102*(.088*polish+.22*seal);
  }
  if(tag>=57){
-   float outer=smoothstep(.0,3.38,abs(across)-scale+.4*(wearMask-.5));
-   vec3 shoulderGrass=rwNaturalGround(landCross*q*.19,0)*vec3(.93,1.17,1.41)+vec3(.014,.016,.030);
-   float vergeWear=smoothstep(.33,.73,wearMask)*(.44+.34*(1.-outer));
-   shoulderGrass=mix(shoulderGrass,vec3(.34,.29,.23)*(.81+.37*chip),vergeWear);
-   c=mix(c,mix(mix(shoulderGrass,vec3(.55,.44,.32),C.g),vec3(.81,.87,.91),C.b)*(.79+.42*chip),outer);
+   // RW113_LEAN_VERGE: patchy loose swept gravel, humus and organic meadow
+   // transition. Use existing scan and masks; stable road width/contact.
+   float ed=max(0.,abs(across)-scale),rag=.58*(wearMask-.5)+.20*(chip-.5)+.19*(aggregate-.5);
+   float outer=smoothstep(.03,2.10+.83*wearMask,ed+rag);
+   vec3 shoulderGrass=rwNaturalGround(landCross*(q+P.z*vec2(.49,-.28))*.062,0)*vec3(.93,1.16,1.44)+vec3(.014,.016,.030);
+   float vergeWear=smoothstep(.22,.78,.61*wearMask+.25*chip+.14*aggregate)*(.40+.27*(1.-outer));
+   vec3 soil=vec3(.32,.27,.21)*(.72+.57*chip+.19*(aggregate-.5));
+   shoulderGrass=mix(shoulderGrass,soil,vergeWear);
+   vec3 natural=mix(mix(shoulderGrass,vec3(.55,.44,.32)*(.85+.27*chip),C.g),vec3(.81,.87,.91),C.b);
+   float sweep=(1.-smoothstep(.08,1.33+.54*wearMask,ed+rag))*smoothstep(.30,.72,.42*chip+.38*wearMask+.20*aggregate);
+   vec3 loose=mix(soil,vec3(.51,.44,.35)*(.75+.40*chip),.38+.32*aggregate);
+   c=mix(c,natural*(.85+.25*chip),outer);
+   c=mix(c,loose,sweep*.48*(1.-snow));
+   float drainage=(1.-smoothstep(.17,.72,abs(ed-(1.24+.65*rag))))*smoothstep(.43,.76,.62*wearMask+.38*chip);
+   c*=1.-drainage*.16*(1.-snow);
  }else{
    float dash=smoothstep(.16,.25,fract(uv.y/11.5))*(1.-smoothstep(.70,.78,fract(uv.y/11.5)));
    float line=max(dash*(1.-smoothstep(.044,.067+aa,abs(across))),1.-smoothstep(.035,.062+aa,abs(abs(across)-scale+.25)));
    c=mix(c,vec3(.89,.86,.77)*(.81+.31*aggregate),asphalt*line*clamp(C.b,0.,1.)/(1.+aa*2.));
+ }
+ float winterBase=clamp(worldRoadB.y+worldRoadB.z,0.,1.);
+ if(max(winterBase,worldSnow.x)>.003){
+  vec4 winter=rwWinterRoadV113(c,worldSnow.x,winterBase,worldSky.y,worldSnow.z,vec2(across,uv.y),scale,chip,wearMask,aa,step(0.,C.r),tag>=57);
+  c=winter.rgb;n=normalize(mix(n,normalize(N),winter.a*.48));
+#ifdef RW_NEAR_SCANS_V85
+  rwRoughV85=mix(rwRoughV85,.26,winter.a*.88);
+#endif
  }
 }
 if(tag==2||(tag>=50&&tag<=58)){
@@ -21506,7 +21891,7 @@ function rallyAudioAssetV88(ctx,url,priority=2,valid=()=>true,retain=false){
 }
 class RallyRecordedEngine {
  constructor(ctx,out,id,onReady){
-  this.ctx=ctx;this.id=id;this.definition=rallyRecordedProfiles[id];this.tracks=new Map();
+  this.ctx=ctx;this.id=id;this.definition=rallyRecordedProfiles[id];this.tracks=new Map();this.kindCache=new Map();
   this.events=[];this.voices=new Set();this.bangIndex=0;this.flutterIndex=0;this.boost=0;
   this.prevGear=null;this.prevPedal=0;this.downshift=false;this.lastEvent=-10;this.lastTick=null;this.armed=false;
   this.bus=ctx.createGain();this.bus.gain.value=1;
@@ -21526,7 +21911,7 @@ class RallyRecordedEngine {
      }else s.connect(g);g.connect(this.bus);
      s.start();entry.source=s;entry.gain=g.gain;entry.lastGain=0;entry.lastRate=1;
     }
-    this.tracks.set(t.name,entry);
+    this.tracks.set(t.name,entry);this.kindCache.delete(t.kind);
    })).then(result=>{
     this.failed=result.filter(r=>r.status==='rejected').length;
     if(ctx.state!=='closed'&&!this.disposed){this.ready=true;onReady();}return this;
@@ -21538,7 +21923,7 @@ class RallyRecordedEngine {
   for(const v of this.voices){try{v.s.stop()}catch{}}
   this.tracks.clear();this.bus.disconnect();this.compressor?.disconnect();
  }
- get(kind){return Array.from(this.tracks.values()).filter(t=>t.kind===kind);}
+ get(kind){let t=this.kindCache.get(kind);if(!t){t=Array.from(this.tracks.values()).filter(v=>v.kind===kind).sort((a,b)=>(a.rpm||0)-(b.rpm||0));this.kindCache.set(kind,t)}return t;}
  clamp(v,a=0,b=1){return Math.min(b,Math.max(a,v));}
  smooth(x){x=this.clamp(x);return x*x*(3-2*x);}
  bind(t,gain,rate,now,cutoff=9500){
@@ -21570,7 +21955,7 @@ class RallyRecordedEngine {
  // neighbor, expose the uncovered interval to V30's existing sound rather
  // than extending a single idle file into an invented high-load engine.
  bands(list,rpm){
-  list=list.filter(t=>t.rpm).sort((a,b)=>a.rpm-b.rpm);if(!list.length)return [];
+  if(!list.length)return [];
   let lo=null,hi=null;for(const t of list){if(t.rpm<=rpm)lo=t;if(!hi&&t.rpm>=rpm)hi=t;}
   const edge=t=>{const ratio=rpm/t.rpm,derived=t.kind==='power'&&t.edit;
     const coast=t.kind==='coast'&&t.edit;
@@ -21620,7 +22005,11 @@ class RallyRecordedEngine {
   // The launch clip is a limiter, not a backing track for the entire rev
   // rise. Play the actual power bands until physical redline, then crossfade.
   const limMix=limiter&&d.limiting?1:0;
+  // 28ms native audio gain ramps already handle the genuine on/off-load crossfade.
+  // Do not double-filter load or obscure quick sequential shifts. The cut/recovery
+  // follows the actual physical shift window rather than an arbitrary audio delay.
   const load=this.smooth((effective-.08)/.46),powerLoad=Math.max(load,.83*match);
+  const engaged=shift?.25+.75*this.smooth((.14-d.shift)/.096):1;
   // A labeled idle clip is appropriate near idle, not under a racing load.
   const idleMix=idle?this.smooth((2300-rpm)/740)*(1-this.smooth((speed-3)/7)*load*.64):0;
   put(idle,idleMix*(1-limMix),.17+.05*load,this.clamp(rpm/(idle?.rpm||1250),.72,1.44));
@@ -21629,7 +22018,7 @@ class RallyRecordedEngine {
   const realCoast=this.clamp(coast.reduce((sum,p)=>sum+p.w,0))*(1-powerLoad);
   // When no isolated off-load recording exists, use the same genuine
   // accelerating source at a softer level and filter its upper harmonics.
-  const throttleGain=shift?.48+.42*match:1;
+  const throttleGain=shift?Math.max(.33+.47*engaged,.48+.42*match):1;
   // The previous sprint sound became more forceful approaching the
   // shift. Restore a modest upper-range load crescendo using gain on the
   // actual supplied PCM, not a new oscillator or louder generic whine.
@@ -21648,7 +22037,7 @@ class RallyRecordedEngine {
   // The supplied 1.4 kHz whine is byte-identical for A3, Yaris and i20.
   // Subordinate that shared tone to the genuine combustion recording,
   // especially on-throttle, rather than inventing a distinct transmission.
-  put(whine,meshMix,.024+Math.min(1,speed/32)*(.028+.018*load)*(shift?.30:1),
+  put(whine,meshMix,(.024+Math.min(1,speed/32)*(.028+.018*load))*(.30+.70*engaged)*(d.inside?1.10:1),
    this.clamp((rpm/5200)*(.86+.035*Math.max(1,gear)),.46,1.82));
   const hybrid=this.get('hybrid')[0],elec=hybrid?this.smooth((speed-1)/3)*this.smooth((pedal-.1)/.56):0;
   put(hybrid,elec,.022+Math.min(1,speed/35)*.043,this.clamp(.68+speed/38,.58,1.7));
@@ -21676,7 +22065,7 @@ class RallyRecordedEngine {
    }
   }
   this.prevPedal=effective;this.prevGear=gear;
-  return {engine:this.clamp(coverage),whine:whine?meshMix:this.clamp(coverage)*this.smooth(speed/4)*(1-.3*limMix),release:recordRelease?1:0,limiter:limMix,turbo:this.clamp(coverage)*.92};
+  return {engine:this.clamp(coverage),whine:whine?meshMix:0,release:recordRelease?1:0,limiter:limMix,turbo:this.clamp(coverage)*.92};
  }
 }
 /* END_RECORDED_DRIVETRAIN */
@@ -21719,6 +22108,8 @@ class RallySceneSound {
   const rec=this.bank[name];if(!rec||this.voices.size>=6)return;
   const c=this.ctx,s=c.createBufferSource(),g=c.createGain();
   s.buffer=rec.buffer;s.playbackRate.value=rate;s.connect(g);g.connect(this.out);g.gain.value=gain;
+  // Two-millisecond onset only, preserves authentic impact envelope and avoids clicks.
+  g.gain.setValueAtTime(0,now);g.gain.linearRampToValueAtTime(gain,now+.002);
   this.voices.add(s);s.onended=()=>{s.disconnect();g.disconnect();this.voices.delete(s)};
   s.start(now);this.events.push(name);if(this.events.length>20)this.events.shift();
  }
@@ -21763,10 +22154,12 @@ class RallySceneSound {
   const gale=sat(d.stormWind),air=speed+(sat((d.relativeAir||0)/52)-speed)*gale;
   this.loop('wind',(.012+.255*air**1.6+gale*.085+(d.airborne?.14:0))*(d.inside?.56:1),.76+.44*air+.07*gale,now,.12);
   this.loop('rain',Math.sqrt(rain)*(d.inside?.95:.72),.94+.12*speed,now,.18);
-  this.loop('spray',touch*wet*(1-snow)*.45,rate,now,.07);
-  this.loop('snow',touch*snow*.98,rate*.97,now,.04);
-  this.loop('gravel',touch*loose*(.78+.31*gas)*(1-.26*wet),rate*1.19,now,.035);
-  this.loop('skid',touch*sat(d.sliding)*.35*(1-snow)*(1-.9*loose)*(1-.53*wet),.83+.25*speed,now,.044);
+  const slip=sat(d.sliding),friction=sat(d.slipEnergy??slip),burn=d.airborne?0:sat(d.burnSlip),scrub=Math.max(touch*slip,burn*.66);
+  // On loose surfaces the same shear makes stone ticks/snow crunch, not rubber squeal.
+  this.loop('spray',(touch*.45+scrub*.16)*wet*(1-snow),rate*(1+.10*friction),now,.07);
+  this.loop('snow',(touch*.83+scrub*.18)*snow,rate*(.97+.13*friction),now,.04);
+  this.loop('gravel',(touch*(.78+.26*gas)+scrub*.27)*loose*(1-.26*wet),rate*(1.19+.10*friction),now,.035);
+  this.loop('skid',scrub*.43*(1-snow)*(1-.94*loose)*(1-.61*wet),.80+.25*speed+.07*friction,now,.044);
   if(!p?.active||d.clock<p.clock)return;
   if(!p.airborne&&d.airborne&&velocity>4&&now-this.lastJump>.32){
    this.cue('jump',.38+.27*speed,1.04-.16*speed,now);this.lastJump=now
@@ -21782,7 +22175,7 @@ class RallySceneSound {
    const hard=k>.47&&kind!=='marker'&&(!soft||k>.75),tag=hard?'crash':'scrape';
    // Subtle variations of the approved samples, not fabricated material recordings.
    const trim=kind==='marker'?1.09:(kind==='bale'||kind==='timber'||kind==='trunk')?.91:1;
-   const level=(.23+.68*k)*(soft?.77:1),rate=(1.19-.34*k)*trim;
+   const level=(.085+.76*k**.78)*(soft?.70:1)*(d.inside?1:.92),rate=(1.19-.34*k)*trim;
    this.cue(tag,level,rate,now);
    this.lastHit=now;
   }
@@ -21802,7 +22195,18 @@ function rallySceneState(d,e){
  d.birds=(s.biome==='desert'||s.biome==='canyon'?0:dawn)*(1-storm)*(1-storm);
 
  d.clock=e.clock||0;d.impact=e.impactSerial||0;d.strength=e.lastImpactStrength||0;d.impactKind=e.lastImpactKind||null;
- d.sliding=Math.max(0,(Math.abs(e.side||0)-1.4)/5,e.handPressure||0,(e.burnSpeed||0)/20);
+ // Seat-of-the-pants lateral velocity alone confuses ordinary fast turns with skids.
+ const abs=Math.abs,sat=x=>Math.max(0,Math.min(1,x||0)),speed=Math.max(0,Math.hypot(fw,side)),skid=e.skid;
+ const slipF=skid&&Number.isFinite(skid.frontWheel)&&Number.isFinite(skid.frontContact)?abs(skid.frontWheel-skid.frontContact):0;
+ const slipR=skid&&Number.isFinite(skid.wheel)?abs(skid.wheel-(skid.rearContact??fw)):0;
+ const lateral=abs(Math.atan2(side,Math.max(2,abs(fw))));
+ const tyreScrub=sat((lateral-.055)/.25)*sat((speed-1)/7);
+ const rollingSlip=sat((Math.max(slipF,slipR)-.65)/8);
+ const locked=sat(e.rearLock)*sat((speed-1)/7);
+ const burn=sat((e.burnSpeed||0)/14);
+ d.sliding=e.airborne?0:Math.max(tyreScrub,rollingSlip,locked,burn);
+ d.slipEnergy=e.airborne?0:Math.max(sat((Math.max(slipF,slipR)-.35)/12),tyreScrub,burn);
+ d.burnSlip=burn;
  // The selected replay camera owns the listening perspective; live camera
  // continues to own it outside replay (including behind-driver cabin view).
  const view=typeof rallyReplay!=='undefined'&&rallyReplay?rallyReplay.view:null;
@@ -21973,7 +22377,13 @@ var Rn=class{
  active(){return !!this.data&&!this.paused&&!this.muted&&!this.pageMuted&&!document.hidden;}
  send(){
   this.pace.gate(this.active());if(!this.node||!this.data)return;
-  const d={...this.data,active:this.active(),limiting:this.atLimit};d.sampleMix=this.recorded?.update(d);this.scene?.update(d);this.recordedMix=d.sampleMix;this.limiterLevel();
+  const d={...this.data,active:this.active(),limiting:this.atLimit};
+  if(this.driveInputV113&&this.drivePerspectiveV113!==!!d.inside){
+   this.drivePerspectiveV113=!!d.inside;const now=this.ctx.currentTime;
+   // One existing stereo signal, two cheap native biquads. 85ms perspective ramp.
+   this.driveInputV113.frequency.setTargetAtTime(d.inside?5200:15500,now,.085);
+   this.driveShelfV113.gain.setTargetAtTime(d.inside?2.1:-.7,now,.085);
+  }d.sampleMix=this.recorded?.update(d);this.scene?.update(d);this.recordedMix=d.sampleMix;this.limiterLevel();
   if(this.node.port)this.node.port.postMessage(d);else this.node.write(d);
  }
  level(force=false){
@@ -21989,12 +22399,12 @@ var Rn=class{
  fallback(c){
   if(this.ctx!==c)return;
   if(this.node?.port){this.node.onprocessorerror=null;this.node.disconnect();this.node=null;}
-  this.node=new RallyNativeAudio(c);this.node.connect(this.gain);this.live=true;this.send();this.level(true);
+  this.node=new RallyNativeAudio(c);this.node.connect(this.driveInputV113||this.gain);this.live=true;this.send();this.level(true);
  }
  changeCar(id){
   const c=this.ctx;if(!c||c.state==="closed")return;
   this.scene?.changeCar(id);this.recorded?.dispose();this.recorded=null;this.recordedMix=null;
-  if(rallyRecordedProfiles[id]&&typeof fetch==="function"&&c.decodeAudioData)this.recorded=new RallyRecordedEngine(c,this.gain,id,()=>{if(c===this.ctx){this.send();this.level(true)}});
+  if(rallyRecordedProfiles[id]&&typeof fetch==="function"&&c.decodeAudioData)this.recorded=new RallyRecordedEngine(c,this.driveInputV113||this.gain,id,()=>{if(c===this.ctx){this.send();this.level(true)}});
   this.send();this.level(true);
  }
  wake(){
@@ -22007,12 +22417,19 @@ var Rn=class{
     const AC=globalThis.AudioContext||globalThis.webkitAudioContext;if(!AC)return;
     let balanced=typeof matchMedia==='function'&&matchMedia('(pointer:coarse)').matches;
     const c=this.ctx=new AC({latencyHint:balanced?'balanced':'interactive'});
-    this.gain=c.createGain();this.gain.gain.value=0;const guard=c.createDynamicsCompressor();guard.threshold.value=-5;guard.knee.value=4;guard.ratio.value=10;guard.attack.value=.002;guard.release.value=.08;this.gain.connect(guard);guard.connect(c.destination);this.pace.attach(c,guard);this.live=false;this.volume=undefined;this.paceDucked=false;
+    this.gain=c.createGain();this.gain.gain.value=0;const guard=c.createDynamicsCompressor();guard.threshold.value=-5;guard.knee.value=4;guard.ratio.value=10;guard.attack.value=.002;guard.release.value=.08;this.gain.connect(guard);guard.connect(c.destination);this.pace.attach(c,guard);
+    this.driveInputV113=null;this.driveShelfV113=null;this.drivePerspectiveV113=null;
+    if(c.createBiquadFilter){
+     const lp=this.driveInputV113=c.createBiquadFilter(),shelf=this.driveShelfV113=c.createBiquadFilter();
+     lp.type='lowpass';lp.frequency.value=15500;lp.Q.value=.60;
+     shelf.type='lowshelf';shelf.frequency.value=125;shelf.gain.value=-.7;
+     lp.connect(shelf);shelf.connect(this.gain);
+    }this.live=false;this.volume=undefined;this.paceDucked=false;
     this.limitGain=null;this.limitOn=false;this.recorded=null;this.recordedMix=null;
     const id=typeof RallyStage!=='undefined'?RallyStage.sedan?.id:null;
     if(id&&typeof fetch==='function'&&c.decodeAudioData)this.scene=new RallySceneSound(c,this.gain,id);
     if(rallyRecordedProfiles[id]&&typeof fetch==='function'&&c.decodeAudioData)
-     this.recorded=new RallyRecordedEngine(c,this.gain,id,()=>{if(c===this.ctx){this.send();this.level(true);}});
+     this.recorded=new RallyRecordedEngine(c,this.driveInputV113||this.gain,id,()=>{if(c===this.ctx){this.send();this.level(true);}});
     if(typeof fetch==="function"&&c.decodeAudioData)rallyAudioAssetV88(c,"assets/limiter-v27.wav",1,()=>c===this.ctx)
      .then(buffer=>{
       if(!buffer||c!==this.ctx||c.state==="closed")return;
@@ -22033,7 +22450,7 @@ var Rn=class{
      c.audioWorklet.addModule('assets/rally-audio-35c5b66d841ab8fc.js').then(()=>{
       if(this.ctx!==c||c.state==='closed')return;
       const n=new AudioWorkletNode(c,'fir-pass-drive',{numberOfInputs:0,numberOfOutputs:1,outputChannelCount:[2]});
-      n.connect(this.gain);this.node=n;this.live=true;
+      n.connect(this.driveInputV113||this.gain);this.node=n;this.live=true;
       n.onprocessorerror=()=>{if(this.node===n){const p=this.gain.gain,t=c.currentTime;p.cancelScheduledValues(t);p.setValueAtTime(0,t);useNative();}};
       this.send();this.level(true);
      }).catch(useNative);
