@@ -1,0 +1,9 @@
+{
+  notes: 138,
+  turns: 105,
+  hazards: 22,
+  distances: 12,
+  compound: 18,
+  ariaAndVisibility: 'pass',
+  cursorDataByteIdentical: true
+}

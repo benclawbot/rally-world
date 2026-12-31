@@ -1,0 +1,14 @@
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 'suspended'
+- 'running'
+
+    at /workspace/scratch/0a9e65b42787/rally-recovery/.sites-checkout/tools/audit-v111/entry-32.cjs:238:90 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'suspended',
+  expected: 'running',
+  operator: 'strictEqual',
+  diff: 'simple'
+}

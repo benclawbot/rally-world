@@ -4,9 +4,13 @@
 
 *Hero illustration is photorealistic concept art; the gameplay and garage images below are actual engine renders.*
 
-**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=111)** · Desktop and mobile
+**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=112)** · Desktop and mobile
 
 Explore a 576 km² open world based on the supplied map's traced road network, or race eight timed WRC-inspired stages from Welsh mud to Swedish snow. Formerly Fir Pass Rally; the original public URL remains valid.
+
+## V112 · Rally pace notes and broadcast replay cameras
+
+Original icon-driven rally co-driver HUD and two distinct automatic replay directors (TV Broadcast and Dynamic), including telephoto trackside, low passes, body-mounted views, and deliberate shot continuity. [Native replay and HUD evidence](docs/audit-v112/README.md) · [Comparative reference audit](docs/audit-v112/REFERENCE-AUDIT.md).
 
 ## V111 · Integrated-GPU cinematic lighting pass
 

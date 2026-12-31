@@ -1,0 +1,153 @@
+{
+  "total": 3744,
+  "clipped": 0,
+  "minDepth": 1.2636237511798356,
+  "ground": 1.1192350610074913,
+  "staticDrift": 0,
+  "movingSpeed": 29.82357747435358,
+  "maxPitch": 55.00000000004137,
+  "steep": 0,
+  "shots": {
+    "side-track": 276,
+    "follow": 114,
+    "body-mount": 144,
+    "low-track": 146,
+    "rear-gimbal": 101,
+    "aerial": 196,
+    "head-on": 118,
+    "orbit": 126,
+    "head-track": 27
+  },
+  "exceptions": [],
+  "rows": [
+    {
+      "id": "works",
+      "stage": "fir-pass",
+      "shots": [
+        "side-track",
+        "follow",
+        "body-mount",
+        "low-track",
+        "rear-gimbal",
+        "aerial",
+        "head-on"
+      ],
+      "tripodFrames": 18,
+      "clipped": 0,
+      "maxEyeSpeed": 20.2
+    },
+    {
+      "id": "works",
+      "stage": "ouninpohja",
+      "shots": [
+        "rear-gimbal",
+        "body-mount",
+        "low-track",
+        "orbit",
+        "aerial",
+        "head-on",
+        "side-track"
+      ],
+      "tripodFrames": 18,
+      "clipped": 0,
+      "maxEyeSpeed": 24.4
+    },
+    {
+      "id": "works",
+      "stage": "fafe",
+      "shots": [
+        "side-track",
+        "follow",
+        "body-mount",
+        "low-track",
+        "orbit",
+        "aerial",
+        "head-on"
+      ],
+      "tripodFrames": 18,
+      "clipped": 0,
+      "maxEyeSpeed": 24.3
+    },
+    {
+      "id": "works",
+      "stage": "monte-lerno",
+      "shots": [
+        "side-track",
+        "follow",
+        "body-mount",
+        "low-track",
+        "orbit",
+        "aerial",
+        "head-track"
+      ],
+      "tripodFrames": 0,
+      "clipped": 0,
+      "maxEyeSpeed": 23.8
+    },
+    {
+      "id": "works",
+      "stage": "turini-entrevaux",
+      "shots": [
+        "side-track",
+        "follow",
+        "body-mount",
+        "low-track",
+        "orbit",
+        "aerial",
+        "head-on"
+      ],
+      "tripodFrames": 18,
+      "clipped": 0,
+      "maxEyeSpeed": 24.3
+    },
+    {
+      "id": "works",
+      "stage": "vargasen",
+      "shots": [
+        "side-track",
+        "follow",
+        "body-mount",
+        "low-track",
+        "orbit",
+        "aerial",
+        "head-on"
+      ],
+      "tripodFrames": 19,
+      "clipped": 0,
+      "maxEyeSpeed": 24.6
+    },
+    {
+      "id": "works",
+      "stage": "panzerplatte",
+      "shots": [
+        "side-track",
+        "follow",
+        "body-mount",
+        "low-track",
+        "orbit",
+        "rear-gimbal",
+        "head-on"
+      ],
+      "tripodFrames": 18,
+      "clipped": 0,
+      "maxEyeSpeed": 29.8
+    },
+    {
+      "id": "works",
+      "stage": "sweet-lamb",
+      "shots": [
+        "side-track",
+        "rear-gimbal",
+        "body-mount",
+        "low-track",
+        "orbit",
+        "aerial",
+        "head-track",
+        "head-on"
+      ],
+      "tripodFrames": 9,
+      "clipped": 0,
+      "maxEyeSpeed": 22
+    }
+  ]
+}

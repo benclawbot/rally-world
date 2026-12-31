@@ -1,0 +1,131 @@
+{
+  "total": 3744,
+  "clipped": 0,
+  "minDepth": 2.2110734120788607,
+  "ground": 0.9599999999999937,
+  "staticDrift": 0,
+  "movingSpeed": 21.32713805975169,
+  "maxPitch": 21.46137996813518,
+  "steep": 0,
+  "shots": {
+    "long-track": 227,
+    "low-track": 207,
+    "rear-telephoto": 261,
+    "head-on": 148,
+    "telephoto": 142,
+    "low-pass": 177,
+    "rear-long-track": 86
+  },
+  "exceptions": [],
+  "rows": [
+    {
+      "id": "works",
+      "stage": "fir-pass",
+      "shots": [
+        "long-track",
+        "low-track",
+        "rear-telephoto",
+        "head-on"
+      ],
+      "tripodFrames": 64,
+      "clipped": 0,
+      "maxEyeSpeed": 16.8
+    },
+    {
+      "id": "works",
+      "stage": "ouninpohja",
+      "shots": [
+        "telephoto",
+        "low-track",
+        "rear-telephoto",
+        "head-on",
+        "low-pass",
+        "rear-long-track"
+      ],
+      "tripodFrames": 114,
+      "clipped": 0,
+      "maxEyeSpeed": 21.3
+    },
+    {
+      "id": "works",
+      "stage": "fafe",
+      "shots": [
+        "telephoto",
+        "low-track",
+        "rear-long-track",
+        "head-on",
+        "rear-telephoto",
+        "long-track"
+      ],
+      "tripodFrames": 65,
+      "clipped": 0,
+      "maxEyeSpeed": 20.3
+    },
+    {
+      "id": "works",
+      "stage": "monte-lerno",
+      "shots": [
+        "telephoto",
+        "low-track",
+        "rear-telephoto",
+        "head-on",
+        "long-track"
+      ],
+      "tripodFrames": 87,
+      "clipped": 0,
+      "maxEyeSpeed": 17.5
+    },
+    {
+      "id": "works",
+      "stage": "turini-entrevaux",
+      "shots": [
+        "low-track",
+        "low-pass",
+        "rear-telephoto",
+        "long-track"
+      ],
+      "tripodFrames": 115,
+      "clipped": 0,
+      "maxEyeSpeed": 16
+    },
+    {
+      "id": "works",
+      "stage": "vargasen",
+      "shots": [
+        "telephoto",
+        "low-pass",
+        "rear-telephoto",
+        "head-on"
+      ],
+      "tripodFrames": 156,
+      "clipped": 0,
+      "maxEyeSpeed": 0
+    },
+    {
+      "id": "works",
+      "stage": "panzerplatte",
+      "shots": [
+        "long-track",
+        "low-pass",
+        "rear-telephoto",
+        "head-on"
+      ],
+      "tripodFrames": 105,
+      "clipped": 0,
+      "maxEyeSpeed": 16.6
+    },
+    {
+      "id": "works",
+      "stage": "sweet-lamb",
+      "shots": [
+        "long-track",
+        "low-track",
+        "rear-long-track",
+        "head-on"
+      ],
+      "tripodFrames": 22,
+      "clipped": 0,
+      "maxEyeSpeed": 20.4
+    }
+  ]
+}

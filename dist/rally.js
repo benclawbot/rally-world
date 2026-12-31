@@ -9995,7 +9995,47 @@ function cineClearance(course,eye,target){
  }
  return needed;
 }
-function cineShot(car){
+// V112: The director chooses shot holds from the tape, never the live clock.
+const cineDirectorPlansV112=new WeakMap();
+const cineDirectorStylesV112={
+ television:["telephoto","low-pass","rear-telephoto","head-on","low-pass","rear-telephoto"],
+ dynamic:["side-track","follow","body-mount","low-pass","orbit","aerial","head-on","side-track"]
+};
+function cineDirectedShotV112(car,mode){
+ const tape=car.replayTimeline;
+ if(!tape||typeof tape.sample!=="function"||!Number.isFinite(tape.duration))return null;
+ const time=cineClamp(Number.isFinite(car.replayTime)?car.replayTime:car.t||0,0,tape.duration);
+ let modes=cineDirectorPlansV112.get(tape);if(!modes){modes=new Map();cineDirectorPlansV112.set(tape,modes)}
+ let list=modes.get(mode);if(!list){list=[];modes.set(mode,list)}
+ const types=cineDirectorStylesV112[mode],tv=mode==="television",base=tv?300000:600000;
+ // Generate only a compact interval list, not camera paths or scene scans.
+ // All expensive clearance checks remain lazy and cached for the visible shot.
+ while(!list.length||list[list.length-1].end<=time&&list[list.length-1].end<tape.duration){
+  const index=list.length,start=index?list[index-1].end:0,first=tape.sample(start);
+  const velocity=Math.hypot(first.vel||0,first.side||0);
+  const ahead=tape.sample(Math.min(tape.duration,start+2.6));
+  const bend=Math.abs(Math.atan2(Math.sin(ie(car.c,ahead.d)[3]-ie(car.c,first.d)[3]),Math.cos(ie(car.c,ahead.d)[3]-ie(car.c,first.d)[3])));
+  let kind=types[index%types.length],hold=tv?cineClamp(72/Math.max(10,velocity),3.15,5.8):cineClamp(61/Math.max(10,velocity),3.25,4.9);
+  if(!tv&&kind==="aerial")hold=5.6;
+  if(kind==="body-mount")hold=3.6;
+  if(tv&&bend>.8){kind="low-pass";hold=Math.min(hold,3.8)}
+  // A jump is one continuous shot: choose telephoto or the dynamic side rail
+  // for the complete approach, flight and landing rather than cutting in air.
+  let air=false,lastAir=-1;
+  for(let k=.2;k<=hold+.7;k+=.2){const t=start+k;if(t>=tape.duration)break;const r=tape.sample(t);if(r.airborne||(r.air||0)>.12){air=true;lastAir=k}}
+  if(air){kind=tv?"low-pass":"side-track";hold=Math.max(hold,lastAir+.65)}
+  let end=Math.min(tape.duration,start+Math.min(7,hold));
+  if(tape.duration-end<1.5)end=tape.duration;
+  list.push({kind,id:base+index*3,start,end,side:(index%2===0?1:-1),mode});
+  if(end>=tape.duration)break;
+ }
+ let a=0,b=list.length-1;while(a<b){const m=(a+b)>>1;if(time<list[m].end)b=m;else a=m+1}
+ const shot=list[a],progress=cineClamp((time-shot.start)/Math.max(.001,shot.end-shot.start),0,1);
+ return {...shot,progress};
+}
+function cineShot(car,mode="cinematic"){
+ if(mode!=="cinematic"){const directed=cineDirectedShotV112(car,mode);if(directed)return directed}
+
  const time=Math.max(0,Number.isFinite(car.replayTime)?car.replayTime:car.t||0);
  const cycle=Math.floor(time/cinematicCycle);
  let rest=time-cycle*cinematicCycle,offset=cycle*cinematicCycle,index=0;
@@ -10013,7 +10053,7 @@ function cineTripod(car,shot){
  let cache=cinematicCache.get(tape);
  if(!cache){cache=new Map();cinematicCache.set(tape,cache)}
  if(cache.has(shot.id))return cache.get(shot.id);
- const c=car.c,low=shot.kind==="low-pass",head=shot.kind==="head-on";
+ const c=car.c,low=shot.kind==="low-pass",head=shot.kind==="head-on",rear=shot.kind==="rear-telephoto";
  const samples=Array.from({length:13},(_,i)=>tape.sample(shot.start+(shot.end-shot.start)*i/12)).filter(s=>s&&Number.isFinite(s.d));
  if(samples.length<2){cache.set(shot.id,null);return null}
  let best=null;
@@ -10022,7 +10062,7 @@ function cineTripod(car,shot){
  // location that cannot see the entire shot. This is a real world-space
  // static tripod with pan and zoom, not a fixed relative car offset.
  const anchorOptions=low?[6,7,5,8].map(i=>samples[Math.min(i,samples.length-1)].d):
-  [12,21,6,0].map(m=>samples[samples.length-1].d+m);
+  rear?[12,21,6,0].map(m=>samples[0].d-m):[12,21,6,0].map(m=>samples[samples.length-1].d+m);
  for(const anchor of anchorOptions)for(const side of [shot.side,-shot.side]){
   const at=ie(c,anchor);
   const extra=low?[.45,1.3,2.3,-.28]:[.45,1.1,2.3,-.20];
@@ -10080,6 +10120,8 @@ function cineDollyPose(course,state,shot,sideSign,fraction,override,lift=0){
    label="low-track";back=7-2.5*e;side=sideSign*width*.78;height=1.55+.25*Math.sin(Math.PI*u);break;
   case "head-on":
    label="head-track";back=10+3*Math.sin(Math.PI*u);side=sideSign*width*.44;height=2.4;break;
+  case "rear-telephoto":
+   label="rear-long-track";back=-24+11*e;side=sideSign*width*.62;height=2.2;break;
   case "telephoto":
    label="long-track";back=24-11*e;side=sideSign*width*.62;height=2.2;break;
   default:
@@ -10181,20 +10223,25 @@ function cineTripodLens(tripod,course,aspect){
  }
  tripod.lenses.set(aspect,q);return q;
 }
-function cinematicFrame(frame,car,aspect){
- let shot=cineShot(car);const s=car.d,c=car.c,m=frame.vehicle.model,center=new C(0,0,.79).applyMatrix4(new O().fromArray(m));
+function cinematicFrame(frame,car,aspect,mode="cinematic"){
+ let shot=cineShot(car,mode);const s=car.d,c=car.c,m=frame.vehicle.model,center=new C(0,0,.79).applyMatrix4(new O().fromArray(m));
  const at=ie(c,s),speed=frame.vehicle.speed;
+ if(mode==="dynamic"&&shot.kind==="body-mount"){
+  bodyCameraFrameV112(frame,car,aspect,true,shot.side);
+  frame.cinematicShot="body-mount";frame.cinematicShotId=shot.id;frame.cinematicDirector=mode;frame.cinematicTripod=false;
+  return;
+ }
  let eye,label=shot.kind,tripod=null;
- if(["telephoto","low-pass","head-on"].includes(shot.kind)){
+ if(["telephoto","low-pass","head-on","rear-telephoto"].includes(shot.kind)&&!(mode==="dynamic"&&shot.kind==="low-pass")){
   tripod=cineTripod(car,shot);
   // Tight switchbacks may not offer a clear three-second tripod shot. Cut
   // that slot into two shorter broadcast shots when a real safe clearing
   // exists for either half; otherwise keep one smooth moving fallback.
-  if(!tripod&&car.replayTimeline&&shot.end-shot.start>2.5){
+  if(!tripod&&car.replayTimeline&&shot.end-shot.start>(mode==="television"?3.4:2.5)){
    const middle=(shot.start+shot.end)*.5,first={...shot,end:middle,id:shot.id+1},
     second={...shot,start:middle,id:shot.id+2};
    const a=cineTripod(car,first),b=cineTripod(car,second);
-   if(a||b){
+   if(a&&b||mode!=="television"&&(a||b)){
     const secondHalf=shot.progress>=.5;
     shot=secondHalf?second:first;shot.progress=cineClamp((car.replayTime-shot.start)/(shot.end-shot.start),0,1);
     tripod=secondHalf?b:a;
@@ -10230,7 +10277,10 @@ function cinematicFrame(frame,car,aspect){
  const fixedLens=tripod?cineTripodLens(tripod,c,aspect):0;
  if(tripod){
   const dir=center.clone().sub(eye),right=new C(dir.y,-dir.x,0).normalize();
-  const lead=(.23-.46*eased)*fixedLens*eye.distanceTo(center)*aspect;
+  // A TV camera pans with travel direction, leaving genuine lead room.
+  // Derive screen travel direction from the recorded route, not camera side.
+  const ahead=ie(c,s+2.5),screenTravel=(ahead[0]-at[0])*right.x+(ahead[1]-at[1])*right.y;
+  const lead=(mode==="television"?.18*Math.tanh(screenTravel*.55):.23-.46*eased)*fixedLens*eye.distanceTo(center)*aspect;
   aim.addScaledVector(right,lead);
  }
  // Protect the *final* lens axis, after slope clearance, physical heave
@@ -10249,7 +10299,7 @@ function cinematicFrame(frame,car,aspect){
  const projection=new O().makePerspective(-near*q*aspect,near*q*aspect,near*q,-near*q,near,4096),vp=projection.multiply(iv);
  frame.eye=[...eye.toArray(),speed];
  frame.world=vp.elements;frame.view=vp.elements;frame.inv=vp.clone().invert().elements;
- frame.cinematic=true;frame.cinematicShot=label;frame.cinematicShotId=shot.id;frame.cinematicTripod=Boolean(tripod);
+ frame.cinematic=true;frame.cinematicShot=label;frame.cinematicShotId=shot.id;frame.cinematicTripod=Boolean(tripod);frame.cinematicDirector=mode;
 }
 
 // A small second depth map follows the moving car. The static road shadow
@@ -13133,11 +13183,11 @@ var{sin:le,cos:vs,abs:xl,sqrt:om,PI:ys,exp:Ms}=Math,wi=new C(1,0,0),Ss=new C(0,1
  this.rearSpin=(this.rearSpin-(this.burnSpeed?e*this.burnSpeed/.339:this.skid?e*this.skid.wheel/.339:travel*(1-this.rearLock)))%6.283185307179586;
  const rpmScale=rallyDrive().scale;this.rev=ne(this.rev,Math.min(8900*rpmScale,this.burnSpeed?Mt(this.burnSpeed,this.gear):Mt(this.vel,this.gear)+(this.shift>0&&this.dir<0?320*rpmScale:0)+(this.airborne?this.gas*700*rpmScale:0)),1-Ms(-e*20));
  this.limiting=!this.demo&&!this.done&&this.gas>.25&&this.shift<=0&&this.rev>=(this.limiting?8390:8600)*rpmScale;
- }}frame(e,t=!1){const cinema=t==="cinematic",roof=t==="roof",chase=t==="chase"||cinema||roof;if(chase)t=false;let[n,i,s,a,o]=ie(this.c,this.d),l=ie(this.c,this.d+1.24),c=ie(this.c,this.d-1.24),h=Math.atan((l[2]-c[2])/2.48),u=this.t,f=xl(this.vel),feedback=RallyStage.roadFeelProfile(this,Math.hypot(this.vel,this.side)),d=Math.min(1,f/14)*feedback.visual,p=feedback.lift+d*(.004*le(this.d*.84)+.002*le(this.d*2.04)+.0028*le(this.d*.45))+.018*this.crash*le(u*85)+.025*(this.landingShake||0)*le(u*47),g=d*(.0024*le(49*u)+.002*le(69*u)+.0036*le(17.7*u))+.019*this.crash*le(u*71)+.022*(this.landingShake||0)*le(u*58),m=h+this.grade+this.pitch*.62+g*.6+(this.airTrim||0),_=it(n+vs(a)*this.lat,i-le(a)*this.lat,s+1.334+o*this.lat+p+this.heave+this.rough+(this.air||0)-(this.bump||0)).multiply(Re(Mn,-a-this.yaw)).multiply(Re(wi,m)).multiply(Re(Ss,-o-this.crossfall+this.roll+this.rough*.76+g*.6)).multiply(it(.137,-.43,0)),y=null,b=this.d+50,S=Math.floor(b),M=this.c.lights?ne(this.c.lights[S],this.c.lights[S+1],b-S):1,I=t?new C(-.518+.014*le(u*3)*d,.463,.026+p):new C(0,.067,.001+p*.28),w=t?this.steer*.052+g*1.2:-.035+(y?-y.dx/1420:g+.004*le(u*3.2)*d),D=t?-.179+g*1.6:-.065+(y?y.dy/1400:g*.65),icView=t?"driver":"behind",sourceRhd=activeCockpitVariant==="works"&&!chase,behindClose=(!chase&&!t)?(sourceRhd?(I.x=-.02,I.y=.06,I.z=.14+p*.28,D=-.135+g*.65):activeCockpitVariant==="gr"?(I.x=-.16,I.y=.105,I.z=.065+p*.28,D=-.137+g*.65):I.x=-.18,1):0,icPose=chase?null:interiorCameraPose(icView,(sourceRhd&&t?I.x+=.828:I.x,I),sourceRhd&&!t?-w:w,D,this.interiorSettings?.[icView]),U=it(...I.toArray()).multiply(Re(Mn,-(icPose?.yaw??w))).multiply(Re(wi,ys/2+(icPose?.pitch??D))).multiply(Re(Mn,g*.53)),J=new O,X=.043,q=t?.51:sourceRhd?.51:.466;e<1.68&&(q*=Math.min(1.68/e,1.53)),J.makePerspective(-q*e*X,q*e*X,q*X,-q*X,X,4096);let $=J.clone().multiply(U.clone().invert()),k=$.clone().multiply(_.clone().invert()),ce=bs(-.518,1,-.315,Re(ws(vs(.237),-le(.237)),this.steer+(this.rackTrim||0))),he=Y(this.steer*.8+this.slip*.29,-.43,.87),[be,Ie,Ve,we,He,qt]=y?.head??[-.517+.03*he+.0025*d*le(u*3),.395-.018*he,.004+1.36*p,-.411-.39*he-.034*d*le(u*2),-.165+this.pitch*.65+.019*le(u*4)*d,-.069+.223*he+this.roll],Pe=it(be+(activeCockpitVariant==="works"?.047:activeCockpitVariant==="i20"?-.025:-.047),Ie-.017,Ve).multiply(Re(Mn,we)).multiply(Re(wi,He)).multiply(Re(Ss,qt)),glassMotorV85=rallyWiperMotorV85(this,u,this.c.world?(this.c.weather?.rain||0)+.25*(this.c.weather?.snow||0):(this.c.stage?.rain!==false),!!this.c.world,!!this.replaySeeking),{angle:Yt,extension:Ke,rate:Zt}=rallyWiperPoseV85(glassMotorV85,u),Kt=bs(-.072,1.546,-.329,Re(ws(.822,.57),Yt)),At=y?y.press:le(ys*Y(this.shift/.182,0,1)),Dn=adaptCockpitPose([new O,ce,Pe,Kt,...xs(ce,y?y.hand:this.dir,At),Kt.clone().multiply(it(0,-.57*Ke,.822*Ke))]),Je=I.clone().applyMatrix4(_),Rt=$.clone().invert(),Ct=Qe=>Qe.applyMatrix4($),Le=Ct(new C(0,1e3,0)),$e=Ct(new C(1e3,1e3,0)),at=($e.y-Le.y)/($e.x-Le.x),Ge=(1+Le.y-Le.x*at)*.5,It={s:this.d,t:u,stageClock:this.demo?0:Math.min(599999,Math.max(0,Math.floor((this.clock||0)*100))),gear:this.gear,rpm:this.rev,gas:this.gas,vel:f,shift:this.shift,dir:this.dir,cam:U.elements,chassis:_.elements,eye:[...Je.toArray(),f],local:[...I.toArray(),Yt],info:[u,this.d,Ge,at],ambient:this.c.stage?((this.c.stage.typ==="alp"?.37:.20)+(this.c.stage.typ==="alp"?.18:.82)*M):(y?.light??.26+.81*M),led:y?Math.min(14,Math.floor((y.led+8)/23)):Y(Math.floor((this.rev-5500)/214),0,14),press:At,rate:Zt,extension:Ke,world:k.elements,view:$.elements,inv:Rt.elements,parts:Dn.map(Qe=>Qe.elements),fp:t,drive:[Le.x*.5+.5,Le.y*.5+.5,this.steer,M],yaw:this.yaw};if(chase)RallyStage.chaseFrame(It,this,e,feedback);else {It.cabinDamage=RallyDamagePrototype.state(this);
+ }}frame(e,t=!1){const cinemaMode=t,cinema=t==="cinematic"||t==="television"||t==="dynamic",roof=t==="roof",body=t==="body",chase=t==="chase"||cinema||roof||body;if(chase)t=false;let[n,i,s,a,o]=ie(this.c,this.d),l=ie(this.c,this.d+1.24),c=ie(this.c,this.d-1.24),h=Math.atan((l[2]-c[2])/2.48),u=this.t,f=xl(this.vel),feedback=RallyStage.roadFeelProfile(this,Math.hypot(this.vel,this.side)),d=Math.min(1,f/14)*feedback.visual,p=feedback.lift+d*(.004*le(this.d*.84)+.002*le(this.d*2.04)+.0028*le(this.d*.45))+.018*this.crash*le(u*85)+.025*(this.landingShake||0)*le(u*47),g=d*(.0024*le(49*u)+.002*le(69*u)+.0036*le(17.7*u))+.019*this.crash*le(u*71)+.022*(this.landingShake||0)*le(u*58),m=h+this.grade+this.pitch*.62+g*.6+(this.airTrim||0),_=it(n+vs(a)*this.lat,i-le(a)*this.lat,s+1.334+o*this.lat+p+this.heave+this.rough+(this.air||0)-(this.bump||0)).multiply(Re(Mn,-a-this.yaw)).multiply(Re(wi,m)).multiply(Re(Ss,-o-this.crossfall+this.roll+this.rough*.76+g*.6)).multiply(it(.137,-.43,0)),y=null,b=this.d+50,S=Math.floor(b),M=this.c.lights?ne(this.c.lights[S],this.c.lights[S+1],b-S):1,I=t?new C(-.518+.014*le(u*3)*d,.463,.026+p):new C(0,.067,.001+p*.28),w=t?this.steer*.052+g*1.2:-.035+(y?-y.dx/1420:g+.004*le(u*3.2)*d),D=t?-.179+g*1.6:-.065+(y?y.dy/1400:g*.65),icView=t?"driver":"behind",sourceRhd=activeCockpitVariant==="works"&&!chase,behindClose=(!chase&&!t)?(sourceRhd?(I.x=-.02,I.y=.06,I.z=.14+p*.28,D=-.135+g*.65):activeCockpitVariant==="gr"?(I.x=-.16,I.y=.105,I.z=.065+p*.28,D=-.137+g*.65):I.x=-.18,1):0,icPose=chase?null:interiorCameraPose(icView,(sourceRhd&&t?I.x+=.828:I.x,I),sourceRhd&&!t?-w:w,D,this.interiorSettings?.[icView]),U=it(...I.toArray()).multiply(Re(Mn,-(icPose?.yaw??w))).multiply(Re(wi,ys/2+(icPose?.pitch??D))).multiply(Re(Mn,g*.53)),J=new O,X=.043,q=t?.51:sourceRhd?.51:.466;e<1.68&&(q*=Math.min(1.68/e,1.53)),J.makePerspective(-q*e*X,q*e*X,q*X,-q*X,X,4096);let $=J.clone().multiply(U.clone().invert()),k=$.clone().multiply(_.clone().invert()),ce=bs(-.518,1,-.315,Re(ws(vs(.237),-le(.237)),this.steer+(this.rackTrim||0))),he=Y(this.steer*.8+this.slip*.29,-.43,.87),[be,Ie,Ve,we,He,qt]=y?.head??[-.517+.03*he+.0025*d*le(u*3),.395-.018*he,.004+1.36*p,-.411-.39*he-.034*d*le(u*2),-.165+this.pitch*.65+.019*le(u*4)*d,-.069+.223*he+this.roll],Pe=it(be+(activeCockpitVariant==="works"?.047:activeCockpitVariant==="i20"?-.025:-.047),Ie-.017,Ve).multiply(Re(Mn,we)).multiply(Re(wi,He)).multiply(Re(Ss,qt)),glassMotorV85=rallyWiperMotorV85(this,u,this.c.world?(this.c.weather?.rain||0)+.25*(this.c.weather?.snow||0):(this.c.stage?.rain!==false),!!this.c.world,!!this.replaySeeking),{angle:Yt,extension:Ke,rate:Zt}=rallyWiperPoseV85(glassMotorV85,u),Kt=bs(-.072,1.546,-.329,Re(ws(.822,.57),Yt)),At=y?y.press:le(ys*Y(this.shift/.182,0,1)),Dn=adaptCockpitPose([new O,ce,Pe,Kt,...xs(ce,y?y.hand:this.dir,At),Kt.clone().multiply(it(0,-.57*Ke,.822*Ke))]),Je=I.clone().applyMatrix4(_),Rt=$.clone().invert(),Ct=Qe=>Qe.applyMatrix4($),Le=Ct(new C(0,1e3,0)),$e=Ct(new C(1e3,1e3,0)),at=($e.y-Le.y)/($e.x-Le.x),Ge=(1+Le.y-Le.x*at)*.5,It={s:this.d,t:u,stageClock:this.demo?0:Math.min(599999,Math.max(0,Math.floor((this.clock||0)*100))),gear:this.gear,rpm:this.rev,gas:this.gas,vel:f,shift:this.shift,dir:this.dir,cam:U.elements,chassis:_.elements,eye:[...Je.toArray(),f],local:[...I.toArray(),Yt],info:[u,this.d,Ge,at],ambient:this.c.stage?((this.c.stage.typ==="alp"?.37:.20)+(this.c.stage.typ==="alp"?.18:.82)*M):(y?.light??.26+.81*M),led:y?Math.min(14,Math.floor((y.led+8)/23)):Y(Math.floor((this.rev-5500)/214),0,14),press:At,rate:Zt,extension:Ke,world:k.elements,view:$.elements,inv:Rt.elements,parts:Dn.map(Qe=>Qe.elements),fp:t,drive:[Le.x*.5+.5,Le.y*.5+.5,this.steer,M],yaw:this.yaw};if(chase)RallyStage.chaseFrame(It,this,e,feedback);else {It.cabinDamage=RallyDamagePrototype.state(this);
  It.glassMotion={forward:this.vel,side:this.side,yawRate:this.slip,roll:this.roll,steer:this.steer,motor:glassMotorV85};
  }
  It.rwSignedV102=this.vel;It.rwContactV102=!this.airborne&&!(this.off>.7);
- if(roof)roofCameraFrame(It,this,e);if(cinema)RallyStage.cinematicFrame(It,this,e);if(this.c.world){It.weather=this.c.weather;It.ambient=.27+.73*It.weather.daylight*(1-.38*It.weather.cover);}It.propRun=this._propRun||this.replayTimeline?.propRun;return Object.assign(It,cs(It,this.c,this.d,this.yaw,this.lat))}};// Centre-top windscreen action-camera, anchored to the real chassis and
+ if(roof)roofCameraFrame(It,this,e);if(body)bodyCameraFrameV112(It,this,e);if(cinema)RallyStage.cinematicFrame(It,this,e,cinemaMode);if(this.c.world){It.weather=this.c.weather;It.ambient=.27+.73*It.weather.daylight*(1-.38*It.weather.cover);}It.propRun=this._propRun||this.replayTimeline?.propRun;return Object.assign(It,cs(It,this.c,this.d,this.yaw,this.lat))}};// Centre-top windscreen action-camera, anchored to the real chassis and
 // actual exterior model dimensions, including pitch, roll and jump motion.
 function roofCameraFrame(frame,car,aspect){
  const model=new O().fromArray(frame.vehicle.model);
@@ -13155,6 +13205,20 @@ function roofCameraFrame(frame,car,aspect){
  return frame;
 }
 
+// Door/sill action camera, faithfully attached to the recorded rigid body.
+// A close foreground wing/mirror is intentional, as in real rally footage.
+function bodyCameraFrameV112(frame,car,aspect,inDirector=false,side=-1){
+ const model=new O().fromArray(frame.vehicle.model),mountX=side*1.25;
+ const eye=new C(mountX,-.52,1.12).applyMatrix4(model);
+ const target=new C(mountX-side*.98,8.4,.20).applyMatrix4(model);
+ const up=new C(0,0,1).transformDirection(model);
+ const view=new O().lookAt(eye,target,up).setPosition(eye);
+ const near=inDirector?.086:.035,q=.51*Math.max(1,Math.min(1.7,1.38/aspect));
+ const projection=new O().makePerspective(-near*q*aspect,near*q*aspect,near*q,-near*q,near,4096),vp=projection.multiply(view.clone().invert());
+ frame.roof=true;frame.fp=false;frame.chase=true;frame.bodyCam=true;frame.cinematic=inDirector;
+ frame.eye=[...eye.toArray(),frame.vehicle.speed];frame.world=vp.elements;frame.view=vp.elements;frame.inv=vp.clone().invert().elements;
+ return frame;
+}
 /* PLAYER_RUN_TAPE */
 /* Player-run recorder. Raw physics state, not the canned attract film.
  * Nothing in playback calls tick/recover/change or writes the live Sn object.
@@ -13271,7 +13335,7 @@ class RallyRunTape {
   delete out.skidWheel;delete out.skidFront;delete out.skidPresent;return out;
  }
 }
-const rallyReplayViews=Object.freeze(["cinematic","chase","driver","behind","roof"]);
+const rallyReplayViews=Object.freeze(["cinematic","television","dynamic","chase","driver","behind","roof","body"]);
 class RallyReplaySession {
  constructor(tape){
   if(!tape.playable)throw Error("No complete player run to replay");
@@ -13296,7 +13360,7 @@ class RallyReplaySession {
  }
  setView(view){
   if(!rallyReplayViews.includes(view)||view===this.view)return;
-  this.view=view; // Camera selection does not change the physical timeline.
+  this.view=view;this.visualReset=true; // Camera selection resets visual history only, not the physical or audio timeline.
  }
  frame(aspect,settings,interior){
   this.state.chaseSettings=settings;this.state.interiorSettings=interior;const view=this.view==="driver"?true:this.view==="behind"?false:this.view;
@@ -21788,12 +21852,65 @@ class RallyPaceCursorV92{
   this.index=selected+1;this.active={index:selected,note,at,time,until:time+duration(note)+.12};return this.active;
  }
 }
+/* Original compact route signs. Runtime events contain only authored phrase text,
+ * so classify that exact text, never predict new directions or distances. */
+function rallyPaceSignsV112(note){
+ const paths={
+  '6':{line:'M24 43 L24 30 Q24 20 28 13 L33 5',tip:'M23 9 L35 2 L38 16Z'},
+  '5':{line:'M24 43 L24 30 Q24 21 33 14 L39 7',tip:'M27 7 L42 3 L41 18Z'},
+  '4':{line:'M20 43 L20 29 Q20 20 30 16 L41 12',tip:'M31 5 L46 10 L36 21Z'},
+  '3':{line:'M17 43 L17 26 Q17 18 28 18 L42 18',tip:'M34 8 L47 18 L34 28Z'},
+  '2':{line:'M14 43 L14 26 Q14 12 27 12 Q35 12 41 25',tip:'M29 22 L44 30 L45 15Z'},
+  '1':{line:'M12 43 L12 24 Q12 10 25 10 Q39 10 39 29 L39 33',tip:'M29 27 L39 42 L49 27Z'},
+  'HP':{line:'M12 43 L12 16 Q12 7 25 7 Q38 7 38 17 L38 35',tip:'M28 31 L38 46 L48 31Z'},
+  'SQ':{line:'M14 43 L14 15 L40 15',tip:'M33 5 L47 15 L33 25Z'}
+ };
+ const icon=(shape,mirror=false)=>'<svg aria-hidden="true" viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg"><g '+(mirror?'transform="translate(50 0) scale(-1 1)"':'')+'>'+shape+'</g></svg>';
+ const line=(d,w=3.5)=>'<path d="'+d+'" fill="none" stroke="currentColor" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>';
+ const fill=d=>'<path d="'+d+'" fill="currentColor"/>';
+ const turn=(g,left)=>icon(line(paths[g].line,7.3)+fill(paths[g].tip),left);
+ const caution=icon(line('M25 5 L45 42 H5 Z')+line('M25 18 V28',5)+fill('M22.5 33h5v5h-5Z'));
+ const snow=icon(line('M25 6 V44 M8 16 L42 34 M8 34 L42 16 M19 9 L25 15 L31 9 M19 41 L25 35 L31 41 M8 23 L15 20 L14 12 M42 27 L35 30 L36 38 M8 27 L15 30 L14 38 M42 23 L35 20 L36 12',2.8));
+ const water=icon(fill('M25 4 C19 15 12 23 12 31 A13 13 0 0 0 38 31 C38 23 31 15 25 4Z')+'<path d="M18 31q0 8 8 8" fill="none" stroke="#183d4b" stroke-width="3" stroke-linecap="round"/>');
+ const gravel=icon(fill('M6 37 L12 25 L22 25 L25 37Z M20 23 L26 11 L35 13 L39 23Z M29 41 L36 28 L43 31 L46 42Z M6 17 L11 11 L16 13 L18 19Z'));
+ const road=icon(fill('M19 5 H31 L43 45 H7 Z')+'<path d="M25 10 V20 M25 27 V40" stroke="#183d4b" stroke-width="3" stroke-dasharray="5 4"/>');
+ const crest=icon(line('M5 35 Q13 35 18 22 Q25 6 32 22 Q37 35 45 35',5));
+ const jump=icon(line('M4 37 L17 22 M32 36 L45 36',5)+line('M16 16 Q26 4 39 23',3)+fill('M31 20 L43 26 L40 14Z'));
+ const finish=icon(line('M10 45 V7',4)+fill('M12 8H24V18H12ZM24 18H36V28H24ZM36 8H46V18H36ZM12 28H24V38H12ZM36 28H46V38H36Z'));
+ const words={one:'1',two:'2',three:'3',four:'4',five:'5',six:'6'};
+ const out=[];
+ const card=(kind,svg,g='',danger=false)=>{
+  out.push('<div class="pace-sign" aria-hidden="true" data-kind="'+(danger?'hazard':kind)+'" data-grade="'+g+'" data-next="'+(out.length?'true':'false')+'">'+svg+'<span class="pace-grade">'+g+'</span></div>');
+ };
+ for(const e of note.events?.length?note.events:[note]){
+  const t=String(e.text||'').toLowerCase();
+  const bend=/^(left|right) (one|two|three|four|five|six)\b/.exec(t),hp=/^(hairpin|square) (left|right)\b/.exec(t);
+  if(bend){const g=words[bend[2]];card('turn',turn(g,bend[1]==='left'),g);}
+  else if(hp){const g=hp[1]==='hairpin'?'HP':'SQ';card('turn',turn(g,hp[2]==='left'),g);}
+  else if(t.includes('jump'))card('crest',jump,'',t.includes('caution'));
+  else if(t.includes('crest'))card('crest',crest,'',t.includes('caution'));
+  else if(t.includes('finish'))card('finish',finish);
+  else if(/ice|snow/.test(t))card('surface',snow,'',t.includes('caution'));
+  else if(/water splash/.test(t))card('surface',water,'',true);
+  else if(/gravel/.test(t))card('surface',gravel);
+  else if(/tarmac/.test(t))card('surface',road,'',/slippery|caution/.test(t));
+  else if(t.includes('grip improves'))card('surface',icon(line('M7 35 L21 21 L30 30 L44 9',5)+fill('M32 9 H44 V21Z')));
+  else card('hazard',caution);
+  const distance=/\b(\d{1,4}) meters\b/.exec(t);
+  if(distance)out.push('<span class="pace-distance" aria-hidden="true">'+distance[1]+'</span>');
+ }
+ // A straight distance may belong to the compound note rather than to an event.
+ const distance=String(note.text||'').match(/, (\d{1,4}) meters$/);
+ if(distance&&!out.some(x=>x.includes('pace-distance')))out.push('<span class="pace-distance" aria-hidden="true">'+distance[1]+'</span>');
+ return out.join('');
+}
+
 class RallyPaceGuideV92{
  constructor(owner){this.owner=owner;this.cursor=null;this.program=null;this.identity=null;this.seek=-1;this.recovered=-1;this.captionUntil=-1;this.pending=null;this.voice=null;this.ctx=null;this.buffer=null;this.loadJob=null;this.currentCue=null;this.stageActive=false;
   this.enabled=true;this.volume=.75;try{const p=JSON.parse(localStorage.getItem('rally.paceV92')||'null');if(p&&typeof p.enabled==='boolean')this.enabled=p.enabled;if(p&&[0,.25,.5,.75,1].includes(p.volume))this.volume=p.volume}catch{}
  }
  element(){return typeof document!=='undefined'?document.getElementById?.('rally-pacenote-v92'):null;}
- caption(cue){const el=this.element();if(!el)return;if(!cue||!this.enabled){el.hidden=true;return;}const text=cue.note.text[0].toUpperCase()+cue.note.text.slice(1);const span=el.querySelector?.('span');if(span&&span.textContent!==text)span.textContent=text;el.setAttribute?.('data-caution',String(cue.note.priority===3));el.hidden=false;}
+ caption(cue){const el=this.element();if(!el)return;if(!cue||!this.enabled){el.hidden=true;return;}if(el.dataset?.note!==cue.note.text){el.innerHTML=rallyPaceSignsV112(cue.note);el.setAttribute?.('data-note',cue.note.text);el.setAttribute?.('aria-label',cue.note.text);}el.hidden=false;}
  prefs(){try{localStorage.setItem('rally.paceV92',JSON.stringify({enabled:this.enabled,volume:this.volume}))}catch{};}
  setEnabled(v){this.enabled=!!v;this.prefs();if(!v)this.reset();else this.ensureBank();}
  setVolume(v){if(![0,.25,.5,.75,1].includes(v))return;this.volume=v;this.prefs();if(!v)this.stop();else this.ensureBank();}
@@ -22384,7 +22501,7 @@ function padMenuItems(scope){
  const ids=scope==="trial-result"?["regional-trial-retry","regional-trial-leave"]:scope==="preview"?["drive","menu-music-enable","stage-open","garage-open","graphics-main","damage-main","install-app","mode","camera","camera-adjust","sound","full","pause"]:
  scope==="pause"?["resume","recover","restart","regional-trial-exit","watch","stage-pause","garage-pause","world-pause","mode-pause","brake-assist","vibration","graphics-pause","damage-pause","pace-enabled-v92","pace-volume-v92","steering-sensitivity","handling-balance","handling-reset"]:
  scope==="finish"?["again","replay","stage-finish","garage-finish"]:
- scope==="replay"?["replay-play","replay-restart","replay-back5","replay-next5","replay-view-cinematic","replay-view-chase","replay-view-driver","replay-view-behind","replay-view-roof","replay-adjust","replay-sound","replay-exit"]:["stage-back"];
+ scope==="replay"?["replay-play","replay-restart","replay-back5","replay-next5","replay-view-cinematic","replay-view-television","replay-view-dynamic","replay-view-body","replay-view-chase","replay-view-driver","replay-view-behind","replay-view-roof","replay-adjust","replay-sound","replay-exit"]:["stage-back"];
  const a=ids.map(V);
  if(scope==="tour")a.push(...V("stage-list").querySelectorAll("button"));
  return a.filter(b=>b&&!b.hidden&&!b.disabled&&(typeof b.getClientRects!=="function"||b.getClientRects().length>0));
@@ -23058,7 +23175,7 @@ function stageUI(){
 /* Finish replay controls. The completed player car T is preserved throughout;
  * only the separate timeline state is sent to the renderer/audio system. */
 let rallyTape=null,rallyReplay=null;
-const replayViewNames={cinematic:"Cinematic",chase:"Chase",driver:"Cockpit",behind:"Behind driver",roof:"Roof camera"};
+const replayViewNames={cinematic:"Cinematic",television:"TV Broadcast",dynamic:"Dynamic",body:"Door cam",chase:"Chase",driver:"Cockpit",behind:"Behind driver",roof:"Roof camera"};
 function replayAudioBaseline(state){
  // Reset occurrence counters before seeking, so a forward scrub does not
  // fire every skipped landing/impact or a false change of gear.
