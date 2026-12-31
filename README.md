@@ -4,9 +4,13 @@
 
 *Hero illustration is photorealistic concept art; the gameplay and garage images below are actual engine renders.*
 
-**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=116)** · Desktop and mobile
+**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=117)** · Desktop and mobile
 
 Explore a 576 km² open world based on the supplied map's traced road network, or race eight timed WRC-inspired stages from Welsh mud to Swedish snow. Formerly Fir Pass Rally; the original public URL remains valid.
+
+## V117 · Persistent fullscreen
+
+A permanent same-origin fullscreen shell remains in place through menu, map, garage, stage, Open World and results navigation. Fullscreen is on by default; an explicit toggle off persists. Browsers still require a genuine gesture for initial fullscreen or recovery after a system exit. [Navigation and offline regression checks](docs/fullscreen-v117.md).
 
 ## V116 · Live rain particles and world-scale erosion
 
