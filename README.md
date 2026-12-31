@@ -4,9 +4,13 @@
 
 *Hero illustration is photorealistic concept art; the gameplay and garage images below are actual engine renders.*
 
-**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=109)** · Desktop and mobile
+**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=110)** · Desktop and mobile
 
 Explore a 576 km² open world based on the supplied map's traced road network, or race eight timed WRC-inspired stages from Welsh mud to Swedish snow. Formerly Fir Pass Rally; the original public URL remains valid.
+
+## V110 · Real scanned vegetation and terrain
+
+New CC0 Poly Haven pine/fir foliage materials and artist-made fern geometry, optimized for the same rendering budget. Scanned ground surfaces add natural variation to forest and rock terrain. [Matched native gameplay comparisons and audit](docs/audit-v110/README.md).
 
 ## V109 · Toyota Supra DEKZTRAX #34
 

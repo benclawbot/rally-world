@@ -1,0 +1,45 @@
+{
+  "verified": [
+    {
+      "stage": "fir-pass",
+      "speed": 71.23795169695829,
+      "drawCalls": 1687
+    },
+    {
+      "stage": "ouninpohja",
+      "speed": 63.45825617947129,
+      "drawCalls": 1201
+    },
+    {
+      "stage": "fafe",
+      "speed": 58.28144413172999,
+      "drawCalls": 855
+    },
+    {
+      "stage": "monte-lerno",
+      "speed": 55.90074630920282,
+      "drawCalls": 1236
+    },
+    {
+      "stage": "turini-entrevaux",
+      "speed": 67.17831912629089,
+      "drawCalls": 1338
+    },
+    {
+      "stage": "vargasen",
+      "speed": 55.78171618898736,
+      "drawCalls": 1409
+    },
+    {
+      "stage": "panzerplatte",
+      "speed": 65.77970244082925,
+      "drawCalls": 1222
+    },
+    {
+      "stage": "sweet-lamb",
+      "speed": 56.021718433782446,
+      "drawCalls": 1309
+    }
+  ],
+  "passed": true
+}

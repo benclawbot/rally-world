@@ -1,0 +1,1 @@
+{"meshTriangles":298720,"roles":[23,3,17,1,24,4,25,31,30,12,26,27,28,29,2],"joints":[0,3,1,4,2],"worldGarageCount":7,"stageGarageCount":4,"worldDriveSpeedKmh":63.87692626254241,"drawCalls":836,"passed":true,"verification":"Production UI/physics and asset decoding with instrumented WebGL; actual native GLES screenshot separate."}

@@ -1,0 +1,47 @@
+{
+  "wrc": {
+    "before": {
+      "draws": 1323,
+      "trianglesAcrossPasses": 5833298,
+      "maxTextureUnit": 31
+    },
+    "after": {
+      "draws": 1323,
+      "trianglesAcrossPasses": 5821046,
+      "maxTextureUnit": 31
+    },
+    "commands": 4357,
+    "linkedPrograms": 23,
+    "resolution": [
+      1600,
+      900
+    ]
+  },
+  "world": {
+    "before": {
+      "draws": 444,
+      "trianglesAcrossPasses": 1257533,
+      "maxTextureUnit": 30
+    },
+    "after": {
+      "draws": 444,
+      "trianglesAcrossPasses": 1255711,
+      "maxTextureUnit": 30
+    },
+    "commands": 10029,
+    "linkedPrograms": 25,
+    "resolution": [
+      1600,
+      900
+    ],
+    "camera": [
+      -11255.82535217114,
+      -2597.312027633661,
+      567.8482230841993,
+      10
+    ]
+  },
+  "renderer": "Mesa native EGL/GLES llvmpipe software",
+  "glErrors": 0,
+  "physicalDeviceFPSVerified": false
+}

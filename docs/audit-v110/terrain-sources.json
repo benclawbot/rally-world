@@ -1,0 +1,51 @@
+{
+  "atlas": "world-macro-ground-v110.webp",
+  "layout": "2x2 512px cells, 496px periodic content; RGB diffuse (no synthetic textures)",
+  "materials": [
+    {
+      "tile": 0,
+      "asset": "rocky_terrain_02",
+      "license": "CC0 https://polyhaven.com/license",
+      "source": "https://polyhaven.com/a/rocky_terrain_02",
+      "original_file": "rocky_terrain_02_diff_2k.jpg",
+      "sha256": "9b042fe0618ffbc3650592456d7d8d265ba9a1cb5ce802f5f1d86b7ee79508a1",
+      "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rocky_terrain_02/rocky_terrain_02_diff_2k.jpg",
+      "md5": "68f9c94575ff3c3512be9b010eb03f0e",
+      "bytes": 3232826
+    },
+    {
+      "tile": 1,
+      "asset": "forrest_ground_01",
+      "license": "CC0 https://polyhaven.com/license",
+      "source": "https://polyhaven.com/a/forrest_ground_01",
+      "original_file": "forrest_ground_01.jpg",
+      "sha256": "3dd6875cb3908e022a3c45ebbffa5e84c670ff2691fbbb6dc9ea4bff88523800",
+      "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forrest_ground_01/forrest_ground_01_diff_1k.jpg",
+      "md5": "236e7d928f5e357a194fd92de189cbe4",
+      "bytes": 833711
+    },
+    {
+      "tile": 2,
+      "asset": "aerial_rocks_04",
+      "license": "CC0 https://polyhaven.com/license",
+      "source": "https://polyhaven.com/a/aerial_rocks_04",
+      "original_file": "aerial_rocks_04.jpg",
+      "sha256": "5ac472016a6740bd3c62b1d719bf128e0659022fb35853f4e847737522337ffa",
+      "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/aerial_rocks_04/aerial_rocks_04_diff_1k.jpg",
+      "md5": "7ca11c8d520150d14c193056420ac086",
+      "bytes": 841479
+    },
+    {
+      "tile": 3,
+      "asset": "snow_field_aerial",
+      "license": "CC0 https://polyhaven.com/license",
+      "source": "https://polyhaven.com/a/snow_field_aerial",
+      "original_file": "snow_field_aerial.jpg",
+      "sha256": "902e1fef8f1bcc2f158fbb118239e29159978fd7b8e241d2d0f404b8dbecf718",
+      "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/snow_field_aerial/snow_field_aerial_col_1k.jpg",
+      "md5": "62563cb0342c3428295342cb2b9f593b",
+      "bytes": 754873
+    }
+  ],
+  "atlasSha256": "611b505410008f8ce39da386a070d4db3784dedc43b0495ce6a413e7b7ed9bd0"
+}
