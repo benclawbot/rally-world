@@ -1,0 +1,10 @@
+{
+  "rootTests": 30000,
+  "binsRejected": 21152,
+  "individualRootsProvenOutside": 338432,
+  "boundaryTests": 1000,
+  "pageMasks": 65536,
+  "unbatchedCalls": 267612,
+  "batchedCalls": 65450,
+  "savedCalls": 202162
+}

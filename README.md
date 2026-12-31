@@ -867,3 +867,6 @@ With Playwright and Chrome installed, run `node tools/test_views_browser.cjs` fo
 [Poly Haven](https://polyhaven.com/license) supplied CC0 sky panoramas and scanned terrain materials. See the [per-stage asset list](tools/stages/SCENERY.md).
 
 Menu music: **Nightly Build Sprint** by Neon Husky, produced by Kristian Arvidsson with Mureka, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Track and license](https://neonhusky.dev/tracks/nightly-build-sprint/) · [Asset attribution](dist/assets/MENU-MUSIC-LICENSE.txt). Game code and assets are published here by their owner; no blanket third-party license is implied.
+
+### V108 — real-time optimization audit
+Conservative range culling, optional world terrain multi-draw, pooled foliage worklists and narrowly scoped dead-code removal, without changing approved graphics or sound. All twelve techniques, their current implementation and quality guardrails are documented in [the game-performance skill](skills/game-performance/SKILL.md); see [V108 validation](docs/audit-v108/README.md). Previous immutable builds remain available.

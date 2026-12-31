@@ -21,6 +21,12 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
  */
 (()=>{
+// V108: lower distance bound for exact root-range rejection. Non-finite
+// data fails open, and the margin protects floating-point boundary cases.
+const RallyRootRangeV108=(x,z,minX,minZ,maxX,maxZ,range)=>{
+ const dx=Math.max(0,minX-x,x-maxX),dz=Math.max(0,minZ-z,z-maxZ);
+ return dx*dx+dz*dz>(range+.002)*(range+.002);
+};
 const rallyGeometryWorkerFileV85='world-geometry-worker-3d896b3e83123d79.js';
 /* V85: track the exact files requested by the loader, even before the SW controls
    first navigation. Never patch window.fetch or cache media, ads or external URLs. */
@@ -7306,35 +7312,6 @@ globalThis.RallyWorldTrafficRender=(()=>{
  float fog=1.-exp(-(0.0004+.009*weather.y)*length(P+(pose.xyz-eye)));rgb=mix(rgb,pow(air,vec3(2.2)),fog);
  ${'HDR_REPLACE'}outColor=vec4(rgb,alpha);}
  `;
-function planCloseBudget(cars,previous=null,opts={}){
- const enter=opts.enter??10,exit=opts.exit??14,donorEnter=opts.donorEnter??45,donorExit=opts.donorExit??39,hold=opts.hold??.55,now=opts.now??0;
- const items=cars.map(c=>({...c,current:c.base}));
- const total=(arr)=>arr.reduce((s,c)=>[s[0]+c.current.tri,s[1]+c.current.vert],[0,0]);
- const base=total(items),oldSeen=new Set(previous?.shown||[]),oldDonors=new Set(previous?.donors||[]);
- const finish=(focus=null,donors=[])=>({focus,donors,shown:items.map(c=>c.id),switched:(focus!==previous?.focus)?now:(previous?.switched??now),items:items.map(c=>({id:c.id,model:c.current.name,tri:c.current.tri,vert:c.current.vert})),base,total:total(items)});
- if(opts.small||opts.disabled||!items.length)return finish();
- const eligible=items.filter(c=>c.close&&c.base.name==='near'&&c.distance<=(c.id===previous?.focus?exit:enter));
- eligible.sort((a,b)=>(a.id===previous?.focus?-1:b.id===previous?.focus?1:a.distance-b.distance));
- let focus=eligible[0];if(!focus)return finish();
- // No visible parked-car upgrade: do not replace stable model in the
- // middle of a stationary camera inspection. First appearance or motion.
- if(focus.id!==previous?.focus&&oldSeen.has(focus.id)&&(!focus.moving||now-(previous?.switched??-1e9)<hold))return finish();
- const donors=items.filter(c=>c.id!==focus.id&&c.base.name==='near'&&c.far&&c.distance>=(oldDonors.has(c.id)?donorExit:donorEnter));
- donors.sort((a,b)=>(oldDonors.has(a.id)&&!oldDonors.has(b.id)?-1:!oldDonors.has(a.id)&&oldDonors.has(b.id)?1:b.distance-a.distance));
- const delta=[focus.close.tri-focus.base.tri,focus.close.vert-focus.base.vert];let saved=[0,0],chosen=[];
- for(const c of donors){if(c.base.tri<c.far.tri||c.base.vert<c.far.vert)continue;
-  // Donor already demoted is stable, otherwise never downgrade a
-  // stationary visible donor; require actual camera/car movement.
-  if(!oldDonors.has(c.id)&&oldSeen.has(c.id)&&!c.moving)continue;
-  chosen.push(c);saved[0]+=c.base.tri-c.far.tri;saved[1]+=c.base.vert-c.far.vert;
-  if(saved[0]>=delta[0]&&saved[1]>=delta[1])break;
- }
- if(saved[0]<delta[0]||saved[1]<delta[1])return finish();
- focus.current=focus.close;for(const c of chosen)c.current=c.far;
- const result=finish(focus.id,chosen.map(c=>c.id));if(result.total[0]>base[0]||result.total[1]>base[1])throw Error('strict same-frame budget exceeded');
- return result;
-}
-
 const CAP=[585420,348072],RESERVE=[97570,58012];
 function planSourceBudget(cars,previous=null,opts={}){
  const now=opts.now??0,enter=opts.enter??76,exit=opts.exit??90,minPromote=opts.minPromote??45,hold=opts.hold??.65,donorEnter=opts.donorEnter??58,donorExit=opts.donorExit??52;
@@ -16799,6 +16776,11 @@ function create(gl,world,loaded,params={}){const assets=loaded['world.assets']||
  // Only already-visible contiguous index ranges share a draw; no invisible cells are submitted.
  const leanWorld=globalThis.GraphicsSettings?.integrated?.()||globalThis.GraphicsSettings?.level?.()<2||globalThis.GraphicsSettings?.requested?.()==='auto';
  const pagesV69=new Map(),activePagesV69=[],otherMeshesV69=[];
+ // Optional multi-draw: every terrain page still owns its original VAO and
+ // only the contiguous, individually visible slots may be submitted.
+ const pageMultiV108=gl.getExtension?.('WEBGL_multi_draw');
+ const pageCountsV108=new Int32Array(16),pageOffsetsV108=new Int32Array(16);
+ let pageRangesV108=0;
  // LOW_WORLD_SHOULDERS_V69: full pavement, junctions & contact stay intact. At very
  // large distances contract only redundant intermediate transverse shoulder strips.
  // No tile load or geometry swap on approach: both IBOs are already resident.
@@ -16842,11 +16824,15 @@ function create(gl,world,loaded,params={}){const assets=loaded['world.assets']||
    if(!p.live){pagesV69.delete(p.key);allocV69-=p.bytes;gl.deleteBuffer(p.vbo);gl.deleteBuffer(p.ibo);gl.deleteVertexArray(p.vao);}
  }
  function submitPagesV69(){
-   let calls=0;
+   let calls=0;pageRangesV108=0;
    for(const p of activePagesV69){
-    const mask=p.visible&p.live;gl.bindVertexArray(p.vao);
+    const mask=p.visible&p.live;gl.bindVertexArray(p.vao);let n=0;
     for(let i=0;i<16;){if(!(mask&(1<<i))){i++;continue;}const first=i++;while(i<16&&(mask&(1<<i)))i++;
-     gl.drawElements(gl.TRIANGLES,(i-first)*p.count,p.type,first*p.count*p.ibytes);calls++;}
+     pageCountsV108[n]=(i-first)*p.count;pageOffsetsV108[n++]=first*p.count*p.ibytes;}
+    pageRangesV108+=n;
+    if(n>1&&pageMultiV108?.multiDrawElementsWEBGL){
+     pageMultiV108.multiDrawElementsWEBGL(gl.TRIANGLES,pageCountsV108,0,p.type,pageOffsetsV108,0,n);calls++;
+    }else for(let i=0;i<n;i++){gl.drawElements(gl.TRIANGLES,pageCountsV108[i],p.type,pageOffsetsV108[i]);calls++;}
     p.visible=0;
    }
    activePagesV69.length=0;return calls;
@@ -17226,10 +17212,10 @@ function create(gl,world,loaded,params={}){const assets=loaded['world.assets']||
   for(const m of roads){gl.bindVertexArray(m.vao);gl.drawElements(gl.TRIANGLES,m.count,m.indexType??gl.UNSIGNED_INT,0);}
   gl.disable(0x8037);gl.drawBuffers([gl.COLOR_ATTACHMENT0]);
  }
- function draw(program,matrix,pass){bind(program,matrix,pass);stats.draws=0;if(pass===0){horizonReady=true;horizonValid=buildFoliageHorizon(frame?.eye,matrix);stats.horizonTerrainHidden=0;}const stage=typeof RallyStage!=='undefined'?RallyStage:null,planes=stage?.landscapePlanes(matrix,drawPlanes,5),bucket=drawBuckets[pass===3?2:pass===1||pass===2?1:0];for(const t of bucket){for(const m of [t.terrain,t.road,t.objects])if(m&&(!planes||stage.insideLandscape(m.bounds,planes))){if(pass===0&&horizonValid&&horizonHidesMesh(m)){stats.horizonTerrainHidden++;continue;}if(leanWorld){
+ function draw(program,matrix,pass){bind(program,matrix,pass);stats.draws=0;if(pass===0){horizonReady=true;horizonValid=buildFoliageHorizon(frame?.eye,matrix);stats.horizonTerrainHidden=0;}const stage=typeof RallyStage!=='undefined'?RallyStage:null,planes=stage?.landscapePlanes(matrix,drawPlanes,5),bucket=drawBuckets[pass===3?2:pass===1||pass===2?1:0];for(const t of bucket){for(let part=0;part<3;part++){const m=part===0?t.terrain:part===1?t.road:t.objects;if(m&&(!planes||stage.insideLandscape(m.bounds,planes))){if(pass===0&&horizonValid&&horizonHidesMesh(m)){stats.horizonTerrainHidden++;continue;}if(leanWorld){
   if(m.page){const p=m.page;if(!p.visible)activePagesV69.push(p);p.visible|=1<<m.slot;}
   else otherMeshesV69.push(m);
- }else {gl.bindVertexArray(m.vao);gl.drawElements(gl.TRIANGLES,m.count,m.indexType,0);stats.draws++;}}}
+ }else {gl.bindVertexArray(m.vao);gl.drawElements(gl.TRIANGLES,m.count,m.indexType,0);stats.draws++;}}}}
  if(leanWorld){
   const batches=submitPagesV69();stats.draws+=batches;
   let fcount=0,fsaved=0,ferr=0;for(const m of otherMeshesV69){
@@ -17240,7 +17226,7 @@ function create(gl,world,loaded,params={}){const assets=loaded['world.assets']||
   if(pass===0)stats.lowShoulders={tiles:fcount,trianglesSaved:fsaved,conservativeHeightErrorMetres:ferr};
   otherMeshesV69.length=0;
   (stats.lowPages??={}).allocated=allocV69;stats.lowPages.used=usedV69;stats.lowPages.count=pagesV69.size;
-  if(pass===0)stats.lowPages.mainPageDraws=batches;
+  if(pass===0){stats.lowPages.mainPageDraws=batches;stats.lowPages.mainPageRanges=pageRangesV108;}
  }}
  // CPU-only plant packet cache. All bounds describe the existing insidePlant
  // predicate; conservative reject/accept with a guard to keep edge decisions
@@ -17257,7 +17243,7 @@ function create(gl,world,loaded,params={}){const assets=loaded['world.assets']||
   }
   h={boxes:[...parents.values()].map(v=>v.box),visible:new Uint8Array(parents.size),ids};coverPagesV85.set(p,h);return h;
  }
- let foliageTiles=null;
+ let foliageTiles=null;const foliageTileListV108=[],foliageTilePoolV108=[];
  function foliageBox(){return {lo:[Infinity,Infinity,Infinity],hi:[-Infinity,-Infinity,-Infinity],r0:Infinity,r1:0,d0:Infinity,d1:0,u0:Infinity,u1:0,status:1};}
  function foliageAdd(b,x,z,y,r,d,u){const a=b.lo,v=b.hi;
   if(x<a[0])a[0]=x;if(x>v[0])v[0]=x;if(z<a[1])a[1]=z;if(z>v[1])v[1]=z;if(y<a[2])a[2]=y;if(y>v[2])v[2]=y;
@@ -17285,13 +17271,13 @@ function create(gl,world,loaded,params={}){const assets=loaded['world.assets']||
   for(let i=0;i<source.length;i+=16){const x=source[i],z=source[i+1],y=source[i+2],key=Math.floor(x/32)+':'+Math.floor(z/32);let b=bins.get(key);
    if(!b){b=foliageBox();bins.set(key,b);}foliageAdd(b,x,z,y,2,0,2);foliageAdd(all,x,z,y,2,0,2);rows.push({i,b});}
   t={bins:[...bins.values()],rows,all};foliageVergeCache.set(source,t);return t;}
- function foliageFrameTiles(){if(foliageTiles)return foliageTiles;foliageTiles=[];
+ function foliageFrameTiles(){if(foliageTiles)return foliageTiles;foliageTiles=foliageTileListV108;foliageTiles.length=0;
   for(const t of tiles.values()){
    const tx=(t.ix+.5)*TILE,tz=(t.iz+.5)*TILE,td=Math.hypot(tx-cx,tz-cz);
    // Once per frame across all reflection, main and shadow passes.
    if(!pcActive&&td>(small?790:1010)){if(t.floraPatch)t.floraPatch=null;if(t.floraTask)t.floraTask=null;}
-   if(td<=(small?1680:2070))foliageTiles.push({t,td});
-  }return foliageTiles;}
+   if(td<=(small?1680:2070)){const i=foliageTiles.length,row=foliageTilePoolV108[i]??=( {t:null,td:0} );row.t=t;row.td=td;foliageTiles.push(row);}
+  }for(let i=foliageTiles.length;i<foliageTilePoolV108.length;i++)foliageTilePoolV108[i].t=null;return foliageTiles;}
  function foliageVisible(td,pass){return pass===3?td<=380&&td<440:(pass===1||pass===2)?td<1100:true;}
  function foliageEase(v){v=clamp(v,0,1);return v*v*(3.-2.*v);}
  const foliageClock=typeof performance!=='undefined'&&performance.now?()=>performance.now():()=>Date.now();
@@ -17328,7 +17314,7 @@ function create(gl,world,loaded,params={}){const assets=loaded['world.assets']||
   v[o]=a;v[o+1]=b;v[o+2]=c;v[o+3]=d;v[o+4]=e;v[o+5]=f;v[o+6]=g;v[o+7]=h;v[o+8]=i;v[o+9]=j;v[o+10]=k;v[o+11]=l;v[o+12]=m;v[o+13]=n;v[o+14]=p;v[o+15]=q;}
  const stream=n=>({length:0,data:new Float32Array(n===12?256:1024),push:n===12?foliagePush12:foliagePush16});
  const configuredPlantVAOs=new Set;
- const plantStreams={groups:Array.from({length:26},()=>stream(12)),crowns:stream(16),brush:stream(16),blades:stream(16),cpu:new Float32Array(32768),allocation:0};
+ const plantStreams={groups:Array.from({length:26},()=>stream(12)),crowns:stream(16),brush:stream(16),blades:stream(16),cpu:new Float32Array(32768),allocation:0,streams:[],offsets:[]};
  function drawPlants(mesh,card,matrix,pass,f,cfg){const groups=plantStreams.groups,cards=plantStreams.crowns,shrubs=plantStreams.brush,vergeCards=plantStreams.blades;while(groups.length<cfg.plantMeta.length)groups.push(stream(12));for(const g of groups)g.length=0;cards.length=shrubs.length=vergeCards.length=0;
  const stage=typeof RallyStage!=='undefined'?RallyStage:null,planes=stage?.landscapePlanes(matrix,plantPlanes,6),eco=globalThis.WorldUnderstory;let warmed=0;const ease=foliageEase,occlusion=pass===0&&(horizonReady?horizonValid:buildFoliageHorizon(f.eye,matrix));let hidden=0;
  for(const {t,td} of foliageFrameTiles()){
@@ -17337,7 +17323,7 @@ function create(gl,world,loaded,params={}){const assets=loaded['world.assets']||
   if(td<treeLimit+182){
    const roots=globalThis.WorldEcology&&!t.flora?(t.ecologyTreeRoots??=features(world,t.ix,t.iz,assets,{far:false})):t.features,
     packet=foliageTreePackets(roots),status=foliageBounds(packet.all,planes);
-   if(status){for(const b of packet.bins)b.status=status===2?2:foliageBounds(b,planes);
+   if(status){for(const b of packet.bins)b.status=RallyRootRangeV108(cx,cz,b.lo[0],b.lo[1],b.hi[0],b.hi[1],treeLimit)?0:status===2?2:foliageBounds(b,planes);
     for(const rec of packet.rows){
      const {p,b}=rec;if(!b.status)continue;
      if(b.status===1&&planes&&!stage.insidePlant(planes,p.x,p.z,p.y,12,2,35))continue;
@@ -17422,7 +17408,7 @@ function create(gl,world,loaded,params={}){const assets=loaded['world.assets']||
   for(const {t,td} of foliageFrameTiles()){if(!foliageVisible(td,pass)||td>far+Math.SQRT2*TILE*.5)continue;
    const source=pcActive?(pcGet(t)?.verge||t.vergeCards):(t.vergeCards??=globalThis.WorldVerge.cards(world,t.ix,t.iz,(w,x,z)=>driveHeight(w,x,z),{small}));if(!source)continue;
    const packet=foliageVergePackets(source),status=foliageBounds(packet.all,planes);if(!status)continue;
-   for(const b of packet.bins)b.status=status===2?2:foliageBounds(b,planes);
+   for(const b of packet.bins)b.status=RallyRootRangeV108(cx,cz,b.lo[0],b.lo[1],b.hi[0],b.hi[1],far)?0:status===2?2:foliageBounds(b,planes);
    for(const rec of packet.rows){if(!rec.b.status)continue;const i=rec.i,x=source[i],z=source[i+1],y=source[i+2],dx=x-cx,dz=z-cz;
     if(dx*dx+dz*dz>(far+.001)**2)continue;const d=Math.hypot(dx,dz);
     if(d>=far||rec.b.status===1&&planes&&!stage.insidePlant(planes,x,z,y,2,0,2))continue;let fade=1-clamp((d-near)/(far-near),0,1);fade=fade*fade*(3-2*fade);
@@ -17437,10 +17423,13 @@ function create(gl,world,loaded,params={}){const assets=loaded['world.assets']||
  if(pass===0)foliageWarm();
  // Aggregate visible instance rows into one VBO upload per render pass.
  // Species/LODs share geometry: no per-stem draw calls, buffers or textures.
- const streams=[cards,shrubs,vergeCards,...groups],floatCount=streams.reduce((n,a)=>n+a.length,0);
+ const streams=plantStreams.streams;streams[0]=cards;streams[1]=shrubs;streams[2]=vergeCards;
+ let floatCount=cards.length+shrubs.length+vergeCards.length;
+ for(let i=0;i<groups.length;i++){streams[i+3]=groups[i];floatCount+=groups[i].length;}
+ streams.length=groups.length+3;
  if(!floatCount)return;
  let cpu=plantStreams.cpu;if(cpu.length<floatCount){let n=cpu.length;while(n<floatCount)n*=2;cpu=plantStreams.cpu=new Float32Array(n);}
- let at=0;const offsets=[];for(const a of streams){offsets.push(at*4);if(a.length)cpu.set(a.data.subarray(0,a.length),at);at+=a.length;}
+ let at=0;const offsets=plantStreams.offsets;for(let i=0;i<streams.length;i++){const a=streams[i];offsets[i]=at*4;if(a.length)cpu.set(a.data.subarray(0,a.length),at);at+=a.length;}
  gl.bindBuffer(gl.ARRAY_BUFFER,plantBuffer);if(plantStreams.allocation<cpu.byteLength){gl.bufferData(gl.ARRAY_BUFFER,cpu.byteLength,gl.DYNAMIC_DRAW);plantStreams.allocation=cpu.byteLength;}
  gl.bufferSubData(gl.ARRAY_BUFFER,0,cpu,0,floatCount);
  const attributes=(vao,n,stride,base)=>{const fresh=!configuredPlantVAOs.has(vao);for(let k=0;k<n;k++){if(fresh)gl.enableVertexAttribArray(5+k);gl.vertexAttribPointer(5+k,4,gl.FLOAT,false,stride,base+k*16);if(fresh)gl.vertexAttribDivisor(5+k,1);}if(fresh)configuredPlantVAOs.add(vao);};
@@ -20547,8 +20536,12 @@ const plantBounds=Je.map((W,A)=>{
  for(let k=0,j=0;k<W.length;k+=12){
   sizes[j++]=rScale*Math.hypot(W[k+4],W[k+5]);sizes[j++]=W[k+6]*hi;sizes[j++]=W[k+6]*lo;
  }
- const pages=rootPages[A].map(([begin,end,bx,by,Bx,By,bz,Bz,bxy,bsz])=>
-  [begin,end,bx-rScale*bxy,by-rScale*bxy,bz+bsz*lo,Bx+rScale*bxy,By+rScale*bxy,Bz+bsz*hi]);
+ const pages=rootPages[A].map(([begin,end,bx,by,Bx,By,bz,Bz,bxy,bsz])=>{
+  const page=[begin,end,bx-rScale*bxy,by-rScale*bxy,bz+bsz*lo,Bx+rScale*bxy,By+rScale*bxy,Bz+bsz*hi];
+  let fixed=false;
+  for(let i=begin/12;i<end/12;i++)if(fixedTrees[A][i]){fixed=true;break;}
+  page.rootV108=[bx,by,Bx,By,fixed];return page;
+ });
  return {sizes,pages};
 });
 let Ct=e["ranges.json"],Le=cockpit.groups,$e=x=>t.activeTexture(t.TEXTURE0+textureUnit(x));function at(x,L=!1,E=!1){$e(x);let R=t.createTexture();t.bindTexture(U,R);for(let P of[t.TEXTURE_WRAP_S,t.TEXTURE_WRAP_T])t.texParameteri(U,P,E?t.REPEAT:t.CLAMP_TO_EDGE);return t.texParameteri(U,t.TEXTURE_MIN_FILTER,L?t.LINEAR_MIPMAP_LINEAR:t.LINEAR),t.texParameteri(U,t.TEXTURE_MAG_FILTER,t.LINEAR),R}// Bake a small trilinearly filtered film look once. Keep neutral pavement
@@ -20740,6 +20733,9 @@ if(dryDrops){Fn.resize(1,1);Fn.use(.5);Fn.filter();}function $t(){
     if(!views.some(v=>RallyStage.insideLandscape(page,v)))continue;
     readyPlants[A].add(page);
    }
+   const [bx,by,Bx,By,fixed]=page.rootV108;
+   const range=RallyProcTrees.isCover(A)?far:limited&&(!stable||!fixed||lowOptics)?(stable&&fixed&&lowOptics?Math.max(far,115):far):Infinity;
+   if(RallyRootRangeV108(x.eye[0],x.eye[1],bx,by,Bx,By,range))continue;
    if(!RallyStage.insideLandscape(page,visible))continue;
    e:for(let K=begin;K<end;K+=12){
     const jt=W[K],ut=W[K+1],nr=W[K+2],Gn=(jt-x.eye[0])**2+(ut-x.eye[1])**2;

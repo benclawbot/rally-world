@@ -1,0 +1,13 @@
+{
+  "fixture": "Open World, prewarmed, fast chase, 640\u00d7360, seed 61, rain weather fixture",
+  "commands": 10711,
+  "exactDrawStateParity": true,
+  "exactBufferBytesSHA256": "51d79e3b5a5f6c73336c0947d9b0d0e081d24547f475f21dd7a2e1a98c8972d3",
+  "maxTextureUnitIndex": 30,
+  "hardwareFPS": null,
+  "nativeGL": "Mesa llvmpipe GLES3.2",
+  "nativeLinkedPrograms": 25,
+  "nativeGLErrors": 0,
+  "nativeDraws": 145,
+  "nativeTriangles": 316082
+}

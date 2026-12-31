@@ -1,0 +1,16 @@
+{
+  "fixture": "Sweet Lamb, chase, eight render poses at 640\u00d7360",
+  "rootFrustumCalls": {
+    "before": 63194,
+    "after": 63194
+  },
+  "landscapeFrustumCalls": {
+    "before": 17774,
+    "after": 6290,
+    "reductionPercent": 64.61122988635086
+  },
+  "commands": 5996,
+  "exactDrawStateParity": true,
+  "exactBufferBytes": true,
+  "hardwareFPS": null
+}
