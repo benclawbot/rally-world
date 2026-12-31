@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#0b1013">
-<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><title>Rally World V108 · Open World &amp; WRC Stages</title><script src="pwa.js" defer></script>
+<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><title>Rally World V109 · Open World &amp; WRC Stages</title><script src="pwa-v109.js" defer></script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:none;-webkit-user-select:none;user-select:none}
 :root{color-scheme:dark;--gold:#ffd255;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;--edge:clamp(17px,2.55vw,52px)}
@@ -602,7 +602,7 @@ body.touch-drive-v103 #mode-pause{display:none}
 <div id="bay"><canvas id="showroom" tabindex="0" aria-label="3D car preview. Drag or use left and right arrows to rotate."></canvas><span id="car-status" role="status"></span>
 <div class="turn-controls"><span>Drag or use the right stick to rotate</span><button id="spin-car">Pause rotation</button></div></div>
 <div id="cars"></div>
-<footer><div><span id="car-note"></span><br><a href="assets/car-credits.txt" target="_blank" rel="noopener">Model credits &amp; licences</a></div><button id="accept-car">Drive this car</button></footer>
+<footer><div><span id="car-note"></span><br><a href="assets/car-credits-v109.txt" target="_blank" rel="noopener">Model credits &amp; licences</a></div><button id="accept-car">Drive this car</button></footer>
 </dialog><!-- STAGE_TOUR -->
 <div id="stage-tour" role="dialog" aria-modal="true" aria-labelledby="stage-chooser-title" hidden>
   <section class="stage-box">
@@ -660,7 +660,7 @@ body.touch-drive-v103 #mode-pause{display:none}
   <aside class="atlas-side" aria-label="Drive configuration">
    <nav class="atlas-tabs" aria-label="Choose driving mode"><button id="atlas-tab-drive" type="button" aria-pressed="true" aria-controls="atlas-drive-pane"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20l5-8 5 1 4-9M13 4h5v5"/></svg></i><span>Free drive</span></button><button id="atlas-tab-race" type="button" aria-pressed="false" aria-controls="atlas-race-pane"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 21V4m1 1h13l-2 4 2 4H6"/><path d="M10 5v8m5-8v4M6 9h11"/></svg></i><span>Regional races</span></button></nav>
    <div id="world-map-actions">
-    <div class="atlas-car-row"><label for="world-map-car"><span>YOUR CAR</span><select id="world-map-car"><optgroup label="Rally cars"><option value="works">Subaru Impreza 22B STi</option><option value="i20">Hyundai i20 WRC</option><option value="gr">Toyota GR Yaris Rally1</option><option value="a3">Audi A3 Sportback</option></optgroup><optgroup label="Road cars"><option value="bmw">BMW M4 F82</option><option value="ferrari">LaFerrari concept</option></optgroup></select></label></div>
+    <div class="atlas-car-row"><label for="world-map-car"><span>YOUR CAR</span><select id="world-map-car"><optgroup label="Rally cars"><option value="works">Subaru Impreza 22B STi</option><option value="i20">Hyundai i20 WRC</option><option value="gr">Toyota GR Yaris Rally1</option><option value="a3">Audi A3 Sportback</option></optgroup><optgroup label="Road cars"><option value="bmw">BMW M4 F82</option><option value="ferrari">LaFerrari concept</option><option value="supra">Toyota Supra DEKZTRAX #34</option></optgroup></select></label></div>
     <section id="atlas-drive-pane" aria-label="Free drive">
      <div class="atlas-side-kicker">01 / EXPLORE</div><h2>Make your own road.</h2><p class="atlas-pane-copy">Pick any starting point. Add a destination or just see where the road takes you.</p>
      <div id="nav-select"><button id="nav-from" type="button"><i aria-hidden="true">A</i> <span>Start point</span></button><button id="nav-to" type="button"><i aria-hidden="true">B</i> <span>Destination</span></button><label for="nav-snap"><input type="checkbox" id="nav-snap"> Snap to road</label><button id="nav-reset" type="button">Reset</button></div>
@@ -686,5 +686,5 @@ body.touch-drive-v103 #mode-pause{display:none}
  <footer class="atlas-footer"><span class="atlas-input-desktop">Mouse: choose point or race · Wheel: zoom</span><span id="map-pad-help">Y opens gamepad commands.</span><span class="atlas-footer-mark">RALLY WORLD <i></i> EXPLORATION</span></footer>
 </section>
 
-<script src="rally-d08dc741a876bd55.js"></script>
+<script src="rally-16db418392b169f4.js"></script>
 </body></html>

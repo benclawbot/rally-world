@@ -4,9 +4,17 @@
 
 *Hero illustration is photorealistic concept art; the gameplay and garage images below are actual engine renders.*
 
-**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=107)** · Desktop and mobile
+**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=109)** · Desktop and mobile
 
 Explore a 576 km² open world based on the supplied map's traced road network, or race eight timed WRC-inspired stages from Welsh mud to Swedish snow. Formerly Fir Pass Rally; the original public URL remains valid.
+
+## V109 · Toyota Supra DEKZTRAX #34
+
+Open World now includes TRINIKZ’s authentic gray widebody Supra, retaining its source decals, signature wing, staggered animated wheels, custom LEDs and original texture charts. Choose it on the map or in the garage. [Native gameplay capture, attribution (CC BY-NC 4.0 noncommercial only), and validation](docs/audit-v109/README.md).
+
+## V108 · Visibility, batching and frame-stability improvements
+
+[Conservative visibility and batching audit](docs/audit-v108/README.md) preserves the shipped visual quality and reduces redundant visibility scanning.
 
 ## V107 · WebGL startup fix
 

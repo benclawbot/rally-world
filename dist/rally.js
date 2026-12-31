@@ -30,7 +30,7 @@ const RallyRootRangeV108=(x,z,minX,minZ,maxX,maxZ,range)=>{
 const rallyGeometryWorkerFileV85='world-geometry-worker-3d896b3e83123d79.js';
 /* V85: track the exact files requested by the loader, even before the SW controls
    first navigation. Never patch window.fetch or cache media, ads or external URLs. */
-const rallyCarPackBytesV96={"a3-wheel-roles-264d62db8917824e.bin.gz":3943653,"gr-wheel-roles-95b898407b889955.bin.gz":3238605,"i20-wheel-roles-a7b51481986b500d.bin.gz":744451,"works-wheel-roles-11621cdce8bed3bb.bin.gz":1323253,"world-traffic/bmw-author-player-487b9c0fb95a.bin.gz":4608468,"world-traffic/ferrari-ao-v66-72a1c2bc0a5a28b0.bin.gz":2275204};
+const rallyCarPackBytesV96={"supra/dekztrax34-f7f5c0e77b145744.bin.gz":5977472,"a3-wheel-roles-264d62db8917824e.bin.gz":3943653,"gr-wheel-roles-95b898407b889955.bin.gz":3238605,"i20-wheel-roles-a7b51481986b500d.bin.gz":744451,"works-wheel-roles-11621cdce8bed3bb.bin.gz":1323253,"world-traffic/bmw-author-player-487b9c0fb95a.bin.gz":4608468,"world-traffic/ferrari-ao-v66-72a1c2bc0a5a28b0.bin.gz":2275204};
 /* ENG02: one bounded first-entry work ledger. Work weights are not a clock or a
    promise of a finish time. Only an observed event may advance a gate. */
 let rallyLoadJobV96=null;
@@ -3682,6 +3682,7 @@ rallyDriveProfiles=Object.freeze({
  gr:{ref:201,gears:[0,40,59,85,126,190.35],scale:1,aero:.00167},
  // Measured F82 DCT gear ratios, 3.462 final drive. Effective 2.05 m wheel rollout.
  bmw:{ref:250,gears:[0,...[4.806,2.593,1.701,1.277,1,.844,.671].map(r=>2.05*.06*(8200*7600/8900)/(3.462*r))],scale:7600/8900,aero:.000302,wheelPower:175,launchAccel:7.75,firstForce:15.6,governor:250},
+ supra:{ref:250,gears:[0,56,88,125,169,215,259],scale:7000/8900,aero:.00055,wheelPower:134,launchAccel:6.2,firstForce:13.2},
  ferrari:{ref:350,gears:[0,76,108,146,187,232,285,345],scale:9250/8900,aero:.0003907,wheelPower:370,launchAccel:10.4,firstForce:20}
 }),rallyDrive=()=>rallyDriveProfiles[RallyStage.sedan.id]||rallyDriveProfiles.works,
 rallyRawRPM=(r,e)=>{const f=rallyDrive();return _e(r)*3.6/(e<0?36:f.gears[Math.min(Math.max(1,e),f.gears.length-1)])*(8200*f.scale)},
@@ -5477,6 +5478,7 @@ const profiles=Object.freeze(Object.fromEntries([
  ['gr',1260,20,140,.9,[1.007,2.227,1.956,1.590],'Toyota GR Yaris 2022 Rally1 minimum'],
  ['i20',1200,20,140,.9,[.910,2.035,1.958,1.443],'2013-2014 WRC regulatory minimum proxy'],
  ['bmw',1537,20,150,1,[.94,2.335,2.335,1.39],'BMW F82 M-DCT running reference'],
+ ['supra',1550,20,150,1,[1.1327000260353088,2.2971999645233154,2.458400011062622,1.34660005569458],'A80 tuned widebody gameplay estimate; not measured'],
  ['ferrari',1500,20,150,1,[1.1895,2.35,2.35,1.229],'restyled LaFerrari concept running estimate']
 ].map(([id,mass,vMin,vWreck,toughness,dims,source])=>[id,Object.freeze({id,mass,vMin,vWreck,toughness,dims:Object.freeze(dims),source})])));
 const profile=profiles.works;
@@ -6589,7 +6591,7 @@ const RallyNav=(()=>{
 const WorldMenu=(()=>{
  let atlasMode="drive",atlasLastTrial=null,driveCursor=null;
  let cursor=null,wasPaused=false,opened=false,canvas,lastRegion="",lastWeather="",lastPad=0,terrainImage=null,zoom=1,zoomCenter={u:.5,v:.5};
- const worldCarIds=["works","i20","gr","a3","bmw","ferrari"];
+ const worldCarIds=["works","i20","gr","a3","bmw","ferrari","supra"];
  function getWorldCar(){const v=V("world-map-car").value;return worldCarIds.includes(v)?v:"works";}
  function rememberedWorldCar(){if(T.c.world&&worldCarIds.includes(RallyStage.sedan.id))return RallyStage.sedan.id;
    try{const id=localStorage.getItem("firPass.worldCar");if(worldCarIds.includes(id))return id;}catch{}
@@ -9685,10 +9687,10 @@ const works={
 };
 const fleet={works,...{"i20": {"file": "i20-wheel-roles-a7b51481986b500d.bin.gz", "vertices": 36672, "triangles": 37647, "sha256": "a7b51481986b500dcd632f30f5d8ec47df94cdced8a3db94be75d495ceefd45d", "paint": "i20-paint.webp", "track": 0.758, "half": 1.2525, "radius": 0.327}, "a3": {"file": "a3-wheel-roles-264d62db8917824e.bin.gz", "vertices": 173225, "triangles": 225142, "sha256": "264d62db8917824e33ee4fe088727ad5fff81e14bd8aedea465276b896f10124", "paint": "a3-paint.webp", "track": 0.848, "half": 1.3245, "radius": 0.321}, "gr": {"file": "gr-wheel-roles-95b898407b889955.bin.gz", "vertices": 124543, "triangles": 146734, "sha256": "95b898407b889955b0164552a1ed29c61dac9f0f4ac52e9b44f5ff20f9d7aad0", "paint": "gr-paint.webp", "track": 0.795, "half": 1.2725, "radius": 0.343}}};
 // WORKS_A3_GEAR_PACE_V35: shared Audi forward power only.
-const streetFleet={"bmw":{"id":"bmw","file":"world-traffic/bmw-author-player-487b9c0fb95a.bin.gz","sha256":"487b9c0fb95ac2529e755ee4892e41d3f2f263d07855c77b621fe7386ae3be94","vertices":281643,"triangles":334322,"track":0.7228347826086956,"half":1.4314565217391304,"radius":0.3005043478260869,"length":4.67,"width":1.88,"height":1.39,"sourceSha256":"39f73ddb23b720c0391cd61b3542a64083c2f27f784c5377ee32b8ffab184859","npc":{"file":"world-traffic/bmw-npc-source-normals-455f30c1f421.bin.gz","sha256":"455f30c1f421971ba6e56fe2c10e110ee82920fd2dee8ff042f6794f12c9c41b","vertices":25788,"triangles":48785},"npcFar":{"file":"world-traffic/bmw-npcFar-source-normals-29b13cdc62d6.bin.gz","sha256":"29b13cdc62d62c7a6c6f6d5868a819886f119a35819d5a9c890689e4d8eee07f","vertices":8425,"triangles":18957},"paint":"world-traffic/bmw-source-livery-a08dead1f4a2.png","npcClose":{"file":"world-traffic/bmw-author-close-8861ce4fda33.bin.gz","sha256":"8861ce4fda331050eaf1db920fff90c7ea29efbb28632a5f4a42db4fa8be754c","vertices":162232,"triangles":241730,"glassTriangles":16388}},"ferrari":{"id":"ferrari","file":"world-traffic/ferrari-ao-v66-72a1c2bc0a5a28b0.bin.gz","sha256":"72a1c2bc0a5a28b02a085fbad4c00c533f29dc107403800221281a8eb381cad8","vertices":147280,"triangles":181740,"track":0.934390364965353,"half":1.3035061976266098,"radius":0.36194443934098103,"length":4.7,"width":2.379,"height":1.229,"sourceSha256":"e00a9c93db2ccd116b433ad0057ad596ecabb92ee99ee9f5139534bc727b8384","npc":{"file":"world-traffic/ferrari-npc-5def7de8e960.bin.gz","sha256":"5def7de8e9604629008747dad88893fac4b4f47d73db746b83b190e2ebb90ebd","vertices":11897,"triangles":20029}}};if(RallyWorld.enabled())Object.assign(fleet,streetFleet);
+const streetFleet={"supra":{"id":"supra","file":"supra/dekztrax34-f7f5c0e77b145744.bin.gz","sha256":"f7f5c0e77b145744846c5bbc1e19ee2f0554caaa9d1d01de77a17a39fc4e1e5c","vertices":301785,"triangles":298720,"paint":"supra/author-atlas-1e45afe53e63dfeb.webp","paintSha":"1e45afe53e63dfeb4e2d293846916d30ebc67cfe3d20a0b25ea40c8eff9c7281","track":0.9108845067478907,"half":1.2769451092794095,"radius":0.36809314250284325,"length":4.7555999755859375,"width":2.2654000520706177,"height":1.34660005569458,"wheelCenters":[[-0.9246717589972813,-1.2769411135699096,0.38818179225577887],[0.9233269372254024,-1.2769491049889092,0.3854964418603644],[-0.8979691595643277,1.278136060761663,0.366737101869663],[0.8975701712045514,1.2757541577971558,0.35946103102324417]],"wheelRadii":[0.3762776563929672,0.3762919932833309,0.36034188931183075,0.35946103102324417],"sourceSha256":"97b648137fc8871f1ef1c763e67a64a866929c759b48c763396ad65778f3e779"},"bmw":{"id":"bmw","file":"world-traffic/bmw-author-player-487b9c0fb95a.bin.gz","sha256":"487b9c0fb95ac2529e755ee4892e41d3f2f263d07855c77b621fe7386ae3be94","vertices":281643,"triangles":334322,"track":0.7228347826086956,"half":1.4314565217391304,"radius":0.3005043478260869,"length":4.67,"width":1.88,"height":1.39,"sourceSha256":"39f73ddb23b720c0391cd61b3542a64083c2f27f784c5377ee32b8ffab184859","npc":{"file":"world-traffic/bmw-npc-source-normals-455f30c1f421.bin.gz","sha256":"455f30c1f421971ba6e56fe2c10e110ee82920fd2dee8ff042f6794f12c9c41b","vertices":25788,"triangles":48785},"npcFar":{"file":"world-traffic/bmw-npcFar-source-normals-29b13cdc62d6.bin.gz","sha256":"29b13cdc62d62c7a6c6f6d5868a819886f119a35819d5a9c890689e4d8eee07f","vertices":8425,"triangles":18957},"paint":"world-traffic/bmw-source-livery-a08dead1f4a2.png","npcClose":{"file":"world-traffic/bmw-author-close-8861ce4fda33.bin.gz","sha256":"8861ce4fda331050eaf1db920fff90c7ea29efbb28632a5f4a42db4fa8be754c","vertices":162232,"triangles":241730,"glassTriangles":16388}},"ferrari":{"id":"ferrari","file":"world-traffic/ferrari-ao-v66-72a1c2bc0a5a28b0.bin.gz","sha256":"72a1c2bc0a5a28b02a085fbad4c00c533f29dc107403800221281a8eb381cad8","vertices":147280,"triangles":181740,"track":0.934390364965353,"half":1.3035061976266098,"radius":0.36194443934098103,"length":4.7,"width":2.379,"height":1.229,"sourceSha256":"e00a9c93db2ccd116b433ad0057ad596ecabb92ee99ee9f5139534bc727b8384","npc":{"file":"world-traffic/ferrari-npc-5def7de8e960.bin.gz","sha256":"5def7de8e9604629008747dad88893fac4b4f47d73db746b83b190e2ebb90ebd","vertices":11897,"triangles":20029}}};if(RallyWorld.enabled())Object.assign(fleet,streetFleet);
 const audiSprintPower=1.024;
 const profiles={
- works:[audiSprintPower,1,1,1],i20:[.956,1.055,1,.94],gr:[1.075,1.02,1.032,.98],a3:[audiSprintPower,.945,1.012,1.095],bmw:[1.10,.97,1.07,1.10],ferrari:[1.26,1.02,1.09,1.02]
+ works:[audiSprintPower,1,1,1],i20:[.956,1.055,1,.94],gr:[1.075,1.02,1.032,.98],a3:[audiSprintPower,.945,1.012,1.095],bmw:[1.10,.97,1.07,1.10],ferrari:[1.26,1.02,1.09,1.02],supra:[1.06,1.025,1.01,1.03]
 };
 let choice="works";
 try{choice=new URLSearchParams(location.search).get("car")||localStorage.getItem("firPass.car")||choice}catch{}
@@ -9742,15 +9744,16 @@ function chaseFrame(frame,car,aspect,profile=roadFeelProfile(car,Math.hypot(car.
  const steer=car.roadWheelAngle??(car.steer*(.465/1.43)/(1+.0047*speed*speed));
  const tyre=[],pivots=[];
  for(const row of [-1,1])for(const s of [-1,1]){
-  const x=s*(sedan.track??.785),y=row*(sedan.half??1.275),r=sedan.radius??.339;
+  const joint=(row>0?2:0)+(s>0?1:0),center=sedan.wheelCenters?.[joint],wheelR=sedan.wheelRadii?.[joint];
+  const x=center?.[0]??s*(sedan.track??.785),y=center?.[1]??row*(sedan.half??1.275),r=center?.[2]??sedan.radius??.339;
   const turn=row>0?Math.atan2(2.55*Math.sin(steer),2.55*Math.cos(steer)-x*Math.sin(steer)):0;
   const longitudinal=y*Math.cos(yaw)-x*Math.sin(yaw),across=x*Math.cos(yaw)+y*Math.sin(yaw);
   const ground=yn(car,longitudinal,across);
   const world=new C(x,y,r).applyMatrix4(model);
-  const dz=car.airborne?-Math.min(.097,.046+air*.21):clamp(ground+r-world.z,-.116,.14);
+  const dz=car.airborne?-Math.min(.097,.046+air*.21):clamp(ground+(wheelR??r)-world.z,-.116,.14);
   const pivot=it(x,y,r+dz).multiply(Re(Ss,-car.roll)).multiply(Re(Mn,-turn));
   tyre.push(pivot.multiply(Re(wi,row>0?car.frontSpin:car.rearSpin)).multiply(it(-x,-y,-r)).elements);
-  pivots.push([world.x,world.y,world.z+dz-r]);
+  pivots.push([world.x,world.y,world.z+dz-(wheelR??r)]);
  }
  // Track the velocity along the road. A slip angle is the difference between
  // where the nose points and where the tyres are taking us. Keep both road
@@ -11281,6 +11284,16 @@ float filteredLobe(float base,vec3 n){
  vec3 nx=dFdx(n),ny=dFdy(n);
  return sqrt(base*base+clamp(.20*(dot(nx,nx)+dot(ny,ny)),0.,.075));
 }
+${id==="supra"?`vec4 supraTexture(int part,vec2 uv,sampler2D atlas,vec3 base){
+ if(part==17){vec2 o=vec2(0.0040283203,0.0040283203),z=vec2(0.4997558594,0.4997558594);return textureGrad(atlas,o+fract(uv)*z,dFdx(uv)*z,dFdy(uv)*z);}
+ if(part==23){vec2 o=vec2(0.5118408203,0.0040283203),z=vec2(0.2497558594,0.2497558594);return textureGrad(atlas,o+fract(uv)*z,dFdx(uv)*z,dFdy(uv)*z);}
+ if(part==24){vec2 o=vec2(0.5118408203,0.2618408203),z=vec2(0.2497558594,0.2497558594);return textureGrad(atlas,o+fract(uv)*z,dFdx(uv)*z,dFdy(uv)*z);}
+ if(part==25){vec2 o=vec2(0.0040283203,0.5118408203),z=vec2(0.2497558594,0.2497558594);return textureGrad(atlas,o+fract(uv)*z,dFdx(uv)*z,dFdy(uv)*z);}
+ if(part==26){vec2 o=vec2(0.2618408203,0.5118408203),z=vec2(0.2497558594,0.2497558594);return textureGrad(atlas,o+fract(uv)*z,dFdx(uv)*z,dFdy(uv)*z);}
+ if(part==27){vec2 o=vec2(0.5196533203,0.5118408203),z=vec2(0.2497558594,0.0153808594);return textureGrad(atlas,o+fract(uv)*z,dFdx(uv)*z,dFdy(uv)*z);}
+ if(part==28){vec2 o=vec2(0.5196533203,0.5372314453),z=vec2(0.1247558594,0.0622558594);return textureGrad(atlas,o+fract(uv)*z,dFdx(uv)*z,dFdy(uv)*z);}
+ return vec4(base,1.);
+}`:""}
 void main(){
  vec3 V=normalize(eye.xyz-P),n=normalize(N);
  if(dot(n,V)<0.)n=-n;
@@ -11294,7 +11307,7 @@ void main(){
  float sunShadow=shelter(P,n),selfShadow=carOcclusion(P+n*.008,.0026);
  float shade=sunShadow*selfShadow;
  float sky=smoothstep(-.32,.32,R.z);
- vec4 sampledPaint=(part==17${id==="works"?"||part==9||part==19||part==20||part==21":id==="bmw"?"||(part==14&&paintUV.x>.0001)":""})?texture(livery,paintUV):vec4(C,1.);
+ vec4 sampledPaint=${id==="supra"?"supraTexture(part,paintUV,livery,C)":`(part==17${id==="works"?"||part==9||part==19||part==20||part==21":id==="bmw"?"||(part==14&&paintUV.x>.0001)":""})?texture(livery,paintUV):vec4(C,1.)`};
  if(part==17&&sampledPaint.a<.48)discard;
  vec3 tint=sampledPaint.rgb;
  ${id==="works"?`float blueBody=(part==17&&paintUV.x>.00390625&&paintUV.x<.25390625&&paintUV.y>.00390625&&paintUV.y<.25390625)?smoothstep(.07,.18,tint.b-tint.r)*smoothstep(.035,.13,tint.b-tint.g):0.;
@@ -11339,9 +11352,9 @@ void main(){
  float mud=clamp(${rain?".063":".018"}*low+density*(.18+.82*flecks),0.,${snow?".53":wet?".44":".43"});
  ${k==="ger"?"mud*=.73;":""}
  ${id==="works"?"if(part==20)mud*=.38;":""}
- bool paint=part==17||part==0||part==12||part==13;
+ bool paint=part==17||part==0||part==12||part==13${id==="supra"?"||part==23":""};
  bool wheelAlloy=${['works','a3','gr','i20'].includes(id)?"part==21":"false"},wheelRotor=${['works','a3','gr','i20'].includes(id)?"part==22":"false"};
- bool metal=part==3||part==14||wheelAlloy||wheelRotor;
+ bool metal=part==3||part==14||wheelAlloy||wheelRotor${id==="supra"?"||part==24||part==25||part==28":""};
  bool lens=(part>=8&&part<=11)||part==15||part==16${id==="works"?"||part==19":""};
  bool glass=part==2;
  bool rubber=part==4||part==5;
@@ -11379,6 +11392,7 @@ void main(){
  ${rain?`rough=paint?mix(rough,.35,mud*.7):glass?.20:rough;`:""}
  rough=clamp(rough+mud*.53+(fine.r-.5)*.055,.15,.98);
  float metalness=wheelAlloy?${id==="works"?".645":"0."}:wheelRotor?.80:metal?.84:part==18?.16:0.;
+ ${id==="supra"?`if(part==17){rough=mix(.18,.36,mud);metalness=.20;}if(part==23){rough=.18;metalness=0.;}if(part==24||part==25){rough=.34;metalness=.68;}if(part==26){rough=.79;metalness=0.;}if(part==27){rough=.24;metalness=.30;}if(part==28){rough=.40;metalness=.64;}`:""}
  vec3 dirt=mix(${vec(splatter)},vec3(.76,.82,.87),soilState.w)*(.78+.42*fine.r);
  vec3 albedo=linearColour(mix(tint,dirt,mud));
  float localAO=clamp(.13+.99*irradiance,.17,1.);
@@ -11512,6 +11526,7 @@ void main(){
  // V79: actual source headlights. No painted white bumper dots or
  // screen-space sprites. Lens covers remain transparent and reflect their
  // actual surroundings, while the emitting optics carry HDR radiance.
+ ${id==="supra"?`if(part==29)col+=vec3(2.15,.006,.34)+stop*vec3(1.4,.01,.12);if(part==30)col+=vec3(.92,.008,.012);if(part==31)col+=vec3(.95,1.25,1.31)*(.48+playerLampPower.x*2.3);if(glass&&rest.y<-1.75)alpha=.35;else if(glass)alpha=.56+.20*pow(1.-nV,3.);`:""}
  if(playerLampPower.x>.001){
    float ax=abs(rest.x),headCore=0.,frontCover=0.;
    float lightPigment=smoothstep(.17,.60,dot(tint,vec3(.213,.715,.072)))*
@@ -12020,7 +12035,7 @@ const RallyBarriers=(()=>{
  // Mid-body half-width, front/rear bumper reach and roof, in metres from
  // opaque sedan meshes in chase-frame coordinates. Mirrors do not snag fences.
  const dimensions={works:[.937,2.367,2.382,1.712],i20:[.910,2.035,1.958,1.443],
-                   gr:[1.007,2.227,1.956,1.590],a3:[1.001,2.212,2.202,1.465]};
+                   gr:[1.007,2.227,1.956,1.590],a3:[1.001,2.212,2.202,1.465],supra:[1.1327000260353088,2.2971999645233154,2.458400011062622,1.34660005569458]};
  const meshTags=new Set([21,22,23,27,31,33,36,41,44]);
  function bounds(p){let l=Infinity,r=-Infinity,b=Infinity,t=-Infinity,z=Infinity,Z=-Infinity;
   for(const v of p){l=Math.min(l,v[0]);r=Math.max(r,v[0]);b=Math.min(b,v[1]);t=Math.max(t,v[1]);z=Math.min(z,v[2]);Z=Math.max(Z,v[2]);}return [l,r,b,t,z,Z]}
@@ -12324,7 +12339,7 @@ const RallyChassisV90=(()=>{
  // stay untouched. Front load on the works car matches the accepted tune.
  const cfg={
   works:[.54,.38,.65],a3:[.57,.40,.65],gr:[.535,.38,.65],i20:[.53,.37,.65],
-  bmw:[.52,.44,.62],ferrari:[.41,.36,.58]
+  bmw:[.52,.44,.62],ferrari:[.41,.36,.58],supra:[.53,.40,.63]
  };
  const sat=v=>Math.max(0,Math.min(1,v));
  const smooth=v=>{v=sat(v);return v*v*(3-2*v)};
@@ -12498,7 +12513,7 @@ function rallySkidStep(car,dt,S,cmd){
   const torqueTransfer=.36*powerTurn*(1-.62*Y((rearOverSpin-.15)/.38,0,1));
   // The street BMW M4 / LaFerrari power only the rear axle. The lever can
   // disconnect rear drive, but cannot transfer it to a nonexistent front driveshaft.
-  const rwd=RallyStage.sedan.id==="bmw"||RallyStage.sedan.id==="ferrari";
+  const rwd=["bmw","ferrari","supra"].includes(RallyStage.sedan.id);
   const frontDrive=rwd?0:drive*(.54+.46*pressure-torqueTransfer*(1-pressure)),rearDrive=rwd?drive*(1-pressure):drive*(.46+torqueTransfer)*(1-pressure);
   state.frontDriveTorqueV85=frontDrive;state.rearDriveTorqueV85=rearDrive;
   // Brake hydraulics deliver pedal torque, not surface-scaled chassis force.
@@ -12940,7 +12955,7 @@ var Mi=[[-.5184,.39092,.00653,-.3979,-.1667,-.08534],[-.51893,.39092,.01127,-.39
 // receive the same rigid map: gloves stay attached at every wheel angle, and
 // the original IK and skin weights are preserved. Windscreen/wipers untouched.
 /* RALLY_STREET_COCKPIT_V75 */
-const streetCockpit=id=>id==="bmw"||id==="ferrari";
+const streetCockpit=id=>id==="bmw"||id==="ferrari"||id==="supra";
 let activeCockpitVariant=null;
 const cabinRigOffsets={shared:[0,0,0,0],works:[.828,0,0,0],i20:[-.018,-.024,-.014,.025],gr:[.009,.022,.010,-.032],a3:[.023,.015,-.018,.036]};
 function cabinSeatingMatrix(profile){
@@ -14459,7 +14474,7 @@ void main(){
 }
 `;// LOW_TEXTURE_TIER_V69: selected before image fetch/decode/upload; originals
 // remain authoritative for every other preset. Asset keys/cache/UVs unchanged.
-const lowTextureTierV69=Object.freeze({"flock.webp":{"file":"low-v69/flock-1dc2b3325cb4c8d0.webp","size":[1280,672]},"forest-d76636a6ebdb21ad.webp":{"file":"low-v69/forest-d76636a6ebdb21ad-9bea33ed140ca476.webp","size":[1280,1568]},"boughs-b541578563e352e7.webp":{"file":"low-v69/boughs-b541578563e352e7-409ef1d332054702.webp","size":[1536,1536]},"bark-c8bed663ed7c398c.webp":{"file":"low-v69/bark-c8bed663ed7c398c-8092428a18a71d6d.webp","size":[512,512]},"soil.jpg":{"file":"low-v69/soil-37f09343f7914af8.webp","size":[512,512]},"fibre.jpg":{"file":"low-v69/fibre-b8f9b7ade9c91a77.webp","size":[768,768]},"leather.jpg":{"file":"low-v69/leather-3e24b672fb81073a.webp","size":[768,768]},"scenery/fans-add49c8d852fa6.webp":{"file":"low-v69/fans-add49c8d852fa6-47420e3909f01126.webp","size":[576,320]},"scenery/tufts-bb29308ff82cc119.webp":{"file":"low-v69/tufts-bb29308ff82cc119-72c41df4dcdf851d.webp","size":[640,640]},"scenery/stone-6a65085fccd80e.webp":{"file":"low-v69/stone-6a65085fccd80e-e54aa43395ab9f7f.webp","size":[512,512]},"scenery/shingle-3f5f5cf461f030.webp":{"file":"low-v69/shingle-3f5f5cf461f030-9c9e2bb5d670b857.webp","size":[512,512]},"scenery/architecture-detail-cc0-v63.webp":{"file":"low-v69/architecture-detail-cc0-v63-5120e4ab98b4bb52.webp","size":[768,1024]},"scenery/architecture-detail-ground-v66.webp":{"file":"low-v69/architecture-detail-ground-v66-2508df6065b23923.webp","size":[768,1280]},"scenery/aerial_grass_rock-dd6e57b77ce3d2.webp":{"file":"low-v69/aerial_grass_rock-dd6e57b77ce3d2-015db61e49ac7a5e.webp","size":[512,512]},"scenery/leaves_forest_ground-93e26a4cdb258c.webp":{"file":"low-v69/leaves_forest_ground-93e26a4cdb258c-d81e6e6efbadba81.webp","size":[512,512]},"scenery/dry_ground_rocks-93b2e436351d10.webp":{"file":"low-v69/dry_ground_rocks-93b2e436351d10-bb0ff5d1a73fd53d.webp","size":[512,512]},"scenery/snow_03-32f93f1a0835c1.webp":{"file":"low-v69/snow_03-32f93f1a0835c1-a4269ce6c1832750.webp","size":[512,512]},"subaru22b-v52-paint-3ed993d370b199e3.webp":{"file":"low-v69/subaru22b-v52-paint-3ed993d370b199e3-05d451b11baa71fd.webp","size":[1024,1024]},"subaru22b-paint-0b433aa3d5c9898a.webp":{"file":"low-v69/subaru22b-paint-0b433aa3d5c9898a-950243d7dd8a8e54.webp","size":[1024,1024]},"subaru-paint-2d554dea599d3d8b.webp":{"file":"low-v69/subaru-paint-2d554dea599d3d8b-dc38eff9a812e488.webp","size":[1024,1024]},"a3-paint.webp":{"file":"low-v69/a3-paint-15832bdc3e8f9e65.webp","size":[1024,1024]},"gr-paint.webp":{"file":"low-v69/gr-paint-fdcbd42f0b86c3da.webp","size":[1024,1024]},"forest.webp":{"file":"low-v69/forest-d76636a6ebdb21ad-9bea33ed140ca476.webp","size":[1280,1568]},"boughs.webp":{"file":"low-v69/boughs-b541578563e352e7-409ef1d332054702.webp","size":[1536,1536]},"bark.jpg":{"file":"low-v69/bark-c8bed663ed7c398c-8092428a18a71d6d.webp","size":[512,512]}});
+const lowTextureTierV69=Object.freeze({"supra/author-atlas-1e45afe53e63dfeb.webp":{"file":"low-v69/supra-author-atlas-fff4a58754bf40d0.webp","size":[1024,1024]},"flock.webp":{"file":"low-v69/flock-1dc2b3325cb4c8d0.webp","size":[1280,672]},"forest-d76636a6ebdb21ad.webp":{"file":"low-v69/forest-d76636a6ebdb21ad-9bea33ed140ca476.webp","size":[1280,1568]},"boughs-b541578563e352e7.webp":{"file":"low-v69/boughs-b541578563e352e7-409ef1d332054702.webp","size":[1536,1536]},"bark-c8bed663ed7c398c.webp":{"file":"low-v69/bark-c8bed663ed7c398c-8092428a18a71d6d.webp","size":[512,512]},"soil.jpg":{"file":"low-v69/soil-37f09343f7914af8.webp","size":[512,512]},"fibre.jpg":{"file":"low-v69/fibre-b8f9b7ade9c91a77.webp","size":[768,768]},"leather.jpg":{"file":"low-v69/leather-3e24b672fb81073a.webp","size":[768,768]},"scenery/fans-add49c8d852fa6.webp":{"file":"low-v69/fans-add49c8d852fa6-47420e3909f01126.webp","size":[576,320]},"scenery/tufts-bb29308ff82cc119.webp":{"file":"low-v69/tufts-bb29308ff82cc119-72c41df4dcdf851d.webp","size":[640,640]},"scenery/stone-6a65085fccd80e.webp":{"file":"low-v69/stone-6a65085fccd80e-e54aa43395ab9f7f.webp","size":[512,512]},"scenery/shingle-3f5f5cf461f030.webp":{"file":"low-v69/shingle-3f5f5cf461f030-9c9e2bb5d670b857.webp","size":[512,512]},"scenery/architecture-detail-cc0-v63.webp":{"file":"low-v69/architecture-detail-cc0-v63-5120e4ab98b4bb52.webp","size":[768,1024]},"scenery/architecture-detail-ground-v66.webp":{"file":"low-v69/architecture-detail-ground-v66-2508df6065b23923.webp","size":[768,1280]},"scenery/aerial_grass_rock-dd6e57b77ce3d2.webp":{"file":"low-v69/aerial_grass_rock-dd6e57b77ce3d2-015db61e49ac7a5e.webp","size":[512,512]},"scenery/leaves_forest_ground-93e26a4cdb258c.webp":{"file":"low-v69/leaves_forest_ground-93e26a4cdb258c-d81e6e6efbadba81.webp","size":[512,512]},"scenery/dry_ground_rocks-93b2e436351d10.webp":{"file":"low-v69/dry_ground_rocks-93b2e436351d10-bb0ff5d1a73fd53d.webp","size":[512,512]},"scenery/snow_03-32f93f1a0835c1.webp":{"file":"low-v69/snow_03-32f93f1a0835c1-a4269ce6c1832750.webp","size":[512,512]},"subaru22b-v52-paint-3ed993d370b199e3.webp":{"file":"low-v69/subaru22b-v52-paint-3ed993d370b199e3-05d451b11baa71fd.webp","size":[1024,1024]},"subaru22b-paint-0b433aa3d5c9898a.webp":{"file":"low-v69/subaru22b-paint-0b433aa3d5c9898a-950243d7dd8a8e54.webp","size":[1024,1024]},"subaru-paint-2d554dea599d3d8b.webp":{"file":"low-v69/subaru-paint-2d554dea599d3d8b-dc38eff9a812e488.webp","size":[1024,1024]},"a3-paint.webp":{"file":"low-v69/a3-paint-15832bdc3e8f9e65.webp","size":[1024,1024]},"gr-paint.webp":{"file":"low-v69/gr-paint-fdcbd42f0b86c3da.webp","size":[1024,1024]},"forest.webp":{"file":"low-v69/forest-d76636a6ebdb21ad-9bea33ed140ca476.webp","size":[1280,1568]},"boughs.webp":{"file":"low-v69/boughs-b541578563e352e7-409ef1d332054702.webp","size":[1536,1536]},"bark.jpg":{"file":"low-v69/bark-c8bed663ed7c398c-8092428a18a71d6d.webp","size":[512,512]}});
 function lowTextureEntryV69(r){return globalThis.GraphicsSettings?.level?.()===0?lowTextureTierV69[r]||null:null;}
 async function ks(r){
 const tier=lowTextureEntryV69(r),key=globalThis.BUNDLE&&tier&&BUNDLE[tier.file]!=null?tier.file:r;
@@ -21331,7 +21346,7 @@ class RallySceneSound {
   this.carTicket=0;
   const names=[car,'jump','land','crash','scrape','gravel','snow','wind','rain','meadow','spray','skid'];
   this.loadOne=async(name,isCar,ticket)=>{
-   if(isCar&&name!==this.car)return;
+   if(isCar&&(name!==this.car||name==="supra"))return;
    const valid=()=>!isCar||(ticket===this.carTicket&&name===this.car);
    const priority=isCar?0:['jump','land','crash','scrape','gravel','snow','rain','skid','spray'].includes(name)?2:3;
    const buffer=await rallyAudioAssetV88(ctx,'assets/scene-sound-v1/'+name+'.wav',priority,valid,isCar);
@@ -22247,7 +22262,7 @@ let garageAxis=0;
 /* GARAGE_STUDIO */
 // The same current fleet descriptors, packs and atlas bytes that drive races.
 // Thumbnails are generated by this renderer; see tools/trace_garage.cjs.
-const garageIdentity={"i20":{"mesh":"a7b51481986b500dcd632f30f5d8ec47df94cdced8a3db94be75d495ceefd45d","paint":"ef8f552b8bebd04289f44a35a556b7ac9dac825f7ff637fe657a499fa4f2c8a3","thumb":"i20-view-b87f529044113159.webp","thumbSha":"b87f5290441131597a8bb5cf85982182196c5c815187d501a5ecccb3fbc80ef5"},"a3":{"mesh":"264d62db8917824e33ee4fe088727ad5fff81e14bd8aedea465276b896f10124","paint":"3d24ad26ea71610505a1da6ee8c66fe62d9e9ce3fea5d68501c057cee0f1ed3a","thumb":"a3-view-e77152d74f267883.webp","thumbSha":"e77152d74f2678838f68e63abd0ca4114d64c483b7a0a34cd39ed6dcb8d17d77"},"gr":{"mesh":"95b898407b889955b0164552a1ed29c61dac9f0f4ac52e9b44f5ff20f9d7aad0","paint":"9f253aedfc157329059592324d0fcd228ebe9e68a5709bafb15001e0e475f435","thumb":"gr-view-249339c5afb7ca66.webp","thumbSha":"249339c5afb7ca6624da15bf341fa1e26bb2480d15a320ac0b366d223dcb9ca9"},"works":{"mesh":"11621cdce8bed3bb5522f788369986ee0fd2618645ae9d2a89a3c8892a8aebc2","paint":"3ed993d370b199e30a48e4a44df81efdb0dc1a289cf46cd94196230cc601d2c1","thumb":"works-view-2ea55ac5620c6c4c.webp","thumbSha":"2ea55ac5620c6c4cc0df5a5378f0227be838501a0360f1760031cb80d984754f"}};
+const garageIdentity={"supra":{"mesh":"f7f5c0e77b145744846c5bbc1e19ee2f0554caaa9d1d01de77a17a39fc4e1e5c","paint":"1e45afe53e63dfeb4e2d293846916d30ebc67cfe3d20a0b25ea40c8eff9c7281","thumb":"supra/preview-36f76c050c5691c2.webp","thumbSha":"36f76c050c5691c2273d647089f9880f26934902293b24fb1fdf4969826ab579"},"i20":{"mesh":"a7b51481986b500dcd632f30f5d8ec47df94cdced8a3db94be75d495ceefd45d","paint":"ef8f552b8bebd04289f44a35a556b7ac9dac825f7ff637fe657a499fa4f2c8a3","thumb":"i20-view-b87f529044113159.webp","thumbSha":"b87f5290441131597a8bb5cf85982182196c5c815187d501a5ecccb3fbc80ef5"},"a3":{"mesh":"264d62db8917824e33ee4fe088727ad5fff81e14bd8aedea465276b896f10124","paint":"3d24ad26ea71610505a1da6ee8c66fe62d9e9ce3fea5d68501c057cee0f1ed3a","thumb":"a3-view-e77152d74f267883.webp","thumbSha":"e77152d74f2678838f68e63abd0ca4114d64c483b7a0a34cd39ed6dcb8d17d77"},"gr":{"mesh":"95b898407b889955b0164552a1ed29c61dac9f0f4ac52e9b44f5ff20f9d7aad0","paint":"9f253aedfc157329059592324d0fcd228ebe9e68a5709bafb15001e0e475f435","thumb":"gr-view-249339c5afb7ca66.webp","thumbSha":"249339c5afb7ca6624da15bf341fa1e26bb2480d15a320ac0b366d223dcb9ca9"},"works":{"mesh":"11621cdce8bed3bb5522f788369986ee0fd2618645ae9d2a89a3c8892a8aebc2","paint":"3ed993d370b199e30a48e4a44df81efdb0dc1a289cf46cd94196230cc601d2c1","thumb":"works-view-2ea55ac5620c6c4c.webp","thumbSha":"2ea55ac5620c6c4cc0df5a5378f0227be838501a0360f1760031cb80d984754f"}};
 const studioProj=`
 uniform vec4 view;
 vec3 cameraAxis(){return normalize(vec3(view.xy,.31));}
@@ -22328,11 +22343,21 @@ vec3 studioIBL(vec3 r,float rough){
  float strip=panel(r,vec3(0.,0.,1.),vec3(1.,0.,0.),.13,1.7,b);
  return vec3(sky)+vec3(2.1,2.07,2.0)*panelA+vec3(1.7,1.78,1.86)*panelB+vec3(.92)*panelC+vec3(1.05)*strip;
 }
+vec4 supraTexture(int part,vec2 uv,sampler2D atlas,vec3 base){
+ if(part==17){vec2 o=vec2(0.0040283203,0.0040283203),z=vec2(0.4997558594,0.4997558594);return textureGrad(atlas,o+fract(uv)*z,dFdx(uv)*z,dFdy(uv)*z);}
+ if(part==23){vec2 o=vec2(0.5118408203,0.0040283203),z=vec2(0.2497558594,0.2497558594);return textureGrad(atlas,o+fract(uv)*z,dFdx(uv)*z,dFdy(uv)*z);}
+ if(part==24){vec2 o=vec2(0.5118408203,0.2618408203),z=vec2(0.2497558594,0.2497558594);return textureGrad(atlas,o+fract(uv)*z,dFdx(uv)*z,dFdy(uv)*z);}
+ if(part==25){vec2 o=vec2(0.0040283203,0.5118408203),z=vec2(0.2497558594,0.2497558594);return textureGrad(atlas,o+fract(uv)*z,dFdx(uv)*z,dFdy(uv)*z);}
+ if(part==26){vec2 o=vec2(0.2618408203,0.5118408203),z=vec2(0.2497558594,0.2497558594);return textureGrad(atlas,o+fract(uv)*z,dFdx(uv)*z,dFdy(uv)*z);}
+ if(part==27){vec2 o=vec2(0.5196533203,0.5118408203),z=vec2(0.2497558594,0.0153808594);return textureGrad(atlas,o+fract(uv)*z,dFdx(uv)*z,dFdy(uv)*z);}
+ if(part==28){vec2 o=vec2(0.5196533203,0.5372314453),z=vec2(0.1247558594,0.0622558594);return textureGrad(atlas,o+fract(uv)*z,dFdx(uv)*z,dFdy(uv)*z);}
+ return vec4(base,1.);
+}
 void main(){
  vec3 V=normalize(cameraEye()-P),n=normalize(N);if(dot(n,V)<0.)n=-n;
  float nV=max(.04,dot(n,V)),nL=max(0.,dot(n,studioKey()));vec3 H=normalize(V+studioKey()),R=reflect(-V,n);
  float nH=max(dot(n,H),0.),vH=max(.025,dot(V,H));
- vec4 sampledPaint=(part==17||(hasPaint==2&&(part==9||part==19||part==20||part==21)))&&hasPaint!=0?texture(paint,st):vec4(C,1.);
+ vec4 sampledPaint=hasPaint==3?supraTexture(part,st,paint,C):(part==17||(hasPaint==2&&(part==9||part==19||part==20||part==21)))&&hasPaint!=0?texture(paint,st):vec4(C,1.);
  if(part==17&&sampledPaint.a<.48)discard;
  vec3 tint=sampledPaint.rgb;
  float blueBody=(hasPaint==2&&part==17&&st.x>.00390625&&st.x<.25390625&&st.y>.00390625&&st.y<.25390625)?smoothstep(.07,.18,tint.b-tint.r)*smoothstep(.035,.13,tint.b-tint.g):0.;
@@ -22342,14 +22367,15 @@ void main(){
  float resolve=1.-smoothstep(.42,1.15,fp);
  float prism=mix(.65,.33+.42*(.5+.5*cos(ch.x*6.2831853))+.44*(1.-smoothstep(.19,.48,length((cf-.5)*vec2(.92,1.15))))-.19*smoothstep(.40,.49,max(abs(cf.x-.5),abs(cf.y-.5))),resolve);
  if(tailOptic&&part!=2)tint*=.61+.66*prism;
- bool paintLike=part==0||part==12||part==13||part==17;
+ bool paintLike=part==0||part==12||part==13||part==17||(hasPaint==3&&part==23);
  bool wheelAlloy=part==21,wheelRotor=part==22;
- bool metal=part==3||part==14||part==5||wheelAlloy||wheelRotor;
+ bool metal=part==3||part==14||part==5||wheelAlloy||wheelRotor||(hasPaint==3&&(part==24||part==25||part==28));
  bool glass=part==2,rubber=part==4,lens=part>=8&&part<=11||part==15||part==16||part==18||(hasPaint==2&&part==19);
  float tone=max(tint.r,max(tint.g,tint.b));
  float gloss=part==17?smoothstep(.055,.33,tone):1.;
  float rough=paintLike?mix(mix(.64,.255,gloss),0.320,blueBody*gloss):wheelAlloy?(hasPaint==2?.291:.34):wheelRotor?.42:metal?(part==5?.37:.24):glass?.15:rubber?.89:lens?.23:part==1?.59:.76;
  float metalness=wheelAlloy?(hasPaint==2?.645:0.):wheelRotor?.80:metal?(part==5?.22:.82):part==18?.16:0.;
+ if(hasPaint==3){if(part==17){rough=.18;metalness=.20;}if(part==23){rough=.18;metalness=0.;}if(part==24||part==25){rough=.34;metalness=.68;}if(part==26){rough=.79;metalness=0.;}if(part==27){rough=.24;metalness=.30;}if(part==28){rough=.40;metalness=.64;}}
  vec3 albedo=linearColour(tint),f0=mix(vec3(.04),albedo,metalness);
  float loc=clamp(.20+.93*ao,.24,1.),ground=.76+.24*smoothstep(.015,.49,P.z);
  float occlusion=loc*ground,vis=studioVisibility(P+n*.014,.0022);
@@ -22369,13 +22395,14 @@ void main(){
   col=studioIBL(R,.13)*(.15+.80*fg)+linearColour(tint)*.19;
   float alpha=(hasPaint==2?.65:hasPaint!=0?.75:.62)+.18*pow(1.-nV,2.5)+.045*smoothstep(-.2,.6,R.z);
   if(hasPaint==2){float lampCover=smoothstep(1.47,1.73,abs(P.y))*(1.-smoothstep(.99,1.06,P.z));alpha=mix(alpha,.24,lampCover);if(tailOptic){alpha=mix(alpha,.11+.12*prism,lampCover);col*=.50+.55*prism;}}
-  pixel=vec4(displayColour(col),alpha);return;
+  if(hasPaint==3)alpha=P.y<-1.75?.35:.56+.20*pow(1.-nV,3.);pixel=vec4(displayColour(col),alpha);return;
  }
  // Preserve tyre tread, carbon slots and black wheel spokes in the neutral fill.
  col+=vec3(.0045)*(1.-smoothstep(.10,.46,tone))*loc*(.64+.36*max(n.z,0.));
  if(rubber)col=col*.90+vec3(.0058)*loc;
  if(part==6||part==7)col*=.68;
  if(tailOptic&&part!=2)col=col*(.75+.36*prism)+refl*.06*prism*resolve;
+ if(hasPaint==3){if(part==29)col+=vec3(2.15,.006,.34);if(part==30)col+=vec3(.92,.008,.012);if(part==31)col+=vec3(.60,.82,.91);}
  pixel=vec4(displayColour(col),1.);
 }`;
 const studioDepthVS=`#version 300 es
@@ -22437,6 +22464,7 @@ function garageMesh(g,bytes){
 // V101 garage only. The immutable manifest describes the actual bytes the
 // showroom selected. Never accept a different car or the other tier's hash.
 const garagePaintV101=Object.freeze({
+ supra:{"file":"supra/author-atlas-1e45afe53e63dfeb.webp","bytes":1898650,"size":4096,"mesh":"f7f5c0e77b145744846c5bbc1e19ee2f0554caaa9d1d01de77a17a39fc4e1e5c","paint":"1e45afe53e63dfeb4e2d293846916d30ebc67cfe3d20a0b25ea40c8eff9c7281","low":{"file":"low-v69/supra-author-atlas-fff4a58754bf40d0.webp","sha":"fff4a58754bf40d0354edba71f7e01029edda55c843d7c93b5919c80b5955c4f","bytes":160554,"size":1024}},
  works:{file:'subaru22b-v52-paint-3ed993d370b199e3.webp',bytes:2215104,size:4096,low:{file:'low-v69/subaru22b-v52-paint-3ed993d370b199e3-05d451b11baa71fd.webp',sha:'05d451b11baa71fd2bb83737e8d757dad66d1a7eed54dc3a218b115c3dbe85f6',bytes:340278,size:1024}},
  a3:{file:'a3-paint.webp',bytes:118044,size:2048,low:{file:'low-v69/a3-paint-15832bdc3e8f9e65.webp',sha:'15832bdc3e8f9e6515d7a32e7c62d8b565a4eef23f152bcae13ba1a0a1814e6d',bytes:112928,size:1024}},
  gr:{file:'gr-paint.webp',bytes:625022,size:2048,low:{file:'low-v69/gr-paint-fdcbd42f0b86c3da.webp',sha:'fdcbd42f0b86c3daa72d497cfaf7386cba845f64b9a07387d968496a7940f02b',bytes:696278,size:1024}},
@@ -22551,7 +22579,7 @@ function turntable(menu){
   gl.bindVertexArray(floorVao);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
   gl.depthMask(true);gl.disable(gl.BLEND);
   gl.useProgram(program);view(program);gl.bindVertexArray(vao);
-  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex);gl.uniform1i(gl.getUniformLocation(program,"hasPaint"),model===RallyStage.fleet.works?2:model.paint?1:0);
+  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex);gl.uniform1i(gl.getUniformLocation(program,"hasPaint"),model===RallyStage.fleet.works?2:model.id==="supra"?3:model.paint?1:0);
   gl.drawElements(gl.TRIANGLES,buffers.solid,gl.UNSIGNED_INT,0);
   sortedGlass();gl.enable(gl.BLEND);gl.depthMask(false);
   gl.drawElements(gl.TRIANGLES,buffers.indices.length-buffers.solid,gl.UNSIGNED_INT,buffers.solid*4);
@@ -22599,7 +22627,7 @@ function garageUI(){
  ["i20","Hyundai i20 WRC","Agile","Quick turn-in with gentler acceleration."],
  ["gr","Toyota GR Yaris Rally1","Attack","Strong acceleration and extra cornering grip."],
  ["a3","Audi A3 Sportback","Pegasus 3 · Concept","Steadier at speed with slower rotation."]];
- if(T.c.world)choices.push(["bmw","BMW M4 F82","Street · RWD","A fast road coupe with measured turn-in. Shared rally cockpit."],["ferrari","LaFerrari concept","Street · Hypercar","High-performance road car with sharp response. Shared rally cockpit."]);
+ if(T.c.world)choices.push(["bmw","BMW M4 F82","Street · RWD","A fast road coupe with measured turn-in. Shared rally cockpit."],["ferrari","LaFerrari concept","Street · Hypercar","High-performance road car with sharp response. Shared rally cockpit."],["supra","Toyota Supra DEKZTRAX #34","Street · RWD","Original TRINIKZ widebody and livery. Shared rally cockpit."]);
  let picked=active;const preview=turntable(menu);
  function choose(id){
   if(fitting)return;picked=id;preview(id);
@@ -22610,7 +22638,7 @@ function garageUI(){
  for(const [id,name,tag,desc] of choices){
   const b=document.createElement("button");b.type="button";b.dataset.car=id;
   const tile=garageIdentity[id],current=RallyStage.fleet[id];
-  b.innerHTML=(tile?.mesh===current.sha256?'<img alt="" src="assets/'+tile.thumb+'">':'')+'<small>'+tag+'</small><strong>'+name+'</strong><span>'+desc+'</span><span>'+rallyDriveProfiles[id].ref+' km/h '+({works:'test reference',a3:'concept estimate',gr:'theoretical',i20:'setup estimate',bmw:'factory limiter',ferrari:'production reference'}[id])+' · '+(rallyDriveProfiles[id].gears.length-1)+'-speed</span>';
+  b.innerHTML=(tile?.thumb&&tile.mesh===current.sha256?'<img alt="" src="assets/'+tile.thumb+'">':'')+'<small>'+tag+'</small><strong>'+name+'</strong><span>'+desc+'</span><span>'+rallyDriveProfiles[id].ref+' km/h '+({works:'test reference',a3:'concept estimate',gr:'theoretical',i20:'setup estimate',bmw:'factory limiter',ferrari:'production reference',supra:'street estimate'}[id])+' · '+(rallyDriveProfiles[id].gears.length-1)+'-speed</span>';
   b.onclick=()=>choose(id);cards.append(b);
  }
  for(const from of ["open","pause","finish"])V("garage-"+from).onclick=()=>{
@@ -23085,7 +23113,7 @@ function rallyFrameV95(r){let e=Zs(),elapsed=Math.max(0,(r-Tt)*.001),t=Math.min(
  if(Se||T.done||T.demo||V("garage").open)RallyFPSIndicator.hide();pollChaseCamera(Oe,t,r);T.chaseSettings=cameraTunings.chase;T.interiorSettings=cameraTunings;if(Tt=r,!document.hidden&&!Se&&!T.done&&!V("garage").open){if(T.c.world&&!document.hidden)RallyWorldWeather.advance(T,elapsed);let n=T.hits,land=T.landingCount||0,i=rallyStepCountV85(T,elapsed),contact=0,perfPhysicsStart=RallyPerfV64.enabled?performance.now():0;for(let s=0;s<i&&!T.done;s++){const serial=T.impactSerial||0;T._replayOffsetV85=(T._replayOffsetV85||0)+T._droppedFrameV85/Math.max(1,i);T.tick(1/120,e);if(T._droppedFrameV85>0&&T.running&&!T.demo)T.timingLimitedV85=true;if((T.impactSerial||0)!==serial)contact=Math.max(contact,Y(T.lastImpactStrength||0,0,1));rallyTape?.capture(T)}T._wallStepV85=undefined;T._droppedFrameV85=0;if(RallyPerfV64.enabled)RallyPerfV64.physics(performance.now()-perfPhysicsStart);contact>0?Ln(contact,65+115*contact):T.hits>n&&Ln(.94,180);T.landingCount>land&&Ln(Math.min(.85,.17*T.lastLanding),Math.min(180,70+T.lastLanding*15)),T.done&&Vl(),Xt=!0}syncRallyCrestAdviceV88(T,Se||V("garage").open,!!rallyReplay);updateRoad(performance.now());if(Xt&&!RegionalTrialsUI.loading()){if(!Se&&!T.done&&!V("garage").open)Et.observe(elapsed*1000);let n=T.frame(innerWidth/innerHeight,ze);Cn=n.chase?[]:Es(n,innerWidth,innerHeight),RallyFPSIndicator.tick(r,!Se&&!T.done&&!T.demo&&!V("garage").open,Et,Et.paint(n)!==false,n,false),Xt=!1,ee.update(T,Se||T.done||T.demo),T.demo||(V("gear").textContent=T.gear<0?"R":T.gear,V("gear").style.color=T.rev>(T.demo?7420:8250)?"#ff614a":"var(--gold)",V("speed").textContent=Math.round(Math.hypot(T.vel,T.side)*3.6),V("clock").textContent=Di(T.clock),updateDamageMeter(),V("distance").textContent=T.c.world?WorldMenu.distance(T):T.d<0?Math.round(-T.d)+" m before start":(T.d/1e3).toFixed(2)+" / "+(T.c.length/1e3).toFixed(2)+" km",se("roadside",T.off>.86&&Math.abs(T.vel)<2.5&&T.gear>0),V("roadside").textContent=ke?"D-pad \u2193   Recover car":Pn?"Recover car":"Backspace   Recover car",Ui("#progress i").style.width=100*Math.max(0,T.d)/T.c.length+"%",T.c.world?WorldMenu.hud(T):RallyNav.tick(T))}requestAnimationFrame(Ks)}let rallyBootFailedV89=false;
 async function Gl(){rallyContextV95.install(V("road"));rallyBootV85.gl(V("road"));let selectedStage=RallyStage.active();Ui("#boot h1").textContent="Rally World";if(RallyWorld.enabled()){Ui("#boot .stamp").textContent="OPEN WORLD";V("message").textContent="Generating world…"}else if(new URLSearchParams(location.search).has("stage")){Ui("#boot .stamp").textContent="WRC STAGES  /  "+selectedStage.name.toUpperCase();V("message").textContent="Loading stage…"}else{Ui("#boot .stamp").textContent="OPEN WORLD  /  WRC STAGES";V("message").textContent="Loading Rally World…"}/* WORLD_BOOT_V64 */
  const worldBoot=RallyWorld.enabled(),spec=RallyStage.sedan,bar=Ui('#load i'),track=V('load'),message=V('message'),detail=V('boot-detail'),status=V('boot-percent'),cancel=V('boot-cancel'),outer=V('boot');
- const names={works:'Subaru Impreza 22B STi',i20:'Hyundai i20 WRC',a3:'Audi A3 Sportback',gr:'Toyota GR Yaris Rally1',bmw:'BMW M4 F82',ferrari:'LaFerrari concept'};
+ const names={works:'Subaru Impreza 22B STi',i20:'Hyundai i20 WRC',a3:'Audi A3 Sportback',gr:'Toyota GR Yaris Rally1',bmw:'BMW M4 F82',ferrari:'LaFerrari concept',supra:'Toyota Supra DEKZTRAX #34'};
  const labels={assets:'Reading and decoding race assets',engine:'Preparing the graphics engine',near:'Preparing the starting area',lakes:'Preparing waterways',shaders:'Preparing vehicle surfaces and reflections',cameras:'Warming the cockpit and mirrors',frame:'Drawing the first frame',ready:'Ready'};
  const trace=s=>{if(location.search.includes('qa=1'))globalThis.performance?.mark?.('rally-v96:'+s)};
  const yieldPaint=()=>new Promise(r=>{let done=false;const finish=()=>{if(done)return;done=true;r()};const timer=setTimeout(finish,32);if(typeof requestAnimationFrame==='function')requestAnimationFrame(()=>{clearTimeout(timer);setTimeout(finish,0)});});

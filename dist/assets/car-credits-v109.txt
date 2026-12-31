@@ -1,0 +1,44 @@
+Fir Pass Rally / Car models
+
+1998 Subaru Impreza 22B STi — CURRENT Subaru
+Ddiaz Design (https://sketchfab.com/ddiaz-design)
+https://sketchfab.com/3d-models/1998-subaru-impreza-22b-sti-69fcc7e96cc74acc90daa03b0c133ea4
+CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
+Converted from supplied GLB; exact source geometry and adapted textures,
+neutral wheel binds, authentic right-hand-drive dash, door trim, steering
+wheel and animated gauges. Derived geometry, textures and previews remain
+noncommercial and share-alike. Existing race driver and physics retained. V52 adds original fictional
+competition plate, physical material grain and lens optics; all adapted
+source vehicle assets retain CC BY-NC-SA 4.0.
+
+Subaru Impreza WRX STI (2008) — archived V50 exterior (superseded)
+lubomircenovsky (Blend Swap)
+https://www.blendswap.com/blends/view/47523
+Creative Commons Attribution-ShareAlike 3.0 Unported
+https://creativecommons.org/licenses/by-sa/3.0/
+Converted from the owner's supplied Blender file. Visible body, lights,
+wheels and source texture atlas adapted for the game's material system;
+wheel poses neutralized and detail optimized. Derived exterior mesh, atlas
+and its previews are CC BY-SA 3.0. The existing driving cockpit is the
+original project cockpit, retained unmodified. Full supplied license notice:
+subaru-BLENDSWAP_LICENSE.txt.
+
+2013 hyundai i20 wrc
+amogusstrikesback2 (https://sketchfab.com/amogusstrikesback2)
+https://sketchfab.com/3d-models/2013-hyundai-i20-wrc-ebed05a17ac14cbdbd8f921864e68f2b
+CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+
+Toyota GR Yaris Rally WRC | www.vecarz.com
+vecarz (https://sketchfab.com/heynic)
+https://sketchfab.com/3d-models/toyota-gr-yaris-rally-wrc-wwwvecarzcom-1c2ce5ff548f4ab49d72183d1e0f2afe
+CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+
+2025 Audi A3 Sportback - Pegasus 3 Rally Car
+Ddiaz Design (https://sketchfab.com/ddiaz-design)
+https://sketchfab.com/3d-models/2025-audi-a3-sportback-pegasus-3-rally-car-c011c3de96d0439eafc27351db386dbb
+CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)
+
+Converted from supplied GLBs and a Blender model. Adjusted coordinates, materials, wheel joints and mesh detail. Baked lighting and rendered previews. Adapted models and previews retain each source licence. Audi assets are noncommercial and share-alike.
+
+Toyota Supra "DEKZTRAX" [34] by TRINIKZ (https://sketchfab.com/trinikz). Original model: https://sketchfab.com/3d-models/toyota-supra-dekztrax-34-d86f2a93aaac4a79ac06c7f790255de6
+License: CC BY-NC 4.0 https://creativecommons.org/licenses/by-nc/4.0/ — noncommercial use only, attribution required. Modified: optimized mesh, axis/origin conversion, quantized vertex stream, original texture atlas, dynamic wheel pivots and game shaders. Author geometry/livery retained; no commercial-use rights are claimed.
