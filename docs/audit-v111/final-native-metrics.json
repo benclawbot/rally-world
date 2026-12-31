@@ -1,0 +1,86 @@
+{
+  "day": {
+    "before": {
+      "commands": 10029,
+      "draws": 444,
+      "trianglesAcrossPasses": 1255711,
+      "maxUnitIndex": 30,
+      "resolution": [
+        1600,
+        900
+      ],
+      "bufferBytes": 65382760
+    },
+    "after": {
+      "commands": 10029,
+      "draws": 444,
+      "trianglesAcrossPasses": 1255711,
+      "maxUnitIndex": 30,
+      "resolution": [
+        1600,
+        900
+      ],
+      "bufferBytes": 65497448
+    },
+    "comparison": {
+      "meanRGBDelta": 7.188008101851852,
+      "pixelsAbove5LevelsPct": 68.29465277777777
+    }
+  },
+  "wet": {
+    "before": {
+      "commands": 4357,
+      "draws": 1323,
+      "trianglesAcrossPasses": 5821046,
+      "maxUnitIndex": 31,
+      "resolution": [
+        1600,
+        900
+      ],
+      "bufferBytes": 43272588
+    },
+    "after": {
+      "commands": 4371,
+      "draws": 1323,
+      "trianglesAcrossPasses": 5821046,
+      "maxUnitIndex": 31,
+      "resolution": [
+        1600,
+        900
+      ],
+      "bufferBytes": 43387276
+    },
+    "comparison": {
+      "meanRGBDelta": 5.1036469907407405,
+      "pixelsAbove5LevelsPct": 44.79472222222222
+    }
+  },
+  "night": {
+    "before": {
+      "commands": 12865,
+      "draws": 614,
+      "trianglesAcrossPasses": 1322385,
+      "maxUnitIndex": 30,
+      "resolution": [
+        1600,
+        900
+      ],
+      "bufferBytes": 82023656
+    },
+    "after": {
+      "commands": 12865,
+      "draws": 614,
+      "trianglesAcrossPasses": 1322385,
+      "maxUnitIndex": 30,
+      "resolution": [
+        1600,
+        900
+      ],
+      "bufferBytes": 82138344
+    },
+    "comparison": {
+      "meanRGBDelta": 1.9864923611111112,
+      "pixelsAbove5LevelsPct": 8.760208333333333
+    }
+  }
+}

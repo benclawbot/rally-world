@@ -1,0 +1,23 @@
+# V111 optical decisions
+
+## Keep: physically bounded existing shadow maps
+The engine has a cached/snapped 144 m scenery depth projection and separate actual car contact-depth map. Auto refreshes the scenery map only after 20 m travel or meaningful solar change (High: 14 m). A true extra far cascade would need separate receiver transform/atlas region and duplicate depth caster submissions, or a new depth texture against the existing 32-unit limit. Retain existing near/car and cached scene depth, improve detached sun penumbra using angular solar diameter and a narrow contact floor. Same comparison taps; no new pass, framebuffer or texture unit. Existing far shadow fade remains; no claim of true cascaded shadow map.
+
+## Keep: localized depth-aware reflection
+Original full-quality path used actual alpha-encoded distance in captured environment, but Auto/integrated Low shader dropped correction entirely. A conditional second lookup uses existing captured depth only on sharp local hits (radius <13.35m and LOD<2.85), distant sky/rough reflections stay one lookup. Bounded approximate local tangent-plane correction for nearby walls; not a guessed universal box or ray-tracing claim. High's existing two reads retain same count, using sharper depth mip only on sharp reflections. Day camera car crop has a visible localized difference; no new map or captures, same draw budget.
+
+## Keep: World headlamp footprint
+Existing chassis-anchored source and independent NPC lamps preserved. Near paired beam overlaps gradually, clearer lateral route illumination and gradual right-hand traffic asymmetric cutoff. Same light uniforms, two exp evaluations instead of four. Separate WRC night high beam remains appropriate for rally stage. Actual night Road shoulder improves readability, surrounding region stays dark.
+
+## Reject: literal screen-space reflection for puddles
+Existing road shader retains separated water film and standing reservoir, slope-aware pools, wave and tyre-wake normals, and captures two complete actual local sky/scenery probes. Terrain draws while writing scene colour/depth; SSR sampling this attachment would cause feedback without a separately ready image and wet mask/composite pass. Added ray-march/composite and edge disappearance are worse integrated-GPU tradeoffs; retain actual retained puddles and reflections.
+
+## Reject: prior fern-only offline bake
+Inspected prior native comparison, visually imperceptible at gameplay camera. Keep V110 source fern geometry, alpha and PBR maps. Use meaningful whole-scene indirect/contact methods instead, under the measured budget.
+
+## Retain WRC local indirect field, reject World field
+WRC offline 2m neutral sky visibility field improves shadowed forest verge (Fir Pass matched native: 6.36% pixels >5). Eight actual WRC route fields retained. World 8m road-corridor field was generated from 301,609 tree placements and 171 house proxies over 3,139 tiles, 1,042,405 RLE bytes, 4,503,126 bytes decoded. Both native sparse highway and objectively selected dense forest road (64m AO neighborhood .568) were visually negligible: dense mean RGB error .0776/255 and only .039% pixels >5. The dynamic world already has local irradiance and actual caster shadows; extra embedded probe data and shader work cannot be justified by this proof. Omit the World field and its runtime transform/shader branch from V111. Dynamic world atmosphere, optics, tone grading, headlight and shadow refinements still ship. This is not path tracing.
+
+## Keep: AgX-derived grading, motion and atmosphere
+Use the embedded deterministic 32³ AgX-derived creative LUT, same sampler and one GPU lookup, +112 KiB decoded footprint; calibrated neutral toe and natural blue-sky chroma retention. Same physically based WRC/World exposure; no artificial global film grain/sharpen. WRC depth-aware camera motion shares already allocated scene depth (D24 texture replaces existing renderbuffer), stationary or camera cut shutter factor 0, moving .57 in actual matched traces. Candidate additional upscale sharpening/AA was judged negligible/worse and reverted; preserve existing adaptive internal scale and calibrated AA.
+The height-aware clear/fog/night atmosphere incorporates local atmospheric base, physically bounded optical depth with coherent clear-weather skip, and existing weather/sky uniform slots; no new pass or sampler. Actual terrain, car, particles and NPC rendering validated. Five-car loaded NPC trace includes correctly registered npcAirLayerV111 and actual originating headlights. Retain natural close foreground while distant haze increases by local layer.

@@ -1,0 +1,21 @@
+# Rally World V111 optics audit
+
+Scope: isolated optics changes based on V110 production dist/rally.js (SHA-256 `1ae08473b0658d5813370556bab529cbe9cc75ed6cafbb11eb6caa075cd48472`). Apply `optics-v111.patch` from project root; output `release.js` SHA-256 `aedd9c8089b8efe754ca31097ac87edf87677fb44744978108765548c8f935e6`. This is an independent patch; do not publish it without integration and budget validation.
+
+## Accepted
+- Reuse the existing single 3D film LUT sampler. 32³ RGBA8 (128 KiB, +112 KiB from previous 16³). Three.js AgX analytical fit baked with V105 creative grade, calibrated neutral toe and bounded saturated blue sky compensation. Not stock/exact Blender AgX. Log shaper preserves HDR input 0–16. Dither follows LUT; no animated grain.
+- Bounded scene average metering using an already generated coarsest color mip in full optics profile; ±0.10 stop, no readback, pass or sampler. Existing timed exposure behavior retained; no extra meter in Low, no night compensation.
+- Scene-depth-aware actual camera reprojection shared by both modes and WRC cockpit. 9.5ms shutter, disabled parked, cuts and stalls. Existing WRC outside D24 renderbuffer becomes a D24 texture of equal nominal storage; sceneDepth binding reused. Removes artificial extra radial streak component. Preserve sharp cars (existing protections).
+
+## Tested and declined
+- Raw ACES crushed forest: lower-decile luminance .040 vs .069 V110. Pure AgX crushed unlit night: <.02 luma 46.4% vs 15.24% V110. Calibrated AgX toe avoids this and preserves color. Neutral-toe forest/night captures: forest mean .1832 vs .16469, p10 .06754 vs .06947; night mean .11194 vs .10657, near-black 12.47% vs 15.24%. Final cool hue adjustment narrowly rebalances blue sky afterward.
+- Two existing-tap edge-upscale approaches compared at 75% with identical native scene at full scale: RGB absolute error 2.6553 baseline, 2.6472 subtle and 2.7205 strong. No meaningful benefit; sharper option made car crop worse. Neither adopted. Existing spatial AA/MSAA adaptive render scale maintained. Full TAA/SMAA/FSR multipass, half-res SSAO or SSR not approved due additional passes/history/sampler/aliasing cost without native win. No GPU timing or physical integrated GPU FPS claims.
+
+## Native verification
+- Open World HDR 1600x900, matched actual V110 source trace with final isolated replacement shader/texture, `world-base.json` and `world-skyfinal.json` each 35,238 commands, 25 shader programs linked, 834 draw commands across all recorded setup + render frames (644 indexed,166 instanced,24 array), 37 textures created. No extra draw or sampler. Mean luma .39521 vs .36635, p10 .09138 vs .09110, p99 .74288 vs .76593. Sky sample saturation .356 vs .254 plain AgX and .416 V110, no pixels clipped fully white. `world-AgX-sky-comparison.jpg` native capture pair.
+- WRC Fir Pass HDR chase moving regression: prior intermediate color LUT but identical final motion code, 1280x720, 23 native shader programs/no errors, 3,157 draw commands both base and changed across complete multi-frame trace; parked/cut shutter zero, moving .57. Files `fir-motion-{base,new}-{parked,moving,cut}.png`.
+- Actual final full isolated release.js SDR WRC Fir Pass cockpit, 1000×562 Auto, `cockpit-final.json` 6,103 commands/23 linked programs, no GL errors, parked/cut shutter zero and moving .57. `cockpit-final-{parked,moving,cut}.png`.
+- Captures are native Mesa GLES software rendering; traces include all frames and GL calls, not per-frame hardware performance. Actual FPS and temporal image quality on user's Windows integrated graphics still requires physical test. Full combined integration acceptance separate.
+
+## Reproduction
+`build-film-lut.py` (deterministic LUT), `build-optics.py` (patch generator), `trace-optics.cjs`/`trace-optics-auto.cjs` (native replay instrumentation), and `replay-final-optics.py` are included in this isolated work folder. Rebuild: `python build-film-lut.py` (see script for CLI); then `python build-optics.py base.js release.js --grade agx-lut --no-upscale`. The base source and candidate screenshot traces are retained locally for integration review, not required runtime files. This is a source-generated upgrade, not image retouching.

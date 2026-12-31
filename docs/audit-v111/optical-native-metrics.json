@@ -1,0 +1,143 @@
+{
+  "day": {
+    "before": {
+      "commands": 10029,
+      "draws": 444,
+      "trianglesAcrossPasses": 1255711,
+      "maxUnitIndex": 30,
+      "resolution": [
+        1600,
+        900
+      ],
+      "eye": [
+        -11255.82535217114,
+        -2597.312027633661,
+        567.8482230841993,
+        10
+      ],
+      "profile": "auto",
+      "bufferBytes": 65382760
+    },
+    "after": {
+      "commands": 10029,
+      "draws": 444,
+      "trianglesAcrossPasses": 1255711,
+      "maxUnitIndex": 30,
+      "resolution": [
+        1600,
+        900
+      ],
+      "eye": [
+        -11255.82535217114,
+        -2597.312027633661,
+        567.8482230841993,
+        10
+      ],
+      "profile": "auto",
+      "bufferBytes": 65382760
+    },
+    "linkedPrograms": 25,
+    "glErrors": 0,
+    "comparison": {
+      "pixelsAbove5LevelsPct": 2.0727083333333334,
+      "meanMaxChannelDelta": 0.45908680555555553,
+      "maxChannelDelta": 75.0
+    }
+  },
+  "wet": {
+    "before": {
+      "commands": 4357,
+      "draws": 1323,
+      "trianglesAcrossPasses": 5821046,
+      "maxUnitIndex": 31,
+      "resolution": [
+        1600,
+        900
+      ],
+      "eye": [
+        3.4312175999999948,
+        170.3512878,
+        3.2854612325097667,
+        10
+      ],
+      "profile": "high",
+      "bufferBytes": 43272588
+    },
+    "after": {
+      "commands": 4357,
+      "draws": 1323,
+      "trianglesAcrossPasses": 5821046,
+      "maxUnitIndex": 31,
+      "resolution": [
+        1600,
+        900
+      ],
+      "eye": [
+        3.4312175999999948,
+        170.3512878,
+        3.2854612325097667,
+        10
+      ],
+      "profile": "high",
+      "bufferBytes": 43272588
+    },
+    "linkedPrograms": 23,
+    "glErrors": 0,
+    "comparison": {
+      "pixelsAbove5LevelsPct": 0.0015277777777777776,
+      "meanMaxChannelDelta": 0.008780555555555555,
+      "maxChannelDelta": 12.0
+    }
+  },
+  "night": {
+    "before": {
+      "commands": 12865,
+      "draws": 614,
+      "trianglesAcrossPasses": 1322385,
+      "maxUnitIndex": 30,
+      "resolution": [
+        1600,
+        900
+      ],
+      "eye": [
+        -1788.66016637481,
+        1766.0203377244063,
+        309.74535417571576,
+        10
+      ],
+      "profile": "auto",
+      "bufferBytes": 82023656
+    },
+    "after": {
+      "commands": 12865,
+      "draws": 614,
+      "trianglesAcrossPasses": 1322385,
+      "maxUnitIndex": 30,
+      "resolution": [
+        1600,
+        900
+      ],
+      "eye": [
+        -1788.66016637481,
+        1766.0203377244063,
+        309.74535417571576,
+        10
+      ],
+      "profile": "auto",
+      "bufferBytes": 82023656
+    },
+    "linkedPrograms": 25,
+    "glErrors": 0,
+    "comparison": {
+      "pixelsAbove5LevelsPct": 5.570555555555556,
+      "meanMaxChannelDelta": 1.0880625,
+      "maxChannelDelta": 95.0
+    }
+  },
+  "notes": {
+    "day": "Matched actual V110 draw stream with only proposed GLSL replaced; final integrated production run separate. Car crop 9.17% changed >5 levels; detached penumbra changed near boundaries.",
+    "wet": "True separate production V110 and optics-only candidate traces.",
+    "night": "True separate production V110 and optics-only candidate traces; right road shoulder gain ~15 RGB levels on average.",
+    "device": "Mesa llvmpipe; no physical device FPS claim."
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "fir": {
+    "origin": [
+      -86,
+      -46
+    ],
+    "NX": 202,
+    "NZ": 936,
+    "step": 2,
+    "bytes": 94536,
+    "occupied": 61278,
+    "meanOccupied": 0.7506413394693039,
+    "peak": 1,
+    "packedBytes": 27836,
+    "trees": 7560,
+    "buildings": 0
+  },
+  "fin": {
+    "origin": [
+      -228,
+      -156
+    ],
+    "NX": 247,
+    "NZ": 1201,
+    "step": 2,
+    "bytes": 148324,
+    "occupied": 82104,
+    "meanOccupied": 0.5446425671506057,
+    "peak": 1,
+    "packedBytes": 44132,
+    "trees": 4698,
+    "buildings": 3
+  },
+  "por": {
+    "origin": [
+      -356,
+      -156
+    ],
+    "NX": 257,
+    "NZ": 1049,
+    "step": 2,
+    "bytes": 134797,
+    "occupied": 39108,
+    "meanOccupied": 0.18762060618458287,
+    "peak": 0.9333333333333333,
+    "packedBytes": 26802,
+    "trees": 1055,
+    "buildings": 0
+  },
+  "sar": {
+    "origin": [
+      -200,
+      -156
+    ],
+    "NX": 295,
+    "NZ": 1009,
+    "step": 2,
+    "bytes": 148828,
+    "occupied": 39844,
+    "meanOccupied": 0.19230666265100557,
+    "peak": 0.9333333333333333,
+    "packedBytes": 27883,
+    "trees": 1052,
+    "buildings": 2
+  },
+  "alp": {
+    "origin": [
+      -108,
+      -156
+    ],
+    "NX": 465,
+    "NZ": 625,
+    "step": 2,
+    "bytes": 145313,
+    "occupied": 64126,
+    "meanOccupied": 0.32051585940180266,
+    "peak": 0.9333333333333333,
+    "packedBytes": 34208,
+    "trees": 1902,
+    "buildings": 6
+  },
+  "swe": {
+    "origin": [
+      -488,
+      -156
+    ],
+    "NX": 299,
+    "NZ": 1213,
+    "step": 2,
+    "bytes": 181344,
+    "occupied": 84189,
+    "meanOccupied": 0.40370040424916953,
+    "peak": 0.9333333333333333,
+    "packedBytes": 45148,
+    "trees": 3602,
+    "buildings": 0
+  },
+  "ger": {
+    "origin": [
+      -256,
+      -156
+    ],
+    "NX": 407,
+    "NZ": 833,
+    "step": 2,
+    "bytes": 169516,
+    "occupied": 74522,
+    "meanOccupied": 0.47290017265594947,
+    "peak": 1,
+    "packedBytes": 40644,
+    "trees": 2945,
+    "buildings": 0
+  },
+  "wal": {
+    "origin": [
+      -172,
+      -156
+    ],
+    "NX": 221,
+    "NZ": 959,
+    "step": 2,
+    "bytes": 105970,
+    "occupied": 44426,
+    "meanOccupied": 0.31703506955386485,
+    "peak": 0.9333333333333333,
+    "packedBytes": 24787,
+    "trees": 811,
+    "buildings": 3
+  }
+}

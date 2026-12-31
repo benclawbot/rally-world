@@ -1,0 +1,221 @@
+{
+  "unit": "relative incident contribution before spectral RGB and weather lamp intensity",
+  "samples": [
+    {
+      "distance": 3,
+      "center": {
+        "before": 0.43283,
+        "after": 0.34306
+      },
+      "left lane": {
+        "before": 0.00496,
+        "after": 0.02258
+      },
+      "right verge": {
+        "before": 0.00496,
+        "after": 0.02258
+      },
+      "above road": {
+        "before": 0.0,
+        "after": 0.0
+      },
+      "left high": {
+        "before": 0.0,
+        "after": 0.0
+      },
+      "right high": {
+        "before": 0.0,
+        "after": 0.0
+      }
+    },
+    {
+      "distance": 5,
+      "center": {
+        "before": 0.53739,
+        "after": 0.51895
+      },
+      "left lane": {
+        "before": 0.01465,
+        "after": 0.06955
+      },
+      "right verge": {
+        "before": 0.01465,
+        "after": 0.06955
+      },
+      "above road": {
+        "before": 0.0,
+        "after": 0.0
+      },
+      "left high": {
+        "before": 0.0,
+        "after": 0.0
+      },
+      "right high": {
+        "before": 0.0,
+        "after": 0.0
+      }
+    },
+    {
+      "distance": 10,
+      "center": {
+        "before": 0.77515,
+        "after": 0.83942
+      },
+      "left lane": {
+        "before": 0.07198,
+        "after": 0.24612
+      },
+      "right verge": {
+        "before": 0.07198,
+        "after": 0.24612
+      },
+      "above road": {
+        "before": 0.0,
+        "after": 0.0
+      },
+      "left high": {
+        "before": 0.00016,
+        "after": 0.00016
+      },
+      "right high": {
+        "before": 0.00016,
+        "after": 0.00016
+      }
+    },
+    {
+      "distance": 20,
+      "center": {
+        "before": 0.99888,
+        "after": 0.94791
+      },
+      "left lane": {
+        "before": 0.25298,
+        "after": 0.47666
+      },
+      "right verge": {
+        "before": 0.25298,
+        "after": 0.47666
+      },
+      "above road": {
+        "before": 0.0,
+        "after": 1e-05
+      },
+      "left high": {
+        "before": 0.00343,
+        "after": 0.00173
+      },
+      "right high": {
+        "before": 0.00343,
+        "after": 0.00173
+      }
+    },
+    {
+      "distance": 40,
+      "center": {
+        "before": 0.72953,
+        "after": 0.58477
+      },
+      "left lane": {
+        "before": 0.36984,
+        "after": 0.49413
+      },
+      "right verge": {
+        "before": 0.36984,
+        "after": 0.49413
+      },
+      "above road": {
+        "before": 4e-05,
+        "after": 0.00021
+      },
+      "left high": {
+        "before": 0.01258,
+        "after": 0.01357
+      },
+      "right high": {
+        "before": 0.01258,
+        "after": 0.01509
+      }
+    },
+    {
+      "distance": 60,
+      "center": {
+        "before": 0.40052,
+        "after": 0.32431
+      },
+      "left lane": {
+        "before": 0.26723,
+        "after": 0.33194
+      },
+      "right verge": {
+        "before": 0.26723,
+        "after": 0.33194
+      },
+      "above road": {
+        "before": 0.00014,
+        "after": 0.00065
+      },
+      "left high": {
+        "before": 0.01395,
+        "after": 0.03157
+      },
+      "right high": {
+        "before": 0.01395,
+        "after": 0.03212
+      }
+    },
+    {
+      "distance": 90,
+      "center": {
+        "before": 0.16654,
+        "after": 0.15264
+      },
+      "left lane": {
+        "before": 0.13352,
+        "after": 0.17026
+      },
+      "right verge": {
+        "before": 0.13352,
+        "after": 0.17026
+      },
+      "above road": {
+        "before": 0.00036,
+        "after": 0.0015
+      },
+      "left high": {
+        "before": 0.0115,
+        "after": 0.04043
+      },
+      "right high": {
+        "before": 0.0115,
+        "after": 0.04048
+      }
+    },
+    {
+      "distance": 130,
+      "center": {
+        "before": 0.02823,
+        "after": 0.03131
+      },
+      "left lane": {
+        "before": 0.02505,
+        "after": 0.03556
+      },
+      "right verge": {
+        "before": 0.02505,
+        "after": 0.03556
+      },
+      "above road": {
+        "before": 0.00025,
+        "after": 0.00188
+      },
+      "left high": {
+        "before": 0.0035,
+        "after": 0.01438
+      },
+      "right high": {
+        "before": 0.0035,
+        "after": 0.01438
+      }
+    }
+  ]
+}

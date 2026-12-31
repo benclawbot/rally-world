@@ -4,9 +4,13 @@
 
 *Hero illustration is photorealistic concept art; the gameplay and garage images below are actual engine renders.*
 
-**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=110)** · Desktop and mobile
+**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=111)** · Desktop and mobile
 
 Explore a 576 km² open world based on the supplied map's traced road network, or race eight timed WRC-inspired stages from Welsh mud to Swedish snow. Formerly Fir Pass Rally; the original public URL remains valid.
+
+## V111 · Integrated-GPU cinematic lighting pass
+
+Calibrated AgX-derived color, exposure and unified depth-aware motion blur; weather-responsive local height fog, shadow filtering, reflections, headlights and tyre spray; WRC local indirect-lighting bake. [Full budget and accepted/rejected techniques](docs/audit-v111/DECISIONS.md) and [native matched screenshots](docs/audit-v111/README.md).
 
 ## V110 · Real scanned vegetation and terrain
 

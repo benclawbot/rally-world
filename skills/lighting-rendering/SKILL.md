@@ -54,3 +54,11 @@ Treat the nine layers as one calibrated photographic system. Before changing an 
 
 ## Performance cross-check
 Use [game-performance](../game-performance/SKILL.md#twelve-technique-implementation-checklist-johan-agentic-reel-v108) before adding expensive lighting, reflections or material detail. Bake only static AO/indirect/emissive detail; retain dynamic weather, moving sun, contact shadows and headlights. Preserve the integrated-GPU texture-unit budget (32) and actual matched render quality.
+
+## Integrated-GPU visual budget — V111 verified approach
+
+Use [the matched V111 audit](../../docs/audit-v111/README.md) and [decision log](../../docs/audit-v111/DECISIONS.md) when deciding which features to enable. Real-time path tracing is not a default on integrated graphics. Offline Cycles bakes and deterministic neutral visibility/indirect transfer are candidates, not automatic wins. Measure actual gameplay; a fern-only Cycles bake and a ~1MB Open World local field both failed the visible-improvement gate and were rejected. WRC staged local indirect transfer was visibly useful. Never bake moving sun, night, or weather into fixed color maps.
+
+Prefer a calibrated AgX-derived single lookup to extra full-screen passes; preserve natural sky chroma and readable night blacks. Use depth-aware camera reprojection for speed-dependent motion blur, disabling blur at rest, camera cuts and stalls; protect car and HUD. Reuse cached sun depth and existing local reflection captures; add bounded sampling only where a visible benefit is shown. Height fog should follow terrain and weather, not uniformly grey out the image. Ensure visible player and NPC lights and spray use the same incident light field. Benchmark extra cascades, temporal effects, SSAO and SSR against real resource and image error; never assume a named technique justifies its cost.
+
+Acceptance: same camera/weather/resolution, native shader validation and physical GPU frame-time measurement where available. Hard 32 texture-unit budget; preserve gameplay and existing source assets.
