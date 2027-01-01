@@ -1,0 +1,162 @@
+[
+  {
+    "id": "fir-pass",
+    "originalVertices": 150608,
+    "apron": {
+      "tiles": 3136,
+      "vertices": 13504,
+      "originalVertices": 150608,
+      "gridCells": 0,
+      "sourceNodes": 7605
+    },
+    "preservedOriginalFloats": 1807296,
+    "roadSamples": 4167,
+    "extraQuads": 3376,
+    "invalid": 0,
+    "wrong": 0,
+    "seamEdges": 0,
+    "seamError": 0,
+    "prepareBeforeMs": 696.0546200000001,
+    "prepareAfterMs": 788.7905780000001
+  },
+  {
+    "id": "ouninpohja",
+    "originalVertices": 270580,
+    "apron": {
+      "tiles": 11524,
+      "vertices": 55256,
+      "originalVertices": 270580,
+      "gridCells": 34550,
+      "sourceNodes": 35380
+    },
+    "preservedOriginalFloats": 3246960,
+    "roadSamples": 4860,
+    "extraQuads": 13814,
+    "invalid": 0,
+    "wrong": 0,
+    "seamEdges": 1658,
+    "seamError": 0,
+    "prepareBeforeMs": 1053.632114,
+    "prepareAfterMs": 1504.1356850000002
+  },
+  {
+    "id": "fafe",
+    "originalVertices": 247036,
+    "apron": {
+      "tiles": 10206,
+      "vertices": 48804,
+      "originalVertices": 247036,
+      "gridCells": 30730,
+      "sourceNodes": 31470
+    },
+    "preservedOriginalFloats": 2964432,
+    "roadSamples": 4230,
+    "extraQuads": 12201,
+    "invalid": 0,
+    "wrong": 0,
+    "seamEdges": 1478,
+    "seamError": 0,
+    "prepareBeforeMs": 911.9461369999999,
+    "prepareAfterMs": 1356.9246039999998
+  },
+  {
+    "id": "monte-lerno",
+    "originalVertices": 315116,
+    "apron": {
+      "tiles": 11289,
+      "vertices": 53640,
+      "originalVertices": 315116,
+      "gridCells": 32734,
+      "sourceNodes": 33529
+    },
+    "preservedOriginalFloats": 3781392,
+    "roadSamples": 4617,
+    "extraQuads": 13410,
+    "invalid": 0,
+    "wrong": 0,
+    "seamEdges": 1588,
+    "seamError": 0,
+    "prepareBeforeMs": 1086.0607250000003,
+    "prepareAfterMs": 1397.5642100000005
+  },
+  {
+    "id": "turini-entrevaux",
+    "originalVertices": 316664,
+    "apron": {
+      "tiles": 9043,
+      "vertices": 42996,
+      "originalVertices": 316664,
+      "gridCells": 29155,
+      "sourceNodes": 29790
+    },
+    "preservedOriginalFloats": 3799968,
+    "roadSamples": 4410,
+    "extraQuads": 10749,
+    "invalid": 0,
+    "wrong": 0,
+    "seamEdges": 1268,
+    "seamError": 0,
+    "prepareBeforeMs": 1102.9361819999995,
+    "prepareAfterMs": 1469.0431270000008
+  },
+  {
+    "id": "vargasen",
+    "originalVertices": 360184,
+    "apron": {
+      "tiles": 11570,
+      "vertices": 55624,
+      "originalVertices": 360184,
+      "gridCells": 35701,
+      "sourceNodes": 36584
+    },
+    "preservedOriginalFloats": 4322208,
+    "roadSamples": 5040,
+    "extraQuads": 13906,
+    "invalid": 0,
+    "wrong": 0,
+    "seamEdges": 1764,
+    "seamError": 0,
+    "prepareBeforeMs": 1940.141388,
+    "prepareAfterMs": 2403.4311340000004
+  },
+  {
+    "id": "panzerplatte",
+    "originalVertices": 245152,
+    "apron": {
+      "tiles": 10181,
+      "vertices": 48324,
+      "originalVertices": 245152,
+      "gridCells": 31858,
+      "sourceNodes": 32591
+    },
+    "preservedOriginalFloats": 2941824,
+    "roadSamples": 4500,
+    "extraQuads": 12081,
+    "invalid": 0,
+    "wrong": 0,
+    "seamEdges": 1464,
+    "seamError": 0,
+    "prepareBeforeMs": 869.2838999999985,
+    "prepareAfterMs": 1348.994423
+  },
+  {
+    "id": "sweet-lamb",
+    "originalVertices": 226080,
+    "apron": {
+      "tiles": 9957,
+      "vertices": 47552,
+      "originalVertices": 226080,
+      "gridCells": 29558,
+      "sourceNodes": 30284
+    },
+    "preservedOriginalFloats": 2712960,
+    "roadSamples": 4050,
+    "extraQuads": 11888,
+    "invalid": 0,
+    "wrong": 0,
+    "seamEdges": 1450,
+    "seamError": 0,
+    "prepareBeforeMs": 938.5617649999986,
+    "prepareAfterMs": 1399.9639500000012
+  }
+]
