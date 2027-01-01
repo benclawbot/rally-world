@@ -1,0 +1,26 @@
+{
+  "allPixelMAE": 0.3345332147093713,
+  "changedPixelsGt2Pct": 6.016370106761566,
+  "regions": {
+    "right dark verge": {
+      "beforeMean": 25.821300947097484,
+      "afterMean": 27.030786915560885,
+      "change": 1.209485968463401
+    },
+    "left dark shrubs": {
+      "beforeMean": 38.00191166961851,
+      "afterMean": 41.098226083045176,
+      "change": 3.0963144134266685
+    },
+    "upper right crowns": {
+      "beforeMean": 54.597960548311605,
+      "afterMean": 54.18167001003009,
+      "change": -0.4162905382815154
+    },
+    "gantry road shadow": {
+      "beforeMean": 41.19810709192273,
+      "afterMean": 41.52184623363153,
+      "change": 0.32373914170879914
+    }
+  }
+}

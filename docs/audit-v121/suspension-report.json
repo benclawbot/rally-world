@@ -1,0 +1,4379 @@
+{
+  "realJumps": [
+    {
+      "id": "works",
+      "airTicks": 185,
+      "maxAir": 2.79547,
+      "land": 2,
+      "impact": 9.3597,
+      "maxDeltaDeg": 0.06093,
+      "hits": 0,
+      "clock": 4.34167
+    },
+    {
+      "id": "a3",
+      "airTicks": 185,
+      "maxAir": 2.7966,
+      "land": 2,
+      "impact": 9.36009,
+      "maxDeltaDeg": 0.05918,
+      "hits": 0,
+      "clock": 4.34167
+    },
+    {
+      "id": "gr",
+      "airTicks": 188,
+      "maxAir": 2.94153,
+      "land": 1,
+      "impact": 9.45305,
+      "maxDeltaDeg": 0.07242,
+      "hits": 0,
+      "clock": 4.31667
+    },
+    {
+      "id": "i20",
+      "airTicks": 181,
+      "maxAir": 2.63226,
+      "land": 2,
+      "impact": 9.15669,
+      "maxDeltaDeg": 0.05715,
+      "hits": 0,
+      "clock": 4.34167
+    },
+    {
+      "id": "bmw",
+      "airTicks": 186,
+      "maxAir": 2.8432,
+      "land": 2,
+      "impact": 9.37736,
+      "maxDeltaDeg": 0.04434,
+      "hits": 0,
+      "clock": 4.325
+    },
+    {
+      "id": "ferrari",
+      "airTicks": 187,
+      "maxAir": 2.94202,
+      "land": 2,
+      "impact": 9.5049,
+      "maxDeltaDeg": 0.05657,
+      "hits": 0,
+      "clock": 4.275
+    },
+    {
+      "id": "supra",
+      "airTicks": 182,
+      "maxAir": 2.67408,
+      "land": 2,
+      "impact": 9.17078,
+      "maxDeltaDeg": 0.04589,
+      "hits": 0,
+      "clock": 4.33333
+    }
+  ],
+  "sha256": "4651ec6fd900ec912bc6efe6ccb975837fdc0d363d0e086078f4cd24c655cacb",
+  "identicalPhysicsTicks": 44688,
+  "contactChecks": 1988,
+  "viewChecks": 1148,
+  "rows": [
+    {
+      "id": "works",
+      "sid": "fir-pass",
+      "name": "acceleration",
+      "beforeDeg": -1.28099,
+      "afterDeg": 2.12808,
+      "rearMinusFrontMm": 94.75555
+    },
+    {
+      "id": "works",
+      "sid": "fir-pass",
+      "name": "braking",
+      "beforeDeg": 1.95588,
+      "afterDeg": -3.24905,
+      "rearMinusFrontMm": -144.7569
+    },
+    {
+      "id": "works",
+      "sid": "fir-pass",
+      "name": "reverse acceleration",
+      "beforeDeg": 0.96333,
+      "afterDeg": -1.59944,
+      "rearMinusFrontMm": -71.20301
+    },
+    {
+      "id": "works",
+      "sid": "fir-pass",
+      "name": "reverse braking",
+      "beforeDeg": -1.29855,
+      "afterDeg": 2.94496,
+      "rearMinusFrontMm": 131.18371
+    },
+    {
+      "id": "works",
+      "sid": "fir-pass",
+      "name": "stationary brake",
+      "beforeDeg": 0,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "works",
+      "sid": "fir-pass",
+      "name": "staged launch",
+      "beforeDeg": -0.47396,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "works",
+      "sid": "fir-pass",
+      "name": "trail braking",
+      "beforeDeg": 1.4683,
+      "afterDeg": -2.37327,
+      "rearMinusFrontMm": -105.73554
+    },
+    {
+      "id": "works",
+      "sid": "ouninpohja",
+      "name": "acceleration",
+      "beforeDeg": -1.08325,
+      "afterDeg": 2.40135,
+      "rearMinusFrontMm": 106.93682
+    },
+    {
+      "id": "works",
+      "sid": "ouninpohja",
+      "name": "braking",
+      "beforeDeg": 1.86318,
+      "afterDeg": -3.70923,
+      "rearMinusFrontMm": -165.31395
+    },
+    {
+      "id": "works",
+      "sid": "ouninpohja",
+      "name": "reverse acceleration",
+      "beforeDeg": 0.81233,
+      "afterDeg": -1.80051,
+      "rearMinusFrontMm": -80.15976
+    },
+    {
+      "id": "works",
+      "sid": "ouninpohja",
+      "name": "reverse braking",
+      "beforeDeg": -1.28338,
+      "afterDeg": 3.5925,
+      "rearMinusFrontMm": 160.09747
+    },
+    {
+      "id": "works",
+      "sid": "ouninpohja",
+      "name": "stationary brake",
+      "beforeDeg": 0,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "works",
+      "sid": "ouninpohja",
+      "name": "staged launch",
+      "beforeDeg": -0.47329,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "works",
+      "sid": "ouninpohja",
+      "name": "trail braking",
+      "beforeDeg": 1.38874,
+      "afterDeg": -3.0099,
+      "rearMinusFrontMm": -134.13332
+    },
+    {
+      "id": "works",
+      "sid": "fafe",
+      "name": "acceleration",
+      "beforeDeg": -1.03417,
+      "afterDeg": 2.29268,
+      "rearMinusFrontMm": 102.09226
+    },
+    {
+      "id": "works",
+      "sid": "fafe",
+      "name": "braking",
+      "beforeDeg": 1.77365,
+      "afterDeg": -3.70904,
+      "rearMinusFrontMm": -165.3054
+    },
+    {
+      "id": "works",
+      "sid": "fafe",
+      "name": "reverse acceleration",
+      "beforeDeg": 0.77623,
+      "afterDeg": -1.72056,
+      "rearMinusFrontMm": -76.59826
+    },
+    {
+      "id": "works",
+      "sid": "fafe",
+      "name": "reverse braking",
+      "beforeDeg": -1.28338,
+      "afterDeg": 3.45799,
+      "rearMinusFrontMm": 154.0882
+    },
+    {
+      "id": "works",
+      "sid": "fafe",
+      "name": "stationary brake",
+      "beforeDeg": 0,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "works",
+      "sid": "fafe",
+      "name": "staged launch",
+      "beforeDeg": -0.47329,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "works",
+      "sid": "fafe",
+      "name": "trail braking",
+      "beforeDeg": 1.32486,
+      "afterDeg": -2.87366,
+      "rearMinusFrontMm": -128.04759
+    },
+    {
+      "id": "works",
+      "sid": "monte-lerno",
+      "name": "acceleration",
+      "beforeDeg": -0.98388,
+      "afterDeg": 2.18128,
+      "rearMinusFrontMm": 97.12687
+    },
+    {
+      "id": "works",
+      "sid": "monte-lerno",
+      "name": "braking",
+      "beforeDeg": 1.68364,
+      "afterDeg": -3.70806,
+      "rearMinusFrontMm": -165.26144
+    },
+    {
+      "id": "works",
+      "sid": "monte-lerno",
+      "name": "reverse acceleration",
+      "beforeDeg": 0.73924,
+      "afterDeg": -1.63862,
+      "rearMinusFrontMm": -72.9483
+    },
+    {
+      "id": "works",
+      "sid": "monte-lerno",
+      "name": "reverse braking",
+      "beforeDeg": -1.28338,
+      "afterDeg": 3.24585,
+      "rearMinusFrontMm": 144.61442
+    },
+    {
+      "id": "works",
+      "sid": "monte-lerno",
+      "name": "stationary brake",
+      "beforeDeg": 0,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "works",
+      "sid": "monte-lerno",
+      "name": "staged launch",
+      "beforeDeg": -0.47329,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "works",
+      "sid": "monte-lerno",
+      "name": "trail braking",
+      "beforeDeg": 1.26082,
+      "afterDeg": -2.737,
+      "rearMinusFrontMm": -121.94511
+    },
+    {
+      "id": "works",
+      "sid": "turini-entrevaux",
+      "name": "acceleration",
+      "beforeDeg": -1.23376,
+      "afterDeg": 2.04871,
+      "rearMinusFrontMm": 91.21837
+    },
+    {
+      "id": "works",
+      "sid": "turini-entrevaux",
+      "name": "braking",
+      "beforeDeg": 2.16,
+      "afterDeg": -3.57998,
+      "rearMinusFrontMm": -159.53802
+    },
+    {
+      "id": "works",
+      "sid": "turini-entrevaux",
+      "name": "reverse acceleration",
+      "beforeDeg": 0.92367,
+      "afterDeg": -1.53362,
+      "rearMinusFrontMm": -68.27157
+    },
+    {
+      "id": "works",
+      "sid": "turini-entrevaux",
+      "name": "reverse braking",
+      "beforeDeg": -1.29855,
+      "afterDeg": 3.31113,
+      "rearMinusFrontMm": 147.52921
+    },
+    {
+      "id": "works",
+      "sid": "turini-entrevaux",
+      "name": "stationary brake",
+      "beforeDeg": 0,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "works",
+      "sid": "turini-entrevaux",
+      "name": "staged launch",
+      "beforeDeg": -0.47396,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "works",
+      "sid": "turini-entrevaux",
+      "name": "trail braking",
+      "beforeDeg": 1.59783,
+      "afterDeg": -2.58075,
+      "rearMinusFrontMm": -114.98418
+    },
+    {
+      "id": "works",
+      "sid": "vargasen",
+      "name": "acceleration",
+      "beforeDeg": -0.86824,
+      "afterDeg": 1.92512,
+      "rearMinusFrontMm": 85.71137
+    },
+    {
+      "id": "works",
+      "sid": "vargasen",
+      "name": "braking",
+      "beforeDeg": 1.48426,
+      "afterDeg": -3.30908,
+      "rearMinusFrontMm": -147.43742
+    },
+    {
+      "id": "works",
+      "sid": "vargasen",
+      "name": "reverse acceleration",
+      "beforeDeg": 0.65423,
+      "afterDeg": -1.45026,
+      "rearMinusFrontMm": -64.55909
+    },
+    {
+      "id": "works",
+      "sid": "vargasen",
+      "name": "reverse braking",
+      "beforeDeg": -1.2647,
+      "afterDeg": 2.77915,
+      "rearMinusFrontMm": 123.78573
+    },
+    {
+      "id": "works",
+      "sid": "vargasen",
+      "name": "stationary brake",
+      "beforeDeg": 0,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "works",
+      "sid": "vargasen",
+      "name": "staged launch",
+      "beforeDeg": -0.47329,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "works",
+      "sid": "vargasen",
+      "name": "trail braking",
+      "beforeDeg": 1.11907,
+      "afterDeg": -2.43532,
+      "rearMinusFrontMm": -108.47962
+    },
+    {
+      "id": "works",
+      "sid": "panzerplatte",
+      "name": "acceleration",
+      "beforeDeg": -1.14118,
+      "afterDeg": 1.89509,
+      "rearMinusFrontMm": 84.37328
+    },
+    {
+      "id": "works",
+      "sid": "panzerplatte",
+      "name": "braking",
+      "beforeDeg": 1.98357,
+      "afterDeg": -3.29395,
+      "rearMinusFrontMm": -146.7618
+    },
+    {
+      "id": "works",
+      "sid": "panzerplatte",
+      "name": "reverse acceleration",
+      "beforeDeg": 0.85551,
+      "afterDeg": -1.4205,
+      "rearMinusFrontMm": -63.2335
+    },
+    {
+      "id": "works",
+      "sid": "panzerplatte",
+      "name": "reverse braking",
+      "beforeDeg": -1.29855,
+      "afterDeg": 2.9876,
+      "rearMinusFrontMm": 133.08641
+    },
+    {
+      "id": "works",
+      "sid": "panzerplatte",
+      "name": "stationary brake",
+      "beforeDeg": 0,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "works",
+      "sid": "panzerplatte",
+      "name": "staged launch",
+      "beforeDeg": -0.47396,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "works",
+      "sid": "panzerplatte",
+      "name": "trail braking",
+      "beforeDeg": 1.47047,
+      "afterDeg": -2.37392,
+      "rearMinusFrontMm": -105.7565
+    },
+    {
+      "id": "works",
+      "sid": "sweet-lamb",
+      "name": "acceleration",
+      "beforeDeg": -0.94267,
+      "afterDeg": 2.09001,
+      "rearMinusFrontMm": 93.0589
+    },
+    {
+      "id": "works",
+      "sid": "sweet-lamb",
+      "name": "braking",
+      "beforeDeg": 1.61136,
+      "afterDeg": -3.5908,
+      "rearMinusFrontMm": -160.02137
+    },
+    {
+      "id": "works",
+      "sid": "sweet-lamb",
+      "name": "reverse acceleration",
+      "beforeDeg": 0.70895,
+      "afterDeg": -1.5715,
+      "rearMinusFrontMm": -69.95852
+    },
+    {
+      "id": "works",
+      "sid": "sweet-lamb",
+      "name": "reverse braking",
+      "beforeDeg": -1.28338,
+      "afterDeg": 3.07614,
+      "rearMinusFrontMm": 137.03818
+    },
+    {
+      "id": "works",
+      "sid": "sweet-lamb",
+      "name": "stationary brake",
+      "beforeDeg": 0,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "works",
+      "sid": "sweet-lamb",
+      "name": "staged launch",
+      "beforeDeg": -0.47329,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "works",
+      "sid": "sweet-lamb",
+      "name": "trail braking",
+      "beforeDeg": 1.20944,
+      "afterDeg": -2.62753,
+      "rearMinusFrontMm": -117.05565
+    },
+    {
+      "id": "works",
+      "sid": "turini-entrevaux",
+      "name": "acceleration",
+      "beforeDeg": -0.65985,
+      "afterDeg": 1.09602,
+      "rearMinusFrontMm": 48.78528
+    },
+    {
+      "id": "works",
+      "sid": "turini-entrevaux",
+      "name": "braking",
+      "beforeDeg": 1.16051,
+      "afterDeg": -1.93289,
+      "rearMinusFrontMm": -86.05748
+    },
+    {
+      "id": "works",
+      "sid": "turini-entrevaux",
+      "name": "reverse acceleration",
+      "beforeDeg": 0.50141,
+      "afterDeg": -0.83266,
+      "rearMinusFrontMm": -37.06073
+    },
+    {
+      "id": "works",
+      "sid": "turini-entrevaux",
+      "name": "reverse braking",
+      "beforeDeg": -0.92734,
+      "afterDeg": 1.53331,
+      "rearMinusFrontMm": 68.25777
+    },
+    {
+      "id": "works",
+      "sid": "turini-entrevaux",
+      "name": "stationary brake",
+      "beforeDeg": 0,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "works",
+      "sid": "turini-entrevaux",
+      "name": "staged launch",
+      "beforeDeg": -0.47396,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "works",
+      "sid": "turini-entrevaux",
+      "name": "trail braking",
+      "beforeDeg": 0.88569,
+      "afterDeg": -1.44463,
+      "rearMinusFrontMm": -64.31897
+    },
+    {
+      "id": "a3",
+      "sid": "fir-pass",
+      "name": "acceleration",
+      "beforeDeg": -1.28138,
+      "afterDeg": 2.08537,
+      "rearMinusFrontMm": 96.45733
+    },
+    {
+      "id": "a3",
+      "sid": "fir-pass",
+      "name": "braking",
+      "beforeDeg": 1.96078,
+      "afterDeg": -3.19088,
+      "rearMinusFrontMm": -147.6793
+    },
+    {
+      "id": "a3",
+      "sid": "fir-pass",
+      "name": "reverse acceleration",
+      "beforeDeg": 0.9638,
+      "afterDeg": -1.56759,
+      "rearMinusFrontMm": -72.4936
+    },
+    {
+      "id": "a3",
+      "sid": "fir-pass",
+      "name": "reverse braking",
+      "beforeDeg": -1.29855,
+      "afterDeg": 2.91646,
+      "rearMinusFrontMm": 134.95538
+    },
+    {
+      "id": "a3",
+      "sid": "fir-pass",
+      "name": "stationary brake",
+      "beforeDeg": 0,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "a3",
+      "sid": "fir-pass",
+      "name": "staged launch",
+      "beforeDeg": -0.47396,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "a3",
+      "sid": "fir-pass",
+      "name": "trail braking",
+      "beforeDeg": 1.4825,
+      "afterDeg": -2.3591,
+      "rearMinusFrontMm": -109.17469
+    },
+    {
+      "id": "a3",
+      "sid": "ouninpohja",
+      "name": "acceleration",
+      "beforeDeg": -1.09231,
+      "afterDeg": 2.36196,
+      "rearMinusFrontMm": 109.26449
+    },
+    {
+      "id": "a3",
+      "sid": "ouninpohja",
+      "name": "braking",
+      "beforeDeg": 1.86797,
+      "afterDeg": -3.70919,
+      "rearMinusFrontMm": -171.72991
+    },
+    {
+      "id": "a3",
+      "sid": "ouninpohja",
+      "name": "reverse acceleration",
+      "beforeDeg": 0.81899,
+      "afterDeg": -1.77069,
+      "rearMinusFrontMm": -81.89153
+    },
+    {
+      "id": "a3",
+      "sid": "ouninpohja",
+      "name": "reverse braking",
+      "beforeDeg": -1.28338,
+      "afterDeg": 3.5925,
+      "rearMinusFrontMm": 166.31302
+    },
+    {
+      "id": "a3",
+      "sid": "ouninpohja",
+      "name": "stationary brake",
+      "beforeDeg": 0,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "a3",
+      "sid": "ouninpohja",
+      "name": "staged launch",
+      "beforeDeg": -0.47329,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "a3",
+      "sid": "ouninpohja",
+      "name": "trail braking",
+      "beforeDeg": 1.40018,
+      "afterDeg": -2.97292,
+      "rearMinusFrontMm": -137.61573
+    },
+    {
+      "id": "a3",
+      "sid": "fafe",
+      "name": "acceleration",
+      "beforeDeg": -1.04286,
+      "afterDeg": 2.25515,
+      "rearMinusFrontMm": 104.31787
+    },
+    {
+      "id": "a3",
+      "sid": "fafe",
+      "name": "braking",
+      "beforeDeg": 1.7782,
+      "afterDeg": -3.70897,
+      "rearMinusFrontMm": -171.71962
+    },
+    {
+      "id": "a3",
+      "sid": "fafe",
+      "name": "reverse acceleration",
+      "beforeDeg": 0.78262,
+      "afterDeg": -1.6921,
+      "rearMinusFrontMm": -78.25491
+    },
+    {
+      "id": "a3",
+      "sid": "fafe",
+      "name": "reverse braking",
+      "beforeDeg": -1.28338,
+      "afterDeg": 3.40948,
+      "rearMinusFrontMm": 157.81932
+    },
+    {
+      "id": "a3",
+      "sid": "fafe",
+      "name": "stationary brake",
+      "beforeDeg": 0,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "a3",
+      "sid": "fafe",
+      "name": "staged launch",
+      "beforeDeg": -0.47329,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "a3",
+      "sid": "fafe",
+      "name": "trail braking",
+      "beforeDeg": 1.33515,
+      "afterDeg": -2.83624,
+      "rearMinusFrontMm": -131.27494
+    },
+    {
+      "id": "a3",
+      "sid": "monte-lerno",
+      "name": "acceleration",
+      "beforeDeg": -0.99217,
+      "afterDeg": 2.14565,
+      "rearMinusFrontMm": 99.24791
+    },
+    {
+      "id": "a3",
+      "sid": "monte-lerno",
+      "name": "braking",
+      "beforeDeg": 1.68793,
+      "afterDeg": -3.66336,
+      "rearMinusFrontMm": -169.60195
+    },
+    {
+      "id": "a3",
+      "sid": "monte-lerno",
+      "name": "reverse acceleration",
+      "beforeDeg": 0.74535,
+      "afterDeg": -1.61156,
+      "rearMinusFrontMm": -74.52802
+    },
+    {
+      "id": "a3",
+      "sid": "monte-lerno",
+      "name": "reverse braking",
+      "beforeDeg": -1.28338,
+      "afterDeg": 3.20003,
+      "rearMinusFrontMm": 148.10363
+    },
+    {
+      "id": "a3",
+      "sid": "monte-lerno",
+      "name": "stationary brake",
+      "beforeDeg": 0,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "a3",
+      "sid": "monte-lerno",
+      "name": "staged launch",
+      "beforeDeg": -0.47329,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "a3",
+      "sid": "monte-lerno",
+      "name": "trail braking",
+      "beforeDeg": 1.26991,
+      "afterDeg": -2.69923,
+      "rearMinusFrontMm": -124.92115
+    },
+    {
+      "id": "a3",
+      "sid": "turini-entrevaux",
+      "name": "acceleration",
+      "beforeDeg": -1.24397,
+      "afterDeg": 2.02354,
+      "rearMinusFrontMm": 93.59502
+    },
+    {
+      "id": "a3",
+      "sid": "turini-entrevaux",
+      "name": "braking",
+      "beforeDeg": 2.16543,
+      "afterDeg": -3.51644,
+      "rearMinusFrontMm": -162.78286
+    },
+    {
+      "id": "a3",
+      "sid": "turini-entrevaux",
+      "name": "reverse acceleration",
+      "beforeDeg": 0.93119,
+      "afterDeg": -1.51459,
+      "rearMinusFrontMm": -70.04138
+    },
+    {
+      "id": "a3",
+      "sid": "turini-entrevaux",
+      "name": "reverse braking",
+      "beforeDeg": -1.29855,
+      "afterDeg": 3.27951,
+      "rearMinusFrontMm": 151.78983
+    },
+    {
+      "id": "a3",
+      "sid": "turini-entrevaux",
+      "name": "stationary brake",
+      "beforeDeg": 0,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "a3",
+      "sid": "turini-entrevaux",
+      "name": "staged launch",
+      "beforeDeg": -0.47396,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "a3",
+      "sid": "turini-entrevaux",
+      "name": "trail braking",
+      "beforeDeg": 1.61292,
+      "afterDeg": -2.56453,
+      "rearMinusFrontMm": -118.68737
+    },
+    {
+      "id": "a3",
+      "sid": "vargasen",
+      "name": "acceleration",
+      "beforeDeg": -0.87565,
+      "afterDeg": 1.89386,
+      "rearMinusFrontMm": 87.59221
+    },
+    {
+      "id": "a3",
+      "sid": "vargasen",
+      "name": "braking",
+      "beforeDeg": 1.48789,
+      "afterDeg": -3.23612,
+      "rearMinusFrontMm": -149.77747
+    },
+    {
+      "id": "a3",
+      "sid": "vargasen",
+      "name": "reverse acceleration",
+      "beforeDeg": 0.65968,
+      "afterDeg": -1.42641,
+      "rearMinusFrontMm": -65.9621
+    },
+    {
+      "id": "a3",
+      "sid": "vargasen",
+      "name": "reverse braking",
+      "beforeDeg": -1.27782,
+      "afterDeg": 2.73927,
+      "rearMinusFrontMm": 126.74329
+    },
+    {
+      "id": "a3",
+      "sid": "vargasen",
+      "name": "stationary brake",
+      "beforeDeg": 0,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "a3",
+      "sid": "vargasen",
+      "name": "staged launch",
+      "beforeDeg": -0.47329,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "a3",
+      "sid": "vargasen",
+      "name": "trail braking",
+      "beforeDeg": 1.12556,
+      "afterDeg": -2.39676,
+      "rearMinusFrontMm": -110.89931
+    },
+    {
+      "id": "a3",
+      "sid": "panzerplatte",
+      "name": "acceleration",
+      "beforeDeg": -1.15069,
+      "afterDeg": 1.87191,
+      "rearMinusFrontMm": 86.57629
+    },
+    {
+      "id": "a3",
+      "sid": "panzerplatte",
+      "name": "braking",
+      "beforeDeg": 1.98861,
+      "afterDeg": -3.2351,
+      "rearMinusFrontMm": -149.73018
+    },
+    {
+      "id": "a3",
+      "sid": "panzerplatte",
+      "name": "reverse acceleration",
+      "beforeDeg": 0.8625,
+      "afterDeg": -1.40291,
+      "rearMinusFrontMm": -64.87487
+    },
+    {
+      "id": "a3",
+      "sid": "panzerplatte",
+      "name": "reverse braking",
+      "beforeDeg": -1.29855,
+      "afterDeg": 2.95872,
+      "rearMinusFrontMm": 136.91445
+    },
+    {
+      "id": "a3",
+      "sid": "panzerplatte",
+      "name": "stationary brake",
+      "beforeDeg": 0,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "a3",
+      "sid": "panzerplatte",
+      "name": "staged launch",
+      "beforeDeg": -0.47396,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "a3",
+      "sid": "panzerplatte",
+      "name": "trail braking",
+      "beforeDeg": 1.48356,
+      "afterDeg": -2.35757,
+      "rearMinusFrontMm": -109.09638
+    },
+    {
+      "id": "a3",
+      "sid": "sweet-lamb",
+      "name": "acceleration",
+      "beforeDeg": -0.95065,
+      "afterDeg": 2.05593,
+      "rearMinusFrontMm": 95.09432
+    },
+    {
+      "id": "a3",
+      "sid": "sweet-lamb",
+      "name": "braking",
+      "beforeDeg": 1.61543,
+      "afterDeg": -3.51209,
+      "rearMinusFrontMm": -162.58071
+    },
+    {
+      "id": "a3",
+      "sid": "sweet-lamb",
+      "name": "reverse acceleration",
+      "beforeDeg": 0.71482,
+      "afterDeg": -1.54558,
+      "rearMinusFrontMm": -71.47524
+    },
+    {
+      "id": "a3",
+      "sid": "sweet-lamb",
+      "name": "reverse braking",
+      "beforeDeg": -1.28338,
+      "afterDeg": 3.03248,
+      "rearMinusFrontMm": 140.33397
+    },
+    {
+      "id": "a3",
+      "sid": "sweet-lamb",
+      "name": "stationary brake",
+      "beforeDeg": 0,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "a3",
+      "sid": "sweet-lamb",
+      "name": "staged launch",
+      "beforeDeg": -0.47329,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "a3",
+      "sid": "sweet-lamb",
+      "name": "trail braking",
+      "beforeDeg": 1.21757,
+      "afterDeg": -2.58944,
+      "rearMinusFrontMm": -119.8286
+    },
+    {
+      "id": "a3",
+      "sid": "turini-entrevaux",
+      "name": "acceleration",
+      "beforeDeg": -0.66567,
+      "afterDeg": 1.08315,
+      "rearMinusFrontMm": 50.08389
+    },
+    {
+      "id": "a3",
+      "sid": "turini-entrevaux",
+      "name": "braking",
+      "beforeDeg": 1.16277,
+      "afterDeg": -1.89751,
+      "rearMinusFrontMm": -87.76096
+    },
+    {
+      "id": "a3",
+      "sid": "turini-entrevaux",
+      "name": "reverse acceleration",
+      "beforeDeg": 0.50569,
+      "afterDeg": -0.82264,
+      "rearMinusFrontMm": -38.03641
+    },
+    {
+      "id": "a3",
+      "sid": "turini-entrevaux",
+      "name": "reverse braking",
+      "beforeDeg": -0.93649,
+      "afterDeg": 1.51685,
+      "rearMinusFrontMm": 70.1462
+    },
+    {
+      "id": "a3",
+      "sid": "turini-entrevaux",
+      "name": "stationary brake",
+      "beforeDeg": 0,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "a3",
+      "sid": "turini-entrevaux",
+      "name": "staged launch",
+      "beforeDeg": -0.47396,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "a3",
+      "sid": "turini-entrevaux",
+      "name": "trail braking",
+      "beforeDeg": 0.88867,
+      "afterDeg": -1.42306,
+      "rearMinusFrontMm": -65.81563
+    },
+    {
+      "id": "gr",
+      "sid": "fir-pass",
+      "name": "acceleration",
+      "beforeDeg": -1.31656,
+      "afterDeg": 2.26113,
+      "rearMinusFrontMm": 100.4885
+    },
+    {
+      "id": "gr",
+      "sid": "fir-pass",
+      "name": "braking",
+      "beforeDeg": 2.00474,
+      "afterDeg": -3.3418,
+      "rearMinusFrontMm": -148.60661
+    },
+    {
+      "id": "gr",
+      "sid": "fir-pass",
+      "name": "reverse acceleration",
+      "beforeDeg": 0.96457,
+      "afterDeg": -1.60779,
+      "rearMinusFrontMm": -71.43465
+    },
+    {
+      "id": "gr",
+      "sid": "fir-pass",
+      "name": "reverse braking",
+      "beforeDeg": -1.29855,
+      "afterDeg": 3.04248,
+      "rearMinusFrontMm": 135.2701
+    },
+    {
+      "id": "gr",
+      "sid": "fir-pass",
+      "name": "stationary brake",
+      "beforeDeg": 0,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "gr",
+      "sid": "fir-pass",
+      "name": "staged launch",
+      "beforeDeg": -0.47396,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "gr",
+      "sid": "fir-pass",
+      "name": "trail braking",
+      "beforeDeg": 1.4994,
+      "afterDeg": -2.43026,
+      "rearMinusFrontMm": -108.06953
+    },
+    {
+      "id": "gr",
+      "sid": "ouninpohja",
+      "name": "acceleration",
+      "beforeDeg": -1.16609,
+      "afterDeg": 2.59491,
+      "rearMinusFrontMm": 115.34138
+    },
+    {
+      "id": "gr",
+      "sid": "ouninpohja",
+      "name": "braking",
+      "beforeDeg": 1.90935,
+      "afterDeg": -3.70931,
+      "rearMinusFrontMm": -164.99338
+    },
+    {
+      "id": "gr",
+      "sid": "ouninpohja",
+      "name": "reverse acceleration",
+      "beforeDeg": 0.83003,
+      "afterDeg": -1.84696,
+      "rearMinusFrontMm": -82.06796
+    },
+    {
+      "id": "gr",
+      "sid": "ouninpohja",
+      "name": "reverse braking",
+      "beforeDeg": -1.28338,
+      "afterDeg": 3.5925,
+      "rearMinusFrontMm": 159.78355
+    },
+    {
+      "id": "gr",
+      "sid": "ouninpohja",
+      "name": "stationary brake",
+      "beforeDeg": 0,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "gr",
+      "sid": "ouninpohja",
+      "name": "staged launch",
+      "beforeDeg": -0.47329,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "gr",
+      "sid": "ouninpohja",
+      "name": "trail braking",
+      "beforeDeg": 1.41701,
+      "afterDeg": -3.07801,
+      "rearMinusFrontMm": -136.91059
+    },
+    {
+      "id": "gr",
+      "sid": "fafe",
+      "name": "acceleration",
+      "beforeDeg": -1.11365,
+      "afterDeg": 2.47838,
+      "rearMinusFrontMm": 110.15505
+    },
+    {
+      "id": "gr",
+      "sid": "fafe",
+      "name": "braking",
+      "beforeDeg": 1.81715,
+      "afterDeg": -3.70917,
+      "rearMinusFrontMm": -164.98716
+    },
+    {
+      "id": "gr",
+      "sid": "fafe",
+      "name": "reverse acceleration",
+      "beforeDeg": 0.7932,
+      "afterDeg": -1.76506,
+      "rearMinusFrontMm": -78.42647
+    },
+    {
+      "id": "gr",
+      "sid": "fafe",
+      "name": "reverse braking",
+      "beforeDeg": -1.28338,
+      "afterDeg": 3.57104,
+      "rearMinusFrontMm": 158.82653
+    },
+    {
+      "id": "gr",
+      "sid": "fafe",
+      "name": "stationary brake",
+      "beforeDeg": 0,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "gr",
+      "sid": "fafe",
+      "name": "staged launch",
+      "beforeDeg": -0.47329,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "gr",
+      "sid": "fafe",
+      "name": "trail braking",
+      "beforeDeg": 1.35147,
+      "afterDeg": -2.93857,
+      "rearMinusFrontMm": -130.69249
+    },
+    {
+      "id": "gr",
+      "sid": "monte-lerno",
+      "name": "acceleration",
+      "beforeDeg": -1.05991,
+      "afterDeg": 2.35891,
+      "rearMinusFrontMm": 104.83909
+    },
+    {
+      "id": "gr",
+      "sid": "monte-lerno",
+      "name": "braking",
+      "beforeDeg": 1.72437,
+      "afterDeg": -3.70891,
+      "rearMinusFrontMm": -164.97547
+    },
+    {
+      "id": "gr",
+      "sid": "monte-lerno",
+      "name": "reverse acceleration",
+      "beforeDeg": 0.75546,
+      "afterDeg": -1.68112,
+      "rearMinusFrontMm": -74.69464
+    },
+    {
+      "id": "gr",
+      "sid": "monte-lerno",
+      "name": "reverse braking",
+      "beforeDeg": -1.28338,
+      "afterDeg": 3.35128,
+      "rearMinusFrontMm": 149.02905
+    },
+    {
+      "id": "gr",
+      "sid": "monte-lerno",
+      "name": "stationary brake",
+      "beforeDeg": 0,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "gr",
+      "sid": "monte-lerno",
+      "name": "staged launch",
+      "beforeDeg": -0.47329,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "gr",
+      "sid": "monte-lerno",
+      "name": "trail braking",
+      "beforeDeg": 1.28578,
+      "afterDeg": -2.79802,
+      "rearMinusFrontMm": -124.42861
+    },
+    {
+      "id": "gr",
+      "sid": "turini-entrevaux",
+      "name": "acceleration",
+      "beforeDeg": -1.31655,
+      "afterDeg": 2.21184,
+      "rearMinusFrontMm": 98.29591
+    },
+    {
+      "id": "gr",
+      "sid": "turini-entrevaux",
+      "name": "braking",
+      "beforeDeg": 2.21431,
+      "afterDeg": -3.67399,
+      "rearMinusFrontMm": -163.41777
+    },
+    {
+      "id": "gr",
+      "sid": "turini-entrevaux",
+      "name": "reverse acceleration",
+      "beforeDeg": 0.94366,
+      "afterDeg": -1.57296,
+      "rearMinusFrontMm": -69.88625
+    },
+    {
+      "id": "gr",
+      "sid": "turini-entrevaux",
+      "name": "reverse braking",
+      "beforeDeg": -1.29855,
+      "afterDeg": 3.42184,
+      "rearMinusFrontMm": 152.17451
+    },
+    {
+      "id": "gr",
+      "sid": "turini-entrevaux",
+      "name": "stationary brake",
+      "beforeDeg": 0,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "gr",
+      "sid": "turini-entrevaux",
+      "name": "staged launch",
+      "beforeDeg": -0.47396,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "gr",
+      "sid": "turini-entrevaux",
+      "name": "trail braking",
+      "beforeDeg": 1.63127,
+      "afterDeg": -2.64259,
+      "rearMinusFrontMm": -117.51634
+    },
+    {
+      "id": "gr",
+      "sid": "vargasen",
+      "name": "acceleration",
+      "beforeDeg": -0.93635,
+      "afterDeg": 2.08417,
+      "rearMinusFrontMm": 92.61673
+    },
+    {
+      "id": "gr",
+      "sid": "vargasen",
+      "name": "braking",
+      "beforeDeg": 1.51875,
+      "afterDeg": -3.39884,
+      "rearMinusFrontMm": -151.14895
+    },
+    {
+      "id": "gr",
+      "sid": "vargasen",
+      "name": "reverse acceleration",
+      "beforeDeg": 0.66871,
+      "afterDeg": -1.48818,
+      "rearMinusFrontMm": -66.11763
+    },
+    {
+      "id": "gr",
+      "sid": "vargasen",
+      "name": "reverse braking",
+      "beforeDeg": -1.28338,
+      "afterDeg": 2.86775,
+      "rearMinusFrontMm": 127.48812
+    },
+    {
+      "id": "gr",
+      "sid": "vargasen",
+      "name": "stationary brake",
+      "beforeDeg": 0,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "gr",
+      "sid": "vargasen",
+      "name": "staged launch",
+      "beforeDeg": -0.47329,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "gr",
+      "sid": "vargasen",
+      "name": "trail braking",
+      "beforeDeg": 1.14048,
+      "afterDeg": -2.48814,
+      "rearMinusFrontMm": -110.62107
+    },
+    {
+      "id": "gr",
+      "sid": "panzerplatte",
+      "name": "acceleration",
+      "beforeDeg": -1.22797,
+      "afterDeg": 2.04712,
+      "rearMinusFrontMm": 90.96889
+    },
+    {
+      "id": "gr",
+      "sid": "panzerplatte",
+      "name": "braking",
+      "beforeDeg": 2.03317,
+      "afterDeg": -3.38792,
+      "rearMinusFrontMm": -150.66232
+    },
+    {
+      "id": "gr",
+      "sid": "panzerplatte",
+      "name": "reverse acceleration",
+      "beforeDeg": 0.8741,
+      "afterDeg": -1.45706,
+      "rearMinusFrontMm": -64.73467
+    },
+    {
+      "id": "gr",
+      "sid": "panzerplatte",
+      "name": "reverse braking",
+      "beforeDeg": -1.29855,
+      "afterDeg": 3.08662,
+      "rearMinusFrontMm": 137.23638
+    },
+    {
+      "id": "gr",
+      "sid": "panzerplatte",
+      "name": "stationary brake",
+      "beforeDeg": 0,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "gr",
+      "sid": "panzerplatte",
+      "name": "staged launch",
+      "beforeDeg": -0.47396,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "gr",
+      "sid": "panzerplatte",
+      "name": "trail braking",
+      "beforeDeg": 1.50075,
+      "afterDeg": -2.42912,
+      "rearMinusFrontMm": -108.00966
+    },
+    {
+      "id": "gr",
+      "sid": "sweet-lamb",
+      "name": "acceleration",
+      "beforeDeg": -1.01588,
+      "afterDeg": 2.26102,
+      "rearMinusFrontMm": 100.48376
+    },
+    {
+      "id": "gr",
+      "sid": "sweet-lamb",
+      "name": "braking",
+      "beforeDeg": 1.64983,
+      "afterDeg": -3.68036,
+      "rearMinusFrontMm": -163.70188
+    },
+    {
+      "id": "gr",
+      "sid": "sweet-lamb",
+      "name": "reverse acceleration",
+      "beforeDeg": 0.72454,
+      "afterDeg": -1.61236,
+      "rearMinusFrontMm": -71.63788
+    },
+    {
+      "id": "gr",
+      "sid": "sweet-lamb",
+      "name": "reverse braking",
+      "beforeDeg": -1.28338,
+      "afterDeg": 3.17545,
+      "rearMinusFrontMm": 141.19367
+    },
+    {
+      "id": "gr",
+      "sid": "sweet-lamb",
+      "name": "stationary brake",
+      "beforeDeg": 0,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "gr",
+      "sid": "sweet-lamb",
+      "name": "staged launch",
+      "beforeDeg": -0.47329,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "gr",
+      "sid": "sweet-lamb",
+      "name": "trail braking",
+      "beforeDeg": 1.2331,
+      "afterDeg": -2.68552,
+      "rearMinusFrontMm": -119.41152
+    },
+    {
+      "id": "gr",
+      "sid": "turini-entrevaux",
+      "name": "acceleration",
+      "beforeDeg": -0.71362,
+      "afterDeg": 1.18998,
+      "rearMinusFrontMm": 52.86497
+    },
+    {
+      "id": "gr",
+      "sid": "turini-entrevaux",
+      "name": "braking",
+      "beforeDeg": 1.18477,
+      "afterDeg": -1.98071,
+      "rearMinusFrontMm": -88.01552
+    },
+    {
+      "id": "gr",
+      "sid": "turini-entrevaux",
+      "name": "reverse acceleration",
+      "beforeDeg": 0.51279,
+      "afterDeg": -0.8549,
+      "rearMinusFrontMm": -37.97629
+    },
+    {
+      "id": "gr",
+      "sid": "turini-entrevaux",
+      "name": "reverse braking",
+      "beforeDeg": -0.95172,
+      "afterDeg": 1.57979,
+      "rearMinusFrontMm": 70.18967
+    },
+    {
+      "id": "gr",
+      "sid": "turini-entrevaux",
+      "name": "stationary brake",
+      "beforeDeg": 0,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "gr",
+      "sid": "turini-entrevaux",
+      "name": "staged launch",
+      "beforeDeg": -0.47396,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "gr",
+      "sid": "turini-entrevaux",
+      "name": "trail braking",
+      "beforeDeg": 0.9012,
+      "afterDeg": -1.4741,
+      "rearMinusFrontMm": -65.50395
+    },
+    {
+      "id": "i20",
+      "sid": "fir-pass",
+      "name": "acceleration",
+      "beforeDeg": -1.19796,
+      "afterDeg": 2.00249,
+      "rearMinusFrontMm": 87.58546
+    },
+    {
+      "id": "i20",
+      "sid": "fir-pass",
+      "name": "braking",
+      "beforeDeg": 1.96044,
+      "afterDeg": -3.27807,
+      "rearMinusFrontMm": -143.47537
+    },
+    {
+      "id": "i20",
+      "sid": "fir-pass",
+      "name": "reverse acceleration",
+      "beforeDeg": 0.96333,
+      "afterDeg": -1.61006,
+      "rearMinusFrontMm": -70.41118
+    },
+    {
+      "id": "i20",
+      "sid": "fir-pass",
+      "name": "reverse braking",
+      "beforeDeg": -1.29855,
+      "afterDeg": 2.96449,
+      "rearMinusFrontMm": 129.72481
+    },
+    {
+      "id": "i20",
+      "sid": "fir-pass",
+      "name": "stationary brake",
+      "beforeDeg": 0,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "i20",
+      "sid": "fir-pass",
+      "name": "staged launch",
+      "beforeDeg": -0.47396,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "i20",
+      "sid": "fir-pass",
+      "name": "trail braking",
+      "beforeDeg": 1.45623,
+      "afterDeg": -2.35981,
+      "rearMinusFrontMm": -103.28781
+    },
+    {
+      "id": "i20",
+      "sid": "ouninpohja",
+      "name": "acceleration",
+      "beforeDeg": -1.00637,
+      "afterDeg": 2.25111,
+      "rearMinusFrontMm": 98.47024
+    },
+    {
+      "id": "i20",
+      "sid": "ouninpohja",
+      "name": "braking",
+      "beforeDeg": 1.86735,
+      "afterDeg": -3.70926,
+      "rearMinusFrontMm": -162.39779
+    },
+    {
+      "id": "i20",
+      "sid": "ouninpohja",
+      "name": "reverse acceleration",
+      "beforeDeg": 0.81233,
+      "afterDeg": -1.81667,
+      "rearMinusFrontMm": -79.45239
+    },
+    {
+      "id": "i20",
+      "sid": "ouninpohja",
+      "name": "reverse braking",
+      "beforeDeg": -1.28338,
+      "afterDeg": 3.5925,
+      "rearMinusFrontMm": 157.27222
+    },
+    {
+      "id": "i20",
+      "sid": "ouninpohja",
+      "name": "stationary brake",
+      "beforeDeg": 0,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "i20",
+      "sid": "ouninpohja",
+      "name": "staged launch",
+      "beforeDeg": -0.47329,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "i20",
+      "sid": "ouninpohja",
+      "name": "trail braking",
+      "beforeDeg": 1.37829,
+      "afterDeg": -3.00312,
+      "rearMinusFrontMm": -131.47687
+    },
+    {
+      "id": "i20",
+      "sid": "fafe",
+      "name": "acceleration",
+      "beforeDeg": -0.96038,
+      "afterDeg": 2.14834,
+      "rearMinusFrontMm": 93.97045
+    },
+    {
+      "id": "i20",
+      "sid": "fafe",
+      "name": "braking",
+      "beforeDeg": 1.77755,
+      "afterDeg": -3.70908,
+      "rearMinusFrontMm": -162.39012
+    },
+    {
+      "id": "i20",
+      "sid": "fafe",
+      "name": "reverse acceleration",
+      "beforeDeg": 0.77623,
+      "afterDeg": -1.73601,
+      "rearMinusFrontMm": -75.92231
+    },
+    {
+      "id": "i20",
+      "sid": "fafe",
+      "name": "reverse braking",
+      "beforeDeg": -1.28338,
+      "afterDeg": 3.48897,
+      "rearMinusFrontMm": 152.72821
+    },
+    {
+      "id": "i20",
+      "sid": "fafe",
+      "name": "stationary brake",
+      "beforeDeg": 0,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "i20",
+      "sid": "fafe",
+      "name": "staged launch",
+      "beforeDeg": -0.47329,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "i20",
+      "sid": "fafe",
+      "name": "trail braking",
+      "beforeDeg": 1.31536,
+      "afterDeg": -2.86873,
+      "rearMinusFrontMm": -125.57872
+    },
+    {
+      "id": "i20",
+      "sid": "monte-lerno",
+      "name": "acceleration",
+      "beforeDeg": -0.91325,
+      "afterDeg": 2.043,
+      "rearMinusFrontMm": 89.35888
+    },
+    {
+      "id": "i20",
+      "sid": "monte-lerno",
+      "name": "braking",
+      "beforeDeg": 1.68726,
+      "afterDeg": -3.70879,
+      "rearMinusFrontMm": -162.37721
+    },
+    {
+      "id": "i20",
+      "sid": "monte-lerno",
+      "name": "reverse acceleration",
+      "beforeDeg": 0.73924,
+      "afterDeg": -1.65333,
+      "rearMinusFrontMm": -72.30457
+    },
+    {
+      "id": "i20",
+      "sid": "monte-lerno",
+      "name": "reverse braking",
+      "beforeDeg": -1.28338,
+      "afterDeg": 3.27494,
+      "rearMinusFrontMm": 143.33807
+    },
+    {
+      "id": "i20",
+      "sid": "monte-lerno",
+      "name": "stationary brake",
+      "beforeDeg": 0,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "i20",
+      "sid": "monte-lerno",
+      "name": "staged launch",
+      "beforeDeg": -0.47329,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "i20",
+      "sid": "monte-lerno",
+      "name": "trail braking",
+      "beforeDeg": 1.25229,
+      "afterDeg": -2.73383,
+      "rearMinusFrontMm": -119.66084
+    },
+    {
+      "id": "i20",
+      "sid": "turini-entrevaux",
+      "name": "acceleration",
+      "beforeDeg": -1.14746,
+      "afterDeg": 1.91815,
+      "rearMinusFrontMm": 83.89377
+    },
+    {
+      "id": "i20",
+      "sid": "turini-entrevaux",
+      "name": "braking",
+      "beforeDeg": 2.16513,
+      "afterDeg": -3.61131,
+      "rearMinusFrontMm": -158.09768
+    },
+    {
+      "id": "i20",
+      "sid": "turini-entrevaux",
+      "name": "reverse acceleration",
+      "beforeDeg": 0.92367,
+      "afterDeg": -1.54381,
+      "rearMinusFrontMm": -67.51235
+    },
+    {
+      "id": "i20",
+      "sid": "turini-entrevaux",
+      "name": "reverse braking",
+      "beforeDeg": -1.29855,
+      "afterDeg": 3.33308,
+      "rearMinusFrontMm": 145.8885
+    },
+    {
+      "id": "i20",
+      "sid": "turini-entrevaux",
+      "name": "stationary brake",
+      "beforeDeg": 0,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "i20",
+      "sid": "turini-entrevaux",
+      "name": "staged launch",
+      "beforeDeg": -0.47396,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "i20",
+      "sid": "turini-entrevaux",
+      "name": "trail braking",
+      "beforeDeg": 1.58425,
+      "afterDeg": -2.56526,
+      "rearMinusFrontMm": -112.28389
+    },
+    {
+      "id": "i20",
+      "sid": "vargasen",
+      "name": "acceleration",
+      "beforeDeg": -0.80492,
+      "afterDeg": 1.80082,
+      "rearMinusFrontMm": 78.75867
+    },
+    {
+      "id": "i20",
+      "sid": "vargasen",
+      "name": "braking",
+      "beforeDeg": 1.48728,
+      "afterDeg": -3.34545,
+      "rearMinusFrontMm": -146.4312
+    },
+    {
+      "id": "i20",
+      "sid": "vargasen",
+      "name": "reverse acceleration",
+      "beforeDeg": 0.65423,
+      "afterDeg": -1.46328,
+      "rearMinusFrontMm": -63.98939
+    },
+    {
+      "id": "i20",
+      "sid": "vargasen",
+      "name": "reverse braking",
+      "beforeDeg": -1.2647,
+      "afterDeg": 2.80407,
+      "rearMinusFrontMm": 122.69326
+    },
+    {
+      "id": "i20",
+      "sid": "vargasen",
+      "name": "stationary brake",
+      "beforeDeg": 0,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "i20",
+      "sid": "vargasen",
+      "name": "staged launch",
+      "beforeDeg": -0.47329,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "i20",
+      "sid": "vargasen",
+      "name": "trail braking",
+      "beforeDeg": 1.1127,
+      "afterDeg": -2.43624,
+      "rearMinusFrontMm": -106.61035
+    },
+    {
+      "id": "i20",
+      "sid": "panzerplatte",
+      "name": "acceleration",
+      "beforeDeg": -1.06068,
+      "afterDeg": 1.77317,
+      "rearMinusFrontMm": 77.54878
+    },
+    {
+      "id": "i20",
+      "sid": "panzerplatte",
+      "name": "braking",
+      "beforeDeg": 1.98819,
+      "afterDeg": -3.32333,
+      "rearMinusFrontMm": -145.46075
+    },
+    {
+      "id": "i20",
+      "sid": "panzerplatte",
+      "name": "reverse acceleration",
+      "beforeDeg": 0.85551,
+      "afterDeg": -1.42993,
+      "rearMinusFrontMm": -62.5303
+    },
+    {
+      "id": "i20",
+      "sid": "panzerplatte",
+      "name": "reverse braking",
+      "beforeDeg": -1.29855,
+      "afterDeg": 3.00741,
+      "rearMinusFrontMm": 131.60634
+    },
+    {
+      "id": "i20",
+      "sid": "panzerplatte",
+      "name": "stationary brake",
+      "beforeDeg": 0,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "i20",
+      "sid": "panzerplatte",
+      "name": "staged launch",
+      "beforeDeg": -0.47396,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "i20",
+      "sid": "panzerplatte",
+      "name": "trail braking",
+      "beforeDeg": 1.45853,
+      "afterDeg": -2.36082,
+      "rearMinusFrontMm": -103.32264
+    },
+    {
+      "id": "i20",
+      "sid": "sweet-lamb",
+      "name": "acceleration",
+      "beforeDeg": -0.87465,
+      "afterDeg": 1.9567,
+      "rearMinusFrontMm": 85.58115
+    },
+    {
+      "id": "i20",
+      "sid": "sweet-lamb",
+      "name": "braking",
+      "beforeDeg": 1.61476,
+      "afterDeg": -3.62897,
+      "rearMinusFrontMm": -158.87306
+    },
+    {
+      "id": "i20",
+      "sid": "sweet-lamb",
+      "name": "reverse acceleration",
+      "beforeDeg": 0.70895,
+      "afterDeg": -1.58561,
+      "rearMinusFrontMm": -69.34117
+    },
+    {
+      "id": "i20",
+      "sid": "sweet-lamb",
+      "name": "reverse braking",
+      "beforeDeg": -1.28338,
+      "afterDeg": 3.10371,
+      "rearMinusFrontMm": 135.82871
+    },
+    {
+      "id": "i20",
+      "sid": "sweet-lamb",
+      "name": "stationary brake",
+      "beforeDeg": 0,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "i20",
+      "sid": "sweet-lamb",
+      "name": "staged launch",
+      "beforeDeg": -0.47329,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "i20",
+      "sid": "sweet-lamb",
+      "name": "trail braking",
+      "beforeDeg": 1.20169,
+      "afterDeg": -2.62583,
+      "rearMinusFrontMm": -114.92112
+    },
+    {
+      "id": "i20",
+      "sid": "turini-entrevaux",
+      "name": "acceleration",
+      "beforeDeg": -0.60975,
+      "afterDeg": 1.01956,
+      "rearMinusFrontMm": 44.58017
+    },
+    {
+      "id": "i20",
+      "sid": "turini-entrevaux",
+      "name": "braking",
+      "beforeDeg": 1.16266,
+      "afterDeg": -1.94921,
+      "rearMinusFrontMm": -85.25329
+    },
+    {
+      "id": "i20",
+      "sid": "turini-entrevaux",
+      "name": "reverse acceleration",
+      "beforeDeg": 0.50141,
+      "afterDeg": -0.83819,
+      "rearMinusFrontMm": -36.6486
+    },
+    {
+      "id": "i20",
+      "sid": "turini-entrevaux",
+      "name": "reverse braking",
+      "beforeDeg": -0.92734,
+      "afterDeg": 1.54349,
+      "rearMinusFrontMm": 67.49869
+    },
+    {
+      "id": "i20",
+      "sid": "turini-entrevaux",
+      "name": "stationary brake",
+      "beforeDeg": 0,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "i20",
+      "sid": "turini-entrevaux",
+      "name": "staged launch",
+      "beforeDeg": -0.47396,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "i20",
+      "sid": "turini-entrevaux",
+      "name": "trail braking",
+      "beforeDeg": 0.88235,
+      "afterDeg": -1.4461,
+      "rearMinusFrontMm": -63.25018
+    },
+    {
+      "id": "bmw",
+      "sid": "fir-pass",
+      "name": "acceleration",
+      "beforeDeg": -1.10598,
+      "afterDeg": 1.40132,
+      "rearMinusFrontMm": 70.03398
+    },
+    {
+      "id": "bmw",
+      "sid": "fir-pass",
+      "name": "braking",
+      "beforeDeg": 1.92027,
+      "afterDeg": -2.45,
+      "rearMinusFrontMm": -122.4944
+    },
+    {
+      "id": "bmw",
+      "sid": "fir-pass",
+      "name": "reverse acceleration",
+      "beforeDeg": 0.96604,
+      "afterDeg": -1.22395,
+      "rearMinusFrontMm": -61.1665
+    },
+    {
+      "id": "bmw",
+      "sid": "fir-pass",
+      "name": "reverse braking",
+      "beforeDeg": -1.29855,
+      "afterDeg": 2.40986,
+      "rearMinusFrontMm": 120.4851
+    },
+    {
+      "id": "bmw",
+      "sid": "fir-pass",
+      "name": "stationary brake",
+      "beforeDeg": 0,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "bmw",
+      "sid": "fir-pass",
+      "name": "staged launch",
+      "beforeDeg": -0.47396,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "bmw",
+      "sid": "fir-pass",
+      "name": "trail braking",
+      "beforeDeg": 1.46733,
+      "afterDeg": -1.81499,
+      "rearMinusFrontMm": -90.7612
+    },
+    {
+      "id": "bmw",
+      "sid": "ouninpohja",
+      "name": "acceleration",
+      "beforeDeg": -0.97195,
+      "afterDeg": 1.3234,
+      "rearMinusFrontMm": 66.1386
+    },
+    {
+      "id": "bmw",
+      "sid": "ouninpohja",
+      "name": "braking",
+      "beforeDeg": 1.81711,
+      "afterDeg": -2.50189,
+      "rearMinusFrontMm": -125.09213
+    },
+    {
+      "id": "bmw",
+      "sid": "ouninpohja",
+      "name": "reverse acceleration",
+      "beforeDeg": 0.85081,
+      "afterDeg": -1.15811,
+      "rearMinusFrontMm": -57.87532
+    },
+    {
+      "id": "bmw",
+      "sid": "ouninpohja",
+      "name": "reverse braking",
+      "beforeDeg": -1.28338,
+      "afterDeg": 2.45193,
+      "rearMinusFrontMm": 122.59087
+    },
+    {
+      "id": "bmw",
+      "sid": "ouninpohja",
+      "name": "stationary brake",
+      "beforeDeg": 0,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "bmw",
+      "sid": "ouninpohja",
+      "name": "staged launch",
+      "beforeDeg": -0.47329,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "bmw",
+      "sid": "ouninpohja",
+      "name": "trail braking",
+      "beforeDeg": 1.37717,
+      "afterDeg": -1.82355,
+      "rearMinusFrontMm": -91.18109
+    },
+    {
+      "id": "bmw",
+      "sid": "fafe",
+      "name": "acceleration",
+      "beforeDeg": -0.92838,
+      "afterDeg": 1.26409,
+      "rearMinusFrontMm": 63.17333
+    },
+    {
+      "id": "bmw",
+      "sid": "fafe",
+      "name": "braking",
+      "beforeDeg": 1.71786,
+      "afterDeg": -2.36601,
+      "rearMinusFrontMm": -118.29044
+    },
+    {
+      "id": "bmw",
+      "sid": "fafe",
+      "name": "reverse acceleration",
+      "beforeDeg": 0.81311,
+      "afterDeg": -1.10681,
+      "rearMinusFrontMm": -55.31098
+    },
+    {
+      "id": "bmw",
+      "sid": "fafe",
+      "name": "reverse braking",
+      "beforeDeg": -1.28338,
+      "afterDeg": 2.30896,
+      "rearMinusFrontMm": 115.43492
+    },
+    {
+      "id": "bmw",
+      "sid": "fafe",
+      "name": "stationary brake",
+      "beforeDeg": 0,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "bmw",
+      "sid": "fafe",
+      "name": "staged launch",
+      "beforeDeg": -0.47329,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "bmw",
+      "sid": "fafe",
+      "name": "trail braking",
+      "beforeDeg": 1.30623,
+      "afterDeg": -1.73033,
+      "rearMinusFrontMm": -86.51438
+    },
+    {
+      "id": "bmw",
+      "sid": "monte-lerno",
+      "name": "acceleration",
+      "beforeDeg": -0.88374,
+      "afterDeg": 1.20333,
+      "rearMinusFrontMm": 60.13597
+    },
+    {
+      "id": "bmw",
+      "sid": "monte-lerno",
+      "name": "braking",
+      "beforeDeg": 1.61809,
+      "afterDeg": -2.22917,
+      "rearMinusFrontMm": -111.44162
+    },
+    {
+      "id": "bmw",
+      "sid": "monte-lerno",
+      "name": "reverse acceleration",
+      "beforeDeg": 0.77448,
+      "afterDeg": -1.05423,
+      "rearMinusFrontMm": -52.68314
+    },
+    {
+      "id": "bmw",
+      "sid": "monte-lerno",
+      "name": "reverse braking",
+      "beforeDeg": -1.28338,
+      "afterDeg": 2.16604,
+      "rearMinusFrontMm": 108.28272
+    },
+    {
+      "id": "bmw",
+      "sid": "monte-lerno",
+      "name": "stationary brake",
+      "beforeDeg": 0,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "bmw",
+      "sid": "monte-lerno",
+      "name": "staged launch",
+      "beforeDeg": -0.47329,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "bmw",
+      "sid": "monte-lerno",
+      "name": "trail braking",
+      "beforeDeg": 1.23477,
+      "afterDeg": -1.63701,
+      "rearMinusFrontMm": -81.84346
+    },
+    {
+      "id": "bmw",
+      "sid": "turini-entrevaux",
+      "name": "acceleration",
+      "beforeDeg": -1.10267,
+      "afterDeg": 1.39713,
+      "rearMinusFrontMm": 69.82446
+    },
+    {
+      "id": "bmw",
+      "sid": "turini-entrevaux",
+      "name": "braking",
+      "beforeDeg": 2.14645,
+      "afterDeg": -2.73067,
+      "rearMinusFrontMm": -136.54745
+    },
+    {
+      "id": "bmw",
+      "sid": "turini-entrevaux",
+      "name": "reverse acceleration",
+      "beforeDeg": 0.96356,
+      "afterDeg": -1.22079,
+      "rearMinusFrontMm": -61.00863
+    },
+    {
+      "id": "bmw",
+      "sid": "turini-entrevaux",
+      "name": "reverse braking",
+      "beforeDeg": -1.29855,
+      "afterDeg": 2.53257,
+      "rearMinusFrontMm": 126.62808
+    },
+    {
+      "id": "bmw",
+      "sid": "turini-entrevaux",
+      "name": "stationary brake",
+      "beforeDeg": 0,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "bmw",
+      "sid": "turini-entrevaux",
+      "name": "staged launch",
+      "beforeDeg": -0.47396,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "bmw",
+      "sid": "turini-entrevaux",
+      "name": "trail braking",
+      "beforeDeg": 1.60797,
+      "afterDeg": -1.98881,
+      "rearMinusFrontMm": -99.45458
+    },
+    {
+      "id": "bmw",
+      "sid": "vargasen",
+      "name": "acceleration",
+      "beforeDeg": -0.78123,
+      "afterDeg": 1.06378,
+      "rearMinusFrontMm": 53.16037
+    },
+    {
+      "id": "bmw",
+      "sid": "vargasen",
+      "name": "braking",
+      "beforeDeg": 1.39683,
+      "afterDeg": -1.92565,
+      "rearMinusFrontMm": -96.25565
+    },
+    {
+      "id": "bmw",
+      "sid": "vargasen",
+      "name": "reverse acceleration",
+      "beforeDeg": 0.6857,
+      "afterDeg": -0.93341,
+      "rearMinusFrontMm": -46.64385
+    },
+    {
+      "id": "bmw",
+      "sid": "vargasen",
+      "name": "reverse braking",
+      "beforeDeg": -1.28338,
+      "afterDeg": 1.85179,
+      "rearMinusFrontMm": 92.56112
+    },
+    {
+      "id": "bmw",
+      "sid": "vargasen",
+      "name": "stationary brake",
+      "beforeDeg": 0,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "bmw",
+      "sid": "vargasen",
+      "name": "staged launch",
+      "beforeDeg": -0.47329,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "bmw",
+      "sid": "vargasen",
+      "name": "trail braking",
+      "beforeDeg": 1.07615,
+      "afterDeg": -1.43069,
+      "rearMinusFrontMm": -71.51963
+    },
+    {
+      "id": "bmw",
+      "sid": "panzerplatte",
+      "name": "acceleration",
+      "beforeDeg": -1.02435,
+      "afterDeg": 1.29792,
+      "rearMinusFrontMm": 64.86441
+    },
+    {
+      "id": "bmw",
+      "sid": "panzerplatte",
+      "name": "braking",
+      "beforeDeg": 1.95101,
+      "afterDeg": -2.48817,
+      "rearMinusFrontMm": -124.40544
+    },
+    {
+      "id": "bmw",
+      "sid": "panzerplatte",
+      "name": "reverse acceleration",
+      "beforeDeg": 0.89591,
+      "afterDeg": -1.13511,
+      "rearMinusFrontMm": -56.72584
+    },
+    {
+      "id": "bmw",
+      "sid": "panzerplatte",
+      "name": "reverse braking",
+      "beforeDeg": -1.29855,
+      "afterDeg": 2.4449,
+      "rearMinusFrontMm": 122.23893
+    },
+    {
+      "id": "bmw",
+      "sid": "panzerplatte",
+      "name": "stationary brake",
+      "beforeDeg": 0,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "bmw",
+      "sid": "panzerplatte",
+      "name": "staged launch",
+      "beforeDeg": -0.47396,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "bmw",
+      "sid": "panzerplatte",
+      "name": "trail braking",
+      "beforeDeg": 1.46868,
+      "afterDeg": -1.81385,
+      "rearMinusFrontMm": -90.69731
+    },
+    {
+      "id": "bmw",
+      "sid": "sweet-lamb",
+      "name": "acceleration",
+      "beforeDeg": -0.8472,
+      "afterDeg": 1.15358,
+      "rearMinusFrontMm": 57.64902
+    },
+    {
+      "id": "bmw",
+      "sid": "sweet-lamb",
+      "name": "braking",
+      "beforeDeg": 1.53792,
+      "afterDeg": -2.11919,
+      "rearMinusFrontMm": -105.93858
+    },
+    {
+      "id": "bmw",
+      "sid": "sweet-lamb",
+      "name": "reverse acceleration",
+      "beforeDeg": 0.74284,
+      "afterDeg": -1.01117,
+      "rearMinusFrontMm": -50.53073
+    },
+    {
+      "id": "bmw",
+      "sid": "sweet-lamb",
+      "name": "reverse braking",
+      "beforeDeg": -1.28338,
+      "afterDeg": 2.05174,
+      "rearMinusFrontMm": 102.56367
+    },
+    {
+      "id": "bmw",
+      "sid": "sweet-lamb",
+      "name": "stationary brake",
+      "beforeDeg": 0,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "bmw",
+      "sid": "sweet-lamb",
+      "name": "staged launch",
+      "beforeDeg": -0.47329,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "bmw",
+      "sid": "sweet-lamb",
+      "name": "trail braking",
+      "beforeDeg": 1.17733,
+      "afterDeg": -1.56219,
+      "rearMinusFrontMm": -78.09811
+    },
+    {
+      "id": "bmw",
+      "sid": "turini-entrevaux",
+      "name": "acceleration",
+      "beforeDeg": -0.59739,
+      "afterDeg": 0.75702,
+      "rearMinusFrontMm": 37.82824
+    },
+    {
+      "id": "bmw",
+      "sid": "turini-entrevaux",
+      "name": "braking",
+      "beforeDeg": 1.03676,
+      "afterDeg": -1.32658,
+      "rearMinusFrontMm": -66.29752
+    },
+    {
+      "id": "bmw",
+      "sid": "turini-entrevaux",
+      "name": "reverse acceleration",
+      "beforeDeg": 0.52613,
+      "afterDeg": -0.66666,
+      "rearMinusFrontMm": -33.31286
+    },
+    {
+      "id": "bmw",
+      "sid": "turini-entrevaux",
+      "name": "reverse braking",
+      "beforeDeg": -0.98068,
+      "afterDeg": 1.24691,
+      "rearMinusFrontMm": 62.31452
+    },
+    {
+      "id": "bmw",
+      "sid": "turini-entrevaux",
+      "name": "stationary brake",
+      "beforeDeg": 0,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "bmw",
+      "sid": "turini-entrevaux",
+      "name": "staged launch",
+      "beforeDeg": -0.47396,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "bmw",
+      "sid": "turini-entrevaux",
+      "name": "trail braking",
+      "beforeDeg": 0.81422,
+      "afterDeg": -1.01515,
+      "rearMinusFrontMm": -50.73758
+    },
+    {
+      "id": "ferrari",
+      "sid": "fir-pass",
+      "name": "acceleration",
+      "beforeDeg": -1.31656,
+      "afterDeg": 1.26497,
+      "rearMinusFrontMm": 57.56672
+    },
+    {
+      "id": "ferrari",
+      "sid": "fir-pass",
+      "name": "braking",
+      "beforeDeg": 2.01374,
+      "afterDeg": -2.49066,
+      "rearMinusFrontMm": -113.39861
+    },
+    {
+      "id": "ferrari",
+      "sid": "fir-pass",
+      "name": "reverse acceleration",
+      "beforeDeg": 0.96682,
+      "afterDeg": -1.18898,
+      "rearMinusFrontMm": -54.10756
+    },
+    {
+      "id": "ferrari",
+      "sid": "fir-pass",
+      "name": "reverse braking",
+      "beforeDeg": -1.29855,
+      "afterDeg": 1.25215,
+      "rearMinusFrontMm": 56.98325
+    },
+    {
+      "id": "ferrari",
+      "sid": "fir-pass",
+      "name": "stationary brake",
+      "beforeDeg": 0,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "ferrari",
+      "sid": "fir-pass",
+      "name": "staged launch",
+      "beforeDeg": -0.47396,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "ferrari",
+      "sid": "fir-pass",
+      "name": "trail braking",
+      "beforeDeg": 1.5615,
+      "afterDeg": -1.86142,
+      "rearMinusFrontMm": -84.77118
+    },
+    {
+      "id": "ferrari",
+      "sid": "ouninpohja",
+      "name": "acceleration",
+      "beforeDeg": -1.3147,
+      "afterDeg": 1.26497,
+      "rearMinusFrontMm": 57.56673
+    },
+    {
+      "id": "ferrari",
+      "sid": "ouninpohja",
+      "name": "braking",
+      "beforeDeg": 1.90478,
+      "afterDeg": -2.58541,
+      "rearMinusFrontMm": -117.71851
+    },
+    {
+      "id": "ferrari",
+      "sid": "ouninpohja",
+      "name": "reverse acceleration",
+      "beforeDeg": 0.86164,
+      "afterDeg": -1.15723,
+      "rearMinusFrontMm": -52.66242
+    },
+    {
+      "id": "ferrari",
+      "sid": "ouninpohja",
+      "name": "reverse braking",
+      "beforeDeg": -1.28338,
+      "afterDeg": 1.25215,
+      "rearMinusFrontMm": 56.98325
+    },
+    {
+      "id": "ferrari",
+      "sid": "ouninpohja",
+      "name": "stationary brake",
+      "beforeDeg": 0,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "ferrari",
+      "sid": "ouninpohja",
+      "name": "staged launch",
+      "beforeDeg": -0.47329,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "ferrari",
+      "sid": "ouninpohja",
+      "name": "trail braking",
+      "beforeDeg": 1.47036,
+      "afterDeg": -1.90409,
+      "rearMinusFrontMm": -86.70799
+    },
+    {
+      "id": "ferrari",
+      "sid": "fafe",
+      "name": "acceleration",
+      "beforeDeg": -1.27462,
+      "afterDeg": 1.26497,
+      "rearMinusFrontMm": 57.56673
+    },
+    {
+      "id": "ferrari",
+      "sid": "fafe",
+      "name": "braking",
+      "beforeDeg": 1.80054,
+      "afterDeg": -2.44583,
+      "rearMinusFrontMm": -111.3555
+    },
+    {
+      "id": "ferrari",
+      "sid": "fafe",
+      "name": "reverse acceleration",
+      "beforeDeg": 0.82349,
+      "afterDeg": -1.10601,
+      "rearMinusFrontMm": -50.33075
+    },
+    {
+      "id": "ferrari",
+      "sid": "fafe",
+      "name": "reverse braking",
+      "beforeDeg": -1.28338,
+      "afterDeg": 1.25215,
+      "rearMinusFrontMm": 56.98325
+    },
+    {
+      "id": "ferrari",
+      "sid": "fafe",
+      "name": "stationary brake",
+      "beforeDeg": 0,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "ferrari",
+      "sid": "fafe",
+      "name": "staged launch",
+      "beforeDeg": -0.47329,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "ferrari",
+      "sid": "fafe",
+      "name": "trail braking",
+      "beforeDeg": 1.39535,
+      "afterDeg": -1.80762,
+      "rearMinusFrontMm": -82.3091
+    },
+    {
+      "id": "ferrari",
+      "sid": "monte-lerno",
+      "name": "acceleration",
+      "beforeDeg": -1.21496,
+      "afterDeg": 1.26497,
+      "rearMinusFrontMm": 57.56675
+    },
+    {
+      "id": "ferrari",
+      "sid": "monte-lerno",
+      "name": "braking",
+      "beforeDeg": 1.69563,
+      "afterDeg": -2.30404,
+      "rearMinusFrontMm": -104.89252
+    },
+    {
+      "id": "ferrari",
+      "sid": "monte-lerno",
+      "name": "reverse acceleration",
+      "beforeDeg": 0.78439,
+      "afterDeg": -1.05352,
+      "rearMinusFrontMm": -47.94138
+    },
+    {
+      "id": "ferrari",
+      "sid": "monte-lerno",
+      "name": "reverse braking",
+      "beforeDeg": -1.28338,
+      "afterDeg": 1.25215,
+      "rearMinusFrontMm": 56.98325
+    },
+    {
+      "id": "ferrari",
+      "sid": "monte-lerno",
+      "name": "stationary brake",
+      "beforeDeg": 0,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "ferrari",
+      "sid": "monte-lerno",
+      "name": "staged launch",
+      "beforeDeg": -0.47329,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "ferrari",
+      "sid": "monte-lerno",
+      "name": "trail braking",
+      "beforeDeg": 1.31961,
+      "afterDeg": -1.71133,
+      "rearMinusFrontMm": -77.91996
+    },
+    {
+      "id": "ferrari",
+      "sid": "turini-entrevaux",
+      "name": "acceleration",
+      "beforeDeg": -1.31656,
+      "afterDeg": 1.26497,
+      "rearMinusFrontMm": 57.56672
+    },
+    {
+      "id": "ferrari",
+      "sid": "turini-entrevaux",
+      "name": "braking",
+      "beforeDeg": 2.24945,
+      "afterDeg": -2.77196,
+      "rearMinusFrontMm": -126.22546
+    },
+    {
+      "id": "ferrari",
+      "sid": "turini-entrevaux",
+      "name": "reverse acceleration",
+      "beforeDeg": 0.96428,
+      "afterDeg": -1.18586,
+      "rearMinusFrontMm": -53.96539
+    },
+    {
+      "id": "ferrari",
+      "sid": "turini-entrevaux",
+      "name": "reverse braking",
+      "beforeDeg": -1.29855,
+      "afterDeg": 1.25215,
+      "rearMinusFrontMm": 56.98325
+    },
+    {
+      "id": "ferrari",
+      "sid": "turini-entrevaux",
+      "name": "stationary brake",
+      "beforeDeg": 0,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "ferrari",
+      "sid": "turini-entrevaux",
+      "name": "staged launch",
+      "beforeDeg": -0.47396,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "ferrari",
+      "sid": "turini-entrevaux",
+      "name": "trail braking",
+      "beforeDeg": 1.71149,
+      "afterDeg": -2.04372,
+      "rearMinusFrontMm": -93.07413
+    },
+    {
+      "id": "ferrari",
+      "sid": "vargasen",
+      "name": "acceleration",
+      "beforeDeg": -1.07785,
+      "afterDeg": 1.26497,
+      "rearMinusFrontMm": 57.56674
+    },
+    {
+      "id": "ferrari",
+      "sid": "vargasen",
+      "name": "braking",
+      "beforeDeg": 1.4631,
+      "afterDeg": -1.98941,
+      "rearMinusFrontMm": -90.55643
+    },
+    {
+      "id": "ferrari",
+      "sid": "vargasen",
+      "name": "reverse acceleration",
+      "beforeDeg": 0.69455,
+      "afterDeg": -0.93287,
+      "rearMinusFrontMm": -42.45028
+    },
+    {
+      "id": "ferrari",
+      "sid": "vargasen",
+      "name": "reverse braking",
+      "beforeDeg": -1.28338,
+      "afterDeg": 1.25215,
+      "rearMinusFrontMm": 56.98325
+    },
+    {
+      "id": "ferrari",
+      "sid": "vargasen",
+      "name": "stationary brake",
+      "beforeDeg": 0,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "ferrari",
+      "sid": "vargasen",
+      "name": "staged launch",
+      "beforeDeg": -0.47329,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "ferrari",
+      "sid": "vargasen",
+      "name": "trail braking",
+      "beforeDeg": 1.15144,
+      "afterDeg": -1.49904,
+      "rearMinusFrontMm": -68.24386
+    },
+    {
+      "id": "ferrari",
+      "sid": "panzerplatte",
+      "name": "acceleration",
+      "beforeDeg": -1.31656,
+      "afterDeg": 1.26497,
+      "rearMinusFrontMm": 57.56672
+    },
+    {
+      "id": "ferrari",
+      "sid": "panzerplatte",
+      "name": "braking",
+      "beforeDeg": 2.04548,
+      "afterDeg": -2.52851,
+      "rearMinusFrontMm": -115.12443
+    },
+    {
+      "id": "ferrari",
+      "sid": "panzerplatte",
+      "name": "reverse acceleration",
+      "beforeDeg": 0.90729,
+      "afterDeg": -1.11578,
+      "rearMinusFrontMm": -50.77541
+    },
+    {
+      "id": "ferrari",
+      "sid": "panzerplatte",
+      "name": "reverse braking",
+      "beforeDeg": -1.29855,
+      "afterDeg": 1.25215,
+      "rearMinusFrontMm": 56.98325
+    },
+    {
+      "id": "ferrari",
+      "sid": "panzerplatte",
+      "name": "stationary brake",
+      "beforeDeg": 0,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "ferrari",
+      "sid": "panzerplatte",
+      "name": "staged launch",
+      "beforeDeg": -0.47396,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "ferrari",
+      "sid": "panzerplatte",
+      "name": "trail braking",
+      "beforeDeg": 1.56682,
+      "afterDeg": -1.8639,
+      "rearMinusFrontMm": -84.8773
+    },
+    {
+      "id": "ferrari",
+      "sid": "sweet-lamb",
+      "name": "acceleration",
+      "beforeDeg": -1.16609,
+      "afterDeg": 1.26497,
+      "rearMinusFrontMm": 57.56673
+    },
+    {
+      "id": "ferrari",
+      "sid": "sweet-lamb",
+      "name": "braking",
+      "beforeDeg": 1.61135,
+      "afterDeg": -2.19,
+      "rearMinusFrontMm": -99.6956
+    },
+    {
+      "id": "ferrari",
+      "sid": "sweet-lamb",
+      "name": "reverse acceleration",
+      "beforeDeg": 0.75237,
+      "afterDeg": -1.01052,
+      "rearMinusFrontMm": -45.98432
+    },
+    {
+      "id": "ferrari",
+      "sid": "sweet-lamb",
+      "name": "reverse braking",
+      "beforeDeg": -1.28338,
+      "afterDeg": 1.25215,
+      "rearMinusFrontMm": 56.98325
+    },
+    {
+      "id": "ferrari",
+      "sid": "sweet-lamb",
+      "name": "stationary brake",
+      "beforeDeg": 0,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "ferrari",
+      "sid": "sweet-lamb",
+      "name": "staged launch",
+      "beforeDeg": -0.47329,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "ferrari",
+      "sid": "sweet-lamb",
+      "name": "trail braking",
+      "beforeDeg": 1.25872,
+      "afterDeg": -1.63429,
+      "rearMinusFrontMm": -74.40583
+    },
+    {
+      "id": "ferrari",
+      "sid": "turini-entrevaux",
+      "name": "acceleration",
+      "beforeDeg": -0.83155,
+      "afterDeg": 1.02269,
+      "rearMinusFrontMm": 46.53843
+    },
+    {
+      "id": "ferrari",
+      "sid": "turini-entrevaux",
+      "name": "braking",
+      "beforeDeg": 1.08518,
+      "afterDeg": -1.34747,
+      "rearMinusFrontMm": -61.32251
+    },
+    {
+      "id": "ferrari",
+      "sid": "turini-entrevaux",
+      "name": "reverse acceleration",
+      "beforeDeg": 0.53309,
+      "afterDeg": -0.65565,
+      "rearMinusFrontMm": -29.83397
+    },
+    {
+      "id": "ferrari",
+      "sid": "turini-entrevaux",
+      "name": "reverse braking",
+      "beforeDeg": -0.99592,
+      "afterDeg": 1.22912,
+      "rearMinusFrontMm": 55.93482
+    },
+    {
+      "id": "ferrari",
+      "sid": "turini-entrevaux",
+      "name": "stationary brake",
+      "beforeDeg": 0,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "ferrari",
+      "sid": "turini-entrevaux",
+      "name": "staged launch",
+      "beforeDeg": -0.47396,
+      "afterDeg": 0,
+      "rearMinusFrontMm": 0
+    },
+    {
+      "id": "ferrari",
+      "sid": "turini-entrevaux",
+      "name": "trail braking",
+      "beforeDeg": 0.87292,
+      "afterDeg": -1.05245,
+      "rearMinusFrontMm": -47.90208
+    },
+    {
+      "id": "supra",
+      "sid": "fir-pass",
+      "name": "acceleration",
+      "beforeDeg": -0.86838,
+      "afterDeg": 1.24772,
+      "rearMinusFrontMm": 48.2718
+    },
+    {
+      "id": "supra",
+      "sid": "fir-pass",
+      "name": "braking",
+      "beforeDeg": 1.84344,
+      "afterDeg": -2.66577,
+      "rearMinusFrontMm": -126.24818
+    },
+    {
+      "id": "supra",
+      "sid": "fir-pass",
+      "name": "reverse acceleration",
+      "beforeDeg": 0.96372,
+      "afterDeg": -1.3846,
+      "rearMinusFrontMm": -69.0808
+    },
+    {
+      "id": "supra",
+      "sid": "fir-pass",
+      "name": "reverse braking",
+      "beforeDeg": -1.29855,
+      "afterDeg": 2.59225,
+      "rearMinusFrontMm": 108.28533
+    },
+    {
+      "id": "supra",
+      "sid": "fir-pass",
+      "name": "stationary brake",
+      "beforeDeg": 0,
+      "afterDeg": 0,
+      "rearMinusFrontMm": -7.35669
+    },
+    {
+      "id": "supra",
+      "sid": "fir-pass",
+      "name": "staged launch",
+      "beforeDeg": -0.47396,
+      "afterDeg": 0,
+      "rearMinusFrontMm": -7.35669
+    },
+    {
+      "id": "supra",
+      "sid": "fir-pass",
+      "name": "trail braking",
+      "beforeDeg": 1.39888,
+      "afterDeg": -1.95115,
+      "rearMinusFrontMm": -94.37122
+    },
+    {
+      "id": "supra",
+      "sid": "ouninpohja",
+      "name": "acceleration",
+      "beforeDeg": -0.73166,
+      "afterDeg": 1.13787,
+      "rearMinusFrontMm": 43.37261
+    },
+    {
+      "id": "supra",
+      "sid": "ouninpohja",
+      "name": "braking",
+      "beforeDeg": 1.74599,
+      "afterDeg": -2.74346,
+      "rearMinusFrontMm": -129.71742
+    },
+    {
+      "id": "supra",
+      "sid": "ouninpohja",
+      "name": "reverse acceleration",
+      "beforeDeg": 0.81788,
+      "afterDeg": -1.27179,
+      "rearMinusFrontMm": -64.05038
+    },
+    {
+      "id": "supra",
+      "sid": "ouninpohja",
+      "name": "reverse braking",
+      "beforeDeg": -1.28338,
+      "afterDeg": 2.65776,
+      "rearMinusFrontMm": 111.21232
+    },
+    {
+      "id": "supra",
+      "sid": "ouninpohja",
+      "name": "stationary brake",
+      "beforeDeg": 0,
+      "afterDeg": 0,
+      "rearMinusFrontMm": -7.35669
+    },
+    {
+      "id": "supra",
+      "sid": "ouninpohja",
+      "name": "staged launch",
+      "beforeDeg": -0.47329,
+      "afterDeg": 0,
+      "rearMinusFrontMm": -7.35669
+    },
+    {
+      "id": "supra",
+      "sid": "ouninpohja",
+      "name": "trail braking",
+      "beforeDeg": 1.31605,
+      "afterDeg": -1.97906,
+      "rearMinusFrontMm": -95.61062
+    },
+    {
+      "id": "supra",
+      "sid": "fafe",
+      "name": "acceleration",
+      "beforeDeg": -0.69771,
+      "afterDeg": 1.08508,
+      "rearMinusFrontMm": 41.01796
+    },
+    {
+      "id": "supra",
+      "sid": "fafe",
+      "name": "braking",
+      "beforeDeg": 1.65272,
+      "afterDeg": -2.59754,
+      "rearMinusFrontMm": -123.20125
+    },
+    {
+      "id": "supra",
+      "sid": "fafe",
+      "name": "reverse acceleration",
+      "beforeDeg": 0.78156,
+      "afterDeg": -1.21532,
+      "rearMinusFrontMm": -61.53259
+    },
+    {
+      "id": "supra",
+      "sid": "fafe",
+      "name": "reverse braking",
+      "beforeDeg": -1.28338,
+      "afterDeg": 2.50371,
+      "rearMinusFrontMm": 104.32985
+    },
+    {
+      "id": "supra",
+      "sid": "fafe",
+      "name": "stationary brake",
+      "beforeDeg": 0,
+      "afterDeg": 0,
+      "rearMinusFrontMm": -7.35669
+    },
+    {
+      "id": "supra",
+      "sid": "fafe",
+      "name": "staged launch",
+      "beforeDeg": -0.47329,
+      "afterDeg": 0,
+      "rearMinusFrontMm": -7.35669
+    },
+    {
+      "id": "supra",
+      "sid": "fafe",
+      "name": "trail braking",
+      "beforeDeg": 1.24969,
+      "afterDeg": -1.88064,
+      "rearMinusFrontMm": -91.21655
+    },
+    {
+      "id": "supra",
+      "sid": "monte-lerno",
+      "name": "acceleration",
+      "beforeDeg": -0.66295,
+      "afterDeg": 1.03101,
+      "rearMinusFrontMm": 38.60706
+    },
+    {
+      "id": "supra",
+      "sid": "monte-lerno",
+      "name": "braking",
+      "beforeDeg": 1.55902,
+      "afterDeg": -2.45091,
+      "rearMinusFrontMm": -116.65536
+    },
+    {
+      "id": "supra",
+      "sid": "monte-lerno",
+      "name": "reverse acceleration",
+      "beforeDeg": 0.74433,
+      "afterDeg": -1.15745,
+      "rearMinusFrontMm": -58.9525
+    },
+    {
+      "id": "supra",
+      "sid": "monte-lerno",
+      "name": "reverse braking",
+      "beforeDeg": -1.28338,
+      "afterDeg": 2.3497,
+      "rearMinusFrontMm": 97.4508
+    },
+    {
+      "id": "supra",
+      "sid": "monte-lerno",
+      "name": "stationary brake",
+      "beforeDeg": 0,
+      "afterDeg": 0,
+      "rearMinusFrontMm": -7.35669
+    },
+    {
+      "id": "supra",
+      "sid": "monte-lerno",
+      "name": "staged launch",
+      "beforeDeg": -0.47329,
+      "afterDeg": 0,
+      "rearMinusFrontMm": -7.35669
+    },
+    {
+      "id": "supra",
+      "sid": "monte-lerno",
+      "name": "trail braking",
+      "beforeDeg": 1.18309,
+      "afterDeg": -1.78227,
+      "rearMinusFrontMm": -86.82496
+    },
+    {
+      "id": "supra",
+      "sid": "turini-entrevaux",
+      "name": "acceleration",
+      "beforeDeg": -0.83658,
+      "afterDeg": 1.20204,
+      "rearMinusFrontMm": 46.23409
+    },
+    {
+      "id": "supra",
+      "sid": "turini-entrevaux",
+      "name": "braking",
+      "beforeDeg": 2.05735,
+      "afterDeg": -2.96848,
+      "rearMinusFrontMm": -139.76938
+    },
+    {
+      "id": "supra",
+      "sid": "turini-entrevaux",
+      "name": "reverse acceleration",
+      "beforeDeg": 0.92994,
+      "afterDeg": -1.33609,
+      "rearMinusFrontMm": -66.9175
+    },
+    {
+      "id": "supra",
+      "sid": "turini-entrevaux",
+      "name": "reverse braking",
+      "beforeDeg": -1.29855,
+      "afterDeg": 2.91507,
+      "rearMinusFrontMm": 122.71246
+    },
+    {
+      "id": "supra",
+      "sid": "turini-entrevaux",
+      "name": "stationary brake",
+      "beforeDeg": 0,
+      "afterDeg": 0,
+      "rearMinusFrontMm": -7.35669
+    },
+    {
+      "id": "supra",
+      "sid": "turini-entrevaux",
+      "name": "staged launch",
+      "beforeDeg": -0.47396,
+      "afterDeg": 0,
+      "rearMinusFrontMm": -7.35669
+    },
+    {
+      "id": "supra",
+      "sid": "turini-entrevaux",
+      "name": "trail braking",
+      "beforeDeg": 1.53267,
+      "afterDeg": -2.13628,
+      "rearMinusFrontMm": -102.63204
+    },
+    {
+      "id": "supra",
+      "sid": "vargasen",
+      "name": "acceleration",
+      "beforeDeg": -0.58314,
+      "afterDeg": 0.90689,
+      "rearMinusFrontMm": 33.07223
+    },
+    {
+      "id": "supra",
+      "sid": "vargasen",
+      "name": "braking",
+      "beforeDeg": 1.35125,
+      "afterDeg": -2.1258,
+      "rearMinusFrontMm": -102.14416
+    },
+    {
+      "id": "supra",
+      "sid": "vargasen",
+      "name": "reverse acceleration",
+      "beforeDeg": 0.65877,
+      "afterDeg": -1.02444,
+      "rearMinusFrontMm": -53.02205
+    },
+    {
+      "id": "supra",
+      "sid": "vargasen",
+      "name": "reverse braking",
+      "beforeDeg": -1.2757,
+      "afterDeg": 2.01103,
+      "rearMinusFrontMm": 82.32948
+    },
+    {
+      "id": "supra",
+      "sid": "vargasen",
+      "name": "stationary brake",
+      "beforeDeg": 0,
+      "afterDeg": 0,
+      "rearMinusFrontMm": -7.35669
+    },
+    {
+      "id": "supra",
+      "sid": "vargasen",
+      "name": "staged launch",
+      "beforeDeg": -0.47329,
+      "afterDeg": 0,
+      "rearMinusFrontMm": -7.35669
+    },
+    {
+      "id": "supra",
+      "sid": "vargasen",
+      "name": "trail braking",
+      "beforeDeg": 1.03546,
+      "afterDeg": -1.56523,
+      "rearMinusFrontMm": -77.13916
+    },
+    {
+      "id": "supra",
+      "sid": "panzerplatte",
+      "name": "acceleration",
+      "beforeDeg": -0.77233,
+      "afterDeg": 1.10974,
+      "rearMinusFrontMm": 42.11824
+    },
+    {
+      "id": "supra",
+      "sid": "panzerplatte",
+      "name": "braking",
+      "beforeDeg": 1.8725,
+      "afterDeg": -2.70698,
+      "rearMinusFrontMm": -128.08879
+    },
+    {
+      "id": "supra",
+      "sid": "panzerplatte",
+      "name": "reverse acceleration",
+      "beforeDeg": 0.86134,
+      "afterDeg": -1.23756,
+      "rearMinusFrontMm": -62.52413
+    },
+    {
+      "id": "supra",
+      "sid": "panzerplatte",
+      "name": "reverse braking",
+      "beforeDeg": -1.29855,
+      "afterDeg": 2.62978,
+      "rearMinusFrontMm": 109.96242
+    },
+    {
+      "id": "supra",
+      "sid": "panzerplatte",
+      "name": "stationary brake",
+      "beforeDeg": 0,
+      "afterDeg": 0,
+      "rearMinusFrontMm": -7.35669
+    },
+    {
+      "id": "supra",
+      "sid": "panzerplatte",
+      "name": "staged launch",
+      "beforeDeg": -0.47396,
+      "afterDeg": 0,
+      "rearMinusFrontMm": -7.35669
+    },
+    {
+      "id": "supra",
+      "sid": "panzerplatte",
+      "name": "trail braking",
+      "beforeDeg": 1.40116,
+      "afterDeg": -1.95125,
+      "rearMinusFrontMm": -94.37087
+    },
+    {
+      "id": "supra",
+      "sid": "sweet-lamb",
+      "name": "acceleration",
+      "beforeDeg": -0.63449,
+      "afterDeg": 0.98675,
+      "rearMinusFrontMm": 36.63345
+    },
+    {
+      "id": "supra",
+      "sid": "sweet-lamb",
+      "name": "braking",
+      "beforeDeg": 1.48373,
+      "afterDeg": -2.33309,
+      "rearMinusFrontMm": -111.39451
+    },
+    {
+      "id": "supra",
+      "sid": "sweet-lamb",
+      "name": "reverse acceleration",
+      "beforeDeg": 0.71384,
+      "afterDeg": -1.11005,
+      "rearMinusFrontMm": -56.83894
+    },
+    {
+      "id": "supra",
+      "sid": "sweet-lamb",
+      "name": "reverse braking",
+      "beforeDeg": -1.28338,
+      "afterDeg": 2.22652,
+      "rearMinusFrontMm": 91.95019
+    },
+    {
+      "id": "supra",
+      "sid": "sweet-lamb",
+      "name": "stationary brake",
+      "beforeDeg": 0,
+      "afterDeg": 0,
+      "rearMinusFrontMm": -7.35669
+    },
+    {
+      "id": "supra",
+      "sid": "sweet-lamb",
+      "name": "staged launch",
+      "beforeDeg": -0.47329,
+      "afterDeg": 0,
+      "rearMinusFrontMm": -7.35669
+    },
+    {
+      "id": "supra",
+      "sid": "sweet-lamb",
+      "name": "trail braking",
+      "beforeDeg": 1.12961,
+      "afterDeg": -1.70351,
+      "rearMinusFrontMm": -83.30943
+    },
+    {
+      "id": "supra",
+      "sid": "turini-entrevaux",
+      "name": "acceleration",
+      "beforeDeg": -0.44001,
+      "afterDeg": 0.63228,
+      "rearMinusFrontMm": 20.82826
+    },
+    {
+      "id": "supra",
+      "sid": "turini-entrevaux",
+      "name": "braking",
+      "beforeDeg": 1.01357,
+      "afterDeg": -1.46952,
+      "rearMinusFrontMm": -72.86775
+    },
+    {
+      "id": "supra",
+      "sid": "turini-entrevaux",
+      "name": "reverse acceleration",
+      "beforeDeg": 0.50498,
+      "afterDeg": -0.72562,
+      "rearMinusFrontMm": -39.70071
+    },
+    {
+      "id": "supra",
+      "sid": "turini-entrevaux",
+      "name": "reverse braking",
+      "beforeDeg": -0.93496,
+      "afterDeg": 1.34809,
+      "rearMinusFrontMm": 52.74856
+    },
+    {
+      "id": "supra",
+      "sid": "turini-entrevaux",
+      "name": "stationary brake",
+      "beforeDeg": 0,
+      "afterDeg": 0,
+      "rearMinusFrontMm": -7.35669
+    },
+    {
+      "id": "supra",
+      "sid": "turini-entrevaux",
+      "name": "staged launch",
+      "beforeDeg": -0.47396,
+      "afterDeg": 0,
+      "rearMinusFrontMm": -7.35669
+    },
+    {
+      "id": "supra",
+      "sid": "turini-entrevaux",
+      "name": "trail braking",
+      "beforeDeg": 0.79175,
+      "afterDeg": -1.11616,
+      "rearMinusFrontMm": -57.10812
+    }
+  ],
+  "shifts": [
+    {
+      "id": "works",
+      "gearChanges": 4,
+      "maxDeltaDeg": 0.11815,
+      "speedKph": 126.96622
+    },
+    {
+      "id": "a3",
+      "gearChanges": 4,
+      "maxDeltaDeg": 0.11616,
+      "speedKph": 127.7073
+    },
+    {
+      "id": "gr",
+      "gearChanges": 4,
+      "maxDeltaDeg": 0.12727,
+      "speedKph": 138.79914
+    },
+    {
+      "id": "i20",
+      "gearChanges": 4,
+      "maxDeltaDeg": 0.11109,
+      "speedKph": 120.6989
+    },
+    {
+      "id": "bmw",
+      "gearChanges": 2,
+      "maxDeltaDeg": 0.06732,
+      "speedKph": 135.69839
+    },
+    {
+      "id": "ferrari",
+      "gearChanges": 3,
+      "maxDeltaDeg": 0.06357,
+      "speedKph": 190.09311
+    },
+    {
+      "id": "supra",
+      "gearChanges": 2,
+      "maxDeltaDeg": 0.0586,
+      "speedKph": 110.33562
+    }
+  ],
+  "flights": [
+    {
+      "id": "works",
+      "landedTick": 121,
+      "impact": 5.96825,
+      "correctionDeg": -0.7434
+    },
+    {
+      "id": "a3",
+      "landedTick": 121,
+      "impact": 5.96825,
+      "correctionDeg": -0.72905
+    },
+    {
+      "id": "gr",
+      "landedTick": 121,
+      "impact": 5.96825,
+      "correctionDeg": 0.16823
+    },
+    {
+      "id": "i20",
+      "landedTick": 121,
+      "impact": 5.96825,
+      "correctionDeg": -0.74799
+    },
+    {
+      "id": "bmw",
+      "landedTick": 121,
+      "impact": 5.96825,
+      "correctionDeg": 1.51136
+    },
+    {
+      "id": "ferrari",
+      "landedTick": 121,
+      "impact": 5.96825,
+      "correctionDeg": 2.50524
+    },
+    {
+      "id": "supra",
+      "landedTick": 121,
+      "impact": 5.96825,
+      "correctionDeg": 1.39037
+    }
+  ],
+  "replays": [
+    {
+      "id": "works",
+      "time": 0.2,
+      "deg": 2.17814
+    },
+    {
+      "id": "works",
+      "time": 0.9,
+      "deg": 2.95233
+    },
+    {
+      "id": "works",
+      "time": 1.4,
+      "deg": 1.75407
+    },
+    {
+      "id": "works",
+      "time": 3.1,
+      "deg": 1.30518
+    },
+    {
+      "id": "works",
+      "time": 5.9,
+      "deg": 1.08624
+    },
+    {
+      "id": "works",
+      "time": 2.3,
+      "deg": 1.81335
+    },
+    {
+      "id": "works",
+      "time": 0,
+      "deg": 0
+    },
+    {
+      "id": "a3",
+      "time": 0.2,
+      "deg": 2.14138
+    },
+    {
+      "id": "a3",
+      "time": 0.9,
+      "deg": 2.90241
+    },
+    {
+      "id": "a3",
+      "time": 1.4,
+      "deg": 1.56238
+    },
+    {
+      "id": "a3",
+      "time": 3.1,
+      "deg": 1.35534
+    },
+    {
+      "id": "a3",
+      "time": 5.9,
+      "deg": 1.0681
+    },
+    {
+      "id": "a3",
+      "time": 2.3,
+      "deg": 1.8165
+    },
+    {
+      "id": "a3",
+      "time": 0,
+      "deg": 0
+    },
+    {
+      "id": "gr",
+      "time": 0.2,
+      "deg": 2.34623
+    },
+    {
+      "id": "gr",
+      "time": 0.9,
+      "deg": 3.1781
+    },
+    {
+      "id": "gr",
+      "time": 1.4,
+      "deg": 1.72385
+    },
+    {
+      "id": "gr",
+      "time": 3.1,
+      "deg": 2.04569
+    },
+    {
+      "id": "gr",
+      "time": 5.9,
+      "deg": 1.29929
+    },
+    {
+      "id": "gr",
+      "time": 2.3,
+      "deg": 1.77284
+    },
+    {
+      "id": "gr",
+      "time": 0,
+      "deg": 0
+    },
+    {
+      "id": "i20",
+      "time": 0.2,
+      "deg": 2.04788
+    },
+    {
+      "id": "i20",
+      "time": 0.9,
+      "deg": 2.77783
+    },
+    {
+      "id": "i20",
+      "time": 1.4,
+      "deg": 2.62323
+    },
+    {
+      "id": "i20",
+      "time": 3.1,
+      "deg": 1.14001
+    },
+    {
+      "id": "i20",
+      "time": 5.9,
+      "deg": 1.02766
+    },
+    {
+      "id": "i20",
+      "time": 2.3,
+      "deg": 1.28153
+    },
+    {
+      "id": "i20",
+      "time": 0,
+      "deg": 0
+    },
+    {
+      "id": "bmw",
+      "time": 0.2,
+      "deg": 1.12445
+    },
+    {
+      "id": "bmw",
+      "time": 0.9,
+      "deg": 1.33736
+    },
+    {
+      "id": "bmw",
+      "time": 1.4,
+      "deg": 1.33362
+    },
+    {
+      "id": "bmw",
+      "time": 3.1,
+      "deg": 1.31287
+    },
+    {
+      "id": "bmw",
+      "time": 5.9,
+      "deg": 0.82247
+    },
+    {
+      "id": "bmw",
+      "time": 2.3,
+      "deg": 1.10021
+    },
+    {
+      "id": "bmw",
+      "time": 0,
+      "deg": 0
+    },
+    {
+      "id": "ferrari",
+      "time": 0.2,
+      "deg": 1.06186
+    },
+    {
+      "id": "ferrari",
+      "time": 0.9,
+      "deg": 1.26569
+    },
+    {
+      "id": "ferrari",
+      "time": 1.4,
+      "deg": 1.2657
+    },
+    {
+      "id": "ferrari",
+      "time": 3.1,
+      "deg": 1.26479
+    },
+    {
+      "id": "ferrari",
+      "time": 5.9,
+      "deg": 1.21142
+    },
+    {
+      "id": "ferrari",
+      "time": 2.3,
+      "deg": 1.2657
+    },
+    {
+      "id": "ferrari",
+      "time": 0,
+      "deg": 0
+    },
+    {
+      "id": "supra",
+      "time": 0.2,
+      "deg": 0.97875
+    },
+    {
+      "id": "supra",
+      "time": 0.9,
+      "deg": 1.1632
+    },
+    {
+      "id": "supra",
+      "time": 1.4,
+      "deg": 1.15878
+    },
+    {
+      "id": "supra",
+      "time": 3.1,
+      "deg": 1.13207
+    },
+    {
+      "id": "supra",
+      "time": 5.9,
+      "deg": 0.83136
+    },
+    {
+      "id": "supra",
+      "time": 2.3,
+      "deg": 1.14683
+    },
+    {
+      "id": "supra",
+      "time": 0,
+      "deg": 0
+    }
+  ],
+  "world": [
+    {
+      "id": "works",
+      "kind": "tarmac",
+      "mode": "acceleration",
+      "beforeDeg": -1.30139,
+      "afterDeg": 2.15906
+    },
+    {
+      "id": "works",
+      "kind": "tarmac",
+      "mode": "braking",
+      "beforeDeg": 2.15758,
+      "afterDeg": -3.6025
+    },
+    {
+      "id": "works",
+      "kind": "gravel",
+      "mode": "acceleration",
+      "beforeDeg": -1.06059,
+      "afterDeg": 2.34534
+    },
+    {
+      "id": "works",
+      "kind": "gravel",
+      "mode": "braking",
+      "beforeDeg": 1.71907,
+      "afterDeg": -3.67777
+    },
+    {
+      "id": "works",
+      "kind": "sand",
+      "mode": "acceleration",
+      "beforeDeg": -0.86697,
+      "afterDeg": 1.91756
+    },
+    {
+      "id": "works",
+      "kind": "sand",
+      "mode": "braking",
+      "beforeDeg": 1.39599,
+      "afterDeg": -3.16274
+    },
+    {
+      "id": "works",
+      "kind": "snow",
+      "mode": "acceleration",
+      "beforeDeg": -0.75204,
+      "afterDeg": 1.6635
+    },
+    {
+      "id": "works",
+      "kind": "snow",
+      "mode": "braking",
+      "beforeDeg": 1.19244,
+      "afterDeg": -2.70825
+    },
+    {
+      "id": "a3",
+      "kind": "tarmac",
+      "mode": "acceleration",
+      "beforeDeg": -1.30991,
+      "afterDeg": 2.13254
+    },
+    {
+      "id": "a3",
+      "kind": "tarmac",
+      "mode": "braking",
+      "beforeDeg": 2.16478,
+      "afterDeg": -3.54627
+    },
+    {
+      "id": "a3",
+      "kind": "gravel",
+      "mode": "acceleration",
+      "beforeDeg": -1.06954,
+      "afterDeg": 2.30706
+    },
+    {
+      "id": "a3",
+      "kind": "gravel",
+      "mode": "braking",
+      "beforeDeg": 1.72452,
+      "afterDeg": -3.67755
+    },
+    {
+      "id": "a3",
+      "kind": "sand",
+      "mode": "acceleration",
+      "beforeDeg": -0.87445,
+      "afterDeg": 1.88658
+    },
+    {
+      "id": "a3",
+      "kind": "sand",
+      "mode": "braking",
+      "beforeDeg": 1.40008,
+      "afterDeg": -3.09456
+    },
+    {
+      "id": "a3",
+      "kind": "snow",
+      "mode": "acceleration",
+      "beforeDeg": -0.75857,
+      "afterDeg": 1.63673
+    },
+    {
+      "id": "a3",
+      "kind": "snow",
+      "mode": "braking",
+      "beforeDeg": 1.1957,
+      "afterDeg": -2.64929
+    },
+    {
+      "id": "gr",
+      "kind": "tarmac",
+      "mode": "acceleration",
+      "beforeDeg": -1.31284,
+      "afterDeg": 2.33077
+    },
+    {
+      "id": "gr",
+      "kind": "tarmac",
+      "mode": "braking",
+      "beforeDeg": 2.21304,
+      "afterDeg": -3.67883
+    },
+    {
+      "id": "gr",
+      "kind": "gravel",
+      "mode": "acceleration",
+      "beforeDeg": -1.14256,
+      "afterDeg": 2.53632
+    },
+    {
+      "id": "gr",
+      "kind": "gravel",
+      "mode": "braking",
+      "beforeDeg": 1.76203,
+      "afterDeg": -3.67802
+    },
+    {
+      "id": "gr",
+      "kind": "sand",
+      "mode": "acceleration",
+      "beforeDeg": -0.9357,
+      "afterDeg": 2.07758
+    },
+    {
+      "id": "gr",
+      "kind": "sand",
+      "mode": "braking",
+      "beforeDeg": 1.42947,
+      "afterDeg": -3.24999
+    },
+    {
+      "id": "gr",
+      "kind": "snow",
+      "mode": "acceleration",
+      "beforeDeg": -0.81224,
+      "afterDeg": 1.80365
+    },
+    {
+      "id": "gr",
+      "kind": "snow",
+      "mode": "braking",
+      "beforeDeg": 1.22013,
+      "afterDeg": -2.78088
+    },
+    {
+      "id": "i20",
+      "kind": "tarmac",
+      "mode": "acceleration",
+      "beforeDeg": -1.21085,
+      "afterDeg": 2.02171
+    },
+    {
+      "id": "i20",
+      "kind": "tarmac",
+      "mode": "braking",
+      "beforeDeg": 2.16224,
+      "afterDeg": -3.62857
+    },
+    {
+      "id": "i20",
+      "kind": "gravel",
+      "mode": "acceleration",
+      "beforeDeg": -0.9845,
+      "afterDeg": 2.19676
+    },
+    {
+      "id": "i20",
+      "kind": "gravel",
+      "mode": "braking",
+      "beforeDeg": 1.72263,
+      "afterDeg": -3.67785
+    },
+    {
+      "id": "i20",
+      "kind": "sand",
+      "mode": "acceleration",
+      "beforeDeg": -0.80307,
+      "afterDeg": 1.79225
+    },
+    {
+      "id": "i20",
+      "kind": "sand",
+      "mode": "braking",
+      "beforeDeg": 1.39875,
+      "afterDeg": -3.19718
+    },
+    {
+      "id": "i20",
+      "kind": "snow",
+      "mode": "acceleration",
+      "beforeDeg": -0.69601,
+      "afterDeg": 1.55343
+    },
+    {
+      "id": "i20",
+      "kind": "snow",
+      "mode": "braking",
+      "beforeDeg": 1.19473,
+      "afterDeg": -2.7376
+    },
+    {
+      "id": "bmw",
+      "kind": "tarmac",
+      "mode": "acceleration",
+      "beforeDeg": -1.101,
+      "afterDeg": 1.39631
+    },
+    {
+      "id": "bmw",
+      "kind": "tarmac",
+      "mode": "braking",
+      "beforeDeg": 2.18938,
+      "afterDeg": -2.80796
+    },
+    {
+      "id": "bmw",
+      "kind": "gravel",
+      "mode": "acceleration",
+      "beforeDeg": -0.94534,
+      "afterDeg": 1.29221
+    },
+    {
+      "id": "bmw",
+      "kind": "gravel",
+      "mode": "braking",
+      "beforeDeg": 1.71259,
+      "afterDeg": -2.39335
+    },
+    {
+      "id": "bmw",
+      "kind": "sand",
+      "mode": "acceleration",
+      "beforeDeg": -0.77455,
+      "afterDeg": 1.05885
+    },
+    {
+      "id": "bmw",
+      "kind": "sand",
+      "mode": "braking",
+      "beforeDeg": 1.35943,
+      "afterDeg": -1.9092
+    },
+    {
+      "id": "bmw",
+      "kind": "snow",
+      "mode": "acceleration",
+      "beforeDeg": -0.67461,
+      "afterDeg": 0.9223
+    },
+    {
+      "id": "bmw",
+      "kind": "snow",
+      "mode": "braking",
+      "beforeDeg": 1.13699,
+      "afterDeg": -1.60281
+    },
+    {
+      "id": "ferrari",
+      "kind": "tarmac",
+      "mode": "acceleration",
+      "beforeDeg": -1.31284,
+      "afterDeg": 1.2625
+    },
+    {
+      "id": "ferrari",
+      "kind": "tarmac",
+      "mode": "braking",
+      "beforeDeg": 2.28345,
+      "afterDeg": -2.83725
+    },
+    {
+      "id": "ferrari",
+      "kind": "gravel",
+      "mode": "acceleration",
+      "beforeDeg": -1.30096,
+      "afterDeg": 1.2625
+    },
+    {
+      "id": "ferrari",
+      "kind": "gravel",
+      "mode": "braking",
+      "beforeDeg": 1.7871,
+      "afterDeg": -2.45952
+    },
+    {
+      "id": "ferrari",
+      "kind": "sand",
+      "mode": "acceleration",
+      "beforeDeg": -1.0728,
+      "afterDeg": 1.2625
+    },
+    {
+      "id": "ferrari",
+      "kind": "sand",
+      "mode": "braking",
+      "beforeDeg": 1.41875,
+      "afterDeg": -1.96301
+    },
+    {
+      "id": "ferrari",
+      "kind": "snow",
+      "mode": "acceleration",
+      "beforeDeg": -0.93591,
+      "afterDeg": 1.26142
+    },
+    {
+      "id": "ferrari",
+      "kind": "snow",
+      "mode": "braking",
+      "beforeDeg": 1.18692,
+      "afterDeg": -1.64883
+    },
+    {
+      "id": "supra",
+      "kind": "tarmac",
+      "mode": "acceleration",
+      "beforeDeg": -0.86464,
+      "afterDeg": 1.24346
+    },
+    {
+      "id": "supra",
+      "kind": "tarmac",
+      "mode": "braking",
+      "beforeDeg": 2.09401,
+      "afterDeg": -3.04586
+    },
+    {
+      "id": "supra",
+      "kind": "gravel",
+      "mode": "acceleration",
+      "beforeDeg": -0.70986,
+      "afterDeg": 1.10808
+    },
+    {
+      "id": "supra",
+      "kind": "gravel",
+      "mode": "braking",
+      "beforeDeg": 1.64253,
+      "afterDeg": -2.62238
+    },
+    {
+      "id": "supra",
+      "kind": "sand",
+      "mode": "acceleration",
+      "beforeDeg": -0.57662,
+      "afterDeg": 0.90009
+    },
+    {
+      "id": "supra",
+      "kind": "sand",
+      "mode": "braking",
+      "beforeDeg": 1.30914,
+      "afterDeg": -2.10035
+    },
+    {
+      "id": "supra",
+      "kind": "snow",
+      "mode": "acceleration",
+      "beforeDeg": -0.50081,
+      "afterDeg": 0.78177
+    },
+    {
+      "id": "supra",
+      "kind": "snow",
+      "mode": "braking",
+      "beforeDeg": 1.09886,
+      "afterDeg": -1.76961
+    }
+  ],
+  "sites": [
+    {
+      "kind": "tarmac",
+      "edge": 43,
+      "pose": {
+        "x": 14509.601508469423,
+        "y": 417.9104737536546,
+        "heading": -3.0467630434383755
+      },
+      "score": 0.012599913058348584
+    },
+    {
+      "kind": "gravel",
+      "edge": 86,
+      "pose": {
+        "x": 12698.990922821367,
+        "y": 656.6089505242837,
+        "heading": 1.6459954635409437
+      },
+      "score": 0.008464576421402914
+    },
+    {
+      "kind": "sand",
+      "edge": 238,
+      "pose": {
+        "x": -3293.083541561833,
+        "y": 4662.191100532891,
+        "heading": -1.2273383367612223
+      },
+      "score": 0.00970100080573402
+    },
+    {
+      "kind": "snow",
+      "edge": 530,
+      "pose": {
+        "x": 14607.908953797003,
+        "y": -5465.400394577304,
+        "heading": 1.6004243343089597
+      },
+      "score": 0.0006442010279947994
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "guardedZero": 40578,
+  "changed": 101350,
+  "maxAbsDelta": 37.0,
+  "rms": 8.998080517200018,
+  "mean": 1.8175406216579846,
+  "greenMax": 37.0,
+  "greenRMS": 7.775019641194652,
+  "skyBytes": 106926,
+  "deltaSHA": "a4c8be6ca618742443c8745c13207a052e7010ab6c86cf7cebc5989bda5fccf6"
+}

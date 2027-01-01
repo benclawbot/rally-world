@@ -4,9 +4,13 @@
 
 *Hero illustration is photorealistic concept art; the gameplay and garage images below are actual engine renders.*
 
-**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=120)** · Desktop and mobile
+**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=121)** · Desktop and mobile
 
 Explore a 576 km² open world based on the supplied map's traced road network, or race eight timed WRC-inspired stages from Welsh mud to Swedish snow. Formerly Fir Pass Rally; the original public URL remains valid.
+
+## V121 · Grounded vegetation, natural relief and suspension load transfer
+
+Open World adds guarded terrain relief and a layered, climate-lit horizon from the same elevation field without changing roads, lakes or stage handling. Vegetation roots follow the actual streamed terrain and shoulder triangles, including LOD transitions. Foliage receives softer sky bounce and leaf transmission; exterior chassis and wheel travel now respond to measured acceleration/braking, with replay continuity for all seven cars. [Native comparisons and regression results](docs/audit-v121/README.md).
 
 ## V120 · Sunny cockpit glass correction
 

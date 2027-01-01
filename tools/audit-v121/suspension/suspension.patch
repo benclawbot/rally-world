@@ -1,0 +1,115 @@
+--- a/dist/rally.js
++++ b/dist/rally.js
+@@ -10154,7 +10154,7 @@
+  const angle=h+yaw,clamp=(v,l,u)=>Math.min(u,Math.max(l,v));
+  const ahead=ie(car.c,car.d+1.27),behind=ie(car.c,car.d-1.27);
+  const grade=Math.atan((ahead[2]-behind[2])/2.54);
+- const pitch=grade+car.grade+car.pitch*.92+(car.airTrim||0);
++ const pitch=grade+car.grade+(Number.isFinite(car.exteriorPitchV121)?car.exteriorPitchV121:-car.pitch*.92)+(car.airTrim||0);
+  const roll=-bank-car.crossfall+car.roll*1.22+car.rough*.73;
+  const spring=car.rough-(car.bump||0)*.73+kick*.013;
+  const model=it(px,py,base+spring).multiply(Re(Mn,-angle)).multiply(Re(wi,pitch)).multiply(Re(Ss,roll));
+@@ -10170,10 +10170,13 @@
+   const longitudinal=y*Math.cos(yaw)-x*Math.sin(yaw),across=x*Math.cos(yaw)+y*Math.sin(yaw);
+   const ground=yn(car,longitudinal,across);
+   const world=new C(x,y,r).applyMatrix4(model);
+-  const dz=car.airborne?-Math.min(.097,.046+air*.21):clamp(ground+(wheelR??r)-world.z,-.116,.14);
++  // The travel is in the chassis' local Z direction, not world Z.
++  // Account for both pitch and roll, so compression really keeps the
++  // tyre hub at ground height whenever the suspension has enough travel.
++  const dz=car.airborne?-Math.min(.097,.046+air*.21):clamp((ground+(wheelR??r)-world.z)/Math.max(.60,model.elements[10]),-.116,.14);
+   const pivot=it(x,y,r+dz).multiply(Re(Ss,-car.roll)).multiply(Re(Mn,-turn));
+   tyre.push(pivot.multiply(Re(wi,row>0?car.frontSpin+s*(car.frontDiffV113||0):car.rearSpin+s*(car.rearDiffV113||0))).multiply(it(-x,-y,-r)).elements);
+-  pivots.push([world.x,world.y,world.z+dz-(wheelR??r)]);
++  pivots.push([world.x+model.elements[8]*dz,world.y+model.elements[9]*dz,world.z+model.elements[10]*dz-(wheelR??r)]);
+  }
+  // Track the velocity along the road. A slip angle is the difference between
+  // where the nose points and where the tyres are taking us. Keep both road
+@@ -12920,7 +12923,7 @@
+  }
+  return {prepare,begin,reset,resolve,finishTerrain,propRenderer,dimensions};
+ })();
+-/* END_WORLD_BARRIER_CONTACTS */function ie(r,e){if(r.world)return RallyWorld.point(r,e);let t=Y(e+50,0,r.road.length-1.001),n=Math.floor(t);return r.road[n].map((i,s)=>ne(i,r.road[n+1][s],t-n))}function yi(){return{_wheelMaterialV90:null,latAccelV113:0,rollV113:0,pitchV113:0,frontDiffV113:0,rearDiffV113:0,t:0,d:0,lat:0,yaw:0,slip:0,vel:0,side:0,steer:0,rackTrim:0,dirtFront:0,dirtRear:0,dirtWake:0,roadWheelAngle:null,rearLock:0,handPressure:0,skid:null,brake:0,frontSpin:0,rearSpin:0,burnSpeed:0,limiting:false,landingCount:0,landingShake:0,bumpV:0,lastGroundY:null,airPitch:0,airPitchV:0,lastLandingTime:0,roll:0,pitch:0,gear:1,shift:0,dir:0,rev:1150,gas:0,hits:0,crash:0,deny:0,clock:0,reverse:0,reverseByBrake:false,launchHold:false,launchBrakeOnly:0,override:0,off:0,heave:0,grade:0,crossfall:0,rough:0,cooldown:0,recoveries:0,rested:0}}function rs(r){let e=new Map;for(let[t,n,i=.16]of r.solid||[]){let[s,a,o,l]=ie(r,t),c={x:s+Ne(l)*n,y:a-Ae(l)*n,r:i},h=Math.floor(t/6);for(let u=h-1;u<=h+1;u++)e.has(u)||e.set(u,[]),e.get(u).push(c)}return e}function as(r,e=!1){if(this.shift>0||this.done||!r)return!1;let t=this.gear+Math.sign(r);return t||(t+=Math.sign(r)),t>=rallyDrive().gears.length||t<-1||(t===-1||this.gear===-1)&&_e(this.vel)>.58||rallyRawRPM(this.vel,t)>8900*rallyDrive().scale?(this.deny=.35,!1):((t===-1||this.gear===-1)&&(this.vel=0),this.gear=t,this.shift=.164,this.dir=r,this.deny=0,this.override=e?1.6:0,this.reverse=0,this.reverseByBrake=false,this.launchHold=false,this.launchBrakeOnly=0,!0)}function os(){if(this.demo||this.done)return!1;this.airWorld=null;this.airV=0;this.air=0;this.bump=0;this.airborne=false;this.airTrim=0;this.lastLanding=0;let{t:r,d:e,clock:t,hits:n,running:i,recoveries:s}=this;return Object.assign(this,yi(),{t:r,d:e,clock:t,hits:n,running:i,recoveries:s+1}),!0}function al(r,e){e>1.5&&r.cooldown<=0&&(r.hits++,r.cooldown=.26,r.crash=Y(.068*e,.18,1))}function ol(r,e,t){if(r.c.world)return RallyWorld.contact(r,e);if(r.c.roadside)return RallyBarriers.resolve(r,e,t);let[n,i,s,a,o,l]=t,c=r.cells.get(Math.floor(r.d/6))||[],h=Ae(a),u=Ne(a),f=Ae(r.yaw),d=Ne(r.yaw),p=f*r.vel+d*r.side,g=d*r.vel-f*r.side,m=r.d;function _(b,S,M,I){let w=I*(d*b-f*S),D=p*b+g*S+r.slip*w;if(r.lat+=M*b,r.d+=M*S,D>=0)return;al(r,-D);let U=-D*1.07/(1+w*w*.47);p+=U*b,g+=U*S,r.slip=Y(r.slip+U*w*.47,-2.6,2.6)}if(_e(r.lat)>l-.85)for(let b of c){let S=b.x-n,M=b.y-i,I=r.lat-(u*S-h*M),w=r.d-m-(h*S+u*M);if(_e(I)>3.1||_e(w)>3.1)continue;let D=Y(-(I*f+w*d),-1.152,1.194);I+=D*f,w+=D*d;let U=ss(I,w);U<.835+b.r&&_(I/ge(1e-5,U),w/ge(1e-5,U),.835+b.r-U,D)}let y=l+10.65;_e(r.lat)>y&&_(-vi(r.lat),0,_e(r.lat)-y,0),r.d<-24&&_(0,1,-24-r.d,0),r.vel=f*p+d*g,r.side=d*p-f*g}function ll(r,e,t){let n=vi(e),i=ge(0,_e(e)-t);return-.114*kt(i*2,1)+kt(1,i/3)*(.24*Ae(r*.23+2*n+e*.31)+.2*Ae(1.3*e+r*.58)+.09*Ne(r*1.2+e*4))+i*(.119+.142*Ae(r*.04+n*1.4)+.09*Ne(r*.078)+.064*Ae(e*.7))}function yn(r,e,t){if(r.c.world)return RallyWorld.point(r.c,r.d+e,r.lat+t)[2];let n=r.d+e,i=r.lat+t,[s,a,o,l,c,h]=ie(r.c,n);if(r.c.heightAt&&Math.abs(r.lat)>h-1.25){
++/* END_WORLD_BARRIER_CONTACTS */function ie(r,e){if(r.world)return RallyWorld.point(r,e);let t=Y(e+50,0,r.road.length-1.001),n=Math.floor(t);return r.road[n].map((i,s)=>ne(i,r.road[n+1][s],t-n))}function yi(){return{_wheelMaterialV90:null,latAccelV113:0,rollV113:0,pitchV113:0,exteriorPitchV121:0,exteriorPitchRateV121:0,exteriorAirOffsetV121:null,frontDiffV113:0,rearDiffV113:0,t:0,d:0,lat:0,yaw:0,slip:0,vel:0,side:0,steer:0,rackTrim:0,dirtFront:0,dirtRear:0,dirtWake:0,roadWheelAngle:null,rearLock:0,handPressure:0,skid:null,brake:0,frontSpin:0,rearSpin:0,burnSpeed:0,limiting:false,landingCount:0,landingShake:0,bumpV:0,lastGroundY:null,airPitch:0,airPitchV:0,lastLandingTime:0,roll:0,pitch:0,gear:1,shift:0,dir:0,rev:1150,gas:0,hits:0,crash:0,deny:0,clock:0,reverse:0,reverseByBrake:false,launchHold:false,launchBrakeOnly:0,override:0,off:0,heave:0,grade:0,crossfall:0,rough:0,cooldown:0,recoveries:0,rested:0}}function rs(r){let e=new Map;for(let[t,n,i=.16]of r.solid||[]){let[s,a,o,l]=ie(r,t),c={x:s+Ne(l)*n,y:a-Ae(l)*n,r:i},h=Math.floor(t/6);for(let u=h-1;u<=h+1;u++)e.has(u)||e.set(u,[]),e.get(u).push(c)}return e}function as(r,e=!1){if(this.shift>0||this.done||!r)return!1;let t=this.gear+Math.sign(r);return t||(t+=Math.sign(r)),t>=rallyDrive().gears.length||t<-1||(t===-1||this.gear===-1)&&_e(this.vel)>.58||rallyRawRPM(this.vel,t)>8900*rallyDrive().scale?(this.deny=.35,!1):((t===-1||this.gear===-1)&&(this.vel=0),this.gear=t,this.shift=.164,this.dir=r,this.deny=0,this.override=e?1.6:0,this.reverse=0,this.reverseByBrake=false,this.launchHold=false,this.launchBrakeOnly=0,!0)}function os(){if(this.demo||this.done)return!1;this.airWorld=null;this.airV=0;this.air=0;this.bump=0;this.airborne=false;this.airTrim=0;this.lastLanding=0;let{t:r,d:e,clock:t,hits:n,running:i,recoveries:s}=this;return Object.assign(this,yi(),{t:r,d:e,clock:t,hits:n,running:i,recoveries:s+1}),!0}function al(r,e){e>1.5&&r.cooldown<=0&&(r.hits++,r.cooldown=.26,r.crash=Y(.068*e,.18,1))}function ol(r,e,t){if(r.c.world)return RallyWorld.contact(r,e);if(r.c.roadside)return RallyBarriers.resolve(r,e,t);let[n,i,s,a,o,l]=t,c=r.cells.get(Math.floor(r.d/6))||[],h=Ae(a),u=Ne(a),f=Ae(r.yaw),d=Ne(r.yaw),p=f*r.vel+d*r.side,g=d*r.vel-f*r.side,m=r.d;function _(b,S,M,I){let w=I*(d*b-f*S),D=p*b+g*S+r.slip*w;if(r.lat+=M*b,r.d+=M*S,D>=0)return;al(r,-D);let U=-D*1.07/(1+w*w*.47);p+=U*b,g+=U*S,r.slip=Y(r.slip+U*w*.47,-2.6,2.6)}if(_e(r.lat)>l-.85)for(let b of c){let S=b.x-n,M=b.y-i,I=r.lat-(u*S-h*M),w=r.d-m-(h*S+u*M);if(_e(I)>3.1||_e(w)>3.1)continue;let D=Y(-(I*f+w*d),-1.152,1.194);I+=D*f,w+=D*d;let U=ss(I,w);U<.835+b.r&&_(I/ge(1e-5,U),w/ge(1e-5,U),.835+b.r-U,D)}let y=l+10.65;_e(r.lat)>y&&_(-vi(r.lat),0,_e(r.lat)-y,0),r.d<-24&&_(0,1,-24-r.d,0),r.vel=f*p+d*g,r.side=d*p-f*g}function ll(r,e,t){let n=vi(e),i=ge(0,_e(e)-t);return-.114*kt(i*2,1)+kt(1,i/3)*(.24*Ae(r*.23+2*n+e*.31)+.2*Ae(1.3*e+r*.58)+.09*Ne(r*1.2+e*4))+i*(.119+.142*Ae(r*.04+n*1.4)+.09*Ne(r*.078)+.064*Ae(e*.7))}function yn(r,e,t){if(r.c.world)return RallyWorld.point(r.c,r.d+e,r.lat+t)[2];let n=r.d+e,i=r.lat+t,[s,a,o,l,c,h]=ie(r.c,n);if(r.c.heightAt&&Math.abs(r.lat)>h-1.25){
+  const [x,y,,angle]=ie(r.c,r.d);
+  const z=r.c.heightAt(x+Math.cos(angle)*i+Math.sin(angle)*e,y-Math.sin(angle)*i+Math.cos(angle)*e);
+  if(z!=null)return z;
+@@ -13081,6 +13084,26 @@
+  const x=car[key]-target,v=car[vkey]||0,b=v+omega*x,k=Math.exp(-omega*dt);
+  car[key]=target+(x+b*dt)*k;car[vkey]=(v-omega*b*dt)*k;
+ }
++// V121: exterior only, forward is +Y and pitch about +X lifts the nose.
++// Leave legacy car.pitch intact: it also seeds axle acceleration and controls
++// cockpit motion, spray/wiper response and launch trim. The visual load is
++// based on the measured signed acceleration, not the accelerator/brake pedal.
++function rallyExteriorLoadV121(car,ax,dt,chassis,pavement){
++ if(!(dt>0))return;
++ car.exteriorAirOffsetV121=null;
++ // Normalized contact load transfer; a street setup is stiffer, and a
++ // loose-surface rally setup has more travel than its paved counterpart.
++ const street=["bmw","ferrari","supra"].includes(chassis.id);
++ const compliance=street?.64:.96-.18*pavement;
++ const share=Y((chassis.cg-.03*pavement)/chassis.wb*Y(ax,-17,17)/9.81,
++   chassis.front-.79,chassis.front-.32);
++ const target=Y(Math.atan(compliance*share/chassis.wb),-.065,.065);
++ const omega=street?16.4:12.9+1.8*pavement;
++ const x=(car.exteriorPitchV121||0)-target,v=car.exteriorPitchRateV121||0;
++ const b=v+omega*x,k=Math.exp(-omega*dt);
++ car.exteriorPitchV121=target+(x+b*dt)*k;
++ car.exteriorPitchRateV121=(v-omega*b*dt)*k;
++}
+ function rallyLoadShareV113(chassis,frontShare,ay,pavement,rear=false){
+  const transfer=ay*(chassis.cg-.03*pavement)/(9.81*2*chassis.track);
+  // Near-neutral roll distribution proportional to axle static load. A
+@@ -13348,6 +13371,7 @@
+   rallySpringV113(this,"pitch",-.009*t,r,pavedV113);
+   rallySpringV113(this,"roll",0,r,pavedV113);
+   if(this.running)this.clock+=this._wallStepV85??r;
++  rallyExteriorLoadV121(this,0,r,chassisV90,pavedV113);
+   cl(this,r);RallyStage.suspension(this,r);return;
+  }
+  this.burnSpeed=0;
+@@ -13410,10 +13434,15 @@
+  let delta=this.slip*r,drag=yt(-r*(.012+.0012*c)),oldVel=this.vel,oldSide=this.side;
+  this.slip*=yt(-r*.35);this.yaw+=delta;
+  this.vel=(oldVel*Ne(delta)+oldSide*Ae(delta))*drag;this.side=(oldSide*Ne(delta)-oldVel*Ae(delta))*drag;
++ // Preserve the corrected launch attitude relative to the legacy ballistic
++ // trim. No pedal-driven load transfer is possible with free wheels in air.
++ if(this.exteriorAirOffsetV121==null)this.exteriorAirOffsetV121=(this.exteriorPitchV121||0)-this.pitch*.92;
+  const m=ie(this.c,this.d+1.25),prev=ie(this.c,this.d-1.25),curve=(m[3]-prev[3])*.4,q=Ae(this.yaw),co=Ne(this.yaw);
+  this.lat+=(q*this.vel+co*this.side)*r;this.d+=(co*this.vel-q*this.side)*r/ge(.48,1-this.lat*curve);
+  let road=ie(this.c,this.d);this.yaw-=road[3]-l[3];ol(this,r,road);this.yaw+=road[3]-ie(this.c,this.d)[3];
+  this.latAccelV113=0;this.rollV113=this.pitchV113=0;this.pitch=ne(this.pitch,0,1-yt(-r*1.1));this.roll=ne(this.roll,0,1-yt(-r*.7));cl(this,r);RallyStage.suspension(this,r);
++ this.exteriorPitchV121=this.pitch*.92+this.exteriorAirOffsetV121;
++ this.exteriorPitchRateV121=0;
+  if(this.d>=this.c.length){this.done=true;this.d=this.c.length}return;
+ }
+ let d=this.gear<0;
+@@ -13511,6 +13540,10 @@
+    const side=ne(beforeSideV85,-(.019+.12*(1-grip)+.072*h)*rate*v*(1+.42*setup)*(damage.affected?1+.55*(1-damage.rearGrip):1),1-yt(-r*(12.5-6.3*h)*grip));
+    this.vel=ne(v,this.vel,weight);this.side=ne(side,this.side,weight);this.slip=ne(rate,this.slip,weight);yawStep=ne(rate*r,yawStep,weight);
+   }
++  // Compare the same inertial velocity in the new body frame. Do not
++  // mistake the change of axes in a drift for a force on the springs.
++  const exteriorAx=(this.vel-(S*Math.cos(yawStep)+oldSideV113*Math.sin(yawStep)))/ge(.001,r);
++  rallyExteriorLoadV121(this,exteriorAx,r,chassisV90,pavedV113);
+   rallySpringV113(this,"pitch",Y(-this.skid.accel*.0028,-.025,.053),r,pavedV113);
+   const speed=Math.hypot(this.vel,this.side),beta=Math.abs(Math.atan2(this.side,Math.max(.01,this.vel)));
+   const setup=balance*Y((c-2)/12,0,1),steadyLimit=15.8*grip/ge(2,c)*(1+.10*setup)*(damage.affected?Math.min(damage.frontGrip,damage.rearGrip):1);
+@@ -13534,6 +13567,7 @@
+   this.vel=vi(b)*ge(0,_e(b)-r*g);
+   if(d)this.vel=ge(-9.5,this.vel);
+   const M=(this.vel-S)/ge(.001,r);
++  rallyExteriorLoadV121(this,M,r,chassisV90,pavedV113);
+   rallySpringV113(this,"pitch",Y(-M*.0028,-.025,.053),r,pavedV113);
+   // The non-skidding branch estimates steady-state cornering; the skid
+   // branch above resolves individual axle forces. Both honor the same
+@@ -13793,7 +13827,7 @@
+ const rallyReplayFields=["clock","d","lat","yaw","slip","vel","side","steer","roadWheelAngle",
+  "rearLock","handPressure","brake","gas","frontSpin","rearSpin","frontDiffV113","rearDiffV113","burnSpeed","limiting","landingCount",
+  "lastLanding","landingShake","dirtFront","dirtRear","dirtWake","bumpV","air","airTrim","airborne","bump","airPitch","airPitchV","airV",
+- "roll","pitch","gear","shift","dir","rev","hits","crash","deny","off","heave","grade","crossfall",
++ "roll","pitch","exteriorPitchV121","gear","shift","dir","rev","hits","crash","deny","off","heave","grade","crossfall",
+  "rough","recoveries","running","done","skidWheel","skidFront","skidPresent","rackTrim"];
+ const rallyReplayFlags=new Set(["limiting","airborne","running","done","skidPresent"]);
+ const rallyReplayDiscrete=new Set(["gear","dir","hits","landingCount","recoveries",...rallyReplayFlags]);

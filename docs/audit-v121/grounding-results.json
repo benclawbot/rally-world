@@ -1,0 +1,16 @@
+{
+  "terrainSamples": 3300,
+  "roadSamples": 1041,
+  "seamSamples": 363,
+  "near": 968,
+  "morph": 704,
+  "coarse": 1628,
+  "oldWorstFloat": 4.697711165545115,
+  "oldFloating": 2175,
+  "newWorstFloat": -0.031765414871529174,
+  "maxNumericError": 0.000028486346309364308,
+  "maxRoadError": 0.00007379056478384882,
+  "terrainTiles": 22,
+  "accentChecks": 11,
+  "ms": 0
+}
