@@ -26774,7 +26774,7 @@ function rallyTouchAxis(value){
 function rallyTouchSteerV133(value){
  // A small linear floor prevents a numb centre; the cubic expo gives fine
  // control through the middle while retaining full steering lock at +/-1.
- const v=Math.min(1,Math.max(0,(Math.abs(value)-.075)/.925));
+ const v=Math.min(1,Math.max(0,(Math.abs(value)-.20)/.80));
  return Math.sign(value)*(.18*v+.82*v*v*v);
 }
 function rallyTouchVector(dx,dy){
