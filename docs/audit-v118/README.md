@@ -11,3 +11,5 @@ With Brake Assist on, the force solver reserves some front longitudinal braking 
 - No added render passes, materials or textures. Physical controller feel and PC FPS require actual device testing.
 
 Reproduce: `node tools/audit-v118/test-brake-turn.cjs`, `node tools/audit-v118/test-real-bends.cjs`, `node tools/fullscreen-v117/test.cjs`, `node tools/audit-v114/test-finish-all-stages.cjs`. The immutable baseline is V117 content-addressed runtime. The exact patch is in `tools/audit-v118/brake-turn.patch`; the complete result JSONs are alongside this document.
+
+Additional actual Open World verification: 56 matched world-road braking simulations, all seven cars and real sampled tarmac, gravel, sand and snow, 90 km/h, two service pressures. Mean heading increased 11.707° → 14.386° (+22.9%), with zero collisions or airborne cases on either candidate, no front wheel lock, maximum sideslip 5.18°. Run `node tools/audit-v118/test-world-braking.cjs`.
