@@ -620,9 +620,12 @@ void main(){`)+body+`
 }`;
  }
  if(program==="Windscreen"){
-  if(!stage?.rain&&k!=="fir"){
-   src=src.replace("float amount=sat(bead.a);","fresh=0.;fringe=0.;streak=vec2(0.);float amount=0.;")
-     .replace("c+=.021*(1.-inside)+.017*scratches;","c+=.004*scratches;");
+  if(!stage?.world&&!stage?.rain&&k!=="fir"){
+   // Historical source-generation compatibility: the old glass had an
+   // analytic wipe. Modern physical-particle glass has no such variables.
+   const legacy=src.includes('float fresh=')&&src.includes('float fringe=')&&src.includes('vec2 streak=');
+   src=src.replace("float amount=sat(bead.a);",legacy?"fresh=0.;fringe=0.;streak=vec2(0.);float amount=0.;":"float amount=0.;");
+   if(legacy)src=src.replace("c+=.021*(1.-inside)+.017*scratches;","c+=.004*scratches;");
   }
   // Shorter shutter and controlled veiling glare preserve distant detail.
   src=src.replace("eye.w*.00192","eye.w*.00094").replace("blur/7.,.754","blur/7.,.593")

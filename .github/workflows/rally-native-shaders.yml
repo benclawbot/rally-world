@@ -1,0 +1,38 @@
+name: Rally World native shader gate
+on:
+  push:
+    branches: [main]
+    paths: ['dist/**', 'tools/audit-v119/entry-fixture.cjs', 'tools/audit-v123/**', '.github/workflows/rally-native-shaders.yml']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: rally-shaders-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  expanded-shaders:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [low-sdr, auto-hdr, medium-hdr, high-sdr, ultra-hdr, mobile-sdr]
+    env:
+      EGL_PLATFORM: surfaceless
+      LIBGL_ALWAYS_SOFTWARE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Mesa OpenGL ES software driver
+        run: sudo apt-get update && sudo apt-get install -y libegl1 libgles2 libgl1-mesa-dri
+      - name: Restore verified source-resolution assets
+        run: |
+          python3 tools/world/v66/materials/assemble_asset.py
+          python3 tools/audit-v119/assemble-full-v119.py
+      - name: Start every stage and Open World; collect actual shader pairs
+        run: node tools/audit-v123/capture-matrix.cjs '${{ matrix.profile }}' "$RUNNER_TEMP/shaders.json"
+      - name: Compile and link every emitted shader pair (native GLES)
+        run: python3 tools/audit-v123/native-shader-matrix.py "$RUNNER_TEMP/shaders.json"

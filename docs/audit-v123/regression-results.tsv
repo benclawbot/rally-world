@@ -1,0 +1,30 @@
+suite	result	note
+release-entry	PASS
+stage-loader	PASS
+full-screen	PASS
+pwa-offline	PASS
+frame-guard	PASS after test repair	Replaced obsolete V95 immutable frame hash with current guard behavior tests
+gpu-recovery	PASS
+leaderboards	PASS after test repair	Executed actual finish guard in fixture; not a production ranking change
+all-stage-replay	PASS
+replay-entry	PASS
+snow-tracks	PASS
+rain-particles	PASS
+wiper-motor	PASS
+wiper-contacts	PASS
+forest-hlod	PASS
+world-root-contact	PASS
+world-relief	PASS
+world-horizon	PASS
+foliage-light	PASS
+vehicle-speed	PASS
+worker-wire	PASS
+physics-geometry	PASS
+replay-cameras	PASS
+steering-signs	PASS
+controller-touch	PASS
+regional-events	PASS
+rival-markers	PASS
+sound-worklet	PASS
+pace-notes	PASS after test repair	Verified original and current Sweet Lamb packed course are exactly identical
+garage-models	PASS after test repair	Supplied browser globals and validated source-resolution/compact/low-memory policy

@@ -1,0 +1,434 @@
+[
+  {
+    "stage": "fir-pass",
+    "profile": "low-sdr",
+    "programs": 23,
+    "draws": 1684,
+    "maxTextureUnit": 31,
+    "speed": 36.57487166817903
+  },
+  {
+    "stage": "ouninpohja",
+    "profile": "low-sdr",
+    "programs": 23,
+    "draws": 1203,
+    "maxTextureUnit": 31,
+    "speed": 31.364058047472327
+  },
+  {
+    "stage": "fafe",
+    "profile": "low-sdr",
+    "programs": 23,
+    "draws": 848,
+    "maxTextureUnit": 31,
+    "speed": 28.520153287809716
+  },
+  {
+    "stage": "monte-lerno",
+    "profile": "low-sdr",
+    "programs": 23,
+    "draws": 1228,
+    "maxTextureUnit": 31,
+    "speed": 26.807486621405484
+  },
+  {
+    "stage": "turini-entrevaux",
+    "profile": "low-sdr",
+    "programs": 23,
+    "draws": 1336,
+    "maxTextureUnit": 30,
+    "speed": 34.037491355106056
+  },
+  {
+    "stage": "vargasen",
+    "profile": "low-sdr",
+    "programs": 23,
+    "draws": 1413,
+    "maxTextureUnit": 31,
+    "speed": 25.297005945999338
+  },
+  {
+    "stage": "panzerplatte",
+    "profile": "low-sdr",
+    "programs": 23,
+    "draws": 1222,
+    "maxTextureUnit": 31,
+    "speed": 32.94772871857695
+  },
+  {
+    "stage": "sweet-lamb",
+    "profile": "low-sdr",
+    "programs": 23,
+    "draws": 1324,
+    "maxTextureUnit": 31,
+    "speed": 26.12876501636309
+  },
+  {
+    "stage": "world",
+    "profile": "low-sdr",
+    "programs": 21,
+    "draws": 361,
+    "maxTextureUnit": 31,
+    "speed": 20.066078296098084
+  },
+  {
+    "stage": "fir-pass",
+    "profile": "auto-hdr",
+    "programs": 23,
+    "draws": 1686,
+    "maxTextureUnit": 31,
+    "speed": 36.57487166817903
+  },
+  {
+    "stage": "ouninpohja",
+    "profile": "auto-hdr",
+    "programs": 23,
+    "draws": 1203,
+    "maxTextureUnit": 31,
+    "speed": 31.364058047472327
+  },
+  {
+    "stage": "fafe",
+    "profile": "auto-hdr",
+    "programs": 23,
+    "draws": 849,
+    "maxTextureUnit": 31,
+    "speed": 28.520153287809716
+  },
+  {
+    "stage": "monte-lerno",
+    "profile": "auto-hdr",
+    "programs": 23,
+    "draws": 1228,
+    "maxTextureUnit": 31,
+    "speed": 26.807486621405484
+  },
+  {
+    "stage": "turini-entrevaux",
+    "profile": "auto-hdr",
+    "programs": 23,
+    "draws": 1338,
+    "maxTextureUnit": 30,
+    "speed": 34.037491355106056
+  },
+  {
+    "stage": "vargasen",
+    "profile": "auto-hdr",
+    "programs": 23,
+    "draws": 1413,
+    "maxTextureUnit": 31,
+    "speed": 25.297005945999338
+  },
+  {
+    "stage": "panzerplatte",
+    "profile": "auto-hdr",
+    "programs": 23,
+    "draws": 1223,
+    "maxTextureUnit": 31,
+    "speed": 32.94772871857695
+  },
+  {
+    "stage": "sweet-lamb",
+    "profile": "auto-hdr",
+    "programs": 23,
+    "draws": 1324,
+    "maxTextureUnit": 31,
+    "speed": 26.12876501636309
+  },
+  {
+    "stage": "world",
+    "profile": "auto-hdr",
+    "programs": 21,
+    "draws": 361,
+    "maxTextureUnit": 31,
+    "speed": 20.066078296098084
+  },
+  {
+    "stage": "fir-pass",
+    "profile": "medium-hdr",
+    "programs": 23,
+    "draws": 1740,
+    "maxTextureUnit": 31,
+    "speed": 36.57487166817903
+  },
+  {
+    "stage": "ouninpohja",
+    "profile": "medium-hdr",
+    "programs": 23,
+    "draws": 1245,
+    "maxTextureUnit": 31,
+    "speed": 31.364058047472327
+  },
+  {
+    "stage": "fafe",
+    "profile": "medium-hdr",
+    "programs": 23,
+    "draws": 879,
+    "maxTextureUnit": 31,
+    "speed": 28.520153287809716
+  },
+  {
+    "stage": "monte-lerno",
+    "profile": "medium-hdr",
+    "programs": 23,
+    "draws": 1259,
+    "maxTextureUnit": 31,
+    "speed": 26.807486621405484
+  },
+  {
+    "stage": "turini-entrevaux",
+    "profile": "medium-hdr",
+    "programs": 23,
+    "draws": 1378,
+    "maxTextureUnit": 30,
+    "speed": 34.037491355106056
+  },
+  {
+    "stage": "vargasen",
+    "profile": "medium-hdr",
+    "programs": 23,
+    "draws": 1455,
+    "maxTextureUnit": 31,
+    "speed": 25.297005945999338
+  },
+  {
+    "stage": "panzerplatte",
+    "profile": "medium-hdr",
+    "programs": 23,
+    "draws": 1264,
+    "maxTextureUnit": 31,
+    "speed": 32.94772871857695
+  },
+  {
+    "stage": "sweet-lamb",
+    "profile": "medium-hdr",
+    "programs": 23,
+    "draws": 1358,
+    "maxTextureUnit": 31,
+    "speed": 26.12876501636309
+  },
+  {
+    "stage": "world",
+    "profile": "medium-hdr",
+    "programs": 21,
+    "draws": 361,
+    "maxTextureUnit": 31,
+    "speed": 20.066078296098084
+  },
+  {
+    "stage": "fir-pass",
+    "profile": "high-sdr",
+    "programs": 23,
+    "draws": 1741,
+    "maxTextureUnit": 31,
+    "speed": 36.57487166817903
+  },
+  {
+    "stage": "ouninpohja",
+    "profile": "high-sdr",
+    "programs": 23,
+    "draws": 1246,
+    "maxTextureUnit": 31,
+    "speed": 31.364058047472327
+  },
+  {
+    "stage": "fafe",
+    "profile": "high-sdr",
+    "programs": 23,
+    "draws": 879,
+    "maxTextureUnit": 31,
+    "speed": 28.520153287809716
+  },
+  {
+    "stage": "monte-lerno",
+    "profile": "high-sdr",
+    "programs": 23,
+    "draws": 1261,
+    "maxTextureUnit": 31,
+    "speed": 26.807486621405484
+  },
+  {
+    "stage": "turini-entrevaux",
+    "profile": "high-sdr",
+    "programs": 23,
+    "draws": 1382,
+    "maxTextureUnit": 30,
+    "speed": 34.037491355106056
+  },
+  {
+    "stage": "vargasen",
+    "profile": "high-sdr",
+    "programs": 23,
+    "draws": 1457,
+    "maxTextureUnit": 31,
+    "speed": 25.297005945999338
+  },
+  {
+    "stage": "panzerplatte",
+    "profile": "high-sdr",
+    "programs": 23,
+    "draws": 1265,
+    "maxTextureUnit": 31,
+    "speed": 32.94772871857695
+  },
+  {
+    "stage": "sweet-lamb",
+    "profile": "high-sdr",
+    "programs": 23,
+    "draws": 1358,
+    "maxTextureUnit": 31,
+    "speed": 26.12876501636309
+  },
+  {
+    "stage": "world",
+    "profile": "high-sdr",
+    "programs": 21,
+    "draws": 708,
+    "maxTextureUnit": 31,
+    "speed": 20.066078296098084
+  },
+  {
+    "stage": "fir-pass",
+    "profile": "ultra-hdr",
+    "programs": 23,
+    "draws": 1742,
+    "maxTextureUnit": 31,
+    "speed": 36.57487166817903
+  },
+  {
+    "stage": "ouninpohja",
+    "profile": "ultra-hdr",
+    "programs": 23,
+    "draws": 1246,
+    "maxTextureUnit": 31,
+    "speed": 31.364058047472327
+  },
+  {
+    "stage": "fafe",
+    "profile": "ultra-hdr",
+    "programs": 23,
+    "draws": 879,
+    "maxTextureUnit": 31,
+    "speed": 28.520153287809716
+  },
+  {
+    "stage": "monte-lerno",
+    "profile": "ultra-hdr",
+    "programs": 23,
+    "draws": 1261,
+    "maxTextureUnit": 31,
+    "speed": 26.807486621405484
+  },
+  {
+    "stage": "turini-entrevaux",
+    "profile": "ultra-hdr",
+    "programs": 23,
+    "draws": 1383,
+    "maxTextureUnit": 30,
+    "speed": 34.037491355106056
+  },
+  {
+    "stage": "vargasen",
+    "profile": "ultra-hdr",
+    "programs": 23,
+    "draws": 1460,
+    "maxTextureUnit": 31,
+    "speed": 25.297005945999338
+  },
+  {
+    "stage": "panzerplatte",
+    "profile": "ultra-hdr",
+    "programs": 23,
+    "draws": 1267,
+    "maxTextureUnit": 31,
+    "speed": 32.94772871857695
+  },
+  {
+    "stage": "sweet-lamb",
+    "profile": "ultra-hdr",
+    "programs": 23,
+    "draws": 1358,
+    "maxTextureUnit": 31,
+    "speed": 26.12876501636309
+  },
+  {
+    "stage": "world",
+    "profile": "ultra-hdr",
+    "programs": 21,
+    "draws": 708,
+    "maxTextureUnit": 31,
+    "speed": 20.066078296098084
+  },
+  {
+    "stage": "fir-pass",
+    "profile": "mobile-sdr",
+    "programs": 23,
+    "draws": 1253,
+    "maxTextureUnit": 31,
+    "speed": 36.57487166817903
+  },
+  {
+    "stage": "ouninpohja",
+    "profile": "mobile-sdr",
+    "programs": 23,
+    "draws": 913,
+    "maxTextureUnit": 31,
+    "speed": 31.364058047472327
+  },
+  {
+    "stage": "fafe",
+    "profile": "mobile-sdr",
+    "programs": 23,
+    "draws": 670,
+    "maxTextureUnit": 31,
+    "speed": 28.520153287809716
+  },
+  {
+    "stage": "monte-lerno",
+    "profile": "mobile-sdr",
+    "programs": 23,
+    "draws": 929,
+    "maxTextureUnit": 31,
+    "speed": 26.807486621405484
+  },
+  {
+    "stage": "turini-entrevaux",
+    "profile": "mobile-sdr",
+    "programs": 23,
+    "draws": 948,
+    "maxTextureUnit": 30,
+    "speed": 34.037491355106056
+  },
+  {
+    "stage": "vargasen",
+    "profile": "mobile-sdr",
+    "programs": 23,
+    "draws": 1089,
+    "maxTextureUnit": 31,
+    "speed": 25.297005945999338
+  },
+  {
+    "stage": "panzerplatte",
+    "profile": "mobile-sdr",
+    "programs": 23,
+    "draws": 918,
+    "maxTextureUnit": 31,
+    "speed": 32.94772871857695
+  },
+  {
+    "stage": "sweet-lamb",
+    "profile": "mobile-sdr",
+    "programs": 23,
+    "draws": 980,
+    "maxTextureUnit": 31,
+    "speed": 26.12876501636309
+  },
+  {
+    "stage": "world",
+    "profile": "mobile-sdr",
+    "programs": 21,
+    "draws": 181,
+    "maxTextureUnit": 31,
+    "speed": 20.066078296098084
+  }
+]

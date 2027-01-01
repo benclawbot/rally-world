@@ -5,7 +5,7 @@ const entry=html.match(/<script src="(rally-[a-f0-9]{16}\.js)">/)[1],s=fs.readFi
 const cut=(s,a,b)=>{const i=s.indexOf(a),j=s.indexOf(b,i+a.length);assert(i>=0&&j>i,a);return s.slice(i,j)},decl=(s,k)=>cut(s,'const '+k+'=',';')+';';
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex'),read=f=>fs.readFileSync(path.join(folder,'assets',f)),sleep=ms=>new Promise(r=>setTimeout(r,ms));
 function setup(s,newEntry){
- const c={level:0,urls:[],uploads:[],warnings:[],crypto:crypto.webcrypto,Blob,Response,Uint8Array,atob,console};
+ const c={level:0,urls:[],uploads:[],warnings:[],crypto:crypto.webcrypto,Blob,Response,Uint8Array,atob,console,URLSearchParams,location:{search:"?fullTextures=0"},navigator:{deviceMemory:8}};
  c.GraphicsSettings={level:()=>c.level};
  c.fetch=async url=>{assert(String(url).startsWith('assets/'));c.urls.push(String(url));const file=url.slice(7).split('?')[0],bytes=read(file);
   if(c.transport)return c.transport(file,bytes);return new Response(bytes);};
@@ -79,5 +79,10 @@ function setup(s,newEntry){
  c.BUNDLE={[small.file]:Buffer.alloc(small.bytes).toString('base64'),[full.file]:inline(full.file)};
  await assert.rejects(c.garageBitmapV101(c.garagePaintSelectionV101('a3',audi)),/integrity check/);
  assert(c.BUNDLE[full.file]);delete c.BUNDLE;
+ // Modern default Low intentionally stays source-sharp unless device memory
+ // is constrained. Exercise both new policy branches in the real selector.
+ c.level=0;c.location.search='';for(const id of cars){const g=c.f[id],q=c.garagePaintSelectionV101(id,g);if(g.paint)assert.equal(q.file,g.paint);}
+ c.navigator.deviceMemory=4;for(const id of cars){const g=c.f[id],q=c.garagePaintSelectionV101(id,g);if(g.paint)assert.equal(q.file,c.low[g.paint]?.file||g.paint);}
+ c.navigator.deviceMemory=8;c.location.search='?compactTextures=1';c.level=3;for(const id of cars){const g=c.f[id],q=c.garagePaintSelectionV101(id,g);if(g.paint)assert.equal(q.file,c.low[g.paint]?.file||g.paint);}
  console.log('PASS exact V100 negative controls (Low: works/a3/gr); V101',passed.length,'car/preset combinations, exact paths/digests and image headers; mismatched tiers/identities, HTTP/digest/bytes/dimensions/mesh, crypto, retry, quality race and 5 inline-source cases.');
 })().catch(e=>{console.error(e);process.exitCode=1});

@@ -3,9 +3,10 @@
 'use strict';
 const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),assert=require('node:assert/strict');
 const root=path.join(__dirname,'../..'),s=fs.readFileSync(path.join(root,'dist/rally.js'),'utf8'),store=new Map(),writes=[],nodes=new Map();
-const ctx={console,TextDecoder,URLSearchParams,URL,location:{search:'?mode=world&event=greenvale'},matchMedia:()=>({matches:false}),V:id=>{if(!nodes.has(id))nodes.set(id,{});return nodes.get(id)},Ce(){},ee:{update(){}},Ln(){},Di:n=>n.toFixed(2),rallyTape:null,localStorage:{getItem:k=>store.get(k),setItem:(k,v)=>{writes.push(k);store.set(k,String(v))}}};
+const ctx={finishCinematicV114:null,rallyReplay:null,console,TextDecoder,URLSearchParams,URL,location:{search:'?mode=world&event=greenvale'},matchMedia:()=>({matches:false}),V:id=>{if(!nodes.has(id))nodes.set(id,{});return nodes.get(id)},Ce(){},ee:{update(){}},Ln(){},Di:n=>n.toFixed(2),rallyTape:null,localStorage:{getItem:k=>store.get(k),setItem:(k,v)=>{writes.push(k);store.set(k,String(v))}}};
 vm.createContext(ctx);vm.runInContext(s.slice(0,s.indexOf(';function Es(r,e,t)'))+';globalThis.q={RallyStage,RallyDamagePrototype,Greenvale};})();',ctx);
 const {RallyStage,RallyDamagePrototype,Greenvale}=ctx.q;Object.assign(ctx,ctx.q);
+vm.runInContext(s.slice(s.indexOf('function finishStartV114(){'),s.indexOf('function finishEndV114(')),ctx);
 vm.runInContext(s.slice(s.indexOf('function rallyDamageRecordKey('),s.indexOf('/* HANDLING_SETTINGS */'))+';globalThis.records=RallyWRCRecordsV88;',ctx);
 function finish(id,practice,clock,mode,recover){
  RallyStage.activateVehicle(RallyStage.describeVehicle(id));RallyDamagePrototype.setMode(mode);

@@ -1,0 +1,27 @@
+renderer b'OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1' b'llvmpipe (LLVM 19.1.7, 256 bits)'
+FAIL 6e98842abd43c2477501b8cba45b82ee0dd7a2d67d485d6d37a9da883919637f ['low-sdr/ouninpohja'] 0:306(2): error: `fresh' undeclared
+0:306(2): error: value of type float cannot be assigned to variable of type error
+0:306(11): error: `fringe' undeclared
+0:306(11): error: value of type float cannot be assigned to variable of type error
+0:306(21): error: `streak' undeclared
+0:306(21): error: value of type vec2 cannot be assigned to variable of type error
+
+{
+  "contexts": 1,
+  "uniquePrograms": 23,
+  "linked": 22,
+  "failures": [
+    {
+      "key": "6e98842abd43c2477501b8cba45b82ee0dd7a2d67d485d6d37a9da883919637f",
+      "contexts": [
+        "low-sdr/ouninpohja"
+      ],
+      "error": "0:306(2): error: `fresh' undeclared\n0:306(2): error: value of type float cannot be assigned to variable of type error\n0:306(11): error: `fringe' undeclared\n0:306(11): error: value of type float cannot be assigned to variable of type error\n0:306(21): error: `streak' undeclared\n0:306(21): error: value of type vec2 cannot be assigned to variable of type error\n"
+    }
+  ]
+}
+Traceback (most recent call last):
+  File "/workspace/scratch/0a9e65b42787/rally-audit/tools/audit-v123/native-shader-matrix.py", line 60, in <module>
+    assert allpairs and not errors, f'{len(errors)} compile/link failures'
+           ^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 compile/link failures
