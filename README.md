@@ -4,9 +4,13 @@
 
 *Hero illustration is photorealistic concept art; the gameplay and garage images below are actual engine renders.*
 
-**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=117)** · Desktop and mobile
+**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=118)** · Desktop and mobile
 
 Explore a 576 km² open world based on the supplied map's traced road network, or race eight timed WRC-inspired stages from Welsh mud to Swedish snow. Formerly Fir Pass Rally; the original public URL remains valid.
+
+## V118 · Braking and steering response
+
+With Brake Assist on, steering rack response is faster under service braking, high-speed rack travel is modestly increased, and the front ABS controller preserves lateral tyre capacity under combined braking and cornering. Actual tyre grip limits, yaw integration, straight acceleration and braking, and the direct-pressure/handbrake profiles are retained. The change applies to all cars in both modes. [Handling regression evidence](docs/audit-v118/README.md).
 
 ## V117 · Persistent fullscreen
 

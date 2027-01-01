@@ -1,0 +1,3795 @@
+{
+  "baseline": {
+    "hits": 84,
+    "clean": 115,
+    "lat": 2.334555184818097
+  },
+  "candidate": {
+    "hits": 82,
+    "clean": 120,
+    "lat": 2.293408984894965
+  },
+  "regressedContactsByCase": 8,
+  "trialCount": 192,
+  "leverCount": 16,
+  "levers": [
+    {
+      "id": "works",
+      "stage": "monte-lerno",
+      "hits": [
+        0,
+        0
+      ],
+      "side": [
+        26.776689920544264,
+        27.295361603724267
+      ],
+      "exit": [
+        -0.13446555066042173,
+        -0.11756113582210338
+      ],
+      "locked": [
+        52,
+        52
+      ]
+    },
+    {
+      "id": "works",
+      "stage": "turini-entrevaux",
+      "hits": [
+        0,
+        0
+      ],
+      "side": [
+        26.038210346437143,
+        26.332104780801824
+      ],
+      "exit": [
+        0.31159751483422327,
+        0.3169462550072905
+      ],
+      "locked": [
+        50,
+        50
+      ]
+    },
+    {
+      "id": "works",
+      "stage": "panzerplatte",
+      "hits": [
+        0,
+        0
+      ],
+      "side": [
+        -25.38139774511197,
+        -25.659689836972245
+      ],
+      "exit": [
+        -0.18952613386151523,
+        -0.20158599125381377
+      ],
+      "locked": [
+        50,
+        50
+      ]
+    },
+    {
+      "id": "works",
+      "stage": "ouninpohja",
+      "hits": [
+        0,
+        0
+      ],
+      "side": [
+        -24.63518897996719,
+        -24.90742210870993
+      ],
+      "exit": [
+        -0.2206970687812883,
+        -0.23588751178122008
+      ],
+      "locked": [
+        51,
+        51
+      ]
+    },
+    {
+      "id": "i20",
+      "stage": "monte-lerno",
+      "hits": [
+        0,
+        0
+      ],
+      "side": [
+        29.273947811310922,
+        29.856692088452494
+      ],
+      "exit": [
+        -0.16767216863189466,
+        -0.14275299654109835
+      ],
+      "locked": [
+        52,
+        52
+      ]
+    },
+    {
+      "id": "i20",
+      "stage": "turini-entrevaux",
+      "hits": [
+        0,
+        0
+      ],
+      "side": [
+        28.36755675356185,
+        28.652196527227904
+      ],
+      "exit": [
+        0.31902728534861013,
+        0.3225535591105894
+      ],
+      "locked": [
+        50,
+        50
+      ]
+    },
+    {
+      "id": "i20",
+      "stage": "panzerplatte",
+      "hits": [
+        0,
+        0
+      ],
+      "side": [
+        -27.531497817664505,
+        -27.80191599754248
+      ],
+      "exit": [
+        -0.18794145199667933,
+        -0.19810939029136995
+      ],
+      "locked": [
+        50,
+        50
+      ]
+    },
+    {
+      "id": "i20",
+      "stage": "ouninpohja",
+      "hits": [
+        0,
+        0
+      ],
+      "side": [
+        -26.91731329870872,
+        -27.203024288688255
+      ],
+      "exit": [
+        -0.2288932599019697,
+        -0.203833952398686
+      ],
+      "locked": [
+        51,
+        51
+      ]
+    },
+    {
+      "id": "gr",
+      "stage": "monte-lerno",
+      "hits": [
+        0,
+        0
+      ],
+      "side": [
+        27.231441706918382,
+        27.771367314454118
+      ],
+      "exit": [
+        -0.16784833523981432,
+        -0.14426509322559855
+      ],
+      "locked": [
+        52,
+        52
+      ]
+    },
+    {
+      "id": "gr",
+      "stage": "turini-entrevaux",
+      "hits": [
+        0,
+        0
+      ],
+      "side": [
+        26.24259315537252,
+        26.51972862237751
+      ],
+      "exit": [
+        0.24739714216173575,
+        0.25116191719453246
+      ],
+      "locked": [
+        50,
+        50
+      ]
+    },
+    {
+      "id": "gr",
+      "stage": "panzerplatte",
+      "hits": [
+        0,
+        0
+      ],
+      "side": [
+        -25.698326823966806,
+        -25.965495689928247
+      ],
+      "exit": [
+        -0.03315149366627453,
+        -0.03142383997720116
+      ],
+      "locked": [
+        50,
+        50
+      ]
+    },
+    {
+      "id": "gr",
+      "stage": "ouninpohja",
+      "hits": [
+        0,
+        0
+      ],
+      "side": [
+        -25.18326766611303,
+        -25.447053913239348
+      ],
+      "exit": [
+        -0.18442803658984924,
+        -0.19766079775586354
+      ],
+      "locked": [
+        51,
+        51
+      ]
+    },
+    {
+      "id": "a3",
+      "stage": "monte-lerno",
+      "hits": [
+        0,
+        0
+      ],
+      "side": [
+        23.524934899547656,
+        23.86188228019371
+      ],
+      "exit": [
+        -0.036083904933364344,
+        -0.0658638628673818
+      ],
+      "locked": [
+        53,
+        53
+      ]
+    },
+    {
+      "id": "a3",
+      "stage": "turini-entrevaux",
+      "hits": [
+        0,
+        0
+      ],
+      "side": [
+        22.81175009526638,
+        23.106394877577856
+      ],
+      "exit": [
+        0.35261652899672724,
+        0.3130798441138893
+      ],
+      "locked": [
+        51,
+        51
+      ]
+    },
+    {
+      "id": "a3",
+      "stage": "panzerplatte",
+      "hits": [
+        0,
+        0
+      ],
+      "side": [
+        -22.375470257742798,
+        -22.65817515331613
+      ],
+      "exit": [
+        -0.19820253242077449,
+        -0.21107324327559965
+      ],
+      "locked": [
+        51,
+        51
+      ]
+    },
+    {
+      "id": "a3",
+      "stage": "ouninpohja",
+      "hits": [
+        0,
+        0
+      ],
+      "side": [
+        -21.066922821714353,
+        -21.402607225850144
+      ],
+      "exit": [
+        -0.2502971151677738,
+        -0.2622618295792576
+      ],
+      "locked": [
+        51,
+        51
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "id": "works",
+      "stage": "monte-lerno",
+      "speed": 75,
+      "lead": 18,
+      "old": {
+        "hits": 1,
+        "maxLat": 2.217670730594344,
+        "exit": true,
+        "speed": 39.050648292441046
+      },
+      "r": {
+        "hits": 1,
+        "maxLat": 2.13814389091599,
+        "exit": true,
+        "speed": 39.12826701522468
+      }
+    },
+    {
+      "id": "works",
+      "stage": "monte-lerno",
+      "speed": 75,
+      "lead": 24,
+      "old": {
+        "hits": 1,
+        "maxLat": 2.3421654985824185,
+        "exit": true,
+        "speed": 39.105168412100504
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 2.849445075000596,
+        "exit": true,
+        "speed": 38.39467318860635
+      }
+    },
+    {
+      "id": "works",
+      "stage": "monte-lerno",
+      "speed": 75,
+      "lead": 30,
+      "old": {
+        "hits": 0,
+        "maxLat": 0.6924021985501174,
+        "exit": true,
+        "speed": 39.035900337179285
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 0.5915913826676639,
+        "exit": true,
+        "speed": 39.03459755776444
+      }
+    },
+    {
+      "id": "works",
+      "stage": "monte-lerno",
+      "speed": 75,
+      "lead": 36,
+      "old": {
+        "hits": 0,
+        "maxLat": 0.23009271457591657,
+        "exit": true,
+        "speed": 39.03232519535141
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 0.224463693950762,
+        "exit": true,
+        "speed": 39.03234870959248
+      }
+    },
+    {
+      "id": "works",
+      "stage": "monte-lerno",
+      "speed": 85,
+      "lead": 18,
+      "old": {
+        "hits": 1,
+        "maxLat": 2.403842329819378,
+        "exit": false,
+        "speed": 22.431066173333367
+      },
+      "r": {
+        "hits": 1,
+        "maxLat": 2.253771347896404,
+        "exit": true,
+        "speed": 39.08006011621574
+      }
+    },
+    {
+      "id": "works",
+      "stage": "monte-lerno",
+      "speed": 85,
+      "lead": 24,
+      "old": {
+        "hits": 1,
+        "maxLat": 2.73423214726572,
+        "exit": false,
+        "speed": 28.590436641137952
+      },
+      "r": {
+        "hits": 1,
+        "maxLat": 2.6575328599813366,
+        "exit": false,
+        "speed": 0.054407163315718224
+      }
+    },
+    {
+      "id": "works",
+      "stage": "monte-lerno",
+      "speed": 85,
+      "lead": 30,
+      "old": {
+        "hits": 0,
+        "maxLat": 2.532097713505401,
+        "exit": true,
+        "speed": 39.031805182661145
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 2.3613933949173074,
+        "exit": true,
+        "speed": 39.033897435215316
+      }
+    },
+    {
+      "id": "works",
+      "stage": "monte-lerno",
+      "speed": 85,
+      "lead": 36,
+      "old": {
+        "hits": 0,
+        "maxLat": 0.6067051526784372,
+        "exit": true,
+        "speed": 39.036075846491485
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 0.5170998648510255,
+        "exit": true,
+        "speed": 39.036121884501064
+      }
+    },
+    {
+      "id": "works",
+      "stage": "monte-lerno",
+      "speed": 95,
+      "lead": 18,
+      "old": {
+        "hits": 1,
+        "maxLat": 2.460954844572016,
+        "exit": false,
+        "speed": 33.19426599751809
+      },
+      "r": {
+        "hits": 1,
+        "maxLat": 2.438148578342314,
+        "exit": false,
+        "speed": 9.2201254636971
+      }
+    },
+    {
+      "id": "works",
+      "stage": "monte-lerno",
+      "speed": 95,
+      "lead": 24,
+      "old": {
+        "hits": 1,
+        "maxLat": 2.8640973166069132,
+        "exit": false,
+        "speed": 23.145119511784912
+      },
+      "r": {
+        "hits": 1,
+        "maxLat": 2.777391071288423,
+        "exit": false,
+        "speed": 30.032110061669847
+      }
+    },
+    {
+      "id": "works",
+      "stage": "monte-lerno",
+      "speed": 95,
+      "lead": 30,
+      "old": {
+        "hits": 1,
+        "maxLat": 2.6783392675509785,
+        "exit": false,
+        "speed": 25.903617991403852
+      },
+      "r": {
+        "hits": 1,
+        "maxLat": 2.5638253097055665,
+        "exit": false,
+        "speed": 0.06401595404107603
+      }
+    },
+    {
+      "id": "works",
+      "stage": "monte-lerno",
+      "speed": 95,
+      "lead": 36,
+      "old": {
+        "hits": 0,
+        "maxLat": 2.4587241455881936,
+        "exit": true,
+        "speed": 39.030725955226
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 2.250622598234257,
+        "exit": true,
+        "speed": 39.034438666603684
+      }
+    },
+    {
+      "id": "works",
+      "stage": "turini-entrevaux",
+      "speed": 75,
+      "lead": 18,
+      "old": {
+        "hits": 1,
+        "maxLat": 2.5226324743414716,
+        "exit": true,
+        "speed": 38.86394112766998
+      },
+      "r": {
+        "hits": 1,
+        "maxLat": 2.4557353226017673,
+        "exit": true,
+        "speed": 38.86350653424317
+      }
+    },
+    {
+      "id": "works",
+      "stage": "turini-entrevaux",
+      "speed": 75,
+      "lead": 24,
+      "old": {
+        "hits": 0,
+        "maxLat": 2.297691956158199,
+        "exit": true,
+        "speed": 38.88470918785534
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 2.1107600721022552,
+        "exit": true,
+        "speed": 38.88609897242884
+      }
+    },
+    {
+      "id": "works",
+      "stage": "turini-entrevaux",
+      "speed": 75,
+      "lead": 30,
+      "old": {
+        "hits": 0,
+        "maxLat": 1.0428967470877621,
+        "exit": true,
+        "speed": 38.90445520295329
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 0.867461710451549,
+        "exit": true,
+        "speed": 38.90866877931683
+      }
+    },
+    {
+      "id": "works",
+      "stage": "turini-entrevaux",
+      "speed": 75,
+      "lead": 36,
+      "old": {
+        "hits": 0,
+        "maxLat": 0.30376481906686803,
+        "exit": true,
+        "speed": 38.88654275597145
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 0.24963727083984644,
+        "exit": true,
+        "speed": 38.88722105997242
+      }
+    },
+    {
+      "id": "works",
+      "stage": "turini-entrevaux",
+      "speed": 85,
+      "lead": 18,
+      "old": {
+        "hits": 1,
+        "maxLat": 2.63377358757062,
+        "exit": true,
+        "speed": 38.88252683903472
+      },
+      "r": {
+        "hits": 2,
+        "maxLat": 2.6613977194754477,
+        "exit": true,
+        "speed": 38.90265684161808
+      }
+    },
+    {
+      "id": "works",
+      "stage": "turini-entrevaux",
+      "speed": 85,
+      "lead": 24,
+      "old": {
+        "hits": 2,
+        "maxLat": 2.6174622717874283,
+        "exit": true,
+        "speed": 38.86131196912485
+      },
+      "r": {
+        "hits": 1,
+        "maxLat": 2.6268249736140823,
+        "exit": true,
+        "speed": 38.86330363502085
+      }
+    },
+    {
+      "id": "works",
+      "stage": "turini-entrevaux",
+      "speed": 85,
+      "lead": 30,
+      "old": {
+        "hits": 1,
+        "maxLat": 2.5951108007796417,
+        "exit": true,
+        "speed": 38.871639642961185
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 2.412277832043905,
+        "exit": true,
+        "speed": 38.88407078078072
+      }
+    },
+    {
+      "id": "works",
+      "stage": "turini-entrevaux",
+      "speed": 85,
+      "lead": 36,
+      "old": {
+        "hits": 0,
+        "maxLat": 0.6979781906451582,
+        "exit": true,
+        "speed": 38.89629376752866
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 0.5367560469712057,
+        "exit": true,
+        "speed": 38.895167839079306
+      }
+    },
+    {
+      "id": "works",
+      "stage": "turini-entrevaux",
+      "speed": 95,
+      "lead": 18,
+      "old": {
+        "hits": 2,
+        "maxLat": 2.6703810837816597,
+        "exit": true,
+        "speed": 38.927426474769966
+      },
+      "r": {
+        "hits": 2,
+        "maxLat": 2.672052041797046,
+        "exit": true,
+        "speed": 38.92966481900074
+      }
+    },
+    {
+      "id": "works",
+      "stage": "turini-entrevaux",
+      "speed": 95,
+      "lead": 24,
+      "old": {
+        "hits": 2,
+        "maxLat": 2.655767010964841,
+        "exit": true,
+        "speed": 38.86278806418449
+      },
+      "r": {
+        "hits": 2,
+        "maxLat": 2.660197276636615,
+        "exit": true,
+        "speed": 38.87415594949447
+      }
+    },
+    {
+      "id": "works",
+      "stage": "turini-entrevaux",
+      "speed": 95,
+      "lead": 30,
+      "old": {
+        "hits": 2,
+        "maxLat": 2.6505727895441717,
+        "exit": true,
+        "speed": 38.861086840313
+      },
+      "r": {
+        "hits": 1,
+        "maxLat": 2.6380908867652395,
+        "exit": true,
+        "speed": 38.861406787042114
+      }
+    },
+    {
+      "id": "works",
+      "stage": "turini-entrevaux",
+      "speed": 95,
+      "lead": 36,
+      "old": {
+        "hits": 0,
+        "maxLat": 1.853274366944596,
+        "exit": true,
+        "speed": 38.91701826185296
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 1.6905691891984074,
+        "exit": true,
+        "speed": 38.91111854427335
+      }
+    },
+    {
+      "id": "works",
+      "stage": "panzerplatte",
+      "speed": 75,
+      "lead": 18,
+      "old": {
+        "hits": 0,
+        "maxLat": 2.7279636755412477,
+        "exit": true,
+        "speed": 39.465607089270954
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 2.5660351508762025,
+        "exit": true,
+        "speed": 39.47100925077306
+      }
+    },
+    {
+      "id": "works",
+      "stage": "panzerplatte",
+      "speed": 75,
+      "lead": 24,
+      "old": {
+        "hits": 0,
+        "maxLat": 1.5506067564715502,
+        "exit": true,
+        "speed": 39.42593060268217
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 1.333670888786621,
+        "exit": true,
+        "speed": 39.42626108172242
+      }
+    },
+    {
+      "id": "works",
+      "stage": "panzerplatte",
+      "speed": 75,
+      "lead": 30,
+      "old": {
+        "hits": 0,
+        "maxLat": 0.5811990402963519,
+        "exit": true,
+        "speed": 39.457349060600436
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 0.45946835423528753,
+        "exit": true,
+        "speed": 39.45437778915433
+      }
+    },
+    {
+      "id": "works",
+      "stage": "panzerplatte",
+      "speed": 75,
+      "lead": 36,
+      "old": {
+        "hits": 0,
+        "maxLat": 0.17370787928248038,
+        "exit": true,
+        "speed": 39.44539365646156
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 0.16109222272865759,
+        "exit": true,
+        "speed": 39.445104318637334
+      }
+    },
+    {
+      "id": "works",
+      "stage": "panzerplatte",
+      "speed": 85,
+      "lead": 18,
+      "old": {
+        "hits": 1,
+        "maxLat": 4.275165979633926,
+        "exit": false,
+        "speed": 6.706524183690416e-17
+      },
+      "r": {
+        "hits": 1,
+        "maxLat": 3.9595534175773706,
+        "exit": false,
+        "speed": 0.16694484826158953
+      }
+    },
+    {
+      "id": "works",
+      "stage": "panzerplatte",
+      "speed": 85,
+      "lead": 24,
+      "old": {
+        "hits": 1,
+        "maxLat": 3.770691543748721,
+        "exit": false,
+        "speed": 30.97937642977954
+      },
+      "r": {
+        "hits": 1,
+        "maxLat": 3.6684881009069765,
+        "exit": false,
+        "speed": 29.91314626451312
+      }
+    },
+    {
+      "id": "works",
+      "stage": "panzerplatte",
+      "speed": 85,
+      "lead": 30,
+      "old": {
+        "hits": 0,
+        "maxLat": 1.3466059138652573,
+        "exit": true,
+        "speed": 39.4383670953396
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 1.1108480403123495,
+        "exit": true,
+        "speed": 39.43495951847032
+      }
+    },
+    {
+      "id": "works",
+      "stage": "panzerplatte",
+      "speed": 85,
+      "lead": 36,
+      "old": {
+        "hits": 0,
+        "maxLat": 0.45318290668087924,
+        "exit": true,
+        "speed": 39.454766459821435
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 0.36908668512298254,
+        "exit": true,
+        "speed": 39.45256664695203
+      }
+    },
+    {
+      "id": "works",
+      "stage": "panzerplatte",
+      "speed": 95,
+      "lead": 18,
+      "old": {
+        "hits": 1,
+        "maxLat": 11.620614274885662,
+        "exit": true,
+        "speed": 22.62167939433706
+      },
+      "r": {
+        "hits": 2,
+        "maxLat": 9.098115316157063,
+        "exit": false,
+        "speed": 11.442951765369898
+      }
+    },
+    {
+      "id": "works",
+      "stage": "panzerplatte",
+      "speed": 95,
+      "lead": 24,
+      "old": {
+        "hits": 0,
+        "maxLat": 9.72605436864472,
+        "exit": true,
+        "speed": 25.75768576857385
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 10.350608015997704,
+        "exit": true,
+        "speed": 25.843800481224765
+      }
+    },
+    {
+      "id": "works",
+      "stage": "panzerplatte",
+      "speed": 95,
+      "lead": 30,
+      "old": {
+        "hits": 1,
+        "maxLat": 3.754497540076341,
+        "exit": false,
+        "speed": 29.31414260282751
+      },
+      "r": {
+        "hits": 1,
+        "maxLat": 3.6725270870503355,
+        "exit": false,
+        "speed": 26.665069531008495
+      }
+    },
+    {
+      "id": "works",
+      "stage": "panzerplatte",
+      "speed": 95,
+      "lead": 36,
+      "old": {
+        "hits": 0,
+        "maxLat": 1.1467942117044816,
+        "exit": true,
+        "speed": 39.44732289348578
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 0.9310666135336257,
+        "exit": true,
+        "speed": 39.44120327650323
+      }
+    },
+    {
+      "id": "works",
+      "stage": "ouninpohja",
+      "speed": 75,
+      "lead": 18,
+      "old": {
+        "hits": 0,
+        "maxLat": 2.295919936377044,
+        "exit": true,
+        "speed": 39.237900216053745
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 2.062216204744178,
+        "exit": true,
+        "speed": 39.24213651428212
+      }
+    },
+    {
+      "id": "works",
+      "stage": "ouninpohja",
+      "speed": 75,
+      "lead": 24,
+      "old": {
+        "hits": 0,
+        "maxLat": 1.0876428004799759,
+        "exit": true,
+        "speed": 39.22810422839654
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 0.8885580892591797,
+        "exit": true,
+        "speed": 39.22902954192604
+      }
+    },
+    {
+      "id": "works",
+      "stage": "ouninpohja",
+      "speed": 75,
+      "lead": 30,
+      "old": {
+        "hits": 0,
+        "maxLat": 0.3935600601402818,
+        "exit": true,
+        "speed": 39.23567189001833
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 0.33445974922264615,
+        "exit": true,
+        "speed": 39.234974690691665
+      }
+    },
+    {
+      "id": "works",
+      "stage": "ouninpohja",
+      "speed": 75,
+      "lead": 36,
+      "old": {
+        "hits": 0,
+        "maxLat": 0.15544254850303238,
+        "exit": true,
+        "speed": 39.234104169798826
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 0.15112667656801484,
+        "exit": true,
+        "speed": 39.234030169431186
+      }
+    },
+    {
+      "id": "works",
+      "stage": "ouninpohja",
+      "speed": 85,
+      "lead": 18,
+      "old": {
+        "hits": 0,
+        "maxLat": 6.012933199862596,
+        "exit": true,
+        "speed": 27.972218235314322
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 5.917055386348516,
+        "exit": true,
+        "speed": 28.919247957234045
+      }
+    },
+    {
+      "id": "works",
+      "stage": "ouninpohja",
+      "speed": 85,
+      "lead": 24,
+      "old": {
+        "hits": 0,
+        "maxLat": 2.82219259661429,
+        "exit": true,
+        "speed": 39.18806082609201
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 2.5947023864108267,
+        "exit": true,
+        "speed": 39.206177010269165
+      }
+    },
+    {
+      "id": "works",
+      "stage": "ouninpohja",
+      "speed": 85,
+      "lead": 30,
+      "old": {
+        "hits": 0,
+        "maxLat": 0.9323258643324424,
+        "exit": true,
+        "speed": 39.2300284154681
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 0.751100621039027,
+        "exit": true,
+        "speed": 39.228341120337525
+      }
+    },
+    {
+      "id": "works",
+      "stage": "ouninpohja",
+      "speed": 85,
+      "lead": 36,
+      "old": {
+        "hits": 0,
+        "maxLat": 0.34153216557655725,
+        "exit": true,
+        "speed": 39.235170506459596
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 0.30034648218222254,
+        "exit": true,
+        "speed": 39.23547637176538
+      }
+    },
+    {
+      "id": "works",
+      "stage": "ouninpohja",
+      "speed": 95,
+      "lead": 18,
+      "old": {
+        "hits": 1,
+        "maxLat": 3.7883950545539444,
+        "exit": true,
+        "speed": 38.74602510777175
+      },
+      "r": {
+        "hits": 1,
+        "maxLat": 6.76934703174156,
+        "exit": true,
+        "speed": 32.09107234565409
+      }
+    },
+    {
+      "id": "works",
+      "stage": "ouninpohja",
+      "speed": 95,
+      "lead": 24,
+      "old": {
+        "hits": 1,
+        "maxLat": 3.937709305931912,
+        "exit": true,
+        "speed": 38.7265244496259
+      },
+      "r": {
+        "hits": 1,
+        "maxLat": 6.082035461395977,
+        "exit": true,
+        "speed": 28.68328134343558
+      }
+    },
+    {
+      "id": "works",
+      "stage": "ouninpohja",
+      "speed": 95,
+      "lead": 30,
+      "old": {
+        "hits": 0,
+        "maxLat": 2.648882782516851,
+        "exit": true,
+        "speed": 39.215466773788066
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 2.4176330900841694,
+        "exit": true,
+        "speed": 39.229110979669855
+      }
+    },
+    {
+      "id": "works",
+      "stage": "ouninpohja",
+      "speed": 95,
+      "lead": 36,
+      "old": {
+        "hits": 0,
+        "maxLat": 0.906827520871125,
+        "exit": true,
+        "speed": 39.230325231745425
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 0.7347102512972645,
+        "exit": true,
+        "speed": 39.22852707821083
+      }
+    },
+    {
+      "id": "i20",
+      "stage": "monte-lerno",
+      "speed": 75,
+      "lead": 18,
+      "old": {
+        "hits": 1,
+        "maxLat": 2.3257784867656572,
+        "exit": true,
+        "speed": 38.763632750219415
+      },
+      "r": {
+        "hits": 1,
+        "maxLat": 2.240122973785454,
+        "exit": true,
+        "speed": 38.98262524898668
+      }
+    },
+    {
+      "id": "i20",
+      "stage": "monte-lerno",
+      "speed": 75,
+      "lead": 24,
+      "old": {
+        "hits": 1,
+        "maxLat": 2.375236534148968,
+        "exit": true,
+        "speed": 38.971495027381096
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 2.8684479526609175,
+        "exit": true,
+        "speed": 38.450008325863315
+      }
+    },
+    {
+      "id": "i20",
+      "stage": "monte-lerno",
+      "speed": 75,
+      "lead": 30,
+      "old": {
+        "hits": 0,
+        "maxLat": 0.6381347292823895,
+        "exit": true,
+        "speed": 38.97243407619182
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 0.5335858358774666,
+        "exit": true,
+        "speed": 38.97095284604658
+      }
+    },
+    {
+      "id": "i20",
+      "stage": "monte-lerno",
+      "speed": 75,
+      "lead": 36,
+      "old": {
+        "hits": 0,
+        "maxLat": 0.1893880580505123,
+        "exit": true,
+        "speed": 38.96636610048052
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 0.18230086426906086,
+        "exit": true,
+        "speed": 38.9664001775756
+      }
+    },
+    {
+      "id": "i20",
+      "stage": "monte-lerno",
+      "speed": 85,
+      "lead": 18,
+      "old": {
+        "hits": 1,
+        "maxLat": 2.509089442024639,
+        "exit": false,
+        "speed": 20.564802331537777
+      },
+      "r": {
+        "hits": 1,
+        "maxLat": 2.3926545561512795,
+        "exit": true,
+        "speed": 38.860407017440956
+      }
+    },
+    {
+      "id": "i20",
+      "stage": "monte-lerno",
+      "speed": 85,
+      "lead": 24,
+      "old": {
+        "hits": 1,
+        "maxLat": 2.8312124847164553,
+        "exit": false,
+        "speed": 24.063562728528872
+      },
+      "r": {
+        "hits": 1,
+        "maxLat": 2.737775669822044,
+        "exit": false,
+        "speed": -2.5446713707774552e-17
+      }
+    },
+    {
+      "id": "i20",
+      "stage": "monte-lerno",
+      "speed": 85,
+      "lead": 30,
+      "old": {
+        "hits": 0,
+        "maxLat": 2.448154433420542,
+        "exit": true,
+        "speed": 38.961950631282114
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 2.275045843303707,
+        "exit": true,
+        "speed": 38.96675409130376
+      }
+    },
+    {
+      "id": "i20",
+      "stage": "monte-lerno",
+      "speed": 85,
+      "lead": 36,
+      "old": {
+        "hits": 0,
+        "maxLat": 0.5536267843055207,
+        "exit": true,
+        "speed": 38.972063411049234
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 0.4615999195997581,
+        "exit": true,
+        "speed": 38.96986895440351
+      }
+    },
+    {
+      "id": "i20",
+      "stage": "monte-lerno",
+      "speed": 95,
+      "lead": 18,
+      "old": {
+        "hits": 1,
+        "maxLat": 2.619148015144395,
+        "exit": false,
+        "speed": 29.615430789404964
+      },
+      "r": {
+        "hits": 1,
+        "maxLat": 2.5561439431449218,
+        "exit": false,
+        "speed": 13.575297511234567
+      }
+    },
+    {
+      "id": "i20",
+      "stage": "monte-lerno",
+      "speed": 95,
+      "lead": 24,
+      "old": {
+        "hits": 1,
+        "maxLat": 2.9539918198354074,
+        "exit": false,
+        "speed": 26.27079984551673
+      },
+      "r": {
+        "hits": 1,
+        "maxLat": 2.869362319525243,
+        "exit": false,
+        "speed": 25.530028918994997
+      }
+    },
+    {
+      "id": "i20",
+      "stage": "monte-lerno",
+      "speed": 95,
+      "lead": 30,
+      "old": {
+        "hits": 1,
+        "maxLat": 2.78658188426004,
+        "exit": false,
+        "speed": 22.17491862686325
+      },
+      "r": {
+        "hits": 1,
+        "maxLat": 2.654491928587107,
+        "exit": false,
+        "speed": 0.10739937113682817
+      }
+    },
+    {
+      "id": "i20",
+      "stage": "monte-lerno",
+      "speed": 95,
+      "lead": 36,
+      "old": {
+        "hits": 0,
+        "maxLat": 2.3244415964750256,
+        "exit": true,
+        "speed": 38.96342113214983
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 2.157110124255707,
+        "exit": true,
+        "speed": 38.96583653027637
+      }
+    },
+    {
+      "id": "i20",
+      "stage": "turini-entrevaux",
+      "speed": 75,
+      "lead": 18,
+      "old": {
+        "hits": 1,
+        "maxLat": 2.619031023891921,
+        "exit": true,
+        "speed": 38.79449556262947
+      },
+      "r": {
+        "hits": 1,
+        "maxLat": 2.6012410920721227,
+        "exit": true,
+        "speed": 38.798326430754564
+      }
+    },
+    {
+      "id": "i20",
+      "stage": "turini-entrevaux",
+      "speed": 75,
+      "lead": 24,
+      "old": {
+        "hits": 0,
+        "maxLat": 2.214279870847051,
+        "exit": true,
+        "speed": 38.82231382157159
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 2.0582731308044537,
+        "exit": true,
+        "speed": 38.81998066196421
+      }
+    },
+    {
+      "id": "i20",
+      "stage": "turini-entrevaux",
+      "speed": 75,
+      "lead": 30,
+      "old": {
+        "hits": 0,
+        "maxLat": 0.9858054001579758,
+        "exit": true,
+        "speed": 38.82532840790467
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 0.8116201441530427,
+        "exit": true,
+        "speed": 38.8303966801403
+      }
+    },
+    {
+      "id": "i20",
+      "stage": "turini-entrevaux",
+      "speed": 75,
+      "lead": 36,
+      "old": {
+        "hits": 0,
+        "maxLat": 0.2687493311959791,
+        "exit": true,
+        "speed": 38.81134302074558
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 0.21304528852683896,
+        "exit": true,
+        "speed": 38.81245842865838
+      }
+    },
+    {
+      "id": "i20",
+      "stage": "turini-entrevaux",
+      "speed": 85,
+      "lead": 18,
+      "old": {
+        "hits": 1,
+        "maxLat": 2.674033535766126,
+        "exit": true,
+        "speed": 38.8174233628593
+      },
+      "r": {
+        "hits": 1,
+        "maxLat": 2.6597199730157013,
+        "exit": true,
+        "speed": 38.827484356136246
+      }
+    },
+    {
+      "id": "i20",
+      "stage": "turini-entrevaux",
+      "speed": 85,
+      "lead": 24,
+      "old": {
+        "hits": 1,
+        "maxLat": 2.6900919974765127,
+        "exit": true,
+        "speed": 38.78833787620469
+      },
+      "r": {
+        "hits": 1,
+        "maxLat": 2.6776348837044988,
+        "exit": true,
+        "speed": 38.78901909632575
+      }
+    },
+    {
+      "id": "i20",
+      "stage": "turini-entrevaux",
+      "speed": 85,
+      "lead": 30,
+      "old": {
+        "hits": 0,
+        "maxLat": 2.49988978847852,
+        "exit": true,
+        "speed": 38.821976902728494
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 2.3825302684494933,
+        "exit": true,
+        "speed": 38.81860441604179
+      }
+    },
+    {
+      "id": "i20",
+      "stage": "turini-entrevaux",
+      "speed": 85,
+      "lead": 36,
+      "old": {
+        "hits": 0,
+        "maxLat": 0.6417179563797458,
+        "exit": true,
+        "speed": 38.81685868630332
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 0.48161817837962606,
+        "exit": true,
+        "speed": 38.81741468729937
+      }
+    },
+    {
+      "id": "i20",
+      "stage": "turini-entrevaux",
+      "speed": 95,
+      "lead": 18,
+      "old": {
+        "hits": 1,
+        "maxLat": 2.676271859052707,
+        "exit": true,
+        "speed": 38.861589302706385
+      },
+      "r": {
+        "hits": 2,
+        "maxLat": 2.7399147798919086,
+        "exit": true,
+        "speed": 38.90296871185619
+      }
+    },
+    {
+      "id": "i20",
+      "stage": "turini-entrevaux",
+      "speed": 95,
+      "lead": 24,
+      "old": {
+        "hits": 1,
+        "maxLat": 2.680899374901037,
+        "exit": true,
+        "speed": 38.790917772104336
+      },
+      "r": {
+        "hits": 2,
+        "maxLat": 2.698537839240743,
+        "exit": true,
+        "speed": 38.80431982571129
+      }
+    },
+    {
+      "id": "i20",
+      "stage": "turini-entrevaux",
+      "speed": 95,
+      "lead": 30,
+      "old": {
+        "hits": 1,
+        "maxLat": 2.6764515958849553,
+        "exit": true,
+        "speed": 38.793388149196915
+      },
+      "r": {
+        "hits": 1,
+        "maxLat": 2.6418615468219557,
+        "exit": true,
+        "speed": 38.79676757772499
+      }
+    },
+    {
+      "id": "i20",
+      "stage": "turini-entrevaux",
+      "speed": 95,
+      "lead": 36,
+      "old": {
+        "hits": 0,
+        "maxLat": 1.7886717033340485,
+        "exit": true,
+        "speed": 38.84690259413334
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 1.6466618235147759,
+        "exit": true,
+        "speed": 38.84215914354929
+      }
+    },
+    {
+      "id": "i20",
+      "stage": "panzerplatte",
+      "speed": 75,
+      "lead": 18,
+      "old": {
+        "hits": 0,
+        "maxLat": 2.6766395853187452,
+        "exit": true,
+        "speed": 39.42769614473488
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 2.5398570386553256,
+        "exit": true,
+        "speed": 39.43658853500162
+      }
+    },
+    {
+      "id": "i20",
+      "stage": "panzerplatte",
+      "speed": 75,
+      "lead": 24,
+      "old": {
+        "hits": 0,
+        "maxLat": 1.4907620367305108,
+        "exit": true,
+        "speed": 39.394585692304055
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 1.2727058488753231,
+        "exit": true,
+        "speed": 39.39467208271736
+      }
+    },
+    {
+      "id": "i20",
+      "stage": "panzerplatte",
+      "speed": 75,
+      "lead": 30,
+      "old": {
+        "hits": 0,
+        "maxLat": 0.5352587272373065,
+        "exit": true,
+        "speed": 39.422580080075925
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 0.41321628393373516,
+        "exit": true,
+        "speed": 39.41901298301396
+      }
+    },
+    {
+      "id": "i20",
+      "stage": "panzerplatte",
+      "speed": 75,
+      "lead": 36,
+      "old": {
+        "hits": 0,
+        "maxLat": 0.1450475806620345,
+        "exit": true,
+        "speed": 39.40830235162162
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 0.1319865248474739,
+        "exit": true,
+        "speed": 39.40808240820012
+      }
+    },
+    {
+      "id": "i20",
+      "stage": "panzerplatte",
+      "speed": 85,
+      "lead": 18,
+      "old": {
+        "hits": 1,
+        "maxLat": 4.340098921929406,
+        "exit": false,
+        "speed": 0.10432765491325405
+      },
+      "r": {
+        "hits": 1,
+        "maxLat": 4.030234507194869,
+        "exit": false,
+        "speed": 0.09433629981154605
+      }
+    },
+    {
+      "id": "i20",
+      "stage": "panzerplatte",
+      "speed": 85,
+      "lead": 24,
+      "old": {
+        "hits": 1,
+        "maxLat": 3.879244023730811,
+        "exit": false,
+        "speed": 23.479940244917508
+      },
+      "r": {
+        "hits": 1,
+        "maxLat": 3.6909213272216586,
+        "exit": false,
+        "speed": 26.01212481310856
+      }
+    },
+    {
+      "id": "i20",
+      "stage": "panzerplatte",
+      "speed": 85,
+      "lead": 30,
+      "old": {
+        "hits": 0,
+        "maxLat": 1.2766677936317075,
+        "exit": true,
+        "speed": 39.40790989818608
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 1.0417045142571482,
+        "exit": true,
+        "speed": 39.40286490362155
+      }
+    },
+    {
+      "id": "i20",
+      "stage": "panzerplatte",
+      "speed": 85,
+      "lead": 36,
+      "old": {
+        "hits": 0,
+        "maxLat": 0.4118123627976193,
+        "exit": true,
+        "speed": 39.41863022699444
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 0.32647922442054916,
+        "exit": true,
+        "speed": 39.41611988177104
+      }
+    },
+    {
+      "id": "i20",
+      "stage": "panzerplatte",
+      "speed": 95,
+      "lead": 18,
+      "old": {
+        "hits": 1,
+        "maxLat": 10.867923937306733,
+        "exit": false,
+        "speed": 22.38072846152758
+      },
+      "r": {
+        "hits": 2,
+        "maxLat": 8.660799428165971,
+        "exit": false,
+        "speed": 0.0832871394153626
+      }
+    },
+    {
+      "id": "i20",
+      "stage": "panzerplatte",
+      "speed": 95,
+      "lead": 24,
+      "old": {
+        "hits": 0,
+        "maxLat": 9.854177127895824,
+        "exit": true,
+        "speed": 24.80156168387684
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 10.350362553029521,
+        "exit": true,
+        "speed": 24.954838258140494
+      }
+    },
+    {
+      "id": "i20",
+      "stage": "panzerplatte",
+      "speed": 95,
+      "lead": 30,
+      "old": {
+        "hits": 1,
+        "maxLat": 3.8447799964733074,
+        "exit": false,
+        "speed": 21.039685343903546
+      },
+      "r": {
+        "hits": 1,
+        "maxLat": 3.670782892453793,
+        "exit": false,
+        "speed": 23.541418731093227
+      }
+    },
+    {
+      "id": "i20",
+      "stage": "panzerplatte",
+      "speed": 95,
+      "lead": 36,
+      "old": {
+        "hits": 0,
+        "maxLat": 1.0764497993276712,
+        "exit": true,
+        "speed": 39.41660302136258
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 0.8616042288706665,
+        "exit": true,
+        "speed": 39.409518864728454
+      }
+    },
+    {
+      "id": "i20",
+      "stage": "ouninpohja",
+      "speed": 75,
+      "lead": 18,
+      "old": {
+        "hits": 0,
+        "maxLat": 2.2267755970585488,
+        "exit": true,
+        "speed": 39.18985646190697
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 2.0250193769574603,
+        "exit": true,
+        "speed": 39.19527239772869
+      }
+    },
+    {
+      "id": "i20",
+      "stage": "ouninpohja",
+      "speed": 75,
+      "lead": 24,
+      "old": {
+        "hits": 0,
+        "maxLat": 1.0275668381688836,
+        "exit": true,
+        "speed": 39.18137646604313
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 0.8295889659480811,
+        "exit": true,
+        "speed": 39.181336335727934
+      }
+    },
+    {
+      "id": "i20",
+      "stage": "ouninpohja",
+      "speed": 75,
+      "lead": 30,
+      "old": {
+        "hits": 0,
+        "maxLat": 0.35777652750220656,
+        "exit": true,
+        "speed": 39.18794607836086
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 0.29686300253101916,
+        "exit": true,
+        "speed": 39.18702027561253
+      }
+    },
+    {
+      "id": "i20",
+      "stage": "ouninpohja",
+      "speed": 75,
+      "lead": 36,
+      "old": {
+        "hits": 0,
+        "maxLat": 0.12556772842662894,
+        "exit": true,
+        "speed": 39.185730241975044
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 0.12060817255473971,
+        "exit": true,
+        "speed": 39.18563657842297
+      }
+    },
+    {
+      "id": "i20",
+      "stage": "ouninpohja",
+      "speed": 85,
+      "lead": 18,
+      "old": {
+        "hits": 0,
+        "maxLat": 6.0995694296396215,
+        "exit": true,
+        "speed": 27.433588190325185
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 6.054075996886602,
+        "exit": true,
+        "speed": 28.411639488133048
+      }
+    },
+    {
+      "id": "i20",
+      "stage": "ouninpohja",
+      "speed": 85,
+      "lead": 24,
+      "old": {
+        "hits": 0,
+        "maxLat": 2.7638248420971085,
+        "exit": true,
+        "speed": 39.133933060836675
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 2.5587556133298617,
+        "exit": true,
+        "speed": 39.15213192705488
+      }
+    },
+    {
+      "id": "i20",
+      "stage": "ouninpohja",
+      "speed": 85,
+      "lead": 30,
+      "old": {
+        "hits": 0,
+        "maxLat": 0.8719916275010179,
+        "exit": true,
+        "speed": 39.18288761785061
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 0.6914524106022447,
+        "exit": true,
+        "speed": 39.18247320547024
+      }
+    },
+    {
+      "id": "i20",
+      "stage": "ouninpohja",
+      "speed": 85,
+      "lead": 36,
+      "old": {
+        "hits": 0,
+        "maxLat": 0.3068610145152113,
+        "exit": true,
+        "speed": 39.18735088325652
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 0.26353672218684976,
+        "exit": true,
+        "speed": 39.18755344098815
+      }
+    },
+    {
+      "id": "i20",
+      "stage": "ouninpohja",
+      "speed": 95,
+      "lead": 18,
+      "old": {
+        "hits": 1,
+        "maxLat": 3.8943382207764965,
+        "exit": true,
+        "speed": 37.64499230620043
+      },
+      "r": {
+        "hits": 1,
+        "maxLat": 7.022859467770143,
+        "exit": true,
+        "speed": 31.3016639005954
+      }
+    },
+    {
+      "id": "i20",
+      "stage": "ouninpohja",
+      "speed": 95,
+      "lead": 24,
+      "old": {
+        "hits": 1,
+        "maxLat": 4.002126299368367,
+        "exit": true,
+        "speed": 36.393175501896515
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 6.478563963882062,
+        "exit": true,
+        "speed": 28.119357175227144
+      }
+    },
+    {
+      "id": "i20",
+      "stage": "ouninpohja",
+      "speed": 95,
+      "lead": 30,
+      "old": {
+        "hits": 0,
+        "maxLat": 2.569402384971233,
+        "exit": true,
+        "speed": 39.167649233838915
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 2.3601890452607686,
+        "exit": true,
+        "speed": 39.18202859614142
+      }
+    },
+    {
+      "id": "i20",
+      "stage": "ouninpohja",
+      "speed": 95,
+      "lead": 36,
+      "old": {
+        "hits": 0,
+        "maxLat": 0.8452491645623391,
+        "exit": true,
+        "speed": 39.18330142879031
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 0.6737397010955551,
+        "exit": true,
+        "speed": 39.18130984300292
+      }
+    },
+    {
+      "id": "gr",
+      "stage": "monte-lerno",
+      "speed": 75,
+      "lead": 18,
+      "old": {
+        "hits": 1,
+        "maxLat": 2.2095292086897556,
+        "exit": true,
+        "speed": 39.14753075003222
+      },
+      "r": {
+        "hits": 1,
+        "maxLat": 2.120848387973056,
+        "exit": true,
+        "speed": 39.19518738040012
+      }
+    },
+    {
+      "id": "gr",
+      "stage": "monte-lerno",
+      "speed": 75,
+      "lead": 24,
+      "old": {
+        "hits": 0,
+        "maxLat": 2.5138690938747312,
+        "exit": true,
+        "speed": 39.099150424096464
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 2.4644912162099857,
+        "exit": true,
+        "speed": 39.10161818218673
+      }
+    },
+    {
+      "id": "gr",
+      "stage": "monte-lerno",
+      "speed": 75,
+      "lead": 30,
+      "old": {
+        "hits": 0,
+        "maxLat": 0.6057354661310312,
+        "exit": true,
+        "speed": 39.103428641210385
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 0.510166098869706,
+        "exit": true,
+        "speed": 39.10164900430894
+      }
+    },
+    {
+      "id": "gr",
+      "stage": "monte-lerno",
+      "speed": 75,
+      "lead": 36,
+      "old": {
+        "hits": 0,
+        "maxLat": 0.2004421614964553,
+        "exit": true,
+        "speed": 39.100289000701345
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 0.1964872303339125,
+        "exit": true,
+        "speed": 39.10031227798698
+      }
+    },
+    {
+      "id": "gr",
+      "stage": "monte-lerno",
+      "speed": 85,
+      "lead": 18,
+      "old": {
+        "hits": 1,
+        "maxLat": 2.4253714916662004,
+        "exit": false,
+        "speed": 0.08499688252848156
+      },
+      "r": {
+        "hits": 1,
+        "maxLat": 2.265156206848815,
+        "exit": true,
+        "speed": 39.16445055637351
+      }
+    },
+    {
+      "id": "gr",
+      "stage": "monte-lerno",
+      "speed": 85,
+      "lead": 24,
+      "old": {
+        "hits": 1,
+        "maxLat": 2.694908602724011,
+        "exit": false,
+        "speed": 31.890601988143416
+      },
+      "r": {
+        "hits": 1,
+        "maxLat": 2.617220725735983,
+        "exit": false,
+        "speed": 0.06954582444625276
+      }
+    },
+    {
+      "id": "gr",
+      "stage": "monte-lerno",
+      "speed": 85,
+      "lead": 30,
+      "old": {
+        "hits": 0,
+        "maxLat": 2.0615743005931266,
+        "exit": true,
+        "speed": 39.090859888507744
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 1.8741954610041447,
+        "exit": true,
+        "speed": 39.090051685170074
+      }
+    },
+    {
+      "id": "gr",
+      "stage": "monte-lerno",
+      "speed": 85,
+      "lead": 36,
+      "old": {
+        "hits": 0,
+        "maxLat": 0.5163181915327376,
+        "exit": true,
+        "speed": 39.10335418340775
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 0.4353206738435669,
+        "exit": true,
+        "speed": 39.102851204215284
+      }
+    },
+    {
+      "id": "gr",
+      "stage": "monte-lerno",
+      "speed": 95,
+      "lead": 18,
+      "old": {
+        "hits": 1,
+        "maxLat": 2.4713473928166723,
+        "exit": false,
+        "speed": 35.67803971714364
+      },
+      "r": {
+        "hits": 1,
+        "maxLat": 2.4686068193299606,
+        "exit": false,
+        "speed": 0.13619867132387378
+      }
+    },
+    {
+      "id": "gr",
+      "stage": "monte-lerno",
+      "speed": 95,
+      "lead": 24,
+      "old": {
+        "hits": 1,
+        "maxLat": 2.8253396883935102,
+        "exit": false,
+        "speed": 0.16821107920242737
+      },
+      "r": {
+        "hits": 1,
+        "maxLat": 2.764136055679151,
+        "exit": false,
+        "speed": 32.87007926820549
+      }
+    },
+    {
+      "id": "gr",
+      "stage": "monte-lerno",
+      "speed": 95,
+      "lead": 30,
+      "old": {
+        "hits": 1,
+        "maxLat": 2.6644577889543077,
+        "exit": false,
+        "speed": 29.137445018207206
+      },
+      "r": {
+        "hits": 1,
+        "maxLat": 2.5225607172359545,
+        "exit": false,
+        "speed": 0.14122347724975637
+      }
+    },
+    {
+      "id": "gr",
+      "stage": "monte-lerno",
+      "speed": 95,
+      "lead": 36,
+      "old": {
+        "hits": 0,
+        "maxLat": 1.9070807192830763,
+        "exit": true,
+        "speed": 39.08778727463656
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 1.730913675113696,
+        "exit": true,
+        "speed": 39.08785992415382
+      }
+    },
+    {
+      "id": "gr",
+      "stage": "turini-entrevaux",
+      "speed": 75,
+      "lead": 18,
+      "old": {
+        "hits": 1,
+        "maxLat": 2.449726847312788,
+        "exit": true,
+        "speed": 38.937241145876484
+      },
+      "r": {
+        "hits": 1,
+        "maxLat": 2.432508175236227,
+        "exit": true,
+        "speed": 38.93758456616899
+      }
+    },
+    {
+      "id": "gr",
+      "stage": "turini-entrevaux",
+      "speed": 75,
+      "lead": 24,
+      "old": {
+        "hits": 0,
+        "maxLat": 2.057935894035392,
+        "exit": true,
+        "speed": 38.975417328244575
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 1.8901721894051764,
+        "exit": true,
+        "speed": 38.97198439908003
+      }
+    },
+    {
+      "id": "gr",
+      "stage": "turini-entrevaux",
+      "speed": 75,
+      "lead": 30,
+      "old": {
+        "hits": 0,
+        "maxLat": 0.935259569800327,
+        "exit": true,
+        "speed": 38.97150030758182
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 0.7626972730134982,
+        "exit": true,
+        "speed": 38.97601789032233
+      }
+    },
+    {
+      "id": "gr",
+      "stage": "turini-entrevaux",
+      "speed": 75,
+      "lead": 36,
+      "old": {
+        "hits": 0,
+        "maxLat": 0.25759876609122107,
+        "exit": true,
+        "speed": 38.96084497341906
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 0.20973627893898658,
+        "exit": true,
+        "speed": 38.9616048407521
+      }
+    },
+    {
+      "id": "gr",
+      "stage": "turini-entrevaux",
+      "speed": 85,
+      "lead": 18,
+      "old": {
+        "hits": 1,
+        "maxLat": 2.5945686143652194,
+        "exit": true,
+        "speed": 38.95774735809865
+      },
+      "r": {
+        "hits": 1,
+        "maxLat": 2.5842566788028143,
+        "exit": true,
+        "speed": 38.97555029213088
+      }
+    },
+    {
+      "id": "gr",
+      "stage": "turini-entrevaux",
+      "speed": 85,
+      "lead": 24,
+      "old": {
+        "hits": 1,
+        "maxLat": 2.5427229241594977,
+        "exit": true,
+        "speed": 38.94683171358911
+      },
+      "r": {
+        "hits": 1,
+        "maxLat": 2.5684637886349484,
+        "exit": true,
+        "speed": 38.93921518264743
+      }
+    },
+    {
+      "id": "gr",
+      "stage": "turini-entrevaux",
+      "speed": 85,
+      "lead": 30,
+      "old": {
+        "hits": 0,
+        "maxLat": 2.207482361705991,
+        "exit": true,
+        "speed": 38.98792541795097
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 2.0597550498042834,
+        "exit": true,
+        "speed": 38.982554313169004
+      }
+    },
+    {
+      "id": "gr",
+      "stage": "turini-entrevaux",
+      "speed": 85,
+      "lead": 36,
+      "old": {
+        "hits": 0,
+        "maxLat": 0.6026389681902321,
+        "exit": true,
+        "speed": 38.96504458766521
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 0.4511188597187164,
+        "exit": true,
+        "speed": 38.96502453151159
+      }
+    },
+    {
+      "id": "gr",
+      "stage": "turini-entrevaux",
+      "speed": 95,
+      "lead": 18,
+      "old": {
+        "hits": 1,
+        "maxLat": 2.5934048433325274,
+        "exit": true,
+        "speed": 38.99689892199418
+      },
+      "r": {
+        "hits": 2,
+        "maxLat": 2.6257555737254914,
+        "exit": true,
+        "speed": 39.02008227143141
+      }
+    },
+    {
+      "id": "gr",
+      "stage": "turini-entrevaux",
+      "speed": 95,
+      "lead": 24,
+      "old": {
+        "hits": 1,
+        "maxLat": 2.574638961779058,
+        "exit": true,
+        "speed": 38.93763025386936
+      },
+      "r": {
+        "hits": 1,
+        "maxLat": 2.5876039300718503,
+        "exit": true,
+        "speed": 38.94017820513573
+      }
+    },
+    {
+      "id": "gr",
+      "stage": "turini-entrevaux",
+      "speed": 95,
+      "lead": 30,
+      "old": {
+        "hits": 1,
+        "maxLat": 2.5873581329493116,
+        "exit": true,
+        "speed": 38.94678710723603
+      },
+      "r": {
+        "hits": 1,
+        "maxLat": 2.528016204826416,
+        "exit": true,
+        "speed": 38.95704484107974
+      }
+    },
+    {
+      "id": "gr",
+      "stage": "turini-entrevaux",
+      "speed": 95,
+      "lead": 36,
+      "old": {
+        "hits": 0,
+        "maxLat": 1.5724809673350275,
+        "exit": true,
+        "speed": 38.990517551625544
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 1.3839994567358411,
+        "exit": true,
+        "speed": 38.98834221199345
+      }
+    },
+    {
+      "id": "gr",
+      "stage": "panzerplatte",
+      "speed": 75,
+      "lead": 18,
+      "old": {
+        "hits": 0,
+        "maxLat": 2.472181311509269,
+        "exit": true,
+        "speed": 39.483570955422245
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 2.301478342844789,
+        "exit": true,
+        "speed": 39.49018630170934
+      }
+    },
+    {
+      "id": "gr",
+      "stage": "panzerplatte",
+      "speed": 75,
+      "lead": 24,
+      "old": {
+        "hits": 0,
+        "maxLat": 1.3832333655035491,
+        "exit": true,
+        "speed": 39.47744799724303
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 1.1664266933208447,
+        "exit": true,
+        "speed": 39.47615047410103
+      }
+    },
+    {
+      "id": "gr",
+      "stage": "panzerplatte",
+      "speed": 75,
+      "lead": 30,
+      "old": {
+        "hits": 0,
+        "maxLat": 0.5114237450980004,
+        "exit": true,
+        "speed": 39.49543843616479
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 0.3992131266945614,
+        "exit": true,
+        "speed": 39.49274618065195
+      }
+    },
+    {
+      "id": "gr",
+      "stage": "panzerplatte",
+      "speed": 75,
+      "lead": 36,
+      "old": {
+        "hits": 0,
+        "maxLat": 0.1441213572613132,
+        "exit": true,
+        "speed": 39.48432321971471
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 0.13289263910514382,
+        "exit": true,
+        "speed": 39.48413804624655
+      }
+    },
+    {
+      "id": "gr",
+      "stage": "panzerplatte",
+      "speed": 85,
+      "lead": 18,
+      "old": {
+        "hits": 1,
+        "maxLat": 4.16541760601076,
+        "exit": false,
+        "speed": 0.16254567068123568
+      },
+      "r": {
+        "hits": 1,
+        "maxLat": 3.845167391583963,
+        "exit": false,
+        "speed": 0.0662761459965312
+      }
+    },
+    {
+      "id": "gr",
+      "stage": "panzerplatte",
+      "speed": 85,
+      "lead": 24,
+      "old": {
+        "hits": 1,
+        "maxLat": 3.3717209249108975,
+        "exit": true,
+        "speed": 39.41616274724911
+      },
+      "r": {
+        "hits": 1,
+        "maxLat": 3.2515338654987995,
+        "exit": true,
+        "speed": 39.304406752679526
+      }
+    },
+    {
+      "id": "gr",
+      "stage": "panzerplatte",
+      "speed": 85,
+      "lead": 30,
+      "old": {
+        "hits": 0,
+        "maxLat": 1.1594389798407845,
+        "exit": true,
+        "speed": 39.48903086151897
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 0.9313836839901006,
+        "exit": true,
+        "speed": 39.4822744198141
+      }
+    },
+    {
+      "id": "gr",
+      "stage": "panzerplatte",
+      "speed": 85,
+      "lead": 36,
+      "old": {
+        "hits": 0,
+        "maxLat": 0.3830499132602736,
+        "exit": true,
+        "speed": 39.49150598628544
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 0.3109833593421261,
+        "exit": true,
+        "speed": 39.48978380987858
+      }
+    },
+    {
+      "id": "gr",
+      "stage": "panzerplatte",
+      "speed": 95,
+      "lead": 18,
+      "old": {
+        "hits": 1,
+        "maxLat": 10.688796463665126,
+        "exit": true,
+        "speed": 24.946159629710696
+      },
+      "r": {
+        "hits": 1,
+        "maxLat": 4.5999749907625045,
+        "exit": false,
+        "speed": 0.08256772145460474
+      }
+    },
+    {
+      "id": "gr",
+      "stage": "panzerplatte",
+      "speed": 95,
+      "lead": 24,
+      "old": {
+        "hits": 0,
+        "maxLat": 9.27503149217979,
+        "exit": true,
+        "speed": 26.891748666926652
+      },
+      "r": {
+        "hits": 2,
+        "maxLat": 9.2781136130227,
+        "exit": false,
+        "speed": 0.09340932821641594
+      }
+    },
+    {
+      "id": "gr",
+      "stage": "panzerplatte",
+      "speed": 95,
+      "lead": 30,
+      "old": {
+        "hits": 1,
+        "maxLat": 3.1989301530553242,
+        "exit": true,
+        "speed": 39.465817273163026
+      },
+      "r": {
+        "hits": 1,
+        "maxLat": 3.119171402916343,
+        "exit": true,
+        "speed": 39.27867153726881
+      }
+    },
+    {
+      "id": "gr",
+      "stage": "panzerplatte",
+      "speed": 95,
+      "lead": 36,
+      "old": {
+        "hits": 0,
+        "maxLat": 0.9634784450386984,
+        "exit": true,
+        "speed": 39.493654146094194
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 0.7595425022250925,
+        "exit": true,
+        "speed": 39.484489590465486
+      }
+    },
+    {
+      "id": "gr",
+      "stage": "ouninpohja",
+      "speed": 75,
+      "lead": 18,
+      "old": {
+        "hits": 0,
+        "maxLat": 2.037466353229019,
+        "exit": true,
+        "speed": 39.28780368960119
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 1.8298800857436917,
+        "exit": true,
+        "speed": 39.28788842176863
+      }
+    },
+    {
+      "id": "gr",
+      "stage": "ouninpohja",
+      "speed": 75,
+      "lead": 24,
+      "old": {
+        "hits": 0,
+        "maxLat": 0.96660654452881,
+        "exit": true,
+        "speed": 39.282700827313015
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 0.7765460808939508,
+        "exit": true,
+        "speed": 39.280434252910176
+      }
+    },
+    {
+      "id": "gr",
+      "stage": "ouninpohja",
+      "speed": 75,
+      "lead": 30,
+      "old": {
+        "hits": 0,
+        "maxLat": 0.33798896810921614,
+        "exit": true,
+        "speed": 39.287496051632594
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 0.2872394819439517,
+        "exit": true,
+        "speed": 39.28684303038429
+      }
+    },
+    {
+      "id": "gr",
+      "stage": "ouninpohja",
+      "speed": 75,
+      "lead": 36,
+      "old": {
+        "hits": 0,
+        "maxLat": 0.13511508090495386,
+        "exit": true,
+        "speed": 39.28563773315812
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 0.13132744190757195,
+        "exit": true,
+        "speed": 39.28556858658579
+      }
+    },
+    {
+      "id": "gr",
+      "stage": "ouninpohja",
+      "speed": 85,
+      "lead": 18,
+      "old": {
+        "hits": 0,
+        "maxLat": 5.530711533540701,
+        "exit": true,
+        "speed": 28.72261128010951
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 5.443801010588061,
+        "exit": true,
+        "speed": 29.5406643057056
+      }
+    },
+    {
+      "id": "gr",
+      "stage": "ouninpohja",
+      "speed": 85,
+      "lead": 24,
+      "old": {
+        "hits": 0,
+        "maxLat": 2.389935478422123,
+        "exit": true,
+        "speed": 39.28789771880206
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 2.1472171815983447,
+        "exit": true,
+        "speed": 39.29229603739711
+      }
+    },
+    {
+      "id": "gr",
+      "stage": "ouninpohja",
+      "speed": 85,
+      "lead": 30,
+      "old": {
+        "hits": 0,
+        "maxLat": 0.806411036576647,
+        "exit": true,
+        "speed": 39.2844632715753
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 0.6359133269709206,
+        "exit": true,
+        "speed": 39.281943527699624
+      }
+    },
+    {
+      "id": "gr",
+      "stage": "ouninpohja",
+      "speed": 85,
+      "lead": 36,
+      "old": {
+        "hits": 0,
+        "maxLat": 0.28114967651589967,
+        "exit": true,
+        "speed": 39.28745456205008
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 0.2488337575434767,
+        "exit": true,
+        "speed": 39.28702865820461
+      }
+    },
+    {
+      "id": "gr",
+      "stage": "ouninpohja",
+      "speed": 95,
+      "lead": 18,
+      "old": {
+        "hits": 1,
+        "maxLat": 3.7769523935020324,
+        "exit": true,
+        "speed": 38.92117981194514
+      },
+      "r": {
+        "hits": 1,
+        "maxLat": 6.18474484464354,
+        "exit": true,
+        "speed": 31.769814246909355
+      }
+    },
+    {
+      "id": "gr",
+      "stage": "ouninpohja",
+      "speed": 95,
+      "lead": 24,
+      "old": {
+        "hits": 1,
+        "maxLat": 3.8356933574153644,
+        "exit": true,
+        "speed": 38.57545919897576
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 5.977737859567592,
+        "exit": true,
+        "speed": 29.240762443785297
+      }
+    },
+    {
+      "id": "gr",
+      "stage": "ouninpohja",
+      "speed": 95,
+      "lead": 30,
+      "old": {
+        "hits": 0,
+        "maxLat": 2.158779140844631,
+        "exit": true,
+        "speed": 39.28680444417405
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 1.9317904076751513,
+        "exit": true,
+        "speed": 39.29046062334645
+      }
+    },
+    {
+      "id": "gr",
+      "stage": "ouninpohja",
+      "speed": 95,
+      "lead": 36,
+      "old": {
+        "hits": 0,
+        "maxLat": 0.7637056766762959,
+        "exit": true,
+        "speed": 39.28436355399447
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 0.6055884001242721,
+        "exit": true,
+        "speed": 39.28278297814942
+      }
+    },
+    {
+      "id": "a3",
+      "stage": "monte-lerno",
+      "speed": 75,
+      "lead": 18,
+      "old": {
+        "hits": 1,
+        "maxLat": 2.2414793980532712,
+        "exit": true,
+        "speed": 39.028636415029375
+      },
+      "r": {
+        "hits": 1,
+        "maxLat": 2.147234256598572,
+        "exit": true,
+        "speed": 39.049564659691264
+      }
+    },
+    {
+      "id": "a3",
+      "stage": "monte-lerno",
+      "speed": 75,
+      "lead": 24,
+      "old": {
+        "hits": 1,
+        "maxLat": 2.3561707721871494,
+        "exit": true,
+        "speed": 39.090572086314694
+      },
+      "r": {
+        "hits": 1,
+        "maxLat": 2.1946584530566393,
+        "exit": true,
+        "speed": 39.10413592342388
+      }
+    },
+    {
+      "id": "a3",
+      "stage": "monte-lerno",
+      "speed": 75,
+      "lead": 30,
+      "old": {
+        "hits": 0,
+        "maxLat": 0.7382703777674553,
+        "exit": true,
+        "speed": 39.04309895523119
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 0.6437639902143867,
+        "exit": true,
+        "speed": 39.041954787867894
+      }
+    },
+    {
+      "id": "a3",
+      "stage": "monte-lerno",
+      "speed": 75,
+      "lead": 36,
+      "old": {
+        "hits": 0,
+        "maxLat": 0.27572182066958734,
+        "exit": true,
+        "speed": 39.04149638420214
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 0.272046465958334,
+        "exit": true,
+        "speed": 39.04152907170783
+      }
+    },
+    {
+      "id": "a3",
+      "stage": "monte-lerno",
+      "speed": 85,
+      "lead": 18,
+      "old": {
+        "hits": 1,
+        "maxLat": 2.467608081822863,
+        "exit": false,
+        "speed": 0.06275195366555958
+      },
+      "r": {
+        "hits": 1,
+        "maxLat": 2.333659806456129,
+        "exit": false,
+        "speed": 26.966002737170385
+      }
+    },
+    {
+      "id": "a3",
+      "stage": "monte-lerno",
+      "speed": 85,
+      "lead": 24,
+      "old": {
+        "hits": 1,
+        "maxLat": 2.719317426840121,
+        "exit": false,
+        "speed": 0.10640168169001987
+      },
+      "r": {
+        "hits": 1,
+        "maxLat": 2.664699560795442,
+        "exit": false,
+        "speed": 28.176951469346736
+      }
+    },
+    {
+      "id": "a3",
+      "stage": "monte-lerno",
+      "speed": 85,
+      "lead": 30,
+      "old": {
+        "hits": 0,
+        "maxLat": 2.553765911612968,
+        "exit": true,
+        "speed": 39.040259637514566
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 2.3880772944755804,
+        "exit": true,
+        "speed": 39.04339344624657
+      }
+    },
+    {
+      "id": "a3",
+      "stage": "monte-lerno",
+      "speed": 85,
+      "lead": 36,
+      "old": {
+        "hits": 0,
+        "maxLat": 0.6494255515694897,
+        "exit": true,
+        "speed": 39.043411456858315
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 0.5658690710278608,
+        "exit": true,
+        "speed": 39.04365951265707
+      }
+    },
+    {
+      "id": "a3",
+      "stage": "monte-lerno",
+      "speed": 95,
+      "lead": 18,
+      "old": {
+        "hits": 1,
+        "maxLat": 2.4795106467382646,
+        "exit": false,
+        "speed": 31.876397459031185
+      },
+      "r": {
+        "hits": 1,
+        "maxLat": 2.4706288487863763,
+        "exit": false,
+        "speed": 31.832290515985708
+      }
+    },
+    {
+      "id": "a3",
+      "stage": "monte-lerno",
+      "speed": 95,
+      "lead": 24,
+      "old": {
+        "hits": 1,
+        "maxLat": 2.8607585521169154,
+        "exit": false,
+        "speed": 30.39472962541641
+      },
+      "r": {
+        "hits": 1,
+        "maxLat": 2.7880124654279452,
+        "exit": false,
+        "speed": 30.499290606800347
+      }
+    },
+    {
+      "id": "a3",
+      "stage": "monte-lerno",
+      "speed": 95,
+      "lead": 30,
+      "old": {
+        "hits": 1,
+        "maxLat": 2.6935736683842686,
+        "exit": false,
+        "speed": 26.36563305534349
+      },
+      "r": {
+        "hits": 1,
+        "maxLat": 2.6005346776839926,
+        "exit": false,
+        "speed": 0.05687919498282718
+      }
+    },
+    {
+      "id": "a3",
+      "stage": "monte-lerno",
+      "speed": 95,
+      "lead": 36,
+      "old": {
+        "hits": 0,
+        "maxLat": 2.478046983724498,
+        "exit": true,
+        "speed": 39.04338230911153
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 2.27132405847558,
+        "exit": true,
+        "speed": 39.04420451329847
+      }
+    },
+    {
+      "id": "a3",
+      "stage": "turini-entrevaux",
+      "speed": 75,
+      "lead": 18,
+      "old": {
+        "hits": 2,
+        "maxLat": 2.502123636893497,
+        "exit": true,
+        "speed": 38.87739736600268
+      },
+      "r": {
+        "hits": 1,
+        "maxLat": 2.4526480183396338,
+        "exit": true,
+        "speed": 38.87796937087312
+      }
+    },
+    {
+      "id": "a3",
+      "stage": "turini-entrevaux",
+      "speed": 75,
+      "lead": 24,
+      "old": {
+        "hits": 0,
+        "maxLat": 2.4020830282707273,
+        "exit": true,
+        "speed": 38.88119966656773
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 2.1695776998233387,
+        "exit": true,
+        "speed": 38.886004466094214
+      }
+    },
+    {
+      "id": "a3",
+      "stage": "turini-entrevaux",
+      "speed": 75,
+      "lead": 30,
+      "old": {
+        "hits": 0,
+        "maxLat": 1.0885145328501025,
+        "exit": true,
+        "speed": 38.9201837212538
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 0.9059962077236676,
+        "exit": true,
+        "speed": 38.9208827845639
+      }
+    },
+    {
+      "id": "a3",
+      "stage": "turini-entrevaux",
+      "speed": 75,
+      "lead": 36,
+      "old": {
+        "hits": 0,
+        "maxLat": 0.3361508626888115,
+        "exit": true,
+        "speed": 38.89915714355618
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 0.2860812371044747,
+        "exit": true,
+        "speed": 38.89932892486708
+      }
+    },
+    {
+      "id": "a3",
+      "stage": "turini-entrevaux",
+      "speed": 85,
+      "lead": 18,
+      "old": {
+        "hits": 1,
+        "maxLat": 2.6087336904382994,
+        "exit": true,
+        "speed": 38.92509458444517
+      },
+      "r": {
+        "hits": 1,
+        "maxLat": 2.5788354685303565,
+        "exit": true,
+        "speed": 38.9359021633959
+      }
+    },
+    {
+      "id": "a3",
+      "stage": "turini-entrevaux",
+      "speed": 85,
+      "lead": 24,
+      "old": {
+        "hits": 1,
+        "maxLat": 2.5256670519770332,
+        "exit": true,
+        "speed": 38.87433454958311
+      },
+      "r": {
+        "hits": 1,
+        "maxLat": 2.5743382524357252,
+        "exit": true,
+        "speed": 38.872035214451465
+      }
+    },
+    {
+      "id": "a3",
+      "stage": "turini-entrevaux",
+      "speed": 85,
+      "lead": 30,
+      "old": {
+        "hits": 1,
+        "maxLat": 2.503968182312454,
+        "exit": true,
+        "speed": 38.8925200239519
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 2.3862936741355396,
+        "exit": true,
+        "speed": 38.889568928428126
+      }
+    },
+    {
+      "id": "a3",
+      "stage": "turini-entrevaux",
+      "speed": 85,
+      "lead": 36,
+      "old": {
+        "hits": 0,
+        "maxLat": 0.7400390639482591,
+        "exit": true,
+        "speed": 38.911495100059184
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 0.5792161771909553,
+        "exit": true,
+        "speed": 38.909453624314864
+      }
+    },
+    {
+      "id": "a3",
+      "stage": "turini-entrevaux",
+      "speed": 95,
+      "lead": 18,
+      "old": {
+        "hits": 1,
+        "maxLat": 2.611337385981737,
+        "exit": true,
+        "speed": 38.928872155608076
+      },
+      "r": {
+        "hits": 2,
+        "maxLat": 2.6291474247997573,
+        "exit": true,
+        "speed": 38.977548808223354
+      }
+    },
+    {
+      "id": "a3",
+      "stage": "turini-entrevaux",
+      "speed": 95,
+      "lead": 24,
+      "old": {
+        "hits": 2,
+        "maxLat": 2.582927797840182,
+        "exit": true,
+        "speed": 38.87731636158802
+      },
+      "r": {
+        "hits": 1,
+        "maxLat": 2.5774111576580734,
+        "exit": true,
+        "speed": 38.90304831441123
+      }
+    },
+    {
+      "id": "a3",
+      "stage": "turini-entrevaux",
+      "speed": 95,
+      "lead": 30,
+      "old": {
+        "hits": 1,
+        "maxLat": 2.58016586542497,
+        "exit": true,
+        "speed": 38.87614641627944
+      },
+      "r": {
+        "hits": 1,
+        "maxLat": 2.5452839839928973,
+        "exit": true,
+        "speed": 38.87357938154089
+      }
+    },
+    {
+      "id": "a3",
+      "stage": "turini-entrevaux",
+      "speed": 95,
+      "lead": 36,
+      "old": {
+        "hits": 0,
+        "maxLat": 1.888340411788569,
+        "exit": true,
+        "speed": 38.920717212031775
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 1.6881733287015797,
+        "exit": true,
+        "speed": 38.91432672713442
+      }
+    },
+    {
+      "id": "a3",
+      "stage": "panzerplatte",
+      "speed": 75,
+      "lead": 18,
+      "old": {
+        "hits": 0,
+        "maxLat": 2.748856682242042,
+        "exit": true,
+        "speed": 39.46933703879911
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 2.5581081891156017,
+        "exit": true,
+        "speed": 39.47711743714275
+      }
+    },
+    {
+      "id": "a3",
+      "stage": "panzerplatte",
+      "speed": 75,
+      "lead": 24,
+      "old": {
+        "hits": 0,
+        "maxLat": 1.5841941874257834,
+        "exit": true,
+        "speed": 39.42826928445079
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 1.362342357177267,
+        "exit": true,
+        "speed": 39.42878883515379
+      }
+    },
+    {
+      "id": "a3",
+      "stage": "panzerplatte",
+      "speed": 75,
+      "lead": 30,
+      "old": {
+        "hits": 0,
+        "maxLat": 0.6161259509911992,
+        "exit": true,
+        "speed": 39.46104008476334
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 0.497287242575324,
+        "exit": true,
+        "speed": 39.45874594106073
+      }
+    },
+    {
+      "id": "a3",
+      "stage": "panzerplatte",
+      "speed": 75,
+      "lead": 36,
+      "old": {
+        "hits": 0,
+        "maxLat": 0.20332822239282275,
+        "exit": true,
+        "speed": 39.452557232080785
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 0.1919455423408055,
+        "exit": true,
+        "speed": 39.45224431743311
+      }
+    },
+    {
+      "id": "a3",
+      "stage": "panzerplatte",
+      "speed": 85,
+      "lead": 18,
+      "old": {
+        "hits": 1,
+        "maxLat": 4.2113434852824545,
+        "exit": false,
+        "speed": 0.14344230078202935
+      },
+      "r": {
+        "hits": 1,
+        "maxLat": 3.9997054397612994,
+        "exit": false,
+        "speed": 0.16510564673667077
+      }
+    },
+    {
+      "id": "a3",
+      "stage": "panzerplatte",
+      "speed": 85,
+      "lead": 24,
+      "old": {
+        "hits": 1,
+        "maxLat": 3.755348875205552,
+        "exit": false,
+        "speed": 29.934938334831294
+      },
+      "r": {
+        "hits": 1,
+        "maxLat": 3.606674835142161,
+        "exit": false,
+        "speed": 30.358778550524754
+      }
+    },
+    {
+      "id": "a3",
+      "stage": "panzerplatte",
+      "speed": 85,
+      "lead": 30,
+      "old": {
+        "hits": 0,
+        "maxLat": 1.3807469435372766,
+        "exit": true,
+        "speed": 39.439276600709405
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 1.1428556819238658,
+        "exit": true,
+        "speed": 39.43659886767334
+      }
+    },
+    {
+      "id": "a3",
+      "stage": "panzerplatte",
+      "speed": 85,
+      "lead": 36,
+      "old": {
+        "hits": 0,
+        "maxLat": 0.4847691559410544,
+        "exit": true,
+        "speed": 39.45982422859401
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 0.4053868755109643,
+        "exit": true,
+        "speed": 39.458090854849
+      }
+    },
+    {
+      "id": "a3",
+      "stage": "panzerplatte",
+      "speed": 95,
+      "lead": 18,
+      "old": {
+        "hits": 2,
+        "maxLat": 8.968147877436419,
+        "exit": false,
+        "speed": 0.2413588509288317
+      },
+      "r": {
+        "hits": 1,
+        "maxLat": 11.880573495516556,
+        "exit": true,
+        "speed": 23.08806310550882
+      }
+    },
+    {
+      "id": "a3",
+      "stage": "panzerplatte",
+      "speed": 95,
+      "lead": 24,
+      "old": {
+        "hits": 0,
+        "maxLat": 9.324364372913424,
+        "exit": true,
+        "speed": 26.189767566003855
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 10.112218748547171,
+        "exit": true,
+        "speed": 26.14793272244059
+      }
+    },
+    {
+      "id": "a3",
+      "stage": "panzerplatte",
+      "speed": 95,
+      "lead": 30,
+      "old": {
+        "hits": 1,
+        "maxLat": 3.705778905510598,
+        "exit": true,
+        "speed": 39.120775291024806
+      },
+      "r": {
+        "hits": 1,
+        "maxLat": 3.6023424486763678,
+        "exit": false,
+        "speed": 26.769963910030054
+      }
+    },
+    {
+      "id": "a3",
+      "stage": "panzerplatte",
+      "speed": 95,
+      "lead": 36,
+      "old": {
+        "hits": 0,
+        "maxLat": 1.1794628045461097,
+        "exit": true,
+        "speed": 39.44825036281375
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 0.9656787891659789,
+        "exit": true,
+        "speed": 39.4368723392552
+      }
+    },
+    {
+      "id": "a3",
+      "stage": "ouninpohja",
+      "speed": 75,
+      "lead": 18,
+      "old": {
+        "hits": 0,
+        "maxLat": 2.3329775695119204,
+        "exit": true,
+        "speed": 39.24460359430206
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 2.0647164486801017,
+        "exit": true,
+        "speed": 39.250003761943
+      }
+    },
+    {
+      "id": "a3",
+      "stage": "ouninpohja",
+      "speed": 75,
+      "lead": 24,
+      "old": {
+        "hits": 0,
+        "maxLat": 1.1233455153627807,
+        "exit": true,
+        "speed": 39.234785524929585
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 0.9241805156485607,
+        "exit": true,
+        "speed": 39.235195531429056
+      }
+    },
+    {
+      "id": "a3",
+      "stage": "ouninpohja",
+      "speed": 75,
+      "lead": 30,
+      "old": {
+        "hits": 0,
+        "maxLat": 0.4227649525395596,
+        "exit": true,
+        "speed": 39.24186531723851
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 0.3683068423213198,
+        "exit": true,
+        "speed": 39.24211547190811
+      }
+    },
+    {
+      "id": "a3",
+      "stage": "ouninpohja",
+      "speed": 75,
+      "lead": 36,
+      "old": {
+        "hits": 0,
+        "maxLat": 0.18839951928334348,
+        "exit": true,
+        "speed": 39.24183098772304
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 0.18464973764580891,
+        "exit": true,
+        "speed": 39.24176718224851
+      }
+    },
+    {
+      "id": "a3",
+      "stage": "ouninpohja",
+      "speed": 85,
+      "lead": 18,
+      "old": {
+        "hits": 0,
+        "maxLat": 5.435268285943305,
+        "exit": true,
+        "speed": 27.849513602965832
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 5.6211063911669,
+        "exit": true,
+        "speed": 29.030274340047658
+      }
+    },
+    {
+      "id": "a3",
+      "stage": "ouninpohja",
+      "speed": 85,
+      "lead": 24,
+      "old": {
+        "hits": 0,
+        "maxLat": 2.810423306185768,
+        "exit": true,
+        "speed": 39.20448411314176
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 2.5221176688919194,
+        "exit": true,
+        "speed": 39.22900484065575
+      }
+    },
+    {
+      "id": "a3",
+      "stage": "ouninpohja",
+      "speed": 85,
+      "lead": 30,
+      "old": {
+        "hits": 0,
+        "maxLat": 0.9685886245757325,
+        "exit": true,
+        "speed": 39.236479979196936
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 0.7878589974415322,
+        "exit": true,
+        "speed": 39.23452029388249
+      }
+    },
+    {
+      "id": "a3",
+      "stage": "ouninpohja",
+      "speed": 85,
+      "lead": 36,
+      "old": {
+        "hits": 0,
+        "maxLat": 0.36979351464833554,
+        "exit": true,
+        "speed": 39.242351353002974
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 0.33275746658188776,
+        "exit": true,
+        "speed": 39.24199488971236
+      }
+    },
+    {
+      "id": "a3",
+      "stage": "ouninpohja",
+      "speed": 95,
+      "lead": 18,
+      "old": {
+        "hits": 1,
+        "maxLat": 3.8272610437863723,
+        "exit": true,
+        "speed": 38.623742432958274
+      },
+      "r": {
+        "hits": 1,
+        "maxLat": 3.7020502252520444,
+        "exit": true,
+        "speed": 39.03563119994984
+      }
+    },
+    {
+      "id": "a3",
+      "stage": "ouninpohja",
+      "speed": 95,
+      "lead": 24,
+      "old": {
+        "hits": 1,
+        "maxLat": 3.648035565989508,
+        "exit": true,
+        "speed": 39.169939964283465
+      },
+      "r": {
+        "hits": 1,
+        "maxLat": 5.516418757248055,
+        "exit": true,
+        "speed": 28.847847429353376
+      }
+    },
+    {
+      "id": "a3",
+      "stage": "ouninpohja",
+      "speed": 95,
+      "lead": 30,
+      "old": {
+        "hits": 0,
+        "maxLat": 2.6378880697964173,
+        "exit": true,
+        "speed": 39.2272239516008
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 2.355290398713294,
+        "exit": true,
+        "speed": 39.24302595074942
+      }
+    },
+    {
+      "id": "a3",
+      "stage": "ouninpohja",
+      "speed": 95,
+      "lead": 36,
+      "old": {
+        "hits": 0,
+        "maxLat": 0.9408840387342844,
+        "exit": true,
+        "speed": 39.23622569090431
+      },
+      "r": {
+        "hits": 0,
+        "maxLat": 0.7695037834791674,
+        "exit": true,
+        "speed": 39.23479771999622
+      }
+    }
+  ]
+}

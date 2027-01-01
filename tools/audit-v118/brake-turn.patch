@@ -1,0 +1,56 @@
+diff --git a/dist/rally.js b/dist/rally.js
+index 04797af..6ec815d 100644
+--- a/dist/rally.js
++++ b/dist/rally.js
+@@ -13116,6 +13116,10 @@ function rallySkidStep(car,dt,S,cmd){
+  // preserve lateral reserve rather than using the straight-stop tune.
+  // Service assist is separate from hydraulic lever and direct mode.
+  const turnBrake=assist?trailLoad*(1-Y(pressure/.09,0,1))*(1-Y((state.drift||0)/.16,0,1))*Y((Math.abs(S)-7)/7,0,1)*(1-Y((Math.abs(Math.atan2(car.side,Math.max(2,S)))-.055)/.060,0,1)):0;
++ // Allocate some front contact capacity to lateral work before full
++ // braking torque saturates it. Leave direct pressure, total tire grip,
++ // rear lever and actual yaw integration unchanged.
++ const brakeReserve=assist?trailLoad*(1-Y(pressure/.06,0,1))*(1-Y((state.drift||0)/.12,0,1))*Y((Math.abs(S)-3.8)/7,0,1):0;
+  const leverLoad=pressure*lateralDemand*Y((Math.abs(S)-9)/7,0,1);
+  // The legacy Fir course intentionally has no stage metadata, but is a
+  // rain-soaked tarmac stage. Narrow only the service-brake longitudinal
+@@ -13186,13 +13190,13 @@ function rallySkidStep(car,dt,S,cmd){
+    // combined braking/cornering forces rather than applying fixed torque
+    // to the already loaded front. Preserve lateral reserve under steering.
+    const rearCorner=Math.tanh(8*rearV/Math.max(3.8,Math.abs(u)));
+-   const capF=cf*brakeLongGrip*Math.sqrt(.97-(.48+.27*turnBrake)*corner*corner);
++   const capF=cf*brakeLongGrip*Math.sqrt(.97-(.48+.27*turnBrake)*corner*corner)*(1-0.17*brakeReserve*(.4+.6*Math.abs(corner)));
+    const capR=cr*brakeLongGrip*Math.sqrt(.94-.56*rearCorner*rearCorner)*(1-.07*trailLoad);
+    const sum=Math.max(.0001,capF+capR);
+    const demanded=Math.min(1,service/sum);
+    const slipNowF=(Math.abs(longF)-Math.abs(omegaF))/Math.max(3.8,Math.abs(longF));
+    const slipNowR=(Math.abs(u)-Math.abs(omega))/Math.max(3.8,Math.abs(u));
+-   const targetF=.183-(.055+.028*turnBrake)*Math.abs(corner),targetR=.177-.040*Math.abs(rearCorner);
++   const targetF=.183-(.055+.028*turnBrake)*Math.abs(corner)-.035*brakeReserve*(.4+.6*Math.abs(corner)),targetR=.177-.040*Math.abs(rearCorner);
+    const releaseF=Y((slipNowF-targetF)/.085,0,1);
+    const releaseR=Y((slipNowR-targetR)/.085,0,1);
+    const demandF=capF*demanded*(1-.86*releaseF);
+@@ -13449,7 +13453,11 @@ let d=this.gear<0;
+  const input=i;
+  // Soften a sudden full-key/stick jab without taking away sustained steer.
+  const jab=Y((Math.abs(input-this.steer/1.43)-.42)/.46,0,1);
+- const baseRate=i===0?7.8:5.6-3.4*jab*fast*road*Y((Math.abs(i)-.78)/.22,0,1);
++ // V118: the assisted service brake needs a responsive rack while the
++ // driver is asking the front tires to steer. Retain the calibrated direct
++ // mode, normal acceleration, low-speed lock and hydraulic lever behavior.
++ const brakeRack=assist?Y(n/.40,0,1)*(1-Y(this.handPressure/.06,0,1))*Y((c-4)/10,0,1)*(1-Y(drift/.15,0,1)):0;
++ const baseRate=i===0?7.8:5.6+0.85*brakeRack-3.4*jab*fast*road*Y((Math.abs(i)-.78)/.22,0,1)*(1-.85*brakeRack);
+  const steerRate=this.skid && i*this.slip<0?ne(22,24,drift):baseRate+3.1*drift*this.handPressure*(1-Y((c-9)/7,0,1));
+  this.steer=ne(this.steer,input*1.43,1-yt(-steerRate*r*response));
+  let w=this.steer/1.43*I,yawStep;
+@@ -13464,7 +13472,10 @@ let d=this.gear<0;
+   // steering lock as the body rotates. Preserve low-speed manoeuvrability
+   // and the genuine opposite lock below for catching the slide.
+   const speedBlend=Y((c-9)/7,0,1);
+-  const lock=ne(I,.46,Y(drift*Math.max(.205*pressure,angle*1.2)*(1-speedBlend),0,1));
++  // The ordinary steering map already limits travel with speed; the
++  // real axle model independently limits lateral force under combined slip.
++  // A small extra rack range avoids counting that speed limit twice.
++  const lock=ne(I*(1+0.12*brakeRack*fast),.46,Y(drift*Math.max(.205*pressure,angle*1.2)*(1-speedBlend),0,1));
+   // Keep drift counter-lock for a lever pull or a genuine large sideslip.
+   const travel=ne(lock,.69,Math.max(drift,.32*Y((angle-.16)/.35,0,1))*opposite*Y(.6+angle*1.7,0,1));
+   const asked=this.steer/1.43*travel;let target=asked;
