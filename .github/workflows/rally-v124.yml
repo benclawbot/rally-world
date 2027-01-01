@@ -1,0 +1,38 @@
+name: Rally World V124 competition and rendering regression
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  focused:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Competition, recce, endurance, allocation, wheel debris, telemetry, cascades
+        run: |
+          node tools/audit-v124/test-competition.cjs dist/rally-0433befe45035439.js dist/rally.js dist/assets
+          node tools/audit-v124/test-detachment.cjs dist/rally.js dist/assets
+          node tools/audit-v124/test-career.cjs .
+          node tools/audit-v124/test-allocation.cjs .
+          node tools/audit-v124/telemetry-wheel.cjs
+          node tools/audit-v124/cascade-mapping.cjs
+      - name: Install native shader compiler
+        run: sudo apt-get update && sudo apt-get install -y libegl1 libgles2 libgl1-mesa-dri
+      - name: Assemble verified textures
+        run: |
+          python tools/world/v66/materials/assemble_asset.py
+          python tools/audit-v119/assemble-full-v119.py
+      - name: Optional advanced render shader gate
+        env:
+          EGL_PLATFORM: surfaceless
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: |
+          node tools/audit-v124/capture-optional.cjs ultra-hdr "$RUNNER_TEMP/shaders-v124.json" fir-pass monte-lerno world
+          python tools/audit-v123/native-shader-matrix.py "$RUNNER_TEMP/shaders-v124.json"

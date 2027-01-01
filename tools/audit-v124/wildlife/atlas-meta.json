@@ -1,0 +1,188 @@
+{
+  "tile": 96,
+  "width": 384,
+  "height": 384,
+  "frames": [
+    {
+      "species": "black-tailed-deer",
+      "direction": 0,
+      "bounds": [
+        182,
+        141,
+        330,
+        459
+      ],
+      "shift": 29
+    },
+    {
+      "species": "black-tailed-deer",
+      "direction": 1,
+      "bounds": [
+        107,
+        107,
+        383,
+        459
+      ],
+      "shift": 29
+    },
+    {
+      "species": "black-tailed-deer",
+      "direction": 2,
+      "bounds": [
+        83,
+        59,
+        428,
+        448
+      ],
+      "shift": 40
+    },
+    {
+      "species": "black-tailed-deer",
+      "direction": 3,
+      "bounds": [
+        107,
+        25,
+        383,
+        478
+      ],
+      "shift": 10
+    },
+    {
+      "species": "black-tailed-deer",
+      "direction": 4,
+      "bounds": [
+        182,
+        26,
+        330,
+        481
+      ],
+      "shift": 7
+    },
+    {
+      "species": "black-tailed-deer",
+      "direction": 5,
+      "bounds": [
+        129,
+        25,
+        405,
+        478
+      ],
+      "shift": 10
+    },
+    {
+      "species": "black-tailed-deer",
+      "direction": 6,
+      "bounds": [
+        83,
+        59,
+        428,
+        448
+      ],
+      "shift": 40
+    },
+    {
+      "species": "black-tailed-deer",
+      "direction": 7,
+      "bounds": [
+        129,
+        107,
+        405,
+        459
+      ],
+      "shift": 29
+    },
+    {
+      "species": "dairy-cow",
+      "direction": 0,
+      "bounds": [
+        178,
+        74,
+        334,
+        431
+      ],
+      "shift": 57
+    },
+    {
+      "species": "dairy-cow",
+      "direction": 1,
+      "bounds": [
+        90,
+        95,
+        429,
+        434
+      ],
+      "shift": 54
+    },
+    {
+      "species": "dairy-cow",
+      "direction": 2,
+      "bounds": [
+        28,
+        90,
+        484,
+        423
+      ],
+      "shift": 65
+    },
+    {
+      "species": "dairy-cow",
+      "direction": 3,
+      "bounds": [
+        89,
+        34,
+        429,
+        475
+      ],
+      "shift": 13
+    },
+    {
+      "species": "dairy-cow",
+      "direction": 4,
+      "bounds": [
+        178,
+        25,
+        334,
+        485
+      ],
+      "shift": 3
+    },
+    {
+      "species": "dairy-cow",
+      "direction": 5,
+      "bounds": [
+        83,
+        35,
+        422,
+        475
+      ],
+      "shift": 13
+    },
+    {
+      "species": "dairy-cow",
+      "direction": 6,
+      "bounds": [
+        28,
+        91,
+        484,
+        423
+      ],
+      "shift": 65
+    },
+    {
+      "species": "dairy-cow",
+      "direction": 7,
+      "bounds": [
+        83,
+        95,
+        422,
+        435
+      ],
+      "shift": 53
+    }
+  ],
+  "packedBytes": 76858,
+  "sourceSHA256": {
+    "black-tailed-deer": "fa86e27916bc1a9d7aa7a3c5dcd38c55a2d0ca8c8adafd99a7e055fc3ff16063",
+    "dairy-cow": "4a0e2b753db09b3d89baf9e64a6716e7342a8ca584c82d5970916f00794218fa"
+  }
+}

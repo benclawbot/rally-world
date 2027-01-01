@@ -1,0 +1,184 @@
+{
+  "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "resolution": [
+    960,
+    540
+  ],
+  "gpuTiming": "Unavailable; CPU/software GLES executes real draw stream synchronously, includes Python dispatch. Not physical PC or browser FPS.",
+  "all": {
+    "count": 8,
+    "meanMs": 185.41352262491273,
+    "p50Ms": 182.7578879997418,
+    "p95Ms": 198.63728940003966,
+    "p99Ms": 198.75487708000037,
+    "maxMs": 198.78427399999055,
+    "over16ms": 8,
+    "completedSoftwareFramesPerSecond": 5.3933498800029644,
+    "onePercentLowSoftware": 5.030579028600862,
+    "drawsP50": 213.0,
+    "trianglesP50": 754329.0,
+    "uploadedBytesP50": 234196.0,
+    "uniformsP50": 125.0
+  },
+  "impact": null,
+  "normal": {
+    "count": 8,
+    "meanMs": 185.41352262491273,
+    "p50Ms": 182.7578879997418,
+    "p95Ms": 198.63728940003966,
+    "p99Ms": 198.75487708000037,
+    "maxMs": 198.78427399999055,
+    "over16ms": 8,
+    "completedSoftwareFramesPerSecond": 5.3933498800029644,
+    "onePercentLowSoftware": 5.030579028600862,
+    "drawsP50": 213.0,
+    "trianglesP50": 754329.0,
+    "uploadedBytesP50": 234196.0,
+    "uniformsP50": 125.0
+  },
+  "byTrial": {
+    "matched route": {
+      "count": 8,
+      "meanMs": 185.41352262491273,
+      "p50Ms": 182.7578879997418,
+      "p95Ms": 198.63728940003966,
+      "p99Ms": 198.75487708000037,
+      "maxMs": 198.78427399999055,
+      "over16ms": 8,
+      "completedSoftwareFramesPerSecond": 5.3933498800029644,
+      "onePercentLowSoftware": 5.030579028600862,
+      "drawsP50": 213.0,
+      "trianglesP50": 754329.0,
+      "uploadedBytesP50": 234196.0,
+      "uniformsP50": 125.0
+    }
+  },
+  "byBlock": {
+    "0": {
+      "count": 8,
+      "meanMs": 185.41352262491273,
+      "p50Ms": 182.7578879997418,
+      "p95Ms": 198.63728940003966,
+      "p99Ms": 198.75487708000037,
+      "maxMs": 198.78427399999055,
+      "over16ms": 8,
+      "completedSoftwareFramesPerSecond": 5.3933498800029644,
+      "onePercentLowSoftware": 5.030579028600862,
+      "drawsP50": 213.0,
+      "trianglesP50": 754329.0,
+      "uploadedBytesP50": 234196.0,
+      "uniformsP50": 125.0
+    }
+  },
+  "impactByTrial": {
+    "matched route": null
+  },
+  "nonImpactByTrial": {
+    "matched route": {
+      "count": 8,
+      "meanMs": 185.41352262491273,
+      "p50Ms": 182.7578879997418,
+      "p95Ms": 198.63728940003966,
+      "p99Ms": 198.75487708000037,
+      "maxMs": 198.78427399999055,
+      "over16ms": 8,
+      "completedSoftwareFramesPerSecond": 5.3933498800029644,
+      "onePercentLowSoftware": 5.030579028600862,
+      "drawsP50": 213.0,
+      "trianglesP50": 754329.0,
+      "uploadedBytesP50": 234196.0,
+      "uniformsP50": 125.0
+    }
+  },
+  "frames": [
+    {
+      "i": 0,
+      "impact": false,
+      "trial": "matched route",
+      "block": 0,
+      "ms": 198.78427399999055,
+      "draws": 213,
+      "triangles": 753879,
+      "uploaded": 229028,
+      "uniforms": 125
+    },
+    {
+      "i": 1,
+      "impact": false,
+      "trial": "matched route",
+      "block": 0,
+      "ms": 198.36431800013088,
+      "draws": 213,
+      "triangles": 753928,
+      "uploaded": 230228,
+      "uniforms": 125
+    },
+    {
+      "i": 2,
+      "impact": false,
+      "trial": "matched route",
+      "block": 0,
+      "ms": 187.31842099987261,
+      "draws": 228,
+      "triangles": 759990,
+      "uploaded": 238340,
+      "uniforms": 179
+    },
+    {
+      "i": 3,
+      "impact": false,
+      "trial": "matched route",
+      "block": 0,
+      "ms": 193.9655969999876,
+      "draws": 213,
+      "triangles": 754282,
+      "uploaded": 232724,
+      "uniforms": 125
+    },
+    {
+      "i": 4,
+      "impact": false,
+      "trial": "matched route",
+      "block": 0,
+      "ms": 178.19735499961098,
+      "draws": 213,
+      "triangles": 754201,
+      "uploaded": 233540,
+      "uniforms": 125
+    },
+    {
+      "i": 5,
+      "impact": false,
+      "trial": "matched route",
+      "block": 0,
+      "ms": 177.98239599960652,
+      "draws": 232,
+      "triangles": 763085,
+      "uploaded": 255364,
+      "uniforms": 179
+    },
+    {
+      "i": 6,
+      "impact": false,
+      "trial": "matched route",
+      "block": 0,
+      "ms": 176.90357399987988,
+      "draws": 213,
+      "triangles": 754376,
+      "uploaded": 234852,
+      "uniforms": 125
+    },
+    {
+      "i": 7,
+      "impact": false,
+      "trial": "matched route",
+      "block": 0,
+      "ms": 171.7922460002228,
+      "draws": 213,
+      "triangles": 754415,
+      "uploaded": 236020,
+      "uniforms": 125
+    }
+  ],
+  "glErrors": 0
+}
