@@ -4,9 +4,13 @@
 
 *Hero illustration is photorealistic concept art; the gameplay and garage images below are actual engine renders.*
 
-**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=121)** · Desktop and mobile
+**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=122)** · Desktop and mobile
 
 Explore a 576 km² open world based on the supplied map's traced road network, or race eight timed WRC-inspired stages from Welsh mud to Swedish snow. Formerly Fir Pass Rally; the original public URL remains valid.
+
+## V122 · Physical windshield clearing and laminated impact glass
+
+Rain no longer drives an independent bright sweep. Actual blade contact clears rain particles, including endpoint reversals and high-refresh display intervals. Impact fractures are finer, progressively branched and respond to scene lighting with subtle localized refraction. [Native validation and tests](docs/audit-v122/README.md).
 
 ## V121 · Grounded vegetation, natural relief and suspension load transfer
 

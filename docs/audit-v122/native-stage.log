@@ -1,0 +1,6 @@
+Native GLES: llvmpipe (LLVM 19.1.7, 256 bits) OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1
+linked 23 programs; 5447 commands without GL errors
+HDR reflection peak 2.21484375 over-white pixels 2982
+HDR environment peak 4.77734375 over-white pixels 3789
+HDR colour peak 3.087890625 over-white pixels 144
+HDR cabin peak 0.26513671875 over-white pixels 0

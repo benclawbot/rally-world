@@ -13722,6 +13722,29 @@ function rallyGlassStateV120(frame,intensity,beadFloats){
 }
 // Same contact envelope as the rubber geometry; check at the bead's actual
 // angular location, not the averaged extension of two blade positions.
+// RW_WIPER_CONTACT_V122: actual motor interval, including end-of-stroke reversal.
+function rallyWiperBoundsV122(m,t0,t1){
+ const p=rallyWiperPoseV85(m,t0),q=rallyWiperPoseV85(m,t1);
+ let lo=Math.min(p.angle,q.angle),hi=Math.max(p.angle,q.angle);
+ if(m&&t1>t0&&m.mode!=='parked'){
+  const start=m.dynamic?m.start:0,half=rallyWiperPeriod*.5;
+  if(Number.isFinite(start)){
+   const a=Math.max(t0,start),b=Math.min(t1,m.end);
+   if(b>a){const first=Math.ceil((a-start)/half-1e-9),last=Math.floor((b-start)/half+1e-9);
+    if(last-first>=1){lo=rallyWiperPark;hi=rallyWiperFar;}
+    else if(first===last){if(first&1)hi=rallyWiperFar;else lo=rallyWiperPark;}
+   }
+  }
+ }
+ return {lo,hi,active:hi-lo>1e-7};
+}
+function rallyWiperTouchesV122(d,a,r,lo,hi){
+ if(d<.065)return false;
+ const pad=(.004+r)/d;
+ if(a<lo-pad||a>hi+pad)return false;
+ const ext=rallyWiperExtension(a);
+ return d>=rallyWiperRubberInner+ext-r&&d<=rallyWiperRubberOuter+ext+r;
+}
 function rallyWiperContacts(d,a,r,previous,current){
  if(d<.065)return false;
  const pad=(.004+r)/d;
@@ -14082,7 +14105,7 @@ class RallyReplaySession {
 update(e,t,n,motion=null){this.t+=e;
  const motor=motorFor(this,motion,this.t);
  if(this.intensity===0&&!this.beads.length){this.prev=rallyWiperPoseV85(motor,this.t);return}
- let i=rallyWiperPoseV85(motor,this.t),s=this.prev;
+ let i=rallyWiperPoseV85(motor,this.t),s=this.prev,bounds=rallyWiperBoundsV122(motor,this.t-e,this.t);
  const forward=Number.isFinite(motion?.forward)?motion.forward:t,side=Number.isFinite(motion?.side)?motion.side:0,
  yawRate=Number.isFinite(motion?.yawRate)?motion.yawRate:0,roll=Number.isFinite(motion?.roll)?motion.roll:0;
  const speed=wn(Math.hypot(forward,side)/36,0,1.70);
@@ -14099,17 +14122,21 @@ update(e,t,n,motion=null){this.t+=e;
  // A moving rivulet may touch the existing rubber even if its nucleus
  // is just beyond it; conservative swept water envelope, not blade reach.
  const touchRadius=m.r*(1+Math.min(1.35,Math.abs(m.dy)*2.6+Math.abs(m.dx)*1.1));
- if(Math.abs(i.angle-s.angle)>1e-7&&rallyWiperContacts(b,S,touchRadius,s,i)){if(!m.trail&&m.r>.00141){if(this.rand()<.044){let I=rallyWiperRubberOuter+rallyWiperExtension(S)+.009+this.rand()*.021;this.add(I*Fe(S),I*St(S),m.r*1.08,!1,!1,.016*Fe(S),.024*St(S))}else if(this.rand()<.049){let I=s.angle-Math.sign(i.rate)*.026;this.add(b*Fe(I),b*St(I),m.r*.38,!1,!0,.037*St(I),-.037*Fe(I))}}continue}}if(!m.trail&&m.r>86e-5){let b=Math.floor((m.y-Ml)/Ts)*bn+Math.floor((m.x-yl)/Ts),S=!1;for(let M=-1;M<=1&&!S;M++)for(let I=b+M*bn-1;I<=b+M*bn+1&&!S;I++)for(let w=u[I];w>=0;w=f[w]){let D=h[w],U=m.x-D.x,J=m.y-D.y,X=.89*(m.r+D.r);if(U*U+J*J>X*X)continue;let q=m.r*m.r*m.r,$=D.r*D.r*D.r,k=q/(q+$);D.x+=U*k,D.y+=J*k,D.r=En(.0063,Math.cbrt(q+$)),D.dx+=k*(m.dx-D.dx),D.dy+=k*(m.dy-D.dy),D.age*=1-.54*k,S=!0;break}if(S)continue;f[d]=u[b],u[b]=d}h[d++]=m}for(let g=p;g<h.length;g++)h[d++]=h[g];h.length=d,this.prev=i}advance(e,t,n,motion=null){
+ if(bounds.active&&rallyWiperTouchesV122(b,S,touchRadius,bounds.lo,bounds.hi)){if(!m.trail&&m.r>.00141){if(this.rand()<.044){let I=rallyWiperRubberOuter+rallyWiperExtension(S)+.009+this.rand()*.021;this.add(I*Fe(S),I*St(S),m.r*1.08,!1,!1,.016*Fe(S),.024*St(S))}else if(this.rand()<.049){let I=s.angle-Math.sign(i.rate)*.026;this.add(b*Fe(I),b*St(I),m.r*.38,!1,!0,.037*St(I),-.037*Fe(I))}}continue}}if(!m.trail&&m.r>86e-5){let b=Math.floor((m.y-Ml)/Ts)*bn+Math.floor((m.x-yl)/Ts),S=!1;for(let M=-1;M<=1&&!S;M++)for(let I=b+M*bn-1;I<=b+M*bn+1&&!S;I++)for(let w=u[I];w>=0;w=f[w]){let D=h[w],U=m.x-D.x,J=m.y-D.y,X=.89*(m.r+D.r);if(U*U+J*J>X*X)continue;let q=m.r*m.r*m.r,$=D.r*D.r*D.r,k=q/(q+$);D.x+=U*k,D.y+=J*k,D.r=En(.0063,Math.cbrt(q+$)),D.dx+=k*(m.dx-D.dx),D.dy+=k*(m.dy-D.dy),D.age*=1-.54*k,S=!0;break}if(S)continue;f[d]=u[b],u[b]=d}h[d++]=m}for(let g=p;g<h.length;g++)h[d++]=h[g];h.length=d,this.prev=i}advance(e,t,n,motion=null){
  // Keep normal 60-Hz integration; for a late frame compress the remaining elapsed
  // time to at most two solver passes. Real camera cuts reconstruct instantly.
  this.lastSteps=0;const elapsed=e-this.t;
  if(this.first===undefined||(this.first===true&&this.seedIntensity!==this.intensity)||elapsed< -1e-5||elapsed>.23){this.reset(t,motion,e);this.first=false;}
  else if(elapsed>=Ti-1e-6){
   this.first=false;const count=Math.min(2,Math.max(1,Math.floor((elapsed+1e-6)/Ti)));
-  const dt=elapsed>2*Ti?elapsed/count:Ti;
+  const dt=elapsed/count;
   for(let j=0;j<count;j++){this.update(dt,t,n,motion);this.lastSteps++;}
  }
- let i=this.buffer,s=0;for(let a of this.beads){let o=wn((a.life-a.age)*3.1,0,1),l=a.trail?0:Ai(0,1-a.age*15),c=a.dx,h=a.dy,u=As(c*c+h*h),f=u>1e-4;i[s++]=a.x,i[s++]=a.y,i[s++]=a.r*(.958+.32*l)*(.83+.17*o),i[s++]=1+.21*a.key+En(4.8,u*10.8)+(a.trail?3.0+En(4.5,u*17):0),i[s++]=f?c/u:Fe(a.key*12),i[s++]=f?h/u:St(a.key*12),i[s++]=o*(a.trail?.48:.83+.17*a.key),i[s++]=a.trail?-(.11+a.key):a.key+l*1.4}return i.subarray(0,s)}};var bl=["cabin","indices","earth","grove","plants"],wl=["course","ranges","forest","cabin","plants","grove"],An={flock:"flock.webp",forestMap:(typeof location!=="undefined"&&new URLSearchParams(location.search).get("procTrees")!=="0"?(new URLSearchParams(location.search).get("mode")==="world"?"ph-forest-warm-ferns-v110-bc87c65931a9554a.webp":["vargasen","turini-entrevaux"].includes(new URLSearchParams(location.search).get("stage"))?"ph-forest-cold-v110-9cba75c9e3fdfac3.webp":["fafe","monte-lerno"].includes(new URLSearchParams(location.search).get("stage"))?"ph-forest-dry-v110-50bf4a8aeafd67eb.webp":"ph-forest-warm-ferns-v110-bc87c65931a9554a.webp"):"forest.webp"),trees:"boughs.webp",grit:"grit.jpg",bark:"bark.jpg",soil:"soil.jpg",asphalt:"asphalt.jpg",fibre:"fibre.jpg",leather:"leather.jpg",...(typeof location!=="undefined"&&new URLSearchParams(location.search).get("procTrees")!=="0"?{procFlora:"ph-flora-ferns-v110-3a8caa5a519a711e.webp",procDetail:"ph-detail-ferns-v110-c66d2565e4d8763c.webp"}:{})},Ri=[...wl.map(r=>r+".json"),...bl.map(r=>r+".raw"),...Object.values(An),...(typeof location!=="undefined"&&new URLSearchParams(location.search).get("procTrees")!=="0"?["ph-mesh-v110-7d78b01792fdfa5c.raw"]:[])];var Rs=`#version 300 es
+ let i=this.buffer,s=0;
+ const residual=e-this.t,contact=residual>1e-7&&this.beads.length?rallyWiperBoundsV122(motorFor(this,motion,e),this.t,e):null;
+ for(let a of this.beads){
+  if(contact?.active&&!a.side){const d=Math.hypot(a.x,a.y),r=a.r*(1+Math.min(1.35,Math.abs(a.dy)*2.6+Math.abs(a.dx)*1.1));if(rallyWiperTouchesV122(d,Math.atan2(a.x,a.y),r,contact.lo,contact.hi))continue;}
+  let o=wn((a.life-a.age)*3.1,0,1),l=a.trail?0:Ai(0,1-a.age*15),c=a.dx,h=a.dy,u=As(c*c+h*h),f=u>1e-4;i[s++]=a.x,i[s++]=a.y,i[s++]=a.r*(.958+.32*l)*(.83+.17*o),i[s++]=1+.21*a.key+En(4.8,u*10.8)+(a.trail?3.0+En(4.5,u*17):0),i[s++]=f?c/u:Fe(a.key*12),i[s++]=f?h/u:St(a.key*12),i[s++]=o*(a.trail?.48:.83+.17*a.key),i[s++]=a.trail?-(.11+a.key):a.key+l*1.4}return i.subarray(0,s)}};var bl=["cabin","indices","earth","grove","plants"],wl=["course","ranges","forest","cabin","plants","grove"],An={flock:"flock.webp",forestMap:(typeof location!=="undefined"&&new URLSearchParams(location.search).get("procTrees")!=="0"?(new URLSearchParams(location.search).get("mode")==="world"?"ph-forest-warm-ferns-v110-bc87c65931a9554a.webp":["vargasen","turini-entrevaux"].includes(new URLSearchParams(location.search).get("stage"))?"ph-forest-cold-v110-9cba75c9e3fdfac3.webp":["fafe","monte-lerno"].includes(new URLSearchParams(location.search).get("stage"))?"ph-forest-dry-v110-50bf4a8aeafd67eb.webp":"ph-forest-warm-ferns-v110-bc87c65931a9554a.webp"):"forest.webp"),trees:"boughs.webp",grit:"grit.jpg",bark:"bark.jpg",soil:"soil.jpg",asphalt:"asphalt.jpg",fibre:"fibre.jpg",leather:"leather.jpg",...(typeof location!=="undefined"&&new URLSearchParams(location.search).get("procTrees")!=="0"?{procFlora:"ph-flora-ferns-v110-3a8caa5a519a711e.webp",procDetail:"ph-detail-ferns-v110-c66d2565e4d8763c.webp"}:{})},Ri=[...wl.map(r=>r+".json"),...bl.map(r=>r+".raw"),...Object.values(An),...(typeof location!=="undefined"&&new URLSearchParams(location.search).get("procTrees")!=="0"?["ph-mesh-v110-7d78b01792fdfa5c.raw"]:[])];var Rs=`#version 300 es
 precision highp float;
 layout(location=5) in vec4 placement;
 layout(location=6) in vec4 scaleRot;
@@ -15060,57 +15087,253 @@ float hash(vec2 p){return fract(52.982*fract(dot(p,vec2(.06711056,.00583715))));
 float sat(float a){return clamp(a,0.,1.);}
 const vec3 O=vec3(-.072,1.546,-.329);
 const vec3 V=vec3(0.,-.56997,.82196),N=vec3(0.,.82196,.56997);
-// In sync with the physical pantograph and rain-particle contact envelope.
-float wiperSoftMin(float a,float b,float k){
- float h=max(k-abs(a-b),0.)/k;
- return min(a,b)-.25*k*h*h;
-}
-float wiperExtension(float a){
- float s=sin(a),cs=cos(a);
- float header=(.695-.115*s*s)/max(.001,cs);
- float pillar=(s<0.?.755:.636)/max(.001,abs(s));
- return wiperSoftMin(wiperSoftMin(header,pillar,.035),.804,.026)-.626;
-}
 vec2 project(vec2 p){
  vec4 q=vp*vec4(O+vec3(p.x,0.,0.)+V*p.y,1.);
  return .5+.5*q.xy/q.w;
 }
 vec3 windRadiance(sampler2D source,vec2 p){return texture(source,p).rgb;}
-// Laminated windshield stress cracks: thin dark core and angled bright rim.
-// All coordinates are local to the existing windshield, not screen UV.
-float rwGlassSegment(vec2 p,vec2 a,vec2 b){
- vec2 d=b-a,u=p-a;
- return length(u-d*clamp(dot(u,d)/max(1.e-6,dot(d,d)),0.,1.));
+// V122 laminated fracture network: bonded plies remain in the frame.
+struct RWFracture122{float score;float sd;float width;vec2 normal;float gain;};
+void rwFractureSegment122(inout RWFracture122 h,vec2 p,vec2 a,vec2 b,float width,float threshold,float strength,float aa){
+ float grow=smoothstep(threshold,min(.99,threshold+.23),strength);
+ if(grow<=.001)return;
+ vec2 d=b-a;float invLen=inversesqrt(max(1.e-8,dot(d,d)));
+ vec2 normal=vec2(-d.y,d.x)*invLen;
+ vec2 u=p-a;float along=clamp(dot(u,d)*invLen*invLen,0.,grow);
+ vec2 delta=u-d*along;
+ float sd=length(delta)*sign(dot(delta,normal)+1.e-9);
+ float w=width*(.8+.2*grow)*(1.-.28*along);
+ float score=abs(sd)-w;
+ if(score<h.score){h=RWFracture122(score,sd,w,normal,grow);}
 }
-float rwGlassLines(vec2 p){
- const vec2 a=vec2(.621,.185);
- float d=rwGlassSegment(p,a,vec2(.568,.229));
- d=min(d,rwGlassSegment(p,vec2(.568,.229),vec2(.514,.243)));
- d=min(d,rwGlassSegment(p,vec2(.514,.243),vec2(.447,.296)));
- d=min(d,rwGlassSegment(p,vec2(.447,.296),vec2(.390,.321)));
- d=min(d,rwGlassSegment(p,vec2(.447,.296),vec2(.438,.350)));
- d=min(d,rwGlassSegment(p,vec2(.438,.350),vec2(.411,.385)));
- d=min(d,rwGlassSegment(p,vec2(.535,.237),vec2(.499,.190)));
- d=min(d,rwGlassSegment(p,a,vec2(.648,.252)));
- d=min(d,rwGlassSegment(p,vec2(.648,.252),vec2(.666,.317)));
- d=min(d,rwGlassSegment(p,vec2(.666,.317),vec2(.626,.371)));
- d=min(d,rwGlassSegment(p,vec2(.666,.317),vec2(.706,.352)));
- d=min(d,rwGlassSegment(p,a,vec2(.674,.202)));
- d=min(d,rwGlassSegment(p,vec2(.674,.202),vec2(.724,.173)));
- d=min(d,rwGlassSegment(p,a,vec2(.607,.131)));
- d=min(d,rwGlassSegment(p,vec2(.607,.131),vec2(.565,.063)));
- d=min(d,rwGlassSegment(p,a,vec2(.562,.154)));
- d=min(d,rwGlassSegment(p,vec2(.562,.154),vec2(.512,.117)));
- d=min(d,rwGlassSegment(p,vec2(.512,.117),vec2(.442,.103)));
- d=min(d,rwGlassSegment(p,vec2(.512,.117),vec2(.484,.065)));
- d=min(d,rwGlassSegment(p,a,vec2(.667,.142)));
- d=min(d,rwGlassSegment(p,vec2(.667,.142),vec2(.699,.081)));
- // Irregular short connected inner cracks, not a printed concentric ring.
- d=min(d,rwGlassSegment(p,vec2(.598,.204),vec2(.621,.217)));
- d=min(d,rwGlassSegment(p,vec2(.621,.217),vec2(.649,.207)));
- d=min(d,rwGlassSegment(p,vec2(.649,.207),vec2(.643,.159)));
- d=min(d,rwGlassSegment(p,vec2(.643,.159),vec2(.607,.161)));
- return d;
+RWFracture122 rwGlassNetwork122(vec2 p,float strength,float aa){
+ RWFracture122 h=RWFracture122(1.,1.,0.,vec2(1.,0.),0.);
+ // Bounding boxes avoid evaluating most segments on any given fragment.
+ if(all(greaterThanEqual(p,vec2(0.612000,0.146720)))&&all(lessThanEqual(p,vec2(0.808249,0.239661)))){
+  rwFractureSegment122(h,p,vec2(0.621000,0.185000),vec2(0.651299,0.183315),0.000750,0.050000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.651299,0.183315),vec2(0.690120,0.193303),0.000480,0.130000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.690120,0.193303),vec2(0.736834,0.191704),0.000340,0.210000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.736834,0.191704),vec2(0.799249,0.194549),0.000230,0.290000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.651299,0.183315),vec2(0.668993,0.170520),0.000260,0.410000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.668993,0.170520),vec2(0.687446,0.155720),0.000150,0.610000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.690120,0.193303),vec2(0.705430,0.210289),0.000260,0.520000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.705430,0.210289),vec2(0.719524,0.230661),0.000150,0.720000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.736834,0.191704),vec2(0.744325,0.198875),0.000260,0.630000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.744325,0.198875),vec2(0.749725,0.208727),0.000150,0.830000,strength,aa);
+ }
+ if(all(greaterThanEqual(p,vec2(0.612000,0.176000)))&&all(lessThanEqual(p,vec2(0.827779,0.273754)))){
+  rwFractureSegment122(h,p,vec2(0.621000,0.185000),vec2(0.655985,0.194506),0.000750,0.050000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.655985,0.194506),vec2(0.697059,0.218647),0.000480,0.130000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.697059,0.218647),vec2(0.748290,0.239876),0.000340,0.210000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.748290,0.239876),vec2(0.818779,0.264754),0.000230,0.290000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.655985,0.194506),vec2(0.667907,0.225719),0.000260,0.410000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.667907,0.225719),vec2(0.665492,0.261835),0.000150,0.610000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.697059,0.218647),vec2(0.702254,0.233110),0.000260,0.520000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.702254,0.233110),vec2(0.700054,0.249611),0.000150,0.720000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.748290,0.239876),vec2(0.758039,0.254496),0.000260,0.630000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.758039,0.254496),vec2(0.774112,0.264699),0.000150,0.830000,strength,aa);
+ }
+ if(all(greaterThanEqual(p,vec2(0.610372,0.176000)))&&all(lessThanEqual(p,vec2(0.661784,0.271365)))){
+  rwFractureSegment122(h,p,vec2(0.621000,0.185000),vec2(0.627245,0.197774),0.000750,0.050000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.627245,0.197774),vec2(0.632819,0.215403),0.000480,0.130000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.632819,0.215403),vec2(0.636832,0.237009),0.000340,0.210000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.636832,0.237009),vec2(0.652784,0.262365),0.000230,0.290000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.627245,0.197774),vec2(0.638321,0.199526),0.000260,0.410000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.638321,0.199526),vec2(0.650009,0.202832),0.000150,0.610000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.632819,0.215403),vec2(0.626632,0.220711),0.000260,0.520000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.626632,0.220711),vec2(0.619372,0.225739),0.000150,0.720000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.636832,0.237009),vec2(0.640666,0.239739),0.000260,0.630000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.640666,0.239739),vec2(0.644399,0.243212),0.000150,0.830000,strength,aa);
+ }
+ if(all(greaterThanEqual(p,vec2(0.533390,0.176000)))&&all(lessThanEqual(p,vec2(0.665182,0.434032)))){
+  rwFractureSegment122(h,p,vec2(0.621000,0.185000),vec2(0.613318,0.225689),0.000750,0.050000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.613318,0.225689),vec2(0.599685,0.277572),0.000480,0.130000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.599685,0.277572),vec2(0.599424,0.341847),0.000340,0.210000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.599424,0.341847),vec2(0.579602,0.425032),0.000230,0.290000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.613318,0.225689),vec2(0.580145,0.236743),0.000260,0.410000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.580145,0.236743),vec2(0.542390,0.233681),0.000150,0.610000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.599685,0.277572),vec2(0.626152,0.291521),0.000260,0.520000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.626152,0.291521),vec2(0.656182,0.303713),0.000150,0.720000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.599424,0.341847),vec2(0.610136,0.357530),0.000260,0.630000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.610136,0.357530),vec2(0.618094,0.376503),0.000150,0.830000,strength,aa);
+ }
+ if(all(greaterThanEqual(p,vec2(0.467859,0.176000)))&&all(lessThanEqual(p,vec2(0.630198,0.375877)))){
+  rwFractureSegment122(h,p,vec2(0.621000,0.185000),vec2(0.602228,0.219699),0.000750,0.050000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.602228,0.219699),vec2(0.565274,0.256317),0.000480,0.130000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.565274,0.256317),vec2(0.541934,0.313463),0.000340,0.210000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.541934,0.313463),vec2(0.476859,0.366877),0.000230,0.290000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.602228,0.219699),vec2(0.614607,0.255471),0.000260,0.410000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.614607,0.255471),vec2(0.621198,0.295945),0.000150,0.610000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.565274,0.256317),vec2(0.581127,0.279426),0.000260,0.520000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.581127,0.279426),vec2(0.598647,0.304219),0.000150,0.720000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.541934,0.313463),vec2(0.546632,0.326515),0.000260,0.630000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.546632,0.326515),vec2(0.556720,0.337655),0.000150,0.830000,strength,aa);
+ }
+ if(all(greaterThanEqual(p,vec2(0.434334,0.176000)))&&all(lessThanEqual(p,vec2(0.630000,0.281611)))){
+  rwFractureSegment122(h,p,vec2(0.621000,0.185000),vec2(0.590956,0.200209),0.000750,0.050000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.590956,0.200209),vec2(0.552244,0.220222),0.000480,0.130000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.552244,0.220222),vec2(0.507784,0.246318),0.000340,0.210000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.507784,0.246318),vec2(0.443334,0.272592),0.000230,0.290000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.590956,0.200209),vec2(0.582374,0.230905),0.000260,0.410000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.582374,0.230905),vec2(0.587164,0.265100),0.000150,0.610000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.552244,0.220222),vec2(0.548174,0.245214),0.000260,0.520000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.548174,0.245214),vec2(0.549535,0.272611),0.000150,0.720000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.507784,0.246318),vec2(0.502398,0.257320),0.000260,0.630000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.502398,0.257320),vec2(0.496466,0.269191),0.000150,0.830000,strength,aa);
+ }
+ if(all(greaterThanEqual(p,vec2(0.357538,0.105532)))&&all(lessThanEqual(p,vec2(0.630000,0.259555)))){
+  rwFractureSegment122(h,p,vec2(0.621000,0.185000),vec2(0.577414,0.184361),0.000750,0.050000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.577414,0.184361),vec2(0.521364,0.193566),0.000480,0.130000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.521364,0.193566),vec2(0.454466,0.191784),0.000340,0.210000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.454466,0.191784),vec2(0.366538,0.216620),0.000230,0.290000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.577414,0.184361),vec2(0.550241,0.154333),0.000260,0.410000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.550241,0.154333),vec2(0.531783,0.114532),0.000150,0.610000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.521364,0.193566),vec2(0.513341,0.220312),0.000260,0.520000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.513341,0.220312),vec2(0.514018,0.250555),0.000150,0.720000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.454466,0.191784),vec2(0.441783,0.170851),0.000260,0.630000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.441783,0.170851),vec2(0.422121,0.153060),0.000150,0.830000,strength,aa);
+ }
+ if(all(greaterThanEqual(p,vec2(0.427920,0.036692)))&&all(lessThanEqual(p,vec2(0.630000,0.194000)))){
+  rwFractureSegment122(h,p,vec2(0.621000,0.185000),vec2(0.585788,0.167672),0.000750,0.050000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.585788,0.167672),vec2(0.551363,0.127934),0.000480,0.130000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.551363,0.127934),vec2(0.502281,0.093230),0.000340,0.210000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.502281,0.093230),vec2(0.436920,0.045692),0.000230,0.290000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.585788,0.167672),vec2(0.579412,0.142583),0.000260,0.410000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.579412,0.142583),vec2(0.560362,0.122004),0.000150,0.610000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.551363,0.127934),vec2(0.548560,0.110586),0.000260,0.520000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.548560,0.110586),vec2(0.542989,0.092383),0.000150,0.720000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.502281,0.093230),vec2(0.486457,0.096696),0.000260,0.630000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.486457,0.096696),vec2(0.469578,0.091890),0.000150,0.830000,strength,aa);
+ }
+ if(all(greaterThanEqual(p,vec2(0.460272,0.000796)))&&all(lessThanEqual(p,vec2(0.630000,0.194000)))){
+  rwFractureSegment122(h,p,vec2(0.621000,0.185000),vec2(0.594721,0.155643),0.000750,0.050000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.594721,0.155643),vec2(0.563575,0.115194),0.000480,0.130000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.563575,0.115194),vec2(0.531759,0.063626),0.000340,0.210000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.531759,0.063626),vec2(0.469272,0.009796),0.000230,0.290000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.594721,0.155643),vec2(0.596196,0.134025),0.000260,0.410000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.596196,0.134025),vec2(0.608084,0.113785),0.000150,0.610000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.563575,0.115194),vec2(0.571061,0.098778),0.000260,0.520000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.571061,0.098778),vec2(0.573901,0.079440),0.000150,0.720000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.531759,0.063626),vec2(0.536608,0.051227),0.000260,0.630000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.536608,0.051227),vec2(0.541080,0.037515),0.000150,0.830000,strength,aa);
+ }
+ if(all(greaterThanEqual(p,vec2(0.545143,-0.048159)))&&all(lessThanEqual(p,vec2(0.631923,0.194000)))){
+  rwFractureSegment122(h,p,vec2(0.621000,0.185000),vec2(0.622923,0.146356),0.000750,0.050000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.622923,0.146356),vec2(0.607028,0.097343),0.000480,0.130000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.607028,0.097343),vec2(0.604647,0.037967),0.000340,0.210000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.604647,0.037967),vec2(0.581575,-0.039159),0.000230,0.290000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.622923,0.146356),vec2(0.602728,0.123821),0.000260,0.410000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.602728,0.123821),vec2(0.593433,0.092385),0.000150,0.610000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.607028,0.097343),vec2(0.580364,0.086553),0.000260,0.520000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.580364,0.086553),vec2(0.554143,0.069717),0.000150,0.720000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.604647,0.037967),vec2(0.611944,0.023558),0.000260,0.630000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.611944,0.023558),vec2(0.618221,0.007225),0.000150,0.830000,strength,aa);
+ }
+ if(all(greaterThanEqual(p,vec2(0.612000,-0.026865)))&&all(lessThanEqual(p,vec2(0.711515,0.194000)))){
+  rwFractureSegment122(h,p,vec2(0.621000,0.185000),vec2(0.638030,0.151964),0.000750,0.050000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.638030,0.151964),vec2(0.663096,0.110850),0.000480,0.130000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.663096,0.110850),vec2(0.682082,0.056688),0.000340,0.210000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.682082,0.056688),vec2(0.702515,-0.017865),0.000230,0.290000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.638030,0.151964),vec2(0.659790,0.154682),0.000260,0.410000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.659790,0.154682),vec2(0.683191,0.158774),0.000150,0.610000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.663096,0.110850),vec2(0.659550,0.091709),0.000260,0.520000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.659550,0.091709),vec2(0.655415,0.071030),0.000150,0.720000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.682082,0.056688),vec2(0.671094,0.043285),0.000260,0.630000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.671094,0.043285),vec2(0.657503,0.030332),0.000150,0.830000,strength,aa);
+ }
+ if(all(greaterThanEqual(p,vec2(0.612000,0.049671)))&&all(lessThanEqual(p,vec2(0.825765,0.194000)))){
+  rwFractureSegment122(h,p,vec2(0.621000,0.185000),vec2(0.652311,0.160743),0.000750,0.050000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.652311,0.160743),vec2(0.692955,0.129513),0.000480,0.130000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.692955,0.129513),vec2(0.741937,0.093848),0.000340,0.210000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.741937,0.093848),vec2(0.816765,0.058671),0.000230,0.290000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.652311,0.160743),vec2(0.660566,0.129279),0.000260,0.410000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.660566,0.129279),vec2(0.655497,0.094406),0.000150,0.610000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.692955,0.129513),vec2(0.715376,0.135343),0.000260,0.520000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.715376,0.135343),vec2(0.740430,0.136823),0.000150,0.720000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.741937,0.093848),vec2(0.759712,0.101227),0.000260,0.630000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.759712,0.101227),vec2(0.780539,0.100248),0.000150,0.830000,strength,aa);
+ }
+ if(all(greaterThanEqual(p,vec2(0.637881,0.174315)))&&all(lessThanEqual(p,vec2(0.664985,0.203506)))){
+  rwFractureSegment122(h,p,vec2(0.651299,0.183315),vec2(0.646881,0.194365),0.000380,0.460000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.646881,0.194365),vec2(0.655985,0.194506),0.000280,0.540000,strength,aa);
+ }
+ if(all(greaterThanEqual(p,vec2(0.681120,0.184303)))&&all(lessThanEqual(p,vec2(0.709304,0.227647)))){
+  rwFractureSegment122(h,p,vec2(0.690120,0.193303),vec2(0.700304,0.198490),0.000380,0.700000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.700304,0.198490),vec2(0.697059,0.218647),0.000280,0.780000,strength,aa);
+ }
+ if(all(greaterThanEqual(p,vec2(0.618245,0.185506)))&&all(lessThanEqual(p,vec2(0.664985,0.206774)))){
+  rwFractureSegment122(h,p,vec2(0.655985,0.194506),vec2(0.643411,0.197562),0.000380,0.460000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.643411,0.197562),vec2(0.627245,0.197774),0.000280,0.540000,strength,aa);
+ }
+ if(all(greaterThanEqual(p,vec2(0.623819,0.205930)))&&all(lessThanEqual(p,vec2(0.706059,0.227647)))){
+  rwFractureSegment122(h,p,vec2(0.697059,0.218647),vec2(0.656209,0.214930),0.000380,0.700000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.656209,0.214930),vec2(0.632819,0.215403),0.000280,0.780000,strength,aa);
+ }
+ if(all(greaterThanEqual(p,vec2(0.604318,0.188774)))&&all(lessThanEqual(p,vec2(0.636245,0.234689)))){
+  rwFractureSegment122(h,p,vec2(0.627245,0.197774),vec2(0.619044,0.219752),0.000380,0.460000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.619044,0.219752),vec2(0.613318,0.225689),0.000280,0.540000,strength,aa);
+ }
+ if(all(greaterThanEqual(p,vec2(0.590685,0.206403)))&&all(lessThanEqual(p,vec2(0.641819,0.286572)))){
+  rwFractureSegment122(h,p,vec2(0.632819,0.215403),vec2(0.615195,0.238049),0.000380,0.700000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.615195,0.238049),vec2(0.599685,0.277572),0.000280,0.780000,strength,aa);
+ }
+ if(all(greaterThanEqual(p,vec2(0.593228,0.210699)))&&all(lessThanEqual(p,vec2(0.622318,0.238693)))){
+  rwFractureSegment122(h,p,vec2(0.613318,0.225689),vec2(0.603708,0.229693),0.000380,0.460000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.603708,0.229693),vec2(0.602228,0.219699),0.000280,0.540000,strength,aa);
+ }
+ if(all(greaterThanEqual(p,vec2(0.581956,0.191209)))&&all(lessThanEqual(p,vec2(0.611228,0.228699)))){
+  rwFractureSegment122(h,p,vec2(0.602228,0.219699),vec2(0.592132,0.204795),0.000380,0.460000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.592132,0.204795),vec2(0.590956,0.200209),0.000280,0.540000,strength,aa);
+ }
+ if(all(greaterThanEqual(p,vec2(0.543244,0.211222)))&&all(lessThanEqual(p,vec2(0.574274,0.265317)))){
+  rwFractureSegment122(h,p,vec2(0.565274,0.256317),vec2(0.560450,0.234264),0.000380,0.700000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.560450,0.234264),vec2(0.552244,0.220222),0.000280,0.780000,strength,aa);
+ }
+ if(all(greaterThanEqual(p,vec2(0.512364,0.184566)))&&all(lessThanEqual(p,vec2(0.561244,0.229222)))){
+  rwFractureSegment122(h,p,vec2(0.552244,0.220222),vec2(0.531688,0.200300),0.000380,0.700000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.531688,0.200300),vec2(0.521364,0.193566),0.000280,0.780000,strength,aa);
+ }
+ if(all(greaterThanEqual(p,vec2(0.568414,0.158672)))&&all(lessThanEqual(p,vec2(0.594803,0.193361)))){
+  rwFractureSegment122(h,p,vec2(0.577414,0.184361),vec2(0.585803,0.184032),0.000380,0.460000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.585803,0.184032),vec2(0.585788,0.167672),0.000280,0.540000,strength,aa);
+ }
+ if(all(greaterThanEqual(p,vec2(0.512364,0.118934)))&&all(lessThanEqual(p,vec2(0.560363,0.202566)))){
+  rwFractureSegment122(h,p,vec2(0.521364,0.193566),vec2(0.532518,0.167333),0.000380,0.700000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.532518,0.167333),vec2(0.551363,0.127934),0.000280,0.780000,strength,aa);
+ }
+ if(all(greaterThanEqual(p,vec2(0.576788,0.146643)))&&all(lessThanEqual(p,vec2(0.603721,0.176672)))){
+  rwFractureSegment122(h,p,vec2(0.585788,0.167672),vec2(0.588110,0.165171),0.000380,0.460000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.588110,0.165171),vec2(0.594721,0.155643),0.000280,0.540000,strength,aa);
+ }
+ if(all(greaterThanEqual(p,vec2(0.542363,0.105217)))&&all(lessThanEqual(p,vec2(0.572575,0.136934)))){
+  rwFractureSegment122(h,p,vec2(0.551363,0.127934),vec2(0.554626,0.114217),0.000380,0.700000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.554626,0.114217),vec2(0.563575,0.115194),0.000280,0.780000,strength,aa);
+ }
+ if(all(greaterThanEqual(p,vec2(0.554575,0.088343)))&&all(lessThanEqual(p,vec2(0.616028,0.124194)))){
+  rwFractureSegment122(h,p,vec2(0.563575,0.115194),vec2(0.591548,0.102146),0.000380,0.700000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.591548,0.102146),vec2(0.607028,0.097343),0.000280,0.780000,strength,aa);
+ }
+ if(all(greaterThanEqual(p,vec2(0.613923,0.137356)))&&all(lessThanEqual(p,vec2(0.647030,0.160964)))){
+  rwFractureSegment122(h,p,vec2(0.622923,0.146356),vec2(0.631618,0.149456),0.000380,0.460000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.631618,0.149456),vec2(0.638030,0.151964),0.000280,0.540000,strength,aa);
+ }
+ if(all(greaterThanEqual(p,vec2(0.598028,0.088343)))&&all(lessThanEqual(p,vec2(0.672096,0.119850)))){
+  rwFractureSegment122(h,p,vec2(0.607028,0.097343),vec2(0.630105,0.106419),0.000380,0.700000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.630105,0.106419),vec2(0.663096,0.110850),0.000280,0.780000,strength,aa);
+ }
+ if(all(greaterThanEqual(p,vec2(0.628365,0.142964)))&&all(lessThanEqual(p,vec2(0.661311,0.169743)))){
+  rwFractureSegment122(h,p,vec2(0.638030,0.151964),vec2(0.637365,0.152818),0.000380,0.460000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.637365,0.152818),vec2(0.652311,0.160743),0.000280,0.540000,strength,aa);
+ }
+ if(all(greaterThanEqual(p,vec2(0.654096,0.101850)))&&all(lessThanEqual(p,vec2(0.701955,0.138513)))){
+  rwFractureSegment122(h,p,vec2(0.663096,0.110850),vec2(0.674415,0.127821),0.000380,0.700000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.674415,0.127821),vec2(0.692955,0.129513),0.000280,0.780000,strength,aa);
+ }
+ if(all(greaterThanEqual(p,vec2(0.642272,0.151743)))&&all(lessThanEqual(p,vec2(0.661311,0.192315)))){
+  rwFractureSegment122(h,p,vec2(0.652311,0.160743),vec2(0.651272,0.174486),0.000380,0.460000,strength,aa);
+  rwFractureSegment122(h,p,vec2(0.651272,0.174486),vec2(0.651299,0.183315),0.000280,0.540000,strength,aa);
+ }
+ return h;
 }
 
 void main(){
@@ -15134,29 +15357,13 @@ void main(){
  vec2 extent=q*speed;
  extent.y*=.615;
  float jitter=hash(gl_FragCoord.xy);
- float t=rwGlassWetV120.w;
- float wetSweep=rwGlassWetV120.x;
+ // RW_PHYSICAL_GLASS_V122: particles are the only wetness signal. The
+ // rubber's visual sweep is NOT a separate lighting mask or animation.
  float a=atan(w.x,w.y),len=length(w);
- float extra=wiperExtension(a);
- float angular=smoothstep(-1.609,-1.593,a)*(1.-smoothstep(1.54,1.556,a));
- float inside=angular*(1.-smoothstep(.619,.626,len-extra))*smoothstep(.100,.109,len-extra);
- if(side)inside=0.;
- float phase=t/1.78;
- float v=acos(clamp(1.-2.*(a+1.600)/3.147,-1.,1.))*.159154943;
- float age=min(fract(phase-v),fract(phase+v))*1.78;
- float fresh=wetSweep*exp(-age*3.51)*inside*step(age,t+.0001);
- float scratches=wetSweep>0.?texture(grit,vec2(len*2.265,a*.055+t*.004)).g-.5:0.;
- float wipe=wetSweep>0.?texture(grit,vec2(len*.743,a*.313)).r-.46:0.;
- // Persistent water line outside the rubber arc, fed by each pass.
- float ridge=len-extra-.628-.010*wipe-.0015*sin(a*57.);
- float globs=wetSweep>0.?texture(grit,vec2(len*.65,a*1.732+t*.081)).r:0.;
- float fringe=wetSweep*smoothstep(0.,1.78,t)*smoothstep(.446,.624,globs)*(1.-smoothstep(.001,.0038,abs(ridge)))*smoothstep(-.22,.12,wipe+.39*scratches)*angular*(side?0.:1.);
  vec4 bead=rwGlassWetV120.y>0.?texture(drops,(rainCoord+vec2(.89,.073))/vec2(2.56,.86)):vec4(.5,.5,0.,0.);
  vec2 nn=bead.rg*2.-1.;
- vec2 streak=(vec2(w.x,w.y)*scratches+vec2(.0009,.0004)*wipe)*fresh*.0049;
  float amount=sat(bead.a);
- vec2 offset=streak-fringe*vec2(.003,.007)*sign(ridge);
- vec2 center=uv+offset;
+ vec2 center=uv;
  // Radial shutter, shorter at the point the road disappears.
  vec3 raw=windRadiance(outsideTex,center);
  vec3 blur=vec3(.0);
@@ -15173,33 +15380,50 @@ void main(){
  c=c*.947+vec3(.016,.018,.018);
  float glow=exp(-length(q*vec2(3.88,2.17))*3.);
  c+=vec3(.061,.061,.063)*glow;
- c+=vec3(.065,.071,.074)*(.325+scratches*.57+wipe*.38)*fresh;
- c+=wetSweep*(.021*(1.-inside)+.017*scratches);
  if(side)c=c*.651+vec3(.007,.009,.012);
- // Only the existing windshield pane can carry cracks. Cabin, wiper and
- // hands still use their original depth/overlay; no obstruction at centre.
+ // Crack facets only on the laminated windscreen. The driver view,
+ // ceramic edge, original cabin and wiper geometry remain unchanged.
  if(rwGlassCrack.x+rwGlassCrack.y>0.){
-  float glassAA=clamp(.63*max(length(dFdx(w)),length(dFdy(w))),.00035,.0055);
+  float glassAA=clamp(.47*max(length(dFdx(w)),length(dFdy(w))),.00028,.0045);
   float qx=abs(x),facing=dot(N,ray),distanceToPane=dot(N,O-localEye.xyz)/max(.012,facing);
   float strength=x<0.?rwGlassCrack.x:rwGlassCrack.y;
-  if(!side&&facing>.12&&distanceToPane>.045&&strength>0.&&qx>.350&&qx<.72&&w.y>.025&&w.y<arch-.025){
-   // Both edge networks keep the driving horizon clear; different orientation.
-   // These deliberately permanent coordinates do not depend on camera/time.
-   vec2 cp=vec2(qx,x<0.?w.y:.400-w.y*.93);
-   float border=smoothstep(.350,.408,qx)*(1.-smoothstep(.68,.72,qx))*
-                smoothstep(.025,.06,w.y)*(1.-smoothstep(arch-.058,arch-.025,w.y));
-   float line=rwGlassLines(cp);
-   float core=1.-smoothstep(.00045,.00090+glassAA,line);
-   float rim=1.-smoothstep(.0015,.0020+glassAA,line);
-   float chipDistance=length(cp-vec2(.621,.185));
-   float chip=1.-smoothstep(.0045,.0105+glassAA,chipDistance);
-   float frost=(1.-smoothstep(.017,.049,chipDistance))*(.42+.58*rim);
-   float alpha=strength*border;
-   // Small transmitted shadow and light-scattering fracture facets. No
-   // opaque white shard, central bloom, motion blur or simulated glass hole.
-   float lit=clamp(.18+.55*lighting.x+.40*dot(c,vec3(.213,.715,.072)),.18,.98);
-   c*=1.-alpha*.33*core;
-   c=mix(c,vec3(.94,.95,.96)*lit,alpha*clamp(.72*rim+.18*chip+.11*frost,0.,.88));
+  if(!side&&facing>.12&&distanceToPane>.045&&strength>0.&&qx>.350&&qx<.734&&w.y>.025&&w.y<arch-.025){
+   // Mirrored asymmetrically across the glass and fixed in local coordinates.
+   vec2 cp=vec2(qx,x<0.?w.y:.435-w.y*.97);
+   float border=smoothstep(.350,.421,qx)*(1.-smoothstep(.712,.734,qx))*
+                smoothstep(.025,.065,w.y)*(1.-smoothstep(arch-.058,arch-.025,w.y));
+   RWFracture122 h=rwGlassNetwork122(cp,strength,glassAA);
+   vec2 rel=cp-vec2(.621,.185);
+   float r=length(rel),theta=atan(rel.y,rel.x);
+   float pith=.0035+.0017*sin(theta*7.+.9)+.0011*sin(theta*13.-.4);
+   float chip=1.-smoothstep(pith*.5,pith+glassAA,r);
+   float chipEdge=1.-smoothstep(.0006,.0012+glassAA,abs(r-pith*1.6));
+   // Retained fine fracture dust within the tiny compression cone.
+   float micro=hash(floor(cp*1850.));
+   float frost=(1.-smoothstep(.006,.021,r))*(.20+.65*micro);
+   float coverage=min(1.,h.width/max(.00028,glassAA));
+   float core=coverage*(1.-smoothstep(h.width*.37,h.width+glassAA,abs(h.sd)))*h.gain;
+   float facetWidth=h.width*1.65;
+   float lip=coverage*(1.-smoothstep(facetWidth*.34,facetWidth+glassAA*.70,abs(h.sd-h.width*.88)))*h.gain;
+   float whole=max(max(lip,core),max(chip,chipEdge)*.35);
+   if(whole>.012||frost>.025){
+    vec2 n=h.normal*vec2(x<0.?-1.:1.,x<0.?1.:-1.);
+    vec2 jump=n*sign(h.sd)*min(.0028,.00065+.00135*strength);
+    // A displaced transmitted sample follows the scene and its headlights,
+    // rather than opaque white strokes painted onto the windscreen.
+    vec3 transmitted=windRadiance(outsideTex,center+jump);
+#ifdef RALLY_HDR
+    transmitted=pow(max(transmitted,vec3(0.)),vec3(1./2.2));
+#endif
+    float incident=dot(transmitted,vec3(.213,.715,.072));
+    float skyLit=clamp(.08+.65*lighting.x+.56*incident,.035,.92);
+    float facet=.36+.64*abs(dot(h.normal,normalize(vec2(.34,.94))));
+    float fade=strength*border;
+    c=mix(c,transmitted,fade*lip*.29);
+    c*=1.-fade*(.49*core+.18*chip);
+    vec3 gleam=vec3(.82,.91,.99)*skyLit;
+    c+=fade*gleam*(lip*(.37+.33*facet)+.23*chipEdge+.20*chip+.15*frost);
+   }
   }
  }
  // Shutter integration of the moving 3D wiper and telescoping link.
@@ -15210,21 +15434,6 @@ void main(){
   for(int i=0;i<11;i++)blade+=texture(wiperTex,uv+flow*(float(i)-5.)*.094);
   blade/=11.;
   c=c*(1.-blade.a*.959)+blade.rgb*.875;
- }
- // Each drop works as a tiny lens, with a dark upper meniscus and a bright
- // lower caustic sampled from the current scene. Highlights come and go in shade.
- if(amount>.024||fringe>.06){
-  float parkedFlow=1.-smoothstep(3.,19.,abs(eye.w));
-  vec3 env=texture(outsideTex,center-vec2(.042,.092)*(1.+.22*parkedFlow)*nn-vec2(.0,.007)).rgb;
-  vec3 caustic=texture(outsideTex,center+vec2(.006,.132)).rgb;
-  float shine=sat(.34+.36*lighting.x+.24*dot(env,vec3(.213,.715,.072)));
-  float lip=1.-smoothstep(.08,.672,length(vec2(nn.x+.12,nn.y+.39)));
-  vec3 wet=env*(.64+.25*bead.b)+.106*caustic;
-  wet+=vec3(.36,.41,.45)*shine*lip*(1.+.20*parkedFlow+.17*(side?1.:0.));
-  wet+=vec3(.145,.167,.180)*max(0.,.21-nn.y)*shine;
-  wet-=vec3(.180)*smoothstep(.173,.61,nn.y);
-  c=mix(c,wet,(side?.95:.90)*amount);
-  c+=vec3(.228,.254,.277)*fringe*(.56+.44*sign(ridge));
  }
  // A thin ceramic dot border at the top and the two tapered pillars.
  if(!side){
