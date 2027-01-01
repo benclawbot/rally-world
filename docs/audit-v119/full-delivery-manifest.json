@@ -1,0 +1,524 @@
+[
+  {
+    "file": "full-v119/worn_asphalt-road-2k.webp",
+    "sha256": "8949d3592639107815289170478f5a5778eb900ef4a7961773a49dbd2aaa9385",
+    "bytes": 9412990,
+    "size": [
+      2048,
+      2048
+    ],
+    "source": "worn_asphalt",
+    "license": "CC0 https://polyhaven.com/license",
+    "encoding": "Lossless packed G actual diffuse/AO, R/B source normal XY; exact native 2048px source maps",
+    "sourceResolution": [
+      2048,
+      2048
+    ],
+    "parts": [
+      {
+        "file": "full-v119/chunks/worn_asphalt-road-2k.webp.part-000",
+        "bytes": 5000000,
+        "sha256": "cf8320a3d60c1f4bb3e7b1e307adf5fab93477ef2e5e0fc6a03ff633b89ed3b0"
+      },
+      {
+        "file": "full-v119/chunks/worn_asphalt-road-2k.webp.part-001",
+        "bytes": 4412990,
+        "sha256": "2be54d89aea01e6fa3c74aad29a21a9e152016752d710faca79ad18b8911e189"
+      }
+    ]
+  },
+  {
+    "file": "full-v119/gravel_road-road-2k.webp",
+    "sha256": "96b95227ddd238721cd73132c980614ceab0224129cac7245da65149a190ae25",
+    "bytes": 7875314,
+    "size": [
+      2048,
+      2048
+    ],
+    "source": "gravel_road",
+    "license": "CC0 https://polyhaven.com/license",
+    "encoding": "Lossless packed G actual diffuse/AO, R/B source normal XY; exact native 2048px source maps",
+    "sourceResolution": [
+      2048,
+      2048
+    ],
+    "parts": [
+      {
+        "file": "full-v119/chunks/gravel_road-road-2k.webp.part-000",
+        "bytes": 5000000,
+        "sha256": "1ca444c5317cd144faeb692d04eefcce164fc3046f433dff183984e3b125e8b4"
+      },
+      {
+        "file": "full-v119/chunks/gravel_road-road-2k.webp.part-001",
+        "bytes": 2875314,
+        "sha256": "293a71369625498c70d036f209fc0063f10c3b38812ec393f23a1fdf92ad52d2"
+      }
+    ]
+  },
+  {
+    "file": "full-v119/gravelly_sand-road-2k.webp",
+    "sha256": "2a906aa0bbe6f52adf4bcf04741bda3d13bf180e644aaea3ff17adb11c464bde",
+    "bytes": 9887446,
+    "size": [
+      2048,
+      2048
+    ],
+    "source": "gravelly_sand",
+    "license": "CC0 https://polyhaven.com/license",
+    "encoding": "Lossless packed G actual diffuse/AO, R/B source normal XY; exact native 2048px source maps",
+    "sourceResolution": [
+      2048,
+      2048
+    ],
+    "parts": [
+      {
+        "file": "full-v119/chunks/gravelly_sand-road-2k.webp.part-000",
+        "bytes": 5000000,
+        "sha256": "d63f44c3699c4553d252a9ad983a64ba5ede83395fc553589b9a122317d8be42"
+      },
+      {
+        "file": "full-v119/chunks/gravelly_sand-road-2k.webp.part-001",
+        "bytes": 4887446,
+        "sha256": "210ce2ff388c1701e4c6250c3974f80fb94d50ec1c76f78c464e191e5fc76d01"
+      }
+    ]
+  },
+  {
+    "file": "full-v119/rocky_trail_02-road-2k.webp",
+    "sha256": "641d8118ba3ad6041d7547e93d6241ba30a412c902bf6bd65385d21b567e8b7e",
+    "bytes": 9477638,
+    "size": [
+      2048,
+      2048
+    ],
+    "source": "rocky_trail_02",
+    "license": "CC0 https://polyhaven.com/license",
+    "encoding": "Lossless packed G actual diffuse/AO, R/B source normal XY; exact native 2048px source maps",
+    "sourceResolution": [
+      2048,
+      2048
+    ],
+    "parts": [
+      {
+        "file": "full-v119/chunks/rocky_trail_02-road-2k.webp.part-000",
+        "bytes": 5000000,
+        "sha256": "6f131ad2f16379f1527826c2db97dafd8c902d0f7e8551321969e73daad4c714"
+      },
+      {
+        "file": "full-v119/chunks/rocky_trail_02-road-2k.webp.part-001",
+        "bytes": 4477638,
+        "sha256": "32baf59f5ff0bfb5b52ef29f55c562a834407deb6e5eb80d6529f107be90da0f"
+      }
+    ]
+  },
+  {
+    "file": "full-v119/snow_04-road-2k.webp",
+    "sha256": "34bb28c3c9532faf75f860c5832fb3cf31fea7667029f4da2a83ddecd0328794",
+    "bytes": 9299688,
+    "size": [
+      2048,
+      2048
+    ],
+    "source": "snow_04",
+    "license": "CC0 https://polyhaven.com/license",
+    "encoding": "Lossless packed G actual diffuse/AO, R/B source normal XY; exact native 2048px source maps",
+    "sourceResolution": [
+      2048,
+      2048
+    ],
+    "parts": [
+      {
+        "file": "full-v119/chunks/snow_04-road-2k.webp.part-000",
+        "bytes": 5000000,
+        "sha256": "71c0f205bf114be188f1b23482d3d32112f9fe170cc904ae941eb686e7b67ca8"
+      },
+      {
+        "file": "full-v119/chunks/snow_04-road-2k.webp.part-001",
+        "bytes": 4299688,
+        "sha256": "8f1e14c07c9d6e08b6bff9d0faff158394a4751ffa0477ff2eb16e83b01a0bc9"
+      }
+    ]
+  },
+  {
+    "file": "full-v119/brown_mud_rocks_01-road-2k.webp",
+    "sha256": "5c72d0deeabc64eed7be171e35b0c9e8c80c619a55e51b667682f55f34b568bb",
+    "bytes": 8791164,
+    "size": [
+      2048,
+      2048
+    ],
+    "source": "brown_mud_rocks_01",
+    "license": "CC0 https://polyhaven.com/license",
+    "encoding": "Lossless packed G actual diffuse/AO, R/B source normal XY; exact native 2048px source maps",
+    "sourceResolution": [
+      2048,
+      2048
+    ],
+    "parts": [
+      {
+        "file": "full-v119/chunks/brown_mud_rocks_01-road-2k.webp.part-000",
+        "bytes": 5000000,
+        "sha256": "e9570dbb826142b4ae4d033745395099fc9ad0a33f6d278f9135e9743f4908f4"
+      },
+      {
+        "file": "full-v119/chunks/brown_mud_rocks_01-road-2k.webp.part-001",
+        "bytes": 3791164,
+        "sha256": "d83eaef390798bd5632aa394e999644292176b6b630648355373a324a6cca63c"
+      }
+    ]
+  },
+  {
+    "file": "full-v119/leaves_forest_ground-ground-2k.jpg",
+    "sha256": "bda0ffc30570af7c067a3d6922cb1c7f31ada4fcece24b8f2cc4c5dde742e22c",
+    "bytes": 4253470,
+    "size": [
+      2048,
+      2048
+    ],
+    "source": "leaves_forest_ground",
+    "license": "CC0 https://polyhaven.com/license",
+    "encoding": "Publisher JPEG copied byte-exact; no resize/recompression",
+    "sourceResolution": [
+      2048,
+      2048
+    ],
+    "parts": [
+      {
+        "file": "full-v119/chunks/leaves_forest_ground-ground-2k.jpg.part-000",
+        "bytes": 4253470,
+        "sha256": "bda0ffc30570af7c067a3d6922cb1c7f31ada4fcece24b8f2cc4c5dde742e22c"
+      }
+    ]
+  },
+  {
+    "file": "full-v119/dry_ground_rocks-ground-2k.jpg",
+    "sha256": "ebfb8b98b48a4fcafac354d1e206944824c549e93ea6d977f69664f0dc3dbb6a",
+    "bytes": 3428360,
+    "size": [
+      2048,
+      2048
+    ],
+    "source": "dry_ground_rocks",
+    "license": "CC0 https://polyhaven.com/license",
+    "encoding": "Publisher JPEG copied byte-exact; no resize/recompression",
+    "sourceResolution": [
+      2048,
+      2048
+    ],
+    "parts": [
+      {
+        "file": "full-v119/chunks/dry_ground_rocks-ground-2k.jpg.part-000",
+        "bytes": 3428360,
+        "sha256": "ebfb8b98b48a4fcafac354d1e206944824c549e93ea6d977f69664f0dc3dbb6a"
+      }
+    ]
+  },
+  {
+    "file": "full-v119/snow_03-ground-2k.jpg",
+    "sha256": "5ea976f2bcfaebff4b725e4ca1fc02d4ffd9f5c2f972cb7ff10473991bf390f7",
+    "bytes": 2013889,
+    "size": [
+      2048,
+      2048
+    ],
+    "source": "snow_03",
+    "license": "CC0 https://polyhaven.com/license",
+    "encoding": "Publisher JPEG copied byte-exact; no resize/recompression",
+    "sourceResolution": [
+      2048,
+      2048
+    ],
+    "parts": [
+      {
+        "file": "full-v119/chunks/snow_03-ground-2k.jpg.part-000",
+        "bytes": 2013889,
+        "sha256": "5ea976f2bcfaebff4b725e4ca1fc02d4ffd9f5c2f972cb7ff10473991bf390f7"
+      }
+    ]
+  },
+  {
+    "file": "full-v119/mossy_rock-ground-2k.jpg",
+    "sha256": "98ecbd1d19953433f5909b79958992b1da2b45addbee772d1d4c27287f368499",
+    "bytes": 4535360,
+    "size": [
+      2048,
+      2048
+    ],
+    "source": "mossy_rock",
+    "license": "CC0 https://polyhaven.com/license",
+    "encoding": "Publisher JPEG copied byte-exact; no resize/recompression",
+    "sourceResolution": [
+      2048,
+      2048
+    ],
+    "parts": [
+      {
+        "file": "full-v119/chunks/mossy_rock-ground-2k.jpg.part-000",
+        "bytes": 4535360,
+        "sha256": "98ecbd1d19953433f5909b79958992b1da2b45addbee772d1d4c27287f368499"
+      }
+    ]
+  },
+  {
+    "file": "full-v119/rock_ground_02-ground-2k.jpg",
+    "sha256": "c8d35e03a2d2b2dfb39d686e44e45b9ceff3bdc5e9ed9e82393997b1d2a48880",
+    "bytes": 3469687,
+    "size": [
+      2048,
+      2048
+    ],
+    "source": "rock_ground_02",
+    "license": "CC0 https://polyhaven.com/license",
+    "encoding": "Publisher JPEG copied byte-exact; no resize/recompression",
+    "sourceResolution": [
+      2048,
+      2048
+    ],
+    "parts": [
+      {
+        "file": "full-v119/chunks/rock_ground_02-ground-2k.jpg.part-000",
+        "bytes": 3469687,
+        "sha256": "c8d35e03a2d2b2dfb39d686e44e45b9ceff3bdc5e9ed9e82393997b1d2a48880"
+      }
+    ]
+  },
+  {
+    "file": "full-v119/macro-ground-1k.webp",
+    "sha256": "ebfd17cd5a7649425878c4d4f9b6b5223a2651efe93f5c1ceada979e3755e389",
+    "bytes": 7592698,
+    "size": [
+      2080,
+      2080
+    ],
+    "source": [
+      "rocky_terrain_02",
+      "forrest_ground_01",
+      "aerial_rocks_04",
+      "snow_field_aerial"
+    ],
+    "license": "CC0 https://polyhaven.com/license",
+    "encoding": "Lossless 2\u00d72 atlas; 1040px cells, 1024 source-detail content + 8px wrapped gutters",
+    "sourceResolution": [
+      2048,
+      2048
+    ],
+    "tileResolution": [
+      1024,
+      1024
+    ],
+    "parts": [
+      {
+        "file": "full-v119/chunks/macro-ground-1k.webp.part-000",
+        "bytes": 5000000,
+        "sha256": "ac1ea8cce952715ec6da389b283193fd578649ff8acd03893e2de34b3ee26113"
+      },
+      {
+        "file": "full-v119/chunks/macro-ground-1k.webp.part-001",
+        "bytes": 2592698,
+        "sha256": "24b9838fee4aa66e57a62e65c6d2514dc56258e6936b785148b6900a9db134d6"
+      }
+    ]
+  },
+  {
+    "file": "full-v119/world-near-road-1k.webp",
+    "sha256": "59eb92c8b5f84a813deee9865c20b3e5e7a66bc6b69bf89330421506933eb6b4",
+    "bytes": 25957632,
+    "size": [
+      4160,
+      3120
+    ],
+    "source": [
+      "worn_asphalt",
+      "gravel_road",
+      "gravelly_sand",
+      "snow_04",
+      "brown_mud_rocks_01"
+    ],
+    "license": "CC0 https://polyhaven.com/license",
+    "encoding": "Five native-detail 1024px near road charts from 2K scans; other 25 original PBR charts retained pixel-exact; periodic gutters.",
+    "tiles": [
+      [
+        8,
+        8,
+        1024
+      ],
+      [
+        1048,
+        8,
+        1024
+      ],
+      [
+        2088,
+        8,
+        1024
+      ],
+      [
+        1048,
+        1048,
+        496
+      ],
+      [
+        3128,
+        8,
+        1024
+      ],
+      [
+        1560,
+        1048,
+        496
+      ],
+      [
+        1048,
+        1560,
+        496
+      ],
+      [
+        1560,
+        1560,
+        496
+      ],
+      [
+        2088,
+        1048,
+        496
+      ],
+      [
+        2600,
+        1048,
+        496
+      ],
+      [
+        8,
+        1048,
+        1024
+      ],
+      [
+        2088,
+        1560,
+        496
+      ],
+      [
+        2600,
+        1560,
+        496
+      ],
+      [
+        3128,
+        1048,
+        496
+      ],
+      [
+        3640,
+        1048,
+        496
+      ],
+      [
+        3128,
+        1560,
+        496
+      ],
+      [
+        3640,
+        1560,
+        496
+      ],
+      [
+        8,
+        2088,
+        496
+      ],
+      [
+        520,
+        2088,
+        496
+      ],
+      [
+        8,
+        2600,
+        496
+      ],
+      [
+        520,
+        2600,
+        496
+      ],
+      [
+        1048,
+        2088,
+        496
+      ],
+      [
+        1560,
+        2088,
+        496
+      ],
+      [
+        1048,
+        2600,
+        496
+      ],
+      [
+        1560,
+        2600,
+        496
+      ],
+      [
+        2088,
+        2088,
+        496
+      ],
+      [
+        2600,
+        2088,
+        496
+      ],
+      [
+        2088,
+        2600,
+        496
+      ],
+      [
+        2600,
+        2600,
+        496
+      ],
+      [
+        3128,
+        2088,
+        496
+      ]
+    ],
+    "parts": [
+      {
+        "file": "full-v119/chunks/world-near-road-1k.webp.part-000",
+        "bytes": 5000000,
+        "sha256": "f7adf887ebc418d040b5d8dc27b73a73c55258f388aeea5c1445d4a65694e1d0"
+      },
+      {
+        "file": "full-v119/chunks/world-near-road-1k.webp.part-001",
+        "bytes": 5000000,
+        "sha256": "4bc08c7ff898b7b11bc03ab5c47d28dd8b8ec99fef3cfa5dafbaf9219a74ea01"
+      },
+      {
+        "file": "full-v119/chunks/world-near-road-1k.webp.part-002",
+        "bytes": 5000000,
+        "sha256": "b54e2175b66ca1317d9edaee1b072bd5e60d271a23a52e9a02d4b38785e1c37b"
+      },
+      {
+        "file": "full-v119/chunks/world-near-road-1k.webp.part-003",
+        "bytes": 5000000,
+        "sha256": "3fb7a286a31f40e359644ddc793327b3e766825f916d78f0751fb9142ddf4417"
+      },
+      {
+        "file": "full-v119/chunks/world-near-road-1k.webp.part-004",
+        "bytes": 5000000,
+        "sha256": "37d49147e8b915503a15c0a85bce6900f2222cb32e200da00c96b2ede32295e1"
+      },
+      {
+        "file": "full-v119/chunks/world-near-road-1k.webp.part-005",
+        "bytes": 957632,
+        "sha256": "324ce509ad10fd451f743c9f3810b7ea1fa6a96088bc48e5db7c610683c89124"
+      }
+    ]
+  }
+]

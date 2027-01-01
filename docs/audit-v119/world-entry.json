@@ -1,0 +1,89 @@
+{
+  "passed": true,
+  "stages": [],
+  "cars": [
+    {
+      "id": "works",
+      "speedKmh": 60.67823104588795,
+      "draws": 834,
+      "maxTextureUnit": 31
+    },
+    {
+      "id": "a3",
+      "speedKmh": 61.066372512353134,
+      "draws": 1312,
+      "maxTextureUnit": 31
+    },
+    {
+      "id": "gr",
+      "speedKmh": 64.97288979531675,
+      "draws": 1784,
+      "maxTextureUnit": 31
+    },
+    {
+      "id": "i20",
+      "speedKmh": 57.32383563669934,
+      "draws": 2250,
+      "maxTextureUnit": 31
+    },
+    {
+      "id": "bmw",
+      "speedKmh": 51.215695631339266,
+      "draws": 2719,
+      "maxTextureUnit": 31
+    },
+    {
+      "id": "ferrari",
+      "speedKmh": 69.70753883263174,
+      "draws": 3185,
+      "maxTextureUnit": 31
+    },
+    {
+      "id": "supra",
+      "speedKmh": 39.92533889245037,
+      "draws": 3186,
+      "maxTextureUnit": 31
+    }
+  ],
+  "worldTextureHits": [
+    {
+      "file": "openworld/world-surfaces-cc0-v66.webp",
+      "size": [
+        4160,
+        3120
+      ],
+      "source": "site",
+      "bytes": 25957632
+    },
+    {
+      "file": "openworld/world-macro-ground-v110.webp",
+      "size": [
+        2080,
+        2080
+      ],
+      "source": "site",
+      "bytes": 7592698
+    },
+    {
+      "file": "scenery/stone-6a65085fccd80e.webp",
+      "size": [
+        2048,
+        2048
+      ],
+      "source": "site",
+      "bytes": 4535360
+    },
+    {
+      "file": "scenery/shingle-3f5f5cf461f030.webp",
+      "size": [
+        2048,
+        2048
+      ],
+      "source": "site",
+      "bytes": 3469687
+    }
+  ],
+  "worldTextureFallbacks": [],
+  "uniqueShaderPairs": 44,
+  "method": "production HTML asset loading, physics and garage with instrumented WebGL; hard 32-unit activeTexture gate; native image checks separate"
+}

@@ -1,0 +1,312 @@
+{
+  "method": "Matched actual game WebGL command stream executed synchronously by native Mesa llvmpipe software GLES; output 1280\u00d7720 with 960\u00d7540 internal, High iGPU profile. 24 measured frames per fixture with 12 warmup frames; sequential alternated A/B and B/A, pinned to CPUs 0\u20133; not physical GPU FPS; CPU dispatch overhead included. Same actual car/road/weather/camera input; no benchmarking panel.",
+  "beforeCombinedFps": 7.1849089910305635,
+  "afterCombinedFps": 7.072223550622312,
+  "deltaPercent": -1.5683628080595646,
+  "fixtures": [
+    {
+      "fixture": "Fir Pass (wet chase)",
+      "before": {
+        "software": {
+          "count": 24,
+          "meanMs": 225.3247453332866,
+          "p50Ms": 215.93826599996646,
+          "p95Ms": 262.148859499996,
+          "p99Ms": 315.5294119900623,
+          "maxMs": 331.12780200008274,
+          "over16ms": 24,
+          "completedSoftwareFramesPerSecond": 4.438038966917997,
+          "onePercentLowSoftware": 3.0199819947457933,
+          "drawsP50": 262.0,
+          "trianglesP50": 304866.5,
+          "uploadedBytesP50": 382736.0,
+          "uniformsP50": 128.0
+        },
+        "resourceEstimate": {
+          "output": [
+            1280,
+            720
+          ],
+          "maxTextureUnit": 31,
+          "peakDecodedTexturesMiB": 351.44,
+          "peakBuffersMiB": 41.5,
+          "peakTotalKnownMiB": 397.81,
+          "finalTextureMiB": 338.72,
+          "finalBufferMiB": 41.5,
+          "frameCount": 24
+        },
+        "renderSize": [
+          960,
+          540
+        ],
+        "profile": "High",
+        "glErrors": 0
+      },
+      "after": {
+        "software": {
+          "count": 24,
+          "meanMs": 200.05187266664848,
+          "p50Ms": 198.51054649996058,
+          "p95Ms": 221.50015199997597,
+          "p99Ms": 248.06890503012255,
+          "maxMs": 255.79374000017197,
+          "over16ms": 24,
+          "completedSoftwareFramesPerSecond": 4.998703519593268,
+          "onePercentLowSoftware": 3.909399815645714,
+          "drawsP50": 261.0,
+          "trianglesP50": 303921.5,
+          "uploadedBytesP50": 382864.0,
+          "uniformsP50": 128.0
+        },
+        "resourceEstimate": {
+          "output": [
+            1280,
+            720
+          ],
+          "maxTextureUnit": 31,
+          "peakDecodedTexturesMiB": 415.44,
+          "peakBuffersMiB": 41.5,
+          "peakTotalKnownMiB": 461.81,
+          "finalTextureMiB": 402.72,
+          "finalBufferMiB": 41.5,
+          "frameCount": 24
+        },
+        "renderSize": [
+          960,
+          540
+        ],
+        "profile": "High",
+        "glErrors": 0
+      },
+      "fpsDeltaPercent": 12.63
+    },
+    {
+      "fixture": "Ouninpohja (roof)",
+      "before": {
+        "software": {
+          "count": 24,
+          "meanMs": 115.96798262500367,
+          "p50Ms": 115.06763949989818,
+          "p95Ms": 127.57274745018775,
+          "p99Ms": 131.40089087004526,
+          "maxMs": 132.39242800000284,
+          "over16ms": 24,
+          "completedSoftwareFramesPerSecond": 8.62306972462925,
+          "onePercentLowSoftware": 7.553302066489622,
+          "drawsP50": 148.5,
+          "trianglesP50": 216601.5,
+          "uploadedBytesP50": 253656.0,
+          "uniformsP50": 110.0
+        },
+        "resourceEstimate": {
+          "output": [
+            1280,
+            720
+          ],
+          "maxTextureUnit": 31,
+          "peakDecodedTexturesMiB": 364.07,
+          "peakBuffersMiB": 47.76,
+          "peakTotalKnownMiB": 416.69,
+          "finalTextureMiB": 351.17,
+          "finalBufferMiB": 47.76,
+          "frameCount": 24
+        },
+        "renderSize": [
+          960,
+          540
+        ],
+        "profile": "High",
+        "glErrors": 0
+      },
+      "after": {
+        "software": {
+          "count": 24,
+          "meanMs": 138.55633283334137,
+          "p50Ms": 132.57460150009592,
+          "p95Ms": 164.72427039993818,
+          "p99Ms": 188.725831459858,
+          "maxMs": 195.88674299984632,
+          "over16ms": 24,
+          "completedSoftwareFramesPerSecond": 7.217281083808866,
+          "onePercentLowSoftware": 5.104990693529396,
+          "drawsP50": 148.5,
+          "trianglesP50": 216607.5,
+          "uploadedBytesP50": 253784.0,
+          "uniformsP50": 110.0
+        },
+        "resourceEstimate": {
+          "output": [
+            1280,
+            720
+          ],
+          "maxTextureUnit": 31,
+          "peakDecodedTexturesMiB": 428.74,
+          "peakBuffersMiB": 47.76,
+          "peakTotalKnownMiB": 481.36,
+          "finalTextureMiB": 415.84,
+          "finalBufferMiB": 47.76,
+          "frameCount": 24
+        },
+        "renderSize": [
+          960,
+          540
+        ],
+        "profile": "High",
+        "glErrors": 0
+      },
+      "fpsDeltaPercent": -16.3
+    },
+    {
+      "fixture": "Sweet Lamb (mud chase)",
+      "before": {
+        "software": {
+          "count": 24,
+          "meanMs": 102.26186991667419,
+          "p50Ms": 101.62806949995229,
+          "p95Ms": 111.4689052499557,
+          "p99Ms": 119.34401944001365,
+          "maxMs": 121.55153000003338,
+          "over16ms": 24,
+          "completedSoftwareFramesPerSecond": 9.77881590484144,
+          "onePercentLowSoftware": 8.226963494410358,
+          "drawsP50": 83.5,
+          "trianglesP50": 204249.0,
+          "uploadedBytesP50": 204264.0,
+          "uniformsP50": 130.0
+        },
+        "resourceEstimate": {
+          "output": [
+            1280,
+            720
+          ],
+          "maxTextureUnit": 31,
+          "peakDecodedTexturesMiB": 365.44,
+          "peakBuffersMiB": 45.26,
+          "peakTotalKnownMiB": 415.56,
+          "finalTextureMiB": 352.72,
+          "finalBufferMiB": 45.26,
+          "frameCount": 24
+        },
+        "renderSize": [
+          960,
+          540
+        ],
+        "profile": "High",
+        "glErrors": 0
+      },
+      "after": {
+        "software": {
+          "count": 24,
+          "meanMs": 106.37183483331114,
+          "p50Ms": 104.37296699990384,
+          "p95Ms": 129.5360886000935,
+          "p99Ms": 131.1189605099844,
+          "maxMs": 131.26732499995342,
+          "over16ms": 24,
+          "completedSoftwareFramesPerSecond": 9.400984777286576,
+          "onePercentLowSoftware": 7.618042037501373,
+          "drawsP50": 83.5,
+          "trianglesP50": 204249.0,
+          "uploadedBytesP50": 204264.0,
+          "uniformsP50": 130.0
+        },
+        "resourceEstimate": {
+          "output": [
+            1280,
+            720
+          ],
+          "maxTextureUnit": 31,
+          "peakDecodedTexturesMiB": 430.11,
+          "peakBuffersMiB": 45.26,
+          "peakTotalKnownMiB": 480.24,
+          "finalTextureMiB": 417.39,
+          "finalBufferMiB": 45.26,
+          "frameCount": 24
+        },
+        "renderSize": [
+          960,
+          540
+        ],
+        "profile": "High",
+        "glErrors": 0
+      },
+      "fpsDeltaPercent": -3.86
+    },
+    {
+      "fixture": "Pinehaven (Open World chase)",
+      "before": {
+        "software": {
+          "count": 24,
+          "meanMs": 113.16783312499486,
+          "p50Ms": 110.6374239999468,
+          "p95Ms": 123.54419585009282,
+          "p99Ms": 124.45227816006764,
+          "maxMs": 124.62533200005055,
+          "over16ms": 24,
+          "completedSoftwareFramesPerSecond": 8.83643321945991,
+          "onePercentLowSoftware": 8.024050840639642,
+          "drawsP50": 76.0,
+          "trianglesP50": 253370.5,
+          "uploadedBytesP50": 201600.0,
+          "uniformsP50": 128.5
+        },
+        "resourceEstimate": {
+          "output": [
+            1280,
+            720
+          ],
+          "maxTextureUnit": 30,
+          "peakDecodedTexturesMiB": 382.18,
+          "peakBuffersMiB": 98.89,
+          "peakTotalKnownMiB": 471.64,
+          "finalTextureMiB": 369.68,
+          "finalBufferMiB": 98.89,
+          "frameCount": 24
+        },
+        "renderSize": [
+          960,
+          540
+        ],
+        "profile": "High",
+        "glErrors": 0
+      },
+      "after": {
+        "software": {
+          "count": 24,
+          "meanMs": 120.61294062500376,
+          "p50Ms": 117.27907099987078,
+          "p95Ms": 138.87310110003455,
+          "p99Ms": 160.51537658998086,
+          "maxMs": 166.75048499996592,
+          "over16ms": 24,
+          "completedSoftwareFramesPerSecond": 8.290984324054314,
+          "onePercentLowSoftware": 5.9969840567492465,
+          "drawsP50": 76.0,
+          "trianglesP50": 253370.5,
+          "uploadedBytesP50": 201600.0,
+          "uniformsP50": 128.5
+        },
+        "resourceEstimate": {
+          "output": [
+            1280,
+            720
+          ],
+          "maxTextureUnit": 30,
+          "peakDecodedTexturesMiB": 456.87,
+          "peakBuffersMiB": 98.89,
+          "peakTotalKnownMiB": 546.32,
+          "finalTextureMiB": 444.37,
+          "finalBufferMiB": 98.89,
+          "frameCount": 24
+        },
+        "renderSize": [
+          960,
+          540
+        ],
+        "profile": "High",
+        "glErrors": 0
+      },
+      "fpsDeltaPercent": -6.17
+    }
+  ]
+}

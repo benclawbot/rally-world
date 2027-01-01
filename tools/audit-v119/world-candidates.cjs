@@ -1,0 +1,16 @@
+const fs=require('fs'),vm=require('vm'),zlib=require('zlib');
+const src=fs.readFileSync('dist/rally.js','utf8'),c={console,TextDecoder,URLSearchParams,location:{search:'?mode=world&graphics=high&qa=1'},matchMedia:()=>({matches:false}),innerWidth:1280,innerHeight:720,devicePixelRatio:1,addEventListener(){},performance,atob:s=>Buffer.from(s,'base64').toString('binary'),Math,Float32Array,Float64Array,Uint8Array,ArrayBuffer};
+vm.createContext(c);vm.runInContext(src.slice(0,src.indexOf('var Cn='))+';globalThis.qa={RallyWorld,WorldRender,RallyStage,RallyProcTrees,RallyNaturalTrees,RallyForestHLOD,WorldUnderstory,PROC_MESH};})();',c);
+const Q=c.qa,raw=f=>{const b=zlib.gunzipSync(fs.readFileSync('dist/assets/'+f+'.gz'));return b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength)},json=f=>JSON.parse(fs.readFileSync('dist/assets/'+f));
+Q.RallyProcTrees.build(Q.RallyNaturalTrees.build(Q.RallyStage.compactTreeMeshes(raw('plants.raw'),json('plants.json')),null,true),null,true,raw(Q.PROC_MESH));const cards=Q.RallyProcTrees.cardMeta(json('forest.json')),world=Q.RallyWorld.get(),h=Q.RallyForestHLOD;
+const X=Number(process.env.WORLD_X||-11246),Z=Number(process.env.WORLD_Z||-2602),ix=Math.floor(X/256),iz=Math.floor(Z/256),start=performance.now();
+let roots=0,candidates=0,tiles=0;const out=[];
+for(let xx=ix-5;xx<=ix+5;xx++)for(let zz=iz-5;zz<=iz+5;zz++){const d=Math.hypot((xx+.5)*256-X,(zz+.5)*256-Z);if(d>1450||d<350)continue;tiles++;const ps=Q.WorldRender.features(world,xx,zz,{},{far:false}).filter(p=>p.kind==='tree'&&p.group<10&&p.biome!=='desert'&&p.biome!=='canyon'),records=[];
+const bins=new Map();
+for(const p of ps){const crown=Q.WorldUnderstory.canopy(p,p.biome),g=crown?.group??p.group,wide=p.scale*(crown?.width??1),hi=p.scale*(crown?.height??1),tint=p.tint*(crown?.tint??1),f=Q.RallyProcTrees.worldCard(g,p.biome,cards[g]);if(!f||g>=10)continue;const r=f[0]*wide,height=f[1]*hi;if(r<.5||height<2)continue;const q=h.record(p.x,p.z,p.y,r,height,f[2]*hi,g,[tint,tint,tint]);const k=Math.floor(p.x/64)+':'+Math.floor(p.z/64),a=Math.sin(p.x*12.9898+p.z*78.233)*43758.5453;q.rank=a-Math.floor(a);if(!bins.has(k)||bins.get(k).rank>q.rank)bins.set(k,q);records.push(q);}
+for(const q of bins.values())q.keeper=true;roots+=records.length;
+const clear=(b,x,z)=>{const r=.5*Math.hypot(b[3]-b[0],b[4]-b[1]),road=world.nearestRoad(x,z,r+25);if(road&&road.distance<r+(road.width||road.edge?.width||8)*.5+7)return false;for(const [u,v] of [[x,z],[b[0],b[1]],[b[0],b[4]],[b[3],b[1]],[b[3],b[4]],[x,b[1]],[x,b[4]],[b[0],z],[b[3],z]])if(world.lakeAt?.(u,v)?.water)return false;return true;}
+const H=h.build(records,clear,64,128);candidates+=H.candidates;
+for(const p of H.parents)for(const n of [p,...p.children])if(n.proxy){const v=n.proxy,dist=Math.hypot(v.data[0]-X,v.data[1]-Z);const survivors=n.rows.filter(q=>{const d=Math.hypot(q.x-X,q.y-Z),a=Math.max(0,Math.min(1,(d-134-670*((1-q.rank)/.85)**2)/58));return d<1250&&(q.keeper||q.rank<.15||1-a*a*(3-2*a)>.025)}).length;out.push({x:v.data[0],z:v.data[1],y:v.data[2],size:v.size,n:v.n,err:v.error,coverage:v.occupied,density:v.density,dist,survivors});}
+}
+out.sort((a,b)=>b.survivors-a.survivors);console.log(JSON.stringify({tiles,roots,candidates,ms:performance.now()-start,top:out.slice(0,15)},null,2));

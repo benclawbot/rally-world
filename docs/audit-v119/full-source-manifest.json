@@ -1,0 +1,353 @@
+[
+  {
+    "asset": "gravel_road",
+    "role": "ao",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/gravel_road/gravel_road_ao_2k.jpg",
+    "sha256": "09fa2cf680b55b7d42ca4b0aef6d6a36bc9346681e6d3767f7d01532c31468e2",
+    "bytes": 1452789,
+    "resolution": [
+      2048,
+      2048
+    ],
+    "license": "CC0 https://polyhaven.com/license",
+    "file": "gravel_road_ao_2k.jpg"
+  },
+  {
+    "asset": "gravel_road",
+    "role": "nor_gl",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/gravel_road/gravel_road_nor_gl_2k.jpg",
+    "sha256": "4fc9dfc7ebfe58e531225dc55b9c89d89c1abb51670e62da086f2a8fa4fb71db",
+    "bytes": 3613956,
+    "resolution": [
+      2048,
+      2048
+    ],
+    "license": "CC0 https://polyhaven.com/license",
+    "file": "gravel_road_nor_gl_2k.jpg"
+  },
+  {
+    "asset": "worn_asphalt",
+    "role": "diff",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/worn_asphalt/worn_asphalt_diff_2k.jpg",
+    "sha256": "8313d3f8d25515d6ef0be59d461cdeb0feb484694eae385711ecf688c0afa4de",
+    "bytes": 3573942,
+    "resolution": [
+      2048,
+      2048
+    ],
+    "license": "CC0 https://polyhaven.com/license",
+    "file": "worn_asphalt_diff_2k.jpg"
+  },
+  {
+    "asset": "worn_asphalt",
+    "role": "nor_gl",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/worn_asphalt/worn_asphalt_nor_gl_2k.jpg",
+    "sha256": "114db3391e7d74c03758b06c8af2901a2c9392cf4cb37e7a8a3254a3235ce63e",
+    "bytes": 5863366,
+    "resolution": [
+      2048,
+      2048
+    ],
+    "license": "CC0 https://polyhaven.com/license",
+    "file": "worn_asphalt_nor_gl_2k.jpg"
+  },
+  {
+    "asset": "gravelly_sand",
+    "role": "nor_gl",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/gravelly_sand/gravelly_sand_nor_gl_2k.jpg",
+    "sha256": "191985454de9403961aab2a6ffd33b6ca1e4c2715712e03f3c928a8140322719",
+    "bytes": 5955314,
+    "resolution": [
+      2048,
+      2048
+    ],
+    "license": "CC0 https://polyhaven.com/license",
+    "file": "gravelly_sand_nor_gl_2k.jpg"
+  },
+  {
+    "asset": "worn_asphalt",
+    "role": "ao",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/worn_asphalt/worn_asphalt_ao_2k.jpg",
+    "sha256": "9ffc3abc0ce840ab6bfc9e19aad40d5011a02f7c2f4095742dd048ca8afa34d1",
+    "bytes": 4367024,
+    "resolution": [
+      2048,
+      2048
+    ],
+    "license": "CC0 https://polyhaven.com/license",
+    "file": "worn_asphalt_ao_2k.jpg"
+  },
+  {
+    "asset": "gravel_road",
+    "role": "diff",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/gravel_road/gravel_road_diff_2k.jpg",
+    "sha256": "6313bb65816f2890a247cb9a5bae003ddef98cf55099d5abaf543a88e0ab3180",
+    "bytes": 2871851,
+    "resolution": [
+      2048,
+      2048
+    ],
+    "license": "CC0 https://polyhaven.com/license",
+    "file": "gravel_road_diff_2k.jpg"
+  },
+  {
+    "asset": "gravelly_sand",
+    "role": "diff",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/gravelly_sand/gravelly_sand_diff_2k.jpg",
+    "sha256": "cdab7130a67bc70f8c241b9ab2cd41b731d2baf1ec533939a333573b80070dd6",
+    "bytes": 4402825,
+    "resolution": [
+      2048,
+      2048
+    ],
+    "license": "CC0 https://polyhaven.com/license",
+    "file": "gravelly_sand_diff_2k.jpg"
+  },
+  {
+    "asset": "snow_04",
+    "role": "ao",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/snow_04/snow_04_ao_2k.jpg",
+    "sha256": "631d9e8858f56c59b1b23d1fac971c20cd6a6590f52350c6f066457cbee03598",
+    "bytes": 2493937,
+    "resolution": [
+      2048,
+      2048
+    ],
+    "license": "CC0 https://polyhaven.com/license",
+    "file": "snow_04_ao_2k.jpg"
+  },
+  {
+    "asset": "snow_04",
+    "role": "diff",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/snow_04/snow_04_diff_2k.jpg",
+    "sha256": "55c177721e73bce85642115034f51c9116e2ed99911b465433fb55f07cc3e91f",
+    "bytes": 2095101,
+    "resolution": [
+      2048,
+      2048
+    ],
+    "license": "CC0 https://polyhaven.com/license",
+    "file": "snow_04_diff_2k.jpg"
+  },
+  {
+    "asset": "snow_04",
+    "role": "nor_gl",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/snow_04/snow_04_nor_gl_2k.jpg",
+    "sha256": "099a0d76d4fca6dc49c297ff4b5d8e3128a3c2660fe901022070683e41550772",
+    "bytes": 5815506,
+    "resolution": [
+      2048,
+      2048
+    ],
+    "license": "CC0 https://polyhaven.com/license",
+    "file": "snow_04_nor_gl_2k.jpg"
+  },
+  {
+    "asset": "rocky_trail_02",
+    "role": "ao",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rocky_trail_02/rocky_trail_02_ao_2k.jpg",
+    "sha256": "55375998b189710b1f980fcbd85fee623350a362136b5b5060ce9acc7eac8570",
+    "bytes": 3824074,
+    "resolution": [
+      2048,
+      2048
+    ],
+    "license": "CC0 https://polyhaven.com/license",
+    "file": "rocky_trail_02_ao_2k.jpg"
+  },
+  {
+    "asset": "brown_mud_rocks_01",
+    "role": "diff",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brown_mud_rocks_01/brown_mud_rocks_01_diff_2k.jpg",
+    "sha256": "aa4b314c8e488c2d3d0db399e1023420ffb2198293f7ed07441bde7e70c8c57e",
+    "bytes": 3144138,
+    "resolution": [
+      2048,
+      2048
+    ],
+    "license": "CC0 https://polyhaven.com/license",
+    "file": "brown_mud_rocks_01_diff_2k.jpg"
+  },
+  {
+    "asset": "rocky_trail_02",
+    "role": "nor_gl",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rocky_trail_02/rocky_trail_02_nor_gl_2k.jpg",
+    "sha256": "d85fc706716b921e1511b5dc0730ed820c904fe68603605a161095501622c0dd",
+    "bytes": 5696654,
+    "resolution": [
+      2048,
+      2048
+    ],
+    "license": "CC0 https://polyhaven.com/license",
+    "file": "rocky_trail_02_nor_gl_2k.jpg"
+  },
+  {
+    "asset": "rocky_trail_02",
+    "role": "diff",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rocky_trail_02/rocky_trail_02_diff_2k.jpg",
+    "sha256": "d755ac6c70729afce6bb78b9a265d16bdf599ece64f4f079d681433e77bb24a9",
+    "bytes": 3513677,
+    "resolution": [
+      2048,
+      2048
+    ],
+    "license": "CC0 https://polyhaven.com/license",
+    "file": "rocky_trail_02_diff_2k.jpg"
+  },
+  {
+    "asset": "gravelly_sand",
+    "role": "ao",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/gravelly_sand/gravelly_sand_ao_2k.jpg",
+    "sha256": "e98b986061c0919cb09cf7494cf142094c602690e496752cc2a876b3f0a32a71",
+    "bytes": 3569842,
+    "resolution": [
+      2048,
+      2048
+    ],
+    "license": "CC0 https://polyhaven.com/license",
+    "file": "gravelly_sand_ao_2k.jpg"
+  },
+  {
+    "asset": "brown_mud_rocks_01",
+    "role": "ao",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brown_mud_rocks_01/brown_mud_rocks_01_ao_2k.jpg",
+    "sha256": "26288e6c3bd03f5624126e3c2fdda6d4805c778e1475e62ea8957909a672d7ec",
+    "bytes": 1277613,
+    "resolution": [
+      2048,
+      2048
+    ],
+    "license": "CC0 https://polyhaven.com/license",
+    "file": "brown_mud_rocks_01_ao_2k.jpg"
+  },
+  {
+    "asset": "leaves_forest_ground",
+    "role": "diff",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/leaves_forest_ground/leaves_forest_ground_diff_2k.jpg",
+    "sha256": "bda0ffc30570af7c067a3d6922cb1c7f31ada4fcece24b8f2cc4c5dde742e22c",
+    "bytes": 4253470,
+    "resolution": [
+      2048,
+      2048
+    ],
+    "license": "CC0 https://polyhaven.com/license",
+    "file": "leaves_forest_ground_diff_2k.jpg"
+  },
+  {
+    "asset": "dry_ground_rocks",
+    "role": "diff",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dry_ground_rocks/dry_ground_rocks_diff_2k.jpg",
+    "sha256": "ebfb8b98b48a4fcafac354d1e206944824c549e93ea6d977f69664f0dc3dbb6a",
+    "bytes": 3428360,
+    "resolution": [
+      2048,
+      2048
+    ],
+    "license": "CC0 https://polyhaven.com/license",
+    "file": "dry_ground_rocks_diff_2k.jpg"
+  },
+  {
+    "asset": "snow_03",
+    "role": "diff",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/snow_03/snow_03_diff_2k.jpg",
+    "sha256": "5ea976f2bcfaebff4b725e4ca1fc02d4ffd9f5c2f972cb7ff10473991bf390f7",
+    "bytes": 2013889,
+    "resolution": [
+      2048,
+      2048
+    ],
+    "license": "CC0 https://polyhaven.com/license",
+    "file": "snow_03_diff_2k.jpg"
+  },
+  {
+    "asset": "rocky_terrain_02",
+    "role": "diff",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rocky_terrain_02/rocky_terrain_02_diff_2k.jpg",
+    "sha256": "9b042fe0618ffbc3650592456d7d8d265ba9a1cb5ce802f5f1d86b7ee79508a1",
+    "bytes": 3232826,
+    "resolution": [
+      2048,
+      2048
+    ],
+    "license": "CC0 https://polyhaven.com/license",
+    "file": "rocky_terrain_02_diff_2k.jpg"
+  },
+  {
+    "asset": "mossy_rock",
+    "role": "diff",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/mossy_rock/mossy_rock_diff_2k.jpg",
+    "sha256": "98ecbd1d19953433f5909b79958992b1da2b45addbee772d1d4c27287f368499",
+    "bytes": 4535360,
+    "resolution": [
+      2048,
+      2048
+    ],
+    "license": "CC0 https://polyhaven.com/license",
+    "file": "mossy_rock_diff_2k.jpg"
+  },
+  {
+    "asset": "rock_ground_02",
+    "role": "diff",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_ground_02/rock_ground_02_diff_2k.jpg",
+    "sha256": "c8d35e03a2d2b2dfb39d686e44e45b9ceff3bdc5e9ed9e82393997b1d2a48880",
+    "bytes": 3469687,
+    "resolution": [
+      2048,
+      2048
+    ],
+    "license": "CC0 https://polyhaven.com/license",
+    "file": "rock_ground_02_diff_2k.jpg"
+  },
+  {
+    "asset": "brown_mud_rocks_01",
+    "role": "nor_gl",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brown_mud_rocks_01/brown_mud_rocks_01_nor_gl_2k.jpg",
+    "sha256": "23bdf3ea51a396379183e01e5899e62cedcda151c5eb1cd9af95330330feca82",
+    "bytes": 4213708,
+    "resolution": [
+      2048,
+      2048
+    ],
+    "license": "CC0 https://polyhaven.com/license",
+    "file": "brown_mud_rocks_01_nor_gl_2k.jpg"
+  },
+  {
+    "asset": "aerial_rocks_04",
+    "role": "diff",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/aerial_rocks_04/aerial_rocks_04_diff_2k.jpg",
+    "sha256": "774f50923f9c05c5011654bffc0f85240082c4b566393961c326ccbcb87e26c0",
+    "bytes": 3001368,
+    "resolution": [
+      2048,
+      2048
+    ],
+    "license": "CC0 https://polyhaven.com/license",
+    "file": "aerial_rocks_04_diff_2k.jpg"
+  },
+  {
+    "asset": "forrest_ground_01",
+    "role": "diff",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/forrest_ground_01/forrest_ground_01_diff_2k.jpg",
+    "sha256": "e4d557ff61a0b42712a58e8a2e91c6010738977d4e172b7af47abd7d406ae735",
+    "bytes": 3077552,
+    "resolution": [
+      2048,
+      2048
+    ],
+    "license": "CC0 https://polyhaven.com/license",
+    "file": "forrest_ground_01_diff_2k.jpg"
+  },
+  {
+    "asset": "snow_field_aerial",
+    "role": "col",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/snow_field_aerial/snow_field_aerial_col_2k.jpg",
+    "sha256": "aa52efea36819ea5bdbefad370cbcd587952f622eb526218bcfa0c72c3fd047a",
+    "bytes": 2769596,
+    "resolution": [
+      2048,
+      2048
+    ],
+    "license": "CC0 https://polyhaven.com/license",
+    "file": "snow_field_aerial_col_2k.jpg"
+  }
+]

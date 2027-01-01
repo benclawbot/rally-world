@@ -1,0 +1,48 @@
+[
+  {
+    "material": "worn_asphalt-road-2k.webp",
+    "changedPixelsPercent": 61.28317901234568,
+    "MAE": 1.9532349537037037,
+    "beforeAfter": [
+      {
+        "size": [
+          1024,
+          1024
+        ],
+        "uploadMipMs": 55.531538999957775,
+        "drawMs20Average": 3.3396528500020395
+      },
+      {
+        "size": [
+          2048,
+          2048
+        ],
+        "uploadMipMs": 16.952790000004825,
+        "drawMs20Average": 4.331014650006182
+      }
+    ]
+  },
+  {
+    "material": "gravel_road-road-2k.webp",
+    "changedPixelsPercent": 46.53472222222222,
+    "MAE": 1.4186863425925926,
+    "beforeAfter": [
+      {
+        "size": [
+          1024,
+          1024
+        ],
+        "uploadMipMs": 2.070255000035104,
+        "drawMs20Average": 3.317980250005803
+      },
+      {
+        "size": [
+          2048,
+          2048
+        ],
+        "uploadMipMs": 25.087388999963878,
+        "drawMs20Average": 4.631102249993546
+      }
+    ]
+  }
+]

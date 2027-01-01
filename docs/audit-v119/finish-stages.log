@@ -1,0 +1,182 @@
+[
+  {
+    "id": "fir-pass",
+    "length": 1850,
+    "time": 123.88,
+    "replayTime": 123.883,
+    "frames": 14868,
+    "MB": 3.4,
+    "matchedKeyframes": 60,
+    "replayPoseChecks": 24,
+    "finishQA": {
+      "duration": 4.055275805852048,
+      "finishProjectionChecks": 99,
+      "minDepth": 3.7256949475724923,
+      "peakEdge": 0.8168695198239394,
+      "staticDrift": 0,
+      "startDist": 32.110568774220326,
+      "closest": 5.543804694480084,
+      "endDist": 31.208910832351116,
+      "closestTime": 121.85569543045196,
+      "finishSpeed": 56.81461603523821
+    }
+  },
+  {
+    "id": "ouninpohja",
+    "length": 2160,
+    "time": 146.82,
+    "replayTime": 146.817,
+    "frames": 17620,
+    "MB": 4.08,
+    "matchedKeyframes": 71,
+    "replayPoseChecks": 24,
+    "finishQA": {
+      "duration": 3.667787000062532,
+      "finishProjectionChecks": 99,
+      "minDepth": 3.203293096557445,
+      "peakEdge": 0.8314733397687613,
+      "staticDrift": 0,
+      "startDist": 32.49887590008326,
+      "closest": 4.966034299538403,
+      "endDist": 32.26214228345879,
+      "closestTime": 144.98277316666622,
+      "finishSpeed": 62.81716905318383
+    }
+  },
+  {
+    "id": "fafe",
+    "length": 1880,
+    "time": 133.08,
+    "replayTime": 133.083,
+    "frames": 15972,
+    "MB": 3.63,
+    "matchedKeyframes": 64,
+    "replayPoseChecks": 24,
+    "finishQA": {
+      "duration": 3.7572350796854153,
+      "finishProjectionChecks": 99,
+      "minDepth": 3.10625591756434,
+      "peakEdge": 0.8051303431855636,
+      "staticDrift": 0,
+      "startDist": 32.468938131791035,
+      "closest": 4.961817385424219,
+      "endDist": 32.299970078651356,
+      "closestTime": 131.20471579353392,
+      "finishSpeed": 61.31894374315952
+    }
+  },
+  {
+    "id": "monte-lerno",
+    "length": 2050,
+    "time": 182.62,
+    "replayTime": 182.625,
+    "frames": 21917,
+    "MB": 4.98,
+    "matchedKeyframes": 88,
+    "replayPoseChecks": 24,
+    "finishQA": {
+      "duration": 4.0125176908040885,
+      "finishProjectionChecks": 99,
+      "minDepth": 3.1483129819453097,
+      "peakEdge": 0.8600000000000054,
+      "staticDrift": 0,
+      "startDist": 32.876041375746965,
+      "closest": 4.930530674117025,
+      "endDist": 32.72092701019105,
+      "closestTime": 180.6187411545962,
+      "finishSpeed": 57.42029647575366
+    }
+  },
+  {
+    "id": "turini-entrevaux",
+    "length": 1960,
+    "time": 165.34,
+    "replayTime": 165.342,
+    "frames": 19843,
+    "MB": 4.53,
+    "matchedKeyframes": 80,
+    "replayPoseChecks": 24,
+    "finishQA": {
+      "duration": 3.673328661944282,
+      "finishProjectionChecks": 99,
+      "minDepth": 3.6520691658037094,
+      "peakEdge": 0.8600000000000062,
+      "staticDrift": 0,
+      "startDist": 32.64471612080896,
+      "closest": 5.394128170602749,
+      "endDist": 32.54608451926533,
+      "closestTime": 163.50500233570847,
+      "finishSpeed": 62.72238050643641
+    }
+  },
+  {
+    "id": "vargasen",
+    "length": 2240,
+    "time": 160.18,
+    "replayTime": 160.183,
+    "frames": 19224,
+    "MB": 4.3,
+    "matchedKeyframes": 77,
+    "replayPoseChecks": 24,
+    "finishQA": {
+      "duration": 4.248152306248784,
+      "finishProjectionChecks": 99,
+      "minDepth": 2.6137202623797293,
+      "peakEdge": 0.8600000000000316,
+      "staticDrift": 0,
+      "startDist": 32.28761359725139,
+      "closest": 4.839498964722291,
+      "endDist": 32.352746224732655,
+      "closestTime": 158.05925718022758,
+      "finishSpeed": 54.23244274807356
+    }
+  },
+  {
+    "id": "panzerplatte",
+    "length": 2000,
+    "time": 153.58,
+    "replayTime": 153.583,
+    "frames": 18432,
+    "MB": 4.08,
+    "matchedKeyframes": 74,
+    "replayPoseChecks": 24,
+    "finishQA": {
+      "duration": 3.670070589830516,
+      "finishProjectionChecks": 99,
+      "minDepth": 2.638157536818312,
+      "peakEdge": 0.8600000000000184,
+      "staticDrift": 0,
+      "startDist": 32.588686792262486,
+      "closest": 4.822576615451797,
+      "endDist": 32.26014047986371,
+      "closestTime": 151.74829803844273,
+      "finishSpeed": 62.77798359317816
+    }
+  },
+  {
+    "id": "sweet-lamb",
+    "length": 1800,
+    "time": 151.67,
+    "replayTime": 151.667,
+    "frames": 18202,
+    "MB": 4.08,
+    "matchedKeyframes": 73,
+    "replayPoseChecks": 24,
+    "finishQA": {
+      "duration": 3.952849081521663,
+      "finishProjectionChecks": 99,
+      "minDepth": 3.2807027028751463,
+      "peakEdge": 0.8600000000000002,
+      "staticDrift": 0,
+      "startDist": 31.973456345158404,
+      "closest": 5.1485669696875584,
+      "endDist": 32.788674154702,
+      "closestTime": 149.69024212593223,
+      "finishSpeed": 58.287060260765855
+    }
+  }
+]
+PASS 8 complete loaded stage replays, 15940 m actual live driving; 587 measured keyframes retained.
+{"jumpHeight":2.7952996855147147,"airborneSubsteps":185,"landingCount":1,"recordedLanding":9.359587669372559,"driftLock":1,"recoveryBoundary":0.9999999999999989,"maxTapeMinutes":30.008888888888887}
+PASS actual jump/landing, wheel phase, handbrake, recovery cut, finite cameras, both-way seek, pause/restart, immutable finished state and bounded memory.
+PASS replay audio bridge: existing RPM/gear and actual landing telemetry, no skipped-event sounds, exactly one real landing, silence at pause/finish.

@@ -1,0 +1,357 @@
+{
+  "passed": true,
+  "stages": [
+    {
+      "stage": "fir-pass",
+      "speedKmh": 71.23795169695829,
+      "draws": 1686,
+      "maxTextureUnit": 31,
+      "fullTextures": [
+        {
+          "file": "scenery/worn_asphalt-b3806a37d4c7cd.jpg",
+          "size": [
+            2048,
+            2048
+          ],
+          "source": "site",
+          "bytes": 9412990
+        },
+        {
+          "file": "scenery/leaves_forest_ground-93e26a4cdb258c.webp",
+          "size": [
+            2048,
+            2048
+          ],
+          "source": "site",
+          "bytes": 4253470
+        },
+        {
+          "file": "scenery/stone-6a65085fccd80e.webp",
+          "size": [
+            2048,
+            2048
+          ],
+          "source": "site",
+          "bytes": 4535360
+        },
+        {
+          "file": "scenery/shingle-3f5f5cf461f030.webp",
+          "size": [
+            2048,
+            2048
+          ],
+          "source": "site",
+          "bytes": 3469687
+        }
+      ],
+      "textureFallbacks": []
+    },
+    {
+      "stage": "ouninpohja",
+      "speedKmh": 63.45825617947129,
+      "draws": 1205,
+      "maxTextureUnit": 31,
+      "fullTextures": [
+        {
+          "file": "scenery/gravel_road-3876f62cee93e7.jpg",
+          "size": [
+            2048,
+            2048
+          ],
+          "source": "site",
+          "bytes": 7875314
+        },
+        {
+          "file": "openworld/world-macro-ground-v110.webp",
+          "size": [
+            2080,
+            2080
+          ],
+          "source": "site",
+          "bytes": 7592698
+        },
+        {
+          "file": "scenery/stone-6a65085fccd80e.webp",
+          "size": [
+            2048,
+            2048
+          ],
+          "source": "site",
+          "bytes": 4535360
+        },
+        {
+          "file": "scenery/shingle-3f5f5cf461f030.webp",
+          "size": [
+            2048,
+            2048
+          ],
+          "source": "site",
+          "bytes": 3469687
+        }
+      ],
+      "textureFallbacks": []
+    },
+    {
+      "stage": "fafe",
+      "speedKmh": 58.28144413172999,
+      "draws": 851,
+      "maxTextureUnit": 31,
+      "fullTextures": [
+        {
+          "file": "scenery/gravelly_sand-76adbb7f6c2122.jpg",
+          "size": [
+            2048,
+            2048
+          ],
+          "source": "site",
+          "bytes": 9887446
+        },
+        {
+          "file": "openworld/world-macro-ground-v110.webp",
+          "size": [
+            2080,
+            2080
+          ],
+          "source": "site",
+          "bytes": 7592698
+        },
+        {
+          "file": "scenery/stone-6a65085fccd80e.webp",
+          "size": [
+            2048,
+            2048
+          ],
+          "source": "site",
+          "bytes": 4535360
+        },
+        {
+          "file": "scenery/shingle-3f5f5cf461f030.webp",
+          "size": [
+            2048,
+            2048
+          ],
+          "source": "site",
+          "bytes": 3469687
+        }
+      ],
+      "textureFallbacks": []
+    },
+    {
+      "stage": "monte-lerno",
+      "speedKmh": 55.90074630920282,
+      "draws": 1230,
+      "maxTextureUnit": 31,
+      "fullTextures": [
+        {
+          "file": "scenery/rocky_trail_02-9ccf4592ef94ac.jpg",
+          "size": [
+            2048,
+            2048
+          ],
+          "source": "site",
+          "bytes": 9477638
+        },
+        {
+          "file": "scenery/dry_ground_rocks-93b2e436351d10.webp",
+          "size": [
+            2048,
+            2048
+          ],
+          "source": "site",
+          "bytes": 3428360
+        },
+        {
+          "file": "scenery/stone-6a65085fccd80e.webp",
+          "size": [
+            2048,
+            2048
+          ],
+          "source": "site",
+          "bytes": 4535360
+        },
+        {
+          "file": "scenery/shingle-3f5f5cf461f030.webp",
+          "size": [
+            2048,
+            2048
+          ],
+          "source": "site",
+          "bytes": 3469687
+        }
+      ],
+      "textureFallbacks": []
+    },
+    {
+      "stage": "turini-entrevaux",
+      "speedKmh": 67.17831912629089,
+      "draws": 1340,
+      "maxTextureUnit": 30,
+      "fullTextures": [
+        {
+          "file": "scenery/worn_asphalt-b3806a37d4c7cd.jpg",
+          "size": [
+            2048,
+            2048
+          ],
+          "source": "site",
+          "bytes": 9412990
+        },
+        {
+          "file": "scenery/stone-6a65085fccd80e.webp",
+          "size": [
+            2048,
+            2048
+          ],
+          "source": "site",
+          "bytes": 4535360
+        },
+        {
+          "file": "scenery/shingle-3f5f5cf461f030.webp",
+          "size": [
+            2048,
+            2048
+          ],
+          "source": "site",
+          "bytes": 3469687
+        }
+      ],
+      "textureFallbacks": []
+    },
+    {
+      "stage": "vargasen",
+      "speedKmh": 55.78171618898736,
+      "draws": 1413,
+      "maxTextureUnit": 31,
+      "fullTextures": [
+        {
+          "file": "scenery/snow_04-8961135a63822c.jpg",
+          "size": [
+            2048,
+            2048
+          ],
+          "source": "site",
+          "bytes": 9299688
+        },
+        {
+          "file": "scenery/snow_03-32f93f1a0835c1.webp",
+          "size": [
+            2048,
+            2048
+          ],
+          "source": "site",
+          "bytes": 2013889
+        },
+        {
+          "file": "scenery/stone-6a65085fccd80e.webp",
+          "size": [
+            2048,
+            2048
+          ],
+          "source": "site",
+          "bytes": 4535360
+        },
+        {
+          "file": "scenery/shingle-3f5f5cf461f030.webp",
+          "size": [
+            2048,
+            2048
+          ],
+          "source": "site",
+          "bytes": 3469687
+        }
+      ],
+      "textureFallbacks": []
+    },
+    {
+      "stage": "panzerplatte",
+      "speedKmh": 65.77970244082925,
+      "draws": 1225,
+      "maxTextureUnit": 31,
+      "fullTextures": [
+        {
+          "file": "scenery/worn_asphalt-b3806a37d4c7cd.jpg",
+          "size": [
+            2048,
+            2048
+          ],
+          "source": "site",
+          "bytes": 9412990
+        },
+        {
+          "file": "openworld/world-macro-ground-v110.webp",
+          "size": [
+            2080,
+            2080
+          ],
+          "source": "site",
+          "bytes": 7592698
+        },
+        {
+          "file": "scenery/stone-6a65085fccd80e.webp",
+          "size": [
+            2048,
+            2048
+          ],
+          "source": "site",
+          "bytes": 4535360
+        },
+        {
+          "file": "scenery/shingle-3f5f5cf461f030.webp",
+          "size": [
+            2048,
+            2048
+          ],
+          "source": "site",
+          "bytes": 3469687
+        }
+      ],
+      "textureFallbacks": []
+    },
+    {
+      "stage": "sweet-lamb",
+      "speedKmh": 56.021718433782446,
+      "draws": 1324,
+      "maxTextureUnit": 31,
+      "fullTextures": [
+        {
+          "file": "scenery/brown_mud_rocks_01-c45abe0b8ceddc.jpg",
+          "size": [
+            2048,
+            2048
+          ],
+          "source": "site",
+          "bytes": 8791164
+        },
+        {
+          "file": "openworld/world-macro-ground-v110.webp",
+          "size": [
+            2080,
+            2080
+          ],
+          "source": "site",
+          "bytes": 7592698
+        },
+        {
+          "file": "scenery/stone-6a65085fccd80e.webp",
+          "size": [
+            2048,
+            2048
+          ],
+          "source": "site",
+          "bytes": 4535360
+        },
+        {
+          "file": "scenery/shingle-3f5f5cf461f030.webp",
+          "size": [
+            2048,
+            2048
+          ],
+          "source": "site",
+          "bytes": 3469687
+        }
+      ],
+      "textureFallbacks": []
+    }
+  ],
+  "uniqueShaderPairs": 95
+}

@@ -4935,7 +4935,7 @@ const RallyWorldLightingPerfV64=(()=>{
  highlight=keyLight*(distribution*smith*fres*nl*visibility);
  }`);
   if(n)src=src.replace('uniform vec4 worldRad,worldSkyDrift;','/* RW_LIGHT_PERF_V64 */ uniform vec4 worldRad,worldSkyDrift;');
-  src=src.replaceAll('textureLod(groundMap,P.xy*.12,3.).rgb','textureLod(groundMap,(vec2(520.,8.)+fract(P.xy*.12)*496.)/1024.,3.).rgb');
+  src=src.replaceAll('textureLod(groundMap,P.xy*.12,3.).rgb','textureLod(groundMap,vec2(.5,0.)+(vec2(8.)+fract(P.xy*.12)*(float(textureSize(groundMap,0).x)*.5-16.))/float(textureSize(groundMap,0).x),3.).rgb');
   return src;
  }
  return {shade};
@@ -9307,7 +9307,7 @@ function terrainMaterial(k){
  return `
   ${k==="fin"||k==="por"||k==="wal"||k==="ger"?`
   vec2 rwGroundP=mat2(.782,.623,-.623,.782)*P.xy*.117;
-  vec3 landSample=textureGrad(groundMap,(vec2(8.)+fract(rwGroundP)*496.)/1024.,dFdx(rwGroundP)*(.484375),dFdy(rwGroundP)*(.484375)).rgb;
+  vec3 landSample=textureGrad(groundMap,(vec2(8.)+fract(rwGroundP)*(float(textureSize(groundMap,0).x)*.5-16.))/float(textureSize(groundMap,0).x),dFdx(rwGroundP)*(.5-16./float(textureSize(groundMap,0).x)),dFdy(rwGroundP)*(.5-16./float(textureSize(groundMap,0).x))).rgb;
  `:`vec3 landSample=texture(groundMap,P.xy*${k==="fir"?".46":k==="sar"?".236":k==="swe"?".282":".086"}).rgb;`}
   vec3 gr=texture(grit,P.xy*.046).rgb;
   vec3 clods=texture(shingleMap,P.xy*.369+.069*gr.rg).rgb;
@@ -9317,7 +9317,7 @@ function terrainMaterial(k){
   vec2 diagonal=mat2(.782,.623,-.623,.782)*P.xy;
   ${k==="fin"||k==="por"||k==="wal"||k==="ger"?`
   vec2 rwDetailP=diagonal*.49+.116*gr.rb;
-  vec3 detail=textureGrad(groundMap,(vec2(520.,8.)+fract(rwDetailP)*496.)/1024.,dFdx(rwDetailP)*(.484375),dFdy(rwDetailP)*(.484375)).rgb;
+  vec3 detail=textureGrad(groundMap,vec2(.5,0.)+(vec2(8.)+fract(rwDetailP)*(float(textureSize(groundMap,0).x)*.5-16.))/float(textureSize(groundMap,0).x),dFdx(rwDetailP)*(.5-16./float(textureSize(groundMap,0).x)),dFdy(rwDetailP)*(.5-16./float(textureSize(groundMap,0).x))).rgb;
  `:`vec3 detail=texture(groundMap,diagonal*${k==="fir"?".68":k==="swe"?".94":k==="alp"?".72":".49"}+.116*gr.rb).rgb;`}
   vec3 soilDetail=texture(soil,P.xy*.71+.078*gr.gb).rgb;
   float coarse=luminance(landSample),detailLum=luminance(detail);
@@ -9846,7 +9846,7 @@ void main(){
  float shadow=sceneryVisibility(P,n,passKind);
  float blade=smoothstep(.046,.46,m.g)*m.a;
  vec3 flux=incident(P,n,shadow,tuft==1?.83:.52);
- if(passKind==0)flux+=scanBounce(textureLod(groundMap,${k==="fin"||k==="por"||k==="wal"||k==="ger"?"(vec2(520.,8.)+fract(P.xy*.12)*496.)/1024.":"P.xy*.12"},3.).rgb,n,shadow);
+ if(passKind==0)flux+=scanBounce(textureLod(groundMap,${k==="fin"||k==="por"||k==="wal"||k==="ger"?"vec2(.5,0.)+(vec2(8.)+fract(P.xy*.12)*(float(textureSize(groundMap,0).x)*.5-16.))/float(textureSize(groundMap,0).x)":"P.xy*.12"},3.).rgb,n,shadow);
  // Real alpha-cut foliage, not a glowing outline: scatter appears inside
  // the blade where light arrives from behind, not in bark or sky pixels.
  if(tuft!=1)flux+=leafFlux(n,ray/d,shadow,blade);
@@ -9963,7 +9963,7 @@ void main(){`)+body+`
  vec3 normal=tag==2&&n.z<.0?-n:n;
  float direct=sceneryVisibility(P,normal,passKind);
  vec3 flux=incident(P,normal,direct,${plants?"tag==3?.76:.30":"tag==30?.82:.19"});
- if(passKind==0||passKind==1)flux+=scanBounce(textureLod(groundMap,${k==="fin"||k==="por"||k==="wal"||k==="ger"?"(vec2(520.,8.)+fract(P.xy*.12)*496.)/1024.":"P.xy*.12"},3.).rgb,normal,direct);
+ if(passKind==0||passKind==1)flux+=scanBounce(textureLod(groundMap,${k==="fin"||k==="por"||k==="wal"||k==="ger"?"vec2(.5,0.)+(vec2(8.)+fract(P.xy*.12)*(float(textureSize(groundMap,0).x)*.5-16.))/float(textureSize(groundMap,0).x)":"P.xy*.12"},3.).rgb,normal,direct);
  ${plants?"if(tag==3)flux+=leafFlux(normal,ray/max(d,.001),direct,smoothstep(.034,.40,luminance(c)));":""}
  c=sceneryDiffuse(c,flux);
  c=phMaterialResponse(c,normal,-normalize(ray),direct);
@@ -15160,7 +15160,99 @@ void main(){
 `;// LOW_TEXTURE_TIER_V69: selected before image fetch/decode/upload; originals
 // remain authoritative for every other preset. Asset keys/cache/UVs unchanged.
 const lowTextureTierV69=Object.freeze({"supra/author-atlas-1e45afe53e63dfeb.webp":{"file":"low-v69/supra-author-atlas-fff4a58754bf40d0.webp","size":[1024,1024]},"flock.webp":{"file":"low-v69/flock-1dc2b3325cb4c8d0.webp","size":[1280,672]},"forest-d76636a6ebdb21ad.webp":{"file":"low-v69/forest-d76636a6ebdb21ad-9bea33ed140ca476.webp","size":[1280,1568]},"boughs-b541578563e352e7.webp":{"file":"low-v69/boughs-b541578563e352e7-409ef1d332054702.webp","size":[1536,1536]},"bark-c8bed663ed7c398c.webp":{"file":"low-v69/bark-c8bed663ed7c398c-8092428a18a71d6d.webp","size":[512,512]},"soil.jpg":{"file":"low-v69/soil-37f09343f7914af8.webp","size":[512,512]},"fibre.jpg":{"file":"low-v69/fibre-b8f9b7ade9c91a77.webp","size":[768,768]},"leather.jpg":{"file":"low-v69/leather-3e24b672fb81073a.webp","size":[768,768]},"scenery/fans-add49c8d852fa6.webp":{"file":"low-v69/fans-add49c8d852fa6-47420e3909f01126.webp","size":[576,320]},"scenery/tufts-bb29308ff82cc119.webp":{"file":"low-v69/tufts-bb29308ff82cc119-72c41df4dcdf851d.webp","size":[640,640]},"scenery/stone-6a65085fccd80e.webp":{"file":"low-v69/stone-6a65085fccd80e-e54aa43395ab9f7f.webp","size":[512,512]},"scenery/shingle-3f5f5cf461f030.webp":{"file":"low-v69/shingle-3f5f5cf461f030-9c9e2bb5d670b857.webp","size":[512,512]},"scenery/architecture-detail-cc0-v63.webp":{"file":"low-v69/architecture-detail-cc0-v63-5120e4ab98b4bb52.webp","size":[768,1024]},"scenery/architecture-detail-ground-v66.webp":{"file":"low-v69/architecture-detail-ground-v66-2508df6065b23923.webp","size":[768,1280]},"scenery/aerial_grass_rock-dd6e57b77ce3d2.webp":{"file":"low-v69/aerial_grass_rock-dd6e57b77ce3d2-015db61e49ac7a5e.webp","size":[512,512]},"scenery/leaves_forest_ground-93e26a4cdb258c.webp":{"file":"low-v69/leaves_forest_ground-93e26a4cdb258c-d81e6e6efbadba81.webp","size":[512,512]},"scenery/dry_ground_rocks-93b2e436351d10.webp":{"file":"low-v69/dry_ground_rocks-93b2e436351d10-bb0ff5d1a73fd53d.webp","size":[512,512]},"scenery/snow_03-32f93f1a0835c1.webp":{"file":"low-v69/snow_03-32f93f1a0835c1-a4269ce6c1832750.webp","size":[512,512]},"subaru22b-v52-paint-3ed993d370b199e3.webp":{"file":"low-v69/subaru22b-v52-paint-3ed993d370b199e3-05d451b11baa71fd.webp","size":[1024,1024]},"subaru22b-paint-0b433aa3d5c9898a.webp":{"file":"low-v69/subaru22b-paint-0b433aa3d5c9898a-950243d7dd8a8e54.webp","size":[1024,1024]},"subaru-paint-2d554dea599d3d8b.webp":{"file":"low-v69/subaru-paint-2d554dea599d3d8b-dc38eff9a812e488.webp","size":[1024,1024]},"a3-paint.webp":{"file":"low-v69/a3-paint-15832bdc3e8f9e65.webp","size":[1024,1024]},"gr-paint.webp":{"file":"low-v69/gr-paint-fdcbd42f0b86c3da.webp","size":[1024,1024]},"forest.webp":{"file":"low-v69/forest-d76636a6ebdb21ad-9bea33ed140ca476.webp","size":[1280,1568]},"boughs.webp":{"file":"low-v69/boughs-b541578563e352e7-409ef1d332054702.webp","size":[1536,1536]},"bark.jpg":{"file":"low-v69/bark-c8bed663ed7c398c-8092428a18a71d6d.webp","size":[512,512]}});
-function lowTextureEntryV69(r){return globalThis.GraphicsSettings?.level?.()===0?lowTextureTierV69[r]||null:null;}
+// FULL_TEXTURE_V119_BEGIN. Resolution independent of render-scale settings.
+// Authorized first-party public repo; each reconstructed image is verified
+// byte count, SHA256 and actual decoded dimensions before upload.
+const fullTextureManifestV119=Object.freeze({"scenery/worn_asphalt-b3806a37d4c7cd.jpg":{"file":"full-v119/worn_asphalt-road-2k.webp","sha256":"8949d3592639107815289170478f5a5778eb900ef4a7961773a49dbd2aaa9385","size":[2048,2048],"bytes":9412990,"parts":[{"file":"full-v119/chunks/worn_asphalt-road-2k.webp.part-000","bytes":5000000,"sha256":"cf8320a3d60c1f4bb3e7b1e307adf5fab93477ef2e5e0fc6a03ff633b89ed3b0"},{"file":"full-v119/chunks/worn_asphalt-road-2k.webp.part-001","bytes":4412990,"sha256":"2be54d89aea01e6fa3c74aad29a21a9e152016752d710faca79ad18b8911e189"}]},"scenery/gravel_road-3876f62cee93e7.jpg":{"file":"full-v119/gravel_road-road-2k.webp","sha256":"96b95227ddd238721cd73132c980614ceab0224129cac7245da65149a190ae25","size":[2048,2048],"bytes":7875314,"parts":[{"file":"full-v119/chunks/gravel_road-road-2k.webp.part-000","bytes":5000000,"sha256":"1ca444c5317cd144faeb692d04eefcce164fc3046f433dff183984e3b125e8b4"},{"file":"full-v119/chunks/gravel_road-road-2k.webp.part-001","bytes":2875314,"sha256":"293a71369625498c70d036f209fc0063f10c3b38812ec393f23a1fdf92ad52d2"}]},"scenery/gravelly_sand-76adbb7f6c2122.jpg":{"file":"full-v119/gravelly_sand-road-2k.webp","sha256":"2a906aa0bbe6f52adf4bcf04741bda3d13bf180e644aaea3ff17adb11c464bde","size":[2048,2048],"bytes":9887446,"parts":[{"file":"full-v119/chunks/gravelly_sand-road-2k.webp.part-000","bytes":5000000,"sha256":"d63f44c3699c4553d252a9ad983a64ba5ede83395fc553589b9a122317d8be42"},{"file":"full-v119/chunks/gravelly_sand-road-2k.webp.part-001","bytes":4887446,"sha256":"210ce2ff388c1701e4c6250c3974f80fb94d50ec1c76f78c464e191e5fc76d01"}]},"scenery/rocky_trail_02-9ccf4592ef94ac.jpg":{"file":"full-v119/rocky_trail_02-road-2k.webp","sha256":"641d8118ba3ad6041d7547e93d6241ba30a412c902bf6bd65385d21b567e8b7e","size":[2048,2048],"bytes":9477638,"parts":[{"file":"full-v119/chunks/rocky_trail_02-road-2k.webp.part-000","bytes":5000000,"sha256":"6f131ad2f16379f1527826c2db97dafd8c902d0f7e8551321969e73daad4c714"},{"file":"full-v119/chunks/rocky_trail_02-road-2k.webp.part-001","bytes":4477638,"sha256":"32baf59f5ff0bfb5b52ef29f55c562a834407deb6e5eb80d6529f107be90da0f"}]},"scenery/snow_04-8961135a63822c.jpg":{"file":"full-v119/snow_04-road-2k.webp","sha256":"34bb28c3c9532faf75f860c5832fb3cf31fea7667029f4da2a83ddecd0328794","size":[2048,2048],"bytes":9299688,"parts":[{"file":"full-v119/chunks/snow_04-road-2k.webp.part-000","bytes":5000000,"sha256":"71c0f205bf114be188f1b23482d3d32112f9fe170cc904ae941eb686e7b67ca8"},{"file":"full-v119/chunks/snow_04-road-2k.webp.part-001","bytes":4299688,"sha256":"8f1e14c07c9d6e08b6bff9d0faff158394a4751ffa0477ff2eb16e83b01a0bc9"}]},"scenery/brown_mud_rocks_01-c45abe0b8ceddc.jpg":{"file":"full-v119/brown_mud_rocks_01-road-2k.webp","sha256":"5c72d0deeabc64eed7be171e35b0c9e8c80c619a55e51b667682f55f34b568bb","size":[2048,2048],"bytes":8791164,"parts":[{"file":"full-v119/chunks/brown_mud_rocks_01-road-2k.webp.part-000","bytes":5000000,"sha256":"e9570dbb826142b4ae4d033745395099fc9ad0a33f6d278f9135e9743f4908f4"},{"file":"full-v119/chunks/brown_mud_rocks_01-road-2k.webp.part-001","bytes":3791164,"sha256":"d83eaef390798bd5632aa394e999644292176b6b630648355373a324a6cca63c"}]},"scenery/leaves_forest_ground-93e26a4cdb258c.webp":{"file":"full-v119/leaves_forest_ground-ground-2k.jpg","sha256":"bda0ffc30570af7c067a3d6922cb1c7f31ada4fcece24b8f2cc4c5dde742e22c","size":[2048,2048],"bytes":4253470,"parts":[{"file":"full-v119/chunks/leaves_forest_ground-ground-2k.jpg.part-000","bytes":4253470,"sha256":"bda0ffc30570af7c067a3d6922cb1c7f31ada4fcece24b8f2cc4c5dde742e22c"}]},"scenery/dry_ground_rocks-93b2e436351d10.webp":{"file":"full-v119/dry_ground_rocks-ground-2k.jpg","sha256":"ebfb8b98b48a4fcafac354d1e206944824c549e93ea6d977f69664f0dc3dbb6a","size":[2048,2048],"bytes":3428360,"parts":[{"file":"full-v119/chunks/dry_ground_rocks-ground-2k.jpg.part-000","bytes":3428360,"sha256":"ebfb8b98b48a4fcafac354d1e206944824c549e93ea6d977f69664f0dc3dbb6a"}]},"scenery/snow_03-32f93f1a0835c1.webp":{"file":"full-v119/snow_03-ground-2k.jpg","sha256":"5ea976f2bcfaebff4b725e4ca1fc02d4ffd9f5c2f972cb7ff10473991bf390f7","size":[2048,2048],"bytes":2013889,"parts":[{"file":"full-v119/chunks/snow_03-ground-2k.jpg.part-000","bytes":2013889,"sha256":"5ea976f2bcfaebff4b725e4ca1fc02d4ffd9f5c2f972cb7ff10473991bf390f7"}]},"scenery/stone-6a65085fccd80e.webp":{"file":"full-v119/mossy_rock-ground-2k.jpg","sha256":"98ecbd1d19953433f5909b79958992b1da2b45addbee772d1d4c27287f368499","size":[2048,2048],"bytes":4535360,"parts":[{"file":"full-v119/chunks/mossy_rock-ground-2k.jpg.part-000","bytes":4535360,"sha256":"98ecbd1d19953433f5909b79958992b1da2b45addbee772d1d4c27287f368499"}]},"scenery/shingle-3f5f5cf461f030.webp":{"file":"full-v119/rock_ground_02-ground-2k.jpg","sha256":"c8d35e03a2d2b2dfb39d686e44e45b9ceff3bdc5e9ed9e82393997b1d2a48880","size":[2048,2048],"bytes":3469687,"parts":[{"file":"full-v119/chunks/rock_ground_02-ground-2k.jpg.part-000","bytes":3469687,"sha256":"c8d35e03a2d2b2dfb39d686e44e45b9ceff3bdc5e9ed9e82393997b1d2a48880"}]},"openworld/world-macro-ground-v110.webp":{"file":"full-v119/macro-ground-1k.webp","sha256":"ebfd17cd5a7649425878c4d4f9b6b5223a2651efe93f5c1ceada979e3755e389","size":[2080,2080],"bytes":7592698,"parts":[{"file":"full-v119/chunks/macro-ground-1k.webp.part-000","bytes":5000000,"sha256":"ac1ea8cce952715ec6da389b283193fd578649ff8acd03893e2de34b3ee26113"},{"file":"full-v119/chunks/macro-ground-1k.webp.part-001","bytes":2592698,"sha256":"24b9838fee4aa66e57a62e65c6d2514dc56258e6936b785148b6900a9db134d6"}]},"openworld/world-surfaces-cc0-v66.webp":{"file":"full-v119/world-near-road-1k.webp","sha256":"59eb92c8b5f84a813deee9865c20b3e5e7a66bc6b69bf89330421506933eb6b4","size":[4160,3120],"bytes":25957632,"parts":[{"file":"full-v119/chunks/world-near-road-1k.webp.part-000","bytes":5000000,"sha256":"f7adf887ebc418d040b5d8dc27b73a73c55258f388aeea5c1445d4a65694e1d0"},{"file":"full-v119/chunks/world-near-road-1k.webp.part-001","bytes":5000000,"sha256":"4bc08c7ff898b7b11bc03ab5c47d28dd8b8ec99fef3cfa5dafbaf9219a74ea01"},{"file":"full-v119/chunks/world-near-road-1k.webp.part-002","bytes":5000000,"sha256":"b54e2175b66ca1317d9edaee1b072bd5e60d271a23a52e9a02d4b38785e1c37b"},{"file":"full-v119/chunks/world-near-road-1k.webp.part-003","bytes":5000000,"sha256":"3fb7a286a31f40e359644ddc793327b3e766825f916d78f0751fb9142ddf4417"},{"file":"full-v119/chunks/world-near-road-1k.webp.part-004","bytes":5000000,"sha256":"37d49147e8b915503a15c0a85bce6900f2222cb32e200da00c96b2ede32295e1"},{"file":"full-v119/chunks/world-near-road-1k.webp.part-005","bytes":957632,"sha256":"324ce509ad10fd451f743c9f3810b7ea1fa6a96088bc48e5db7c610683c89124"}]}});
+const fullTextureRepoV119='https://raw.githubusercontent.com/benclawbot/rally-world/main/dist/assets/';
+function compactTexturesV119(){
+ const q=new URLSearchParams(typeof location!=='undefined'?location.search:'');
+ return q.get('compactTextures')==='1';
+}
+function legacyTexturesV119(){return new URLSearchParams(typeof location!=='undefined'?location.search:'').get('fullTextures')==='0';}
+function textureCapV119(){
+ try{return document.getElementById('road')?.getContext("webgl2",{antialias:false,alpha:false,powerPreference:"high-performance",depth:false,stencil:false})?.getParameter(0x0D33)||16384;}catch{return 16384;}
+}
+function textureMemorySafetyV119(){
+ if(globalThis.GraphicsSettings?.level?.()!==0)return false;
+ // An explicit Low preset stays source-sharp except on genuinely constrained
+ // hardware (browser-reported <=4GiB device memory or <=4096 maximum texture).
+ const memory=globalThis.navigator?.deviceMemory;
+ return (Number.isFinite(memory)&&memory<=4)||textureCapV119()<=4096;
+}
+function lowSelectionV119(){return compactTexturesV119()||textureMemorySafetyV119()||(legacyTexturesV119()&&globalThis.GraphicsSettings?.level?.()===0);}
+function fullTextureCandidateV119(n){
+ if(compactTexturesV119()||legacyTexturesV119()||textureMemorySafetyV119()||globalThis.BUNDLE||!globalThis.crypto?.subtle)return null;
+ const m=fullTextureManifestV119[n];if(!m)return null;
+ const cap=textureCapV119();
+ if(Math.max(...m.size)>cap)return null;
+ return m;
+}
+let fullTextureQueueV119=Promise.resolve();
+const fullTextureStatsV119={hits:[],fallbacks:[]};
+let fullTexturePhaseV119=null;
+function beginFullTexturePhaseV119(boot){
+ if(fullTexturePhaseV119){clearTimeout(fullTexturePhaseV119.timer);fullTexturePhaseV119.ctrl.abort();}
+ if(typeof AbortController!=='function'){fullTexturePhaseV119=null;return;}
+ const ctrl=new AbortController(),phase={ctrl,timer:setTimeout(()=>ctrl.abort(),15000)};
+ fullTexturePhaseV119=phase;fullTextureStatsV119.hits.length=0;fullTextureStatsV119.fallbacks.length=0;
+ boot?.onClose?.(()=>{clearTimeout(phase.timer);ctrl.abort();});
+}
+function fullTexturePriorityV119(file){
+ return /world-surfaces|worn_asphalt|gravel_road|gravelly_sand|rocky_trail|snow_04|brown_mud_rocks/.test(file)?0:/world-macro-ground|leaves_forest_ground|dry_ground_rocks|snow_03/.test(file)?1:2;
+}
+globalThis.rallyFullTexturesV119=fullTextureStatsV119;
+async function fullTextureVerifyV119(bytes,meta){
+ if(bytes.byteLength!==meta.bytes)throw Error('Full texture length mismatch');
+ const h=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');
+ if(h!==meta.sha256)throw Error('Full texture digest mismatch');
+}
+async function fullTextureFetchV119(url,meta,boot,signal,local=false){
+ const opts={signal,cache:'force-cache'};
+ const response=await globalThis.fetch(url,boot?boot.options(opts):opts);
+ if(!response.ok)throw Error('Full texture unavailable '+response.status);
+ const raw=await response.arrayBuffer();await fullTextureVerifyV119(raw,meta);boot?.check();return raw;
+}
+async function fullTextureImageV119(raw,m){
+ const im=await createImageBitmap(new Blob([raw],{type:m.file.endsWith('.jpg')?'image/jpeg':'image/webp'}),{premultiplyAlpha:'none',colorSpaceConversion:'none'});
+ if(im.width!==m.size[0]||im.height!==m.size[1]){im.close();throw Error('Full texture dimension mismatch')}
+ return im;
+}
+function tryFullTextureV119(n,boot){
+ const m=fullTextureCandidateV119(n),phase=fullTexturePhaseV119;if(!m||!phase)return null;
+ // A single decoded upgrade at a time; no simultaneous giant CPU allocations.
+ // Existing pregame upload/mipmap creation remains unchanged.
+ const work=fullTextureQueueV119.catch(()=>{}).then(async()=>{
+  boot?.check();const ctrl=phase.ctrl;if(phase!==fullTexturePhaseV119||ctrl.signal.aborted){fullTextureStatsV119.fallbacks.push({file:n,reason:'HQ boot time budget exhausted'});return null;}
+  try{
+   let raw,source='site';
+   try{raw=await fullTextureFetchV119('assets/'+m.file,m,boot,ctrl.signal,true);}
+   catch(error){
+    boot?.check();if(ctrl.signal.aborted)throw error;
+    source='repo';const combined=new Uint8Array(m.bytes);let next=0;const offsets=[];let offset=0;
+    for(const part of m.parts){offsets.push(offset);offset+=part.bytes}
+    if(offset!==m.bytes)throw Error('Full texture chunk metadata mismatch');
+    // Small bounded chunks; at most three concurrent bodies and no duplicate
+    // full-size blob copies beyond one final contiguous image buffer.
+    await Promise.all(Array.from({length:Math.min(3,m.parts.length)},async()=>{while(next<m.parts.length){
+     const i=next++,part=m.parts[i];const bytes=await fullTextureFetchV119(fullTextureRepoV119+part.file,part,boot,ctrl.signal);
+     combined.set(new Uint8Array(bytes),offsets[i]);
+    }}));
+    raw=combined.buffer;await fullTextureVerifyV119(raw,m);
+   }
+   const im=await fullTextureImageV119(raw,m);
+   try{boot?.check();}catch(error){im.close();throw error;}
+   // Include compact local baseline in offline descriptor even on an HQ hit.
+   rallyBootV85.seen('assets/'+n);
+   fullTextureStatsV119.hits.push({file:n,size:m.size,source,bytes:m.bytes});return im;
+  }catch(error){boot?.check();fullTextureStatsV119.fallbacks.push({file:n,reason:error?.message||'Unavailable'});return null;}
+  finally{/* Shared absolute 15-second phase; later maps do not extend it. */}
+ });
+ fullTextureQueueV119=work.then(()=>{},()=>{});return work;
+}
+// FULL_TEXTURE_V119_END
+
+function lowTextureEntryV69(r){return lowSelectionV119()?lowTextureTierV69[r]||null:null;}
 async function ks(r){
 const tier=lowTextureEntryV69(r),key=globalThis.BUNDLE&&tier&&BUNDLE[tier.file]!=null?tier.file:r;
 if(globalThis.BUNDLE&&BUNDLE[key]!=null){let t=atob(BUNDLE[key]),n=new Uint8Array(t.length);for(let i=0;i<t.length;i++)n[i]=t.charCodeAt(i);return delete BUNDLE[key],new Response(n)}const leaves={"boughs.webp":"boughs-b541578563e352e7.webp","forest.webp":"forest-d76636a6ebdb21ad.webp","bark.jpg":"bark-c8bed663ed7c398c.webp"};const original=leaves[r]||r,small=lowTextureEntryV69(original),chosen=small?.file||original;let e=await fetch("assets/"+chosen+(small||leaves[r]?"":"?b=5"));if(!e.ok)throw Error(r+" could not load");return e}async function kl(r,spec=RallyStage.sedan,boot=null){
@@ -15238,7 +15330,7 @@ async function loadCockpitPack(){
  return parseCockpitPack(await new Response(stream).arrayBuffer());
 }
 async function rallyProcAsset(n,boot=null){
- try {let a=await kl(n,RallyStage.sedan,boot);
+ try {let a=await tryFullTextureV119(n,boot)||await kl(n,RallyStage.sedan,boot);
  if(n===PROC_MESH){
   if(a.byteLength!==PROC_META.vertices*24)throw Error("Proc foliage mesh byte length mismatch");
   if(globalThis.crypto?.subtle){const d=new Uint8Array(await crypto.subtle.digest("SHA-256",a)),h=Array.from(d,x=>x.toString(16).padStart(2,"0")).join("");if(h!==PROC_META.packedSHA256)throw Error("Proc foliage mesh integrity check failed");}
@@ -15246,9 +15338,10 @@ async function rallyProcAsset(n,boot=null){
  return a;}catch(e){if(/^proc[-/]/.test(n))throw rallyBootV85.proc(e);throw e}
 }
 async function Vs(r,residentCourseV95=null,boot=null){
+ beginFullTexturePhaseV119(boot);
  if(!residentCourseV95)rallyBootV85.begin();
  let e=0,total=0,t={},world=RallyWorld.enabled(),selected=world?RallyStage.find("ouninpohja"):RallyStage.active();
- const visual=[...new Set(Object.values(RallyStage.maps(world?{...selected,world:true}:selected)))];
+ const visual=[...new Set(Object.values(RallyStage.maps(world?{...selected,world:true}:selected)))].sort((a,b)=>fullTexturePriorityV119(a)-fullTexturePriorityV119(b));
  const requested=Ri.concat(visual,RallyStage.sedan.file);if(RallyStage.sedan.paint)requested.push(RallyStage.sedan.paint);
  const wreckPromise=RallyStage.loadWreckSidecarV3(RallyStage.sedan);
  async function asset(n){const data=await rallyProcAsset(n,boot);if(boot){boot.check();if(n===RallyStage.sedan.file)boot.carPart('model');if(n===RallyStage.sedan.paint)boot.carPart('paint');}return data;}
@@ -17958,15 +18051,15 @@ function create(gl,world,loaded,params={}){const assets=loaded['world.assets']||
    const near=a*(a<0?h[0]:l[0])+d*(d<0?h[1]:l[1])+c*(c<0?h[2]:l[2])+offset+b.r0*r+c*(c<0?b.d1:b.u0);
    if(near<-.013)result=1;
   }return result;}
- function foliageTreePackets(source){let t=foliageTreeCache.get(source);if(t)return t;const bins=new Map,rows=[],all=foliageBox();
+ function foliageTreePackets(source){let t=foliageTreeCache.get(source);if(t)return t;const bins=new Map,parents=new Map,rows=[],all=foliageBox();
   for(const p of source){if(p.kind!=='tree')continue;const key=Math.floor(p.x/64)+':'+Math.floor(p.z/64);let b=bins.get(key);
-   if(!b){b=foliageBox();bins.set(key,b);}foliageAdd(b,p.x,p.z,p.y,12,2,35);foliageAdd(all,p.x,p.z,p.y,12,2,35);const rec={p,b,data:null};if(leanWorld){
+   if(!b){b=foliageBox();bins.set(key,b);const pk=Math.floor(p.x/128)+":"+Math.floor(p.z/128);let parent=parents.get(pk);if(!parent){parent=foliageBox();parents.set(pk,parent);}b.parent=parent;}foliageAdd(b,p.x,p.z,p.y,12,2,35);foliageAdd(b.parent,p.x,p.z,p.y,12,2,35);foliageAdd(all,p.x,p.z,p.y,12,2,35);const rec={p,b,data:null};if(leanWorld){
    // World-anchored, deterministic. Keep a permanent representative in EVERY
    // occupied 64m bin, preserving isolated landmark trees even in the far forest.
    const h=Math.sin(p.x*12.9898+p.z*78.233)*43758.5453;rec.rank=h-Math.floor(h);
    if(!b.keeper||rec.rank<b.keeper.rank)b.keeper=rec;
   }rows.push(rec);}
-  t={bins:[...bins.values()],rows,all};foliageTreeCache.set(source,t);return t;}
+  t={bins:[...bins.values()],parents:[...parents.values()],rows,all};foliageTreeCache.set(source,t);return t;}
  function foliageLeaves(bin){let t=foliageRowCache.get(bin);if(t)return t;const b=foliageBox(),meshes=[];let range=0;
   for(const o of bin.rows){foliageAdd(b,o.x,o.z,o.y,o.w*(o.kind===1?6:2),o.h*.5,o.h*(o.kind===1?20:o.kind===0?3:1.7));if(o.mesh)meshes.push(o);range=Math.max(range,o.maxRange);}
   t={b,meshes,range};foliageRowCache.set(bin,t);return t;}
@@ -18017,8 +18110,21 @@ function create(gl,world,loaded,params={}){const assets=loaded['world.assets']||
   v[o]=a;v[o+1]=b;v[o+2]=c;v[o+3]=d;v[o+4]=e;v[o+5]=f;v[o+6]=g;v[o+7]=h;v[o+8]=i;v[o+9]=j;v[o+10]=k;v[o+11]=l;v[o+12]=m;v[o+13]=n;v[o+14]=p;v[o+15]=q;}
  const stream=n=>({length:0,data:new Float32Array(n===12?256:1024),push:n===12?foliagePush12:foliagePush16});
  const configuredPlantVAOs=new Set;
- const plantStreams={groups:Array.from({length:26},()=>stream(12)),crowns:stream(16),brush:stream(16),blades:stream(16),cpu:new Float32Array(32768),allocation:0,streams:[],offsets:[]};
- function drawPlants(mesh,card,matrix,pass,f,cfg){const groups=plantStreams.groups,cards=plantStreams.crowns,shrubs=plantStreams.brush,vergeCards=plantStreams.blades;while(groups.length<cfg.plantMeta.length)groups.push(stream(12));for(const g of groups)g.length=0;cards.length=shrubs.length=vergeCards.length=0;
+ function worldTreeDataV119(rec,cfg,eco){if(rec.data)return rec.data;const p=rec.p,crown=eco?(p.crown??=eco.canopy(p,p.biome)):null,g=crown?.group??p.group,a=p.heading,s=p.scale,wide=s*(crown?.width??1),high=s*(crown?.height??1),tint=p.tint*(crown?.tint??1),near=globalThis.RallyNaturalTrees?.nearGroup(g,p.biome)??g;
+  return rec.data={g,cs:wide*Math.cos(a),sn:wide*Math.sin(a),high,tint,near,hi:RallyProcTrees.highGroup(near,p,0,leanWorld),profile:globalThis.RallyFoliageV66.profile(g,p.biome,null),card:RallyProcTrees.worldCard(g,p.biome,cfg.cardMeta[g])};}
+ function* worldForestV119(packet,cfg,eco){const roots=[];let scanned=0;
+  for(const rec of packet.rows){if(scanned++&&scanned%64===0)yield;const p=rec.p,v=worldTreeDataV119(rec,cfg,eco),c=v.card;if(!c||v.g>=10||p.biome==='desert'||p.biome==='canyon')continue;const r=c[0]*Math.hypot(v.cs,v.sn),h=c[1]*v.high,z=c[2]*v.high;if(r<.5||h<2)continue;
+   const q=rec.hlod=RallyForestHLOD.record(p.x,p.z,p.y,r,h,z,v.g,[v.tint,v.tint,v.tint]);q.rank=rec.rank??0;q.keeper=rec===rec.b.keeper;roots.push(q);}
+  // Entire proxy AABB must clear every road/shoulder. The exact nearest
+  // road query is the same as existing ecological placement. No canopy
+  // volume can bridge a drivable lane or fill an actual lake.
+  const clear=(b,x,z)=>{const r=.5*Math.hypot(b[3]-b[0],b[4]-b[1]),road=world.nearestRoad(x,z,r+25);
+   if(road&&road.distance<r+(road.width||road.edge?.width||8)*.5+7)return false;
+   for(const [u,v] of [[x,z],[b[0],b[1]],[b[0],b[4]],[b[3],b[1]],[b[3],b[4]],[x,b[1]],[x,b[4]],[b[0],z],[b[3],z]])if(world.lakeAt?.(u,v)?.water)return false;return true;};
+  return yield* RallyForestHLOD.buildSteps(roots,clear,64,128);
+ }
+ const plantStreams={groups:Array.from({length:26},()=>stream(12)),crowns:stream(16),brush:stream(16),blades:stream(16),proxy:stream(16),cpu:new Float32Array(32768),allocation:0,streams:[],offsets:[]};
+ function drawPlants(mesh,card,matrix,pass,f,cfg){const groups=plantStreams.groups,cards=plantStreams.crowns,shrubs=plantStreams.brush,vergeCards=plantStreams.blades,proxies=plantStreams.proxy;while(groups.length<cfg.plantMeta.length)groups.push(stream(12));for(const g of groups)g.length=0;cards.length=shrubs.length=vergeCards.length=proxies.length=0;let hlodBuilds=0;const hlodStats={proxies:0,roots:0,fullRoots:0,proxyTriangles:0,candidates:0,parents:0,leaves:0,coarseParentTests:0,coarseBinTests:0,coarseBinSaved:0};
  const stage=typeof RallyStage!=='undefined'?RallyStage:null,planes=stage?.landscapePlanes(matrix,plantPlanes,6),eco=globalThis.WorldUnderstory;let warmed=0;const ease=foliageEase,occlusion=pass===0&&(horizonReady?horizonValid:buildFoliageHorizon(f.eye,matrix));let hidden=0;
  for(const {t,td} of foliageFrameTiles()){
   if(!foliageVisible(td,pass))continue;
@@ -18026,9 +18132,19 @@ function create(gl,world,loaded,params={}){const assets=loaded['world.assets']||
   if(td<treeLimit+182){
    const roots=globalThis.WorldEcology&&!t.flora?(t.ecologyTreeRoots??=features(world,t.ix,t.iz,assets,{far:false})):t.features,
     packet=foliageTreePackets(roots),status=foliageBounds(packet.all,planes);
-   if(status){for(const b of packet.bins)b.status=RallyRootRangeV108(cx,cz,b.lo[0],b.lo[1],b.hi[0],b.hi[1],treeLimit)?0:status===2?2:foliageBounds(b,planes);
+   if(status){let useHLOD=null;
+    if(pass===0&&RallyProcTrees.enabled&&td>380&&td<treeLimit+182){
+     // Bounded one-time work: at most one streamed root packet built per
+     // main frame. Until it is ready, the original individual trees remain.
+     if(!packet.hlod&&hlodBuilds<1&&td>=500){packet.hlodTask??=worldForestV119(packet,cfg,eco);hlodBuilds++;
+      const deadline=foliageClock()+1.5;for(let step=0;step<4;step++){const next=packet.hlodTask.next();if(next.done){packet.hlod=next.value;packet.hlod.age=0;packet.hlodTask=null;break;}if(foliageClock()>deadline)break;}}
+     if(packet.hlod){useHLOD=packet.hlod;useHLOD.age=Math.min(16,(useHLOD.age||0)+1);
+      const st=RallyForestHLOD.select(useHLOD,{matrix,planes,eye:[cx,cz,frame.eye[2]],height:(Number.isFinite(gl.drawingBufferHeight)&&gl.drawingBufferHeight>0?gl.drawingBufferHeight:Number(globalThis.innerHeight)||1080),limit:treeLimit,fade:small?170:200,ramp:useHLOD.age/16,canUse:n=>{if(!leanWorld)return true;let survivors=0;for(const q of n.rows){const d=Math.hypot(q.x-cx,q.y-cz);if(d>=treeLimit)continue;if(q.keeper||q.rank<=.15||1-ease((d-(134+670*((1-q.rank)/.85)**2))/58)>.025)survivors++;}return survivors>=12;},draw:a=>proxies.push(...a)});for(const k in hlodStats)hlodStats[k]+=st[k]||0;}
+    }
+    for(const parent of packet.parents){hlodStats.coarseParentTests++;parent.status=RallyRootRangeV108(cx,cz,parent.lo[0],parent.lo[1],parent.hi[0],parent.hi[1],treeLimit)?0:status===2?2:foliageBounds(parent,planes);}
+    for(const b of packet.bins){const ps=b.parent.status;if(!ps||RallyRootRangeV108(cx,cz,b.lo[0],b.lo[1],b.hi[0],b.hi[1],treeLimit)){b.status=0;hlodStats.coarseBinSaved++;}else if(ps===2){b.status=2;hlodStats.coarseBinSaved++;}else{hlodStats.coarseBinTests++;b.status=foliageBounds(b,planes);}}
     for(const rec of packet.rows){
-     const {p,b}=rec;if(!b.status)continue;
+     const {p,b}=rec;if(!b.status)continue;const hlodMin=useHLOD?RallyForestHLOD.threshold(useHLOD,rec.hlod):0;if(hlodMin>=16)continue;
      if(b.status===1&&planes&&!stage.insidePlant(planes,p.x,p.z,p.y,12,2,35))continue;
      // Leave the original exact Math.hypot in the accepted LOD path.
      const dx=p.x-cx,dz=p.z-cz,sq=dx*dx+dz*dz;if(sq>(treeLimit+.001)**2)continue;
@@ -18040,13 +18156,10 @@ function create(gl,world,loaded,params={}){const assets=loaded['world.assets']||
       lowCover=1-ease((d-end)/58);if(lowCover<=.025)continue;
      }
      const base=d<250?p.y+((p.rootTerrain??=lattice(world,p.x,p.z)-.055)-p.y)*ease((250.-d)/68.):p.y;
-     let v=rec.data;if(!v){const crown=eco?(p.crown??=eco.canopy(p,p.biome)):null,g=crown?.group??p.group,a=p.heading,s=p.scale,wide=s*(crown?.width??1),high=s*(crown?.height??1),tint=p.tint*(crown?.tint??1);const near=globalThis.RallyNaturalTrees?.nearGroup(g,p.biome)??g;
-      v=rec.data={g,cs:wide*Math.cos(a),sn:wide*Math.sin(a),high,tint,near,
-       hi:RallyProcTrees.highGroup(near,p,0,leanWorld),profile:globalThis.RallyFoliageV66.profile(g,p.biome,null),
-       card:RallyProcTrees.worldCard(g,p.biome,cfg.cardMeta[g])};}
-     const {g,cs,sn,high,tint}=v,model=pass===3?1:pass===1?0:leanWorld?1-ease((d-35)/16):1-ease((d-(small?71:90))/(small?69:84));
+     const v=worldTreeDataV119(rec,cfg,eco);
+     const {g,cs,sn,high,tint}=v,oldModel=pass===3?1:pass===1?0:leanWorld?1-ease((d-35)/16):1-ease((d-(small?71:90))/(small?69:84)),model=pass===0&&!leanWorld&&v.card?Math.min(oldModel,RallyForestHLOD.modelWeight(p.x,p.z,base,v.card[0]*Math.hypot(cs,sn),v.card[1]*high,matrix,(Number.isFinite(gl.drawingBufferHeight)&&gl.drawingBufferHeight>0?gl.drawingBufferHeight:Number(globalThis.innerHeight)||1080),d)):oldModel;
      if(model>.02){const ng=pass===0?v.hi:v.near;groups[cfg.plantMeta[ng]?ng:g].push(p.x,p.z,base,0,cs,sn,high,1,tint,tint,tint,model);}
-     if(card&&model<.98){const c=v.card;if(c){const cover=(1-model)*(pass===0?ease((treeLimit-d)/(small?170:200)):1);if(cover>.025){if(occlusion&&horizonHidesCached(v,p.x,p.z,base,cs,sn,high,c)){hidden++;}else cards.push(p.x,p.z,base,0,cs,sn,high,1,tint,tint,tint,v.profile,c[0],c[1],c[2],g+.25*cover*lowCover);}}}
+     if(card&&model<.98){const c=v.card;if(c){const cover=(1-model)*(pass===0?ease((treeLimit-d)/(small?170:200)):1);if(cover>.025){if(occlusion&&horizonHidesCached(v,p.x,p.z,base,cs,sn,high,c)){hidden++;}else cards.push(p.x,p.z,base,hlodMin?-10000-hlodMin:0,cs,sn,high,1,tint,tint,tint,v.profile,c[0],c[1],c[2],g+.25*cover*lowCover);}}}
     }
    }
   }
@@ -18126,10 +18239,10 @@ function create(gl,world,loaded,params={}){const assets=loaded['world.assets']||
  if(pass===0)foliageWarm();
  // Aggregate visible instance rows into one VBO upload per render pass.
  // Species/LODs share geometry: no per-stem draw calls, buffers or textures.
- const streams=plantStreams.streams;streams[0]=cards;streams[1]=shrubs;streams[2]=vergeCards;
- let floatCount=cards.length+shrubs.length+vergeCards.length;
- for(let i=0;i<groups.length;i++){streams[i+3]=groups[i];floatCount+=groups[i].length;}
- streams.length=groups.length+3;
+ const streams=plantStreams.streams;streams[0]=cards;streams[1]=shrubs;streams[2]=vergeCards;streams[3]=proxies;
+ let floatCount=cards.length+shrubs.length+vergeCards.length+proxies.length;
+ for(let i=0;i<groups.length;i++){streams[i+4]=groups[i];floatCount+=groups[i].length;}
+ streams.length=groups.length+4;
  if(!floatCount)return;
  let cpu=plantStreams.cpu;if(cpu.length<floatCount){let n=cpu.length;while(n<floatCount)n*=2;cpu=plantStreams.cpu=new Float32Array(n);}
  let at=0;const offsets=plantStreams.offsets;for(let i=0;i<streams.length;i++){const a=streams[i];offsets[i]=at*4;if(a.length)cpu.set(a.data.subarray(0,a.length),at);at+=a.length;}
@@ -18137,13 +18250,13 @@ function create(gl,world,loaded,params={}){const assets=loaded['world.assets']||
  gl.bufferSubData(gl.ARRAY_BUFFER,0,cpu,0,floatCount);
  const attributes=(vao,n,stride,base)=>{const fresh=!configuredPlantVAOs.has(vao);for(let k=0;k<n;k++){if(fresh)gl.enableVertexAttribArray(5+k);gl.vertexAttribPointer(5+k,4,gl.FLOAT,false,stride,base+k*16);if(fresh)gl.vertexAttribDivisor(5+k,1);}if(fresh)configuredPlantVAOs.add(vao);};
  let drawCount=0;
- if(card&&(cards.length||shrubs.length||vergeCards.length)){
+ if(card&&(cards.length||shrubs.length||vergeCards.length||proxies.length)){
   bind(card,matrix,pass);gl.bindVertexArray(cfg.cardVAO);gl.bindBuffer(gl.ARRAY_BUFFER,plantBuffer);
-  for(let i=0;i<3;i++){const a=streams[i];if(!a.length)continue;attributes(cfg.cardVAO,4,64,offsets[i]);gl.drawArraysInstanced(i===0||i===1&&RallyProcTrees.enabled?gl.TRIANGLES:gl.TRIANGLE_STRIP,0,i===0?(RallyProcTrees.enabled?6:leanWorld?12:pass===0?(small?36:48):24):i===1?(RallyProcTrees.enabled?6:10):4,a.length/16);drawCount++;}
+  for(let i=0;i<4;i++){const a=streams[i];if(!a.length)continue;attributes(cfg.cardVAO,4,64,offsets[i]);gl.drawArraysInstanced(i===3||i===0||i===1&&RallyProcTrees.enabled?gl.TRIANGLES:gl.TRIANGLE_STRIP,0,i===3?RallyForestHLOD.VERTICES:i===0?(RallyProcTrees.enabled?6:leanWorld?12:pass===0?(small?36:48):24):i===1?(RallyProcTrees.enabled?6:10):4,a.length/16);drawCount++;}
  }
  bind(mesh,matrix,pass);gl.bindVertexArray(cfg.plantVAO);gl.bindBuffer(gl.ARRAY_BUFFER,plantBuffer);
- for(let i=0;i<groups.length;i++){const a=groups[i],m=cfg.plantMeta[i];if(!a.length||!m)continue;attributes(cfg.plantVAO,3,48,offsets[i+3]);gl.drawArraysInstanced(gl.TRIANGLES,m[0],m[1],a.length/12);drawCount++;}
- (stats.vegetation??={})[pass]={draws:drawCount,crownInstances:cards.length/16,brushInstances:shrubs.length/16,bladeInstances:vergeCards.length/16,meshInstances:groups.reduce((n,g)=>n+g.length/12,0),streamBytes:floatCount*4,horizonHidden:hidden,horizonRadius:occlusion?horizonRadius:0};
+ for(let i=0;i<groups.length;i++){const a=groups[i],m=cfg.plantMeta[i];if(!a.length||!m)continue;attributes(cfg.plantVAO,3,48,offsets[i+4]);gl.drawArraysInstanced(gl.TRIANGLES,m[0],m[1],a.length/12);drawCount++;}
+ (stats.vegetation??={})[pass]={draws:drawCount,crownInstances:cards.length/16,brushInstances:shrubs.length/16,bladeInstances:vergeCards.length/16,meshInstances:groups.reduce((n,g)=>n+g.length/12,0),streamBytes:floatCount*4,horizonHidden:hidden,horizonRadius:occlusion?horizonRadius:0,hlod:hlodStats};
  }
  return{abandonV95(){abandonedV95=true;bootWorkerV95?.close();if(tileWorker!==bootWorkerV95)tileWorker?.close();bootWorkerV95=tileWorker=null;activeLoad?.work.return();activeLoad=null;workerJobs=[];for(const j of pcJobs.values())j.it?.return?.();pcJobs.clear();},prepare,prewarm,draw,drawRoadDepthV64,drawPlants,pcVisualReady,stats,colliders:(x,z,r)=>colliders(world,x,z,r)};}
 function vertexShader(src){if(src.includes("leafNormal=vec3(0.,0.,1.)")&&src.includes("tuft=index==19?1:0;"))src=src.replace('C=tint.rgb*(.44+.66*v.y);','/* WORLD_GRASS_BLADE_NORMAL */ leafNormal=normalize(vec3(vec2(-axis.y,axis.x)*(.62-.18*v.y),.78+.16*v.y)); C=tint.rgb*(.44+.66*v.y);');if(globalThis.WorldUnderstory)src=WorldUnderstory.meshVertex(src);if(!src.includes('layout(location=4) in float surface;')||src.includes('layout(location=5)')||!src.includes('P=point;N=norm;'))return src;return src.replace('layout(location=4) in float surface;','layout(location=4) in float surface;\nlayout(location=5) in float coarseDelta;layout(location=6) in vec4 roadA;layout(location=7) in vec3 roadB;out vec4 worldRoadA;out vec3 worldRoadB;uniform vec4 worldOrigin;').replace('P=point;N=norm;','P=point;N=norm;worldRoadA=roadA;if(surface==2.25)worldRoadA.w=2.;worldRoadB=roadB;P.z+=coarseDelta*smoothstep(385.,540.,length(P.xy-worldOrigin.xy));');}
@@ -18188,9 +18301,47 @@ vec4 worldScanMeanV66(int tile){
   default:return vec4(.5,.5,.5,1.);
  }
 }
+// FULL_TEXTURE_V119_ATLAS: only the five near-road charts gain texels;
+ // all other source PBR charts retain their original exact pixels.
+vec3 worldScanChartV119(int tile){
+ switch(tile){
+  case 0:return vec3(8.,8.,1024.);
+  case 1:return vec3(1048.,8.,1024.);
+  case 2:return vec3(2088.,8.,1024.);
+  case 3:return vec3(1048.,1048.,496.);
+  case 4:return vec3(3128.,8.,1024.);
+  case 5:return vec3(1560.,1048.,496.);
+  case 6:return vec3(1048.,1560.,496.);
+  case 7:return vec3(1560.,1560.,496.);
+  case 8:return vec3(2088.,1048.,496.);
+  case 9:return vec3(2600.,1048.,496.);
+  case 10:return vec3(8.,1048.,1024.);
+  case 11:return vec3(2088.,1560.,496.);
+  case 12:return vec3(2600.,1560.,496.);
+  case 13:return vec3(3128.,1048.,496.);
+  case 14:return vec3(3640.,1048.,496.);
+  case 15:return vec3(3128.,1560.,496.);
+  case 16:return vec3(3640.,1560.,496.);
+  case 17:return vec3(8.,2088.,496.);
+  case 18:return vec3(520.,2088.,496.);
+  case 19:return vec3(8.,2600.,496.);
+  case 20:return vec3(520.,2600.,496.);
+  case 21:return vec3(1048.,2088.,496.);
+  case 22:return vec3(1560.,2088.,496.);
+  case 23:return vec3(1048.,2600.,496.);
+  case 24:return vec3(1560.,2600.,496.);
+  case 25:return vec3(2088.,2088.,496.);
+  case 26:return vec3(2600.,2088.,496.);
+  case 27:return vec3(2088.,2600.,496.);
+  case 28:return vec3(2600.,2600.,496.);
+  case 29:return vec3(3128.,2088.,496.);
+ default:return vec3(8.,8.,496.);
+ }
+}
 vec4 worldScan4(vec2 p,int tile){
- vec2 cell=vec2(float(tile%6),float(tile/6)),atlas=vec2(3072.,2560.);
- vec2 span=vec2(496.)/atlas,q=(cell*512.+8.+fract(p)*496.)/atlas;
+ vec2 cell=vec2(float(tile%6),float(tile/6)),atlas=vec2(textureSize(roadScan,0));
+ vec3 chart=atlas.x>4000.?worldScanChartV119(tile):vec3(cell*512.+8.,496.);
+ vec2 span=vec2(chart.z)/atlas,q=(chart.xy+fract(p)*chart.z)/atlas;
  vec2 gx=dFdx(p),gy=dFdy(p);float f=max(length(gx),length(gy)),k=min(1.,.015/max(.001,f));
  vec4 av=worldScanMeanV66(tile);
  if(f>=.17)return av;
@@ -18202,12 +18353,13 @@ vec3 worldScan(vec2 p,int tile){return worldScan4(p,tile).rgb;}
 // average unresolved detail rather than repeating oversized pixels.
 vec3 rwNaturalGround(vec2 p,int tile){
  vec2 cell=vec2(float(tile%2),float(tile/2));
- vec2 q=(cell*512.+8.+fract(p)*496.)/1024.;
+ vec2 atlasSize=vec2(textureSize(groundMap,0));float spanPx=atlasSize.x*.5-16.;
+ vec2 q=(cell*atlasSize.x*.5+8.+fract(p)*spanPx)/atlasSize;
  vec2 gx=dFdx(p),gy=dFdy(p);float f=max(length(gx),length(gy));
  vec3 mean=tile==0?vec3(0.313263,0.307538,0.110098):tile==1?vec3(0.567772,0.529465,0.365520):tile==2?vec3(0.381607,0.312229,0.156798):vec3(0.528602,0.527031,0.578675);
  if(f>.34)return mean;
  float k=min(1.,.023/max(f,.001));
- return mix(textureGrad(groundMap,q,gx*(496./1024.)*k,gy*(496./1024.)*k).rgb,mean,smoothstep(.10,.34,f));
+ return mix(textureGrad(groundMap,q,gx*(spanPx/atlasSize.x)*k,gy*(spanPx/atlasSize.x)*k).rgb,mean,smoothstep(.10,.34,f));
 }
 
 // RW_ASPHALT_COVERAGE_102. Integrate the physical band over this pixel,
@@ -19802,6 +19954,198 @@ var RallyFoliageV66=globalThis.RallyFoliageV66=Object.freeze({
 });
 const PROC_META={"schema":2,"vertices":78024,"scale":[3319.0,3281.0,1336.0,30000.0,30000.0,30000.0,4516.0,1569.0,23949.0,24553.0,24553.0,1.0],"models":[{"id":"norway-spruce","kind":"tree","seed":61,"sourceID":"sprig-volume-spruce-fine","sourceFolder":"sprig-volume-final","lods":{"near":{"first":0,"count":6048,"bounds":[[-7.843351364135742,-9.74533748626709,0.0],[8.422245979309082,9.45071792602539,24.4990177154541]],"radius":10.300708770751953},"medium":{"first":6048,"count":2400,"bounds":[[-7.843351364135742,-9.74533748626709,0.0],[8.422245979309082,9.45071792602539,24.4990177154541]],"radius":10.206256866455078}},"colorTarget":[49,73,37],"frame":{"id":"sprig-volume-spruce-fine","radius":10.300708770751953,"height":24.4990177154541,"center":12.24950885772705,"minZ":0.0,"maxZ":24.4990177154541,"views":[{"side":0,"lod":"near","file":"sprig-volume-spruce-fine-near-side0.png","coverage":0.23299560546875,"width":640,"height":896},{"side":0,"lod":"medium","file":"sprig-volume-spruce-fine-medium-side0.png","coverage":0.21488560267857143,"width":640,"height":896,"nearMediumAlphaIoU":0.8557565860778334},{"side":1,"lod":"near","file":"sprig-volume-spruce-fine-near-side1.png","coverage":0.23997977120535716,"width":640,"height":896},{"side":1,"lod":"medium","file":"sprig-volume-spruce-fine-medium-side1.png","coverage":0.2239658900669643,"width":640,"height":896,"nearMediumAlphaIoU":0.871921702175565}],"folder":"sprig-volume-impostors"},"albedoGain":[1.206896551724138,1.2244897959183674,1.24]},{"id":"scots-pine","kind":"tree","seed":98,"sourceID":"sprig-volume-pine-fine","sourceFolder":"sprig-volume-final","lods":{"near":{"first":8448,"count":7200,"bounds":[[-7.073973178863525,-6.501965045928955,0.0],[6.826382160186768,6.7608771324157715,15.780506134033203]],"radius":7.6994781494140625},"medium":{"first":15648,"count":2400,"bounds":[[-6.597522735595703,-6.501965045928955,0.0],[6.826382160186768,6.7608771324157715,15.780506134033203]],"radius":7.613622188568115}},"colorTarget":[55,80,40],"frame":{"id":"sprig-volume-pine-fine","radius":7.6994781494140625,"height":15.780506134033203,"center":7.890253067016602,"minZ":0.0,"maxZ":15.780506134033203,"views":[{"side":0,"lod":"near","file":"sprig-volume-pine-fine-near-side0.png","coverage":0.23152727399553572,"width":640,"height":896},{"side":0,"lod":"medium","file":"sprig-volume-pine-fine-medium-side0.png","coverage":0.22143380301339285,"width":640,"height":896,"nearMediumAlphaIoU":0.8819173754908638},{"side":1,"lod":"near","file":"sprig-volume-pine-fine-near-side1.png","coverage":0.24681396484375,"width":640,"height":896},{"side":1,"lod":"medium","file":"sprig-volume-pine-fine-medium-side1.png","coverage":0.23875906808035716,"width":640,"height":896,"nearMediumAlphaIoU":0.8819454300911751}],"folder":"sprig-volume-impostors"},"albedoGain":[0.8382352941176471,0.9111111111111111,0.7288135593220338]},{"id":"silver-birch","kind":"tree","seed":6132,"sourceID":"silver-birch-fine","sourceFolder":"fine-finished-silver-birch-fine","lods":{"near":{"first":18048,"count":9780,"bounds":[[-2.8724331855773926,-4.236687660217285,0.0],[3.217799663543701,3.6626405715942383,14.050732612609863]],"radius":4.326045513153076},"medium":{"first":27828,"count":2400,"bounds":[[-2.8724331855773926,-4.236687660217285,0.0],[3.152427911758423,3.6626405715942383,14.050732612609863]],"radius":4.326045513153076}},"colorTarget":[75,100,49],"frame":{"id":"silver-birch-fine","radius":4.326045513153076,"height":14.050732612609863,"center":7.025366306304932,"minZ":0.0,"maxZ":14.050732612609863,"views":[{"side":0,"lod":"near","file":"silver-birch-fine-near-side0.png","coverage":0.20389753069196428,"width":640,"height":896},{"side":0,"lod":"medium","file":"silver-birch-fine-medium-side0.png","coverage":0.16293422154017856,"width":640,"height":896,"nearMediumAlphaIoU":0.764479898001124},{"side":1,"lod":"near","file":"silver-birch-fine-near-side1.png","coverage":0.20576869419642857,"width":640,"height":896},{"side":1,"lod":"medium","file":"silver-birch-fine-medium-side1.png","coverage":0.16485421316964285,"width":640,"height":896,"nearMediumAlphaIoU":0.7528102861007332}],"folder":"native-fine-impostors"},"albedoGain":[0.6614173228346457,0.6686746987951807,0.8095238095238095]},{"id":"english-oak","kind":"tree","seed":141,"sourceID":"english-oak","sourceFolder":"regional-final","lods":{"near":{"first":30228,"count":5658,"bounds":[[-6.8742876052856445,-5.207993030548096,0.0],[6.75567102432251,8.547502517700195,10.438173294067383]],"radius":8.623494148254395},"medium":{"first":35886,"count":1770,"bounds":[[-6.8486528396606445,-5.207993030548096,0.0],[6.75567102432251,8.544074058532715,10.438173294067383]],"radius":8.623494148254395}},"colorTarget":[64,88,43],"frame":{"id":"english-oak","radius":8.623494148254395,"height":10.438173294067383,"center":5.219086647033691,"minZ":0.0,"maxZ":10.438173294067383,"views":[{"side":0,"lod":"near","file":"english-oak-near-side0.png","coverage":0.28989432198660714,"width":640,"height":896},{"side":0,"lod":"medium","file":"english-oak-medium-side0.png","coverage":0.23798479352678573,"width":640,"height":896,"nearMediumAlphaIoU":0.8035342973409357},{"side":1,"lod":"near","file":"english-oak-near-side1.png","coverage":0.28986990792410716,"width":640,"height":896},{"side":1,"lod":"medium","file":"english-oak-medium-side1.png","coverage":0.23149065290178572,"width":640,"height":896,"nearMediumAlphaIoU":0.7644951486106849}],"folder":"regional-impostors"},"albedoGain":[0.7419354838709677,0.76,0.88]},{"id":"european-rowan","kind":"tree","seed":73,"sourceID":"european-rowan","sourceFolder":"regional-final","lods":{"near":{"first":37656,"count":4374,"bounds":[[-4.167737007141113,-4.250985622406006,0.0],[5.02827787399292,4.407061576843262,10.560022354125977]],"radius":5.212424278259277},"medium":{"first":42030,"count":1560,"bounds":[[-4.090429306030273,-4.250985622406006,0.0],[5.0061116218566895,4.407061576843262,10.560022354125977]],"radius":5.212424278259277}},"colorTarget":[73,101,49],"frame":{"id":"european-rowan","radius":5.212424278259277,"height":10.560022354125977,"center":5.280011177062988,"minZ":0.0,"maxZ":10.560022354125977,"views":[{"side":0,"lod":"near","file":"european-rowan-near-side0.png","coverage":0.29549037388392857,"width":640,"height":896},{"side":0,"lod":"medium","file":"european-rowan-medium-side0.png","coverage":0.24816720145089285,"width":640,"height":896,"nearMediumAlphaIoU":0.8182056770265305},{"side":1,"lod":"near","file":"european-rowan-near-side1.png","coverage":0.29841134207589287,"width":640,"height":896},{"side":1,"lod":"medium","file":"european-rowan-medium-side1.png","coverage":0.2558000837053571,"width":640,"height":896,"nearMediumAlphaIoU":0.8532965559067424}],"folder":"regional-impostors"},"albedoGain":[1.0,0.9805825242718447,1.0681818181818181]},{"id":"italian-stone-pine","kind":"tree","seed":53,"sourceID":"italian-stone-pine","sourceFolder":"regional-final","lods":{"near":{"first":43590,"count":5586,"bounds":[[-6.383002281188965,-9.980499267578125,0.0],[9.866222381591797,6.653383731842041,16.57621955871582]],"radius":11.777395248413086},"medium":{"first":49176,"count":1650,"bounds":[[-6.168887615203857,-9.835250854492188,0.0],[9.866222381591797,6.653383731842041,16.57621955871582]],"radius":11.728290557861328}},"colorTarget":[59,84,40],"frame":{"id":"italian-stone-pine","radius":11.777395248413086,"height":16.57621955871582,"center":8.28810977935791,"minZ":0.0,"maxZ":16.57621955871582,"views":[{"side":0,"lod":"near","file":"italian-stone-pine-near-side0.png","coverage":0.17143903459821427,"width":640,"height":896},{"side":0,"lod":"medium","file":"italian-stone-pine-medium-side0.png","coverage":0.16279296875,"width":640,"height":896,"nearMediumAlphaIoU":0.8828603145599403},{"side":1,"lod":"near","file":"italian-stone-pine-near-side1.png","coverage":0.1772739955357143,"width":640,"height":896},{"side":1,"lod":"medium","file":"italian-stone-pine-medium-side1.png","coverage":0.17056361607142856,"width":640,"height":896,"nearMediumAlphaIoU":0.901794397513396}],"folder":"regional-impostors"},"albedoGain":[1.0,0.9882352941176471,0.9111111111111111]},{"id":"mediterranean-olive","kind":"tree","seed":81,"sourceID":"mediterranean-olive","sourceFolder":"regional-final","lods":{"near":{"first":50826,"count":4590,"bounds":[[-4.05653190612793,-3.1176815032958984,0.0],[3.4757912158966064,3.8656110763549805,6.069374084472656]],"radius":4.166180610656738},"medium":{"first":55416,"count":1620,"bounds":[[-4.05653190612793,-3.1176815032958984,0.0],[3.4757912158966064,3.828425168991089,6.069374084472656]],"radius":4.166180610656738}},"colorTarget":[86,102,69],"frame":{"id":"mediterranean-olive","radius":4.166180610656738,"height":6.069374084472656,"center":3.034687042236328,"minZ":0.0,"maxZ":6.069374084472656,"views":[{"side":0,"lod":"near","file":"mediterranean-olive-near-side0.png","coverage":0.26609933035714284,"width":640,"height":896},{"side":0,"lod":"medium","file":"mediterranean-olive-medium-side0.png","coverage":0.21419852120535715,"width":640,"height":896,"nearMediumAlphaIoU":0.7875723668838754},{"side":1,"lod":"near","file":"mediterranean-olive-near-side1.png","coverage":0.27927769252232143,"width":640,"height":896},{"side":1,"lod":"medium","file":"mediterranean-olive-medium-side1.png","coverage":0.23524344308035713,"width":640,"height":896,"nearMediumAlphaIoU":0.8053859239043971}],"folder":"regional-impostors"},"albedoGain":[0.88,0.9285714285714286,0.9090909090909091]},{"id":"winter-birch","kind":"tree","seed":119,"sourceID":"winter-birch","sourceFolder":"regional-final","lods":{"near":{"first":57036,"count":2994,"bounds":[[-2.727781295776367,-2.887162208557129,0.0],[2.5907981395721436,2.9758479595184326,13.915115356445312]],"radius":3.4337143898010254},"medium":{"first":60030,"count":1800,"bounds":[[-2.355844020843506,-2.887162208557129,0.0],[2.237940788269043,2.9758479595184326,13.576066970825195]],"radius":3.4337143898010254}},"colorTarget":[82,91,68],"frame":{"id":"winter-birch","radius":3.4337143898010254,"height":13.915115356445312,"center":6.957557678222656,"minZ":0.0,"maxZ":13.915115356445312,"views":[{"side":0,"lod":"near","file":"winter-birch-near-side0.png","coverage":0.059014020647321426,"width":640,"height":896},{"side":0,"lod":"medium","file":"winter-birch-medium-side0.png","coverage":0.052253069196428574,"width":640,"height":896,"nearMediumAlphaIoU":0.8464231971292974},{"side":1,"lod":"near","file":"winter-birch-near-side1.png","coverage":0.06566510881696429,"width":640,"height":896},{"side":1,"lod":"medium","file":"winter-birch-medium-side1.png","coverage":0.05864955357142857,"width":640,"height":896,"nearMediumAlphaIoU":0.8746417019486155}],"folder":"regional-impostors"},"albedoGain":[1,1,1]},{"id":"mountain-pine","kind":"tree","seed":173,"sourceID":"mountain-pine","sourceFolder":"regional-final","lods":{"near":{"first":61830,"count":4950,"bounds":[[-3.078212261199951,-2.493119239807129,0.0],[3.268908739089966,3.3685545921325684,3.6758697032928467]],"radius":3.937666177749634},"medium":{"first":66780,"count":1560,"bounds":[[-3.029513359069824,-2.311163902282715,0.0],[3.246101140975952,3.358220100402832,3.6758697032928467]],"radius":3.937666177749634}},"colorTarget":[45,68,34],"frame":{"id":"mountain-pine","radius":3.937666177749634,"height":3.6758697032928467,"center":1.8379348516464233,"minZ":0.0,"maxZ":3.6758697032928467,"views":[{"side":0,"lod":"near","file":"mountain-pine-near-side0.png","coverage":0.31938302176339284,"width":640,"height":896},{"side":0,"lod":"medium","file":"mountain-pine-medium-side0.png","coverage":0.26894705636160715,"width":640,"height":896,"nearMediumAlphaIoU":0.8192563832942382},{"side":1,"lod":"near","file":"mountain-pine-near-side1.png","coverage":0.2972011021205357,"width":640,"height":896},{"side":1,"lod":"medium","file":"mountain-pine-medium-side1.png","coverage":0.24602225167410716,"width":640,"height":896,"nearMediumAlphaIoU":0.8011749332161484}],"folder":"regional-impostors"},"albedoGain":[0.6666666666666666,0.74,0.6851851851851852]},{"id":"deer-fern","kind":"fern","seed":61,"sourceID":"polyhaven-fern_02_a","sourceFolder":"fern_02_source","lods":{"near":{"first":68340,"count":1149,"bounds":[[-0.2990912199020386,-0.30196231603622437,0.0],[0.2556305229663849,0.31126806139945984,0.28721277229487896]],"radius":0.3435128323816027},"medium":{"first":69489,"count":351,"bounds":[[-0.2990912199020386,-0.3097217381000519,0.0],[0.2590467035770416,0.31386423110961914,0.2730943001806736]],"radius":0.3471179594138238}},"colorTarget":[73,94,51],"frame":{"id":"deer-fern","radius":0.3471179594138238,"height":0.28721277229487896,"center":0.14360638614743948,"minZ":0.0,"maxZ":0.28721277229487896,"views":[{"side":0,"lod":"near","file":"deer-fern-near-side0.png","coverage":0.11708809988839286,"width":640,"height":896},{"side":0,"lod":"medium","file":"deer-fern-medium-side0.png","coverage":0.11581508091517857,"width":640,"height":896,"nearMediumAlphaIoU":0.7916879074883958}],"folder":"tuft-impostors"},"albedoGain":[1,1,1]},{"id":"lady-fern","kind":"fern","seed":334,"sourceID":"polyhaven-fern_02_d","sourceFolder":"fern_02_source","lods":{"near":{"first":69840,"count":1101,"bounds":[[-0.2907802164554596,-0.24068988859653473,0.0],[0.2817620635032654,0.35213664174079895,0.21304900851100683]],"radius":0.3969255371986989},"medium":{"first":70941,"count":321,"bounds":[[-0.2884654402732849,-0.24196241796016693,0.0],[0.28297746181488037,0.3495875597000122,0.21575473621487617]],"radius":0.3945470764532574}},"colorTarget":[73,94,51],"frame":{"id":"lady-fern","radius":0.3969255371986989,"height":0.21575473621487617,"center":0.10787736810743809,"minZ":0.0,"maxZ":0.21575473621487617,"views":[{"side":0,"lod":"near","file":"lady-fern-near-side0.png","coverage":0.21952427455357143,"width":640,"height":896},{"side":0,"lod":"medium","file":"lady-fern-medium-side0.png","coverage":0.21772984095982142,"width":640,"height":896,"nearMediumAlphaIoU":0.7849495280265387}],"folder":"tuft-impostors"},"albedoGain":[1,1,1]},{"id":"meadow-grass","kind":"grass","seed":98,"sourceID":"meadow-grass","sourceFolder":"dense-grass","lods":{"near":{"first":71262,"count":495,"bounds":[[-0.1776164174079895,-0.11122649908065796,0.0],[0.15907730162143707,0.1083737388253212,0.21314004063606262]],"radius":0.17923487722873688},"medium":{"first":71757,"count":225,"bounds":[[-0.1776164174079895,-0.11122649908065796,0.0],[0.15907730162143707,0.1083737388253212,0.21314004063606262]],"radius":0.17923487722873688}},"colorTarget":[85,111,48],"frame":{"id":"meadow-grass","radius":0.17923487722873688,"height":0.21314004063606262,"center":0.10657002031803131,"minZ":0.0,"maxZ":0.21314004063606262,"views":[{"side":0,"lod":"near","file":"meadow-grass-near-side0.png","coverage":0.04043666294642857,"width":640,"height":896},{"side":0,"lod":"medium","file":"meadow-grass-medium-side0.png","coverage":0.03914271763392857,"width":640,"height":896,"nearMediumAlphaIoU":0.7201553017452599}],"folder":"dense-grass-impostors"},"albedoGain":[0.5490196078431373,0.5490196078431373,0.5490196078431373]},{"id":"woodland-grass","kind":"grass","seed":61,"sourceID":"woodland-grass","sourceFolder":"dense-grass","lods":{"near":{"first":71982,"count":495,"bounds":[[-0.13555525243282318,-0.08336888253688812,0.0],[0.16325196623802185,0.13917787373065948,0.1731550693511963]],"radius":0.1679418981075287},"medium":{"first":72477,"count":225,"bounds":[[-0.13555525243282318,-0.08336888253688812,0.0],[0.16325196623802185,0.13917787373065948,0.1731550693511963]],"radius":0.1679418981075287}},"colorTarget":[74,101,43],"frame":{"id":"woodland-grass","radius":0.1679418981075287,"height":0.1731550693511963,"center":0.08657753467559814,"minZ":0.0,"maxZ":0.1731550693511963,"views":[{"side":0,"lod":"near","file":"woodland-grass-near-side0.png","coverage":0.04886648995535714,"width":640,"height":896},{"side":0,"lod":"medium","file":"woodland-grass-medium-side0.png","coverage":0.04635707310267857,"width":640,"height":896,"nearMediumAlphaIoU":0.7322822155954571}],"folder":"dense-grass-impostors"},"albedoGain":[0.5490196078431373,0.5490196078431373,0.5490196078431373]},{"id":"bilberry","kind":"shrub","seed":137,"sourceID":"bilberry","sourceFolder":"regional-extra-shrubs","lods":{"near":{"first":72702,"count":408,"bounds":[[-0.3444960117340088,-0.3918074071407318,-0.0881076380610466],[0.44876784086227417,0.3972361981868744,0.5384336709976196]],"radius":0.45036330819129944},"medium":{"first":73110,"count":204,"bounds":[[-0.29614073038101196,-0.3918074071407318,-0.0881076380610466],[0.44876784086227417,0.3972361981868744,0.5384336709976196]],"radius":0.45036330819129944}},"colorTarget":[65,93,42],"frame":{"id":"bilberry","radius":0.45036330819129944,"height":0.6265413090586662,"center":0.22516301646828651,"minZ":-0.0881076380610466,"maxZ":0.5384336709976196,"views":[{"side":0,"lod":"near","file":"bilberry-near-side0.png","coverage":0.20028773716517856,"width":640,"height":896},{"side":0,"lod":"medium","file":"bilberry-medium-side0.png","coverage":0.17546212332589287,"width":640,"height":896,"nearMediumAlphaIoU":0.8754950516594567}],"folder":"regional-extra-shrub-impostors"},"albedoGain":[1.1730769230769231,1.1125,0.9545454545454546]},{"id":"common-heather","kind":"shrub","seed":231,"sourceID":"common-heather","sourceFolder":"regional-extra-shrubs","lods":{"near":{"first":73314,"count":384,"bounds":[[-0.40688779950141907,-0.3157082498073578,-0.08913817256689072],[0.35971277952194214,0.44382089376449585,0.5109680891036987]],"radius":0.4655516445636749},"medium":{"first":73698,"count":204,"bounds":[[-0.40688779950141907,-0.3157082498073578,-0.08913817256689072],[0.3536422550678253,0.43850618600845337,0.5099339485168457]],"radius":0.44888290762901306}},"colorTarget":[86,91,57],"frame":{"id":"common-heather","radius":0.4655516445636749,"height":0.6001062616705894,"center":0.210914958268404,"minZ":-0.08913817256689072,"maxZ":0.5109680891036987,"views":[{"side":0,"lod":"near","file":"common-heather-near-side0.png","coverage":0.11874825613839286,"width":640,"height":896},{"side":0,"lod":"medium","file":"common-heather-medium-side0.png","coverage":0.11261160714285715,"width":640,"height":896,"nearMediumAlphaIoU":0.9481791483113069}],"folder":"regional-extra-shrub-impostors"},"albedoGain":[1.0632911392405062,1.2388059701492538,1.1224489795918366]},{"id":"rosemary","kind":"shrub","seed":135,"sourceID":"rosemary","sourceFolder":"regional-final","lods":{"near":{"first":73902,"count":408,"bounds":[[-0.95830237865448,-1.0761417150497437,-0.17791324853897095],[0.8796093463897705,0.7908464670181274,1.9302117824554443]],"radius":1.1714606285095215},"medium":{"first":74310,"count":216,"bounds":[[-0.95830237865448,-1.0761417150497437,-0.17791324853897095],[0.8779004216194153,0.7863065600395203,1.9302117824554443]],"radius":1.1714606285095215}},"colorTarget":[82,100,62],"frame":{"id":"rosemary","radius":1.1714606285095215,"height":2.1081250309944153,"center":0.8761492669582367,"minZ":-0.17791324853897095,"maxZ":1.9302117824554443,"views":[{"side":0,"lod":"near","file":"rosemary-near-side0.png","coverage":0.09775739397321428,"width":640,"height":896},{"side":0,"lod":"medium","file":"rosemary-medium-side0.png","coverage":0.08507254464285714,"width":640,"height":896,"nearMediumAlphaIoU":0.869741230182084}],"folder":"regional-tuft-impostors"},"albedoGain":[1.0384615384615385,1.053763440860215,0.7951807228915663]},{"id":"arctic-heather","kind":"shrub","seed":22,"sourceID":"arctic-heather","sourceFolder":"regional-final","lods":{"near":{"first":74526,"count":468,"bounds":[[-0.19740059971809387,-0.21210873126983643,-0.07318788766860962],[0.17732778191566467,0.19559329748153687,0.23889684677124023]],"radius":0.2399168759584427},"medium":{"first":74994,"count":228,"bounds":[[-0.19740059971809387,-0.20328722894191742,-0.07318788766860962],[0.17582198977470398,0.19559329748153687,0.23889684677124023]],"radius":0.2399168759584427}},"colorTarget":[79,87,55],"frame":{"id":"arctic-heather","radius":0.2399168759584427,"height":0.31208473443984985,"center":0.08285447955131531,"minZ":-0.07318788766860962,"maxZ":0.23889684677124023,"views":[{"side":0,"lod":"near","file":"arctic-heather-near-side0.png","coverage":0.12419607979910714,"width":640,"height":896},{"side":0,"lod":"medium","file":"arctic-heather-medium-side0.png","coverage":0.10146135602678572,"width":640,"height":896,"nearMediumAlphaIoU":0.8162563512337535}],"folder":"regional-tuft-impostors"},"albedoGain":[0.8541666666666666,0.8504672897196262,0.8260869565217391]},{"id":"spiny-saltbush","kind":"shrub","seed":77,"sourceID":"spiny-saltbush","sourceFolder":"regional-final","lods":{"near":{"first":75222,"count":528,"bounds":[[-0.9271854162216187,-0.8418699502944946,-0.11286931484937668],[0.7348638772964478,0.7567929029464722,0.9176100492477417]],"radius":0.964085578918457},"medium":{"first":75750,"count":228,"bounds":[[-0.8968767523765564,-0.8418699502944946,-0.11286931484937668],[0.6898098587989807,0.7567929029464722,0.9176100492477417]],"radius":0.964085578918457}},"colorTarget":[95,107,77],"frame":{"id":"spiny-saltbush","radius":0.964085578918457,"height":1.0304793640971184,"center":0.4023703671991825,"minZ":-0.11286931484937668,"maxZ":0.9176100492477417,"views":[{"side":0,"lod":"near","file":"spiny-saltbush-near-side0.png","coverage":0.22150355747767858,"width":640,"height":896},{"side":0,"lod":"medium","file":"spiny-saltbush-medium-side0.png","coverage":0.19117606026785713,"width":640,"height":896,"nearMediumAlphaIoU":0.8625702457222914}],"folder":"regional-tuft-impostors"},"albedoGain":[0.8981481481481481,0.9473684210526315,0.7961165048543689]},{"id":"century-plant","kind":"succulent","seed":33,"sourceID":"century-plant","sourceFolder":"regional-final","lods":{"near":{"first":75978,"count":1116,"bounds":[[-1.7288377285003662,-1.6031064987182617,0.01855679415166378],[1.7291213274002075,1.6034389734268188,1.7899456024169922]],"radius":1.890296459197998},"medium":{"first":77094,"count":246,"bounds":[[-1.7285540103912354,-1.6026948690414429,0.07098141312599182],[1.7283649444580078,1.602799415588379,1.7896742820739746]],"radius":1.8902695178985596}},"colorTarget":[65,103,74],"frame":{"id":"century-plant","radius":1.890296459197998,"height":1.7713888082653284,"center":0.904251198284328,"minZ":0.01855679415166378,"maxZ":1.7899456024169922,"views":[{"side":0,"lod":"near","file":"century-plant-near-side0.png","coverage":0.25364292689732143,"width":640,"height":896},{"side":0,"lod":"medium","file":"century-plant-medium-side0.png","coverage":0.20599539620535715,"width":640,"height":896,"nearMediumAlphaIoU":0.7325414771382747}],"folder":"regional-tuft-impostors"},"albedoGain":[0.5469387755102041,0.5491803278688525,0.5491803278688525]},{"id":"dry-tussock","kind":"grass","seed":83,"sourceID":"dry-tussock","sourceFolder":"dense-grass","lods":{"near":{"first":77340,"count":477,"bounds":[[-0.20123189687728882,-0.140933096408844,0.0],[0.14894786477088928,0.1830539107322693,0.18612931668758392]],"radius":0.20248833298683167},"medium":{"first":77817,"count":207,"bounds":[[-0.20123189687728882,-0.140933096408844,0.0],[0.14894786477088928,0.1830539107322693,0.18612931668758392]],"radius":0.20248833298683167}},"colorTarget":[121,110,70],"frame":{"id":"dry-tussock","radius":0.20248833298683167,"height":0.18612931668758392,"center":0.09306465834379196,"minZ":0.0,"maxZ":0.18612931668758392,"views":[{"side":0,"lod":"near","file":"dry-tussock-near-side0.png","coverage":0.03955078125,"width":640,"height":896},{"side":0,"lod":"medium","file":"dry-tussock-medium-side0.png","coverage":0.03761509486607143,"width":640,"height":896,"nearMediumAlphaIoU":0.7050709001233045}],"folder":"dense-grass-impostors"},"albedoGain":[0.5568627450980392,0.5490196078431373,0.5490196078431373]}],"upstream":{"name":"ProcThreeTree / TreeGen Studio","repository":"https://github.com/SamG-Coder/ProcThreeTree","version":"2.27.0","commit":"1f01a078431417b9f16c0e23292354a81f133fa9","packageSHA256":"13b600438135fff019bdd8504414f79c356e66e4aff1141031bb6476030f534e","threeVersion":"0.187.0","threePackageSHA256":"ff540832ded0cfe919764d24a3d88f3e2a05f23303f876423e4f893841e90728","license":"MIT"},"atlas":"ph-flora-ferns-v110-3a8caa5a519a711e.webp","atlasSHA256":"3a8caa5a519a711ec19802b9a6b71f30fa2c2212ae9f559e3c3a2b20af45fdaa","packedSHA256":"8827d97b29c7575ed325001339b5b4e9565800685be1e84775aefefb6a36b8b9","rects":[[0.00390625,0.00390625,0.2421875,0.2421875],[0.25390625,0.00390625,0.2421875,0.2421875],[0.50390625,0.00390625,0.2421875,0.2421875],[0.75390625,0.00390625,0.2421875,0.2421875],[0.6279296875,0.3779296875,0.119140625,0.119140625],[0.00390625,0.25390625,0.2421875,0.2421875],[0.25390625,0.25390625,0.2421875,0.2421875],[0.0,0.0,0.0005,0.0005],[0.2529296875,0.5029296875,0.119140625,0.119140625],[0.3779296875,0.5029296875,0.119140625,0.119140625],[0.5029296875,0.5029296875,0.119140625,0.119140625],[0.6279296875,0.5029296875,0.119140625,0.119140625],[0.7529296875,0.5029296875,0.119140625,0.119140625],[0.0029296875,0.6279296875,0.119140625,0.119140625],[0.2529296875,0.6279296875,0.119140625,0.119140625],[0.5029296875,0.6279296875,0.119140625,0.119140625],[0.7529296875,0.6279296875,0.119140625,0.119140625],[0.0029296875,0.7529296875,0.119140625,0.119140625],[0.1279296875,0.7529296875,0.119140625,0.119140625],[0.2529296875,0.7529296875,0.119140625,0.119140625],[0.5029296875,0.2529296875,0.119140625,0.119140625],[0.6279296875,0.2529296875,0.119140625,0.119140625],[0.7529296875,0.2529296875,0.119140625,0.119140625],[0.8779296875,0.2529296875,0.119140625,0.119140625],[0.5029296875,0.3779296875,0.119140625,0.119140625],[0.7529296875,0.3779296875,0.119140625,0.119140625],[0.8779296875,0.3779296875,0.119140625,0.119140625],[0.0029296875,0.5029296875,0.119140625,0.119140625],[0.1279296875,0.5029296875,0.119140625,0.119140625],[0.0,0.0,0.0005,0.0005],[0.0,0.0,0.0005,0.0005],[0.0,0.0,0.0005,0.0005],[0.0,0.0,0.0005,0.0005],[0.8779296875,0.5029296875,0.119140625,0.119140625],[0.1279296875,0.6279296875,0.119140625,0.119140625],[0.3779296875,0.6279296875,0.119140625,0.119140625],[0.6279296875,0.6279296875,0.119140625,0.119140625],[0.8779296875,0.6279296875,0.119140625,0.119140625],[0.0,0.0,0.0005,0.0005],[0.0,0.0,0.0005,0.0005]],"palettes":{"world":["norway-spruce","scots-pine","norway-spruce","norway-spruce","scots-pine","silver-birch","english-oak","european-rowan","silver-birch","english-oak","bilberry","common-heather","bilberry","arctic-heather","common-heather","deer-fern","lady-fern","woodland-grass","meadow-grass","norway-spruce","scots-pine","italian-stone-pine","italian-stone-pine","mediterranean-olive","mediterranean-olive","mediterranean-olive"],"stages":{"fir":["norway-spruce","scots-pine","norway-spruce","norway-spruce","scots-pine","silver-birch","english-oak","european-rowan","silver-birch","english-oak","bilberry","common-heather","bilberry","arctic-heather","common-heather","deer-fern","lady-fern","woodland-grass","meadow-grass"],"fin":["norway-spruce","scots-pine","norway-spruce","norway-spruce","scots-pine","silver-birch","english-oak","european-rowan","silver-birch","english-oak","bilberry","common-heather","bilberry","arctic-heather","common-heather","deer-fern","lady-fern","woodland-grass","meadow-grass"],"por":["italian-stone-pine","italian-stone-pine","scots-pine","italian-stone-pine","italian-stone-pine","mediterranean-olive","mediterranean-olive","english-oak","mediterranean-olive","english-oak","rosemary","spiny-saltbush","rosemary","spiny-saltbush","rosemary","rosemary","spiny-saltbush","dry-tussock","dry-tussock"],"sar":["italian-stone-pine","italian-stone-pine","scots-pine","italian-stone-pine","italian-stone-pine","mediterranean-olive","mediterranean-olive","english-oak","mediterranean-olive","english-oak","rosemary","spiny-saltbush","rosemary","spiny-saltbush","rosemary","rosemary","spiny-saltbush","dry-tussock","dry-tussock"],"alp":["norway-spruce","scots-pine","norway-spruce","norway-spruce","norway-spruce","norway-spruce","norway-spruce","winter-birch","mountain-pine","winter-birch","arctic-heather","common-heather","arctic-heather","arctic-heather","common-heather","arctic-heather","arctic-heather","dry-tussock","dry-tussock"],"swe":["norway-spruce","scots-pine","norway-spruce","norway-spruce","norway-spruce","norway-spruce","norway-spruce","winter-birch","mountain-pine","winter-birch","arctic-heather","common-heather","arctic-heather","arctic-heather","common-heather","arctic-heather","arctic-heather","dry-tussock","dry-tussock"],"ger":["norway-spruce","scots-pine","norway-spruce","norway-spruce","scots-pine","silver-birch","english-oak","european-rowan","silver-birch","english-oak","bilberry","common-heather","bilberry","arctic-heather","common-heather","deer-fern","lady-fern","woodland-grass","meadow-grass"],"wal":["norway-spruce","scots-pine","norway-spruce","norway-spruce","scots-pine","silver-birch","english-oak","european-rowan","silver-birch","english-oak","bilberry","common-heather","bilberry","arctic-heather","common-heather","deer-fern","lady-fern","woodland-grass","meadow-grass"]},"tufts":["meadow-grass","deer-fern","woodland-grass","bilberry","dry-tussock","common-heather","lady-fern","dry-tussock","common-heather","meadow-grass","rosemary","spiny-saltbush","dry-tussock","arctic-heather","woodland-grass","century-plant"]},"atlasOccupancy":51,"frames":{"norway-spruce-crossed":{"id":"norway-spruce-crossed","radius":10.639378547668457,"height":23.65883733332157,"center":11.702809803187847,"minZ":-0.12660886347293854,"maxZ":23.532228469848633,"views":[{"side":0,"lod":"near","file":"norway-spruce-crossed-near-side0.png","coverage":0.31227504185267857,"width":640,"height":896},{"side":0,"lod":"medium","file":"norway-spruce-crossed-medium-side0.png","coverage":0.2883946010044643,"width":640,"height":896,"nearMediumAlphaIoU":0.9213923132704859},{"side":1,"lod":"near","file":"norway-spruce-crossed-near-side1.png","coverage":0.32440185546875,"width":640,"height":896},{"side":1,"lod":"medium","file":"norway-spruce-crossed-medium-side1.png","coverage":0.29935477120535714,"width":640,"height":896,"nearMediumAlphaIoU":0.9197971177843974}],"folder":"silhouette-norway-spruce-crossed-impostors"},"scots-pine-crossed":{"id":"scots-pine-crossed","radius":7.7920331954956055,"height":16.012907028198242,"center":8.006453514099121,"minZ":0.0,"maxZ":16.012907028198242,"views":[{"side":0,"lod":"near","file":"scots-pine-crossed-near-side0.png","coverage":0.2827183314732143,"width":640,"height":896},{"side":0,"lod":"medium","file":"scots-pine-crossed-medium-side0.png","coverage":0.2726649693080357,"width":640,"height":896,"nearMediumAlphaIoU":0.9625277298496426},{"side":1,"lod":"near","file":"scots-pine-crossed-near-side1.png","coverage":0.30330984933035715,"width":640,"height":896},{"side":1,"lod":"medium","file":"scots-pine-crossed-medium-side1.png","coverage":0.2886875697544643,"width":640,"height":896,"nearMediumAlphaIoU":0.9486651091505032}],"folder":"silhouette-scots-pine-crossed-impostors"},"silver-birch":{"id":"silver-birch","radius":4.081332206726074,"height":14.008247375488281,"center":7.004123687744141,"minZ":0.0,"maxZ":14.008247375488281,"views":[{"side":0,"lod":"near","file":"silver-birch-near-side0.png","coverage":0.20864432198660715,"width":640,"height":896},{"side":0,"lod":"medium","file":"silver-birch-medium-side0.png","coverage":0.20337960379464284,"width":640,"height":896,"nearMediumAlphaIoU":0.9317548177157854},{"side":1,"lod":"near","file":"silver-birch-near-side1.png","coverage":0.21567731584821428,"width":640,"height":896},{"side":1,"lod":"medium","file":"silver-birch-medium-side1.png","coverage":0.21256452287946428,"width":640,"height":896,"nearMediumAlphaIoU":0.9270445877866189}],"folder":"birch-dense-impostors"},"deer-fern":{"id":"deer-fern","radius":0.5213674306869507,"height":0.4867210645461455,"center":0.24190344120142981,"minZ":-0.0014570910716429353,"maxZ":0.48526397347450256,"views":[{"side":0,"lod":"near","file":"deer-fern-near-side0.png","coverage":0.11708809988839286,"width":640,"height":896},{"side":0,"lod":"medium","file":"deer-fern-medium-side0.png","coverage":0.11581508091517857,"width":640,"height":896,"nearMediumAlphaIoU":0.7916879074883958}],"folder":"tuft-impostors"},"lady-fern":{"id":"lady-fern","radius":0.7913104891777039,"height":0.7580872494727373,"center":0.3747987290844321,"minZ":-0.004244895651936531,"maxZ":0.7538423538208008,"views":[{"side":0,"lod":"near","file":"lady-fern-near-side0.png","coverage":0.21952427455357143,"width":640,"height":896},{"side":0,"lod":"medium","file":"lady-fern-medium-side0.png","coverage":0.21772984095982142,"width":640,"height":896,"nearMediumAlphaIoU":0.7849495280265387}],"folder":"tuft-impostors"},"woodland-grass":{"id":"woodland-grass","radius":0.1679418981075287,"height":0.1731550693511963,"center":0.08657753467559814,"minZ":0.0,"maxZ":0.1731550693511963,"views":[{"side":0,"lod":"near","file":"woodland-grass-near-side0.png","coverage":0.04886648995535714,"width":640,"height":896},{"side":0,"lod":"medium","file":"woodland-grass-medium-side0.png","coverage":0.04635707310267857,"width":640,"height":896,"nearMediumAlphaIoU":0.7322822155954571}],"folder":"dense-grass-impostors"},"meadow-grass":{"id":"meadow-grass","radius":0.17923487722873688,"height":0.21314004063606262,"center":0.10657002031803131,"minZ":0.0,"maxZ":0.21314004063606262,"views":[{"side":0,"lod":"near","file":"meadow-grass-near-side0.png","coverage":0.04043666294642857,"width":640,"height":896},{"side":0,"lod":"medium","file":"meadow-grass-medium-side0.png","coverage":0.03914271763392857,"width":640,"height":896,"nearMediumAlphaIoU":0.7201553017452599}],"folder":"dense-grass-impostors"},"english-oak":{"id":"english-oak","radius":8.623494148254395,"height":10.438173294067383,"center":5.219086647033691,"minZ":0.0,"maxZ":10.438173294067383,"views":[{"side":0,"lod":"near","file":"english-oak-near-side0.png","coverage":0.28989432198660714,"width":640,"height":896},{"side":0,"lod":"medium","file":"english-oak-medium-side0.png","coverage":0.23798479352678573,"width":640,"height":896,"nearMediumAlphaIoU":0.8035342973409357},{"side":1,"lod":"near","file":"english-oak-near-side1.png","coverage":0.28986990792410716,"width":640,"height":896},{"side":1,"lod":"medium","file":"english-oak-medium-side1.png","coverage":0.23149065290178572,"width":640,"height":896,"nearMediumAlphaIoU":0.7644951486106849}],"folder":"regional-impostors"},"european-rowan":{"id":"european-rowan","radius":5.212424278259277,"height":10.560022354125977,"center":5.280011177062988,"minZ":0.0,"maxZ":10.560022354125977,"views":[{"side":0,"lod":"near","file":"european-rowan-near-side0.png","coverage":0.29549037388392857,"width":640,"height":896},{"side":0,"lod":"medium","file":"european-rowan-medium-side0.png","coverage":0.24816720145089285,"width":640,"height":896,"nearMediumAlphaIoU":0.8182056770265305},{"side":1,"lod":"near","file":"european-rowan-near-side1.png","coverage":0.29841134207589287,"width":640,"height":896},{"side":1,"lod":"medium","file":"european-rowan-medium-side1.png","coverage":0.2558000837053571,"width":640,"height":896,"nearMediumAlphaIoU":0.8532965559067424}],"folder":"regional-impostors"},"italian-stone-pine":{"id":"italian-stone-pine","radius":11.777395248413086,"height":16.57621955871582,"center":8.28810977935791,"minZ":0.0,"maxZ":16.57621955871582,"views":[{"side":0,"lod":"near","file":"italian-stone-pine-near-side0.png","coverage":0.17143903459821427,"width":640,"height":896},{"side":0,"lod":"medium","file":"italian-stone-pine-medium-side0.png","coverage":0.16279296875,"width":640,"height":896,"nearMediumAlphaIoU":0.8828603145599403},{"side":1,"lod":"near","file":"italian-stone-pine-near-side1.png","coverage":0.1772739955357143,"width":640,"height":896},{"side":1,"lod":"medium","file":"italian-stone-pine-medium-side1.png","coverage":0.17056361607142856,"width":640,"height":896,"nearMediumAlphaIoU":0.901794397513396}],"folder":"regional-impostors"},"mediterranean-olive":{"id":"mediterranean-olive","radius":4.166180610656738,"height":6.069374084472656,"center":3.034687042236328,"minZ":0.0,"maxZ":6.069374084472656,"views":[{"side":0,"lod":"near","file":"mediterranean-olive-near-side0.png","coverage":0.26609933035714284,"width":640,"height":896},{"side":0,"lod":"medium","file":"mediterranean-olive-medium-side0.png","coverage":0.21419852120535715,"width":640,"height":896,"nearMediumAlphaIoU":0.7875723668838754},{"side":1,"lod":"near","file":"mediterranean-olive-near-side1.png","coverage":0.27927769252232143,"width":640,"height":896},{"side":1,"lod":"medium","file":"mediterranean-olive-medium-side1.png","coverage":0.23524344308035713,"width":640,"height":896,"nearMediumAlphaIoU":0.8053859239043971}],"folder":"regional-impostors"},"winter-birch":{"id":"winter-birch","radius":3.4337143898010254,"height":13.915115356445312,"center":6.957557678222656,"minZ":0.0,"maxZ":13.915115356445312,"views":[{"side":0,"lod":"near","file":"winter-birch-near-side0.png","coverage":0.059014020647321426,"width":640,"height":896},{"side":0,"lod":"medium","file":"winter-birch-medium-side0.png","coverage":0.052253069196428574,"width":640,"height":896,"nearMediumAlphaIoU":0.8464231971292974},{"side":1,"lod":"near","file":"winter-birch-near-side1.png","coverage":0.06566510881696429,"width":640,"height":896},{"side":1,"lod":"medium","file":"winter-birch-medium-side1.png","coverage":0.05864955357142857,"width":640,"height":896,"nearMediumAlphaIoU":0.8746417019486155}],"folder":"regional-impostors"},"mountain-pine":{"id":"mountain-pine","radius":3.937666177749634,"height":3.6758697032928467,"center":1.8379348516464233,"minZ":0.0,"maxZ":3.6758697032928467,"views":[{"side":0,"lod":"near","file":"mountain-pine-near-side0.png","coverage":0.31938302176339284,"width":640,"height":896},{"side":0,"lod":"medium","file":"mountain-pine-medium-side0.png","coverage":0.26894705636160715,"width":640,"height":896,"nearMediumAlphaIoU":0.8192563832942382},{"side":1,"lod":"near","file":"mountain-pine-near-side1.png","coverage":0.2972011021205357,"width":640,"height":896},{"side":1,"lod":"medium","file":"mountain-pine-medium-side1.png","coverage":0.24602225167410716,"width":640,"height":896,"nearMediumAlphaIoU":0.8011749332161484}],"folder":"regional-impostors"},"alpine-spruce":{"id":"alpine-spruce","radius":9.813450813293457,"height":23.289384841918945,"center":11.644692420959473,"minZ":0.0,"maxZ":23.289384841918945,"views":[{"side":0,"lod":"near","file":"alpine-spruce-near-side0.png","coverage":0.2569178989955357,"width":640,"height":896},{"side":0,"lod":"medium","file":"alpine-spruce-medium-side0.png","coverage":0.2261962890625,"width":640,"height":896,"nearMediumAlphaIoU":0.8669645324114321},{"side":1,"lod":"near","file":"alpine-spruce-near-side1.png","coverage":0.2727260044642857,"width":640,"height":896},{"side":1,"lod":"medium","file":"alpine-spruce-medium-side1.png","coverage":0.2439453125,"width":640,"height":896,"nearMediumAlphaIoU":0.88753050004141}],"folder":"regional-impostors"},"norway-spruce-compact":{"id":"norway-spruce-compact","radius":11.356945991516113,"height":25.642715454101562,"center":12.821357727050781,"minZ":0.0,"maxZ":25.642715454101562,"views":[{"side":0,"lod":"near","file":"norway-spruce-compact-near-side0.png","coverage":0.18527134486607144,"width":640,"height":896},{"side":0,"lod":"medium","file":"norway-spruce-compact-medium-side0.png","coverage":0.1514247349330357,"width":640,"height":896,"nearMediumAlphaIoU":0.8016778022470232},{"side":1,"lod":"near","file":"norway-spruce-compact-near-side1.png","coverage":0.20189732142857142,"width":640,"height":896},{"side":1,"lod":"medium","file":"norway-spruce-compact-medium-side1.png","coverage":0.17160470145089285,"width":640,"height":896,"nearMediumAlphaIoU":0.8408336914482166}],"folder":"regional-impostors"},"scots-pine-compact":{"id":"scots-pine-compact","radius":7.2495598793029785,"height":15.886069297790527,"center":7.943034648895264,"minZ":0.0,"maxZ":15.886069297790527,"views":[{"side":0,"lod":"near","file":"scots-pine-compact-near-side0.png","coverage":0.27512730189732143,"width":640,"height":896},{"side":0,"lod":"medium","file":"scots-pine-compact-medium-side0.png","coverage":0.24883510044642856,"width":640,"height":896,"nearMediumAlphaIoU":0.8982038954557229},{"side":1,"lod":"near","file":"scots-pine-compact-near-side1.png","coverage":0.26466761997767857,"width":640,"height":896},{"side":1,"lod":"medium","file":"scots-pine-compact-medium-side1.png","coverage":0.23790108816964287,"width":640,"height":896,"nearMediumAlphaIoU":0.8916259714345726}],"folder":"regional-impostors"},"silver-birch-compact":{"id":"silver-birch-compact","radius":4.443316459655762,"height":14.051806449890137,"center":7.025903224945068,"minZ":0.0,"maxZ":14.051806449890137,"views":[{"side":0,"lod":"near","file":"silver-birch-compact-near-side0.png","coverage":0.17197788783482143,"width":640,"height":896},{"side":0,"lod":"medium","file":"silver-birch-compact-medium-side0.png","coverage":0.13828125,"width":640,"height":896,"nearMediumAlphaIoU":0.7393025779394081},{"side":1,"lod":"near","file":"silver-birch-compact-near-side1.png","coverage":0.17389439174107144,"width":640,"height":896},{"side":1,"lod":"medium","file":"silver-birch-compact-medium-side1.png","coverage":0.14644077845982142,"width":640,"height":896,"nearMediumAlphaIoU":0.7923541522339419}],"folder":"regional-impostors"},"rosemary":{"id":"rosemary","radius":1.1714606285095215,"height":2.1081250309944153,"center":0.8761492669582367,"minZ":-0.17791324853897095,"maxZ":1.9302117824554443,"views":[{"side":0,"lod":"near","file":"rosemary-near-side0.png","coverage":0.09775739397321428,"width":640,"height":896},{"side":0,"lod":"medium","file":"rosemary-medium-side0.png","coverage":0.08507254464285714,"width":640,"height":896,"nearMediumAlphaIoU":0.869741230182084}],"folder":"regional-tuft-impostors"},"big-sagebrush":{"id":"big-sagebrush","radius":1.1860398054122925,"height":1.5626387149095535,"center":0.6211058124899864,"minZ":-0.16021354496479034,"maxZ":1.4024251699447632,"views":[{"side":0,"lod":"near","file":"big-sagebrush-near-side0.png","coverage":0.12445068359375,"width":640,"height":896},{"side":0,"lod":"medium","file":"big-sagebrush-medium-side0.png","coverage":0.08181326729910714,"width":640,"height":896,"nearMediumAlphaIoU":0.6565594319407291}],"folder":"regional-tuft-impostors"},"arctic-heather":{"id":"arctic-heather","radius":0.2399168759584427,"height":0.31208473443984985,"center":0.08285447955131531,"minZ":-0.07318788766860962,"maxZ":0.23889684677124023,"views":[{"side":0,"lod":"near","file":"arctic-heather-near-side0.png","coverage":0.12419607979910714,"width":640,"height":896},{"side":0,"lod":"medium","file":"arctic-heather-medium-side0.png","coverage":0.10146135602678572,"width":640,"height":896,"nearMediumAlphaIoU":0.8162563512337535}],"folder":"regional-tuft-impostors"},"spiny-saltbush":{"id":"spiny-saltbush","radius":0.964085578918457,"height":1.0304793640971184,"center":0.4023703671991825,"minZ":-0.11286931484937668,"maxZ":0.9176100492477417,"views":[{"side":0,"lod":"near","file":"spiny-saltbush-near-side0.png","coverage":0.22150355747767858,"width":640,"height":896},{"side":0,"lod":"medium","file":"spiny-saltbush-medium-side0.png","coverage":0.19117606026785713,"width":640,"height":896,"nearMediumAlphaIoU":0.8625702457222914}],"folder":"regional-tuft-impostors"},"dwarf-birch":{"id":"dwarf-birch","radius":0.621647298336029,"height":0.5103769600391388,"center":0.14510910212993622,"minZ":-0.11007937788963318,"maxZ":0.4002975821495056,"views":[{"side":0,"lod":"near","file":"dwarf-birch-near-side0.png","coverage":0.17269461495535715,"width":640,"height":896},{"side":0,"lod":"medium","file":"dwarf-birch-medium-side0.png","coverage":0.13918108258928572,"width":640,"height":896,"nearMediumAlphaIoU":0.8055182579023351}],"folder":"regional-tuft-impostors"},"century-plant":{"id":"century-plant","radius":1.890296459197998,"height":1.7713888082653284,"center":0.904251198284328,"minZ":0.01855679415166378,"maxZ":1.7899456024169922,"views":[{"side":0,"lod":"near","file":"century-plant-near-side0.png","coverage":0.25364292689732143,"width":640,"height":896},{"side":0,"lod":"medium","file":"century-plant-medium-side0.png","coverage":0.20599539620535715,"width":640,"height":896,"nearMediumAlphaIoU":0.7325414771382747}],"folder":"regional-tuft-impostors"},"bilberry":{"id":"bilberry","radius":0.45036330819129944,"height":0.6265413090586662,"center":0.22516301646828651,"minZ":-0.0881076380610466,"maxZ":0.5384336709976196,"views":[{"side":0,"lod":"near","file":"bilberry-near-side0.png","coverage":0.20028773716517856,"width":640,"height":896},{"side":0,"lod":"medium","file":"bilberry-medium-side0.png","coverage":0.17546212332589287,"width":640,"height":896,"nearMediumAlphaIoU":0.8754950516594567}],"folder":"regional-extra-shrub-impostors"},"common-heather":{"id":"common-heather","radius":0.4655516445636749,"height":0.6001062616705894,"center":0.210914958268404,"minZ":-0.08913817256689072,"maxZ":0.5109680891036987,"views":[{"side":0,"lod":"near","file":"common-heather-near-side0.png","coverage":0.11874825613839286,"width":640,"height":896},{"side":0,"lod":"medium","file":"common-heather-medium-side0.png","coverage":0.11261160714285715,"width":640,"height":896,"nearMediumAlphaIoU":0.9481791483113069}],"folder":"regional-extra-shrub-impostors"},"dry-tussock":{"id":"dry-tussock","radius":0.20248833298683167,"height":0.18612931668758392,"center":0.09306465834379196,"minZ":0.0,"maxZ":0.18612931668758392,"views":[{"side":0,"lod":"near","file":"dry-tussock-near-side0.png","coverage":0.03955078125,"width":640,"height":896},{"side":0,"lod":"medium","file":"dry-tussock-medium-side0.png","coverage":0.03761509486607143,"width":640,"height":896,"nearMediumAlphaIoU":0.7050709001233045}],"folder":"dense-grass-impostors"},"silver-birch-fine":{"id":"silver-birch-fine","radius":4.326045513153076,"height":14.050732612609863,"center":7.025366306304932,"minZ":0.0,"maxZ":14.050732612609863,"views":[{"side":0,"lod":"near","file":"silver-birch-fine-near-side0.png","coverage":0.20389753069196428,"width":640,"height":896},{"side":0,"lod":"medium","file":"silver-birch-fine-medium-side0.png","coverage":0.16293422154017856,"width":640,"height":896,"nearMediumAlphaIoU":0.764479898001124},{"side":1,"lod":"near","file":"silver-birch-fine-near-side1.png","coverage":0.20576869419642857,"width":640,"height":896},{"side":1,"lod":"medium","file":"silver-birch-fine-medium-side1.png","coverage":0.16485421316964285,"width":640,"height":896,"nearMediumAlphaIoU":0.7528102861007332}],"folder":"native-fine-impostors"},"native-spruce-fine":{"id":"native-spruce-fine","radius":9.460027694702148,"height":23.277441024780273,"center":11.638720512390137,"minZ":0.0,"maxZ":23.277441024780273,"views":[{"side":0,"lod":"near","file":"native-spruce-fine-near-side0.png","coverage":0.07118443080357142,"width":640,"height":896},{"side":0,"lod":"medium","file":"native-spruce-fine-medium-side0.png","coverage":0.044440569196428574,"width":640,"height":896,"nearMediumAlphaIoU":0.505403687221869},{"side":1,"lod":"near","file":"native-spruce-fine-near-side1.png","coverage":0.07152971540178571,"width":640,"height":896},{"side":1,"lod":"medium","file":"native-spruce-fine-medium-side1.png","coverage":0.04472481863839286,"width":640,"height":896,"nearMediumAlphaIoU":0.4965428994747003}],"folder":"native-fine-impostors"},"native-pine-fine":{"id":"native-pine-fine","radius":7.213797092437744,"height":15.35611629486084,"center":7.67805814743042,"minZ":0.0,"maxZ":15.35611629486084,"views":[{"side":0,"lod":"near","file":"native-pine-fine-near-side0.png","coverage":0.09808349609375,"width":640,"height":896},{"side":0,"lod":"medium","file":"native-pine-fine-medium-side0.png","coverage":0.05514439174107143,"width":640,"height":896,"nearMediumAlphaIoU":0.4972395460586852},{"side":1,"lod":"near","file":"native-pine-fine-near-side1.png","coverage":0.10408063616071428,"width":640,"height":896},{"side":1,"lod":"medium","file":"native-pine-fine-medium-side1.png","coverage":0.06338936941964286,"width":640,"height":896,"nearMediumAlphaIoU":0.5125370125370126}],"folder":"native-fine-impostors"},"alpine-grass":{"id":"alpine-grass","radius":0.16070610284805298,"height":0.16036032140254974,"center":0.08018016070127487,"minZ":0.0,"maxZ":0.16036032140254974,"views":[{"side":0,"lod":"near","file":"alpine-grass-near-side0.png","coverage":0.04832066127232143,"width":640,"height":896},{"side":0,"lod":"medium","file":"alpine-grass-medium-side0.png","coverage":0.044498116629464284,"width":640,"height":896,"nearMediumAlphaIoU":0.7250923705192196}],"folder":"dense-grass-impostors"},"wetland-sedge":{"id":"wetland-sedge","radius":0.2108912616968155,"height":0.23061694204807281,"center":0.11530847102403641,"minZ":0.0,"maxZ":0.23061694204807281,"views":[{"side":0,"lod":"near","file":"wetland-sedge-near-side0.png","coverage":0.04433942522321429,"width":640,"height":896},{"side":0,"lod":"medium","file":"wetland-sedge-medium-side0.png","coverage":0.04304896763392857,"width":640,"height":896,"nearMediumAlphaIoU":0.7194029850746269}],"folder":"dense-grass-impostors"},"sprig-volume-spruce-fine":{"id":"sprig-volume-spruce-fine","radius":10.300708770751953,"height":24.4990177154541,"center":12.24950885772705,"minZ":0.0,"maxZ":24.4990177154541,"views":[{"side":0,"lod":"near","file":"sprig-volume-spruce-fine-near-side0.png","coverage":0.23299560546875,"width":640,"height":896},{"side":0,"lod":"medium","file":"sprig-volume-spruce-fine-medium-side0.png","coverage":0.21488560267857143,"width":640,"height":896,"nearMediumAlphaIoU":0.8557565860778334},{"side":1,"lod":"near","file":"sprig-volume-spruce-fine-near-side1.png","coverage":0.23997977120535716,"width":640,"height":896},{"side":1,"lod":"medium","file":"sprig-volume-spruce-fine-medium-side1.png","coverage":0.2239658900669643,"width":640,"height":896,"nearMediumAlphaIoU":0.871921702175565}],"folder":"sprig-volume-impostors"},"sprig-volume-pine-fine":{"id":"sprig-volume-pine-fine","radius":7.6994781494140625,"height":15.780506134033203,"center":7.890253067016602,"minZ":0.0,"maxZ":15.780506134033203,"views":[{"side":0,"lod":"near","file":"sprig-volume-pine-fine-near-side0.png","coverage":0.23152727399553572,"width":640,"height":896},{"side":0,"lod":"medium","file":"sprig-volume-pine-fine-medium-side0.png","coverage":0.22143380301339285,"width":640,"height":896,"nearMediumAlphaIoU":0.8819173754908638},{"side":1,"lod":"near","file":"sprig-volume-pine-fine-near-side1.png","coverage":0.24681396484375,"width":640,"height":896},{"side":1,"lod":"medium","file":"sprig-volume-pine-fine-medium-side1.png","coverage":0.23875906808035716,"width":640,"height":896,"nearMediumAlphaIoU":0.8819454300911751}],"folder":"sprig-volume-impostors"}},"mesh":"ph-mesh-v110-7d78b01792fdfa5c.raw","compressedSHA256":"7d78b01792fdfa5c6f8e35d66c854c3948bd47dd79f8410ae239fb4a349532d3"};const PROC_MESH="ph-mesh-v110-7d78b01792fdfa5c.raw";
 /* Authentic ProcThreeTree V7 region kit. Offline assets; no generator runtime. */
+/* RALLY_FOREST_HLOD_V119: independently implemented coarse-to-fine forest
+   canopy proxies inspired by the published Chlorophyll engine description.
+   Root positions, species, terrain/collision and detailed vegetation stay
+   unchanged. No new textures, GL buffer types or material programs. */
+var RallyForestHLOD=(()=>{
+'use strict';
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),smooth=x=>(x=clamp(x),x*x*(3-2*x)),TAU=Math.PI*2,LEAF=32,PARENT=64,TRIS=16,VERTICES=48;
+const means={
+ warm:[[.2546,.2883,.161],[.2495,.2362,.1738],[.2547,.2883,.1612],[.2549,.2883,.1612],[.2496,.2362,.174],[.2549,.3236,.2109],[.2576,.3419,.1728],[.3197,.3965,.2382],[.2551,.3238,.2108],[.2577,.3419,.1733]],
+ cold:[[.2547,.2871,.1625],[.2497,.2356,.1752],[.2546,.2872,.1624],[.2547,.2872,.1625],[.2548,.2872,.1625],[.2548,.2872,.1627],[.2547,.2871,.1626],[.5593,.5635,.5454],[.1792,.2664,.1338],[.5587,.5637,.545]],
+ dry:[[.2495,.2883,.1434],[.2494,.2883,.1433],[.2499,.2356,.175],[.2496,.2885,.1436],[.2494,.2888,.143],[.3271,.3696,.2697],[.3273,.3695,.2702],[.2573,.3413,.1727],[.327,.3692,.2694],[.2574,.3415,.1729]]
+};
+const pack=(a,j)=>a.slice(j,j+4).reduce((v,x,i)=>v+Math.round(clamp(x)*31)*2**(i*5),0);
+const unpack=(word,i)=>((word>>>(5*i))&31)/31;
+function record(x,y,z,r,h,center,g,tint,climate='warm'){
+ const m=means[climate]?.[g]||means.warm[g]||means.warm[0];return{x,y,z,r,h,center,g,
+  rgb:[m[0]*tint[0],m[1]*tint[1],m[2]*tint[2]],parent:null,leaf:null};
+}
+function bounds(rows){let x0=Infinity,y0=Infinity,z0=Infinity,x1=-Infinity,y1=-Infinity,z1=-Infinity;for(const p of rows){x0=Math.min(x0,p.x-p.r);y0=Math.min(y0,p.y-p.r);z0=Math.min(z0,p.z+Math.max(0,p.center-.22*p.h));x1=Math.max(x1,p.x+p.r);y1=Math.max(y1,p.y+p.r);z1=Math.max(z1,p.z+p.center+.5*p.h);}return[x0,y0,z0,x1,y1,z1]}
+function roof(rows,x,y){let gap=Infinity,z=-Infinity,nearest=-Infinity;for(const p of rows){const r=Math.hypot(x-p.x,y-p.y)/p.r;const edge=(r-1)*p.r;if(edge<gap){gap=edge;nearest=p.z+p.center+.29*p.h;}if(r<=1.04){const f=p.g<5?Math.pow(Math.max(0,1-r),.64):Math.sqrt(Math.max(0,1-r*r));z=Math.max(z,p.z+p.center+.5*p.h*f);}}return{z,gap,nearest}}
+function proxy(rows,size,clear){
+ // 16 triangles replace at least 36 original two-triangle cards, and
+ // potentially hundreds. Sparse/small clusters remain individual trees.
+ if(rows.length<(size>=128?42:18))return null;
+ const b=bounds(rows),[x0,y0,z0,x1,y1,z1]=b,x=(x0+x1)*.5,y=(y0+y1)*.5,rx=Math.max(.1,(x1-x0)*.5),ry=Math.max(.1,(y1-y0)*.5),height=Math.max(1,z1-z0);
+ if(Math.min(rx,ry)<5||Math.max(rx,ry)/Math.min(rx,ry)>2.15||!clear(b,x,y))return null;
+ // Inspect the real union of photographed crown footprints. Reject gaps
+ // and strips; a sparse woodland or meadow must never become a green slab.
+ let occupied=0,samples=0,gap=0,mask=0,active=0;
+ for(let cy=0;cy<4;cy++)for(let cx=0;cx<4;cx++){let count=0;
+  for(let j=0;j<3;j++)for(let i=0;i<3;i++){const q=roof(rows,x0+(cx+(i+.5)/3)*(x1-x0)/4,y0+(cy+(j+.5)/3)*(y1-y0)/4);if(q.gap<=0)count++;gap=Math.max(gap,q.gap);}
+  samples+=9;occupied+=count;if(count){mask|=1<<(cy*4+cx);active++;}
+ }
+ const fill=occupied/samples,density=clamp(occupied/Math.max(1,active*9));
+ if(active<8||fill<(size>=64?.13:.48)||gap>(size>=64?14:7.0))return null;
+ const radial=[],top=[],ring=[];
+ for(let i=0;i<8;i++){
+  const a=i*TAU/8,dx=Math.cos(a)*rx,dy=Math.sin(a)*ry,A=dx*dx+dy*dy;let r=0;
+  for(const p of rows){const ux=x-p.x,uy=y-p.y,B=dx*ux+dy*uy,C=ux*ux+uy*uy-p.r*p.r,D=B*B-A*C;if(D>=0)r=Math.max(r,(-B+Math.sqrt(D))/A);}
+  r=clamp(r*.97,.48,1.15);radial.push(r/1.15);
+  const vx=x+dx*r,vy=y+dy*r,q=roof(rows,x+dx*r*.87,y+dy*r*.87);
+  const h=clamp(((Number.isFinite(q.z)?q.z:q.nearest)-z0)/height,.15,1);top.push(h);ring.push([vx,vy,z0+h*height]);
+ }
+ const centre=roof(rows,x,y);
+ const ch=clamp(((Number.isFinite(centre.z)?centre.z:centre.nearest)-z0)/height,.22,1);
+ // Check the coarse roof against the original crown tops. Estimate a
+ // conservative screen-space error from vertical relief, perimeter gaps
+ // and geometric quantization. Dense but ragged stands stay individual.
+ let error=gap+.7;const roofSamples=[];
+ for(const p of rows){
+  const dx=p.x-x,dy=p.y-y,a=(Math.atan2(dy/ry,dx/rx)+TAU)%TAU,j=Math.floor(a/(TAU/8)),t=a/(TAU/8)-j;
+  const r=radial[j]*(1-t)+radial[(j+1)%8]*t,ht=top[j]*(1-t)+top[(j+1)%8]*t;
+  const f=clamp(Math.hypot(dx/rx,dy/ry)/Math.max(.05,r*1.15));
+  const sample=z0+height*(ch+(ht-ch)*f),dz=Math.abs(p.z+p.center+.5*p.h-sample);
+  roofSamples.push(dz);
+ }
+ roofSamples.sort((a,b)=>a-b);
+ // Max canopy top error, not average, plus quantization and radial sector
+ // chord deviation. The latter is bounded by the actual footprint extent.
+ error=Math.max(error,roofSamples.at(-1)*.72+height/31,Math.max(rx,ry)*.087);
+ const maxAllowed=size>=64?16:10.5;if(error>maxAllowed)return null;
+ const rgb=[0,0,0];let weight=0;for(const p of rows){const q=p.r*p.r;weight+=q;for(let k=0;k<3;k++)rgb[k]+=p.rgb[k]*q;}for(let k=0;k<3;k++)rgb[k]/=weight;
+ // Shape is the actual world-anchored radial canopy envelope and roof
+ // profile, quantized into four exactly representable 20-bit integers.
+ const data=new Float32Array([x,y,z0,0,rx,ry,height,pack(top,4)+((mask>>>12)&15)*1048576,rgb[0],rgb[1],rgb[2],ch,pack(radial,0)+(mask&15)*1048576,pack(radial,4)+((mask>>>4)&15)*1048576,pack(top,0)+((mask>>>8)&15)*1048576,30.25]);
+ return{data,b,error,n:rows.length,size,occupied:fill,density,mask,ring};
+}
+function* buildSteps(records,clear=()=>true,leafSize=LEAF,parentSize=PARENT){
+ const parents=new Map();
+ for(const r of records){const k=Math.floor(r.x/parentSize)+':'+Math.floor(r.y/parentSize);let p=parents.get(k);if(!p){p={rows:[],map:new Map(),b:null,proxy:null,end:0,frame:-1};parents.set(k,p);}p.rows.push(r);r.parent=p;
+  const w=Math.floor(r.x/leafSize)+':'+Math.floor(r.y/leafSize);let l=p.map.get(w);if(!l){l={rows:[],b:null,proxy:null,end:0,frame:-1};p.map.set(w,l);}l.rows.push(r);r.leaf=l;
+ }
+ let candidates=0,leafNodes=0;for(const p of parents.values()){p.b=bounds(p.rows);p.proxy=proxy(p.rows,parentSize,clear);if(p.proxy)candidates++;p.children=[...p.map.values()];p.map=null;yield;
+  for(const l of p.children){l.b=bounds(l.rows);l.proxy=proxy(l.rows,leafSize,clear);if(l.proxy)candidates++;leafNodes++;yield;}
+ }
+ return{parents:[...parents.values()],records:records.length,candidates,leafNodes,frame:0};
+}
+function build(...args){const it=buildSteps(...args);let next;do{next=it.next();}while(!next.done);return next.value;}
+function inside(b,q){if(!q)return true;for(let i=0;i<24;i+=4){const a=q[i],c=q[i+1],d=q[i+2];if(a*b[a<0?0:3]+c*b[c<0?1:4]+d*b[d<0?2:5]+q[i+3]<-.015)return false;}return true;}
+function pageClass(page,planes){
+ let full=true;for(let i=0;i<24;i+=4){const a=planes[i],b=planes[i+1],c=planes[i+2],w=planes[i+3];
+  if(a*page[a<0?2:5]+b*page[b<0?3:6]+c*page[c<0?4:7]+w<-.01)return 0;
+  if(a*page[a<0?5:2]+b*page[b<0?6:3]+c*page[c<0?7:4]+w<.01)full=false;
+ }return full?2:1;
+}
+function hasProxy(r){return Boolean(r?.parent?.proxy||r?.leaf?.proxy);}
+function range(b,x,y){const dx=Math.max(0,b[0]-x,x-b[3]),dy=Math.max(0,b[1]-y,y-b[4]);return Math.hypot(dx,dy);}
+function projectedError(p,m,height){
+ const b=p.b,w=m[3]*(m[3]<0?b[3]:b[0])+m[7]*(m[7]<0?b[4]:b[1])+m[11]*(m[11]<0?b[5]:b[2])+m[15];
+ if(!(w>1))return Infinity;
+ return p.error*Math.hypot(m[1],m[5],m[9])*height*.5/w;
+}
+function weight(p,m,height,d){if(!p)return 0;const near=p.size>=128?600:p.size>=64?360:215,upper=p.size>=64?12:11,lower=p.size>=64?6.5:5;return smooth((d-near)/140)*smooth((upper-projectedError(p,m,height))/(upper-lower));}
+function select(h,{matrix,planes,eye,height=1080,limit=Infinity,fade=0,ramp=1,canUse=()=>true,draw}){
+ const stamp=++h.frame,stats={parents:0,leaves:0,proxies:0,roots:0,fullRoots:0,proxyTriangles:0,candidates:h.candidates};
+ function emit(n,start,end,d){
+  if(!n.proxy||end<=start)return;const p=n.proxy,a=p.data;
+  const aFade=Number.isFinite(limit)&&fade>0?smooth((limit-Math.hypot(a[0]-eye[0],a[1]-eye[1]))/fade):1;
+  a[3]=start*32+end+Math.round(p.density*31)*1024;a[15]=30+.25*aFade;
+  if(aFade<=.032)return;
+  draw(a);stats.proxies++;stats.proxyTriangles+=TRIS;
+ }
+ function choose(n,start,parentEnd,s){
+  n.frame=stamp;n.end=start;const d=range(n.b,eye[0],eye[1]);
+  if(!inside(n.b,planes)||d>=limit)return false;
+  // A proxy near the original range/fog cutoff cannot paint beyond it:
+  // use the actual children when any part approaches that boundary.
+  const farthest=Math.hypot(Math.max(Math.abs(n.b[0]-eye[0]),Math.abs(n.b[3]-eye[0])),Math.max(Math.abs(n.b[1]-eye[1]),Math.abs(n.b[4]-eye[1])));
+  let w=farthest>limit-fade*.20||!n.proxy?0:weight(n.proxy,matrix,height,d)*ramp;if(w>0&&!canUse(n,d))w=0;const end=start+Math.round((16-start)*w);
+  n.end=end;emit(n,start,end,d);stats.roots+=n.rows.length*(end-start)/16;
+  if(end===16)stats.fullRoots+=n.rows.length;
+  return end<16;
+ }
+ for(const p of h.parents){stats.parents++;if(!choose(p,0,0))continue;for(const l of p.children){stats.leaves++;choose(l,p.end,p.end);}}
+ return stats;
+}
+function threshold(h,r){if(!r)return 0;const p=r.parent,l=r.leaf;return Math.max(p?.frame===h.frame?p.end:0,l?.frame===h.frame?l.end:0);}
+function stage(groups,flags,cards,course,climate){
+ const records=[],look=[];
+ for(let g=0;g<Math.min(10,groups.length);g++){const G=groups[g],card=cards[g],ids=look[g]=new Array(G.length/12);if(!card)continue;for(let i=0;i<G.length;i+=12){if(flags[g][i/12])continue;
+  const r=card[0]*Math.hypot(G[i+4],G[i+5]),h=card[1]*G[i+6],center=card[2]*G[i+6];if(!(r>.5&&h>2))continue;
+  const p=record(G[i],G[i+1],G[i+2],r,h,center,g,[G[i+8],G[i+9],G[i+10]],climate);ids[i/12]=p;records.push(p);}
+ }
+ // Never cover even a distant road corridor with aggregate canopy. The
+ // packed route has ~1m station spacing; the additional padding covers
+ // the entire intervening shoulder, including switchback branches.
+ const road=course.road,clear=b=>{for(const r of road){const pad=r[5]+5;if(r[0]>=b[0]-pad&&r[0]<=b[3]+pad&&r[1]>=b[1]-pad&&r[1]<=b[4]+pad)return false;}return true;};
+ return{h:build(records,clear),look};
+}
+function modelWeight(x,y,z,r,h,m,height,d){
+ // Real billboard is baked from the exact source tree model. Preserve the
+ // entire 60m foreground; use the projected crown width beyond it, not
+ // a single hard Euclidean switch which changes with resolution.
+ if(d<=60)return 1;const w=m[3]*x+m[7]*y+m[11]*(z+.45*h)+m[15],f=Math.hypot(m[1],m[5],m[9])*height*.5;
+ if(!(w>1))return 1;const pixels=2*r*f/w;
+ return Math.max(1-smooth((d-60)/25),smooth((pixels-32)/30));
+}
+const vertexBranch=`
+if(int(bounds.w)==30){
+  tuft=3;coverAlpha=4.*fract(bounds.w);crownRepeat=1.;profileFade=1.;
+  int bits=int(placement.w+.5),band=bits%1024;hlodBand=vec2(float(band/32),float(band%32))/16.;
+  hlodDensity=float(bits/1024)/31.;hlodOrigin=placement.xy;hlodSpan=scaleRot.xy;
+  hlodMask=(uint(bounds.x)>>20u)|((uint(bounds.y)>>20u)<<4u)|((uint(bounds.z)>>20u)<<8u)|((uint(scaleRot.w)>>20u)<<12u);
+  int id=gl_VertexID,tri=id/3,corner=id%3,k=tri%8;
+  bool cap=tri<8;int ring=k,point=-1;
+  bool lower=false;
+  if(cap){if(corner==0)point=-1;else point=(ring+corner-1)%8;}
+  else{point=corner==1?-1:(ring+(corner==2?1:0))%8;lower=corner==1;}
+  vec2 xy=vec2(0.);float h=lower?.035:tint.w;vec3 normal=lower?vec3(0.,0.,-1.):vec3(0.,0.,1.);
+  if(point>=0){
+   float a=float(point)*.78539816339745;vec2 dir=vec2(cos(a),sin(a));
+   uint rw=uint(point<4?bounds.x:bounds.y),hw=uint(point<4?bounds.z:scaleRot.w),shift=uint((point%4)*5);
+   float rad=float((rw>>shift)&31u)/31.*1.15;
+   h=float((hw>>shift)&31u)/31.;
+   xy=dir*scaleRot.xy*rad*(lower?.91:1.);
+   if(lower)h=max(.035,h-.48);
+   normal=normalize(vec3(dir*(lower?1.:.51),lower?.20:.82));
+  }
+  P=placement.xyz+vec3(xy,h*scaleRot.z);C=tint.rgb*(lower?.77:1.);
+  uv=P.xy*.19;leafNormal=normal;gl_Position=vp*vec4(P,1.);return;
+}
+`;
+function shader(name,L,E){
+ if(name==='Foliage'){
+  const v='void main(){',hook=E.includes('void rallyLayer(){')?'void rallyLayer(){':v;
+  L=L.replace('precision highp float;','precision highp float;\nflat out float hlodMeshBand;\n').replace(v,v+'hlodMeshBand=placement.w<-9999.?clamp((-placement.w-10000.)/16.,0.,1.):1.;');
+  E=E.replace('precision highp float;','precision highp float;\nflat in float hlodMeshBand;\n').replace(hook,hook+`if(hlodMeshBand<1.){ivec2 p=ivec2(gl_FragCoord.xy);int a=2*((p.x^p.y)&1)+(p.y&1),b=2*(((p.x^p.y)>>1)&1)+((p.y>>1)&1);if((float(4*a+b)+.5)/16.>=hlodMeshBand)discard;}`);return[L,E];
+ }
+ if(name!=='Forest edge')return[L,E];
+ const v='void main(){',f=E.includes('void rallyLayer(){')?'void rallyLayer(){':v;
+ L=L.replace('precision highp float;','precision highp float;\nflat out vec2 hlodBand,hlodOrigin,hlodSpan;flat out float hlodDensity;flat out highp uint hlodMask;\n').replace(v,v+'hlodBand=vec2(0.,1.);hlodOrigin=vec2(0.);hlodSpan=vec2(1.);hlodDensity=1.;hlodMask=65535u;if(placement.w<-9999.)hlodBand.x=clamp((-placement.w-10000.)/16.,0.,1.);'+vertexBranch);
+ E=E.replace('precision highp float;','precision highp float;\nflat in vec2 hlodBand,hlodOrigin,hlodSpan;flat in float hlodDensity;flat in highp uint hlodMask;\n').replace(f,f+`
+ if(hlodBand.x>0.||hlodBand.y<1.){ivec2 p=ivec2(gl_FragCoord.xy);int a=2*((p.x^p.y)&1)+(p.y&1),b=2*(((p.x^p.y)>>1)&1)+((p.y>>1)&1);float q=(float(4*a+b)+.5)/16.;if(q<hlodBand.x||q>=hlodBand.y)discard;}
+ `);
+ const token='if(tuft==2){';if(!E.includes(token)||!L.includes('hlodBand'))throw Error('Forest HLOD shader anchor changed');
+ E=E.replace(token,`if(tuft==3){
+  vec2 hlodQ=(P.xy-hlodOrigin)/hlodSpan*.5+.5;ivec2 cell=ivec2(clamp(floor(hlodQ*4.),vec2(0.),vec2(3.)));uint bit=uint(cell.x+4*cell.y);
+  if(((hlodMask>>bit)&1u)==0u)discard;
+  // Measured coarse coverage plus irregular fixed-position micro-crown
+  // openings preserve forest gaps, not an opaque terrain-colored dome.
+  vec2 pos=P.xy/6.7+P.z*vec2(.053,.071),tile=floor(pos),q=fract(pos)-.5;
+  float seed=fract(sin(dot(tile,vec2(127.1,311.7)))*43758.5453);
+  q+=.30*(vec2(seed,fract(seed*17.31))-.5);
+  float radius=sqrt(clamp(hlodDensity,0.,1.)*.31831)*1.12;
+  float alpha=hlodDensity>.81?1.:1.-smoothstep(radius*.82,radius,length(q));
+  float m0=texture(grit,P.xy*.47+P.z*.13).g,m1=texture(grit,P.xy*.128-P.z*.027).r;float grain=.77+.36*m0+.17*m1;m=vec4(vec3(grain),alpha);
+ }else `+token);
+ return[L,E];
+}
+return Object.freeze({record,build,buildSteps,select,threshold,stage,shader,proxy,projectedError,weight,modelWeight,pageClass,hasProxy,unpack,VERTICES,TRIS});
+})();globalThis.RallyForestHLOD=RallyForestHLOD;
+
 var RallyProcTrees=(()=>{
 'use strict';
 const enabled=typeof location!=='undefined'&&new URLSearchParams(location.search).get('procTrees')!=='0';
@@ -21651,7 +21995,7 @@ vec3 rainAsphalt(vec3 base,vec3 normal,vec3 ray,float dist,float asphaltMix,floa
    E=E.replace(flux,'$&\n if(tag==2){float localV111=rwLocalGroundV111;flux+=ambientLight*(localV111*(.29*(1.-direct)-.045*direct));}');
   }
  }
- [L,E]=RallyProcTrees.shader(x,L,E,worldMode,e["course.json"]?.stage?.typ);[L,E]=RallyAirBudgetV111.shade(x,L,E,worldMode,e["course.json"]?.stage?.typ||"fir",lowOptics||GraphicsSettings.level()<3);[L,E]=rallyCentroid(x,L,E);let R=t.createProgram();for(let[A,N]of[[t.VERTEX_SHADER,L],[t.FRAGMENT_SHADER,E]]){let z=t.createShader(A);if(t.shaderSource(z,N),t.compileShader(z),!t.getShaderParameter(z,t.COMPILE_STATUS))throw Error(x+" shader "+t.getShaderInfoLog(z));t.attachShader(R,z),t.deleteShader(z)}if(t.linkProgram(R),!t.getProgramParameter(R,t.LINK_STATUS))throw Error(x+" program "+t.getProgramInfoLog(R));let P={};t.useProgram(R);for(let A=0;A<t.getProgramParameter(R,t.ACTIVE_UNIFORMS);A++){let{name:N}=t.getActiveUniform(R,A);P[N]=t.getUniformLocation(R,N),textureUnit(N)>=0&&t.uniform1i(P[N],textureUnit(N))}return{p:R,u:P}},u=h("Forest floor",Ci,Pi),f=h("Foliage",Is,Pi),d=h("Asphalt",Ci,Fs),p=h("Clouds",Ls,Us),g=h("Water",Ds,Ns),m=h("Cockpit",Ps,Os),cabinCapture=h("Static cabin reflection",Ps,cabinCaptureFS),_=h("Windscreen",Ii.replace("pt*2.-1.,0.,1.","pt*2.-1.,1.,1."),Bs),y=h("Lens",Ii,zs),tracking=h("Chase lens",Ii,RallyStage.chaseLens),b=h("Forest edge",Rs,Cs),S=[u,b,f,d,p,g,m,_,y,tracking],M=(x,L)=>t.uniformMatrix4fv(x,!1,L);let probePrograms=worldMode?[u,b,f,p]:[u,b,f,d,p];const worldChaseProgramsV66=[u,b,f,p,tracking],worldInteriorProgramsV66=[u,b,f,p,g,m,_,y];function I(x,which=worldMode?(x.chase?worldChaseProgramsV66:worldInteriorProgramsV66):S){for(let{p:L,u:E}of which){t.useProgram(L);if(worldMode)RallyWorldWeather.uniforms(t,E,x.weather);for(let R of["eye","info","drive","plane"])E[R]&&t.uniform4fv(E[R],x[R]);if(E.vSun)M(E.vSun,solar.matrix);
+ [L,E]=RallyProcTrees.shader(x,L,E,worldMode,e["course.json"]?.stage?.typ);if(RallyProcTrees.enabled)[L,E]=RallyForestHLOD.shader(x,L,E);[L,E]=RallyAirBudgetV111.shade(x,L,E,worldMode,e["course.json"]?.stage?.typ||"fir",lowOptics||GraphicsSettings.level()<3);[L,E]=rallyCentroid(x,L,E);let R=t.createProgram();for(let[A,N]of[[t.VERTEX_SHADER,L],[t.FRAGMENT_SHADER,E]]){let z=t.createShader(A);if(t.shaderSource(z,N),t.compileShader(z),!t.getShaderParameter(z,t.COMPILE_STATUS))throw Error(x+" shader "+t.getShaderInfoLog(z));t.attachShader(R,z),t.deleteShader(z)}if(t.linkProgram(R),!t.getProgramParameter(R,t.LINK_STATUS))throw Error(x+" program "+t.getProgramInfoLog(R));let P={};t.useProgram(R);for(let A=0;A<t.getProgramParameter(R,t.ACTIVE_UNIFORMS);A++){let{name:N}=t.getActiveUniform(R,A);P[N]=t.getUniformLocation(R,N),textureUnit(N)>=0&&t.uniform1i(P[N],textureUnit(N))}return{p:R,u:P}},u=h("Forest floor",Ci,Pi),f=h("Foliage",Is,Pi),d=h("Asphalt",Ci,Fs),p=h("Clouds",Ls,Us),g=h("Water",Ds,Ns),m=h("Cockpit",Ps,Os),cabinCapture=h("Static cabin reflection",Ps,cabinCaptureFS),_=h("Windscreen",Ii.replace("pt*2.-1.,0.,1.","pt*2.-1.,1.,1."),Bs),y=h("Lens",Ii,zs),tracking=h("Chase lens",Ii,RallyStage.chaseLens),b=h("Forest edge",Rs,Cs),S=[u,b,f,d,p,g,m,_,y,tracking],M=(x,L)=>t.uniformMatrix4fv(x,!1,L);let probePrograms=worldMode?[u,b,f,p]:[u,b,f,d,p];const worldChaseProgramsV66=[u,b,f,p,tracking],worldInteriorProgramsV66=[u,b,f,p,g,m,_,y];function I(x,which=worldMode?(x.chase?worldChaseProgramsV66:worldInteriorProgramsV66):S){for(let{p:L,u:E}of which){t.useProgram(L);if(worldMode)RallyWorldWeather.uniforms(t,E,x.weather);for(let R of["eye","info","drive","plane"])E[R]&&t.uniform4fv(E[R],x[R]);if(E.vSun)M(E.vSun,solar.matrix);
 if(E.vCarSun)exterior.cast(E,x);
 if(E.flare){
  const station=x.s<518?303:x.s<1140?732:1548;
@@ -21692,6 +22036,8 @@ Je.push(cover);if(!RallyProcTrees.enabled||worldMode)be.push([0,0,0,1.72,1.67]);
 const landscape=RallyStage.landscapePages(e["earth.raw"],e["ranges.json"]),worldPlanes=new Float64Array(24),rootPages=Je.map(RallyStage.plantPages),fixedTrees=worldMode?Je.map(()=>new Uint8Array(0)):RallyStage.treeModels(Je,e["course.json"],l||lowOptics);
 // Stage roots do not change scale/position during a run. Reuse precisely
 // the same conservative double-precision bounds in every reflected view.
+const stageForestV119=!worldMode&&RallyProcTrees.enabled?RallyForestHLOD.stage(Je,fixedTrees,Ke,e["course.json"],["swe","alp"].includes(e["course.json"]?.stage?.typ)?"cold":["por","sar"].includes(e["course.json"]?.stage?.typ)?"dry":"warm"):null;
+const stageExtendV119=lowOptics&&GraphicsSettings.level()===3;let stageProxyRowsV119=new Float32Array(1024),stageProxyLengthV119=0;const stageMeshBandsV119=new Uint8Array(3000);
 const plantBounds=Je.map((W,A)=>{
  const shape=be[A],card=Ke[A],rScale=1.16*Math.max(shape[4],card[0]);
  const hi=Math.max(shape[3],card[1]),lo=Math.min(-.65,card[2]-.5*card[1]);
@@ -21855,6 +22201,11 @@ if(dryDrops){Fn.resize(1,1);Fn.use(.5);Fn.filter();}function $t(){
 }$t(),addEventListener("resize",$t);let xe=new Float32Array(36),ct=new Int32Array(Je.length*3),Oi=new Int32Array(3e3),$s=new O;const readyHistory=[];function Qs(x,L,E,preload,readyPlants,drawPlane){
  const views=preload||[RallyStage.landscapePlanes(L,new Float64Array(24),E===0?5:2)],visible=drawPlane||views[0];
  let R=0,P=0,treeCards=0,crownCards=0;
+ stageProxyLengthV119=0;
+ const stageHierarchy=E===0&&stageForestV119?.h;
+ if(stageHierarchy){const st=RallyForestHLOD.select(stageHierarchy,{matrix:L,planes:visible,eye:x.eye,height:renderH||lt||1080,limit:lowOptics?(stageExtendV119?1200:320):Infinity,fade:lowOptics?(stageExtendV119?170:61):0,draw:a=>{if(stageProxyLengthV119+16>stageProxyRowsV119.length){const n=new Float32Array(stageProxyRowsV119.length*2);n.set(stageProxyRowsV119);stageProxyRowsV119=n;}stageProxyRowsV119.set(a,stageProxyLengthV119);stageProxyLengthV119+=16;}});
+ globalThis.rallyStageForestHLODV119=st;}
+ const hStats=stageHierarchy?globalThis.rallyStageForestHLODV119:null;if(hStats)Object.assign(hStats,{pageTests:0,fineTests:0,fineSkipped:0,projectedMeshCards:0,projectedMeshSaved:0});
  for(let A=0;A<Je.length;A++){
   if((E===1&&A===19)||(lowOptics&&E!==0&&A>=15))continue;
   const [N,z,Z,de,ht]=be[A],W=Je[A],card=Ke[A],stable=E===0;
@@ -21875,44 +22226,56 @@ if(dryDrops){Fn.resize(1,1);Fn.use(.5);Fn.filter();}function $t(){
     readyPlants[A].add(page);
    }
    const [bx,by,Bx,By,fixed]=page.rootV108;
-   const range=RallyProcTrees.isCover(A)?far:limited&&(!stable||!fixed||lowOptics)?(stable&&fixed&&lowOptics?Math.max(far,115):far):Infinity;
+   const range=stageHierarchy&&A<10&&stageExtendV119?1200:RallyProcTrees.isCover(A)?far:limited&&(!stable||!fixed||lowOptics)?(stable&&fixed&&lowOptics?Math.max(far,115):far):Infinity;
    if(RallyRootRangeV108(x.eye[0],x.eye[1],bx,by,Bx,By,range))continue;
-   if(!RallyStage.insideLandscape(page,visible))continue;
+   const pageState=RallyForestHLOD.pageClass(page,visible);if(hStats)hStats.pageTests++;if(!pageState)continue;
    e:for(let K=begin;K<end;K+=12){
     const jt=W[K],ut=W[K+1],nr=W[K+2],Gn=(jt-x.eye[0])**2+(ut-x.eye[1])**2;
-    const model=stable&&(!lowOptics||Gn<115*115)?fixedTrees[A][K/12]:0;
+    const originalModel=stable&&(!lowOptics||Gn<115*115)?fixedTrees[A][K/12]:0;
+    let model=originalModel,meshBand=16;
+    if(stable&&A<10&&RallyProcTrees.enabled&&originalModel){
+     const d=Math.sqrt(Gn),r=card[0]*Math.hypot(W[K+4],W[K+5]),h=card[1]*W[K+6],w=RallyForestHLOD.modelWeight(jt,ut,nr,r,h,L,renderH||lt||1080,d);
+     // Preserve low-tier's existing last mesh distance with a fade before
+     // the boundary rather than a discontinuous 115m model/card swap.
+     meshBand=Math.round(16*Math.min(w,lowOptics?RallyStage.coverage(d,95,115):1));if(!meshBand){model=0;if(hStats)hStats.projectedMeshSaved++;}if(meshBand<16&&hStats)hStats.projectedMeshCards++;
+    }
+    const hMin=stageHierarchy&&A<10&&!originalModel?RallyForestHLOD.threshold(stageHierarchy,stageForestV119.look[A]?.[K/12]):0;
+    if(hMin>=16)continue;
     if(RallyProcTrees.isCover(A)){
-     if(E===1||Gn>=far*far||!RallyStage.insidePlant(visible,jt,ut,nr,sizes[K/4],sizes[K/4+2],sizes[K/4+1]))continue;
+     if(E===1||Gn>=far*far)continue;if(pageState===1){if(hStats)hStats.fineTests++;if(!RallyStage.insidePlant(visible,jt,ut,nr,sizes[K/4],sizes[K/4+2],sizes[K/4+1]))continue;}else if(hStats)hStats.fineSkipped++;
      const wgt=stable?RallyProcTrees.coverWeight(Math.sqrt(Gn),lowOptics,W[K+6],Math.hypot(W[K+4],W[K+5])):0,ca=RallyStage.coverage(Math.sqrt(Gn),fadeStart,far)*(1-wgt);
      if(ca>.025){for(let j=0;j<12;j++)Pe[P++]=W[K+j];Pe[P++]=1;Pe[P++]=1;Pe[P++]=0;Pe[P++]=19+.25*ca;}
      if(wgt>.025){for(let j=0;j<11;j++)we[R++]=W[K+j];we[R++]=wgt;}continue;
     }
     // Skip cards only beyond their fade envelope.
-    if(limited&&model===0&&Gn>=far*far)continue;
+    const patchRange=stageHierarchy&&stageExtendV119&&A<10&&RallyForestHLOD.hasProxy(stageForestV119.look[A]?.[K/12])?1200:far;
+    if(limited&&model===0&&Gn>=patchRange*patchRange)continue;
     const j=K/4;
-    if(!RallyStage.insidePlant(visible,jt,ut,nr,sizes[j],sizes[j+2],sizes[j+1]))continue e;
-    if(stable?model===0:true){
-     for(let re=0;re<12;re++)Pe[P++]=W[K+re];
+    if(pageState===1){if(hStats)hStats.fineTests++;if(!RallyStage.insidePlant(visible,jt,ut,nr,sizes[j],sizes[j+2],sizes[j+1]))continue e;}else if(hStats)hStats.fineSkipped++;
+    if(stable?model===0||meshBand<16:true){
+     for(let re=0;re<12;re++)Pe[P++]=re===3&&(hMin||meshBand<16)?-10000-Math.max(hMin,meshBand<16?meshBand:0):W[K+re];
      if(A<10)Pe[P-1]=RallyProcTrees.enabled?(["swe","alp"].includes(e["course.json"]?.stage?.typ)?2:1):RallyFoliageV66.profile(A,null,e["course.json"]?.stage?.typ);
      Pe[P++]=card[0];Pe[P++]=card[1];Pe[P++]=card[2];
-     const alpha=limited?RallyStage.coverage(Math.sqrt(Gn),fadeStart,far):1;
-     Pe[P++]=RallyProcTrees.cardGroup(e["course.json"]?.stage?.typ,A)+alpha*.25;if(A<19)treeCards++;if(A<10)crownCards++;continue;
+     const alpha=limited?RallyStage.coverage(Math.sqrt(Gn),patchRange===far?fadeStart:patchRange-170,patchRange):1;
+     Pe[P++]=RallyProcTrees.cardGroup(e["course.json"]?.stage?.typ,A)+alpha*.25;if(A<19)treeCards++;if(A<10)crownCards++;if(!stable||model===0)continue;
     }
-    if(model<2){Oi[zi++]=K;continue}
-    for(let re=0;re<12;re++)we[R++]=W[K+re];
+    if(model<2){Oi[zi]=K;stageMeshBandsV119[zi++]=meshBand;continue}
+    for(let re=0;re<12;re++)we[R++]=re===3&&meshBand<16?-10000-meshBand:W[K+re];
    }
   }
   ct[3*A]=Hn*4;ct[3*A+1]=(R-Hn)/12;
-  for(let K=0;K<zi;K++)for(let jt=Oi[K],ut=0;ut<12;ut++)we[R++]=W[jt+ut];
+  for(let K=0;K<zi;K++)for(let jt=Oi[K],ut=0;ut<12;ut++)we[R++]=ut===3&&stageMeshBandsV119[K]<16?-10000-stageMeshBandsV119[K]:W[jt+ut];
   ct[3*A+2]=(R-Hn)/12;
  }
+ const originalCardFloats=P;
+ if(stageProxyLengthV119){if(P+stageProxyLengthV119>Pe.length){const n=new Float32Array((P+stageProxyLengthV119)*2);n.set(Pe);Pe=n;t.bindBuffer(w,Yt);t.bufferData(w,Pe.byteLength,t.DYNAMIC_DRAW);}Pe.set(stageProxyRowsV119.subarray(0,stageProxyLengthV119),P);P+=stageProxyLengthV119;}
  if(P>0&&(t.useProgram(b.p),M(b.u.vp,L),t.uniform1i(b.u.passKind,E),t.bindVertexArray(qt),t.bindBuffer(w,Yt),t.bufferSubData(w,0,Pe,0,P),(()=>{// Card instance attributes are locations 5–8, not the mesh locations 0–3.
  const bindCard=offset=>{for(let a=0;a<4;a++)t.vertexAttribPointer(5+a,4,t.FLOAT,false,64,offset+a*16);};
  // Four small crown boughs on compact, six on desktop; reflections
  // use the first two. Near the road, real mesh branches carry the detail.
  bindCard(0);if(crownCards)t.drawArraysInstanced(t.TRIANGLES,0,RallyProcTrees.enabled?6:E===0?(lowOptics?24:l?36:48):lowOptics?12:24,crownCards);
  if(treeCards>crownCards){bindCard(crownCards*64);t.drawArraysInstanced(RallyProcTrees.enabled?t.TRIANGLES:t.TRIANGLE_STRIP,0,RallyProcTrees.enabled?6:10,treeCards-crownCards);}
- if(P/16>treeCards){bindCard(treeCards*64);t.drawArraysInstanced(t.TRIANGLE_STRIP,0,4,P/16-treeCards);}
+ if(originalCardFloats/16>treeCards){bindCard(treeCards*64);t.drawArraysInstanced(t.TRIANGLE_STRIP,0,4,originalCardFloats/16-treeCards);}if(stageProxyLengthV119){bindCard(originalCardFloats*4);t.drawArraysInstanced(t.TRIANGLES,0,RallyForestHLOD.VERTICES,stageProxyLengthV119/16);}
  })(),t.useProgram(f.p)),R!==0){t.bindVertexArray(Ve),t.bindBuffer(w,He),t.bufferSubData(w,0,we,0,R);for(let A=0;A<Je.length;A++){let[N,z,Z]=be[A],de=ct[A*3],ht=ct[A*3+1],W=ct[A*3+2];if(W){for(let j=0;j<3;j++)t.vertexAttribPointer(5+j,4,t.FLOAT,!1,48,de+16*j);(()=>{const meta=be[A],extra=meta[7]||0;
  if(RallyProcTrees.enabled&&extra){if(ht)t.drawArraysInstanced(t.TRIANGLES,meta[6],extra,ht);if(W>ht){for(let j=0;j<3;j++)t.vertexAttribPointer(5+j,4,t.FLOAT,false,48,de+ht*48+16*j);t.drawArraysInstanced(t.TRIANGLES,N,z,W-ht);}}
  else{t.drawArraysInstanced(t.TRIANGLES,N,z,W);if(ht&&Z)t.drawArraysInstanced(t.TRIANGLES,N+z,Z,ht);}})()}}}}function zn(x){t.useProgram(x.p),t.bindVertexArray(null),t.drawArrays(t.TRIANGLES,0,3)}function kn(x,L,E){bindMaterials(false);let R=$s.fromArray(L).invert().elements;for(let N=0;N<3;N++){let z=R[8+N]/R[11];for(let Z=0;Z<4;Z++)R[4*Z+N]-=z*R[4*Z+3]}t.enable(t.DEPTH_TEST);function A(N){t.useProgram(N.p),M(N.u.vp,L),t.uniform1i(N.u.passKind,E)}t.bindVertexArray(ce);
@@ -23693,7 +24056,7 @@ function garagePaintSelectionV101(id,g){
  const identity=garageIdentity[id]||row;
  if(!row||g.paint!==row.file||identity.mesh!==g.sha256)throw Error('Car preview paint identity mismatch');
  const selected=lowTextureEntryV69(g.paint),small=row.low;
- if((globalThis.GraphicsSettings?.level?.()===0&&small&&!selected)||selected&&(!small||selected.file!==small.file||selected.size[0]!==small.size||selected.size[1]!==small.size))throw Error('Unknown car preview paint tier');
+ if((lowSelectionV119()&&small&&!selected)||selected&&(!small||selected.file!==small.file||selected.size[0]!==small.size||selected.size[1]!==small.size))throw Error('Unknown car preview paint tier');
  // Legacy inline packages may supply the original rather than the small atlas.
  // Select that identity only when it is actually present, never on network errors.
  const pack=globalThis.BUNDLE;

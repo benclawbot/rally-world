@@ -4,9 +4,15 @@
 
 *Hero illustration is photorealistic concept art; the gameplay and garage images below are actual engine renders.*
 
-**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=118)** · Desktop and mobile
+**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=119)** · Desktop and mobile
 
 Explore a 576 km² open world based on the supplied map's traced road network, or race eight timed WRC-inspired stages from Welsh mud to Swedish snow. Formerly Fir Pass Rally; the original public URL remains valid.
+
+## V119 · Source-resolution surfaces and hierarchical forests
+
+Full-resolution licensed 2K road scans replace lower-resolution packed road maps across the eight WRC stages, with higher-resolution ground and near-road charts in Open World. Original-scale UVs, texture mipmaps, vehicle designs, roads, weather and controls stay intact. Larger verified texture maps load per active stage or mode, with a bounded startup phase, local fallback, and explicit low-memory mode. Hierarchical foliage culling is active in both modes; eligible dense far stands use 3D aggregate canopy geometry and projected-size detail selection. The Ultra profile allows additional mature far forest candidates; integrated-friendly profiles retain the guarded original draw range.
+
+[Technical implementation, memory estimates, comparative FPS tests and limitations](docs/audit-v119/README.md). For a local clone, reconstruct the exact material assets with `python tools/world/v66/materials/assemble_asset.py` and `python tools/audit-v119/assemble-full-v119.py`. Full-source textures are default; append `&fullTextures=0` to use the prior selection policy, or `&compactTextures=1` for a more conservative texture budget.
 
 ## V118 · Braking and steering response
 
