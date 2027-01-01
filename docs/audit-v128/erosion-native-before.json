@@ -1,0 +1,162 @@
+{
+  "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "resolution": [
+    960,
+    540
+  ],
+  "gpuTiming": "Unavailable; CPU/software GLES executes real draw stream synchronously, includes Python dispatch. Not physical PC or browser FPS.",
+  "all": {
+    "count": 6,
+    "meanMs": 68.1772023333167,
+    "p50Ms": 65.52827299998398,
+    "p95Ms": 86.24842174997127,
+    "p99Ms": 90.60094994996177,
+    "maxMs": 91.6890819999594,
+    "over16ms": 6,
+    "completedSoftwareFramesPerSecond": 14.667659654190913,
+    "onePercentLowSoftware": 10.90642395133199,
+    "drawsP50": 54.0,
+    "trianglesP50": 298235.0,
+    "uploadedBytesP50": 28556.0,
+    "uniformsP50": 195.5
+  },
+  "impact": null,
+  "normal": {
+    "count": 6,
+    "meanMs": 68.1772023333167,
+    "p50Ms": 65.52827299998398,
+    "p95Ms": 86.24842174997127,
+    "p99Ms": 90.60094994996177,
+    "maxMs": 91.6890819999594,
+    "over16ms": 6,
+    "completedSoftwareFramesPerSecond": 14.667659654190913,
+    "onePercentLowSoftware": 10.90642395133199,
+    "drawsP50": 54.0,
+    "trianglesP50": 298235.0,
+    "uploadedBytesP50": 28556.0,
+    "uniformsP50": 195.5
+  },
+  "byTrial": {
+    "matched route": {
+      "count": 6,
+      "meanMs": 68.1772023333167,
+      "p50Ms": 65.52827299998398,
+      "p95Ms": 86.24842174997127,
+      "p99Ms": 90.60094994996177,
+      "maxMs": 91.6890819999594,
+      "over16ms": 6,
+      "completedSoftwareFramesPerSecond": 14.667659654190913,
+      "onePercentLowSoftware": 10.90642395133199,
+      "drawsP50": 54.0,
+      "trianglesP50": 298235.0,
+      "uploadedBytesP50": 28556.0,
+      "uniformsP50": 195.5
+    }
+  },
+  "byBlock": {
+    "0": {
+      "count": 6,
+      "meanMs": 68.1772023333167,
+      "p50Ms": 65.52827299998398,
+      "p95Ms": 86.24842174997127,
+      "p99Ms": 90.60094994996177,
+      "maxMs": 91.6890819999594,
+      "over16ms": 6,
+      "completedSoftwareFramesPerSecond": 14.667659654190913,
+      "onePercentLowSoftware": 10.90642395133199,
+      "drawsP50": 54.0,
+      "trianglesP50": 298235.0,
+      "uploadedBytesP50": 28556.0,
+      "uniformsP50": 195.5
+    }
+  },
+  "impactByTrial": {
+    "matched route": null
+  },
+  "nonImpactByTrial": {
+    "matched route": {
+      "count": 6,
+      "meanMs": 68.1772023333167,
+      "p50Ms": 65.52827299998398,
+      "p95Ms": 86.24842174997127,
+      "p99Ms": 90.60094994996177,
+      "maxMs": 91.6890819999594,
+      "over16ms": 6,
+      "completedSoftwareFramesPerSecond": 14.667659654190913,
+      "onePercentLowSoftware": 10.90642395133199,
+      "drawsP50": 54.0,
+      "trianglesP50": 298235.0,
+      "uploadedBytesP50": 28556.0,
+      "uniformsP50": 195.5
+    }
+  },
+  "frames": [
+    {
+      "i": 0,
+      "impact": false,
+      "trial": "matched route",
+      "block": 0,
+      "ms": 91.6890819999594,
+      "draws": 54,
+      "triangles": 298208,
+      "uploaded": 24644,
+      "uniforms": 196
+    },
+    {
+      "i": 1,
+      "impact": false,
+      "trial": "matched route",
+      "block": 0,
+      "ms": 64.1435819999856,
+      "draws": 54,
+      "triangles": 298262,
+      "uploaded": 25956,
+      "uniforms": 195
+    },
+    {
+      "i": 2,
+      "impact": false,
+      "trial": "matched route",
+      "block": 0,
+      "ms": 57.413649000011446,
+      "draws": 54,
+      "triangles": 298312,
+      "uploaded": 27140,
+      "uniforms": 195
+    },
+    {
+      "i": 3,
+      "impact": false,
+      "trial": "matched route",
+      "block": 0,
+      "ms": 69.92644100000689,
+      "draws": 69,
+      "triangles": 328039,
+      "uploaded": 38116,
+      "uniforms": 224
+    },
+    {
+      "i": 4,
+      "impact": false,
+      "trial": "matched route",
+      "block": 0,
+      "ms": 66.91296399998237,
+      "draws": 53,
+      "triangles": 296360,
+      "uploaded": 29972,
+      "uniforms": 195
+    },
+    {
+      "i": 5,
+      "impact": false,
+      "trial": "matched route",
+      "block": 0,
+      "ms": 58.9774959999545,
+      "draws": 53,
+      "triangles": 296414,
+      "uploaded": 31284,
+      "uniforms": 196
+    }
+  ],
+  "glErrors": 0
+}

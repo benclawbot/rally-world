@@ -1,6 +1,10 @@
 /* Check exactly what index.html launches. Source archive and screenshots are not app assets. */
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),sha=b=>require('node:crypto').createHash('sha256').update(b).digest('hex');
+// A clean GitHub checkout contains hash-verified chunks, not the 15MB atlas.
+const atlas='dist/assets/openworld/world-surfaces-cc0-v66.webp', atlasHash='5075c914ab5a44ca458593b3af2ebd356df57225f384cc784c0b785f1fff9ea9';
+if(!fs.existsSync(atlas)||sha(fs.readFileSync(atlas))!==atlasHash)require('node:child_process').execFileSync('python3',['tools/world/v66/materials/assemble_asset.py'],{stdio:'inherit'});
+assert.equal(sha(fs.readFileSync(atlas)),atlasHash,'Open World material atlas integrity');
 const dir='dist',html=fs.readFileSync(path.join(dir,'index.html'),'utf8'),entries=Array.from(html.matchAll(/<script src="(rally-([a-f0-9]{16})\.js)"/g));
 assert.equal(entries.length,1);const name=entries[0][1],raw=fs.readFileSync(path.join(dir,name)),h=sha(raw);assert.equal(h.slice(0,16),entries[0][2]);assert.equal(sha(fs.readFileSync(path.join(dir,'rally.js'))),h,'Authoring/runtime differ');
 for(const f of [name,'pwa.js','sw.js','manifest.webmanifest'])assert(fs.statSync(path.join(dir,f)).size>32);

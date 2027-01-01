@@ -74,3 +74,6 @@ Research: [Toni Macaroni’s 10M-tree test](https://www.youtube.com/watch?v=VC_N
 
 ### V127 continuity checks
 Keep root/road/shore locations deterministic across quality tiers. For fine/coarse terrain use the existing geometric morph, a hysteretic tile residency band, and gradually match the far-surface shading before the boundary. Fade late streamed understory and verge textures in rather than revealing whole tile patches at once; do not fade prewarmed scenery at race entry. Test camera rotation, resolution changes and driving back across the same boundary, not just static screenshots.
+
+### V128 authoritative terrain and distant relief
+Bake climate-dependent downhill hydraulic sediment transport, prevailing wind transport and thermal talus relaxation offline. Keep road buffers, nearshore geometry, settlements and map edges guarded across bilinear sampling support. Verify driving contacts and worker/main parity. Derive distant skyline elevation and shading from the same authoritative DEM rather than a separately smoothed map; publish completed stripes with progressive temporal blending. Stage-specific photographic horizon panoramas have no recoverable DEM and cannot be physically eroded: plan a separate terrain reconstruction if remote ridge shapes remain too smooth.

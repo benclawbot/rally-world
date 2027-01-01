@@ -1,0 +1,32 @@
+{
+  "source": {
+    "origin": [
+      -16128,
+      -9152
+    ],
+    "NX": 505,
+    "NZ": 287,
+    "step": 64,
+    "sourceSha": "f5bf985429ff64efaf15f1ca78d94ec3bc08b14f0b3e448beb437221f7f79d45",
+    "gridSha": "658ec0a9a4448d49819b007e79c8801db12eacf1e63b8fb1137b63a42b492adb"
+  },
+  "protectedNodes": 40578,
+  "changedNodes": 99130,
+  "maxAbsDelta": 48.0,
+  "rmsDelta": 7.697344550307122,
+  "maximumAdjacentIncrementalGrade": 0.58203125,
+  "skyGrid": [
+    505,
+    287
+  ],
+  "skyEncodedBytes": 311844,
+  "skyRawBytes": 434805,
+  "combinedPackedBytes": 212743,
+  "transportLog": "hydraulic M3 extracted 1.06916e+09 deposited 2.87521e+08 exported 7.8164e+08 wind moved 7.69852e+08 talus moved 2.66175e+08",
+  "processRMS": [
+    4.9510064125061035,
+    2.1465342044830322,
+    1.8769664764404297
+  ],
+  "dataHash": "bb345d5594f8e46312231bfbf987002f5450d1e212e1e90a2ae4abb8a260a8f0"
+}
