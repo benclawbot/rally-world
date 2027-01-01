@@ -1,0 +1,4 @@
+CONSOLE {"type": "warning", "text": "Allow attribute will take precedence over 'allowfullscreen'.", "location": {"url": "http://127.0.0.1:8771/fullscreen-shell-v117.js", "line": 48, "column": 0, "lineNumber": 48, "columnNumber": 0}}
+MENU READY
+Menu, setup, graphics and WRC list reachable
+SUMMARY {"console": [{"type": "warning", "text": "Allow attribute will take precedence over 'allowfullscreen'.", "location": {"url": "http://127.0.0.1:8771/fullscreen-shell-v117.js", "line": 48, "column": 0, "lineNumber": 48, "columnNumber": 0}}], "pageErrors": [], "failedRequests": []}

@@ -24,6 +24,8 @@ jobs:
         run: node tools/test_stage_entry.cjs --direct-stage
       - name: Verify main menu mode selection and setup disclosure
         run: node tools/audit-v125/home-menu.cjs
+      - name: Verify fullscreen owner permissions and actual offline bundle
+        run: node tools/fullscreen-v117/test.cjs
       - name: Load all authored stage packs with the production loader
         run: node tools/verify_stage_loader.cjs
       - name: Exercise settings reload, storm position and conditions, map controller and startup failures

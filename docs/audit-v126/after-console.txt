@@ -1,0 +1,4 @@
+MENU READY
+FULLSCREEN {'host': {'fullscreen': False, 'preferred': True, 'supported': True}, 'allow': 'fullscreen; gamepad; autoplay', 'legacy': False, 'meta': True}
+Menu, setup, graphics and WRC list reachable
+SUMMARY {"console": [], "pageErrors": [], "failedRequests": []}

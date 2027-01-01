@@ -5,6 +5,7 @@ const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),cryp
 module.exports=async function verifyOffline(real){
  let checks=0;const check=(x,m)=>{assert.ok(x,m);checks++};
  const dist=path.resolve('dist'),html=fs.readFileSync(path.join(dist,'index.html'),'utf8'),entry=html.match(/<script src="(rally-[a-f0-9]{16}\.js)"/)[1];
+ const shellName=html.match(/<script src="(fullscreen-shell-v\d+\.js)"/)[1],pwaName=html.match(/<script src="(pwa-v\d+\.js)"/)[1],swName=fs.readFileSync(path.join(dist,pwaName),'utf8').match(/(sw-v\d+\.js)\?entry=/)[1];
  const base='https://rally.example.test/play/',url=p=>new URL(p,base).href,handlers={},db=new Map(),messages=[],fetched=[];
  let online=true;
  class Cache{
@@ -15,19 +16,19 @@ module.exports=async function verifyOffline(real){
   async delete(k){return this.map.delete(this.k(k))}
  }
  const caches={async open(k){if(!db.has(k))db.set(k,new Cache);return db.get(k)},async keys(){return [...db.keys()]},async delete(k){return db.delete(k)}};
- const self={location:{href:url('sw-v117.js?entry='+entry)},registration:{scope:base},clients:{claim:async()=>{}},addEventListener:(k,f)=>handlers[k]=f};
+ const self={location:{href:url(swName+'?entry='+entry)},registration:{scope:base},clients:{claim:async()=>{}},addEventListener:(k,f)=>handlers[k]=f};
  async function fetcher(req){
   const a=typeof req==='string'?req:req.url;fetched.push(a);if(!online)throw Error('Offline');
   const f=new URL(a).pathname.slice('/play/'.length)||'index.html',p=path.join(dist,f);
   return fs.existsSync(p)&&fs.statSync(p).isFile()?new Response(fs.readFileSync(p),{headers:{'content-type':f.endsWith('.html')?'text/html':f.endsWith('.js')?'text/javascript':'application/octet-stream'}}):new Response('missing',{status:404})
  }
- vm.runInNewContext(fs.readFileSync(path.join(dist,'sw-v117.js'),'utf8'),{self,caches,fetch:fetcher,URL,Response,Headers,crypto:crypto.webcrypto,console});
+ vm.runInNewContext(fs.readFileSync(path.join(dist,swName),'utf8'),{self,caches,fetch:fetcher,URL,Response,Headers,crypto:crypto.webcrypto,console});
  async function dispatch(k,e={}){const tasks=[];let rp;handlers[k]({...e,waitUntil:p=>tasks.push(p),respondWith:p=>rp=p});const out=await rp;await Promise.all(tasks);return out}
  const nav=(p,id='outer')=>dispatch('fetch',{request:{method:'GET',url:url(p),mode:'navigate',headers:new Headers()},clientId:id,resultingClientId:id});
  const file=(p,id)=>dispatch('fetch',{request:{method:'GET',url:url(p),mode:'cors',headers:new Headers()},clientId:id});
  const follow=async(p,id)=>{let r=await nav(p,id);for(let k=0;r.status===302&&k<3;k++)r=await nav(r.headers.get('location'),id);return r};
  await dispatch('install');await dispatch('activate');
- check(fetched.includes(url('fullscreen-shell-v117.js'))&&fetched.includes(url('pwa-v117.js')),'actual precache includes shell controller and installation script');
+ check(fetched.includes(url(shellName))&&fetched.includes(url(pwaName)),'actual precache includes shell controller and installation script');
  check(!fetched.some(x=>x.includes('/assets/')),'does not preload entire world');
  await nav('?stage=fafe','outer');await nav('?stage=fafe','child');
  const description={...real,urls:real.urls.map(x=>url(new URL(x).pathname.slice(1)+new URL(x).search))};
@@ -37,8 +38,8 @@ module.exports=async function verifyOffline(real){
  online=false;
  for(const id of ['outer','child']){
   const r=await follow('?stage=fafe',id),h=await r.text();
-  check(r.status===200&&h.includes(entry)&&h.includes('fullscreen-shell-v117.js'),'outer and child resolve exact same cached complete game');
-  check((await file('fullscreen-shell-v117.js',id)).ok&&(await file('pwa-v117.js',id)).ok,'offline shell scripts resolved for both clients');
+  check(r.status===200&&h.includes(entry)&&h.includes(shellName),'outer and child resolve exact same cached complete game');
+  check((await file(shellName,id)).ok&&(await file(pwaName,id)).ok,'offline shell scripts resolved for both clients');
   for(const u of description.urls)check((await file(u,id)).ok,'real saved drive asset '+u);
  }
  const missing=await follow('?stage=panzerplatte','child');check(missing.status===503&&(await missing.text()).includes('Available offline'),'offline unavailable route preserves explicit choices');

@@ -4,9 +4,13 @@
 
 *Hero illustration is photorealistic concept art; the gameplay and garage images below are actual engine renders.*
 
-**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=125)** · Desktop and mobile
+**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=126)** · Desktop and mobile
 
 Explore a 576 km² open world based on the supplied map's traced road network, or race eight timed WRC-inspired stages from Welsh mud to Swedish snow. Formerly Fir Pass Rally; the original public URL remains valid.
+
+## V126 · Browser console compatibility
+
+Modern iframe permissions and mobile installation metadata remove redundant browser warnings. The V125 engine is byte-identical apart from the release marker, and the offline shell uses generation-specific cached scripts. [Diagnostic results](docs/audit-v126/README.md).
 
 ## V125 · Drive Select
 

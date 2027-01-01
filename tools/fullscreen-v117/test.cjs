@@ -1,6 +1,6 @@
 'use strict';
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),crypto=require('node:crypto');
-const code=fs.readFileSync('dist/fullscreen-shell-v117.js','utf8'),html=fs.readFileSync('dist/index.html','utf8');
+const html=fs.readFileSync('dist/index.html','utf8'),shellName=html.match(/<script src="(fullscreen-shell-v\d+\.js)"/)[1],pwaName=html.match(/<script src="(pwa-v\d+\.js)"/)[1],code=fs.readFileSync('dist/'+shellName,'utf8');
 const entry=html.match(/<script src="(rally-[a-f0-9]{16}\.js)"/)[1],run=fs.readFileSync('dist/'+entry,'utf8');
 const hostKey='rallyFullscreenHostV117',ownerKey='rallyShellOwnerV117';
 let checks=0;function check(v,message){assert.ok(v,message);checks++}
@@ -13,7 +13,7 @@ class Events{
 }
 function parent(start='https://rally.test/app/?v=117',stored=new Map()){
  const w=new Events(),d=new Events(),child=new Events(),cd=()=>Object.assign(new Events(),{getElementById:()=>null,body:{}});
- let requests=0,exits=0,denied=false,focus=0;const nav=[],history=[],classes=new Set(),attrs={},frame=Object.assign(new Events(),{setAttribute(k,v){attrs[k]=v},contentWindow:child});
+ let requests=0,exits=0,denied=false,focus=0;const nav=[],history=[],classes=new Set(),attrs={},frame=Object.assign(new Events(),{allow:'',setAttribute(k,v){attrs[k]=v},contentWindow:child});
  w.document=d;w.parent=w;w.location=new URL(start);w.performance={now:()=>Date.now()};w.navigator={userActivation:{isActive:false}};
  w.localStorage={getItem:k=>stored.get(k)||null,setItem:(k,v)=>stored.set(k,v)};w.matchMedia=()=>({matches:false});
  child.location=new URL('about:blank');child.location.replace=u=>{nav.push(u);child.location.href=u;child.document=cd();};child.document=cd();child.navigator={userActivation:{isActive:false}};child.focus=()=>focus++;
@@ -27,7 +27,7 @@ function parent(start='https://rally.test/app/?v=117',stored=new Map()){
 async function shell(){
  const p=parent(),{w,d,child,api}=p;
  check(w[ownerKey]&&p.classes.has('rally-shell-owner')&&p.nav.length===1,'one parent shell and initial child route');
- check(p.attrs.allow.includes('fullscreen')&&p.attrs.allow.includes('gamepad')&&p.attrs.allow.includes('autoplay'),'browser permissions');
+ check(p.attrs.allow.includes('fullscreen')&&p.attrs.allow.includes('gamepad')&&p.attrs.allow.includes('autoplay')&&!Object.hasOwn(p.attrs,'allowfullscreen'),'modern browser permissions without duplicate legacy flag');
  let c=p.connect();check(c&&api.connect({})===null,'only current child accepted');
  check(p.requests===0&&api.state().preferred,'default fullscreen desired without fake activation');
  p.gesture(false);await wait();check(p.requests===0,'synthetic gesture ignored');
@@ -60,7 +60,7 @@ async function shell(){
  check(run.includes('if(globalThis.rallyShellOwnerV117)return;'),'no duplicate outer game boot');
  check((run.match(/location\.assign\(/g)||[]).length===1&&(run.match(/location\.replace\(/g)||[]).length===1&&(run.match(/location\.reload\(/g)||[]).length===1,'all game navigations use host helpers');
  check((run.match(/history\.replaceState\(/g)||[]).length===1,'all game URL updates mirror host');
- const sw=fs.readFileSync('dist/sw-v117.js','utf8'),pwa=fs.readFileSync('dist/pwa-v117.js','utf8');check(sw.includes("'fullscreen-shell-v117.js'")&&sw.includes("'pwa-v117.js'")&&sw.includes("p==='index.html'")&&pwa.includes('sw-v117.js?entry='),'shell and same index offline paths are generation cached');
+ const pwa=fs.readFileSync('dist/'+pwaName,'utf8'),swName=pwa.match(/(sw-v\d+\.js)\?entry=/)[1],sw=fs.readFileSync('dist/'+swName,'utf8');check(sw.includes("'"+shellName+"'")&&sw.includes("'"+pwaName+"'")&&sw.includes("p==='index.html'")&&pwa.includes(swName+'?entry='),'shell and same index offline paths are generation cached');
  // Child onReady connection takes default preference, actual shell code does
  // not create a second frame inside child.
  const sub={window:child,document:child.document,URL,URLSearchParams,Date,console,Promise};

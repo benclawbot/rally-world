@@ -1,3 +1,4 @@
+/* V126: fullscreen shell and mobile metadata only; V125 game unchanged. */
 /*! The MIT License
 
 Copyright © 2010-2025 three.js authors
