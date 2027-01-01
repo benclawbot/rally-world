@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#0b1013">
-<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><title>Rally World V123 · Open World &amp; WRC Stages</title><script src="pwa-v117.js" defer></script>
+<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><title>Rally World V125 · Open World &amp; WRC Stages</title><script src="pwa-v117.js" defer></script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:none;-webkit-user-select:none;user-select:none}
 :root{color-scheme:dark;--gold:#ffd255;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;--edge:clamp(17px,2.55vw,52px)}
@@ -519,6 +519,72 @@ html.rally-shell-owner body> :not(#rally-drive-frame){display:none!important}
 .career-stage-actions button,.career-forecast-box button{font-size:11px;padding:7px 11px;min-height:31px;background:#21323b;border:1px solid #537587;color:#fff;font-weight:700}
 .career-forecast-box{margin:6px 14px 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:#bcebe2;font:600 11px var(--mono)}
 .career-allocation{font:600 11px/1.5 var(--mono);color:#ace7d8;margin:5px 0;max-width:100%}.career-allocation[hidden],#career-tyre-next[hidden]{display:none!important}#career-result{white-space:pre-line;font-size:12px;color:#aee6e0;line-height:1.6}
+/* V125 HOME / All selectors apply only when the existing preview menu is visible.
+   The live game and pause HUD retain their existing layout and semantics. */
+#hud:has(>footer #demo:not([hidden])){background:none;--home-yellow:#ffd34c;--home-white:#f8f8f3;--home-panel:#111619}
+#hud:has(#demo:not([hidden]))::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#080b0efb 0%,#080b0ee8 24%,#080b0e9e 43%,#080b0e12 66%,transparent 100%),linear-gradient(0deg,#080a0c80,transparent 27%,transparent 75%,#080a0c70);z-index:0}
+#hud:has(#demo:not([hidden]))>header{z-index:3;top:max(16px,env(safe-area-inset-top));left:max(clamp(20px,3vw,50px),env(safe-area-inset-left));right:max(clamp(20px,3vw,50px),env(safe-area-inset-right))}
+#hud:has(#demo:not([hidden]))>header .brand{font-size:18px;font-weight:800;letter-spacing:-.035em;text-transform:uppercase}
+#hud:has(#demo:not([hidden]))>header .brand .mono{display:none}
+#hud:has(#demo:not([hidden]))>header .brand:before{height:17px;width:27px}
+#hud:has(#demo:not([hidden]))>header .tools{gap:7px}
+#hud:has(#demo:not([hidden])):not(:has(#home-settings:not([hidden])))>header :is(#mode,#camera,#camera-adjust){display:none}
+#hud:has(#demo:not([hidden]))>header .icon,#hud:has(#demo:not([hidden]))>header #mode{min-height:40px;min-width:40px;background:#121719c9;border:1px solid #ffffff2d;border-radius:4px;backdrop-filter:none}
+#hud:has(#demo:not([hidden]))>footer{inset:0;display:block;width:100%;height:100%;pointer-events:none;z-index:1}
+#demo:not([hidden]){position:absolute;inset:max(78px,calc(env(safe-area-inset-top) + 64px)) auto max(23px,env(safe-area-inset-bottom)) max(clamp(20px,3vw,50px),env(safe-area-inset-left));width:min(480px,42vw);display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:12px;pointer-events:auto;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#646a66 #111719;padding-right:6px;touch-action:pan-y}
+#demo > *{flex:none}
+#demo #offline-drive{margin:3px 0 0;font-size:11px;color:#b9c1bf}
+#demo *,#demo button{touch-action:pan-y}
+.home-topline{display:flex;gap:9px;align-items:center;color:#f5d052;font:700 10px/1.3 var(--mono);letter-spacing:.16em}
+.home-slashed{width:26px;height:10px;background:repeating-linear-gradient(90deg,#ffd34c 0 5px,transparent 5px 8px);transform:skewX(-20deg)}
+.home-edition{margin-left:auto;color:#aeb9bb;font-size:10px}
+.home-intro h1{margin:0;color:var(--home-white);font:900 clamp(37px,4.5vw,69px)/.92 "Arial Narrow",Arial,sans-serif;letter-spacing:-.065em;font-style:italic}
+.home-intro h1 em{color:var(--home-yellow);font-style:inherit}
+.home-intro p{margin:10px 0 2px;color:#d7ddda;font-size:13px}
+.home-modes{display:grid;gap:9px}
+#demo .home-mode{position:relative;isolation:isolate;overflow:hidden;width:100%;height:clamp(94px,15.5vh,130px);min-height:94px;padding:0 16px;text-align:left;display:flex;align-items:center;justify-content:space-between;border:1px solid #a7aea749;border-left:4px solid #e8eee8;background:#1b2528;border-radius:3px;font-family:Arial,Helvetica,sans-serif;white-space:normal;gap:10px}
+#demo .home-mode:focus-visible,#demo .home-mode[data-pad-focus=true]{outline-offset:-3px}
+#demo .home-mode:hover{border-color:#ffd34c}
+#demo #drive{color:#101516;border-color:#f4d367;border-left-color:#fff2ac;background:#ffd34c}
+#demo #stage-open{color:#fff;background:#182125}
+.home-mode-image{position:absolute;z-index:-2;inset:0 0 0 42%;background-position:50% 58%;background-size:cover;pointer-events:none}
+.home-world{background-image:url('assets/menu/world-v125.webp')}
+.home-wrc{background-image:url('assets/stage-tour/roadbook/ouninpohja-scene-54b5bd819ca6.webp')}
+.home-mode::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#182125 0%,#182125 43%,#182125c9 56%,#18212512 94%);z-index:-1;pointer-events:none}
+#demo #drive::before{background:linear-gradient(90deg,#ffd34c 0%,#ffd34c 40%,#ffd34ce8 53%,#ffd34c12 92%)}
+.home-mode-content{display:grid;gap:5px;min-width:0;max-width:93%;z-index:1;pointer-events:none}
+.home-mode-kicker{font:800 10px/1 var(--mono);letter-spacing:.12em;opacity:.86}
+.home-mode strong{font-size:clamp(23px,2.65vw,36px);font-weight:900;font-style:italic;letter-spacing:-.05em;line-height:1.05}
+.home-mode small{font-size:11px;font-weight:700;line-height:1.25}
+#demo .home-mode .home-arrow{flex:none;margin:0;z-index:2;background:#111719d9;color:#fff;border-radius:50%;width:34px;height:34px;padding:7px;stroke-width:2}
+#demo #drive .home-arrow{background:#15191b;color:var(--home-yellow)}
+.home-divider{display:flex;align-items:center;gap:11px;font:700 10px var(--mono);letter-spacing:.14em;color:#d2d8d6;margin-top:2px}
+.home-divider span:last-child{height:1px;flex:1;background:#aeb7af44}
+.home-utility{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#demo .home-utility .secondary{width:100%;min-width:0;min-height:46px;height:46px;justify-content:flex-start;padding:0 10px;gap:8px;border:1px solid #bbc6c44f;border-radius:3px;background:#171d20;color:#fff;font:700 14px Arial}
+#demo .home-utility .secondary:hover,#demo .home-utility .secondary[aria-expanded=true]{color:var(--home-yellow);border-color:var(--home-yellow)}
+#demo .home-utility .secondary>svg{flex:none;width:18px;height:18px}
+#demo .home-utility .home-utility-arrow{margin-left:auto;width:14px;height:14px;color:#c9cfcc}
+#home-settings-toggle[aria-expanded=true] .home-utility-arrow{transform:rotate(180deg)}
+#home-settings{border-left:2px solid var(--home-yellow);padding:3px 0 0 10px}
+#demo .stage-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;align-items:stretch}
+#demo .stage-actions button{min-width:0;min-height:39px;height:auto;border:1px solid #ffffff35;border-radius:3px;justify-content:flex-start;text-align:left;white-space:normal;padding:7px 9px;background:#20292d;color:#f4f5f2;font:700 12px/1.25 Arial}
+#demo .stage-actions button:hover{border-color:var(--home-yellow)}
+#demo .stage-actions #competition-main{grid-column:1/-1}
+.home-setup-hint{margin:7px 0 0;font-size:11px;color:#c6cfcb}
+.home-bottom{margin-top:auto;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:3px 0}
+#demo #menu-music-enable{height:auto;min-height:30px;min-width:0;background:#252d30;padding:6px 10px;color:#ffd34c;border:1px solid #ffd34c55;border-radius:3px;font-size:11px}
+#demo #menu-music-line{font-size:10px;line-height:1.3;color:#b9c1bf;max-width:none;text-shadow:none}
+#demo #menu-music-line a{color:#d8dfdb}
+#hud:has(#demo:not([hidden]))>footer #hints{position:absolute;right:max(24px,env(safe-area-inset-right));bottom:max(22px,env(safe-area-inset-bottom));max-width:49vw;gap:13px;justify-content:flex-end;flex-wrap:wrap;pointer-events:none;text-shadow:0 1px 6px #000}
+@media(min-width:950px) and (min-height:800px){#demo:not([hidden]){gap:15px;justify-content:flex-start;padding-top:25px}.home-bottom{margin-top:10px}.home-mode strong{font-size:36px}}
+@media(max-width:950px) and (orientation:landscape){#demo:not([hidden]){width:min(440px,51vw);gap:9px}.home-intro h1{font-size:clamp(30px,4.8vw,46px)}.home-mode strong{font-size:25px}}
+@media(max-height:610px) and (orientation:landscape){#demo:not([hidden]){top:max(59px,calc(env(safe-area-inset-top) + 51px));bottom:12px;gap:8px}.home-intro h1 br{display:none}.home-intro h1{font-size:clamp(27px,3.7vw,44px);line-height:1}.home-intro p{display:none}#demo .home-mode{height:73px;min-height:73px;padding-inline:11px}.home-mode-content{gap:2px}.home-mode strong{font-size:23px}.home-mode small{font-size:10px}#demo .home-utility .secondary{height:39px;min-height:39px}.home-divider{margin-top:0}.home-bottom{margin-top:0}#hud:has(#demo:not([hidden]))>header{top:9px}}
+@media(orientation:portrait),(max-width:600px){#hud:has(#demo:not([hidden]))::before{background:linear-gradient(180deg,#080b0ec7 0%,#080b0e6b 20%,#080b0edb 44%,#080b0efa 100%)}#hud:has(#demo:not([hidden]))>header{left:14px;right:14px;top:max(12px,env(safe-area-inset-top))}#hud:has(#demo:not([hidden]))>header #full{display:inline-flex}#hud:has(#demo:not([hidden]))>header .brand{font-size:14px;gap:8px}#hud:has(#demo:not([hidden]))>header .icon,#hud:has(#demo:not([hidden]))>header #mode{min-width:34px;min-height:34px;height:34px}#hud:has(#demo:not([hidden]))>header .tools{gap:4px}#demo:not([hidden]){inset:max(74px,calc(env(safe-area-inset-top) + 60px)) max(16px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));width:auto;padding-right:0;gap:12px;justify-content:flex-start}.home-intro h1{font-size:clamp(40px,11vw,62px)}#demo .home-mode{height:clamp(100px,16vh,125px);min-height:100px}.home-mode strong{font-size:30px}.home-mode small{font-size:11px}.home-bottom{margin-top:7px}#hud:has(#demo:not([hidden]))>footer #hints{display:none!important}}
+@media(max-height:650px) and (orientation:portrait){#demo:not([hidden]){gap:8px;top:61px}.home-intro h1{font-size:40px}.home-intro p{margin-top:5px}#demo .home-mode{height:93px;min-height:93px}.home-mode strong{font-size:26px}}
+@media(max-width:355px){#hud:has(#demo:not([hidden]))>header :is(#mode,#camera-adjust){display:none}}
+@media(prefers-reduced-motion:reduce){#demo *{scroll-behavior:auto!important;transition:none!important}}
+
 </style><style>
 #boot-metrics{font:500 12px/1.5 system-ui;color:#d4dce0;font-variant-numeric:tabular-nums;max-width:48ch;margin:.4rem auto}#boot-metrics[hidden],#boot-cancel[hidden]{display:none}#boot-percent{color:var(--gold,#ffd454);font-weight:750;margin-right:.65rem}#boot-cancel{border:1px solid #fff5;border-radius:4px;padding:.4rem .8rem;margin:.5rem auto;background:#111b20;color:#e9edef;cursor:pointer}#boot-cancel:focus-visible{outline:2px solid #ffd454;outline-offset:3px}
 #boot-gpu-note{display:none}#boot[aria-busy="true"] #load[aria-valuenow="99"]~#boot-metrics #boot-gpu-note{display:flex;align-items:center;justify-content:center;gap:.55rem;margin-top:.4rem;color:#f1e2b9}#boot-gpu-activity{flex:0 0 .75rem;width:.75rem;height:.75rem;border:2px solid #d5bd79;border-right-color:transparent;border-radius:50%}@media(prefers-reduced-motion:no-preference){#boot-gpu-activity{animation:rally-gpu-wait 1.1s linear infinite}}@keyframes rally-gpu-wait{to{transform:rotate(360deg)}}
@@ -538,7 +604,40 @@ html.rally-shell-owner body> :not(#rally-drive-frame){display:none!important}
 </div></header>
 <div id="touch" hidden><div id="mobile-stick" role="group" aria-label="Analogue joystick: up throttle, down brake or reverse, left and right steer"><span class="stick-gas">GAS</span><span class="stick-brake">BRAKE</span><span class="stick-left">◀</span><span class="stick-right">▶</span><span class="stick-knob" aria-hidden="true"></span></div><button id="mobile-handbrake" type="button" aria-label="Hold rear handbrake" aria-pressed="false"><b>HB</b><span>HANDBRAKE</span></button></div>
 <footer>
-<div id="demo"><label><i class="dot"></i>Choose your mode</label><div class="stage-actions"><button class="primary" id="drive">Open World <svg viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></button><button id="menu-music-enable" hidden>Enter rally</button><button id="stage-open">WRC Stages</button><button class="secondary" id="garage-open">CARS</button><button class="secondary" id="graphics-main" type="button">Graphics: Auto</button><button class="secondary" id="damage-main" type="button">Damage: Surface</button><button class="secondary" id="competition-main" type="button">Vehicle simulation: Standard</button><button id="install-app" type="button" hidden>INSTALL APP</button></div><p id="offline-drive" role="status" hidden></p><div id="menu-music-line"><span>Music: <a href="https://neonhusky.dev/tracks/nightly-build-sprint/" target="_blank" rel="noopener noreferrer">Nightly Build Sprint · Neon Husky</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></span></div></div>
+<div id="demo" aria-label="Rally World main menu">
+  <div class="home-topline"><span class="home-slashed"></span><span>DRIVE SELECT</span><span class="home-edition">2 MODES</span></div>
+  <div class="home-intro"><h1>Find your<br> <em>next road.</em></h1><p>Free roam or race the clock.</p></div>
+  <div class="home-modes" aria-label="Driving modes">
+    <button class="primary home-mode" id="drive" type="button" aria-label="Open World — explore the map">
+      <span class="home-mode-image home-world" aria-hidden="true"></span>
+      <span class="home-mode-content"><span class="home-mode-kicker">01 / FREE ROAM</span><strong>Open World</strong><small>576 km² · Explore &amp; race rivals</small></span>
+      <svg class="home-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+    </button>
+    <button class="home-mode" id="stage-open" type="button" aria-label="WRC Stages — time trials, recce and championships">
+      <span class="home-mode-image home-wrc" aria-hidden="true"></span>
+      <span class="home-mode-content"><span class="home-mode-kicker">02 / COMPETITION</span><strong>WRC Stages</strong><small>8 stages · Recce &amp; championship</small></span>
+      <svg class="home-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+    </button>
+  </div>
+  <div class="home-divider"><span>CAR &amp; SETTINGS</span><span></span></div>
+  <div class="home-utility">
+    <button class="secondary" id="garage-open" type="button" aria-label="Garage — choose your car"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 16v-5l3-5h12l3 5v5m-18 0h18M6 16v3m12-3v3M3 11h18m-15 2h2m8 0h2"/></svg><span>Garage</span><svg class="home-utility-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+    <button class="secondary" id="home-settings-toggle" type="button" aria-controls="home-settings" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="8" cy="18" r="2" fill="currentColor"/></svg><span>Setup</span><svg class="home-utility-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+  </div>
+  <section id="home-settings" aria-label="Setup options" hidden>
+    <div class="stage-actions">
+      <button class="secondary" id="graphics-main" type="button">Graphics: Auto</button>
+      <button class="secondary" id="damage-main" type="button">Damage: Surface</button>
+      <button class="secondary" id="competition-main" type="button">Vehicle simulation: Standard</button>
+      <button id="install-app" type="button" hidden>Install app</button>
+    </div>
+    <p class="home-setup-hint">Change driving settings before starting a run.</p>
+  </section>
+  <p id="offline-drive" role="status" hidden></p>
+  <div class="home-bottom"><button id="menu-music-enable" hidden>Enter rally</button>
+    <div id="menu-music-line"><span>Music: <a href="https://neonhusky.dev/tracks/nightly-build-sprint/" target="_blank" rel="noopener noreferrer">Nightly Build Sprint · Neon Husky</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></span></div>
+  </div>
+</div>
 <div id="instruments" hidden><div id="gear">1</div><div class="readout"><b id="speed">0</b>km/h</div></div>
 <div id="hints"><span><kbd>WASD</kbd> Drive</span><span><kbd>Q</kbd><kbd>E</kbd> Shift</span><span><kbd>C</kbd> View</span><span><kbd>Esc</kbd> Controls</span></div>
 <div id="stat" hidden><span id="world-time" hidden></span><span id="clock">00:00.00</span><span id="distance" class="mono"></span><span id="body-damage" class="mono" hidden aria-label="Vehicle damage" style="color:var(--gold);white-space:nowrap"></span></div>
@@ -764,5 +863,5 @@ html.rally-shell-owner body> :not(#rally-drive-frame){display:none!important}
 </section>
 
 <script src="fullscreen-shell-v117.js"></script>
-<script src="rally-5f4a4fc96c0119de.js"></script>
+<script src="rally-96d349de87590047.js"></script>
 </body></html>

@@ -25575,6 +25575,19 @@ function handlingSettingsKey(event){
  return (handlingIds.includes(id)||id==="handling-reset")&&event.code!=="Escape";
 }
 /* END_HANDLING_SETTINGS */
+/* V125 HOME MENU — presentation and menu-only navigation */
+function toggleHomeSettingsV125(force){
+ const panel=V("home-settings"),button=V("home-settings-toggle");
+ if(!panel||!button)return;
+ const open=typeof force==="boolean"?force:panel.hidden;
+ panel.hidden=!open;button.setAttribute("aria-expanded",String(open));
+ if(!open)button.focus?.({preventScroll:true});
+}
+function homeMenuKeyboardV125(event){
+ if(!T?.demo||V("home-settings")?.hidden||!["Escape","KeyP"].includes(event.code))return false;
+ if(padMenuScope()!=="preview")return false;
+ toggleHomeSettingsV125(false);event.preventDefault?.();return true;
+}
 /* GAMEPAD_MENU */
 const padMenu={scope:null,focus:null,direction:null,repeatAt:0};
 function padMenuScope(){
@@ -25597,7 +25610,7 @@ function padMenuItems(scope){
  if(V("visual124-options")?.open)for(const k of ["ao","temporal","sharp","ssr","grain","csm","clouds","lens","dof","weatherGrade"])a.push(V("visual124-"+k));
  a.push(V("graphics-apply"),V("graphics-cancel"));return a.filter(b=>b&&!b.hidden&&!b.disabled&&(typeof b.getClientRects!=="function"||b.getClientRects().length>0));}
  if(scope==="garage")return [...V("cars").children,V("accept-car"),V("spin-car"),V("close-car")];
- const ids=scope==="trial-result"?["regional-trial-retry","regional-trial-leave"]:scope==="preview"?["drive","rw124-wheel-preview","menu-music-enable","stage-open","garage-open","graphics-main","damage-main","competition-main","install-app","mode","camera","camera-adjust","sound","full","pause"]:
+ const ids=scope==="trial-result"?["regional-trial-retry","regional-trial-leave"]:scope==="preview"?["drive","stage-open","garage-open","home-settings-toggle",...(!V("home-settings").hidden?["graphics-main","damage-main","competition-main","rw124-wheel-preview","install-app","mode","camera","camera-adjust"]:[]),"menu-music-enable","sound","full","pause"]:
  scope==="pause"?["resume","rw124-wheel-pause","rw124-telemetry-toggle","rw124-analysis-pause","recover","restart","regional-trial-exit","watch","stage-pause","garage-pause","world-pause","mode-pause","brake-assist","vibration","graphics-pause","damage-pause","competition-pause","comp-tyres","comp-order","comp-diff","comp-dampers","comp-pressure","comp-spare","pace-enabled-v92","pace-volume-v92","steering-sensitivity","handling-balance","handling-reset","career-note-preset","career-note-add","career-note-remove","career-race-pause","career-ghost-mode","career-ghost-export","career-ghost-import"]:
  scope==="finish-cinema"?["finish-cinema-skip"]:
  scope==="finish"?["career-next","career-tyre-next","career-race","again","rw124-analysis-finish","replay","stage-finish","garage-finish"]:
@@ -25652,6 +25665,7 @@ function runPadMenu(o,pressed,edges){
   padMenu.repeatAt=now+(dir!==padMenu.direction?330:130);
  }
  padMenu.direction=dir;
+ if(scope==="preview"&&edges[1]&&!V("home-settings").hidden){toggleHomeSettingsV125(false);showPadFocus(V("home-settings-toggle"),scope);return true;}
  if(scope==="graphics"&&edges[1]){graphicsClose();return true;}
  if(cameraPanelOpen&&edges[1]&&(scope==="replay"||scope==="preview")){closeCameraPanel(true);return true}
  if(scope==="replay"&&edges[1]){V("replay-exit").click();return true}
@@ -26537,7 +26551,7 @@ function installGraphicsUI(){
 }
 /* END_GRAPHICS_SETTINGS_UI_V69 */
 
-function Hl(){RallyInputTelemetryV124.install();for(let[r,e]of Object.entries({camera:"KeyC",sound:"KeyM",full:"KeyF",mode:"KeyG",pause:"Escape",drive:"Enter",resume:"Escape",recover:"Backspace",roadside:"Backspace",restart:"KeyR",again:"KeyR"}))V(r).onclick=t=>{t.currentTarget.blur(),wt(e)};V("watch").onclick=()=>T.c.world?WorldMenu.home():bt(!0);installReplayUI();installCameraPanel();installHandlingSettings();installGraphicsUI();ee.pace.installUI();installDamageUI();RallyCompetitionV124.competitionUI();V("menu-music-enable").onclick=()=>unlockMenuMusic();V("mode-pause").onclick=t=>{t.currentTarget.blur();toggleGearbox()};V("brake-assist").onclick=t=>{t.currentTarget.blur();toggleBrakeAssist()};V("vibration").onclick=()=>cycleVibration();addEventListener("keydown",r=>{if(typeof rallyInputHeldV96==='function'&&rallyInputHeldV96())return;if(RegionalTrialsUI.key(r)||graphicsPanelKey(r)||WorldMenu.key(r)||handlingSettingsKey(r)||cameraPanelKey(r)||replayKey(r))return;let e=Gs[r.code]||r.code;r.altKey||r.ctrlKey||r.metaKey||r.repeat||e==="Enter"&&r.target.tagName==="BUTTON"||(["Space","Backspace","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(r.code)&&r.preventDefault(),["KeyW","KeyA","KeyS","KeyD","KeyZ","KeyQ","KeyE","Space","KeyR","Backspace","KeyP","KeyV","KeyF","KeyM","KeyG","KeyC","KeyH","KeyJ","Escape","Enter"].includes(e)&&(ke=!1,clearPadFocus(),fe.add(e),wt(e)))}),addEventListener("keyup",r=>fe.delete(Gs[r.code]||r.code)),addEventListener("blur",()=>{fe.clear(),T.demo||rt(!0)}),document.addEventListener("visibilitychange",()=>{document.hidden&&(fe.clear(),!T.demo&&rt(!0))}),addEventListener("resize",()=>Xt=!0),document.addEventListener("fullscreenchange",()=>Xt=!0),document.addEventListener("webkitfullscreenchange",()=>Xt=!0),addEventListener("pointerdown",r=>{if(typeof rallyInputHeldV96==='function'&&rallyInputHeldV96())return;if(r.pointerType==="touch"&&(!Pn||ke)&&(Pn=!0,ke=!1,Ce()),r.target===V("road")){if(rallyReplay)return;if(!T.demo)ee.wake();let e=r.pointerType==="touch"&&rallyTouchMode()?null:Ei(Cn,r.clientX,r.clientY);e&&!T.demo?wt(e):Ce()}}),V("road").addEventListener("pointermove",r=>{let e=T.demo||rallyReplay||r.pointerType==="touch"&&rallyTouchMode()?null:Ei(Cn,r.clientX,r.clientY);V("road").style.cursor=e?"pointer":"default",V("road").title=e?e==="KeyQ"?"Downshift (Q)":"Upshift (E)":""});installRallyTouchV103()}/* RALLY_V85_FIXED_CLOCK */
+function Hl(){RallyInputTelemetryV124.install();V("home-settings-toggle").onclick=()=>toggleHomeSettingsV125();V("home-settings").hidden=true;for(let[r,e]of Object.entries({camera:"KeyC",sound:"KeyM",full:"KeyF",mode:"KeyG",pause:"Escape",drive:"Enter",resume:"Escape",recover:"Backspace",roadside:"Backspace",restart:"KeyR",again:"KeyR"}))V(r).onclick=t=>{t.currentTarget.blur(),wt(e)};V("drive").onclick=t=>{t.currentTarget.blur();if(menuGatePending())unlockMenuMusic();WorldMenu.open()};V("watch").onclick=()=>T.c.world?WorldMenu.home():bt(!0);installReplayUI();installCameraPanel();installHandlingSettings();installGraphicsUI();ee.pace.installUI();installDamageUI();RallyCompetitionV124.competitionUI();V("menu-music-enable").onclick=()=>unlockMenuMusic();V("mode-pause").onclick=t=>{t.currentTarget.blur();toggleGearbox()};V("brake-assist").onclick=t=>{t.currentTarget.blur();toggleBrakeAssist()};V("vibration").onclick=()=>cycleVibration();addEventListener("keydown",r=>{if(typeof rallyInputHeldV96==='function'&&rallyInputHeldV96())return;if(RegionalTrialsUI.key(r)||graphicsPanelKey(r)||WorldMenu.key(r)||handlingSettingsKey(r)||cameraPanelKey(r)||replayKey(r)||homeMenuKeyboardV125(r))return;if(T?.demo&&(r.code==="Enter"||r.code==="Space")&&r.target?.closest?.("#demo button"))return;let e=Gs[r.code]||r.code;r.altKey||r.ctrlKey||r.metaKey||r.repeat||e==="Enter"&&r.target.tagName==="BUTTON"||(["Space","Backspace","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(r.code)&&r.preventDefault(),["KeyW","KeyA","KeyS","KeyD","KeyZ","KeyQ","KeyE","Space","KeyR","Backspace","KeyP","KeyV","KeyF","KeyM","KeyG","KeyC","KeyH","KeyJ","Escape","Enter"].includes(e)&&(ke=!1,clearPadFocus(),fe.add(e),wt(e)))}),addEventListener("keyup",r=>fe.delete(Gs[r.code]||r.code)),addEventListener("blur",()=>{fe.clear(),T.demo||rt(!0)}),document.addEventListener("visibilitychange",()=>{document.hidden&&(fe.clear(),!T.demo&&rt(!0))}),addEventListener("resize",()=>Xt=!0),document.addEventListener("fullscreenchange",()=>Xt=!0),document.addEventListener("webkitfullscreenchange",()=>Xt=!0),addEventListener("pointerdown",r=>{if(typeof rallyInputHeldV96==='function'&&rallyInputHeldV96())return;if(r.pointerType==="touch"&&(!Pn||ke)&&(Pn=!0,ke=!1,Ce()),r.target===V("road")){if(rallyReplay)return;if(!T.demo)ee.wake();let e=r.pointerType==="touch"&&rallyTouchMode()?null:Ei(Cn,r.clientX,r.clientY);e&&!T.demo?wt(e):Ce()}}),V("road").addEventListener("pointermove",r=>{let e=T.demo||rallyReplay||r.pointerType==="touch"&&rallyTouchMode()?null:Ei(Cn,r.clientX,r.clientY);V("road").style.cursor=e?"pointer":"default",V("road").title=e?e==="KeyQ"?"Downshift (Q)":"Upshift (E)":""});installRallyTouchV103()}/* RALLY_V85_FIXED_CLOCK */
 function rallyStepCountV85(car,elapsed){
  // Accumulate fractional steps across RAF. Up to 250 ms can be simulated exactly;
  // on severe overload discard whole excess steps, NEVER discard the unpaused clock.

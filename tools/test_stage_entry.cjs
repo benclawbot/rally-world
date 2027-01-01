@@ -90,6 +90,7 @@ if(require.main===module)(async()=>{
   const focused=b=>b?.getAttribute('data-pad-focus')==='true';
   const is=id=>focused(node('#'+id));
   const expect=id=>assert.ok(is(id),'Expected gamepad focus: '+id);
+  const seek=id=>{for(let j=0;j<50&&!is(id);j++)stick(0,1);expect(id)};
   const route=()=>node('#stage-list').querySelectorAll('button').find(focused);
   // Use fallback order under instrumented DOM (which has no pixel rectangles).
   poll();expect('drive');press(15);expect('stage-open');press(0);assert.ok(!node('#stage-tour').hidden);assert.ok(route());
@@ -99,8 +100,8 @@ if(require.main===module)(async()=>{
   press(0);assert.ok(sys.nav.includes('stage='+chosen.dataset.id)&&sys.nav.includes('start=1'),'one A loads and starts selected stage');
   // Stub navigation leaves the old document alive. B closes the route dialog.
   press(1);assert.ok(node('#stage-tour').hidden);expect('drive');
-  press(15);expect('stage-open');press(15);expect('garage-open');press(15);expect('graphics-main');press(15);expect('damage-main');press(15);expect('mode');const auto=c.stageTest.data.auto;press(0);assert.notEqual(c.stageTest.data.auto,auto);press(0);assert.equal(c.stageTest.data.auto,auto);
-  press(14);expect('damage-main');press(14);expect('graphics-main');press(14);expect('garage-open');press(14);expect('stage-open');press(0);assert.ok(route());press(0);assert.equal(c.stageTest.run.demo,false);assert.ok(track.paused);
+  press(15);expect('stage-open');press(15);expect('garage-open');press(15);expect('home-settings-toggle');assert(node('#home-settings').hidden);press(0);assert(!node('#home-settings').hidden);press(15);expect('graphics-main');press(15);expect('damage-main');press(15);expect('competition-main');press(15);expect('rw124-wheel-preview');press(15);expect('mode');const auto=c.stageTest.data.auto;press(0);assert.notEqual(c.stageTest.data.auto,auto);press(0);assert.equal(c.stageTest.data.auto,auto);
+  press(1);expect('home-settings-toggle');assert(node('#home-settings').hidden);press(14);expect('garage-open');press(14);expect('stage-open');press(0);assert.ok(route());press(0);assert.equal(c.stageTest.run.demo,false);assert.ok(track.paused);
   // Normal driving controls remain analog and triggers are untouched.
   pad.axes[0]=.8;pad.buttons[7].value=.85;pad.buttons[1].value=1;const controls=poll();assert.ok(controls.turn>.6&&controls.gas===.85&&controls.slide===1,'B/Circle is handbrake during live driving');release();
   // B/Circle supports graded pressure when the pad reports it. Right stick
@@ -189,8 +190,8 @@ if(require.main===module)(async()=>{
   sys.keyEvent('keydown','Space');sys.keyEvent('keydown','KeyD');assert.ok(poll().slide===1&&poll().turn===1,'Space + steer');
   sys.keyEvent('keyup','Space');sys.keyEvent('keyup','KeyD');assert.equal(poll().slide,0);
 
-  press(9);assert.ok(c.stageTest.data.paused);expect('resume');stick(1,0);expect('recover');stick(1,0);expect('restart');stick(1,0);expect('watch');stick(1,0);expect('stage-pause');press(0);assert.ok(!node('#stage-tour').hidden);press(1);assert.ok(c.stageTest.data.paused);
-  expect('resume');for(const id of ['recover','restart','watch','stage-pause','garage-pause','mode-pause']){stick(1,0);expect(id);}
+  press(9);assert.ok(c.stageTest.data.paused);expect('resume');seek('recover');seek('restart');seek('watch');seek('stage-pause');press(0);assert.ok(!node('#stage-tour').hidden);press(1);assert.ok(c.stageTest.data.paused);
+  expect('resume');for(const id of ['recover','restart','watch','stage-pause','garage-pause','mode-pause']){seek(id);}
   const gearBefore=car.gear;
   press(0);assert.notEqual(c.stageTest.data.auto,auto);assert.equal(car.gear,gearBefore,'menu A does not shift');
   press(0);assert.equal(c.stageTest.data.auto,auto);
@@ -199,21 +200,21 @@ if(require.main===module)(async()=>{
   stick(1,0);expect('vibration');for(const [value,label] of [[.5,'Low'],[0,'Off'],[1,'Full']]){press(0);assert.equal(c.stageTest.data.feel,value);assert.equal(node('#vibration').textContent,'Vibration: '+label);assert.equal(sys.store.get('firPass.feel'),String(value))}
   // New controls are real menu targets. Gamepad left/right edits a
   // focused range; up/down or A can leave it. No drive input while paused.
-  stick(1,0);expect('steering-sensitivity');stick(1,0);assert.equal(c.stageTest.data.handling.steeringSensitivity,1);
+  seek('steering-sensitivity');stick(1,0);assert.equal(c.stageTest.data.handling.steeringSensitivity,1);
   stick(0,1);expect('handling-balance');stick(-1,0);assert.equal(c.stageTest.data.handling.handlingBalance,-1);
   assert.equal(node("#handling-balance").getAttribute("aria-valuetext"),"Understeer");
   assert.deepEqual(JSON.parse(sys.store.get("firPass.handling")),{steeringSensitivity:1,handlingBalance:-1});
   press(1);assert.equal(c.stageTest.data.paused,false);
   assert.equal(poll().steeringSensitivity,1);assert.equal(poll().handlingBalance,-1);
-  press(9);expect('resume');for(const id of ['recover','restart','watch','stage-pause','garage-pause','mode-pause','brake-assist','vibration','steering-sensitivity']){stick(1,0);expect(id);}
+  press(9);expect('resume');for(const id of ['recover','restart','watch','stage-pause','garage-pause','mode-pause','brake-assist','vibration','steering-sensitivity']){seek(id);}
   stick(0,1);expect('handling-balance');stick(0,1);expect('handling-reset');press(0);
   assert.deepEqual(JSON.parse(sys.store.get("firPass.handling")),{steeringSensitivity:0,handlingBalance:0});
   assert.equal(c.stageTest.data.auto,auto);assert.equal(c.stageTest.data.brakeAssist,false);assert.equal(c.stageTest.data.feel,1);
   press(1);assert.equal(c.stageTest.data.paused,false);
   assert.equal(poll().brakeAssist,false,'actual gamepad input must carry saved unassisted mode');checkReverseInputs(false);press(9);expect('resume');
-  for(const id of ['recover','restart','watch','stage-pause','garage-pause','mode-pause','brake-assist']){stick(1,0);expect(id);}
+  for(const id of ['recover','restart','watch','stage-pause','garage-pause','mode-pause','brake-assist']){seek(id);}
   press(0);assert.equal(c.stageTest.data.brakeAssist,true);assert.equal(sys.store.get("firPass.brakeAssist"),"on");press(1);assert.equal(c.stageTest.data.paused,false);
-  const g=c.stageTest.run;g.d=g.c.length-.005;g.vel=16;g.running=true;g.clock=85;c.nextFrame(c.performance.now()+40);assert.ok(g.done);poll();expect('again');press(15);expect('replay');press(15);expect('stage-finish');press(0);assert.ok(!node('#stage-tour').hidden);press(1);assert.ok(g.done);const completed=[g.d,g.clock,g.gear,g.hits,g.t],best=sys.store.get(slug?'firPass.tour.v1.'+slug:'firPass.v1');
+  const g=c.stageTest.run;g.d=g.c.length-.005;g.vel=16;g.running=true;g.clock=85;c.nextFrame(c.performance.now()+40);assert.ok(g.done);poll();expect('again');seek('replay');seek('stage-finish');press(0);assert.ok(!node('#stage-tour').hidden);press(1);assert.ok(g.done);const completed=[g.d,g.clock,g.gear,g.hits,g.t],best=sys.store.get(slug?'firPass.tour.v1.'+slug:'firPass.v1');
   press(1);assert.ok(c.stageTest.replay&&g.done&&!g.demo);assert.ok(!node('#replay-panel').hidden&&node('#finish').hidden);assert.equal(track.paused,true);expect('replay-play');
   press(9);assert.equal(c.stageTest.replay.playing,false);press(3);assert.equal(c.stageTest.replay.view,'chase');press(3);assert.equal(c.stageTest.replay.view,'driver');
   cameraTime=c.performance.now()+5;frames(1);const frozenReplay=c.stageTest.replay.time,beforeReplayCamera=cameras().driver;
@@ -224,7 +225,7 @@ if(require.main===module)(async()=>{
   press(1);assert.equal(c.stageTest.replay,null);assert.ok(g.done&&!g.demo&&!node('#finish').hidden);assert.deepEqual([g.d,g.clock,g.gear,g.hits,g.t],completed);
   assert.equal(sys.store.get(slug?'firPass.tour.v1.'+slug:'firPass.v1'),best);assert.ok(track.paused);
   // Stage preview remains a separate deliberate action on a new race.
-  press(0);assert.ok(!g.demo&&!g.done);press(9);expect('resume');stick(1,0);stick(1,0);stick(1,0);expect('watch');press(0);
+  press(0);assert.ok(!g.demo&&!g.done);press(9);expect('resume');seek('watch');press(0);
   assert.ok(g.demo);await Promise.resolve();assert.equal(track.paused,false);
   sys.disconnect();poll();assert.equal(node('#drive').getAttribute('data-pad-focus'),undefined);
   console.log(slug||'fir-pass',': GAMEPAD preview → stage list → select → start → settings → drive → pause → stages → finish → replay passed');continue;

@@ -1,0 +1,7 @@
+menu ready; errors []
+desktop setup, graphics, stage tour, garage pass
+desktop720 {"drive": [38.390625, 251.15625, 474, 111.59375], "stage-open": [38.390625, 371.75, 474, 111.59375], "garage-open": [38.390625, 520.34375, 233, 46], "home-settings-toggle": [279.390625, 520.34375, 233, 46], "sound": [1107.609375, 16, 40, 40], "full": [1154.609375, 16, 40, 40]}
+portrait {"drive": [16, 220.125, 358, 125], "stage-open": [16, 354.125, 358, 125], "garage-open": [16, 516.125, 175, 46], "home-settings-toggle": [199, 516.125, 175, 46], "sound": [266, 12, 34, 34], "full": [304, 12, 34, 34]}
+landscape {"drive": [25.3125, 119.234375, 424.4375, 73], "stage-open": [25.3125, 201.234375, 424.4375, 73], "garage-open": [25.3125, 301.234375, 208.21875, 39], "home-settings-toggle": [241.53125, 301.234375, 208.21875, 39], "sound": [684.6875, 9, 40, 40], "full": [731.6875, 9, 40, 40]}
+Open World map opens successfully
+pageerrors []

@@ -1,0 +1,10 @@
+PASS direct boot, keyboard one-action launch, non-activating preview, same-stage restart: fir-pass
+PASS direct boot, keyboard one-action launch, non-activating preview, same-stage restart: ouninpohja
+PASS direct boot, keyboard one-action launch, non-activating preview, same-stage restart: fafe
+PASS direct boot, keyboard one-action launch, non-activating preview, same-stage restart: monte-lerno
+PASS direct boot, keyboard one-action launch, non-activating preview, same-stage restart: turini-entrevaux
+PASS direct boot, keyboard one-action launch, non-activating preview, same-stage restart: vargasen
+PASS direct boot, keyboard one-action launch, non-activating preview, same-stage restart: panzerplatte
+PASS direct boot, keyboard one-action launch, non-activating preview, same-stage restart: sweet-lamb
+PASS one controller A press, D-pad preview only fir-pass
+PASS one controller A press, D-pad preview only fafe

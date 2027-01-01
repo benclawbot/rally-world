@@ -22,6 +22,8 @@ jobs:
         run: node tools/release-v85/release.cjs
       - name: Drive every current stage entry, including garage restart and controller navigation
         run: node tools/test_stage_entry.cjs --direct-stage
+      - name: Verify main menu mode selection and setup disclosure
+        run: node tools/audit-v125/home-menu.cjs
       - name: Load all authored stage packs with the production loader
         run: node tools/verify_stage_loader.cjs
       - name: Exercise settings reload, storm position and conditions, map controller and startup failures
