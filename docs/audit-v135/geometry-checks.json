@@ -1,0 +1,52 @@
+[
+  {
+    "id": "portugal-ss10",
+    "roadQuads": 37678,
+    "oldVertices": 1196244,
+    "newVertices": 1288036,
+    "oldMs": 1936,
+    "newMs": 1998,
+    "oldTrees": 10773,
+    "newTrees": 17911
+  },
+  {
+    "id": "corsica-ss09",
+    "roadQuads": 47206,
+    "oldVertices": 1531108,
+    "newVertices": 1663220,
+    "oldMs": 1862,
+    "newMs": 2528,
+    "oldTrees": 12749,
+    "newTrees": 21698
+  },
+  {
+    "id": "finland-ss02",
+    "roadQuads": 19482,
+    "oldVertices": 670332,
+    "newVertices": 749372,
+    "oldMs": 715,
+    "newMs": 1485,
+    "oldTrees": 8127,
+    "newTrees": 11808
+  },
+  {
+    "id": "wales-ss03",
+    "roadQuads": 16823,
+    "oldVertices": 543156,
+    "newVertices": 596212,
+    "oldMs": 584,
+    "newMs": 912,
+    "oldTrees": 5367,
+    "newTrees": 8543
+  },
+  {
+    "id": "monte-carlo-ss01",
+    "roadQuads": 21247,
+    "oldVertices": 710608,
+    "newVertices": 784176,
+    "oldMs": 847,
+    "newMs": 1137,
+    "oldTrees": 4558,
+    "newTrees": 8291
+  }
+]

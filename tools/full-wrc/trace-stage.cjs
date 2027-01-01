@@ -70,6 +70,7 @@ if(selected&&selected!=='fir-pass'){
  if(descriptor.id!==selected)throw Error("Unknown stage: "+selected);
  if(descriptor.fullWrc){
   const builder=ctx.RallyFullWRCBuilder,payload=JSON.parse(zlib.gunzipSync(fs.readFileSync('dist/'+descriptor.fullPack)));
+  const visual='dist/assets/full-wrc-v135/'+descriptor.id+'.json.gz';if(src.includes('full-wrc-stage-worker-v135.js')&&fs.existsSync(visual))payload.visualTerrain=JSON.parse(zlib.gunzipSync(fs.readFileSync(visual)));
   const raw=zlib.gunzipSync(fs.readFileSync('dist/'+descriptor.houseFile));payload.house=new Float32Array(raw.buffer.slice(raw.byteOffset,raw.byteOffset+raw.length));
   const stageAssets=builder.build(descriptor,payload);builder.attachHeight(stageAssets['course.json'],payload);Object.assign(assets,stageAssets);
  }else{ const b=zlib.gunzipSync(fs.readFileSync(base+'stage-tour/'+descriptor.pack));

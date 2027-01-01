@@ -120,7 +120,7 @@ const rallyBootV85=(()=>{
  let capture=null,shared=null;
  const base=()=>new URL('./',typeof document!=='undefined'&&document.baseURI||location.href);
  function url(input){try{const b=base(),u=new URL(typeof input==='string'?input:input?.url||String(input),b);if(u.origin!==b.origin||!u.pathname.startsWith(b.pathname))return null;
-  const p=u.pathname.slice(b.pathname.length);return /^assets\/[\w./-]+\.(?:gz|json|webp|png|jpe?g)$/i.test(p)||p==="full-wrc-stage-worker-v132.js"||/^world-geometry-worker-[\da-f]+\.js$/.test(p)||/^assets\/pace-notes-v1\/pace-voice-[a-f0-9]{16}\.ogg$/.test(p)?u.href:null;}catch{return null}}
+  const p=u.pathname.slice(b.pathname.length);return /^assets\/[\w./-]+\.(?:gz|json|webp|png|jpe?g)$/i.test(p)||p==="full-wrc-stage-worker-v135.js"||/^world-geometry-worker-[\da-f]+\.js$/.test(p)||/^assets\/pace-notes-v1\/pace-voice-[a-f0-9]{16}\.ogg$/.test(p)?u.href:null;}catch{return null}}
  function seen(input){if(capture){const u=url(input);if(u)capture.add(u)}}
  function begin(){capture=new Set()}
  function commit(id,isSwap=false){
@@ -134,7 +134,7 @@ const rallyBootV85=(()=>{
    if(isSwap&&!shared)return;
    const map=url('assets/world/map-atlas-61-v89.webp');if(map)shared=Array.from(new Set([...shared,map]));
    if(RallyWorld.enabled()){const worker=url(rallyGeometryWorkerFileV85);if(worker)shared=Array.from(new Set([...shared,worker]))}
-   else{if(RallyStage.active().fullWrc){const worker=url("full-wrc-stage-worker-v132.js");if(worker)shared=Array.from(new Set([...shared,worker]));}const voice=url("assets/pace-notes-v1/pace-voice-538d408466876a15.ogg");if(voice)shared=Array.from(new Set([...shared,voice]))}
+   else{if(RallyStage.active().fullWrc){const worker=url("full-wrc-stage-worker-v135.js");if(worker)shared=Array.from(new Set([...shared,worker]));}const voice=url("assets/pace-notes-v1/pace-voice-538d408466876a15.ogg");if(voice)shared=Array.from(new Set([...shared,voice]))}
    const urls=Array.from(new Set([...shared,...files.filter(vehicle)]));
    const q=new URL(location.href).searchParams;
    globalThis.rallyOfflineVisitV85={v:85,mode:RallyWorld.enabled()?'world':'stage',stage:RallyWorld.enabled()?'open-world':RallyStage.active().id,car:selected.id,graphics:GraphicsSettings.requested(),foliage:q.get('procTrees')==='0'?'legacy':'proc',urls};
@@ -7832,6 +7832,10 @@ function planSourceBudget(cars,previous=null,opts={}){
 "use strict";
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t, smooth=v=>{v=clamp(v,0,1);return v*v*(3-2*v)};
 const noise=(x,y)=>Math.sin(x*.019+y*.012)*.51+Math.sin(x*.041-y*.027)*.26+Math.cos(x*.109+y*.083)*.14+Math.sin(x*.19-y*.117)*.09;
+// V135: deterministic world-space relief, independent of camera or tile.
+function hillHash(x,y){let n=Math.imul(x|0,374761393)+Math.imul(y|0,668265263)|0;n=Math.imul(n^(n>>>13),1274126177);return ((n^(n>>>16))>>>0)/4294967295;}
+function hillNoise(x,y){const i=Math.floor(x),j=Math.floor(y),a=smooth(x-i),b=smooth(y-j);return lerp(lerp(hillHash(i,j),hillHash(i+1,j),a),lerp(hillHash(i,j+1),hillHash(i+1,j+1),a),b);}
+function cubic(a,b,c,d,t){const r=b+.5*t*(c-a+t*(2*a-5*b+4*c-d+t*(3*(b-c)+d-a)));return clamp(r,Math.min(b,c),Math.max(b,c));}
 function makeCourse(stage, data){
  const original=data.points,N=stage.length;
  if(original.length<2||N<5000||N>100000||original.some(p=>p.length!==3||p.some(v=>!Number.isFinite(v))))throw Error('Invalid full-stage route');
@@ -7956,19 +7960,45 @@ function openDEM(data,base){
  if(!dem)return null;
  // Compact absolute-height grid. Source cells are geographic terrain tiles.
  let values=dem.values;
- if(dem.encoding==='int16-le-base64'&&typeof values==='string'){
+ if(['int16-le-base64','predictive-int16-le-base64'].includes(dem.encoding)&&typeof values==='string'){
   const raw=typeof atob==='function'?atob(values):Buffer.from(values,'base64').toString('binary');const by=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)by[i]=raw.charCodeAt(i);
   const view=new DataView(by.buffer);values=new Int16Array(by.length/2);for(let i=0;i<values.length;i++)values[i]=view.getInt16(i*2,true);
+  if(dem.encoding==='predictive-int16-le-base64'){
+   const width=dem.width,scale=dem.scale||1,decoded=new Int32Array(values.length);
+   for(let i=0;i<values.length;i++){const x=i%width,y=i>=width;decoded[i]=values[i]+(x?decoded[i-1]:0)+(y?decoded[i-width]:0)-(x&&y?decoded[i-width-1]:0);}
+   for(let i=0;i<values.length;i++)values[i]=decoded[i]*scale;
+  }
  }
  if(values?.length===dem.width*dem.height&&dem.width>1&&dem.height>1){
   const x0=dem.minX??dem.x0,y0=dem.minZ??dem.y0,dx=(dem.maxX-x0)/(dem.width-1)||dem.step,dy=(dem.maxZ-y0)/(dem.height-1)||dem.step;
-  return (x,y)=>{const u=(x-x0)/dx,v=(y-y0)/dy;
+  const sample=(x,y)=>{const u=(x-x0)/dx,v=(y-y0)/dy;
    // Continue the measured edge smoothly outside the downloaded 1.5km
    // apron, without claiming the outer continuation is surveyed.
    const U=clamp(u,0,dem.width-1.000001),V=clamp(v,0,dem.height-1.000001),outside=Math.hypot((u-U)*dx,(v-V)*dy);
    const a=Math.floor(U),b=Math.floor(V),i=a+b*dem.width,s=U-a,t=V-b,q=values;
    if([q[i],q[i+1],q[i+dem.width],q[i+dem.width+1]].some(h=>h<-32000))return null;
    const h=lerp(lerp(q[i],q[i+1],s),lerp(q[i+dem.width],q[i+dem.width+1],s),t);return Number.isFinite(h)?h-base+smooth(outside/620)*noise(x*.09,y*.09)*Math.min(26,outside*.021):null;};
+  // Monotone bicubic interpolation of the measured grid. Original source
+  // nodes remain exact; no extrapolated relief is used for road physics.
+  function surface(U,V){
+   U=clamp(U,0,dem.width-1.000001);V=clamp(V,0,dem.height-1.000001);
+   const i=Math.floor(U),j=Math.floor(V),a=U-i,b=V-j;
+   const get=(x,y)=>values[clamp(y,0,dem.height-1)*dem.width+clamp(x,0,dem.width-1)];
+   const r=[];for(let v=-1;v<=2;v++){const q=[-1,0,1,2].map(u=>get(i+u,j+v));if(q.some(h=>h<-32000))return null;r.push(cubic(...q,a));}
+   return cubic(...r,b)-base;
+  }
+  sample.detail=(x,y)=>{
+   const u=(x-x0)/dx,v=(y-y0)/dy,U=clamp(u,0,dem.width-1),V=clamp(v,0,dem.height-1),h=surface(U,V);
+   if(h===null)return sample(x,y);
+   const ox=(u-U)*dx,oy=(v-V)*dy,out=Math.hypot(ox,oy);
+   if(out<.001)return h;
+   // Extend edge gradients smoothly instead of stretching a constant edge
+   // height into broad straight ridges. Beyond the DEM this is estimated.
+   const sx=ox?clamp((h-surface(U-Math.sign(ox),V))/dx,-.45,.45):0,
+         sy=oy?clamp((h-surface(U,V-Math.sign(oy)))/dy,-.45,.45):0;
+   return h+(sx*Math.abs(ox)+sy*Math.abs(oy))/(1+out/310)+smooth(out/1200)*((hillNoise(x/870,y/870)-.5)*64+(hillNoise(x/340+9,y/340)-.5)*22);
+  };
+  return sample;
  }return null;
 }
 function terrainModel(course,data){
@@ -7983,7 +8013,19 @@ function terrainModel(course,data){
   const target=Number.isFinite(measured)?measured+noise(x,y)*Math.min(2,off*.032):local;
   return lerp(rt, target,blend);
  }
- return {height,nearest:sp.nearest,sp,dem:!!dem};
+ const visualDEM=data.visualTerrain?openDEM({terrain:data.visualTerrain},course.baseElevation):null;
+ const reliefAmp=({fin:3.5,swe:4.5,ger:5,wal:9,por:13,sar:12,alp:19}[kind]||8)*(visualDEM?.35:1);
+ function detailHeight(x,y){
+  let h=(visualDEM||dem)?.detail(x,y);if(!Number.isFinite(h))return null;
+  const warp=hillNoise(x/310+16,y/310-12)-.5,wx=x+warp*137,wy=y+warp*89;
+  const r=1-Math.abs(2*hillNoise(wx/155,wy/155)-1);
+  return h+reliefAmp*((hillNoise(wx/350+3,wy/350)-.5)*.96+(r*r-.43)*.63+(hillNoise(x/73,y/73+7)-.5)*.18);
+ }
+ function renderHeight(x,y,q,hint){
+  const h=height(x,y,q||hint,true),w=q?smooth((q.d-94)/110):1,detail=detailHeight(x,y);
+  return w&&Number.isFinite(detail)?lerp(h,detail,w):h;
+ }
+ return {height,renderHeight,detailHeight,nearest:sp.nearest,sp,dem:!!dem};
 }
 function build(stage,data){
  const c=makeCourse(stage,data),rows=c.road,N=c.length,terrain=terrainModel(c,data),kind=stage.typ,near=terrain.nearest,base=stage.palette[1], ranges=[],parts=[];let floats=0;
@@ -7993,12 +8035,12 @@ function build(stage,data){
  function vertex(x,y,h,n,u,v,col,tag){
   geo.push(x,y,h,n[0],n[1],n[2],u,v,col[0],col[1],col[2],tag);
  }
- function quad(a,b,d,e,uv,col,tag){
+ function quad(a,b,d,e,uv,col,tag,smoothNormals=false){
   const ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],vx=e[0]-a[0],vy=e[1]-a[1],vz=e[2]-a[2];
   let nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;let l=Math.hypot(nx,ny,nz)||1;
   // keep expected winding; terrain road quads always positively wound
   const norm=[nx/l,ny/l,nz/l];
-  for(let i=0;i<4;i++){const p=[a,b,d,e][i],t=uv[i];vertex(...p,norm,t[0],t[1],col,tag);}
+  for(let i=0;i<4;i++){const p=[a,b,d,e][i],t=uv[i];vertex(...p,smoothNormals?normalAt(p,norm):norm,t[0],t[1],col,tag);}
  }
  function finish(station,nroad,far=false){if(!geo.length)return;
   let minx=Infinity,miny=Infinity,maxx=-Infinity,maxy=-Infinity;
@@ -8043,7 +8085,7 @@ function build(stage,data){
  for(let i=0;i<rows.length;i+=48){const r=rows[i],X=Math.floor(r[0]/TILE),Y=Math.floor(r[1]/TILE);
   for(let u=-15;u<=15;u++)for(let v=-15;v<=15;v++){
    const a=X+u,b=Y+v,d=Math.hypot((a+.5)*TILE-r[0],(b+.5)*TILE-r[1]);
-   if(d>970)continue;const h=key(a,b),n=d<72?8:d<150?4:d<280?2:1,old=tiles.get(h);
+   if(d>970)continue;const h=key(a,b),n=d<72?8:d<150?4:d<440?2:1,old=tiles.get(h);
    if(!old||n>old.n)tiles.set(h,{a,b,n,st:i-50,hint:{row:r,index:i,t:0,d}});
   }
  }
@@ -8055,7 +8097,7 @@ function build(stage,data){
  for(let i=0;i<rows.length;i+=192){const r=rows[i],X=Math.floor(r[0]/256),Y=Math.floor(r[1]/256);
   for(let u=-18;u<=18;u++)for(let v=-18;v<=18;v++){
    const a=X+u,b=Y+v,d=Math.hypot((a+.5)*256-r[0],(b+.5)*256-r[1]);if(d>4650)continue;
-   const k=key(a,b);if(!parents.has(k))parents.set(k,{a,b,st:i-50,hint:{row:r,index:i,t:0,d}});
+   const k=key(a,b),prev=parents.get(k);if(!prev||d<prev.d)parents.set(k,{a,b,d,st:i-50,hint:{row:r,index:i,t:0,d}});
   }
  }
  for(const p of parents.values())if(nearParents.has(key(p.a,p.b))){
@@ -8065,12 +8107,20 @@ function build(stage,data){
  const hcache=new Map;
  const vert=(x,y,hint)=>{
   const k=x+','+y;let z=hcache.get(k);if(z!==undefined)return [x,y,z];
-  const q=near(x,y,2),h=terrain.height(x,y,q||hint,true);
+  const q=near(x,y,2),h=terrain.renderHeight(x,y,q,hint);
   // lowered underlay prevents a coarse terrain vertex from poking above
   // independently detailed road and shoulder ribbon.
   const cut=q?2.0*(1-smooth((q.d-q.row[5]-4)/12)):0;
   z=h-.035-cut;hcache.set(k,z);return [x,y,z];
  };
+ const normals=new Map;
+ function normalAt(p,fallback){
+  const k=p[0]+','+p[1];if(normals.has(k))return normals.get(k);
+  const x=p[0],y=p[1],s=18,a=terrain.detailHeight(x-s,y),b=terrain.detailHeight(x+s,y),c=terrain.detailHeight(x,y-s),d=terrain.detailHeight(x,y+s);
+  if(![a,b,c,d].every(Number.isFinite))return fallback;
+  const nx=(a-b)/(2*s),ny=(c-d)/(2*s),L=Math.hypot(nx,ny,1);
+  const q=[nx/L,ny/L,1/L];normals.set(k,q);return q;
+ }
  const region=t=>[t.n===1?1:0,Math.floor(t.a/4),Math.floor(t.b/4)];
  const sorted=[...tiles.values()].sort((a,b)=>{const v=region(a),w=region(b);return v[0]-w[0]||v[1]-w[1]||v[2]-w[2]||a.a-b.a||a.b-b.b});
  let regionKey=null,regionStation=0,regionFar=false;
@@ -8084,7 +8134,8 @@ function build(stage,data){
    const edge=[[x,y,1,0,j===0?ns[0]:n],[x+step,y,0,1,i===n-1?ns[1]:n],[x+step,y+step,-1,0,j===n-1?ns[2]:n],[x,y+step,0,-1,i===0?ns[3]:n]];
    const ring=[];for(const [ex,ey,dx,dy,m]of edge){const div=Math.max(1,m/n);for(let w=0;w<div;w++)ring.push(vert(ex+dx*step*w/div,ey+dy*step*w/div,hint));}
    const slope=Math.max(...ring.map(q=>Math.abs(q[2]-ctr[2])/Math.max(1,Math.hypot(q[0]-ctr[0],q[1]-ctr[1])))),cc=groundColor(ctr[0],ctr[1],ctr[2],slope),uv=p=>[Math.max(8,Math.hypot(p[0]-hint.row[0],p[1]-hint.row[1])),st];
-   if(ring.length===4)quad(...ring,ring.map(uv),cc,2);else for(let k=0;k<ring.length;k++){const p=ring[k],q=ring[(k+1)%ring.length];quad(ctr,p,q,q,[uv(ctr),uv(p),uv(q),uv(q)],cc,2);}
+   const smoothN=hint.d>220;
+   if(ring.length===4)quad(...ring,ring.map(uv),cc,2,smoothN);else for(let k=0;k<ring.length;k++){const p=ring[k],q=ring[(k+1)%ring.length];quad(ctr,p,q,q,[uv(ctr),uv(p),uv(q),uv(q)],cc,2,smoothN);}
   }
   // Preserve shadow-caster distinction for far terrain; only near cells
   // participate in local reflection/shadow passes.
@@ -8094,12 +8145,16 @@ function build(stage,data){
  // They inherit the same exact height function, so the seam has zero gaps.
  let outerKey=null,outerStation=0;
  const outer=[...parents.values()].filter(p=>!nearParents.has(key(p.a,p.b))).sort((a,b)=>Math.floor(a.a/4)-Math.floor(b.a/4)||Math.floor(a.b/4)-Math.floor(b.b/4)||a.a-b.a||a.b-b.b);
+ const outerN=(a,b)=>{if(nearParents.has(key(a,b)))return 4;const q=parents.get(key(a,b));return q?(q.d<2300?4:2):1;};
  for(const p of outer){const {a,b,st,hint}=p,rg=Math.floor(a/4)+','+Math.floor(b/4);
   if(rg!==outerKey){finish(outerStation,0,true);outerKey=rg;outerStation=st;}
-  const X=a*256,Y=b*256,edge=[[X,Y,1,0,a,b-1],[X+256,Y,0,1,a+1,b],[X+256,Y+256,-1,0,a,b+1],[X,Y+256,0,-1,a-1,b]],ring=[];
-  for(const [x,y,dx,dy,A,B]of edge){const n=nearParents.has(key(A,B))?4:1;for(let j=0;j<n;j++)ring.push(vert(x+dx*256*j/n,y+dy*256*j/n,hint));}
-  const c=vert(X+128,Y+128,hint),slope=Math.max(...ring.map(r=>Math.abs(r[2]-c[2])/Math.max(1,Math.hypot(r[0]-c[0],r[1]-c[1])))),cc=groundColor(c[0],c[1],c[2],slope),uv=r=>[Math.max(8,Math.hypot(r[0]-hint.row[0],r[1]-hint.row[1])),st];
-  if(ring.length===4)quad(...ring,ring.map(uv),cc,2);else for(let j=0;j<ring.length;j++){const q=ring[j],r=ring[(j+1)%ring.length];quad(c,q,r,r,[uv(c),uv(q),uv(r),uv(r)],cc,2);}
+  const X=a*256,Y=b*256,n=outerN(a,b),step=256/n,ns=[outerN(a,b-1),outerN(a+1,b),outerN(a,b+1),outerN(a-1,b)];
+  for(let j=0;j<n;j++)for(let i=0;i<n;i++){
+   const x=X+i*step,y=Y+j*step,edge=[[x,y,1,0,j===0?ns[0]:n],[x+step,y,0,1,i===n-1?ns[1]:n],[x+step,y+step,-1,0,j===n-1?ns[2]:n],[x,y+step,0,-1,i===0?ns[3]:n]],ring=[];
+   for(const [ex,ey,dx,dy,m]of edge){const div=Math.max(1,m/n);for(let w=0;w<div;w++)ring.push(vert(ex+dx*step*w/div,ey+dy*step*w/div,hint));}
+   const c=vert(x+step/2,y+step/2,hint),slope=Math.max(...ring.map(r=>Math.abs(r[2]-c[2])/Math.max(1,Math.hypot(r[0]-c[0],r[1]-c[1])))),cc=groundColor(c[0],c[1],c[2],slope),uv=r=>[Math.max(8,Math.hypot(r[0]-hint.row[0],r[1]-hint.row[1])),st];
+   if(ring.length===4)quad(...ring,ring.map(uv),cc,2,true);else for(let k=0;k<ring.length;k++){const q=ring[k],r=ring[(k+1)%ring.length];quad(c,q,r,r,[uv(c),uv(q),uv(r),uv(r)],cc,2,true);}
+  }
  }
  finish(outerStation,0,true);
  // Regional houses use the same Blender-authored kit as the existing game.
@@ -8123,7 +8178,7 @@ function build(stage,data){
  function plant(s,side,dist,g,size){
   const row=rows[s],p=pos(s,side*(row[5]+dist));const q=near(p[0],p[1],2);
   if(!q||q.d<q.row[5]+(g<10?1.7:.55)||houseSites.some(h=>(h[0]-p[0])**2+(h[1]-p[1])**2<h[2]**2))return;
-  const floor=terrain.height(p[0],p[1],q);
+  const floor=terrain.renderHeight(p[0],p[1],q,q);
   const k=Math.round(p[0]/(g<10?3:1))+','+Math.round(p[1]/(g<10?3:1))+','+(g<10?'t':'p');if(used.has(k))return;used.add(k);
   const angle=rnd()*Math.PI*2,shade=.80+rnd()*.2;
   group[g].push(p[0],p[1],floor-.04,s-50,size*Math.cos(angle),size*Math.sin(angle),size*(.82+rnd()*.36),.6+rnd()*.6,shade,shade,shade,1);
@@ -8136,6 +8191,39 @@ function build(stage,data){
   if(rnd()<.76)plant(s,side,1.05+rnd()*10,10+Math.floor(rnd()*5),.62+rnd()*.65);
   if(kind!=='swe'){if(rnd()<.92)plant(s,side,.65+rnd()*3.5,15+Math.floor(rnd()*4),.37+rnd()*.64);if(rnd()<.72)plant(s+Math.floor(rnd()*4),side,1+rnd()*7,15+Math.floor(rnd()*4),.30+rnd()*.54);}
  }}
+ // V135: compact world-space scattered copses beyond the roadside zone.
+ // Existing tree impostors, culling, and HLOD handle the extra scenery;
+ // no new geometry format, collider, or road modification.
+ const forestDensity={fin:.83,swe:.72,wal:.67,por:.78,ger:.59,sar:.34,alp:.27}[kind]||.55,candidates=[];
+ for(const tile of tiles.values()){
+  const {a,b,hint}=tile;if(hint.d<115||hint.d>480)continue;
+  const field=hillNoise(a*.43+11,b*.43-8)*.65+hillNoise(a*.17,b*.17)*.35;
+  if(field<.22+(1-forestDensity)*.55)continue;
+  for(let j=0;j<5;j++){
+   const u=hillHash(a*11+j,b*7+31),v=hillHash(a*7+21,b*13+j),x=(a+.08+.84*u)*64,y=(b+.08+.84*v)*64;
+   const nearby=near(x,y,2);if(nearby&&nearby.d<110)continue;
+   const shade=.68+.24*hillHash(a*5+j,b*9),size=.72+.48*hillHash(a*17,b+5*j),angle=hillHash(a*3+j,b*11)*Math.PI*2;
+   const g=kind==='fin'||kind==='swe'||kind==='alp'?Math.floor(hillHash(a+j,b)*5):kind==='por'?Math.floor(hillHash(a+j,b)*7):Math.floor(hillHash(a+j,b)*10);
+   candidates.push({hash:hillHash(a*19+j,b*23),x,y,g,size,angle,shade,hint,st:tile.st,tile});
+  }
+ }
+ // Select a globally distributed fixed budget; all stages retain distant
+ // woodland rather than exhausting the budget at the first kilometres.
+ candidates.sort((a,b)=>a.hash-b.hash);
+ const cap=Math.min(candidates.length,Math.ceil(N*.19));
+ const selected=candidates.slice(0,cap).sort((a,b)=>Math.floor(a.x/128)-Math.floor(b.x/128)||Math.floor(a.y/128)-Math.floor(b.y/128)||a.st-b.st);
+ function canopyGround(p){
+  const {a,b,n,hint}=p.tile,X=a*64,Y=b*64,step=64/n,i=clamp(Math.floor((p.x-X)/step),0,n-1),j=clamp(Math.floor((p.y-Y)/step),0,n-1),x=X+i*step,y=Y+j*step;
+  const ns=[tiles.get(key(a,b-1))?.n||n,tiles.get(key(a+1,b))?.n||n,tiles.get(key(a,b+1))?.n||n,tiles.get(key(a-1,b))?.n||n];
+  const edge=[[x,y,1,0,j===0?ns[0]:n],[x+step,y,0,1,i===n-1?ns[1]:n],[x+step,y+step,-1,0,j===n-1?ns[2]:n],[x,y+step,0,-1,i===0?ns[3]:n]],ring=[];
+  for(const [ex,ey,dx,dy,m]of edge){const div=Math.max(1,m/n);for(let k=0;k<div;k++)ring.push(vert(ex+dx*step*k/div,ey+dy*step*k/div,hint));}
+  const c=vert(x+step/2,y+step/2,hint),tris=ring.length===4?[[ring[0],ring[1],ring[2]],[ring[0],ring[2],ring[3]]]:ring.map((q,k)=>[c,q,ring[(k+1)%ring.length]]);
+  for(const [a,b,d] of tris){const ux=b[0]-a[0],uy=b[1]-a[1],vx=d[0]-a[0],vy=d[1]-a[1],dx=p.x-a[0],dy=p.y-a[1],den=ux*vy-uy*vx;if(Math.abs(den)<1e-8)continue;const u=(dx*vy-dy*vx)/den,v=(ux*dy-uy*dx)/den;if(u>=-1e-6&&v>=-1e-6&&u+v<=1+1e-6)return a[2]+u*(b[2]-a[2])+v*(d[2]-a[2]);}
+  return c[2];
+ }
+ for(const p of selected){const h=canopyGround(p);
+  group[p.g].push(p.x,p.y,h-.12,p.st,p.size*Math.cos(p.angle),p.size*Math.sin(p.angle),p.size,.82,p.shade,p.shade,p.shade,1);
+ }
  const groves=group.map(g=>g.length/12),grove=new Float32Array(groves.reduce((a,b)=>a+b,0)*12);let ofs=0;
  for(const g of group){grove.set(g,ofs);ofs+=g.length;}
  const earth=new Float32Array(floats);ofs=0;for(const p of parts){earth.set(p,ofs);ofs+=p.length;}
@@ -8162,10 +8250,19 @@ const RallyFullWRCV132=(()=>{
   const payload=JSON.parse(new TextDecoder().decode(await unpack(await bytes(stage.fullPack,stage.fullSha))));
   if(payload.id!==stage.id||Math.abs(payload.lengthKm*1000-stage.length)>1.1)throw Error('Full stage route does not match selection');
   if(stage.houseFile){try{const a=await unpack(await bytes(stage.houseFile,stage.houseSha));payload.house=new Float32Array(a);}catch(error){console.warn('Regional architecture unavailable:',error.message);}}
+  // Separately verified visual geography, preserving the original route
+  // and physical DEM. Old offline bundles still start on the smaller grid.
+  try{
+   const path='assets/full-wrc-v135/manifest.json';rallyBootV85.seen(path);
+   const response=await fetch(path);if(response.ok){const list=await response.json(),item=list[stage.id];
+    if(item?.path&&item?.sha256){const raw=await unpack(await bytes(item.path,item.sha256));payload.visualTerrain=JSON.parse(new TextDecoder().decode(raw));}
+   }
+  }catch(error){console.warn('Detailed visual elevation unavailable:',error.message);}
+
   let assets;
   if(typeof Worker==='function'&&typeof location!=='undefined'){
    assets=await new Promise((resolve,reject)=>{
-    const w=new Worker(new URL('full-wrc-stage-worker-v132.js',location.href)),timer=setTimeout(()=>{w.terminate();reject(Error('Full stage geometry preparation timed out'));},90000);
+    const w=new Worker(new URL('full-wrc-stage-worker-v135.js',location.href)),timer=setTimeout(()=>{w.terminate();reject(Error('Full stage geometry preparation timed out'));},90000);
     function done(){clearTimeout(timer);w.terminate();}
     w.onmessage=e=>{done();if(e.data?.ok)resolve(e.data.a);else reject(Error(e.data?.error||'Full stage geometry failed'));};
     w.onerror=e=>{done();reject(Error(e.message||'Full stage worker failed'));};w.postMessage({stage,data:payload});
@@ -9169,9 +9266,10 @@ function sceneryHeadlamps(k){
  }`;
 }
 const glFloat=n=>Number(n).toFixed(6),vec=a=>"vec3("+a.map(glFloat).join(",")+")";
-function sceneryLight(k){
- const [s,a,b,haze,ext,rot]=climates[k];
- const [hazeStart,hazeCurve]=aerialProfiles[k];
+function sceneryLight(k,fullWrc=false){
+ const [s,a,b,haze,baseExt,rot]=climates[k];
+ const [hazeStart,baseCurve]=aerialProfiles[k];
+ const clear=fullWrc&&["por","fin","sar","ger"].includes(k),ext=baseExt*(clear?.65:1),hazeCurve=baseCurve*(clear?.12:1);
  const night=k==="alp";
  return `
 uniform sampler2D skyMap;
@@ -9184,6 +9282,8 @@ const vec3 air=${vec(haze)};
 const vec3 ambientLight=${vec(a)};
 const vec3 keyLight=${vec(b)};
 float luminance(vec3 q){return dot(q,vec3(.24,.64,.12));}
+${fullWrc?`float rw135Hash(vec2 p){return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715))));}
+float rw135Noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(rw135Hash(i),rw135Hash(i+vec2(1,0)),f.x),mix(rw135Hash(i+vec2(0,1)),rw135Hash(i+vec2(1,1)),f.x),f.y);}`:""}
 vec3 tourLandscape(vec3 r){
  // Yaw wraps. Clamp latitude to the captured elevation band. Explicit
  // gradients prevent the horizontal seam from selecting the coarsest mip.
@@ -9325,7 +9425,7 @@ vec3 atmosphere(vec3 c,vec3 ray,float dist,int pass){
  // lowers contrast but keeps authored landforms visible at the horizon.
  // The dark mountains retain their silhouette; there is no luminous blue
  // airlight lifting unlit roadside geometry on the night stage.
- float airAmount=${night?".56":k==="swe"?".77":".78"}*f;
+ float airAmount=${night?".56":k==="swe"?".77":clear?".49":".78"}*f;
  #ifdef RALLY_HDR
  // Linear fog is intrinsically brighter over dark leaves than a display
  // lerp. Calibrate extinction so nearby rain vegetation retains detail.
@@ -10120,7 +10220,7 @@ function wrcSurfaceBufferV65(raw,stage){
 }
 globalThis.RallyWrcSurfaceBufferV65=wrcSurfaceBufferV65;
 
-function terrainMaterial(k){
+function terrainMaterial(k,fullWrc=false){
  const turf={
   fir:[[.115,.181,.072],[.30,.324,.145]],fin:[[.163,.274,.091],[.492,.617,.228]],
   por:[[.22,.32,.089],[.58,.58,.228]],sar:[[.20,.252,.114],[.61,.498,.32]],
@@ -10425,6 +10525,26 @@ function terrainMaterial(k){
    float weight=1.-smoothstep(30.,70.,d);
    n=normalize(n-clamp(grad,vec3(-.38),vec3(.38))*weight);
   }
+  ${fullWrc?`
+  // V135 long-stage distance material: broad woodland/rock/field mosaics,
+  // scale-correct mottled tree crowns without thousands of extra instances.
+  float rw135far=smoothstep(45.,200.,d)*smoothstep(26.,125.,abs(uv.x));
+  if(rw135far>.002){
+   vec2 q=P.xy;
+   float field=rw135Noise(q/210.)*.68+rw135Noise(q/74.+vec2(9.,-4.))*.32;
+   float canopyPatchV135=smoothstep(.31,.66,field);
+   float crown=rw135Noise(q/8.5+vec2(5.,21.));
+   float crown2=rw135Noise(q/20.+vec2(-8.,6.));
+   float detailGate=1.-smoothstep(3.,14.,max(length(dFdx(q)),length(dFdy(q))));
+   float crowns=mix(.55,smoothstep(.15,.87,crown*.68+crown2*.32),detailGate);
+   vec3 cover=${k==="swe"?'mix(vec3(.47,.58,.62),vec3(.79,.86,.89),canopyPatchV135)':k==="alp"?'mix(vec3(.23,.31,.20),vec3(.49,.51,.48),canopyPatchV135)':k==="sar"?'mix(vec3(.14,.21,.09),vec3(.43,.38,.22),canopyPatchV135)':'mix(vec3(.067,.13,.05),vec3(.34,.40,.15),canopyPatchV135)'};
+   vec3 forest=cover*(.58+.68*crowns);
+   vec3 exposedRock=detail*vec3(1.08,1.02,.94)*(.58+.40*crown2);
+   float rocky=smoothstep(.30,.75,.58*steep+.34*rwAtlasRock+.15*(field-.5));
+   c=mix(c,mix(forest,exposedRock,rocky),rw135far*.92);
+  }
+  `:""}
+
  `;
 }
 function foliageColour(k){
@@ -10599,14 +10719,14 @@ function shade(program,src,stage){
  // Only the cockpit opts into this block. The fragment template’s neutral
  // fallback can still be compiled independently by the legacy shader check.
  if(program==="Cockpit")return src.replace("// FIR_CABIN_STAGE_PROFILE",
-  "#define FIR_CABIN_STAGE_LIGHT 1\n"+sceneryLight(k)+"\nconst bool cabinNight="+(night?"true":"false")+";");
+  "#define FIR_CABIN_STAGE_LIGHT 1\n"+sceneryLight(k,!!stage?.fullWrc)+"\nconst bool cabinNight="+(night?"true":"false")+";");
  if(program==="Asphalt")return roadShader(k);
  if(program==="Clouds")return `#version 300 es
 precision highp float;
 in vec3 ray;
 uniform vec4 eye,info;
 out vec4 pixel;
-${sceneryLight(k)}
+${sceneryLight(k,!!stage?.fullWrc)}
 ${k!=="alp"?`
 uniform sampler2D skyRadiance;
 uniform int skyCapture;
@@ -10638,7 +10758,7 @@ uniform int passKind;
 uniform sampler2D forestMap,vergeMap,grit,trees,groundMap;
 ${terrainAtlasGLSLV129}
 out vec4 pixel;
-${sceneryLight(k)}
+${sceneryLight(k,!!stage?.fullWrc)}
 void main(){
  if(coverAlpha<.9999){
   ivec2 p=ivec2(gl_FragCoord.xy);
@@ -10737,7 +10857,7 @@ void main(){
    // Use identical textured earth/snow/grass on the main, mirror and probe
    // passes. Otherwise saturated metadata appears as false reflections.
    if(tag==2){
-    ${terrainMaterial(k)}
+    ${terrainMaterial(k,!!stage?.fullWrc)}
    ${houseMaterials}
    ${trackside(k)}
    ${src.slice(end,tail)}`;
@@ -10745,7 +10865,7 @@ void main(){
 uniform sampler2D groundMap,shingleMap,rockMap,peopleMap;
 ${terrainAtlasGLSLV129}
 ${plants?"":"flat in vec2 fanStyle;"}
-${sceneryLight(k)}
+${sceneryLight(k,!!stage?.fullWrc)}
 ${plants?"":carShadowGLSL}
 
 uniform sampler2D houseScan;
@@ -14395,7 +14515,7 @@ const RallyCompetitionV124=(()=>{
  let hudNext=0,hudText='';
  function updateHUD(car,force=false){
   if(typeof document==='undefined')return;const e=document.getElementById('comp-hud');if(!e)return;
-  const k=state(car),visible=!!k&&!car.demo&&!car.done&&(typeof Se==='undefined'||!Se)&&(typeof rallyReplay==='undefined'||!rallyReplay);
+  const k=state(car),visible=!!k&&!car.demo&&!car.done&&(typeof ze==='undefined'||ze!=='chase')&&(typeof Se==='undefined'||!Se)&&(typeof rallyReplay==='undefined'||!rallyReplay);
   if(e.hidden===visible)e.hidden=!visible;if(!visible)return;
   if(!force&&car.t<hudNext&&car.t>=hudNext-.33)return;hudNext=car.t+.28;
   const names=['FL','FR','RL','RR'],lines=[];
@@ -24437,7 +24557,7 @@ if(dryDrops){Fn.resize(1,1);Fn.use(.5);Fn.filter();}function $t(){
   // Auto and compact GPUs use crown cards beyond the roadside mesh band.
   // Fade ground cover before the distance cutoff.
   const smallPlant=A>=15,limited=lowOptics||A>=10||E!==0;
-  const far=lowOptics?(E===0?(A===19?83:smallPlant?100:A<10?320:159):A<10?142:smallPlant?35:62):
+  const far=lowOptics?(E===0?(A===19?83:smallPlant?100:A<10?(e['course.json']?.fullWrc?460:320):159):A<10?142:smallPlant?35:62):
     E===0?(A===19?(l?96:152):smallPlant?(l?122:188):(l?185:265)):
     E===1?(A<10?(l?185:275):smallPlant?(l?45:65):(l?77:108)):
       (A<10?(l?230:340):smallPlant?(l?76:110):(l?105:155));
@@ -25874,7 +25994,30 @@ function cycleCamera(){
   rallyReplaceURLV117(url.href);
  }catch{}
  st(ze==="roof"?"Roof camera":ze==="chase"?"Rear chase":ze?"First person":"Behind driver");
-}function se(r,e){V(r).hidden=!e}function st(r){V("toast").textContent=r,se("toast",!0),clearTimeout(Ws),Ws=setTimeout(()=>se("toast",!1),1450)}function Ce(){let r=T.demo,replaying=!!rallyReplay;RallyCareerV124.sync(T);syncCameraPanel();syncDamageUI();RallyCompetitionV124.syncUI();ee.pace.syncUI(!!T.c.world);
+}function se(r,e){V(r).hidden=!e}function st(r){V("toast").textContent=r,se("toast",!0),clearTimeout(Ws),Ws=setTimeout(()=>se("toast",!1),1450)}const RallyChaseHUDV135=(()=>{
+ let course=null,points=[],lengths=[],path='',last=-1,lastTime='';
+ const elem=id=>document.getElementById(id);
+ function sync(car,view){
+  const panel=elem('chase-stage-v135'),hud=elem('hud');if(!panel||!hud)return;
+  const visible=view==='chase'&&!!car?.c&&!car.c.world&&!car.demo&&!car.done;
+  hud.classList.toggle('chase-stage-v135',visible);panel.hidden=!visible;
+  if(!visible)return;
+  if(course!==car.c){
+   course=car.c;const n=96,raw=Array.from({length:n+1},(_,i)=>ie(course,course.length*i/n));const xs=raw.map(r=>r[0]),ys=raw.map(r=>-r[1]),minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys),scale=Math.min(106/Math.max(1,maxX-minX),38/Math.max(1,maxY-minY)),cx=(minX+maxX)/2,cy=(minY+maxY)/2;
+   points=raw.map((r,i)=>[57+(xs[i]-cx)*scale,22+(ys[i]-cy)*scale]);path=points.map((v,i)=>(i?'L':'M')+v[0].toFixed(1)+' '+v[1].toFixed(1)).join(' ');
+   lengths=[0];for(let i=1;i<points.length;i++)lengths.push(lengths[i-1]+Math.hypot(points[i][0]-points[i-1][0],points[i][1]-points[i-1][1]));elem('chase-track-base').setAttribute('d',path);elem('chase-track-fill').setAttribute('d',path);last=-1;lastTime='';
+  }
+  const f=Math.max(0,Math.min(1,car.d/Math.max(1,course.length))),pct=Math.round(f*1000)/10;
+  if(pct!==last){
+   last=pct;
+   const i=Math.min(points.length-2,Math.floor(f*(points.length-1))),j=f*(points.length-1)-i,a=points[i],b=points[i+1],dot=elem('chase-track-dot');const along=100*(lengths[i]+(lengths[i+1]-lengths[i])*j)/Math.max(.0001,lengths.at(-1));elem('chase-track-fill').setAttribute('stroke-dasharray',along+' '+(100-along));dot.setAttribute('cx',a[0]+(b[0]-a[0])*j);dot.setAttribute('cy',a[1]+(b[1]-a[1])*j);
+   elem('chase-stage-distance').textContent=(Math.max(0,car.d)/1000).toFixed(2)+' / '+(course.length/1000).toFixed(2)+' km';
+  }
+  const time=Di(car.clock);if(time!==lastTime){lastTime=time;elem('chase-stage-clock').textContent=time;}
+ }
+ return {sync};
+})();
+function Ce(){let r=T.demo,replaying=!!rallyReplay;RallyChaseHUDV135.sync(T,ze);RallyCareerV124.sync(T);syncCameraPanel();syncDamageUI();RallyCompetitionV124.syncUI();ee.pace.syncUI(!!T.c.world);
  V("camera").title="Change view (C) • "+(ze==="roof"?"Roof camera":ze==="chase"?"Rear chase":ze?"First person":"Behind driver");
  V("camera").setAttribute("aria-label",V("camera").title);
 syncMenuMusic();se("hud",(r||In)&&!Se&&!T.done&&!replaying),se("menu",Se&&!replaying&&!RegionalTrialsUI.resultOpen()&&!RegionalTrialsUI.loading()),se("finish",T.done&&!replaying),se("replay-panel",replaying&&!finishCinematicV114),se("finish-cinema",!!finishCinematicV114);
@@ -27873,7 +28016,7 @@ function rallyReplayFrameV114(r,elapsed,t){
 }
 function rallyFrameV95(r){RallyInputTelemetryV124.pollUI(r);let e=Zs(),elapsed=Math.max(0,(r-Tt)*.001),t=Math.min(elapsed,.115);
  if(rallyReplay){rallyReplayFrameV114(r,elapsed,t);requestAnimationFrame(Ks);return;}
- if(Se||T.done||T.demo||V("garage").open)RallyFPSIndicator.hide();pollChaseCamera(Oe,t,r);T.chaseSettings=cameraTunings.chase;T.interiorSettings=cameraTunings;if(Tt=r,!document.hidden&&!Se&&!T.done&&!V("garage").open){if(T.c.world&&!document.hidden)RallyWorldWeather.advance(T,elapsed);let n=T.hits,land=T.landingCount||0,i=rallyStepCountV85(T,elapsed),contact=0,perfPhysicsStart=RallyPerfV64.enabled?performance.now():0;for(let s=0;s<i&&!T.done;s++){const serial=T.impactSerial||0;T._replayOffsetV85=(T._replayOffsetV85||0)+T._droppedFrameV85/Math.max(1,i);T.tick(1/120,RallyCareerV124.input(T,e));if(T._droppedFrameV85>0&&T.running&&!T.demo)T.timingLimitedV85=true;if((T.impactSerial||0)!==serial)contact=Math.max(contact,Y(T.lastImpactStrength||0,0,1));rallyTape?.capture(T);RallyCareerV124.tick(T)}T._wallStepV85=undefined;T._droppedFrameV85=0;if(RallyPerfV64.enabled)RallyPerfV64.physics(performance.now()-perfPhysicsStart);contact>0?Ln(contact,65+115*contact):T.hits>n&&Ln(.94,180);T.landingCount>land&&Ln(Math.min(.85,.17*T.lastLanding),Math.min(180,70+T.lastLanding*15)),RallyInputTelemetryV124.captureFrame(T,RallyStage.sedan.id,r,!T.demo&&!document.hidden),T.done&&Vl(),Xt=!0}if(finishCinematicV114&&rallyReplay){rallyReplayFrameV114(r,0,0);V("finish-cinema-skip").focus();requestAnimationFrame(Ks);return;}syncRallyCrestAdviceV88(T,Se||V("garage").open,!!rallyReplay);updateRoad(performance.now());if((Xt||rallyLiveCameraV128.active)&&!RegionalTrialsUI.loading()){if(!Se&&!T.done&&!V("garage").open)Et.observe(elapsed*1000);let n=rallyLiveCameraV128.frame(T,ze,innerWidth/innerHeight,r);RallyCareerV124.render(T,n,r);Cn=n.chase?[]:Es(n,innerWidth,innerHeight),RallyFPSIndicator.tick(r,!Se&&!T.done&&!T.demo&&!V("garage").open,Et,Et.paint(n)!==false,n,false),Xt=!1,ee.update(T,Se||T.done||T.demo),T.demo||(V("gear").textContent=T.gear<0?"R":T.gear,V("gear").style.color=T.rev>(T.demo?7420:8250)?"#ff614a":"var(--gold)",V("speed").textContent=Math.round(Math.hypot(T.vel,T.side)*3.6),V("clock").textContent=Di(T.clock),updateDamageMeter(),V("distance").textContent=T.c.world?WorldMenu.distance(T):T.d<0?Math.round(-T.d)+" m before start":(T.d/1e3).toFixed(2)+" / "+(T.c.length/1e3).toFixed(2)+" km",se("roadside",T.off>.86&&Math.abs(T.vel)<2.5&&T.gear>0),V("roadside").textContent=ke?"D-pad \u2193   Recover car":Pn?"Recover car":"Backspace   Recover car",Ui("#progress i").style.width=100*Math.max(0,T.d)/T.c.length+"%",T.c.world?WorldMenu.hud(T):RallyNav.tick(T))}requestAnimationFrame(Ks)}let rallyBootFailedV89=false;
+ if(Se||T.done||T.demo||V("garage").open)RallyFPSIndicator.hide();pollChaseCamera(Oe,t,r);T.chaseSettings=cameraTunings.chase;T.interiorSettings=cameraTunings;if(Tt=r,!document.hidden&&!Se&&!T.done&&!V("garage").open){if(T.c.world&&!document.hidden)RallyWorldWeather.advance(T,elapsed);let n=T.hits,land=T.landingCount||0,i=rallyStepCountV85(T,elapsed),contact=0,perfPhysicsStart=RallyPerfV64.enabled?performance.now():0;for(let s=0;s<i&&!T.done;s++){const serial=T.impactSerial||0;T._replayOffsetV85=(T._replayOffsetV85||0)+T._droppedFrameV85/Math.max(1,i);T.tick(1/120,RallyCareerV124.input(T,e));if(T._droppedFrameV85>0&&T.running&&!T.demo)T.timingLimitedV85=true;if((T.impactSerial||0)!==serial)contact=Math.max(contact,Y(T.lastImpactStrength||0,0,1));rallyTape?.capture(T);RallyCareerV124.tick(T)}T._wallStepV85=undefined;T._droppedFrameV85=0;if(RallyPerfV64.enabled)RallyPerfV64.physics(performance.now()-perfPhysicsStart);contact>0?Ln(contact,65+115*contact):T.hits>n&&Ln(.94,180);T.landingCount>land&&Ln(Math.min(.85,.17*T.lastLanding),Math.min(180,70+T.lastLanding*15)),RallyInputTelemetryV124.captureFrame(T,RallyStage.sedan.id,r,!T.demo&&!document.hidden),T.done&&Vl(),Xt=!0}if(finishCinematicV114&&rallyReplay){rallyReplayFrameV114(r,0,0);V("finish-cinema-skip").focus();requestAnimationFrame(Ks);return;}syncRallyCrestAdviceV88(T,Se||V("garage").open,!!rallyReplay);updateRoad(performance.now());if((Xt||rallyLiveCameraV128.active)&&!RegionalTrialsUI.loading()){if(!Se&&!T.done&&!V("garage").open)Et.observe(elapsed*1000);let n=rallyLiveCameraV128.frame(T,ze,innerWidth/innerHeight,r);RallyCareerV124.render(T,n,r);Cn=n.chase?[]:Es(n,innerWidth,innerHeight),RallyFPSIndicator.tick(r,!Se&&!T.done&&!T.demo&&!V("garage").open,Et,Et.paint(n)!==false,n,false),Xt=!1,ee.update(T,Se||T.done||T.demo),T.demo||(V("gear").textContent=T.gear<0?"R":T.gear,V("gear").style.color=T.rev>(T.demo?7420:8250)?"#ff614a":"var(--gold)",V("speed").textContent=Math.round(Math.hypot(T.vel,T.side)*3.6),V("clock").textContent=Di(T.clock),RallyChaseHUDV135.sync(T,ze),updateDamageMeter(),V("distance").textContent=T.c.world?WorldMenu.distance(T):T.d<0?Math.round(-T.d)+" m before start":(T.d/1e3).toFixed(2)+" / "+(T.c.length/1e3).toFixed(2)+" km",se("roadside",T.off>.86&&Math.abs(T.vel)<2.5&&T.gear>0),V("roadside").textContent=ke?"D-pad \u2193   Recover car":Pn?"Recover car":"Backspace   Recover car",Ui("#progress i").style.width=100*Math.max(0,T.d)/T.c.length+"%",T.c.world?WorldMenu.hud(T):RallyNav.tick(T))}requestAnimationFrame(Ks)}let rallyBootFailedV89=false;
 async function Gl(){rallyContextV95.install(V("road"));rallyBootV85.gl(V("road"));let selectedStage=RallyStage.active();Ui("#boot h1").textContent="Rally World";if(RallyWorld.enabled()){Ui("#boot .stamp").textContent="OPEN WORLD";V("message").textContent="Generating world…"}else if(new URLSearchParams(location.search).has("stage")){Ui("#boot .stamp").textContent="WRC STAGES  /  "+selectedStage.name.toUpperCase();V("message").textContent="Loading stage…"}else{Ui("#boot .stamp").textContent="OPEN WORLD  /  WRC STAGES";V("message").textContent="Loading Rally World…"}/* WORLD_BOOT_V64 */
  const worldBoot=RallyWorld.enabled(),spec=RallyStage.sedan,bar=Ui('#load i'),track=V('load'),message=V('message'),detail=V('boot-detail'),status=V('boot-percent'),cancel=V('boot-cancel'),outer=V('boot');
  const names={works:'Subaru Impreza 22B STi',i20:'Hyundai i20 WRC',a3:'Audi A3 Sportback',gr:'Toyota GR Yaris Rally1',bmw:'BMW M4 F82',ferrari:'LaFerrari concept',supra:'Toyota Supra DEKZTRAX #34'};

@@ -1,0 +1,489 @@
+{
+  "stages": 80,
+  "samples": 3009767,
+  "filesBytes": 1972910,
+  "source": "Mapzen Terrain Tiles / AWS Open Data, z12, visual-only 80m grid; 2m quantization; 4.7km apron",
+  "coverage": 1,
+  "checks": [
+    {
+      "id": "monte-carlo-ss01",
+      "samples": 37668,
+      "minM": 638,
+      "maxM": 2024
+    },
+    {
+      "id": "monte-carlo-ss02",
+      "samples": 37976,
+      "minM": 598,
+      "maxM": 2194
+    },
+    {
+      "id": "monte-carlo-ss03",
+      "samples": 49059,
+      "minM": 640,
+      "maxM": 1738
+    },
+    {
+      "id": "monte-carlo-ss04",
+      "samples": 53064,
+      "minM": 508,
+      "maxM": 1508
+    },
+    {
+      "id": "monte-carlo-ss05",
+      "samples": 36784,
+      "minM": 554,
+      "maxM": 1688
+    },
+    {
+      "id": "monte-carlo-ss09",
+      "samples": 52332,
+      "minM": 576,
+      "maxM": 2732
+    },
+    {
+      "id": "monte-carlo-ss10",
+      "samples": 36186,
+      "minM": 734,
+      "maxM": 2726
+    },
+    {
+      "id": "monte-carlo-ss13",
+      "samples": 34547,
+      "minM": 320,
+      "maxM": 2178
+    },
+    {
+      "id": "monte-carlo-ss14",
+      "samples": 28658,
+      "minM": 276,
+      "maxM": 1848
+    },
+    {
+      "id": "finland-ss02",
+      "samples": 43497,
+      "minM": 34,
+      "maxM": 340
+    },
+    {
+      "id": "finland-ss03",
+      "samples": 37180,
+      "minM": 88,
+      "maxM": 288
+    },
+    {
+      "id": "finland-ss04",
+      "samples": 29904,
+      "minM": 100,
+      "maxM": 246
+    },
+    {
+      "id": "finland-ss05",
+      "samples": 34571,
+      "minM": 124,
+      "maxM": 274
+    },
+    {
+      "id": "finland-ss06",
+      "samples": 27924,
+      "minM": 54,
+      "maxM": 264
+    },
+    {
+      "id": "finland-ss12",
+      "samples": 38979,
+      "minM": 76,
+      "maxM": 226
+    },
+    {
+      "id": "finland-ss13",
+      "samples": 54614,
+      "minM": 100,
+      "maxM": 240
+    },
+    {
+      "id": "finland-ss14",
+      "samples": 41447,
+      "minM": 76,
+      "maxM": 252
+    },
+    {
+      "id": "finland-ss15",
+      "samples": 32016,
+      "minM": 76,
+      "maxM": 258
+    },
+    {
+      "id": "finland-ss20",
+      "samples": 30429,
+      "minM": 76,
+      "maxM": 240
+    },
+    {
+      "id": "finland-ss21",
+      "samples": 29666,
+      "minM": 76,
+      "maxM": 238
+    },
+    {
+      "id": "sweden-ss02",
+      "samples": 46719,
+      "minM": 148,
+      "maxM": 606
+    },
+    {
+      "id": "sweden-ss03",
+      "samples": 48316,
+      "minM": 202,
+      "maxM": 576
+    },
+    {
+      "id": "sweden-ss04",
+      "samples": 50200,
+      "minM": 224,
+      "maxM": 580
+    },
+    {
+      "id": "sweden-ss08",
+      "samples": 30100,
+      "minM": 62,
+      "maxM": 450
+    },
+    {
+      "id": "sweden-ss09",
+      "samples": 54876,
+      "minM": 206,
+      "maxM": 504
+    },
+    {
+      "id": "sweden-ss10",
+      "samples": 58800,
+      "minM": 120,
+      "maxM": 504
+    },
+    {
+      "id": "sweden-ss11",
+      "samples": 45968,
+      "minM": 78,
+      "maxM": 804
+    },
+    {
+      "id": "sweden-ss17",
+      "samples": 58240,
+      "minM": 132,
+      "maxM": 614
+    },
+    {
+      "id": "portugal-ss01",
+      "samples": 24696,
+      "minM": 66,
+      "maxM": 1204
+    },
+    {
+      "id": "portugal-ss02",
+      "samples": 38014,
+      "minM": 146,
+      "maxM": 1042
+    },
+    {
+      "id": "portugal-ss03",
+      "samples": 31648,
+      "minM": 146,
+      "maxM": 1160
+    },
+    {
+      "id": "portugal-ss08",
+      "samples": 45954,
+      "minM": 150,
+      "maxM": 1258
+    },
+    {
+      "id": "portugal-ss09",
+      "samples": 35828,
+      "minM": 270,
+      "maxM": 1258
+    },
+    {
+      "id": "portugal-ss10",
+      "samples": 49500,
+      "minM": 66,
+      "maxM": 1402
+    },
+    {
+      "id": "portugal-ss16",
+      "samples": 24150,
+      "minM": 158,
+      "maxM": 838
+    },
+    {
+      "id": "portugal-ss17",
+      "samples": 33264,
+      "minM": 202,
+      "maxM": 884
+    },
+    {
+      "id": "portugal-ss18",
+      "samples": 30338,
+      "minM": 136,
+      "maxM": 882
+    },
+    {
+      "id": "spain-ss01",
+      "samples": 27370,
+      "minM": 44,
+      "maxM": 694
+    },
+    {
+      "id": "spain-ss02",
+      "samples": 46848,
+      "minM": 150,
+      "maxM": 1030
+    },
+    {
+      "id": "spain-ss03",
+      "samples": 63662,
+      "minM": 36,
+      "maxM": 560
+    },
+    {
+      "id": "spain-ss07",
+      "samples": 30888,
+      "minM": 534,
+      "maxM": 888
+    },
+    {
+      "id": "spain-ss08",
+      "samples": 46366,
+      "minM": 294,
+      "maxM": 978
+    },
+    {
+      "id": "spain-ss09",
+      "samples": 52624,
+      "minM": 122,
+      "maxM": 848
+    },
+    {
+      "id": "spain-ss14",
+      "samples": 34221,
+      "minM": 62,
+      "maxM": 914
+    },
+    {
+      "id": "spain-ss15",
+      "samples": 37720,
+      "minM": 188,
+      "maxM": 1118
+    },
+    {
+      "id": "corsica-ss01",
+      "samples": 37758,
+      "minM": 40,
+      "maxM": 2104
+    },
+    {
+      "id": "corsica-ss02",
+      "samples": 51815,
+      "minM": 0,
+      "maxM": 1376
+    },
+    {
+      "id": "corsica-ss03",
+      "samples": 32994,
+      "minM": 24,
+      "maxM": 1282
+    },
+    {
+      "id": "corsica-ss07",
+      "samples": 46056,
+      "minM": -10,
+      "maxM": 1306
+    },
+    {
+      "id": "corsica-ss08",
+      "samples": 31900,
+      "minM": -2,
+      "maxM": 1230
+    },
+    {
+      "id": "corsica-ss09",
+      "samples": 67914,
+      "minM": 2,
+      "maxM": 1678
+    },
+    {
+      "id": "corsica-ss13",
+      "samples": 62331,
+      "minM": -2,
+      "maxM": 1920
+    },
+    {
+      "id": "corsica-ss14",
+      "samples": 43250,
+      "minM": -8,
+      "maxM": 1128
+    },
+    {
+      "id": "germany-ss01",
+      "samples": 21708,
+      "minM": 292,
+      "maxM": 594
+    },
+    {
+      "id": "germany-ss02",
+      "samples": 30970,
+      "minM": 118,
+      "maxM": 710
+    },
+    {
+      "id": "germany-ss03",
+      "samples": 28362,
+      "minM": 108,
+      "maxM": 450
+    },
+    {
+      "id": "germany-ss08",
+      "samples": 32942,
+      "minM": 250,
+      "maxM": 610
+    },
+    {
+      "id": "germany-ss09",
+      "samples": 31752,
+      "minM": 238,
+      "maxM": 566
+    },
+    {
+      "id": "germany-ss12",
+      "samples": 21736,
+      "minM": 224,
+      "maxM": 614
+    },
+    {
+      "id": "germany-ss13",
+      "samples": 47360,
+      "minM": 180,
+      "maxM": 614
+    },
+    {
+      "id": "germany-ss16",
+      "samples": 36900,
+      "minM": 104,
+      "maxM": 678
+    },
+    {
+      "id": "germany-ss17",
+      "samples": 22862,
+      "minM": 108,
+      "maxM": 592
+    },
+    {
+      "id": "wales-ss02",
+      "samples": 26195,
+      "minM": 6,
+      "maxM": 788
+    },
+    {
+      "id": "wales-ss03",
+      "samples": 30621,
+      "minM": 10,
+      "maxM": 770
+    },
+    {
+      "id": "wales-ss04",
+      "samples": 29946,
+      "minM": 142,
+      "maxM": 590
+    },
+    {
+      "id": "wales-ss05",
+      "samples": 24480,
+      "minM": 152,
+      "maxM": 662
+    },
+    {
+      "id": "wales-ss11",
+      "samples": 30807,
+      "minM": 10,
+      "maxM": 842
+    },
+    {
+      "id": "wales-ss12",
+      "samples": 39601,
+      "minM": 64,
+      "maxM": 746
+    },
+    {
+      "id": "wales-ss13",
+      "samples": 35898,
+      "minM": 140,
+      "maxM": 746
+    },
+    {
+      "id": "wales-ss18",
+      "samples": 22052,
+      "minM": 234,
+      "maxM": 516
+    },
+    {
+      "id": "wales-ss19",
+      "samples": 23345,
+      "minM": 166,
+      "maxM": 516
+    },
+    {
+      "id": "wales-ss20",
+      "samples": 20748,
+      "minM": -18,
+      "maxM": 194
+    },
+    {
+      "id": "estonia-ss02",
+      "samples": 46774,
+      "minM": 40,
+      "maxM": 206
+    },
+    {
+      "id": "estonia-ss03",
+      "samples": 37572,
+      "minM": 116,
+      "maxM": 224
+    },
+    {
+      "id": "estonia-ss04",
+      "samples": 26010,
+      "minM": 88,
+      "maxM": 224
+    },
+    {
+      "id": "estonia-ss05",
+      "samples": 29904,
+      "minM": 48,
+      "maxM": 220
+    },
+    {
+      "id": "estonia-ss06",
+      "samples": 30272,
+      "minM": 30,
+      "maxM": 138
+    },
+    {
+      "id": "estonia-ss12",
+      "samples": 27702,
+      "minM": 60,
+      "maxM": 220
+    },
+    {
+      "id": "estonia-ss13",
+      "samples": 28819,
+      "minM": 78,
+      "maxM": 224
+    },
+    {
+      "id": "estonia-ss14",
+      "samples": 37600,
+      "minM": 52,
+      "maxM": 208
+    }
+  ]
+}
