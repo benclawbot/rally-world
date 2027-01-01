@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#0b1013">
-<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch.png"><link rel="manifest" href="manifest.webmanifest"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><title>Rally World V131 · Open World &amp; WRC Stages</title><script src="pwa-v130.js" defer></script>
+<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch.png"><link rel="manifest" href="manifest.webmanifest"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><title>Rally World V131 · Open World &amp; WRC Stages</title><script src="pwa-v132.js" defer></script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:none;-webkit-user-select:none;user-select:none}
 :root{color-scheme:dark;--gold:#ffd255;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;--edge:clamp(17px,2.55vw,52px)}
@@ -135,6 +135,84 @@ td:last-child,#pad{color:var(--gold)}
 @media(max-width:420px){.rb-best svg{display:none}.rb-facts dd{font-size:14px}.rb-charts{grid-template-columns:1.1fr 1fr}.rb-start-dot,.rb-finish-dot{width:5px;height:5px}.rb-charts figcaption>span{gap:2px}.rb-charts figcaption{font-size:9px}.rb-finish-dot{margin-left:2px}}
 @media(prefers-reduced-motion:reduce){#stage-tour *{scroll-behavior:auto}}
 /* END_STAGE_TOUR_CSS */
+
+/* V132 COUNTRY ROADBOOK — route and elevation information comes from stage data. */
+#stage-tour{--rb-yellow:#ffcf38;--rb-paper:#fff;--rb-dim:#c0cbd4;grid-template-rows:minmax(0,1fr);background:radial-gradient(ellipse at 76% -30%,#284653 0%,#111a20 48%,#0b1014 85%)}
+#stage-tour .stage-box{width:min(1510px,100%);height:min(100dvh,900px);min-height:0;max-height:100dvh;grid-template-rows:auto minmax(0,1fr) auto;align-content:stretch;gap:clamp(11px,1.6vw,23px);padding-inline:max(clamp(16px,2.8vw,44px),env(safe-area-inset-left)) max(clamp(16px,2.8vw,44px),env(safe-area-inset-right))}
+#stage-tour .rb-head{padding-bottom:14px}
+#stage-tour .rb-heading h1{font-size:clamp(37px,4vw,60px);letter-spacing:-.065em}
+#stage-tour .stage-chooser{grid-template-columns:minmax(165px,.70fr) minmax(230px,1.06fr) minmax(0,2.3fr);gap:clamp(12px,1.35vw,22px)}
+#stage-tour .rb-index-head{font-size:11px;min-height:24px;align-items:start;white-space:nowrap;padding-bottom:8px}
+#rally-list{display:flex;flex-direction:column;gap:5px;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#66747d transparent;padding:2px;scroll-padding:2px}
+#rally-list button{display:grid;grid-template-columns:36px minmax(0,1fr);text-align:left;justify-content:initial;gap:10px;align-items:center;flex:0 0 auto;min-height:62px;padding:9px 10px;border:1px solid #3a4851;background:#162026;color:#eef3f6;border-radius:3px}
+#rally-list button:hover{background:#233039;border-color:#78858e}
+#rally-list button[aria-pressed=true]{border-color:var(--rb-yellow);background:linear-gradient(100deg,#34402f,#2a2b22);box-shadow:inset 4px 0 var(--rb-yellow)}
+#rally-list .rally-flag{display:grid;place-items:center;aspect-ratio:1.3;min-width:30px;font:900 10px var(--mono);color:#fff;text-shadow:0 1px 3px #000;background:#384952;border:1px solid #ffffff30;box-shadow:inset 0 0 0 1px #0004}
+#rally-list .rally-flag[data-code=MC]{background:linear-gradient(#e02735 50%,#f9faf5 50%)}
+#rally-list .rally-flag[data-code=FI]{background:linear-gradient(0deg,transparent 39%,#20589d 39% 62%,transparent 62%),linear-gradient(90deg,#f6f7f7 30%,#20589d 30% 45%,#f6f7f7 45%)}
+#rally-list .rally-flag[data-code=SE]{background:linear-gradient(0deg,transparent 40%,#ffd13c 40% 58%,transparent 58%),linear-gradient(90deg,#1068ad 30%,#ffd13c 30% 45%,#1068ad 45%)}
+#rally-list .rally-flag[data-code=PT]{background:linear-gradient(90deg,#19834c 40%,#ef3838 40%)}
+#rally-list .rally-flag[data-code=ES]{background:linear-gradient(#c92332 25%,#ffca39 25% 75%,#c92332 75%)}
+#rally-list .rally-flag[data-code=FR]{background:linear-gradient(90deg,#3452a3 33.3%,#f9faf5 33.3% 66.6%,#e3303c 66.6%)}
+#rally-list .rally-flag[data-code=DE]{background:linear-gradient(#18191e 33.3%,#db3138 33.3% 66.6%,#f7c52d 66.6%)}
+#rally-list .rally-flag[data-code=GB]{background:linear-gradient(#fcfcfc 50%,#2b9b59 50%);color:#c62337;text-shadow:0 1px 2px #fff}
+#rally-list .rally-flag[data-code=EE]{background:linear-gradient(#4099e8 33.3%,#17191e 33.3% 66.6%,#fff 66.6%)}
+.rally-country-name{font:800 clamp(15px,1.1vw,19px)/1.08 Arial,sans-serif;letter-spacing:-.025em;display:block}
+.rally-country-meta{font:650 10px/1.2 var(--mono);letter-spacing:.035em;display:block;margin-top:4px;color:#bfcbd4}
+#stage-list{gap:5px}
+#stage-tour #stage-list button{--rb-row:clamp(49px,6.1dvh,66px);grid-template-columns:33px minmax(0,1fr) 10px;gap:9px;padding:8px 9px;min-height:var(--rb-row)}
+#stage-list .rally-stage-index{align-self:stretch;display:grid;place-items:center;background:#27343c;color:#e5edf3;font:800 13px var(--mono);border-left:2px solid var(--stage-accent,#f6cd4c)}
+#stage-list button[aria-pressed=true] .rally-stage-index{background:#f6cd4c;color:#15150f}
+#stage-tour .rb-row-copy b{font-size:clamp(14px,1.12vw,19px);white-space:normal;overflow-wrap:anywhere}
+#stage-tour .rb-row-copy small{font-size:10px;margin-top:4px;white-space:normal}
+#stage-tour .stage-card{border-color:#52636f;background:#151f26}
+#stage-tour .rb-hero{position:relative;min-height:clamp(192px,35dvh,350px);padding:clamp(16px,2vw,28px);background-color:#25343c}
+#stage-tour .rb-hero[data-full=true]{background-image:linear-gradient(120deg,#112830,#254755 60%,#37606d);overflow:hidden}
+#stage-tour .rb-hero[data-full=true]::before{background:linear-gradient(0deg,#071518e8 0%,#07151833 45%,transparent 100%);z-index:0;pointer-events:none}
+#stage-tour .rb-hero[data-full=true] .rb-plates,#stage-tour .rb-hero[data-full=true] .rb-caption{position:relative;z-index:2}
+#stage-tour .rb-hero[data-full=true] .rb-caption{max-width:100%;padding-right:4px}
+#stage-tour .rb-hero[data-full=true] h2{font-size:clamp(32px,3.7vw,59px);line-height:1.04;max-width:100%;text-wrap:balance}
+#rally-hero-map{position:absolute;inset:38px 10px 66px;display:grid;place-items:center;pointer-events:none;background-image:linear-gradient(#e0f1f616 1px,transparent 1px),linear-gradient(90deg,#e0f1f616 1px,transparent 1px);background-size:28px 28px;z-index:1}
+#rally-hero-map[hidden]{display:none}
+#rally-hero-map svg{width:100%;height:100%;max-height:100%;filter:drop-shadow(0 3px 5px #07141899)}
+#rally-data-note{color:#c7d3d9;font:650 10px/1.35 var(--mono);letter-spacing:.025em;padding:4px 16px 9px;margin:0;display:flex;gap:5px;align-items:center}
+#rally-data-note::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;flex:none;background:#87e0bf}
+#rally-data-note[data-estimated=true]::before{background:#ffd148}
+#rally-data-note[hidden]{display:none}
+#stage-tour .rb-facts dd{line-height:1.2}
+#stage-tour .rb-loadbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:9px}
+#stage-tour .rb-loadbar #competition-stage-host{min-width:0}
+#stage-tour .rb-loadbar #competition-stage{white-space:normal;line-height:1.15}
+#stage-tour .rb-best{min-width:0;overflow:hidden}#stage-tour .rb-best>div{min-width:0}#stage-tour .rb-best strong{font-size:clamp(11px,1vw,14px);white-space:normal;line-height:1.15;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+#stage-tour .rb-footer{align-items:center;gap:12px}
+#stage-tour .career-stage-actions{display:flex;align-items:center;gap:8px;flex:1}
+#stage-tour .career-stage-actions button{min-height:44px;padding:10px 15px;white-space:normal;border-radius:3px;line-height:1.1}
+#stage-tour #rally-drive{background:var(--rb-yellow);color:#181910;border:1px solid var(--rb-yellow);font:850 15px/1.1 Arial,sans-serif;letter-spacing:.02em;text-transform:uppercase;min-width:180px;justify-content:center}
+#stage-tour #rally-drive:hover{background:#ffe17c;border-color:#ffe17c}
+#stage-tour #career-champ{background:#1e343e;border-color:#587b8b}
+#stage-tour .rb-footer .rb-keyguide{font-size:11px;white-space:normal;text-align:right}
+@media(max-width:1050px){#stage-tour .stage-chooser{grid-template-columns:minmax(132px,.70fr) minmax(182px,1.05fr) minmax(0,2fr);gap:10px}#rally-list button{grid-template-columns:27px minmax(0,1fr);gap:6px;padding:7px 6px;min-height:52px}#rally-list .rally-flag{min-width:24px;font-size:9px}#stage-tour .rb-index-head{font-size:10px}}
+@media(max-width:760px) and (orientation:landscape){#stage-tour .stage-box{padding:8px;gap:6px}#stage-tour .stage-chooser{grid-template-columns:minmax(106px,.62fr) minmax(140px,.9fr) minmax(0,2fr);gap:5px}#stage-tour #stage-list button{grid-template-columns:23px minmax(0,1fr);gap:5px;padding:4px}#stage-tour #stage-list .rb-row-mark{display:none}#stage-tour .rb-row-copy b{font-size:13px}#rally-list button{grid-template-columns:22px minmax(0,1fr);padding:5px;gap:4px}#rally-list .rally-flag{width:22px;min-width:22px}#stage-tour #rally-count{display:none}#rally-list .rally-country-name{font-size:13px}#rally-list .rally-country-meta{font-size:9px}#stage-tour .rb-charts figcaption>span{font-size:9px}#stage-tour .rb-facts>div{padding:5px}}
+@media(max-width:700px) and (orientation:portrait){
+ #stage-tour .stage-box{width:100%;height:100%;padding:10px max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));gap:8px}
+ #stage-tour .rb-head{padding-bottom:8px}#stage-tour .rb-heading h1{font-size:34px}#stage-tour .stage-chooser{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);gap:8px}
+ #stage-tour .rb-index-head{padding-bottom:3px;min-height:15px}#stage-tour .rb-index-head span+span:before{content:none}
+ #rally-list{flex-direction:row;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;gap:5px}#rally-list button{width:140px;min-height:50px;scroll-snap-align:start;grid-template-columns:29px minmax(0,1fr);gap:7px}#rally-list .rally-country-name{font-size:15px}
+ #stage-tour .rb-index #stage-list{flex-direction:row;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;gap:5px}
+ #stage-tour .rb-index #stage-list button{scroll-snap-align:start;grid-template-columns:28px minmax(0,1fr);width:160px;padding:5px;min-height:49px;gap:6px}
+ #stage-tour .rb-row-copy b{font-size:13px}#stage-tour .rb-row-copy small{font-size:9px;margin-top:3px}
+ #stage-tour .rb-hero{min-height:clamp(135px,23dvh,210px);padding:11px}
+ #stage-tour .rb-hero[data-full=true] h2{font-size:clamp(29px,8.4vw,43px)}#rally-hero-map{inset:31px 6px 58px}
+ #stage-tour .rb-charts{padding-top:8px}#stage-tour .rb-facts>div{padding:7px 9px}#stage-tour .rb-loadbar{min-height:48px;padding:6px 9px}
+ #stage-tour .rb-footer .career-stage-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:5px}
+ #stage-tour #rally-drive{grid-column:1/-1;min-width:0;min-height:42px}
+ #stage-tour .career-stage-actions button{padding:7px;min-height:37px;font-size:11px}
+ #stage-tour .rb-footer .rb-keyguide{display:none}
+}
+@media(max-height:720px) and (orientation:portrait){#stage-tour .rb-hero{min-height:125px}#stage-tour .stage-card:has(.rb-hero[data-full=true]) .rb-trace{display:none}#stage-tour .stage-card:has(.rb-hero[data-full=true]) .rb-charts{grid-template-columns:1fr}#stage-tour .rb-hero[data-full=true] h2{font-size:clamp(27px,7vw,37px)}#stage-tour .rb-facts>div{padding:5px 7px}}
+@media(max-height:620px) and (orientation:landscape){#stage-tour .stage-box{gap:6px}#stage-tour .rb-head{padding-bottom:5px}#stage-tour .rb-heading h1{font-size:28px}#stage-tour .rb-hero{min-height:131px;padding:9px 12px}#stage-tour .rb-hero[data-full=true] h2{font-size:clamp(23px,3.4vw,33px)}#rally-hero-map{inset:23px 8px 45px}#stage-tour .career-stage-actions button{min-height:36px;padding:6px 9px;font-size:12px}#stage-tour #rally-drive{min-width:138px;font-size:12px}#stage-tour .rb-footer .rb-keyguide{display:none}}
+/* END V132 COUNTRY ROADBOOK CSS */
+
 #menu-music-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap;max-width:min(90vw,360px);font-size:11px;color:#e8e8e8;text-shadow:0 1px 4px #000}
 #menu-music-line a{pointer-events:auto;color:#e8e8e8;text-decoration:underline;text-underline-offset:2px}
 #menu-music-enable{border:1px solid #ffffff65;border-radius:5px;background:#091013a0;padding:6px 10px;pointer-events:auto;color:#ffd255;font-weight:700;font-size:12px}
@@ -679,9 +757,9 @@ html.rally-shell-owner body> :not(#rally-drive-frame){display:none!important}
       <span class="home-mode-content"><span class="home-mode-kicker">01 / FREE ROAM</span><strong>Open World</strong><small>576 km² · Free drive</small></span>
       <svg class="home-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
     </button>
-    <button class="home-mode" id="stage-open" type="button" aria-label="WRC Stages — time trials, recce and championships">
+    <button class="home-mode" id="stage-open" type="button" aria-label="World Rally — choose a rally and special stage">
       <span class="home-mode-image home-wrc" aria-hidden="true"></span>
-      <span class="home-mode-content"><span class="home-mode-kicker">02 / COMPETITION</span><strong>WRC Stages</strong><small>8 stages · Championship</small></span>
+      <span class="home-mode-content"><span class="home-mode-kicker">02 / COMPETITION</span><strong>World Rally</strong><small id="world-rally-home-count">Full special stages · Championship</small></span>
       <svg class="home-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
     </button>
   </div>
@@ -837,17 +915,21 @@ html.rally-shell-owner body> :not(#rally-drive-frame){display:none!important}
 <div id="stage-tour" role="dialog" aria-modal="true" aria-labelledby="stage-chooser-title" hidden>
   <section class="stage-box">
     <div class="rb-head">
-      <div class="rb-heading"><span class="rb-brand"><i aria-hidden="true"></i>RALLY WORLD <span>/</span> WRC STAGES</span><h1 id="stage-chooser-title">Select a stage<span aria-hidden="true">.</span></h1></div>
+      <div class="rb-heading"><span class="rb-brand"><i aria-hidden="true"></i>RALLY WORLD <span>/</span> WRC STAGES</span><h1 id="stage-chooser-title">World Rally<span aria-hidden="true">.</span></h1></div>
       <button type="button" id="stage-back" aria-label="Back to the game"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m13 6-6 6 6 6M7 12h12"/></svg>Back</button>
     </div>
     <div class="stage-chooser">
+      <nav class="rb-index" aria-label="Country rallies">
+        <div class="rb-index-head"><span>01 / Rallies</span><span id="rally-count"></span></div>
+        <div id="rally-list" role="group" aria-label="Country rally list"></div>
+      </nav>
       <div class="rb-index">
-        <div class="rb-index-head"><span>Stage index</span><span id="stage-count">08 stages</span></div>
+        <div class="rb-index-head"><span>02 / Stages</span><span id="stage-count"></span></div>
         <div id="stage-list" role="group" aria-label="Available stages"></div>
       </div>
       <article class="stage-card" aria-labelledby="stage-title">
         <div class="rb-scroll" id="stage-briefing">
-          <div id="stage-hero" class="rb-hero">
+          <div id="stage-hero" class="rb-hero"><div id="rally-hero-map" hidden></div>
             <div class="rb-plates"><span id="stage-ranking" class="rb-number"></span><span id="stage-status" class="rb-status"></span></div>
             <div class="rb-caption"><p id="stage-region"></p><h2 id="stage-title"></h2></div>
           </div>
@@ -860,7 +942,7 @@ html.rally-shell-owner body> :not(#rally-drive-frame){display:none!important}
             <figure class="rb-trace"><figcaption><b>Route trace</b><span><i class="rb-start-dot"></i>Start <i class="rb-finish-dot"></i>Finish</span></figcaption><div id="stage-map"></div></figure>
             <figure class="rb-elevation"><figcaption><b>Elevation</b><span id="stage-relief"></span></figcaption><div id="stage-profile"></div></figure>
           </div>
-          <p id="stage-summary" hidden></p><div class="career-forecast-box"><span id="career-forecast"></span><small class="career-allocation" id="career-tyres-stage" hidden></small><button class="secondary" id="career-forecast-tier">Forecast: Scout</button></div><fieldset id="competition-stage-settings-v124" hidden aria-label="Advanced vehicle setup">
+          <p id="rally-data-note" hidden></p><p id="stage-summary" hidden></p><div class="career-forecast-box"><span id="career-forecast"></span><small class="career-allocation" id="career-tyres-stage" hidden></small><button class="secondary" id="career-forecast-tier">Forecast: Scout</button></div><fieldset id="competition-stage-settings-v124" hidden aria-label="Advanced vehicle setup">
 <legend>Next run setup</legend>
 <div class="comp-v124-grid">
 <label for="comp-tyres-stage">Tyres<select id="comp-tyres-stage"><option value="auto">Auto</option><option value="soft">Soft</option><option value="hard">Hard</option><option value="wet">Wet</option><option value="snow">Snow</option><option value="stud">Studded ice</option></select></label>
@@ -879,8 +961,8 @@ html.rally-shell-owner body> :not(#rally-drive-frame){display:none!important}
       </article>
     </div>
     <div class="rb-footer">
-      <div class="career-stage-actions"><button class="secondary" id="career-recce">Recce selected stage</button><button class="secondary" id="career-champ">Start 8-stage championship</button></div>
-      <p class="rb-keyguide"><span class="rb-desktop-guide">Arrows: browse · Enter: select · Esc: back</span><span class="rb-pad-guide">D-pad: browse · A / ✕: select · B / ○: back</span></p>
+      <div class="career-stage-actions"><button type="button" id="rally-drive">Drive stage</button><button class="secondary" id="career-recce">Recce</button><button class="secondary" id="career-champ">Start rally</button></div>
+      <p class="rb-keyguide"><span class="rb-desktop-guide">Arrows: browse · Enter: drive · Esc: back</span><span class="rb-pad-guide">D-pad: browse · A / ✕: select / drive · B / ○: back</span></p>
     </div>
   </section>
 </div>
@@ -926,6 +1008,6 @@ html.rally-shell-owner body> :not(#rally-drive-frame){display:none!important}
  <footer class="atlas-footer"><span class="atlas-input-desktop">Mouse: choose point or race · Wheel: zoom</span><span id="map-pad-help">Y opens gamepad commands.</span><span class="atlas-footer-mark">RALLY WORLD <i></i> EXPLORATION</span></footer>
 </section>
 
-<script src="fullscreen-shell-v130.js"></script>
-<script src="rally-0d40748b57b60115.js"></script>
+<script src="fullscreen-shell-v132.js"></script>
+<script src="rally-87610c7fcac67fd3.js"></script>
 </body></html>

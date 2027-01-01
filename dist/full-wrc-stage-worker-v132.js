@@ -1,0 +1,321 @@
+/* V132 full-length stage construction. Pure deterministic selected-stage builder.
+ * Road data is supplied per route; geographic DEM where available, procedural
+ * scenery when not. No GPS/map requests during driving. */
+(function(G){
+"use strict";
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t, smooth=v=>{v=clamp(v,0,1);return v*v*(3-2*v)};
+const noise=(x,y)=>Math.sin(x*.019+y*.012)*.51+Math.sin(x*.041-y*.027)*.26+Math.cos(x*.109+y*.083)*.14+Math.sin(x*.19-y*.117)*.09;
+function makeCourse(stage, data){
+ const original=data.points,N=stage.length;
+ if(original.length<2||N<5000||N>100000||original.some(p=>p.length!==3||p.some(v=>!Number.isFinite(v))))throw Error('Invalid full-stage route');
+ // Smooth the digitized polyline using local corner cutting only. Sparse
+ // segments preserve their measured straight sections and exact endpoints.
+ // Source distances remain authoritative; no stage is truncated.
+ // Official map exports occasionally double back a few metres over exactly
+ // the same road section before continuing. Remove only local coincident
+ // loops whose entrance and exit continue in the same direction.
+ let pts=original.slice(),removedLoops=0;
+ for(let pass=0;pass<3;pass++){
+  const clean=[];let i=0;
+  while(i<pts.length){let skip=i,travel=0;const a=pts[i],prev=pts[Math.max(0,i-1)],ux=a[0]-prev[0],uy=a[1]-prev[1];
+   if(i>0&&i<pts.length-3)for(let j=i+1;j<Math.min(i+28,pts.length-1);j++){
+    travel+=Math.hypot(pts[j][0]-pts[j-1][0],pts[j][1]-pts[j-1][1]);if(travel>95)break;
+    const b=pts[j],next=pts[j+1],vx=next[0]-b[0],vy=next[1]-b[1],gap=Math.hypot(a[0]-b[0],a[1]-b[1]);
+    if(travel>13&&gap<4.3&&travel>gap*4&&(ux*vx+uy*vy)/Math.max(.001,Math.hypot(ux,uy)*Math.hypot(vx,vy))>.40)skip=j;
+   }
+   clean.push(a);if(skip>i)removedLoops++;i=skip+1;
+  }
+  pts=clean;
+ }
+ for(let pass=0;pass<2;pass++){
+  const p=[pts[0]];for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1],dist=Math.hypot(b[0]-a[0],b[1]-a[1]);if(dist<.001)continue;const f=Math.min(.25,3.5/dist);p.push(a.map((v,k)=>lerp(v,b[k],f)),a.map((v,k)=>lerp(v,b[k],1-f)));}p.push(pts.at(-1));pts=p;
+ }
+ const n=pts.length,base=pts[0][2], station=new Float64Array(n);
+ for(let i=1;i<n;i++)station[i]=station[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);
+ const actual=station[n-1],scale=actual/N, rows=new Array(N+173);
+ let j=0;
+ for(let i=0;i<rows.length;i++){
+  const s=(i-50)*scale;
+  while(j<n-2&&station[j+1]<s)j++;
+  const f=(s-station[j])/Math.max(.00001,station[j+1]-station[j]);
+  const a=pts[j],b=pts[j+1],v=clamp(f,0,1);
+  rows[i]=[lerp(a[0],b[0],f),lerp(a[1],b[1],f),lerp(a[2],b[2],v)-base,0,0,0];
+ }
+ // Tiny bounded smoothing at vertex corners; preserve the actual stage start
+ // and finish. The unwrapped heading is shared by physics, road and camera.
+ const temp=rows.map(r=>r.slice());
+ for(let i=3;i<rows.length-3;i++){
+  if(i===50||i===N+50)continue;
+  for(let k=0;k<3;k++)rows[i][k]=(temp[i-3][k]+2*temp[i-2][k]+3*temp[i-1][k]+4*temp[i][k]+3*temp[i+1][k]+2*temp[i+2][k]+temp[i+3][k])/16;
+ }
+ // Repair near-duplicate/backtracking archive points and sharp corners
+ // that cannot physically accept a car-width road. Only local neighbourhoods
+ // are altered, then resample by arc length. Every published stage retains
+ // the source start, finish and full station length.
+ for(let pass=0;pass<6;pass++){
+  const bad=new Uint8Array(rows.length),old=rows.map(r=>r.slice(0,3));
+  for(let i=54;i<N+46;i++){
+   const a=old[i-4],b=old[i],d=old[i+4],ux=b[0]-a[0],uy=b[1]-a[1],vx=d[0]-b[0],vy=d[1]-b[1],U=Math.hypot(ux,uy),V=Math.hypot(vx,vy);
+   if(U<2.7||V<2.7||(ux*vx+uy*vy)/Math.max(.001,U*V)<.18){for(let j=Math.max(51,i-11);j<=Math.min(N+49,i+11);j++)bad[j]=1;}
+  }
+  for(let i=51;i<N+50;i++)if(bad[i]){
+   let x=0,y=0,w=0;for(let j=-12;j<=12;j++){const q=old[clamp(i+j,50,N+50)],v=13-Math.abs(j);x+=q[0]*v;y+=q[1]*v;w+=v;}
+   rows[i][0]=x/w;rows[i][1]=y/w;
+  }
+ }
+ const arc=new Float64Array(N+1);
+ for(let i=1;i<=N;i++)arc[i]=arc[i-1]+Math.hypot(rows[i+50][0]-rows[i+49][0],rows[i+50][1]-rows[i+49][1]);
+ const revised=rows.map(r=>r.slice(0,3));let aidx=0;
+ for(let i=0;i<=N;i++){const d=arc[N]*i/N;while(aidx<N-1&&arc[aidx+1]<d)aidx++;const f=clamp((d-arc[aidx])/Math.max(.00001,arc[aidx+1]-arc[aidx]),0,1);for(let k=0;k<3;k++)rows[i+50][k]=lerp(revised[aidx+50][k],revised[aidx+51][k],f);}
+ // A few archive traces contain almost coincident U-turns. Refit only
+ // those remaining high-curvature neighbourhoods with a broad local cubic.
+ for(let pass=0;pass<3;pass++){
+  const hot=[];let last=-100;for(let i=65;i<N+35;i++){const p=rows[i-4],q=rows[i],r=rows[i+4],a=Math.atan2(q[0]-p[0],q[1]-p[1]),b=Math.atan2(r[0]-q[0],r[1]-q[1]),ang=Math.atan2(Math.sin(b-a),Math.cos(b-a));if(Math.abs(ang)>1.30&&i-last>28){hot.push(i);last=i;}}
+  if(!hot.length)break;
+  for(const k of hot){
+   const a=Math.max(51,k-18),b=Math.min(N+49,k+18),A=rows[a].slice(),B=rows[b].slice(),P=rows[Math.max(50,a-5)],Q=rows[Math.min(N+50,b+5)],len=Math.hypot(B[0]-A[0],B[1]-A[1]),h=clamp(len*.42,7,17);
+   const r=Math.hypot(A[0]-P[0],A[1]-P[1])||1,s=Math.hypot(Q[0]-B[0],Q[1]-B[1])||1,C=[A[0]+(A[0]-P[0])*h/r,A[1]+(A[1]-P[1])*h/r],D=[B[0]-(Q[0]-B[0])*h/s,B[1]-(Q[1]-B[1])*h/s];
+   for(let i=a+1;i<b;i++){const t=(i-a)/(b-a),u=1-t;for(let j=0;j<2;j++)rows[i][j]=u*u*u*A[j]+3*u*u*t*C[j]+3*u*t*t*D[j]+t*t*t*B[j];}
+  }
+  const lens=new Float64Array(N+1);for(let i=1;i<=N;i++)lens[i]=lens[i-1]+Math.hypot(rows[i+50][0]-rows[i+49][0],rows[i+50][1]-rows[i+49][1]);
+  const copy=rows.map(r=>r.slice(0,3));let ix=0;for(let i=0;i<=N;i++){const d=lens[N]*i/N;while(ix<N-1&&lens[ix+1]<d)ix++;const f=clamp((d-lens[ix])/Math.max(.00001,lens[ix+1]-lens[ix]),0,1);for(let j=0;j<3;j++)rows[i+50][j]=lerp(copy[ix+50][j],copy[ix+51][j],f);}
+ }
+ // Reattach runway-style lead-in and finish runoff to the corrected tangent.
+ for(const [a,b,sign,count]of [[50,51,-1,50],[N+50,N+49,1,122]]){const r=rows[a],v=rows[b],dx=r[0]-v[0],dy=r[1]-v[1],len=Math.hypot(dx,dy)||1;for(let j=1;j<=count&&a+sign*j>=0&&a+sign*j<rows.length;j++){const q=rows[a+sign*j];q[0]=r[0]+dx/len*j;q[1]=r[1]+dy/len*j;q[2]=r[2]+clamp(r[2]-v[2],-.12,.12)*j;}}
+ // A regional DEM occasionally mixes the adjacent embankment with the
+ // road. Constrain single-metre grade spikes while retaining the overall
+ // elevation profile and route length; elevations are approximate road heights.
+ for(let pass=0;pass<2;pass++){for(let i=1;i<rows.length;i++)rows[i][2]=clamp(rows[i][2],rows[i-1][2]-.29,rows[i-1][2]+.29);
+ for(let i=rows.length-2;i>=0;i--)rows[i][2]=clamp(rows[i][2],rows[i+1][2]-.29,rows[i+1][2]+.29);}
+ let last=0;
+ for(let i=0;i<rows.length;i++){
+  const a=rows[Math.max(0,i-4)],b=rows[Math.min(rows.length-1,i+4)],head=Math.atan2(b[0]-a[0],b[1]-a[1]);
+  let h=head;if(i){while(h-last>Math.PI)h-=2*Math.PI;while(h-last< -Math.PI)h+=2*Math.PI;}last=h;
+  const r=rows[i];r[3]=h;r[5]=stage.width||3.4;
+ }
+ for(let i=1;i<rows.length-1;i++){const curv=(rows[i+1][3]-rows[i-1][3])*.5;rows[i][4]=clamp(-curv*.48,-.06,.06);rows[i][5]=Math.max(1.4,Math.min(rows[i][5],.62/Math.max(.01,Math.abs(curv))));}
+ const marks=[],bends=[];let at=5;
+ // Group actual curvature peaks with minimum spacing, derive common co-driver
+ // phrases later using the existing bank. Positive heading = right turn.
+ while(at<N-8){
+  const r=rows[at+50], a=rows[Math.max(0,at+40)], b=rows[Math.min(rows.length-1,at+60)];
+  const turn=b[3]-a[3];if(Math.abs(turn)<.10){at+=5;continue;}
+  let peak=at,max=Math.abs(turn),end=at+5;
+  for(let s=at+5;s<Math.min(N-5,at+95);s+=5){const t=rows[s+60][3]-rows[s+40][3];if(Math.sign(t)!==Math.sign(turn)||Math.abs(t)<.07)break;if(Math.abs(t)>max){peak=s;max=Math.abs(t)}end=s+5;}
+  const total=Math.abs(rows[Math.min(rows.length-1,end+55)][3]-rows[Math.max(0,at+40)][3]);
+  const grade=max>.90||total>2.10?1:max>.65?2:max>.46?3:max>.30?4:max>.17?5:6;
+  bends.push({at:peak,dir:turn>0?'right':'left',grade});at=Math.max(end+18,at+24);
+ }
+ const demo=[],lights=new Array(rows.length).fill(1);let s=0;
+ for(let i=0;i<601;i++){const k=clamp(Math.round(s)+50,2,rows.length-3),curv=rows[k+2][3]-rows[k-2][3],speed=clamp(22-Math.abs(curv)*37,9,22);demo.push([s,speed,0,0,0,0]);s=Math.min(N-1,s+speed/30);}
+ return {road:rows,length:N,demo,solid:[],lights,stage:{...stage,marks,palette:stage.palette,zones:stage.zones||[]},fullWrc:true,bends,baseElevation:base,geographicLength:actual,removedLoops};
+}
+// 24m station search cells, share candidate rows. Keep all nearby switchback
+// segments, not just the currently driven branch.
+function spatial(rows){
+ const bins=new Map,cell=32,hash=(x,y)=>x*65536+y;
+ for(let i=0;i<rows.length;i+=4){const r=rows[i],k=hash(Math.floor(r[0]/cell),Math.floor(r[1]/cell));let p=bins.get(k);if(!p)bins.set(k,p=[]);p.push(i);}
+ function nearest(x,y,reach=2){
+  let i=-1,d=Infinity;const X=Math.floor(x/cell),Y=Math.floor(y/cell);
+  for(let u=-reach;u<=reach;u++)for(let v=-reach;v<=reach;v++){const p=bins.get(hash(X+u,Y+v));if(!p)continue;for(const k of p){const r=rows[k],dd=(r[0]-x)**2+(r[1]-y)**2;if(dd<d){d=dd;i=k}}}
+  if(i<0)return null;let best=i;
+  for(let k=Math.max(0,i-5);k<=Math.min(rows.length-1,i+5);k++){const r=rows[k],dd=(r[0]-x)**2+(r[1]-y)**2;if(dd<d){d=dd;best=k}}
+  const r=rows[best],t=(x-r[0])*Math.cos(r[3])-(y-r[1])*Math.sin(r[3]),s=(x-r[0])*Math.sin(r[3])+(y-r[1])*Math.cos(r[3]);
+  return {row:r,index:best,t,along:s,d:Math.sqrt(d)};
+ }return {nearest,bins};
+}
+function openDEM(data,base){
+ const dem=data.terrain;
+ if(!dem)return null;
+ // Compact absolute-height grid. Source cells are geographic terrain tiles.
+ let values=dem.values;
+ if(dem.encoding==='int16-le-base64'&&typeof values==='string'){
+  const raw=typeof atob==='function'?atob(values):Buffer.from(values,'base64').toString('binary');const by=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)by[i]=raw.charCodeAt(i);
+  const view=new DataView(by.buffer);values=new Int16Array(by.length/2);for(let i=0;i<values.length;i++)values[i]=view.getInt16(i*2,true);
+ }
+ if(values?.length===dem.width*dem.height&&dem.width>1&&dem.height>1){
+  const x0=dem.minX??dem.x0,y0=dem.minZ??dem.y0,dx=(dem.maxX-x0)/(dem.width-1)||dem.step,dy=(dem.maxZ-y0)/(dem.height-1)||dem.step;
+  return (x,y)=>{const u=(x-x0)/dx,v=(y-y0)/dy;
+   // Continue the measured edge smoothly outside the downloaded 1.5km
+   // apron, without claiming the outer continuation is surveyed.
+   const U=clamp(u,0,dem.width-1.000001),V=clamp(v,0,dem.height-1.000001),outside=Math.hypot((u-U)*dx,(v-V)*dy);
+   const a=Math.floor(U),b=Math.floor(V),i=a+b*dem.width,s=U-a,t=V-b,q=values;
+   if([q[i],q[i+1],q[i+dem.width],q[i+dem.width+1]].some(h=>h<-32000))return null;
+   const h=lerp(lerp(q[i],q[i+1],s),lerp(q[i+dem.width],q[i+dem.width+1],s),t);return Number.isFinite(h)?h-base+smooth(outside/620)*noise(x*.09,y*.09)*Math.min(26,outside*.021):null;};
+ }return null;
+}
+function terrainModel(course,data){
+ const rows=course.road, sp=spatial(rows), dem=openDEM(data,course.baseElevation), kind=course.stage.typ;
+ const hill={fin:.08,por:.25,sar:.29,alp:.45,swe:.10,ger:.07,wal:.22}[kind]||.14;
+ function height(x,y,hint=null,known=false){
+  const measured=dem?.(x,y);let q=known?hint:sp.nearest(x,y,Number.isFinite(measured)?2:3);
+  if(!q&&hint&&!Number.isFinite(measured))q=hint;
+  if(!q){if(Number.isFinite(measured))return measured;return noise(x*.24,y*.24)*hill*32;}
+  const r=q.row,t=q.t,off=Math.max(0,q.d-r[5]),rt=r[2]+r[4]*clamp(t,-r[5]-3,r[5]+3),blend=smooth((off-5)/34);
+  const local=rt+noise(x,y)*Math.min(off,15)*hill*.19+(Math.sin(x*.0038+y*.0067)+.37*Math.sin(y*.009-x*.006))*hill*off*smooth(off/24);
+  const target=Number.isFinite(measured)?measured+noise(x,y)*Math.min(2,off*.032):local;
+  return lerp(rt, target,blend);
+ }
+ return {height,nearest:sp.nearest,sp,dem:!!dem};
+}
+function build(stage,data){
+ const c=makeCourse(stage,data),rows=c.road,N=c.length,terrain=terrainModel(c,data),kind=stage.typ,near=terrain.nearest,base=stage.palette[1], ranges=[],parts=[];let floats=0;
+ const group=Array.from({length:19},()=>[]),seed=Array.from(stage.id).reduce((a,x)=>Math.imul(a,31)+x.charCodeAt(0)|0,109);
+ let rndState=seed;const rnd=()=>((rndState=(Math.imul(rndState,1664525)+1013904223)>>>0)/4294967296);
+ const roadColor=[.96,0,.92], points=[];let geo=[];
+ function vertex(x,y,h,n,u,v,col,tag){
+  geo.push(x,y,h,n[0],n[1],n[2],u,v,col[0],col[1],col[2],tag);
+ }
+ function quad(a,b,d,e,uv,col,tag){
+  const ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],vx=e[0]-a[0],vy=e[1]-a[1],vz=e[2]-a[2];
+  let nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;let l=Math.hypot(nx,ny,nz)||1;
+  // keep expected winding; terrain road quads always positively wound
+  const norm=[nx/l,ny/l,nz/l];
+  for(let i=0;i<4;i++){const p=[a,b,d,e][i],t=uv[i];vertex(...p,norm,t[0],t[1],col,tag);}
+ }
+ function finish(station,nroad,far=false){if(!geo.length)return;
+  let minx=Infinity,miny=Infinity,maxx=-Infinity,maxy=-Infinity;
+  for(let i=0;i<geo.length;i+=12){minx=Math.min(minx,geo[i]);miny=Math.min(miny,geo[i+1]);maxx=Math.max(maxx,geo[i]);maxy=Math.max(maxy,geo[i+1]);}
+  ranges.push([station,floats/12,nroad,geo.length/12,minx,miny,maxx,maxy,...(far?[131]:[])]);
+  parts.push(Float32Array.from(geo));floats+=geo.length;geo=[];
+ }
+ function pos(i,t,dh=0){const r=rows[i];return [r[0]+Math.cos(r[3])*t,r[1]-Math.sin(r[3])*t,r[2]+r[4]*t+dh];}
+ function surfColor(i,t){const r=rows[i],x=r[0],y=r[1],v=.82+.19*noise(x,y),moist=clamp(.45+.34*noise(x*.33,y*.33),0,1),rock=clamp(.1+Math.abs(r[4])*5+Math.abs(noise(x*.5,y*.5))*.35,0,1);return [base[0]*v,2+moist,2+rock];}
+ function groundColor(x,y,z,slope){const wet=clamp(.49+.17*noise(x*.21,y*.21)-slope*.12,0,1),rock=clamp((slope-.15)*.95+.18+noise(x*.35,y*.35)*.12,0,1);return [base[0]*(.9+.17*noise(x,y)),2+wet,2+rock];}
+ // Road samples every metre, 64m spatial render pages. Single continuous
+ // ribbon uses actual geographic position and measured road elevation.
+ for(let start=10;start<rows.length-53;start+=64){
+  const end=Math.min(start+64,rows.length-53);
+  for(let i=start;i<end;i++){
+   const w=rows[i][5],W=rows[i+1][5],st=i-50;
+   const a=pos(i,-w,.025),b=pos(i,w,.025),d=pos(i+1,W,.025),e=pos(i+1,-W,.025);
+   // from left to right then forward: positive z-up winding.
+   const uv=[[-1,st],[1,st],[1,st+1],[-1,st+1]],cross=(p,q,r)=>(q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0]);
+   if(cross(a,b,d)>=0&&cross(a,d,e)>=0)quad(a,b,d,e,uv,roadColor,1);
+   else{for(const [p,q,r,u,v,w]of [[a,b,d,uv[0],uv[1],uv[2]],[a,d,e,uv[0],uv[2],uv[3]]]){if(cross(p,q,r)>=0)quad(p,q,r,r,[u,v,w,w],roadColor,1);else quad(p,r,q,q,[u,w,v,v],roadColor,1);}}
+  }
+  const nr=geo.length/12;
+  // 3 bands from road edge to spatial DEM; outer band blends smoothly.
+  for(let i=start;i<end;i+=2){
+   const j=Math.min(i+2,end),w=rows[i][5],W=rows[j][5],st=i-50,ss=j-50;
+   for(const sign of [-1,1]){
+    for(const [a,b] of [[0,1.3],[1.3,5],[5,11]]){
+     const p=(k,o)=>{const q=pos(k,sign*(rows[k][5]+o));q[2]=lerp(q[2],terrain.height(q[0],q[1]),smooth(o/8))-.14*smooth(o/11);return q;};
+     const v0=p(i,a),v1=p(i,b),v2=p(j,b),v3=p(j,a),uv=[[a,st],[b,st],[b,ss],[a,ss]],cc=surfColor(i,sign*a);
+     if(sign>0)quad(v0,v1,v2,v3,uv,cc,2);else quad(v1,v0,v3,v2,[uv[1],uv[0],uv[3],uv[2]],cc,2);
+    }
+   }
+  }
+  finish(start-50+32,nr);
+ }
+ // Terrain: one world-space tile grid, no intersecting corridor strip on a
+ // nearby hairpin. Fine cells near the road and an apron all around. Edge
+ // subdivisions conform to neighbours to avoid cracks. Coarse DEM coverage
+ // is independent of stage length and is culled in existing engine.
+ const TILE=64, tiles=new Map(),key=(a,b)=>a+','+b;
+ for(let i=0;i<rows.length;i+=48){const r=rows[i],X=Math.floor(r[0]/TILE),Y=Math.floor(r[1]/TILE);
+  for(let u=-15;u<=15;u++)for(let v=-15;v<=15;v++){
+   const a=X+u,b=Y+v,d=Math.hypot((a+.5)*TILE-r[0],(b+.5)*TILE-r[1]);
+   if(d>970)continue;const h=key(a,b),n=d<72?8:d<150?4:d<280?2:1,old=tiles.get(h);
+   if(!old||n>old.n)tiles.set(h,{a,b,n,st:i-50,hint:{row:r,index:i,t:0,d}});
+  }
+ }
+ // A second coarse world-space perimeter reaches past the camera's far
+ // plane. Fill 64m parents beside the detailed grid, then 256m terrain
+ // outside it. No flat backdrop holes along exposed mountainsides.
+ const parents=new Map,nearParents=new Set;
+ for(const t of tiles.values())nearParents.add(key(Math.floor(t.a/4),Math.floor(t.b/4)));
+ for(let i=0;i<rows.length;i+=192){const r=rows[i],X=Math.floor(r[0]/256),Y=Math.floor(r[1]/256);
+  for(let u=-18;u<=18;u++)for(let v=-18;v<=18;v++){
+   const a=X+u,b=Y+v,d=Math.hypot((a+.5)*256-r[0],(b+.5)*256-r[1]);if(d>4650)continue;
+   const k=key(a,b);if(!parents.has(k))parents.set(k,{a,b,st:i-50,hint:{row:r,index:i,t:0,d}});
+  }
+ }
+ for(const p of parents.values())if(nearParents.has(key(p.a,p.b))){
+  for(let u=0;u<4;u++)for(let v=0;v<4;v++){const a=p.a*4+u,b=p.b*4+v,k=key(a,b);if(!tiles.has(k))tiles.set(k,{a,b,n:1,st:p.st,hint:p.hint});}
+ }
+ // Cache elevation by shared sample, including stitched tile boundaries.
+ const hcache=new Map;
+ const vert=(x,y,hint)=>{
+  const k=x+','+y;let z=hcache.get(k);if(z!==undefined)return [x,y,z];
+  const q=near(x,y,2),h=terrain.height(x,y,q||hint,true);
+  // lowered underlay prevents a coarse terrain vertex from poking above
+  // independently detailed road and shoulder ribbon.
+  const cut=q?2.0*(1-smooth((q.d-q.row[5]-4)/12)):0;
+  z=h-.035-cut;hcache.set(k,z);return [x,y,z];
+ };
+ const region=t=>[t.n===1?1:0,Math.floor(t.a/4),Math.floor(t.b/4)];
+ const sorted=[...tiles.values()].sort((a,b)=>{const v=region(a),w=region(b);return v[0]-w[0]||v[1]-w[1]||v[2]-w[2]||a.a-b.a||a.b-b.b});
+ let regionKey=null,regionStation=0,regionFar=false;
+ for(const tile of sorted){
+  const k=region(tile).join(',');if(regionKey!==k){finish(regionStation,0,regionFar);regionKey=k;regionStation=tile.st;regionFar=tile.n===1;}
+
+  const {a,b,n,st,hint}=tile,X=a*TILE,Y=b*TILE,step=TILE/n;
+  const ns=[tiles.get(key(a,b-1))?.n||n,tiles.get(key(a+1,b))?.n||n,tiles.get(key(a,b+1))?.n||n,tiles.get(key(a-1,b))?.n||n];
+  for(let j=0;j<n;j++)for(let i=0;i<n;i++){
+   const x=X+i*step,y=Y+j*step,ctr=vert(x+step/2,y+step/2,hint);
+   const edge=[[x,y,1,0,j===0?ns[0]:n],[x+step,y,0,1,i===n-1?ns[1]:n],[x+step,y+step,-1,0,j===n-1?ns[2]:n],[x,y+step,0,-1,i===0?ns[3]:n]];
+   const ring=[];for(const [ex,ey,dx,dy,m]of edge){const div=Math.max(1,m/n);for(let w=0;w<div;w++)ring.push(vert(ex+dx*step*w/div,ey+dy*step*w/div,hint));}
+   const slope=Math.max(...ring.map(q=>Math.abs(q[2]-ctr[2])/Math.max(1,Math.hypot(q[0]-ctr[0],q[1]-ctr[1])))),cc=groundColor(ctr[0],ctr[1],ctr[2],slope),uv=p=>[Math.max(8,Math.hypot(p[0]-hint.row[0],p[1]-hint.row[1])),st];
+   if(ring.length===4)quad(...ring,ring.map(uv),cc,2);else for(let k=0;k<ring.length;k++){const p=ring[k],q=ring[(k+1)%ring.length];quad(ctr,p,q,q,[uv(ctr),uv(p),uv(q),uv(q)],cc,2);}
+  }
+  // Preserve shadow-caster distinction for far terrain; only near cells
+  // participate in local reflection/shadow passes.
+ }
+ finish(regionStation,0,regionFar);
+ // Coarse outer cells stitch to the 64m inner grid using four edge samples.
+ // They inherit the same exact height function, so the seam has zero gaps.
+ let outerKey=null,outerStation=0;
+ const outer=[...parents.values()].filter(p=>!nearParents.has(key(p.a,p.b))).sort((a,b)=>Math.floor(a.a/4)-Math.floor(b.a/4)||Math.floor(a.b/4)-Math.floor(b.b/4)||a.a-b.a||a.b-b.b);
+ for(const p of outer){const {a,b,st,hint}=p,rg=Math.floor(a/4)+','+Math.floor(b/4);
+  if(rg!==outerKey){finish(outerStation,0,true);outerKey=rg;outerStation=st;}
+  const X=a*256,Y=b*256,edge=[[X,Y,1,0,a,b-1],[X+256,Y,0,1,a+1,b],[X+256,Y+256,-1,0,a,b+1],[X,Y+256,0,-1,a-1,b]],ring=[];
+  for(const [x,y,dx,dy,A,B]of edge){const n=nearParents.has(key(A,B))?4:1;for(let j=0;j<n;j++)ring.push(vert(x+dx*256*j/n,y+dy*256*j/n,hint));}
+  const c=vert(X+128,Y+128,hint),slope=Math.max(...ring.map(r=>Math.abs(r[2]-c[2])/Math.max(1,Math.hypot(r[0]-c[0],r[1]-c[1])))),cc=groundColor(c[0],c[1],c[2],slope),uv=r=>[Math.max(8,Math.hypot(r[0]-hint.row[0],r[1]-hint.row[1])),st];
+  if(ring.length===4)quad(...ring,ring.map(uv),cc,2);else for(let j=0;j<ring.length;j++){const q=ring[j],r=ring[(j+1)%ring.length];quad(c,q,r,r,[uv(c),uv(q),uv(r),uv(r)],cc,2);}
+ }
+ finish(outerStation,0,true);
+ // Regional houses use the same Blender-authored kit as the existing game.
+ // Their locations are illustrative where surveyed building footprints are not available.
+ const houseSites=[];
+ if(data.house?.length&&data.house.length%48===0){
+  const mesh=data.house,houseDims=data.houseDims||[6,8,4],typSeed=seed>>>0;
+  for(let st=650+(typSeed%380);st<N-300;st+=850+(Math.abs(Math.sin(st*.009))*940|0)){
+   const j=st+50,r=rows[j],side=rnd()>.5?1:-1,offset=side*(r[5]+17+rnd()*22),p=pos(j,offset);
+   const q=near(p[0],p[1],2);if(!q||q.d<q.row[5]+9)continue;
+   const h=terrain.height(p[0],p[1],q),co=Math.cos(r[3])*side,si=Math.sin(r[3])*side,scale=.78+rnd()*.36;
+   // Keep original authored vertices, normals, UVs, trim/material IDs.
+   for(let i=0;i<mesh.length;i+=12){const x=mesh[i]*scale,y=mesh[i+1]*scale,z=mesh[i+2]*scale;geo.push(p[0]+co*x+si*y,p[1]-si*x+co*y,h+z,co*mesh[i+3]+si*mesh[i+4],-si*mesh[i+3]+co*mesh[i+4],mesh[i+5],...mesh.slice(i+6,i+12));}
+   houseSites.push([p[0],p[1],7*scale]);finish(st,0);
+  }
+ }
+ // Region-dependent forests/clumps along each road. Deterministic world
+ // positions and clearance test against ALL road branches.
+ const density={fin:1,swe:.92,wal:.74,por:.65,sar:.58,ger:.60,alp:.46}[kind]||.6;
+ const used=new Set();
+ function plant(s,side,dist,g,size){
+  const row=rows[s],p=pos(s,side*(row[5]+dist));const q=near(p[0],p[1],2);
+  if(!q||q.d<q.row[5]+(g<10?1.7:.55)||houseSites.some(h=>(h[0]-p[0])**2+(h[1]-p[1])**2<h[2]**2))return;
+  const floor=terrain.height(p[0],p[1],q);
+  const k=Math.round(p[0]/(g<10?3:1))+','+Math.round(p[1]/(g<10?3:1))+','+(g<10?'t':'p');if(used.has(k))return;used.add(k);
+  const angle=rnd()*Math.PI*2,shade=.80+rnd()*.2;
+  group[g].push(p[0],p[1],floor-.04,s-50,size*Math.cos(angle),size*Math.sin(angle),size*(.82+rnd()*.36),.6+rnd()*.6,shade,shade,shade,1);
+  if(g<10&&dist<6)c.solid.push([s-50,side*(row[5]+dist),.23*size]);
+ }
+ for(let s=50;s<N+50;s+=5){for(const side of [-1,1]){
+  const field=.50+.50*Math.sin(rows[s][0]*.021+rows[s][1]*.013);
+  if(rnd()<density*(.22+.78*field)){const g=(kind==='fin'||kind==='swe'||kind==='alp')?Math.floor(rnd()*6):4+Math.floor(rnd()*6);plant(s,side,3+rnd()*58,g,.75+rnd()*.52);}
+  if(rnd()<density*.83*field+.13)plant(s,side,15+rnd()*104,Math.floor(rnd()*10),.75+rnd()*.58);
+  if(rnd()<.76)plant(s,side,1.05+rnd()*10,10+Math.floor(rnd()*5),.62+rnd()*.65);
+  if(kind!=='swe'){if(rnd()<.92)plant(s,side,.65+rnd()*3.5,15+Math.floor(rnd()*4),.37+rnd()*.64);if(rnd()<.72)plant(s+Math.floor(rnd()*4),side,1+rnd()*7,15+Math.floor(rnd()*4),.30+rnd()*.54);}
+ }}
+ const groves=group.map(g=>g.length/12),grove=new Float32Array(groves.reduce((a,b)=>a+b,0)*12);let ofs=0;
+ for(const g of group){grove.set(g,ofs);ofs+=g.length;}
+ const earth=new Float32Array(floats);ofs=0;for(const p of parts){earth.set(p,ofs);ofs+=p.length;}
+ return {"course.json":c,"ranges.json":ranges,"grove.json":groves,"earth.raw":earth.buffer,"grove.raw":grove.buffer,fullWrcStats:{tiles:tiles.size+outer.length,vertices:floats/12,trees:groves.slice(0,10).reduce((a,b)=>a+b,0),dem:terrain.dem}};
+}
+function attachHeight(course,data){const t=terrainModel(course,data);course.heightAt=(x,y)=>t.height(x,y);return course;}
+G.RallyFullWRCBuilder={build,makeCourse,terrainModel,attachHeight};
+if(typeof module==='object'&&module.exports)module.exports=G.RallyFullWRCBuilder;
+else if(typeof WorkerGlobalScope!=='undefined'&&G instanceof WorkerGlobalScope){G.onmessage=e=>{try{const a=build(e.data.stage,e.data.data);G.postMessage({ok:true,a},[a["earth.raw"],a["grove.raw"]]);}catch(error){G.postMessage({ok:false,error:String(error?.stack||error)});}};}
+})(globalThis);
