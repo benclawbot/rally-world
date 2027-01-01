@@ -1,0 +1,9 @@
+PASS high-sdr fir-pass 25 31 37
+PASS high-sdr ouninpohja 25 31 31
+PASS high-sdr fafe 25 31 29
+PASS high-sdr monte-lerno 26 31 27
+PASS high-sdr panzerplatte 25 31 33
+PASS high-sdr sweet-lamb 25 31 26
+PASS high-sdr varmland 25 31 37
+PASS high-sdr turini-entrevaux 25 30 34
+PASS high-sdr world 23 31 20

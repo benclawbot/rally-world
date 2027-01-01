@@ -1,0 +1,9 @@
+{
+  "cases": 20192,
+  "maxOldResolutionWeightJump": 1,
+  "maxNewResolutionWeightJump": 0,
+  "maxOneFrameWeightChangeAt1_2m": 0.027667925352753864,
+  "maxByteCarryJump": 1,
+  "ridgeCpuMs": 0.065021076,
+  "pass": true
+}

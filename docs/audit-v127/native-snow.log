@@ -1,0 +1,8 @@
+renderer b'OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1' b'llvmpipe (LLVM 19.1.7, 256 bits)'
+linked 25 of 25
+{
+  "contexts": 1,
+  "uniquePrograms": 25,
+  "linked": 25,
+  "failures": []
+}

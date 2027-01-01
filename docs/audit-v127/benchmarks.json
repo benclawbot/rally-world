@@ -1,0 +1,28 @@
+{
+  "renderer": "llvmpipe OpenGL ES3.2, native software, 960x540, separate short matched captures",
+  "worldBefore": {
+    "ms": 91.9,
+    "fps": 10.88,
+    "draws": 82.5,
+    "triangles": 250118.0
+  },
+  "worldAfter": {
+    "ms": 84.51,
+    "fps": 11.83,
+    "draws": 82.5,
+    "triangles": 253430.0
+  },
+  "stageBefore": {
+    "ms": 104.03,
+    "fps": 9.61,
+    "draws": 202.0,
+    "triangles": 309483.5
+  },
+  "stageAfterBeforeFinalBandwidthTweak": {
+    "ms": 94.83,
+    "fps": 10.55,
+    "draws": 202.0,
+    "triangles": 309710.5
+  },
+  "hardwareFPSVerified": false
+}
