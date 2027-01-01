@@ -1,0 +1,10 @@
+/* V130 / driver-focused menus: keep the facts adjacent to their controls. */
+#stage-tour .career-forecast-box{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:3px;align-items:center;margin:7px clamp(12px,1.25vw,19px) 10px;padding:7px 0}
+#stage-tour #career-forecast{grid-column:1;grid-row:1;font:600 12px/1.35 Arial,sans-serif;letter-spacing:0;color:#e1ecec}
+#stage-tour #career-tyres-stage{grid-column:1;grid-row:2;margin:0;font:600 11px/1.35 Arial,sans-serif;letter-spacing:0}
+#stage-tour #career-forecast-tier{grid-column:2;grid-row:1 / 3;height:36px;min-height:36px;white-space:nowrap;font-size:12px}
+#competition-settings-v124,#competition-stage-settings-v124{margin:6px 0 9px;padding:8px}
+#competition-settings-v124 small,#competition-stage-settings-v124 small{display:block;font-size:11px;line-height:1.3;margin-top:5px}
+#menu .pause-heading{padding-bottom:10px}
+#menu .pause-heading h1{margin:3px 0 0}
+@media(max-width:600px){#stage-tour .career-forecast-box{grid-template-columns:minmax(0,1fr);row-gap:5px}#stage-tour #career-forecast-tier{grid-column:1;grid-row:3;justify-self:start}}

@@ -1,0 +1,140 @@
+{
+  "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "resolution": [
+    960,
+    540
+  ],
+  "gpuTiming": "Unavailable; CPU/software GLES executes real draw stream synchronously, includes Python dispatch. Not physical PC or browser FPS.",
+  "all": {
+    "count": 4,
+    "meanMs": 69.27494574995308,
+    "p50Ms": 69.3970064999121,
+    "p95Ms": 74.87372019995746,
+    "p99Ms": 74.96828403995096,
+    "maxMs": 74.99192499994933,
+    "over16ms": 4,
+    "completedSoftwareFramesPerSecond": 14.435233245934045,
+    "onePercentLowSoftware": 13.334769043476022,
+    "drawsP50": 105.0,
+    "trianglesP50": 431567.0,
+    "uploadedBytesP50": 98004.0,
+    "uniformsP50": 195.0
+  },
+  "impact": null,
+  "normal": {
+    "count": 4,
+    "meanMs": 69.27494574995308,
+    "p50Ms": 69.3970064999121,
+    "p95Ms": 74.87372019995746,
+    "p99Ms": 74.96828403995096,
+    "maxMs": 74.99192499994933,
+    "over16ms": 4,
+    "completedSoftwareFramesPerSecond": 14.435233245934045,
+    "onePercentLowSoftware": 13.334769043476022,
+    "drawsP50": 105.0,
+    "trianglesP50": 431567.0,
+    "uploadedBytesP50": 98004.0,
+    "uniformsP50": 195.0
+  },
+  "byTrial": {
+    "matched route": {
+      "count": 4,
+      "meanMs": 69.27494574995308,
+      "p50Ms": 69.3970064999121,
+      "p95Ms": 74.87372019995746,
+      "p99Ms": 74.96828403995096,
+      "maxMs": 74.99192499994933,
+      "over16ms": 4,
+      "completedSoftwareFramesPerSecond": 14.435233245934045,
+      "onePercentLowSoftware": 13.334769043476022,
+      "drawsP50": 105.0,
+      "trianglesP50": 431567.0,
+      "uploadedBytesP50": 98004.0,
+      "uniformsP50": 195.0
+    }
+  },
+  "byBlock": {
+    "0": {
+      "count": 4,
+      "meanMs": 69.27494574995308,
+      "p50Ms": 69.3970064999121,
+      "p95Ms": 74.87372019995746,
+      "p99Ms": 74.96828403995096,
+      "maxMs": 74.99192499994933,
+      "over16ms": 4,
+      "completedSoftwareFramesPerSecond": 14.435233245934045,
+      "onePercentLowSoftware": 13.334769043476022,
+      "drawsP50": 105.0,
+      "trianglesP50": 431567.0,
+      "uploadedBytesP50": 98004.0,
+      "uniformsP50": 195.0
+    }
+  },
+  "impactByTrial": {
+    "matched route": null
+  },
+  "nonImpactByTrial": {
+    "matched route": {
+      "count": 4,
+      "meanMs": 69.27494574995308,
+      "p50Ms": 69.3970064999121,
+      "p95Ms": 74.87372019995746,
+      "p99Ms": 74.96828403995096,
+      "maxMs": 74.99192499994933,
+      "over16ms": 4,
+      "completedSoftwareFramesPerSecond": 14.435233245934045,
+      "onePercentLowSoftware": 13.334769043476022,
+      "drawsP50": 105.0,
+      "trianglesP50": 431567.0,
+      "uploadedBytesP50": 98004.0,
+      "uniformsP50": 195.0
+    }
+  },
+  "frames": [
+    {
+      "i": 0,
+      "impact": false,
+      "trial": "matched route",
+      "block": 0,
+      "ms": 74.99192499994933,
+      "draws": 105,
+      "triangles": 431567,
+      "uploaded": 98004,
+      "uniforms": 195
+    },
+    {
+      "i": 1,
+      "impact": false,
+      "trial": "matched route",
+      "block": 0,
+      "ms": 64.59011999982067,
+      "draws": 105,
+      "triangles": 431573,
+      "uploaded": 98196,
+      "uniforms": 196
+    },
+    {
+      "i": 2,
+      "impact": false,
+      "trial": "matched route",
+      "block": 0,
+      "ms": 63.31384500003878,
+      "draws": 105,
+      "triangles": 431567,
+      "uploaded": 98004,
+      "uniforms": 195
+    },
+    {
+      "i": 3,
+      "impact": false,
+      "trial": "matched route",
+      "block": 0,
+      "ms": 74.20389300000352,
+      "draws": 105,
+      "triangles": 431567,
+      "uploaded": 98004,
+      "uniforms": 195
+    }
+  ],
+  "glErrors": 0
+}

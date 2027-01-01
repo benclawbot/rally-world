@@ -1,0 +1,540 @@
+--- V129
++++ V130
+@@ -5521,9 +5521,9 @@
+   }
+   src=RallyWorldVehicleShadowV63.shade(kind,RallyWorldLightingV63.shade(kind,src,replaceFn));
+   if(kind==='Clouds'){
+-   src=src.replace('void main(){','uniform highp sampler2DArray ridgeMap;\nvoid main(){')
++   src=src.replace('void main(){','uniform highp sampler2DArray ridgeMap;\nuniform float farMeshV130;\nvoid main(){')
+     .replace('pixel=vec4(colour,1.);',`
+-     if(r.z<.50){
++     if(r.z<.50&&farMeshV130<.5){
+       int width=textureSize(ridgeMap,0).x;
+       float arc=fract(atan(r.y,r.x)*.15915494309)*float(width)-.5;
+       int ia=(int(floor(arc))+width)%width,ib=(ia+1)%width;
+@@ -5583,7 +5583,7 @@
+    .replaceAll("worldWeather.y","rwStageClock.x").replaceAll("worldWeather.z","rwStageClock.y")
+    .replaceAll("worldSky.x","rwStageWx.y");
+  }
+- return {stageRain,skyline,sample,forecast,advance,updateMaterial,shade,uniforms,replaceFn,read};
++ return {stageRain,skyline,farDataV130:()=>skylineDataV121||(skylineDataV121=unpackSkylineV128()),sample,forecast,advance,updateMaterial,shade,uniforms,replaceFn,read};
+ })();
+ 
+ 
+@@ -20098,7 +20098,7 @@
+  vec3 ripple=vec3(.027,.051,.046)*(.5+.5*sin(P.x*.44+P.y*.18+info.x*.67));
+  c=mix(vec3(.064,.151,.176),vec3(.44,.60,.68),fres)*(.88+.24*wave.g)+ripple;
+  `+src.slice(end);return src.replace('void main(){',worldGLSL+'\nvoid main(){');}
+-return {create,shade,vertexShader,driveHeight,colliders,layout:houses,makeTerrain,makeRoad,features,lattice,roadSupport,worldFaciesSampleV65,packWorldFaciesV65,packRoadWireV98,SHOULDER,objectData,packObjectsPC,pcDecorSource,pcDecodeDecor,plantGridV121,plantHeightV121,plantRoadIndexV121,plantRoadHitsV121,plantRoadHeightV121,plantBurialV121,plantAccentV121};
++return {create,shade,vertexShader,driveHeight,colliders,layout:houses,makeTerrain,makeRoad,features,lattice,roadSupport,worldFaciesSampleV65,farFaciesV130:decodeWorldFaciesV65,packWorldFaciesV65,packRoadWireV98,SHOULDER,objectData,packObjectsPC,pcDecorSource,pcDecodeDecor,plantGridV121,plantHeightV121,plantRoadIndexV121,plantRoadHitsV121,plantRoadHeightV121,plantBurialV121,plantAccentV121};
+ });
+ 
+ /* World-only procedural roadside ground cover. Tiny, non-blocking vegetation,
+@@ -23109,6 +23109,216 @@
+  return {shade,mapping};
+ })();
+ 
++/* RALLY_FAR_TERRAIN_V130 — world-anchored geometry from the existing authoritative
++ * 64 m DEM, painted once behind opaque near geometry. No new texture unit,
++ * depth target, terrain physics, or asynchronous geometry request. */
++const RallyFarTerrainV130=(()=>{
++ const NX=505,NZ=287,STEP=64,OX=-16128,OZ=-9152;
++ // A 16-cell block is 1024 m. Tile index order is immutable in the four
++ // quadrants. Every ray from the viewer advances monotonically in each grid
++ // axis; sort tiles by descending Manhattan distance, then rows/cells
++ // away-to-near. The actual background pass deliberately retains no depth.
++ function terrain(data){
++  const verts=new Float32Array(NX*NZ*7),h=new Float32Array(NX*NZ),facies=new Uint8Array(NX*NZ*4),rawFacies=globalThis.WorldRender.farFaciesV130();
++  for(let i=0;i<h.length;i++)h[i]=(data[i*3]+256*data[i*3+1])*.25-256;
++  for(let z=0;z<NZ;z++)for(let x=0;x<NX;x++){
++   const i=z*NX+x,k=i*7,l=h[i-(x>0?1:0)],r=h[i+(x<NX-1?1:0)],a=h[i-(z>0?NX:0)],b=h[i+(z<NZ-1?NX:0)];
++   const sx=(l-r)/(STEP*(x>0&&x<NX-1?2:1)),sy=(a-b)/(STEP*(z>0&&z<NZ-1?2:1));
++   const n=1/Math.hypot(sx,sy,1);
++   verts[k]=OX+x*STEP;verts[k+1]=OZ+z*STEP;verts[k+2]=h[i];verts[k+3]=sx*n;verts[k+4]=sy*n;verts[k+5]=n;verts[k+6]=data[i*3+2]/255;
++   // Existing V65 physical watershed fields on the same 64m lattice.
++   // Climate, wetness, mineral exposure and runoff feed real facies.
++   facies[i*4]=data[i*3+2];facies[i*4+1]=(rawFacies[i*2]>>4)*17;facies[i*4+2]=(rawFacies[i*2+1]>>4)*17;facies[i*4+3]=(rawFacies[i*2]&15)*17;
++  }
++  // Static error-controlled 128 m cells on gentle terrain; all sharp
++  // crests keep the true 64 m faces. No camera-dependent LOD boundaries.
++  // Coarse/fine blocks share the exact same boundary midpoints.
++  const X0=2,Z0=3,BX=250,BZ=140,coarse=new Uint8Array(BX*BZ),maxError=6.0;
++  const blockId=(x,z)=>((z-Z0)/2)*BX+(x-X0)/2;
++  let coarseCount=0;
++  for(let z=3;z<283;z+=2)for(let x=2;x<502;x+=2){
++   const q=z*NX+x,a=h[q],b=h[q+2],c=h[q+2*NX+2],d=h[q+2*NX];
++   const err=Math.max(Math.abs(h[q+1]-(a+b)*.5),Math.abs(h[q+NX+2]-(b+c)*.5),Math.abs(h[q+2*NX+1]-(c+d)*.5),Math.abs(h[q+NX]-(d+a)*.5),Math.abs(h[q+NX+1]-(a+c)*.5));
++   if(err<=maxError){coarse[blockId(x,z)]=1;coarseCount++;}
++  }
++  const isFine=(x,z)=>x<2||x>=502||z<3||z>=283||!coarse[blockId(x,z)];
++  function appendBlock(out,x,z,orientation){
++   const q=z*NX+x;
++   if(!coarse[blockId(x,z)]){
++    const sx=orientation&1?1:-1,sz=orientation&2?1:-1;
++    for(let j=0;j<2;j++)for(let i=0;i<2;i++){
++     const k=(z+(sz>0?j:1-j))*NX+x+(sx>0?i:1-i);
++     out.push(k,k+1,k+NX+1,k,k+NX+1,k+NX);
++    }return;
++   }
++   // Coarse centers retain authentic heights. Include each midpoint when
++   // the neighboring block retains its fine triangles. This makes every
++   // shared edge identical, including across adjacent terrain tiles.
++   const poly=[q];
++   if(isFine(x,z-2))poly.push(q+1);poly.push(q+2);
++   if(isFine(x+2,z))poly.push(q+NX+2);poly.push(q+2*NX+2);
++   if(isFine(x,z+2))poly.push(q+2*NX+1);poly.push(q+2*NX);
++   if(isFine(x-2,z))poly.push(q+NX);
++   const center=q+NX+1;
++   for(let i=0;i<poly.length;i++)out.push(center,poly[i],poly[(i+1)%poly.length]);
++  }
++  const tiles=[],block=16;let count=0;
++  for(let z=3;z<283;z+=block)for(let x=2;x<502;x+=block){
++   const X=Math.min(x+block,502),Z=Math.min(z+block,283);let low=Infinity,high=-Infinity;
++   for(let i=z;i<=Z;i++)for(let j=x;j<=X;j++){const q=h[i*NX+j];low=Math.min(low,q);high=Math.max(high,q)}
++   const bounds=[OX+x*STEP,OZ+z*STEP,low,OX+X*STEP,OZ+Z*STEP,high],idx=[];
++   for(let orientation=0;orientation<4;orientation++){
++    const out=[],dx=orientation&1?1:-1,dz=orientation&2?1:-1;
++    for(let j=0;j<(Z-z)/2;j++)for(let i=0;i<(X-x)/2;i++){
++     const gx=dx>0?x+2*i:X-2-2*i,gz=dz>0?z+2*j:Z-2-2*j;appendBlock(out,gx,gz,orientation);
++    }idx.push(Uint32Array.from(out));
++   }
++   const len=idx[0].length;
++   tiles.push({x,z,X,Z,tx:(x-2)/16,tz:(z-3)/16,bounds,idx,cx:(bounds[0]+bounds[3])*.5,cz:(bounds[1]+bounds[4])*.5,n:len});count+=len;
++  }
++  return{verts,facies,tiles,count,coarse,coarseCount,appendBlock,maxError};
++ }
++ function make(gl,compile,getData,small,hdr){
++  const p=compile("Far terrain V130",`#version 300 es
++precision highp float;
++layout(location=0)in vec3 pos;
++layout(location=1)in vec3 smoothN;
++layout(location=2)in vec4 climateFacies;
++uniform mat4 vp;
++out vec3 P,N;
++out vec4 landFacies;
++void main(){P=pos;N=smoothN;landFacies=climateFacies;gl_Position=vp*vec4(pos,1.);gl_Position.z=gl_Position.w;}`,
++   `#version 300 es
++precision highp float;
++in vec3 P,N;in vec4 landFacies;
++uniform vec4 eye,farSpan,worldLight,worldAmbient,worldKey,worldAir,worldSky,worldWeather,worldRad;
++uniform sampler2D roadScan;
++out vec4 pixel;
++// Use original scanned material chart at stable world-metric coordinates.
++// Older 3072 and full-resolution 6144 atlases use their original chart sizes.
++vec3 farScan(vec2 uv,int tile){
++ vec2 atlas=vec2(textureSize(roadScan,0)),cell=vec2(float(tile%6),float(tile/6));
++ float width=atlas.x>4000.?1024.:512.,border=atlas.x>4000.?12.:8.;
++ // High-resolution V119 chart retains 512px entries after the first row.
++ vec2 origin=cell*width+border;float span=width-2.*border;
++ // The far materials (stone and dirt) are unchanged 496px cells in V119.
++ if(atlas.x>4000.){
++  if(tile==8){origin=vec2(2088.,1048.);span=496.;}
++  else if(tile==9){origin=vec2(2600.,1048.);span=496.;}
++  else if(tile==5){origin=vec2(1560.,1048.);span=496.;}
++ }
++ vec2 gx=dFdx(uv),gy=dFdy(uv);float footprint=max(length(gx),length(gy));
++ origin+=8.;span-=16.;vec2 q=(origin+fract(uv)*span)/atlas;
++ float k=min(1.,.018/max(.001,footprint));
++ vec3 scanned=textureGrad(roadScan,q,gx*span/atlas*k,gy*span/atlas*k).rgb;
++ vec3 mean=tile==8?vec3(.43,.36,.27):vec3(.43,.40,.36);
++ return mix(scanned,mean,smoothstep(.045,.18,footprint));
++}
++void main(){
++ float d=length(P.xy-eye.xy);if(d<farSpan.x||d>farSpan.y)discard;
++ vec3 n=normalize(N);
++ // Geometric normal exposes actual stream-cut facets. Retain some vertex
++ // normals so the 64m terrain topology does not look like a faceted toy.
++ vec3 face=normalize(cross(dFdx(P),dFdy(P)));if(face.z<0.)face=-face;
++ n=normalize(mix(n,face,.48));
++ float slope=length(n.xy)/max(.10,n.z);
++ float landClimate=landFacies.x,pWet=landFacies.y,pRock=landFacies.z,pFlow=landFacies.w;
++ float snowClimate=1.-smoothstep(.14,.40,landClimate),dry=smoothstep(.55,.94,landClimate);
++ // Snow collects on broad upper shelves, not every visible slope. Actual
++ // terrain gradient exposes bare rock on cut faces and steeper shoulders.
++ float bare=max(smoothstep(.10,.42,slope),.78*smoothstep(.20,.72,.80*pRock+.20*pFlow));
++ float snow=snowClimate*(.28+.72*smoothstep(810.,1270.,P.z))*(1.-.87*bare);
++ // Aerial photographs at 180–340 metre repeat scale. World coordinates and
++ // steep slope projections avoid screen-painting or radial texture streaks.
++ vec2 q=P.xy*mat2(.88,.47,-.47,.88);
++ vec3 earth=farScan(q*.0031,8),stone=farScan((q+vec2(P.z*.58,-P.z*.31))*.0047,9);
++ float soilLum=dot(earth,vec3(.24,.64,.12)),stoneLum=dot(stone,vec3(.24,.64,.12));
++ vec3 meadow=mix(vec3(.21,.33,.11),vec3(.36,.40,.18),smoothstep(.23,.63,soilLum));
++ float canopy=(1.-bare)*(1.-dry)*(1.-snow)*smoothstep(.18,.61,pWet+.24*(1.-bare));
++ vec3 forest=mix(vec3(.06,.145,.057),vec3(.15,.29,.095),smoothstep(.20,.70,soilLum));
++ vec3 grass=mix(meadow,forest,canopy)*mix(.83,1.16,smoothstep(.22,.66,soilLum));
++ vec3 rock=mix(vec3(.15,.18,.19),vec3(.53,.42,.31),smoothstep(.18,.72,stoneLum));
++ vec3 land=mix(grass,rock,max(bare,.32*snowClimate));land=mix(land,vec3(.49,.37,.22)*mix(.82,1.25,soilLum),dry*.78);
++ land=mix(land,vec3(.66,.72,.75)*mix(.80,1.14,stoneLum),snow);
++ float key=max(0.,dot(n,worldLight.xyz)),day=worldSky.x;
++ // Actual directional irradiance, not a uniformly tinted vertical profile.
++ vec3 flux=worldAmbient.rgb*.41+worldKey.rgb*.72*key;
++ vec3 lit=land*sqrt(max(vec3(.003),flux));
++ // Actual concave and steep face orientation exposes darker sheltered rock.
++ lit*=mix(.66,1.04,smoothstep(.22,.88,n.z));
++ float alt=max(0.,(P.z+eye.z)*.5),high=1./(1.+alt/1800.);
++ // Clear alpine visibility keeps valleys separated. Rain/fog still force
++ // the SAME strong aerosol term rather than an unrealistic clear horizon.
++ float clear=1.-smoothstep(.30,.88,worldWeather.x);
++ float sigma=mix(.000036,.00025,1.-clear)*(.74+.26*high)+.00215*worldWeather.y+.0026*worldWeather.z+.018*worldSky.z;
++ float trans=exp(-length(P-eye.xyz)*sigma);
++ // Match the display-referred remote vegetation and mountain albedo to
++ // the existing actual near terrain exposure. In clear weather, use a
++ // darker blue aerial component, not a white fog layer; severe fog and
++ // rain retain the original full-strength airlight.
++ float openSky=clear*(1.-smoothstep(.002,.10,worldWeather.y+worldWeather.z+worldSky.z));
++ vec3 remoteAir=worldAir.rgb*mix(vec3(1.),vec3(.43,.58,.78),openSky);
++ lit*=mix(1.,.76,openSky);
++ vec3 col=sqrt(mix(remoteAir*remoteAir,lit*lit,trans));
++ // This bespoke background shader returns calibrated scene-linear values.
++ // HDR frameTex receives them verbatim; the RGBA8 branch feeds the shared
++ // filmic lens, which decodes its display-shaped RGB with pow(2.2). Encode
++ // only SDR here so both lens paths receive the same scene-linear light.
++ pixel=vec4(${hdr?'col':'pow(max(col,vec3(0.)),vec3(1./2.2))'},1.);
++}`);
++  let mesh=null,vao=null,ib=null,uploaded=null,lastKey="",lastCount=0,plane=new Float64Array(24);
++  function init(){
++   mesh=terrain(getData());vao=gl.createVertexArray();ib=gl.createBuffer();const vb=gl.createBuffer();
++   gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,mesh.verts,gl.STATIC_DRAW);
++   for(const [i,n,off] of [[0,3,0],[1,3,12]]){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,n,gl.FLOAT,false,28,off);}
++   const fb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,fb);gl.bufferData(gl.ARRAY_BUFFER,mesh.facies,gl.STATIC_DRAW);gl.enableVertexAttribArray(2);gl.vertexAttribPointer(2,4,gl.UNSIGNED_BYTE,true,4,0);
++   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,mesh.count*4,gl.DYNAMIC_DRAW);uploaded=new Uint32Array(mesh.count);gl.bindVertexArray(null);
++  }
++  function draw(frame,matrix,range){
++   if(!mesh)init();const e=frame.eye,near=range-460,max=18000,sel=[],eyeCellX=Math.floor((e[0]-OX)/STEP),eyeCellZ=Math.floor((e[1]-OZ)/STEP),eyeTileX=Math.floor((eyeCellX-2)/16),eyeTileZ=Math.floor((eyeCellZ-3)/16);
++   // Frustum only lateral/vertical planes. Ignore original near/far planes:
++   // background geometry has its own far reveal, not the 4096m near clip.
++   RallyStage.landscapePlanes(matrix,plane,120);
++   for(let i=0;i<mesh.tiles.length;i++){
++    const tile=mesh.tiles[i],b=tile.bounds,dx=Math.max(0,b[0]-e[0],e[0]-b[3]),dy=Math.max(0,b[1]-e[1],e[1]-b[4]);
++    const far=Math.hypot(Math.max(Math.abs(b[0]-e[0]),Math.abs(b[3]-e[0])),Math.max(Math.abs(b[1]-e[1]),Math.abs(b[4]-e[1])));
++    if(far<near||Math.hypot(dx,dy)>max)continue;
++    let ok=true;for(const j of [0,4,12,16]){
++     const a=plane[j],c=plane[j+1],z=plane[j+2],q=a*b[a<0?0:3]+c*b[c<0?1:4]+z*b[z<0?2:5]+plane[j+3];if(q<0){ok=false;break;}
++    }
++    if(!ok)continue;
++    const orient=(tile.tx<eyeTileX?1:0)|(tile.tz<eyeTileZ?2:0);
++    // Manhattan nearest-corner order preserves painter ordering along a ray
++    // crossing cells monotonically away from an eye. Stable tie-break.
++    sel.push({tile,i,orient,depth:Math.abs(tile.tx-eyeTileX)+Math.abs(tile.tz-eyeTileZ)});
++   }
++   sel.sort((a,b)=>b.depth-a.depth||a.i-b.i);
++   const key=eyeCellX+':'+eyeCellZ+'|'+sel.map(q=>q.i*4+q.orient).join(',');
++   gl.bindVertexArray(vao);
++   if(key!==lastKey){lastKey=key;lastCount=0;
++    for(const q of sel){
++     const m=q.tile;
++     if(m.tx!==eyeTileX&&m.tz!==eyeTileZ){const a=m.idx[q.orient];uploaded.set(a,lastCount);lastCount+=a.length;continue;}
++     // A tile crossing the eye's horizontal grid axes must render each half
++     // away-to-near separately, down to the eye cell. No painter inversion
++     // for a ray heading across a centered tile.
++     const order=(a,b,c)=>{const z=[];if(c<a){for(let i=b-2;i>=a;i-=2)z.push(i);}else if(c>=b){for(let i=a;i<b;i+=2)z.push(i);}else{const k=a+2*Math.floor((c-a)/2);for(let i=a;i<k;i+=2)z.push(i);for(let i=b-2;i>=k;i-=2)z.push(i);}return z;};
++     const xs=order(m.x,m.X,eyeCellX),zs=order(m.z,m.Z,eyeCellZ);
++     const scratch=[];for(const z of zs)for(const x of xs){scratch.length=0;const ori=(x+1<eyeCellX?1:0)|(z+1<eyeCellZ?2:0);mesh.appendBlock(scratch,x,z,ori);uploaded.set(scratch,lastCount);lastCount+=scratch.length;}
++    }
++    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);if(lastCount)gl.bufferSubData(gl.ELEMENT_ARRAY_BUFFER,0,uploaded.subarray(0,lastCount));
++   }
++   if(!lastCount)return;
++   gl.useProgram(p.p);gl.uniformMatrix4fv(p.u.vp,false,matrix);gl.uniform4f(p.u.eye,e[0],e[1],e[2],0);gl.uniform4f(p.u.farSpan,near,max,0,0);RallyWorldWeather.uniforms(gl,p.u,frame.weather);
++   gl.depthFunc(gl.LEQUAL);gl.depthMask(false);
++   gl.drawElements(gl.TRIANGLES,lastCount,gl.UNSIGNED_INT,0);
++   gl.depthMask(true);gl.depthFunc(gl.LESS);gl.bindVertexArray(null);
++  }
++  return {draw};
++ }
++ return {terrain,make};
++})();
++
+ function Hs(r,e){let abandonedRendererV95=false;const cascadeProgramsV124=[];let cascadeUploadCountV124=-1;const worldMode=!!e["course.json"]?.world,perfFixedWorld=worldMode&&new URLSearchParams(typeof location!=="undefined"?location.search:"").get("perfFixed")==="1";if(!worldMode)RallyStage.prepareBackdrop(e);let t=r.getContext("webgl2",{antialias:!1,alpha:!1,powerPreference:"high-performance",depth:!1,stencil:!1});if(!t)throw Error("This game needs WebGL2. Enable hardware acceleration or try a different browser.");let n=t.getExtension("EXT_texture_filter_anisotropic"),i=t.getExtension("WEBGL_debug_renderer_info"),s=!!i&&/swiftshader|llvmpipe|software rasterizer|microsoft basic render/i.test(t.getParameter(i.UNMASKED_RENDERER_WEBGL)),a=t.getParameter(t.MAX_TEXTURE_SIZE),o=matchMedia("(pointer:coarse)").matches||a<=4096,glCacheV66=worldMode&&!o&&!/Android|iPhone|iPad|iPod/i.test(globalThis.navigator?.userAgent||"")?RallyWorldGLCacheV66(t,r):null,l=s||o,hdr=!!t.getExtension("EXT_color_buffer_float"),graphicsConfigured=(GraphicsSettings.configure(o,s,worldMode,i?t.getParameter(i.UNMASKED_RENDERER_WEBGL):'',GraphicsSettings.level()===3&&rallyMsaaSamples(t,hdr?t.RGBA16F:t.RGBA8,1,1,s,o)>0),true),lowOptics=GraphicsSettings.integrated()||GraphicsSettings.level()===0||GraphicsSettings.requested()==='auto',terrain=e["course.json"]?.stage,extra=RallyStage.maps(terrain),// WebGL2 guarantees 32 combined units. The cabin and foliage never draw
+  // together, so their two material pairs can share units even on the full
+  // 34-texture path. Keep both sets of texture objects alive.
+@@ -23604,6 +23814,7 @@
+ const roadDepthPolicyV64=worldMode?createWorldRoadDepthPolicyV64(t,!o,location.search):null;const worldRoadDepthV64=roadDepthPolicyV64?h("World opaque road depth",Ci,`#version 300 es
+ precision highp float;void main(){}`):null;
+ const worldRender=worldMode?globalThis.WorldRender.create(t,e["course.json"].world,e,{small:l}):null;
++const farMeshV130=worldMode?RallyFarTerrainV130.make(t,h,RallyWorldWeather.farDataV130,l,hdr):null;
+ const lakeRender=worldMode?globalThis.WorldLake.create(t,e["course.json"].world,{small:l,mirrorUnit:c.indexOf("mirrorTex"),fallbackUnit:c.indexOf("roadScan")}):null;
+ const worldPlantConfig={plantVAO:Ve,cardVAO:qt,plantMeta:be,cardMeta:Ke};
+ const trafficRender=worldMode?RallyWorldTrafficRender.create(t,e["course.json"].world,e.worldTraffic,{small:l,hdr,shadowUnit:c.indexOf("sunDepth"),probeUnit:c.indexOf("probe"),atlasUnit:c.indexOf("npcAtlas")}):null;
+@@ -23855,7 +24066,7 @@
+     t.uniform4f(aim,fx,fy,pitch,power);
+    }
+   }
+-  lakeRender.uniforms([u,f,b],E,x);const depthTrial=E===0&&worldRoadDepthV64?roadDepthPolicyV64.begin():null;if(depthTrial?.enabled)worldRender.drawRoadDepthV64(worldRoadDepthV64,L);worldRender.draw(u,L,E);if(depthTrial){roadDepthPolicyV64.end(depthTrial);worldRender.stats.roadDepth=roadDepthPolicyV64.status;}worldRender.drawPlants(f,b,L,E,x,worldPlantConfig);lakeRender.draw(u,L,E,x);trafficRender?.draw(x,L,E);t.useProgram(p.p);M(p.u.skyRay,R);if(p.u.skyCapture)t.uniform1i(p.u.skyCapture,E);background(p);return;}
++  lakeRender.uniforms([u,f,b],E,x);const depthTrial=E===0&&worldRoadDepthV64?roadDepthPolicyV64.begin():null;if(depthTrial?.enabled)worldRender.drawRoadDepthV64(worldRoadDepthV64,L);worldRender.draw(u,L,E);if(depthTrial){roadDepthPolicyV64.end(depthTrial);worldRender.stats.roadDepth=roadDepthPolicyV64.status;}worldRender.drawPlants(f,b,L,E,x,worldPlantConfig);lakeRender.draw(u,L,E,x);trafficRender?.draw(x,L,E);t.useProgram(p.p);M(p.u.skyRay,R);if(p.u.skyCapture)t.uniform1i(p.u.skyCapture,E);if(p.u.farMeshV130)t.uniform1f(p.u.farMeshV130,E===0?1:0);background(p);if(E===0)farMeshV130?.draw(x,L,worldRender.stats.drawRange||4100);return;}
+  const drawPlane=RallyStage.landscapePlanes(L,new Float64Array(24),E===0?(l?2.4:3.5):E===1?2.2:3.5);
+  const retain=E===0&&(!readyHistory.length||x.t<readyHistory.at(-1).time||x.t-readyHistory.at(-1).time>.18);
+  const planes=retain?RallyStage.preloadFrusta(L,x,e["course.json"],l):[drawPlane];
+@@ -25322,11 +25533,92 @@
+   }
+   c.font="10px monospace";c.fillStyle="#e9eff3";c.fillText(Math.round(duration)+"s • "+speedMax+" km/h",5,12);
+  }
++ // The report only evaluates recorded observations; no interpolation through
++ // missed intervals. Min/max sampling preserves short braking peaks at any
++ // display width. SVG is rendered at the actual CSS size, not a stretched canvas.
++ let reportGeometry=null,reportIndex=0;
++ const reportFmtTime=t=>{const m=Math.floor(Math.max(0,t)/60),s=t-m*60;return m?m+":"+s.toFixed(2).padStart(5,"0"):s.toFixed(2)+" s"};
++ const reportTextTime=t=>t>=60?Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0"):Math.round(t)+"s";
++ function reportPath(buffer,field,max,x,y,w,h,t0,span){
++   let path="",before=-Infinity,bucket=-1,group=[];
++   const flush=()=>{
++    if(!group.length)return;
++    let lo=0,hi=0;
++    for(let n=1;n<group.length;n++){if(group[n][1]<group[lo][1])lo=n;if(group[n][1]>group[hi][1])hi=n;}
++    for(const n of [...new Set([0,lo,hi,group.length-1])].sort((a,b)=>a-b)){
++     const [ts,value,breakBefore]=group[n],px=x+w*(ts-t0)/span,py=y+h*(1-clamp(value/max));
++     path+=(path&&!breakBefore?"L":"M")+px.toFixed(2)+" "+py.toFixed(2);
++    }
++    group=[];
++   };
++   for(let i=0;i<buffer.count;i++){
++    const ts=buffer.at(i,0),b=Math.floor(w*(ts-t0)/span),breakBefore=ts-before>.26;
++    if(b!==bucket||breakBefore){flush();bucket=b;}
++    group.push([ts,buffer.at(i,field),breakBefore]);before=ts;
++   }
++   flush();return path;
++ }
++ function reportSelect(index,resetValue=true){
++   if(!telemetry.count)return;
++   index=Math.round(clamp(index,0,telemetry.count-1));reportIndex=index;
++   const t=telemetry.at(index,0),speed=telemetry.at(index,2),gas=telemetry.at(index,5),brake=telemetry.at(index,6),gear=telemetry.at(index,9);
++   const scrub=get("rw124-analysis-scrub");if(resetValue)scrub.value=String(index);
++   get("rw124-analysis-time").textContent=reportFmtTime(t);
++   get("rw124-analysis-readout").innerHTML=[["Speed",speed.toFixed(1)+" km/h"],["Throttle",Math.round(gas)+"%"],["Brake",Math.round(brake)+"%"],["Gear",gear===0?"N":gear<0?"R":String(Math.round(gear))]].map(([label,value])=>'<div><span>'+label+'</span><strong>'+value+'</strong></div>').join("");
++   if(reportGeometry){const {x,w,t0,span}=reportGeometry;const line=get("rw124-analysis-cursor");if(line){const px=x+w*(t-t0)/span;line.setAttribute("x1",px);line.setAttribute("x2",px);}}
++ }
++ function reportRender(){
++   if(!dialog?.open||!telemetry.count)return;
++   const chart=get("rw124-analysis-chart"),q=telemetry.summary(),W=Math.max(270,Math.round(chart.clientWidth||dialog.clientWidth||640)),short=(innerHeight||800)<660;
++   const x=W<450?39:52,right=13,w=W-x-right,top=19,speedH=short?91:132,pedalH=short?48:66,gap=24;
++   const H=top+speedH+gap+pedalH+gap+pedalH+29;
++   const t0=telemetry.at(0,0),last=telemetry.at(telemetry.count-1,0),span=Math.max(.1,last-t0),maxSpeed=Math.max(40,Math.ceil(q.maximumSpeed/20)*20);
++   const lanes=[
++    {name:"SPEED",field:2,max:maxSpeed,y:top,h:speedH,col:"#ffd255",unit:"km/h",avg:q.averageSpeed.toFixed(1)+" km/h AVG"},
++    {name:"THROTTLE",field:5,max:100,y:top+speedH+gap,h:pedalH,col:"#6de4b3",unit:"%",avg:Math.round(q.averageThrottle)+"% AVG"},
++    {name:"BRAKE",field:6,max:100,y:top+speedH+gap+pedalH+gap,h:pedalH,col:"#ff796d",unit:"%",avg:Math.round(q.averageBrake)+"% AVG"}
++   ];
++   const endY=lanes[2].y+pedalH,nTicks=W<450?4:W<750?6:8;
++   let svg='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Three aligned recorded traces: speed in km/h, throttle and brake in percent">';
++   for(const lane of lanes){
++    const {name,field,max,y,h,col,unit,avg}=lane;
++    svg+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="#111e25" stroke="#263942" stroke-width=".7"/>';
++    svg+='<text class="trace-title" style="--trace:'+col+'" x="'+x+'" y="'+(y-6)+'">'+name+' · '+unit+'</text><text x="'+(x+w)+'" y="'+(y-6)+'" text-anchor="end">'+avg+'</text>';
++    const marks=field===2?[0,.5,1]:[0,1];
++    for(const a of marks){const py=y+h*(1-a);svg+='<line x1="'+x+'" x2="'+(x+w)+'" y1="'+py+'" y2="'+py+'" stroke="#34454d" stroke-width=".7"/><text x="'+(x-6)+'" y="'+(py+3)+'" text-anchor="end">'+Math.round(max*a)+'</text>';}
++    for(let i=1;i<nTicks;i++){const px=(x+w*i/nTicks).toFixed(2);svg+='<line x1="'+px+'" x2="'+px+'" y1="'+y+'" y2="'+(y+h)+'" stroke="#2b3c44" stroke-width=".7"/>';}
++    const trace=reportPath(telemetry,field,max,x,y,w,h,t0,span);
++    svg+='<path d="'+trace+'" fill="none" stroke="'+col+'" stroke-width="'+(field===2?1.65:1.4)+'" stroke-linecap="round" stroke-linejoin="round"/>';
++    if(telemetry.count===1)svg+='<circle cx="'+x+'" cy="'+(y+h*(1-clamp(telemetry.at(0,field)/max)))+'" r="2.6" fill="'+col+'"/>';
++   }
++   for(let i=0;i<=nTicks;i++){const px=x+w*i/nTicks;svg+='<text x="'+px+'" y="'+(endY+16)+'" text-anchor="'+(i===0?"start":i===nTicks?"end":"middle")+'">'+reportTextTime(t0+span*i/nTicks)+'</text>';}
++   svg+='<line id="rw124-analysis-cursor" x1="'+x+'" x2="'+x+'" y1="'+top+'" y2="'+endY+'" stroke="#edf5f7" stroke-opacity=".78" stroke-width="1" stroke-dasharray="3 3"/></svg>';
++   chart.innerHTML=svg;reportGeometry={x,w,W,t0,span};reportSelect(reportIndex);
++ }
++ function installAnalysisUI(){
++   const chart=get("rw124-analysis-chart"),scrub=get("rw124-analysis-scrub");if(!chart||!scrub)return;
++   scrub.addEventListener("input",()=>reportSelect(Number(scrub.value),false));
++   const inspect=e=>{
++     if(!reportGeometry||!telemetry.count)return;
++     const rect=chart.getBoundingClientRect();if(!rect.width)return;
++     const {x,w,W,t0,span}=reportGeometry,target=t0+clamp(((e.clientX-rect.left)*W/rect.width-x)/w)*span;
++     let lo=0,hi=telemetry.count-1;while(lo<hi){const mid=(lo+hi)>>1;if(telemetry.at(mid,0)<target)lo=mid+1;else hi=mid;}
++     if(lo>0&&Math.abs(telemetry.at(lo-1,0)-target)<Math.abs(telemetry.at(lo,0)-target))lo--;reportSelect(lo);
++   };
++   chart.addEventListener("pointerdown",inspect);
++   chart.addEventListener("pointermove",e=>{if(e.pointerType==="mouse"||e.buttons&1)inspect(e)});
++   if(typeof addEventListener==="function")addEventListener("resize",()=>{if(dialog?.open)reportRender()},{passive:true});
++ }
+  function openAnalysis(){
+-  if(!dialog)return;const q=telemetry.summary(),summary=get("rw124-analysis-summary");summary.textContent=q.samples?`${q.completed?"Stage complete":"Current run"} · ${q.time.toFixed(2)} s · max ${q.maximumSpeed.toFixed(1)} km/h · mean ${q.averageSpeed.toFixed(1)} km/h · throttle ${q.averageThrottle.toFixed(0)}% · brake ${q.averageBrake.toFixed(0)}% · ${q.hits} contacts · ${q.recoveries} recoveries`:"No telemetry samples yet. Drive a stage first.";
+-  get("rw124-analysis-note").textContent=q.truncated?"CSV contains the latest 30 minutes of real sample points.":"CSV contains actual observations, nominally 10 Hz; missed frames are not filled with invented data.";
+-  get("rw124-telemetry-download").disabled=!q.samples;const canvas=get("rw124-analysis-chart");canvas.getContext("2d")?.clearRect(0,0,canvas.width,canvas.height);graph(canvas,telemetry,telemetry.count);
+-  if(!dialog.open)dialog.showModal();
++   if(!dialog)return;const q=telemetry.summary(),stage=String(telemetry.car?.c?.stage?.name||telemetry.stageId||"Session").replace(/-/g," ");
++   get("rw124-analysis-summary").textContent=stage+" · "+(q.completed?"STAGE COMPLETE":"CURRENT RUN");
++   get("rw124-analysis-empty").hidden=!!q.samples;get("rw124-analysis-data").hidden=!q.samples;get("rw124-analysis-scrub").disabled=!q.samples;get("rw124-telemetry-download").disabled=!q.samples;
++   get("rw124-analysis-note").textContent=q.truncated?"Latest 30 min":q.samples.toLocaleString("en-US")+" samples";
++   const kpis=[["Time",reportFmtTime(q.time),""],["Distance",(Math.max(0,q.stageProgress)/1000).toFixed(2),"km"],["Peak speed",q.maximumSpeed.toFixed(1),"km/h"],["Avg speed",q.averageSpeed.toFixed(1),"km/h"],["Contacts",String(q.hits),""],["Recoveries",String(q.recoveries),""]];
++   get("rw124-analysis-kpis").innerHTML=kpis.map(([label,value,unit])=>'<div class="rw-report-kpi"><span>'+label+'</span><strong>'+value+(unit?'<small>'+unit+'</small>':"")+'</strong></div>').join("");
++   const scrub=get("rw124-analysis-scrub");scrub.max=String(Math.max(0,q.samples-1));reportIndex=Math.max(0,q.samples-1);scrub.value=String(reportIndex);
++   if(!dialog.open)dialog.showModal();get("rw124-analysis-close").focus?.({preventScroll:true});
++   if(q.samples)reportRender();else{reportGeometry=null;get("rw124-analysis-chart").innerHTML="";}
+  }
+  function download(){if(!telemetry.count)return;const blob=new Blob([telemetry.csv()],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="rally-world-"+String(telemetry.stageId).replace(/[^\w-]/g,"-")+"-telemetry.csv";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);}
+  function stopDialogKeys(d){d.addEventListener("keydown",e=>e.stopPropagation());d.addEventListener("keyup",e=>e.stopPropagation());}
+@@ -25342,7 +25634,7 @@
+   "Calibration complete. Release pedals and paddles before resuming the game."
+  ];
+  function chosen(){const id=Number(get("rw124-wheel-device")?.value);return readDevices().find(p=>p.index===id);}
+- function wheelHapticText(p){const a=p?.vibrationActuator||Array.from(p?.hapticActuators||[]).find(a=>a?.playEffect||a?.pulse);return a?.pulse||a?.playEffect&&(!a.effects?.length||Array.from(a.effects).includes("dual-rumble"))?"Browser rumble actuator exposed; native directional force feedback is not provided.":"No browser rumble actuator exposed. Native directional force feedback is not provided.";}
++ function wheelHapticText(p){const a=p?.vibrationActuator||Array.from(p?.hapticActuators||[]).find(a=>a?.playEffect||a?.pulse);return a?.pulse||a?.playEffect&&(!a.effects?.length||Array.from(a.effects).includes("dual-rumble"))?"Rumble available · no native force feedback":"Rumble unavailable · no native force feedback";}
+  function wizardScan(force=false){
+   if(!wheelDialog?.open)return;let list=readDevices(),select=get("rw124-wheel-device"),old=select.value;
+   const signature=list.map(p=>p.index+":"+p.id).join("|");
+@@ -25367,24 +25659,74 @@
+   s.step++;get("rw124-wheel-step").textContent=instructions[s.step];if(s.step===8){if(!setProfile(p,s.index)){setup=null;return retry("Calibration invalid; begin again.");}setup=null;}
+   wizardScan();
+  }
+- function openWheel(){if(!wheelDialog)return;setup=null;get("rw124-wheel-step").textContent="Select a device and begin the guided wheel + pedal calibration.";if(!wheelDialog.open)wheelDialog.showModal();wizardScan(true);}
++ function openWheel(){if(!wheelDialog)return;setup=null;get("rw124-wheel-step").textContent="Select a controller to calibrate.";if(!wheelDialog.open)wheelDialog.showModal();wizardScan(true);}
+  function closeScope(){if(wheelDialog?.open)wheelDialog.close();else if(dialog?.open)dialog.close();}
+  function scope(){return wheelDialog?.open?"wheel-v124":dialog?.open?"telemetry-v124":null;}
+  function install(){
+   if(dialog||!document.body||!document.head)return;
+   const style=document.createElement("style");style.textContent=`
+ #rw124-telemetry-overlay{position:absolute;left:max(12px,var(--edge,18px));top:clamp(70px,12vh,114px);width:clamp(178px,18vw,295px);padding:8px;background:#07131dcc;border:1px solid #7e9bab88;border-radius:7px;font:600 10px monospace;color:#eaf5fc;pointer-events:none;z-index:3}
+-#rw124-telemetry-overlay canvas{display:block;width:100%;height:auto;margin:4px 0}#rw124-telemetry-overlay[hidden]{display:none!important}.rw124-key{display:flex;flex-wrap:wrap;gap:9px;font:600 10px monospace}.rw124-dlg{box-sizing:border-box;width:min(660px,94vw);max-height:90dvh;overflow:auto;background:#0c1c25;color:#eaf5fc;border:1px solid #87adbe;border-top:3px solid #ffc854;border-radius:9px;padding:clamp(12px,3vw,28px);font:14px/1.45 Arial,sans-serif;z-index:40}.rw124-dlg::backdrop{background:#02070bd0}.rw124-dlg h2{font-size:25px;line-height:1.15;margin:7px 0 10px}.rw124-dlg p{margin:7px 0 12px}.rw124-dlg select{display:block;width:100%;max-width:100%;background:#172d3a;color:#fff;border:1px solid #698b9c;padding:8px;border-radius:5px}.rw124-dlg canvas{width:100%;height:auto;border:1px solid #526777}.rw124-dlg .rw124-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.rw124-dlg button{border:1px solid #77a2b5;border-radius:5px;color:#fff;background:#203945;padding:9px;min-height:40px}.rw124-dlg button:disabled{opacity:.4}.rw124-dlg small{color:#b3c8d4}.rw124-dlg pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:9px;background:#07121b;border-radius:4px;color:#bcd6e5}
++#rw124-telemetry-overlay canvas{position:static;inset:auto;display:block;width:100%;height:auto;margin:4px 0}#rw124-telemetry-overlay[hidden]{display:none!important}.rw124-key{display:flex;flex-wrap:wrap;gap:9px;font:600 10px monospace}.rw124-dlg{box-sizing:border-box;width:min(660px,94vw);max-height:90dvh;overflow:auto;background:#0c1c25;color:#eaf5fc;border:1px solid #87adbe;border-top:3px solid #ffc854;border-radius:9px;padding:clamp(12px,3vw,28px);font:14px/1.45 Arial,sans-serif;z-index:40}.rw124-dlg::backdrop{background:#02070bd0}.rw124-dlg h2{font-size:25px;line-height:1.15;margin:7px 0 10px}.rw124-dlg p{margin:7px 0 12px}.rw124-dlg select{display:block;width:100%;max-width:100%;background:#172d3a;color:#fff;border:1px solid #698b9c;padding:8px;border-radius:5px}.rw124-dlg canvas{width:100%;height:auto;border:1px solid #526777}.rw124-dlg .rw124-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.rw124-dlg button{border:1px solid #77a2b5;border-radius:5px;color:#fff;background:#203945;padding:9px;min-height:40px}.rw124-dlg button:disabled{opacity:.4}.rw124-dlg small{color:#b3c8d4}.rw124-dlg pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:9px;background:#07121b;border-radius:4px;color:#bcd6e5}
+ @media(max-width:680px){#rw124-telemetry-overlay{width:146px;top:64px;left:8px;padding:5px}.rw124-key{font-size:9px;gap:4px}}
++/* The global game canvas is fixed fullscreen. Telemetry never inherits it. */
++#rw124-analysis{position:fixed;inset:0;box-sizing:border-box;width:min(1240px,calc(100vw - 36px));max-width:calc(100vw - 36px);max-height:calc(100dvh - 36px);margin:auto;overflow:auto;overscroll-behavior:contain;background:#101a20;color:#eef2f3;border:1px solid #52636a;border-top:3px solid #ffd255;border-radius:6px;padding:clamp(15px,2.25vw,30px);font:14px/1.35 Arial,sans-serif;touch-action:pan-y}
++#rw124-analysis *{touch-action:pan-y}
++#rw124-analysis .rw-report-head{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-bottom:16px;border-bottom:1px solid #35444a}
++#rw124-analysis .rw-report-kicker{color:#b1bec3;font-size:11px;font-weight:700;letter-spacing:.075em;text-transform:uppercase;font-family:var(--mono)}
++#rw124-analysis h2{margin:3px 0 0;font-size:clamp(25px,3vw,38px);letter-spacing:-.04em;line-height:1.05;font-weight:850}
++#rw124-analysis button{min-width:100px;font-weight:700;padding:9px 16px;white-space:nowrap;border-radius:4px}
++#rw124-analysis .rw-report-close{background:#1d2a30;color:#fff;border-color:#53636b}
++#rw124-analysis .rw-report-data{display:grid;gap:12px;padding-block:16px 4px}
++#rw124-analysis .rw-report-kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
++#rw124-analysis .rw-report-kpi{min-width:0;padding:9px 12px;background:#172329;border:1px solid #35454b;border-radius:3px;display:grid;gap:4px}
++#rw124-analysis .rw-report-kpi > span{color:#aebcc1;font:700 10px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.04em}
++#rw124-analysis .rw-report-kpi strong{font:750 clamp(19px,2.3vw,29px)/1.08 Arial,sans-serif;letter-spacing:-.035em;font-variant-numeric:tabular-nums;white-space:nowrap}
++#rw124-analysis .rw-report-kpi small{font:600 10px/1 Arial,sans-serif;color:#b6c5ca;letter-spacing:0;padding-left:4px}
++#rw124-analysis .rw-report-charthead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;color:#b6c5ca;font-size:11px}
++#rw124-analysis .rw-report-charthead strong{color:#f2f5f6;font-size:13px}
++#rw124-analysis .rw-report-chart{background:#0b1419;min-height:0;border:1px solid #35454b;border-radius:4px;overflow:hidden;position:relative;touch-action:pan-y}
++#rw124-analysis .rw-report-chart svg{display:block;width:100%;height:auto;max-width:100%;position:static;inset:auto;stroke:none;fill:none;overflow:hidden;touch-action:pan-y}
++#rw124-analysis .rw-report-chart svg text{fill:#b0bec5;stroke:none;font:10px var(--mono);font-variant-numeric:tabular-nums}
++#rw124-analysis .rw-report-chart svg .trace-title{font:700 11px Arial,sans-serif;letter-spacing:.055em;fill:var(--trace)}
++#rw124-analysis .rw-report-scrubline{display:grid;grid-template-columns:auto minmax(0,1fr) 104px;align-items:center;gap:12px}
++#rw124-analysis .rw-report-scrubline label{font-weight:700;color:#bac9cf;font-size:12px}
++#rw124-analysis .rw-report-scrubline input{width:100%;margin:0;min-width:0;accent-color:#ffd255;touch-action:pan-x}
++#rw124-analysis .rw-report-scrubline output{font:700 12px var(--mono);text-align:right;color:#ffd255;white-space:nowrap}
++#rw124-analysis .rw-report-readout{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:#131f25;border:1px solid #35454b;padding:10px 12px;border-radius:3px}
++#rw124-analysis .rw-report-readout div{min-width:0;display:flex;align-items:baseline;justify-content:space-between;gap:6px}
++#rw124-analysis .rw-report-readout span{color:#afbdc3;font-size:11px}
++#rw124-analysis .rw-report-readout strong{font:700 14px var(--mono);color:#eef3f5;white-space:nowrap}
++#rw124-analysis .rw-report-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid #35444a}
++#rw124-analysis #rw124-telemetry-download{background:#ffd255;color:#111719;border-color:#ffd255}
++#rw124-analysis .rw-report-empty{padding:24px 0;color:#c1cdd2}
++@media(max-width:740px){#rw124-analysis{width:calc(100vw - 20px);max-width:calc(100vw - 20px);max-height:calc(100dvh - 20px);padding:14px}#rw124-analysis .rw-report-kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#rw124-analysis .rw-report-kpi{padding:8px}#rw124-analysis .rw-report-kpi strong{font-size:20px}#rw124-analysis .rw-report-readout{grid-template-columns:repeat(2,minmax(0,1fr));padding:8px}#rw124-analysis .rw-report-readout div{justify-content:flex-start}#rw124-analysis .rw-report-charthead{font-size:10px}}
++@media(max-height:640px) and (min-width:741px){#rw124-analysis{padding:12px 22px}#rw124-analysis .rw-report-head{padding-bottom:8px}#rw124-analysis .rw-report-data{gap:7px;padding-block:8px 2px}#rw124-analysis .rw-report-kpi{padding:6px 9px}#rw124-analysis .rw-report-kpi strong{font-size:21px}#rw124-analysis .rw-report-actions{margin-top:7px;padding-top:7px}}
++#rw124-analysis .rw-report-chart svg text{font-size:12px}
++#rw124-analysis .rw-report-chart svg .trace-title{font-size:12px}
++#rw124-analysis .rw-report-readout{gap:0}
++#rw124-analysis .rw-report-readout div{padding-inline:12px;border-right:1px solid #35454b}
++#rw124-analysis .rw-report-readout div:first-child{padding-left:0}
++#rw124-analysis .rw-report-readout div:last-child{border-right:0;padding-right:0}
++@media(max-width:740px){#rw124-analysis .rw-report-chart svg text{font-size:9px}#rw124-analysis .rw-report-chart svg .trace-title{font-size:10px}#rw124-analysis .rw-report-readout{gap:6px}#rw124-analysis .rw-report-readout div{border:0;padding:0}}
++
+ `;document.head.appendChild(style);
+   overlay=document.createElement("aside");overlay.id="rw124-telemetry-overlay";overlay.hidden=true;overlay.innerHTML='<div>LIVE TELEMETRY <span id="rw124-telemetry-readout"></span></div><canvas id="rw124-telemetry-graph" width="288" height="92"></canvas><div class="rw124-key"><span style="color:#ffcc62">SPEED</span><span style="color:#62e6e0">GAS</span><span style="color:#ff7674">BRAKE</span></div>';
+   get("hud")?.appendChild(overlay);
+-  dialog=document.createElement("dialog");dialog.id="rw124-analysis";dialog.className="rw124-dlg";dialog.setAttribute("aria-labelledby","rw124-analysis-title");dialog.innerHTML='<small>STAGE / SESSION ANALYSIS</small><h2 id="rw124-analysis-title">Telemetry</h2><p id="rw124-analysis-summary"></p><canvas id="rw124-analysis-chart" width="620" height="195" aria-label="Speed, accelerator and brake traces"></canvas><div class="rw124-key"><span style="color:#ffcc62">SPEED</span><span style="color:#62e6e0">THROTTLE</span><span style="color:#ff7674">BRAKE</span></div><p id="rw124-analysis-note"></p><p><small>Browser CSV export only; no network or UDP stream.</small></p><div class="rw124-actions"><button id="rw124-telemetry-download" type="button">Export CSV</button><button id="rw124-analysis-close" type="button">Close</button></div>';document.body.appendChild(dialog);stopDialogKeys(dialog);get("rw124-telemetry-download").onclick=download;get("rw124-analysis-close").onclick=()=>dialog.close();
+-  wheelDialog=document.createElement("dialog");wheelDialog.id="rw124-wheel";wheelDialog.className="rw124-dlg";wheelDialog.setAttribute("aria-labelledby","rw124-wheel-title");wheelDialog.innerHTML='<small>DRIVING INPUT / WHEEL</small><h2 id="rw124-wheel-title">Wheel &amp; pedals</h2><p>Calibrate any compatible controller exposed by your browser. Your device is identified locally; keyboard and standard gamepads retain their normal mappings when wheel mode is disabled.</p><label for="rw124-wheel-device">Detected controller</label><select id="rw124-wheel-device"></select><p id="rw124-wheel-status"></p><pre id="rw124-wheel-raw"></pre><p id="rw124-wheel-step" role="status"></p><div class="rw124-actions"><button id="rw124-wheel-begin" type="button">Begin calibration</button><button id="rw124-wheel-capture" type="button" disabled>Capture</button><button id="rw124-wheel-skip" type="button" disabled>Skip optional</button><button id="rw124-wheel-disable" type="button">Disable wheel mode</button><button id="rw124-wheel-close" type="button">Close</button></div><p><small>Wheel/accelerator/brake input requires browser Gamepad API support. Native HID force commands and arbitrary directional force feedback are not supported. Road feedback uses an exposed rumble actuator only. Mouse or keyboard can navigate menus.</small></p>';document.body.appendChild(wheelDialog);stopDialogKeys(wheelDialog);
++  dialog=document.createElement("dialog");dialog.id="rw124-analysis";dialog.className="rw124-dlg";dialog.setAttribute("aria-labelledby","rw124-analysis-title");dialog.innerHTML=`<div class="rw-report-head"><div><div class="rw-report-kicker" id="rw124-analysis-summary"></div><h2 id="rw124-analysis-title">Stage telemetry</h2></div><button id="rw124-analysis-close" type="button" class="rw-report-close" aria-label="Close stage telemetry">Close ×</button></div>
++<div id="rw124-analysis-empty" class="rw-report-empty" hidden>No telemetry yet. Drive a stage first.</div>
++<div id="rw124-analysis-data" class="rw-report-data" hidden>
++<div id="rw124-analysis-kpis" class="rw-report-kpis"></div>
++<div class="rw-report-charthead"><strong>Driving traces</strong><span id="rw124-analysis-note"></span></div>
++<div id="rw124-analysis-chart" class="rw-report-chart" aria-label="Recorded speed, throttle and brake over time"></div>
++<div class="rw-report-scrubline"><label for="rw124-analysis-scrub">Sample</label><input id="rw124-analysis-scrub" type="range" min="0" max="0" step="1" value="0" aria-label="Inspect recorded telemetry sample"><output id="rw124-analysis-time">0.00 s</output></div>
++<div id="rw124-analysis-readout" class="rw-report-readout"></div>
++</div>
++<div class="rw-report-actions"><button id="rw124-telemetry-download" type="button">Export CSV ↓</button></div>`;document.body.appendChild(dialog);stopDialogKeys(dialog);installAnalysisUI();get("rw124-telemetry-download").onclick=download;get("rw124-analysis-close").onclick=()=>dialog.close();
++  wheelDialog=document.createElement("dialog");wheelDialog.id="rw124-wheel";wheelDialog.className="rw124-dlg";wheelDialog.setAttribute("aria-labelledby","rw124-wheel-title");wheelDialog.innerHTML='<small>DRIVING INPUT / WHEEL</small><h2 id="rw124-wheel-title">Wheel &amp; pedals</h2><label for="rw124-wheel-device">Detected controller</label><select id="rw124-wheel-device"></select><p id="rw124-wheel-status"></p><pre id="rw124-wheel-raw"></pre><p id="rw124-wheel-step" role="status"></p><div class="rw124-actions"><button id="rw124-wheel-begin" type="button">Begin calibration</button><button id="rw124-wheel-capture" type="button" disabled>Capture</button><button id="rw124-wheel-skip" type="button" disabled>Skip optional</button><button id="rw124-wheel-disable" type="button">Disable wheel mode</button><button id="rw124-wheel-close" type="button">Close</button></div>';document.body.appendChild(wheelDialog);stopDialogKeys(wheelDialog);
+   get("rw124-wheel-begin").onclick=begin;get("rw124-wheel-capture").onclick=()=>capture();get("rw124-wheel-skip").onclick=()=>capture(true);get("rw124-wheel-disable").onclick=()=>{setProfile(null);setup=null;get("rw124-wheel-step").textContent="Default gamepad controls restored.";wizardScan()};get("rw124-wheel-close").onclick=()=>wheelDialog.close();get("rw124-wheel-device").onchange=()=>{setup=null;wizardScan(true);};
+   wheelDialog.addEventListener("close",resetWheelInput);
+-  const pause=document.querySelector(".pause-setup"),preview=document.querySelector("#demo .stage-actions"),finished=document.querySelector("#finish .actions");
+-  addButton(pause,"rw124-telemetry-toggle","Live telemetry",toggle);updateToggle();addButton(pause,"rw124-analysis-pause","Stage analysis",openAnalysis);addButton(finished,"rw124-analysis-finish","Stage analysis",openAnalysis);addButton(pause,"rw124-wheel-pause","Wheel setup",openWheel);addButton(preview,"rw124-wheel-preview","Wheel setup",openWheel);
++  const pause=get("pause-data-actions"),controls=get("pause-control-actions"),preview=document.querySelector("#demo .stage-actions"),finished=document.querySelector("#finish .actions");
++  addButton(pause,"rw124-telemetry-toggle","Live telemetry",toggle);updateToggle();addButton(pause,"rw124-analysis-pause","Stage analysis",openAnalysis);addButton(finished,"rw124-analysis-finish","Stage analysis",openAnalysis);addButton(controls,"rw124-wheel-pause","Wheel setup",openWheel);addButton(preview,"rw124-wheel-preview","Wheel setup",openWheel);
+  }
+  function captureFrame(car,id,now,allowed){
+   if(allowed)telemetry.observe(car,id);
+@@ -25523,7 +25865,19 @@
+   const result=action.call(receiver);if(result?.catch)result.catch(fail);
+  }catch{fail()}
+ }
+-function bt(r=!1){rallyLiveCameraV128.clear();rallyReplayCameraV128.clear();rallyTouchReset();T.contextPracticeV95=false;if(rallyReplay)replayExit(false);T.reset(r);RallyInputTelemetryV124.reset(T,RallyStage.sedan.id);ee.pace.reset();rallyTape=r||T.c.world||RallyCareerV124.isRecce(T)?null:new RallyRunTape(T);RallyCareerV124.begin(T);Se=!1;Tt=performance.now();se("toast",!1);syncMenuMusic(true);ee.update(T,r);if(!r)ee.wake();rallyFullscreen();if(!r&&ke&&ee.ctx?.state==="suspended")st("Click to enable sound");Ce()}function rt(r){if(!r&&rallyContextV95.active)return;if(finishCinematicV114){if(r)finishEndV114(false);return}if(rallyReplay){replayPause(r);return}if(r)stopRoad();T.done||(Se=r,fe.clear(),rallyTouchReset(),Tt=performance.now(),ee.update(T,r||T.demo),Ce(),r||T.demo||ee.wake())}function toggleBrakeAssist(){
++function bt(r=!1){rallyLiveCameraV128.clear();rallyReplayCameraV128.clear();rallyTouchReset();T.contextPracticeV95=false;if(rallyReplay)replayExit(false);T.reset(r);RallyInputTelemetryV124.reset(T,RallyStage.sedan.id);ee.pace.reset();rallyTape=r||T.c.world||RallyCareerV124.isRecce(T)?null:new RallyRunTape(T);RallyCareerV124.begin(T);Se=!1;Tt=performance.now();se("toast",!1);syncMenuMusic(true);ee.update(T,r);if(!r)ee.wake();rallyFullscreen();if(!r&&ke&&ee.ctx?.state==="suspended")st("Click to enable sound");Ce()}const pauseTabsV130=["race","setup","data","controls"];
++function setPauseTabV130(name){
++ if(!pauseTabsV130.includes(name))name="race";
++ for(const k of pauseTabsV130){const b=V("pause-tab-"+k),pane=V("pause-pane-"+k);if(b)b.setAttribute("aria-pressed",String(k===name));if(pane)pane.hidden=k!==name;}
++ const status=V("pause-context-v130");if(status&&typeof T!=="undefined"&&T){const stage=T.c?.stage?.name||T.c?.stage?.title||"Rally stage";status.textContent=(T.c?.world?"OPEN WORLD":stage)+" · "+(T.demo?"Preview":Di(T.clock||0));}
++ const outer=V("menu");if(outer)outer.scrollTop=0;
++}
++function installPauseTabsV130(){
++ for(const k of pauseTabsV130){const b=V("pause-tab-"+k);if(b)b.onclick=()=>setPauseTabV130(k);}
++ setPauseTabV130("race");
++}
++
++function rt(r){if(r&&!Se)setPauseTabV130("race");if(!r&&rallyContextV95.active)return;if(finishCinematicV114){if(r)finishEndV114(false);return}if(rallyReplay){replayPause(r);return}if(r)stopRoad();T.done||(Se=r,fe.clear(),rallyTouchReset(),Tt=performance.now(),ee.update(T,r||T.demo),Ce(),r||T.demo||ee.wake())}function toggleBrakeAssist(){
+  brakeAssist=!brakeAssist;try{localStorage.setItem("firPass.brakeAssist",brakeAssist?"on":"off")}catch{}
+  st(brakeAssist?"Brake assist on":"Direct brake pressure");Ce();
+ }
+@@ -25623,9 +25977,9 @@
+   const c=championship(),active=hasAllocation(c),text=active?allocationLine(c):"",id=car?.c&&!car.c.world?stageId(car):null;
+   const current=active&&id?c.reserved[id]:null,next=active?c.stages.find(s=>!c.results[s]):null;
+   const nextSet=next?chooseSet(c,RallyStage.find(next)):null;
+-  const p=byId("career-tyres-pause");if(p){p.hidden=!active||!id;p.textContent=active?("ADVANCED CHAMPIONSHIP · "+text+(current?" · Reserved: "+setNames[current]:"")+". Mode and tyre set fixed for this stage."):""}
++  const p=byId("career-tyres-pause");if(p){p.hidden=!active||!id;p.textContent=active?("Tyres · "+text+(current?" · Reserved: "+setNames[current]:"")):""}
+   const b=byId("career-tyre-next");if(b){b.hidden=!active||!car?.done||!next;b.disabled=!nextSet;b.textContent="Next stage tyres: "+(setNames[nextSet]||"Unavailable")+" (cycle)"}
+-  const q=byId("career-tyres-stage");if(q){q.hidden=!active&&!(typeof RallyCompetitionV124!=="undefined"&&RallyCompetitionV124.enabled());q.textContent=active?("Campaign allocation · "+text):("Advanced championship allocation · "+allocationLine({allocation:initialSets})+". Auto selects suitable tyres; allocation is used only after a completed stage.")}
++  const q=byId("career-tyres-stage");if(q){q.hidden=!active&&!(typeof RallyCompetitionV124!=="undefined"&&RallyCompetitionV124.enabled());q.textContent=active?("Tyres · "+text):("Championship tyres · "+allocationLine({allocation:initialSets}))}
+  }
+  function cycleNextSet(car){
+   const c=championship();if(!hasAllocation(c)||!car.done)return false;
+@@ -25744,10 +26098,10 @@
+  function forecastUI(stage){
+   const el=byId("career-forecast"),btn=byId("career-forecast-tier");if(!el||!btn)return;
+   btn.textContent="Forecast: "+["Clerk","Scout","Meteorologist"][tier];allocationUI(typeof T!=="undefined"?T:null);
+-  if(typeof RallyStageWeatherV124==="undefined"){el.textContent=stage.condition+" · authored starting conditions";return}
++  if(typeof RallyStageWeatherV124==="undefined"){el.textContent=stage.condition;return}
+   const forecast=RallyStageWeatherV124.forecast(stage,0,180),error=[35,15,5][tier];
+   const range=k=>Math.max(0,Math.floor(forecast.range[k].min*100-error))+"–"+Math.min(100,Math.ceil(forecast.range[k].max*100+error))+"%";
+-  el.textContent="Next 3 min · rain "+range("rain")+" · snow "+range("snow")+" · "+forecast.start.phase+" · indicative moisture intensity";
++  el.textContent="3 min · Rain "+range("rain")+" · Snow "+range("snow")+" · "+forecast.start.phase;
+  }
+  function cycleForecast(stage){tier=(tier+1)%3;write("forecastTier",tier);forecastUI(stage)}
+  function install(){
+@@ -25864,13 +26218,13 @@
+ }
+ function padMenuItems(scope){
+  if(scope==="wheel-v124")return ["rw124-wheel-begin","rw124-wheel-capture","rw124-wheel-skip","rw124-wheel-disable","rw124-wheel-close"].map(V).filter(b=>b&&!b.hidden&&!b.disabled);
+- if(scope==="telemetry-v124")return ["rw124-telemetry-download","rw124-analysis-close"].map(V).filter(b=>b&&!b.hidden&&!b.disabled);
++ if(scope==="telemetry-v124")return ["rw124-analysis-close","rw124-analysis-scrub","rw124-telemetry-download"].map(V).filter(b=>b&&!b.hidden&&!b.disabled&&(typeof b.getClientRects!=="function"||b.getClientRects().length>0));
+  if(scope==="graphics"){const a=[...graphicsChoices.map(k=>V("graphics-"+k)),V("benchmark-start"),V("benchmark-download"),V("visual124-summary")];
+  if(V("visual124-options")?.open)for(const k of ["ao","temporal","sharp","ssr","grain","csm","clouds","lens","dof","weatherGrade"])a.push(V("visual124-"+k));
+  a.push(V("graphics-apply"),V("graphics-cancel"));return a.filter(b=>b&&!b.hidden&&!b.disabled&&(typeof b.getClientRects!=="function"||b.getClientRects().length>0));}
+  if(scope==="garage")return [...V("cars").children,V("accept-car"),V("spin-car"),V("close-car")];
+  const ids=scope==="trial-result"?["regional-trial-retry","regional-trial-leave"]:scope==="preview"?["drive","stage-open","garage-open","home-settings-toggle",...(!V("home-settings").hidden?["graphics-main","damage-main","competition-main","rw124-wheel-preview","install-app","mode","camera","camera-adjust"]:[]),"menu-music-enable","sound","full","pause"]:
+- scope==="pause"?["resume","rw124-wheel-pause","rw124-telemetry-toggle","rw124-analysis-pause","recover","restart","regional-trial-exit","watch","stage-pause","garage-pause","world-pause","mode-pause","brake-assist","vibration","graphics-pause","damage-pause","competition-pause","comp-tyres","comp-order","comp-diff","comp-dampers","comp-pressure","comp-spare","pace-enabled-v92","pace-volume-v92","steering-sensitivity","handling-balance","handling-reset","career-note-preset","career-note-add","career-note-remove","career-race-pause","career-ghost-mode","career-ghost-export","career-ghost-import"]:
++ scope==="pause"?["resume","recover","restart","regional-trial-exit",...pauseTabsV130.map(k=>"pause-tab-"+k),"rw124-wheel-pause","rw124-telemetry-toggle","rw124-analysis-pause","watch","stage-pause","garage-pause","world-pause","mode-pause","brake-assist","vibration","graphics-pause","damage-pause","competition-pause","comp-tyres","comp-order","comp-diff","comp-dampers","comp-pressure","comp-spare","pace-enabled-v92","pace-volume-v92","steering-sensitivity","handling-balance","handling-reset","career-note-preset","career-note-add","career-note-remove","career-race-pause","career-ghost-mode","career-ghost-export","career-ghost-import"]:
+  scope==="finish-cinema"?["finish-cinema-skip"]:
+  scope==="finish"?["career-next","career-tyre-next","career-race","again","rw124-analysis-finish","replay","stage-finish","garage-finish"]:
+  scope==="replay"?["replay-play","replay-restart","replay-back5","replay-next5","replay-view-cinematic","replay-view-television","replay-view-dynamic","replay-view-body","replay-view-chase","replay-view-driver","replay-view-behind","replay-view-roof","replay-adjust","replay-photo-v124","replay-sound","replay-exit"]:["stage-back"];
+@@ -25918,6 +26272,7 @@
+  if(dir&&(!padMenu.direction||dir!==padMenu.direction||now>=padMenu.repeatAt)){
+   const j=scope==="pause"?handlingIds.indexOf(padMenu.focus?.id):-1;
+   if(j>=0&&x)changeHandlingSetting(j,handlingSettings[handlingFields[j]]+Math.sign(x));
++  else if(x&&scope==="telemetry-v124"&&padMenu.focus?.id==="rw124-analysis-scrub"){const el=padMenu.focus;el.value=String(Y(Number(el.value)+Math.sign(x)*Math.max(1,Math.round(Number(el.max)/120)),Number(el.min),Number(el.max)));el.dispatchEvent?.(new Event("input",{bubbles:true}));}
+   else if(x&&padMenu.focus?.id?.startsWith("comp-")&&padMenu.focus.options?.length){const el=padMenu.focus;el.selectedIndex=(el.selectedIndex+Math.sign(x)+el.options.length)%el.options.length;el.dispatchEvent?.(new Event("change",{bubbles:true}));}
+   else if(x&&padMenu.focus?.id?.startsWith("comp-")&&padMenu.focus.type==="range"){const el=padMenu.focus;el.value=String(Y(Number(el.value)+Math.sign(x)*Number(el.step||1),Number(el.min),Number(el.max)));el.dispatchEvent?.(new Event("input",{bubbles:true}));el.dispatchEvent?.(new Event("change",{bubbles:true}));}
+   else showPadFocus(movePadFocus(items,dir),scope);
+@@ -25938,6 +26293,7 @@
+   else if(edges[9])V("pause").click();
+  }else if(edges[0]||(scope==="preview"&&padMenu.focus===V("drive")&&edges[7])){
+   if(scope==="garage"&&padMenu.focus?.dataset?.car){padMenu.focus.click();showPadFocus(V("accept-car"),scope)}else if(scope==="tour"&&padMenu.focus?.dataset?.id)padMenu.focus.click();
++  else if(scope==="telemetry-v124"&&padMenu.focus?.id==="rw124-analysis-scrub")showPadFocus(movePadFocus(items,"down"),scope);
+   else if(scope==="pause"&&handlingIds.includes(padMenu.focus?.id))showPadFocus(movePadFocus(items,"down"),scope);
+   else padMenu.focus?.click();
+  }
+@@ -26810,7 +27166,7 @@
+ }
+ /* END_GRAPHICS_SETTINGS_UI_V69 */
+ 
+-function Hl(){RallyInputTelemetryV124.install();V("home-settings-toggle").onclick=()=>toggleHomeSettingsV125();V("home-settings").hidden=true;for(let[r,e]of Object.entries({camera:"KeyC",sound:"KeyM",full:"KeyF",mode:"KeyG",pause:"Escape",drive:"Enter",resume:"Escape",recover:"Backspace",roadside:"Backspace",restart:"KeyR",again:"KeyR"}))V(r).onclick=t=>{t.currentTarget.blur(),wt(e)};V("drive").onclick=t=>{t.currentTarget.blur();if(menuGatePending())unlockMenuMusic();WorldMenu.open()};V("watch").onclick=()=>T.c.world?WorldMenu.home():bt(!0);installReplayUI();installCameraPanel();installHandlingSettings();installGraphicsUI();ee.pace.installUI();installDamageUI();RallyCompetitionV124.competitionUI();V("menu-music-enable").onclick=()=>unlockMenuMusic();V("mode-pause").onclick=t=>{t.currentTarget.blur();toggleGearbox()};V("brake-assist").onclick=t=>{t.currentTarget.blur();toggleBrakeAssist()};V("vibration").onclick=()=>cycleVibration();addEventListener("keydown",r=>{if(typeof rallyInputHeldV96==='function'&&rallyInputHeldV96())return;if(RegionalTrialsUI.key(r)||graphicsPanelKey(r)||WorldMenu.key(r)||handlingSettingsKey(r)||cameraPanelKey(r)||replayKey(r)||homeMenuKeyboardV125(r))return;if(T?.demo&&(r.code==="Enter"||r.code==="Space")&&r.target?.closest?.("#demo button"))return;let e=Gs[r.code]||r.code;r.altKey||r.ctrlKey||r.metaKey||r.repeat||e==="Enter"&&r.target.tagName==="BUTTON"||(["Space","Backspace","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(r.code)&&r.preventDefault(),["KeyW","KeyA","KeyS","KeyD","KeyZ","KeyQ","KeyE","Space","KeyR","Backspace","KeyP","KeyV","KeyF","KeyM","KeyG","KeyC","KeyH","KeyJ","Escape","Enter"].includes(e)&&(ke=!1,clearPadFocus(),fe.add(e),wt(e)))}),addEventListener("keyup",r=>fe.delete(Gs[r.code]||r.code)),addEventListener("blur",()=>{fe.clear(),T.demo||rt(!0)}),document.addEventListener("visibilitychange",()=>{document.hidden&&(fe.clear(),!T.demo&&rt(!0))}),addEventListener("resize",()=>Xt=!0),document.addEventListener("fullscreenchange",()=>Xt=!0),document.addEventListener("webkitfullscreenchange",()=>Xt=!0),addEventListener("pointerdown",r=>{if(typeof rallyInputHeldV96==='function'&&rallyInputHeldV96())return;if(r.pointerType==="touch"&&(!Pn||ke)&&(Pn=!0,ke=!1,Ce()),r.target===V("road")){if(rallyReplay)return;if(!T.demo)ee.wake();let e=r.pointerType==="touch"&&rallyTouchMode()?null:Ei(Cn,r.clientX,r.clientY);e&&!T.demo?wt(e):Ce()}}),V("road").addEventListener("pointermove",r=>{let e=T.demo||rallyReplay||r.pointerType==="touch"&&rallyTouchMode()?null:Ei(Cn,r.clientX,r.clientY);V("road").style.cursor=e?"pointer":"default",V("road").title=e?e==="KeyQ"?"Downshift (Q)":"Upshift (E)":""});installRallyTouchV103()}/* RALLY_V85_FIXED_CLOCK */
++function Hl(){RallyInputTelemetryV124.install();installPauseTabsV130();V("home-settings-toggle").onclick=()=>toggleHomeSettingsV125();V("home-settings").hidden=true;for(let[r,e]of Object.entries({camera:"KeyC",sound:"KeyM",full:"KeyF",mode:"KeyG",pause:"Escape",drive:"Enter",resume:"Escape",recover:"Backspace",roadside:"Backspace",restart:"KeyR",again:"KeyR"}))V(r).onclick=t=>{t.currentTarget.blur(),wt(e)};V("drive").onclick=t=>{t.currentTarget.blur();if(menuGatePending())unlockMenuMusic();WorldMenu.open()};V("watch").onclick=()=>T.c.world?WorldMenu.home():bt(!0);installReplayUI();installCameraPanel();installHandlingSettings();installGraphicsUI();ee.pace.installUI();installDamageUI();RallyCompetitionV124.competitionUI();V("menu-music-enable").onclick=()=>unlockMenuMusic();V("mode-pause").onclick=t=>{t.currentTarget.blur();toggleGearbox()};V("brake-assist").onclick=t=>{t.currentTarget.blur();toggleBrakeAssist()};V("vibration").onclick=()=>cycleVibration();addEventListener("keydown",r=>{if(typeof rallyInputHeldV96==='function'&&rallyInputHeldV96())return;if(RegionalTrialsUI.key(r)||graphicsPanelKey(r)||WorldMenu.key(r)||handlingSettingsKey(r)||cameraPanelKey(r)||replayKey(r)||homeMenuKeyboardV125(r))return;if(T?.demo&&(r.code==="Enter"||r.code==="Space")&&r.target?.closest?.("#demo button"))return;let e=Gs[r.code]||r.code;r.altKey||r.ctrlKey||r.metaKey||r.repeat||e==="Enter"&&r.target.tagName==="BUTTON"||(["Space","Backspace","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(r.code)&&r.preventDefault(),["KeyW","KeyA","KeyS","KeyD","KeyZ","KeyQ","KeyE","Space","KeyR","Backspace","KeyP","KeyV","KeyF","KeyM","KeyG","KeyC","KeyH","KeyJ","Escape","Enter"].includes(e)&&(ke=!1,clearPadFocus(),fe.add(e),wt(e)))}),addEventListener("keyup",r=>fe.delete(Gs[r.code]||r.code)),addEventListener("blur",()=>{fe.clear(),T.demo||rt(!0)}),document.addEventListener("visibilitychange",()=>{document.hidden&&(fe.clear(),!T.demo&&rt(!0))}),addEventListener("resize",()=>Xt=!0),document.addEventListener("fullscreenchange",()=>Xt=!0),document.addEventListener("webkitfullscreenchange",()=>Xt=!0),addEventListener("pointerdown",r=>{if(typeof rallyInputHeldV96==='function'&&rallyInputHeldV96())return;if(r.pointerType==="touch"&&(!Pn||ke)&&(Pn=!0,ke=!1,Ce()),r.target===V("road")){if(rallyReplay)return;if(!T.demo)ee.wake();let e=r.pointerType==="touch"&&rallyTouchMode()?null:Ei(Cn,r.clientX,r.clientY);e&&!T.demo?wt(e):Ce()}}),V("road").addEventListener("pointermove",r=>{let e=T.demo||rallyReplay||r.pointerType==="touch"&&rallyTouchMode()?null:Ei(Cn,r.clientX,r.clientY);V("road").style.cursor=e?"pointer":"default",V("road").title=e?e==="KeyQ"?"Downshift (Q)":"Upshift (E)":""});installRallyTouchV103()}/* RALLY_V85_FIXED_CLOCK */
+ function rallyStepCountV85(car,elapsed){
+  // Accumulate fractional steps across RAF. Up to 250 ms can be simulated exactly;
+  // on severe overload discard whole excess steps, NEVER discard the unpaused clock.

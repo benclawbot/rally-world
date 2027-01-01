@@ -1,0 +1,14 @@
+{
+  "nodes": 144935,
+  "tiles": 576,
+  "triangles": 243384,
+  "baselineTriangles": 280000,
+  "coarseBlocks": 14618,
+  "sharedEdges": 69610,
+  "orientationChecks": 140000,
+  "maxError": 6,
+  "decodedError": 0,
+  "normalError": 3.998977116115299e-8,
+  "boundsErr": 0,
+  "offlineGeometryMs": 159.123804
+}
