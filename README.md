@@ -4,9 +4,13 @@
 
 *Hero illustration is photorealistic concept art; the gameplay and garage images below are actual engine renders.*
 
-**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=119)** · Desktop and mobile
+**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=120)** · Desktop and mobile
 
 Explore a 576 km² open world based on the supplied map's traced road network, or race eight timed WRC-inspired stages from Welsh mud to Swedish snow. Formerly Fir Pass Rally; the original public URL remains valid.
+
+## V120 · Sunny cockpit glass correction
+
+Clear weather no longer produces an artificial wet wiper sweep or water fringe. The windscreen effects use the real precipitation, residual droplets and physical wiper motor phase; wet weather and snow movement remain intact. [Matched native render and state tests](docs/audit-v120/README.md).
 
 ## V119 · Source-resolution surfaces and hierarchical forests
 

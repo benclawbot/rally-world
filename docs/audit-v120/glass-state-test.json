@@ -1,0 +1,10 @@
+{
+  "pass": true,
+  "dryAndTransitionChecks": 2222,
+  "wetTicks": 181,
+  "finishingTicks": 33,
+  "parkedTicks": 987,
+  "lastActualResidueSeconds": 12.583333333333334,
+  "wetWiperCyclesPreserved": true,
+  "snowWipersPreserved": true
+}

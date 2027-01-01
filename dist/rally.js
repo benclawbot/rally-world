@@ -13607,6 +13607,17 @@ function rallyWiperPoseV85(m,at){
 let glassPhaseCacheV85;
 function glassPhaseTableV85(){if(glassPhaseCacheV85)return glassPhaseCacheV85;const a=new Float32Array(512);for(let i=0;i<256;i++){const t=i/255,A=rallyWiperPark+t*(rallyWiperFar-rallyWiperPark);a[i*2]=rallyWiperExtension(A);a[i*2+1]=Math.acos(1-2*t)/(2*Math.PI);}return glassPhaseCacheV85=a;}
 function rallyWiperRest(){return {angle:rallyWiperPark,extension:rallyWiperExtension(rallyWiperPark),rate:0}}
+// RALLY_DRY_GLASS_V120. Shared state for the glass composite and wiper draw.
+// x: wet sweep/fringe coverage; y: actual residual bead buffer present;
+// z: real motor cycling or completing its return to park; w: motor-time seconds.
+function rallyGlassStateV120(frame,intensity,beadFloats){
+ const motor=frame.glassMotion?.motor,active=!!motor&&(motor.mode==='cycle'||motor.mode==='finishing');
+ const t=Number.isFinite(frame.t)?frame.t:0,start=motor?.dynamic?motor.start:0;
+ const phase=active&&Number.isFinite(start)?Math.max(0,t-start):0;
+ const water=Math.max(0,Math.min(1,Number(intensity)||0));
+ const q=Math.max(0,Math.min(1,(water-.012)/.108)),sweep=active?q*q*(3-2*q):0;
+ return [sweep,beadFloats>0?1:0,active?1:0,phase];
+}
 // Same contact envelope as the rubber geometry; check at the bead's actual
 // angular location, not the averaged extension of two blade positions.
 function rallyWiperContacts(d,a,r,previous,current){
@@ -13986,7 +13997,7 @@ update(e,t,n,motion=null){this.t+=e;
  // A moving rivulet may touch the existing rubber even if its nucleus
  // is just beyond it; conservative swept water envelope, not blade reach.
  const touchRadius=m.r*(1+Math.min(1.35,Math.abs(m.dy)*2.6+Math.abs(m.dx)*1.1));
- if(rallyWiperContacts(b,S,touchRadius,s,i)){if(!m.trail&&m.r>.00141){if(this.rand()<.044){let I=rallyWiperRubberOuter+rallyWiperExtension(S)+.009+this.rand()*.021;this.add(I*Fe(S),I*St(S),m.r*1.08,!1,!1,.016*Fe(S),.024*St(S))}else if(this.rand()<.049){let I=s.angle-Math.sign(i.rate)*.026;this.add(b*Fe(I),b*St(I),m.r*.38,!1,!0,.037*St(I),-.037*Fe(I))}}continue}}if(!m.trail&&m.r>86e-5){let b=Math.floor((m.y-Ml)/Ts)*bn+Math.floor((m.x-yl)/Ts),S=!1;for(let M=-1;M<=1&&!S;M++)for(let I=b+M*bn-1;I<=b+M*bn+1&&!S;I++)for(let w=u[I];w>=0;w=f[w]){let D=h[w],U=m.x-D.x,J=m.y-D.y,X=.89*(m.r+D.r);if(U*U+J*J>X*X)continue;let q=m.r*m.r*m.r,$=D.r*D.r*D.r,k=q/(q+$);D.x+=U*k,D.y+=J*k,D.r=En(.0063,Math.cbrt(q+$)),D.dx+=k*(m.dx-D.dx),D.dy+=k*(m.dy-D.dy),D.age*=1-.54*k,S=!0;break}if(S)continue;f[d]=u[b],u[b]=d}h[d++]=m}for(let g=p;g<h.length;g++)h[d++]=h[g];h.length=d,this.prev=i}advance(e,t,n,motion=null){
+ if(Math.abs(i.angle-s.angle)>1e-7&&rallyWiperContacts(b,S,touchRadius,s,i)){if(!m.trail&&m.r>.00141){if(this.rand()<.044){let I=rallyWiperRubberOuter+rallyWiperExtension(S)+.009+this.rand()*.021;this.add(I*Fe(S),I*St(S),m.r*1.08,!1,!1,.016*Fe(S),.024*St(S))}else if(this.rand()<.049){let I=s.angle-Math.sign(i.rate)*.026;this.add(b*Fe(I),b*St(I),m.r*.38,!1,!0,.037*St(I),-.037*Fe(I))}}continue}}if(!m.trail&&m.r>86e-5){let b=Math.floor((m.y-Ml)/Ts)*bn+Math.floor((m.x-yl)/Ts),S=!1;for(let M=-1;M<=1&&!S;M++)for(let I=b+M*bn-1;I<=b+M*bn+1&&!S;I++)for(let w=u[I];w>=0;w=f[w]){let D=h[w],U=m.x-D.x,J=m.y-D.y,X=.89*(m.r+D.r);if(U*U+J*J>X*X)continue;let q=m.r*m.r*m.r,$=D.r*D.r*D.r,k=q/(q+$);D.x+=U*k,D.y+=J*k,D.r=En(.0063,Math.cbrt(q+$)),D.dx+=k*(m.dx-D.dx),D.dy+=k*(m.dy-D.dy),D.age*=1-.54*k,S=!0;break}if(S)continue;f[d]=u[b],u[b]=d}h[d++]=m}for(let g=p;g<h.length;g++)h[d++]=h[g];h.length=d,this.prev=i}advance(e,t,n,motion=null){
  // Keep normal 60-Hz integration; for a late frame compress the remaining elapsed
  // time to at most two solver passes. Real camera cuts reconstruct instantly.
  this.lastSteps=0;const elapsed=e-this.t;
@@ -14941,7 +14952,7 @@ precision highp float;
 in vec2 uv;
 uniform sampler2D outsideTex,grit,drops,wiperTex;
 uniform mat4 inv,vp;
-uniform vec4 info,eye,localEye,drive,lighting,rwGlassCrack;
+uniform vec4 info,eye,localEye,drive,lighting,rwGlassCrack,rwGlassWetV120;
 out vec4 pixel;
 float hash(vec2 p){return fract(52.982*fract(dot(p,vec2(.06711056,.00583715))));}
 float sat(float a){return clamp(a,0.,1.);}
@@ -15021,7 +15032,8 @@ void main(){
  vec2 extent=q*speed;
  extent.y*=.615;
  float jitter=hash(gl_FragCoord.xy);
- float t=info.x;
+ float t=rwGlassWetV120.w;
+ float wetSweep=rwGlassWetV120.x;
  float a=atan(w.x,w.y),len=length(w);
  float extra=wiperExtension(a);
  float angular=smoothstep(-1.609,-1.593,a)*(1.-smoothstep(1.54,1.556,a));
@@ -15030,14 +15042,14 @@ void main(){
  float phase=t/1.78;
  float v=acos(clamp(1.-2.*(a+1.600)/3.147,-1.,1.))*.159154943;
  float age=min(fract(phase-v),fract(phase+v))*1.78;
- float fresh=exp(-age*3.51)*inside;
- float scratches=texture(grit,vec2(len*2.265,a*.055+t*.004)).g-.5;
- float wipe=texture(grit,vec2(len*.743,a*.313)).r-.46;
+ float fresh=wetSweep*exp(-age*3.51)*inside*step(age,t+.0001);
+ float scratches=wetSweep>0.?texture(grit,vec2(len*2.265,a*.055+t*.004)).g-.5:0.;
+ float wipe=wetSweep>0.?texture(grit,vec2(len*.743,a*.313)).r-.46:0.;
  // Persistent water line outside the rubber arc, fed by each pass.
  float ridge=len-extra-.628-.010*wipe-.0015*sin(a*57.);
- float globs=texture(grit,vec2(len*.65,a*1.732+t*.081)).r;
- float fringe=smoothstep(.446,.624,globs)*(1.-smoothstep(.001,.0038,abs(ridge)))*smoothstep(-.22,.12,wipe+.39*scratches)*angular*(side?0.:1.);
- vec4 bead=texture(drops,(rainCoord+vec2(.89,.073))/vec2(2.56,.86));
+ float globs=wetSweep>0.?texture(grit,vec2(len*.65,a*1.732+t*.081)).r:0.;
+ float fringe=wetSweep*smoothstep(0.,1.78,t)*smoothstep(.446,.624,globs)*(1.-smoothstep(.001,.0038,abs(ridge)))*smoothstep(-.22,.12,wipe+.39*scratches)*angular*(side?0.:1.);
+ vec4 bead=rwGlassWetV120.y>0.?texture(drops,(rainCoord+vec2(.89,.073))/vec2(2.56,.86)):vec4(.5,.5,0.,0.);
  vec2 nn=bead.rg*2.-1.;
  vec2 streak=(vec2(w.x,w.y)*scratches+vec2(.0009,.0004)*wipe)*fresh*.0049;
  float amount=sat(bead.a);
@@ -15060,7 +15072,7 @@ void main(){
  float glow=exp(-length(q*vec2(3.88,2.17))*3.);
  c+=vec3(.061,.061,.063)*glow;
  c+=vec3(.065,.071,.074)*(.325+scratches*.57+wipe*.38)*fresh;
- c+=.021*(1.-inside)+.017*scratches;
+ c+=wetSweep*(.021*(1.-inside)+.017*scratches);
  if(side)c=c*.651+vec3(.007,.009,.012);
  // Only the existing windshield pane can carry cracks. Cabin, wiper and
  // hands still use their original depth/overlay; no obstruction at centre.
@@ -15089,7 +15101,7 @@ void main(){
   }
  }
  // Shutter integration of the moving 3D wiper and telescoping link.
- if(!side&&abs(a-localEye.w)<.56&&len<.858){
+ if(rwGlassWetV120.z>0.&&!side&&abs(a-localEye.w)<.56&&len<.858){
   float h=lighting.z*.0068;
   vec2 flow=project(w+vec2(w.y,-w.x)*h)-uv;
   vec4 blade=vec4(0.);
@@ -22431,12 +22443,12 @@ const syncYielding=worldMode?()=>{}:RallyBarriers.propRenderer(t,earthVBO,e["ear
  }else{
  if(!Fi||!lowOptics||cut||je?.chase||Bn%3===0)Js(x);captureCabin(x);
  advanceProbe(x,worldMode?probeCut:cut||!!je?.chase);if(worldMode)lakeReflection(x,probeCut||!!x.chase!==!!je?.chase);else if(!terrain||["fir","wal","swe","alp"].includes(terrain.typ)){Qe.use();kn(x,x.mirror,2);Qe.filter()}
- It.use();kn(x,x.world,0);if(extremeVolume)extremeVolume.draw(x,It,UnC.sceneColor,cut);damageFX.draw(x,cut);airWeather.draw(x,cut,renderW,renderH);Ni.use();Bi(x,!0);
+ It.use();kn(x,x.world,0);if(extremeVolume)extremeVolume.draw(x,It,UnC.sceneColor,cut);damageFX.draw(x,cut);airWeather.draw(x,cut,renderW,renderH);const glassWetV120=rallyGlassStateV120(x,dryDrops?0:At.intensity,L.length);if(glassWetV120[2]){Ni.use();Bi(x,!0);}
  if(!dryDrops&&(L.length||!dryGlass)){dryGlass=!L.length;Fn.use(.5);t.disable(t.DEPTH_TEST);t.useProgram(g.p);t.bindVertexArray(Zt);t.bindBuffer(w,Kt);
   if(L.length){t.bufferSubData(w,0,L);t.drawArraysInstanced(t.TRIANGLE_STRIP,0,4,L.length/8);}
   Fn.filter();
  }
- Nn.use(0,!0,resolution.msaa);Bi(x,!1);t.useProgram(_.p);if(_.u.rwGlassCrack)t.uniform4fv(_.u.rwGlassCrack,RallyCabinGlassDamage.uniforms(x.vehicle?.damage??x.cabinDamage));M(_.u.vp,x.view);if(worldLens){It.bindOpticsDepth();worldLens.write(t,_.u);}background(_);if(worldLens)Nn.bindOpticsDepth();
+ Nn.use(0,!0,resolution.msaa);Bi(x,!1);t.useProgram(_.p);if(_.u.rwGlassWetV120)t.uniform4fv(_.u.rwGlassWetV120,glassWetV120);if(_.u.rwGlassCrack)t.uniform4fv(_.u.rwGlassCrack,RallyCabinGlassDamage.uniforms(x.vehicle?.damage??x.cabinDamage));M(_.u.vp,x.view);if(worldLens){It.bindOpticsDepth();worldLens.write(t,_.u);}background(_);if(worldLens)Nn.bindOpticsDepth();
 }Nn.filter(),t.bindFramebuffer(t.FRAMEBUFFER,null),t.viewport(0,0,ot,lt),t.disable(t.DEPTH_TEST),(t.useProgram(tracking.p),t.uniform1i(tracking.u.cinematic,x.cinematic?1:x.roof?2:0));
  const output=x.chase?tracking:y,night=x.weather?x.weather.daylight<.11:terrain?.typ==="alp";
  photoExposure=photoExposureStep(photoExposure,x,night,cut);

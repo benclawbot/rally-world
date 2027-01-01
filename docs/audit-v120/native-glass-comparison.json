@@ -1,0 +1,58 @@
+[
+  {
+    "case": "sunny",
+    "base": {
+      "temporalMeanRangeRGB": 0.03978395061728395,
+      "temporalPixelsGt3Pct": 0.0925925925925926,
+      "shaderPrograms": 23
+    },
+    "new": {
+      "temporalMeanRangeRGB": 0.01492283950617284,
+      "temporalPixelsGt3Pct": 0.0925925925925926,
+      "shaderPrograms": 23
+    },
+    "meanBeforeAfterRGB": 0.014169921875
+  },
+  {
+    "case": "world",
+    "base": {
+      "temporalMeanRangeRGB": 3.3079347491535858,
+      "temporalPixelsGt3Pct": 46.62973222530009,
+      "shaderPrograms": 25
+    },
+    "new": {
+      "temporalMeanRangeRGB": 0.014232071406586642,
+      "temporalPixelsGt3Pct": 0.07017543859649122,
+      "shaderPrograms": 25
+    },
+    "meanBeforeAfterRGB": 1.3638758680555556
+  },
+  {
+    "case": "dry",
+    "base": {
+      "temporalMeanRangeRGB": 0.060648148148148145,
+      "temporalPixelsGt3Pct": 0.018518518518518517,
+      "shaderPrograms": 23
+    },
+    "new": {
+      "temporalMeanRangeRGB": 0.009737654320987655,
+      "temporalPixelsGt3Pct": 0.018518518518518517,
+      "shaderPrograms": 23
+    },
+    "meanBeforeAfterRGB": 0.014924045138888889
+  },
+  {
+    "case": "wet",
+    "base": {
+      "temporalMeanRangeRGB": 13.876913580246914,
+      "temporalPixelsGt3Pct": 93.80555555555556,
+      "shaderPrograms": 23
+    },
+    "new": {
+      "temporalMeanRangeRGB": 14.41266975308642,
+      "temporalPixelsGt3Pct": 96.23611111111111,
+      "shaderPrograms": 23
+    },
+    "meanBeforeAfterRGB": 0.01529152199074074
+  }
+]

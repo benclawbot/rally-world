@@ -1,0 +1,16 @@
+{
+  "poseChecks": 168,
+  "actualArcDegrees": 180.31,
+  "peakAngularSpeed": 5.55,
+  "newParkMaxVisibleHeightMetres": 0.061,
+  "oldParkMaxVisibleHeightMetres": 0.311,
+  "testedDrops": 6835,
+  "removed": 5243,
+  "expected": 5243,
+  "unwipedExpected": 0,
+  "clearedAreaPct": 76.71,
+  "oldClearedAreaPct": 55.39,
+  "centralDrivingGlassPct": 86.82,
+  "oldCentralDrivingGlassPct": 71.67,
+  "untouchedSidePaneBeads": 100
+}

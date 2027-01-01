@@ -1,0 +1,34 @@
+[
+  {
+    "time": 0.12,
+    "rate": 0,
+    "angle": -1.6,
+    "motor": "parked",
+    "water": 0,
+    "draws": 185
+  },
+  {
+    "time": 0.65,
+    "rate": 0,
+    "angle": -1.6,
+    "motor": "parked",
+    "water": 0,
+    "draws": 92
+  },
+  {
+    "time": 1.12,
+    "rate": 0,
+    "angle": -1.6,
+    "motor": "parked",
+    "water": 0,
+    "draws": 92
+  },
+  {
+    "time": 1.61,
+    "rate": 0,
+    "angle": -1.6,
+    "motor": "parked",
+    "water": 0,
+    "draws": 92
+  }
+]

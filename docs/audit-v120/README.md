@@ -1,0 +1,13 @@
+# V120 — Sunny cockpit windshield fix
+
+The previous shader independently evaluated the wet wiper sweep using the absolute game clock, including the persistent fringe outside the rubber arc, even when the actual motor was parked and the water particle buffer empty. This produced moving refraction, brightness changes, and a thin water arc in clear weather.
+
+The glass pass now receives one vec4 of real water/motor state, including the motor clock from the same physical blade. Synthetic wet sweep/fringe, transient scratch glare, and refraction require actual precipitation and cycling/finishing motor. A parked motor cannot generate a sweep. Sunny dry panes do not sample the drop or wiper inputs, and the invisible parked-wiper draw is skipped. Genuine residual droplets after a storm still dry naturally; a finishing motor can finish its physical return. Actual snow/rain wiper movement, cockpit, glass tint, roads and existing effects are preserved. No additional sampler, pass or texture asset.
+
+## Verification
+
+- 2,222 sunny/transition state checks, 181 wet ticks; 33 finishing ticks then 987 parked ticks. Dry starts contain zero physical drops or sweep. Existing actual wiper contact suite: 168 mount/pose checks; all 5,243 expected contacts removed, 100 side-pane beads retained.
+- Matched production render command streams in native Mesa EGL/GLES3 for sunny Finland, dry snowy Turini, rainy Sweet Lamb and sunny Pinehaven Open World, 4 sampled physical motor phases per fixture at 1280×720. 23/25 programs linked; no GL errors. Clear Open World ROI on stationary road: temporal RGB range 3.308→0.014 per channel; pixels varying by >3 RGB levels **46.63%→0.07%**. Remaining natural scene variation not disabled. Rain stays visibly active, actual moving blade retained.
+- Actual dry cockpit draw count drops by two (parked blade groups), no added draw pass. User hardware retest remains recommended.
+- Native frames: [sunny and rain comparison](sunny-and-rain-native.jpg). [Measured comparison data](native-glass-comparison.json).
+- Reproduce from V119 with `python tools/audit-v120/fix-glass.py dist/rally.js`, `node tools/audit-v120/test-glass.cjs` and `node tools/test_wiper_v45.cjs`. For rendering: `QA_GLASS_V120=dry RALLY_WIDTH=1280 RALLY_HEIGHT=720 RALLY_RENDER_SCALE=.75 RALLY_HDR_PROFILE=1 RALLY_SEAT=driver node tools/audit-v120/trace-glass.cjs 530 /tmp/dry dist/rally.js ouninpohja`; replay with `python tools/audit-v119/replay-benchmark.py /tmp/dry`. For world add QA_WORLD=1, WORLD_X=-11246, WORLD_Z=-2602, QA_WORLD_WORKERS=1 and use station 0. For actual wet use QA_GLASS_V120=wet and sweet-lamb.
