@@ -1,0 +1,322 @@
+--- V128
++++ V129
+@@ -4936,7 +4936,7 @@
+  highlight=keyLight*(distribution*smith*fres*nl*visibility);
+  }`);
+   if(n)src=src.replace('uniform vec4 worldRad,worldSkyDrift;','/* RW_LIGHT_PERF_V64 */ uniform vec4 worldRad,worldSkyDrift;');
+-  src=src.replaceAll('textureLod(groundMap,P.xy*.12,3.).rgb','textureLod(groundMap,vec2(.5,0.)+(vec2(8.)+fract(P.xy*.12)*(float(textureSize(groundMap,0).x)*.5-16.))/float(textureSize(groundMap,0).x),3.).rgb');
++  src=src.replace(/rwVarietyBounceV129\(P\.xy\*\.12,\d+\)/g,'rwVarietyBounceV129(P.xy*.12,1)');
+   return src;
+  }
+  return {shade};
+@@ -4978,7 +4978,7 @@
+ const RallyWorldLightingV63=(()=>{
+  /* QWANTANI_SKIES_V63 */ const atlas='openworld/world-skylight-five-v63.png';
+  const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),mix=(a,b,t)=>a+(b-a)*t,ss=(a,b,x)=>{let t=clamp((x-a)/(b-a));return t*t*(3-2*t)},three=(a,b,t)=>a.map((v,i)=>mix(v,b[i],t));
+- function maps(m){const out={...m,skyMap:atlas,groundMap:"openworld/world-macro-ground-v110.webp"};delete out.skyRadiance;return out;}
++ function maps(m){const out={...m,skyMap:atlas,groundMap:"openworld/terrain-variety-v129.webp"};delete out.skyRadiance;return out;}
+  function calibrate(w,pos){
+   const bm=pos.world?.biomeMix?.(pos.x||0,pos.z||0)||{},snow=clamp(Math.max(bm.snow||0,w.snowCover*.82)),desert=clamp((bm.desert||0)+(bm.canyon||0));
+   const cloud=ss(.25,.91,w.cover),z=w.sun[2],day=w.daylight,high=ss(.025,.48,z),sunUp=ss(.001,.135,z),dusk=(1-ss(.06,.42,z))*ss(-.19,-.005,z);
+@@ -8647,7 +8647,7 @@
+ const textureSets={"common":{"peopleMap":"scenery/fans-add49c8d852fa6.webp","vergeMap":(typeof location!=="undefined"&&new URLSearchParams(location.search).get("procTrees")!=="0"?"ph-verge-ferns-v110-d9b27470b51e6759.webp":"scenery/tufts-bb29308ff82cc119.webp"),"rockMap":"scenery/stone-6a65085fccd80e.webp","shingleMap":"scenery/shingle-3f5f5cf461f030.webp","houseScan":"scenery/architecture-detail-ground-v66.webp"},"stages":{"fir":{"skyMap":"scenery/sky-fir-50f8ffaddf42a7.jpg","skyRadiance":"scenery/radiance-fir-bd5922c06500b9.png","roadScan":"scenery/worn_asphalt-b3806a37d4c7cd.jpg","groundMap":"scenery/leaves_forest_ground-93e26a4cdb258c.webp"},"fin":{"skyMap":"scenery/sky-fin-1fdccfc7c45db0.jpg","skyRadiance":"scenery/radiance-fin-16f8cd0ef9a1c6.png","roadScan":"scenery/gravel_road-3876f62cee93e7.jpg","groundMap":"scenery/aerial_grass_rock-dd6e57b77ce3d2.webp"},"por":{"skyMap":"scenery/sky-por-445ff3f44f3e83.jpg","skyRadiance":"scenery/radiance-por-34720c3359de80.png","roadScan":"scenery/gravelly_sand-76adbb7f6c2122.jpg","groundMap":"scenery/aerial_grass_rock-dd6e57b77ce3d2.webp"},"sar":{"skyMap":"scenery/sky-sar-b9f97342922448.jpg","skyRadiance":"scenery/radiance-sar-37d35f59402bc7.png","roadScan":"scenery/rocky_trail_02-9ccf4592ef94ac.jpg","groundMap":"scenery/dry_ground_rocks-93b2e436351d10.webp"},"alp":{"skyMap":"scenery/sky-alp-bb16ae47408209.jpg","roadScan":"scenery/worn_asphalt-b3806a37d4c7cd.jpg","groundMap":"scenery/stone-6a65085fccd80e.webp"},"swe":{"skyMap":"scenery/sky-swe-9995ec58883e95.jpg","skyRadiance":"scenery/radiance-swe-0e2b82f183ddf9.png","roadScan":"scenery/snow_04-8961135a63822c.jpg","groundMap":"scenery/snow_03-32f93f1a0835c1.webp"},"ger":{"skyMap":"scenery/sky-ger-b1f4138add7307.jpg","skyRadiance":"scenery/radiance-ger-e2e597c1dfd883.png","roadScan":"scenery/worn_asphalt-b3806a37d4c7cd.jpg","groundMap":"scenery/aerial_grass_rock-dd6e57b77ce3d2.webp"},"wal":{"skyMap":"scenery/sky-wal-badf11ae6e2392.jpg","skyRadiance":"scenery/radiance-wal-62d21dedebc44e.png","roadScan":"scenery/brown_mud_rocks_01-c45abe0b8ceddc.jpg","groundMap":"scenery/aerial_grass_rock-dd6e57b77ce3d2.webp"}}};
+ function maps(stage){
+  const k=stage?.typ||"fir";
+- const selectedMaps={...textureSets.common,...textureSets.stages[k],...(!stage?.world&&["fin","por","wal","ger"].includes(k)?{groundMap:"openworld/world-macro-ground-v110.webp"}:{}),...(stage?.world?{roadScan:"openworld/world-surfaces-cc0-v66.webp",houseScan:"scenery/architecture-detail-cc0-v63.webp"}:{})};return stage?.world?RallyWorldLightingV63.maps(selectedMaps):selectedMaps;
++ const selectedMaps={...textureSets.common,...textureSets.stages[k],groundMap:"openworld/terrain-variety-v129.webp",...(stage?.world?{roadScan:"openworld/world-surfaces-cc0-v66.webp",houseScan:"scenery/architecture-detail-cc0-v63.webp"}:{})};return stage?.world?RallyWorldLightingV63.maps(selectedMaps):selectedMaps;
+ }
+ // Sun vector in game space, skylight in shadow, direct gain, aerial tint,
+ // extinction, panorama rotation. The overcast stages use a broad high light.
+@@ -9094,6 +9094,56 @@
+ 
+ // Surface zones are the tyre model's zones. Only wear, exposed aggregate
+ // and micro-reflections move across their boundaries.
++/* RALLY_TERRAIN_ATLAS_V129: bounded, shared sixteen-chart CC0 diffuse atlas.
++   UVs are in physical world metres; no camera-seeded or per-vertex random.
++   The original groundMap slot is retained and unresolved scan frequencies
++   fade to each chart's measured colour mean, not adjacent charts. */
++const terrainAtlasGLSLV129=`
++const vec3 rwTerrainMeansV129[16]=vec3[16](
++vec3(0.313100,0.308109,0.107564),
++vec3(0.568330,0.530455,0.364445),
++vec3(0.381122,0.313459,0.154819),
++vec3(0.528262,0.528581,0.577702),
++vec3(0.430611,0.378043,0.241889),
++vec3(0.675100,0.579282,0.474951),
++vec3(0.630998,0.502270,0.342274),
++vec3(0.424540,0.418621,0.339854),
++vec3(0.483381,0.370038,0.253017),
++vec3(0.307977,0.250073,0.121645),
++vec3(0.679273,0.640226,0.587160),
++vec3(0.293675,0.268502,0.175539),
++vec3(0.648986,0.647436,0.655764),
++vec3(0.725107,0.715571,0.709247),
++vec3(0.499131,0.420925,0.341734),
++vec3(0.583663,0.453467,0.305726)
++);
++vec3 rwTerrainMeanV129(int tile){return rwTerrainMeansV129[clamp(tile,0,15)];}
++float rwTerrainScaleV129(int tile){
++ if(tile==8)return .055;
++ if(tile==9)return .025;
++ if(tile==11)return .095;
++ return tile==6||tile==14?.43:.38;
++}
++vec2 rwTerrainUVV129(vec2 p,int tile){
++ vec2 cell=vec2(float(tile%4),float(tile/4));
++ return cell*.25+vec2(.00390625)+fract(p)*.2421875;
++}
++vec3 rwVarietyGroundV129(vec2 p,int tile){
++ vec2 gx=dFdx(p),gy=dFdy(p);
++ float f=max(length(gx),length(gy));
++ vec3 mean=rwTerrainMeanV129(tile);
++ if(f>=.34)return mean;
++ float k=min(1.,.023/max(f,.001));
++ return mix(textureGrad(groundMap,rwTerrainUVV129(p,tile),gx*.2421875*k,gy*.2421875*k).rgb,
++            mean,smoothstep(.10,.34,f));
++}
++vec3 rwVarietyBounceV129(vec2 p,int tile){
++ return textureLod(groundMap,rwTerrainUVV129(p,tile),3.).rgb;
++}
++`;
++const terrainStageBaseV129={fir:1,fin:0,por:0,sar:15,alp:2,swe:3,ger:0,wal:0};
++const terrainStageChoicesV129={fir:[6,14,7],fin:[4,5,6],por:[4,5,10],sar:[10,8,9],alp:[9,7,13],swe:[12,13,9],ger:[4,5,6],wal:[4,6,8]};
++
+ function roadShader(k){
+  const tints={fir:[.209,.218,.23],fin:[.70,.625,.536],por:[.77,.661,.512],sar:[.746,.594,.413],
+   ger:[.292,.303,.312],swe:[.84,.885,.92],wal:[.354,.317,.27],alp:[.297,.301,.309]};
+@@ -9113,7 +9163,7 @@
+   float pools=smoothstep(.519,.712,layerMask);
+   water=clamp(.385+.44*pools+.21*layerMask+.12*(scan.g-.5)-.45*spill,.08,.96);
+   smoothFilm=pools;
+-  vec3 leaves=texture(groundMap,P.xy*.468).rgb;
++  vec3 leaves=rwVarietyGroundV129(P.xy*.468,1);
+   c=mix(c,leaves*vec3(.72,.646,.55),spill*.82);
+   c*=.95+.086*C.r;
+  `,
+@@ -9179,7 +9229,9 @@
+ in vec3 P,N,C;
+ in vec2 uv;
+ uniform vec4 eye,info,drive;
+-uniform sampler2D mirrorTex,asphalt,grit,soil,shingleMap,roadScan,groundMap;${(k==="fir"||k==="ger"||k==="alp"||k==="por")?`
++uniform sampler2D mirrorTex,asphalt,grit,soil,shingleMap,roadScan,groundMap;
++${terrainAtlasGLSLV129}
++${(k==="fir"||k==="ger"||k==="alp"||k==="por")?`
+ // RW_ASPHALT_COVERAGE_102. Integrate the physical band over this pixel,
+ // so a far-away 4 cm seal occupies a fraction of the pixel instead of
+ // growing to a full-width dark line. The narrow width floor is artist softness.
+@@ -9618,20 +9670,20 @@
+  const dirt={fin:[.632,.573,.486],por:[.682,.539,.383],sar:[.679,.538,.411],
+   wal:[.347,.303,.256],fir:[.244,.197,.144],ger:[.467,.438,.365],swe:[.513,.527,.531],alp:[.375,.372,.362]}[k];
+  return `
+-  ${k==="fin"||k==="por"||k==="wal"||k==="ger"?`
+-  vec2 rwGroundP=mat2(.782,.623,-.623,.782)*P.xy*.117;
+-  vec3 landSample=textureGrad(groundMap,(vec2(8.)+fract(rwGroundP)*(float(textureSize(groundMap,0).x)*.5-16.))/float(textureSize(groundMap,0).x),dFdx(rwGroundP)*(.5-16./float(textureSize(groundMap,0).x)),dFdy(rwGroundP)*(.5-16./float(textureSize(groundMap,0).x))).rgb;
+- `:`vec3 landSample=texture(groundMap,P.xy*${k==="fir"?".46":k==="sar"?".236":k==="swe"?".282":".086"}).rgb;`}
+   vec3 gr=texture(grit,P.xy*.046).rgb;
+   vec3 clods=texture(shingleMap,P.xy*.369+.069*gr.rg).rgb;
+   vec3 grain=texture(grit,P.xy*1.36).rgb;
+-  // Actual scan detail at a second rotated scale; break the huge repeated
+-  // landscape texel into metre-sized soil, leaf litter and rock mottling.
+   vec2 diagonal=mat2(.782,.623,-.623,.782)*P.xy;
+-  ${k==="fin"||k==="por"||k==="wal"||k==="ger"?`
+-  vec2 rwDetailP=diagonal*.49+.116*gr.rb;
+-  vec3 detail=textureGrad(groundMap,vec2(.5,0.)+(vec2(8.)+fract(rwDetailP)*(float(textureSize(groundMap,0).x)*.5-16.))/float(textureSize(groundMap,0).x),dFdx(rwDetailP)*(.5-16./float(textureSize(groundMap,0).x)),dFdy(rwDetailP)*(.5-16./float(textureSize(groundMap,0).x))).rgb;
+- `:`vec3 detail=texture(groundMap,diagonal*${k==="fir"?".68":k==="swe"?".94":k==="alp"?".72":".49"}+.116*gr.rb).rgb;`}
++  vec2 rwGroundP=diagonal*.117;
++  vec3 landSample=rwVarietyGroundV129(rwGroundP,${terrainStageBaseV129[k]});
++  float rwAtlasMoist=C.g>1.5?clamp(C.g-2.,0.,1.):gr.g;
++  float rwAtlasRock=C.b>1.5?clamp(C.b-2.,0.,1.):.32;
++  float rwAtlasSlope=1.-smoothstep(.48,.93,abs(n.z));
++  float rwAtlasFacies=clamp(.46*gr.r+.22*gr.g+.22*(1.-rwAtlasMoist)+.13*rwAtlasRock+.15*rwAtlasSlope,0.,.999);
++  int rwAtlasTile=rwAtlasFacies<.37?${terrainStageChoicesV129[k][0]}:rwAtlasFacies<.61?${terrainStageChoicesV129[k][1]}:${terrainStageChoicesV129[k][2]};
++  float rwAtlasCert=smoothstep(.014,.09,min(abs(rwAtlasFacies-.37),abs(rwAtlasFacies-.61)));
++  vec3 rwPhotograph=rwVarietyGroundV129(diagonal*rwTerrainScaleV129(rwAtlasTile)+.116*gr.rb,rwAtlasTile);
++  vec3 detail=mix(landSample,rwPhotograph,rwAtlasCert);
+   vec3 soilDetail=texture(soil,P.xy*.71+.078*gr.gb).rgb;
+   float coarse=luminance(landSample),detailLum=luminance(detail);
+   float soilLum=luminance(soilDetail);
+@@ -9767,6 +9819,14 @@
+    c*=mix(vec3(1.),mix(vec3(1.06,1.037,.88),vec3(.91,.98,.88),dampSite),faciesBank*.28*microIsland);
+   `}
+ 
++  // Eleven additional actual diffuse scans: preserve climate lighting and existing
++  // PBR normals, vary the physical substrate with measured colour and texture.
++  if(d<180.){
++   vec3 rwPhotoMean=rwTerrainMeanV129(rwAtlasTile);
++   float rwPhotoAmount=rwAtlasCert*(.28+.28*faciesBank)*(1.-smoothstep(38.,180.,d));
++   vec3 rwPhotoRatio=clamp(rwPhotograph/max(vec3(.075),rwPhotoMean),vec3(.47),vec3(1.63));
++   c*=mix(vec3(1.),rwPhotoRatio,rwPhotoAmount);
++  }
+   // POLYHAVEN_STAGE_TERRAIN_V63: additional measured detail only on
+   // off-road ground, never the stage-specific roadway material. Existing
+   // stage colors, snowline, erosion masks and sun remain authoritative.
+@@ -10116,6 +10176,7 @@
+ uniform vec4 eye,drive,plane,info;
+ uniform int passKind;
+ uniform sampler2D forestMap,vergeMap,grit,trees,groundMap;
++${terrainAtlasGLSLV129}
+ out vec4 pixel;
+ ${sceneryLight(k)}
+ void main(){
+@@ -10164,7 +10225,7 @@
+  float shadow=sceneryVisibility(P,n,passKind);
+  float blade=smoothstep(.046,.46,m.g)*m.a;
+  vec3 flux=incident(P,n,shadow,tuft==1?.83:.52);
+- if(passKind==0)flux+=scanBounce(textureLod(groundMap,${k==="fin"||k==="por"||k==="wal"||k==="ger"?"vec2(.5,0.)+(vec2(8.)+fract(P.xy*.12)*(float(textureSize(groundMap,0).x)*.5-16.))/float(textureSize(groundMap,0).x)":"P.xy*.12"},3.).rgb,n,shadow);
++ if(passKind==0)flux+=scanBounce(rwVarietyBounceV129(P.xy*.12,${terrainStageBaseV129[k]}),n,shadow);
+  // Real alpha-cut foliage, not a glowing outline: scatter appears inside
+  // the blade where light arrives from behind, not in bark or sky pixels.
+  if(tuft!=1)flux+=leafFlux(n,ray/d,shadow,blade);
+@@ -10222,6 +10283,7 @@
+    ${src.slice(end,tail)}`;
+   return src.slice(0,before).replace("void main(){",`
+ uniform sampler2D groundMap,shingleMap,rockMap,peopleMap;
++${terrainAtlasGLSLV129}
+ ${plants?"":"flat in vec2 fanStyle;"}
+ ${sceneryLight(k)}
+ ${plants?"":carShadowGLSL}
+@@ -10281,7 +10343,7 @@
+  vec3 normal=tag==2&&n.z<.0?-n:n;
+  float direct=sceneryVisibility(P,normal,passKind);
+  vec3 flux=incident(P,normal,direct,${plants?"tag==3?.76:.30":"tag==30?.82:.19"});
+- if(passKind==0||passKind==1)flux+=scanBounce(textureLod(groundMap,${k==="fin"||k==="por"||k==="wal"||k==="ger"?"vec2(.5,0.)+(vec2(8.)+fract(P.xy*.12)*(float(textureSize(groundMap,0).x)*.5-16.))/float(textureSize(groundMap,0).x)":"P.xy*.12"},3.).rgb,normal,direct);
++ if(passKind==0||passKind==1)flux+=scanBounce(rwVarietyBounceV129(P.xy*.12,${terrainStageBaseV129[k]}),normal,direct);
+  ${plants?"if(tag==3)flux+=leafFlux(normal,ray/max(d,.001),direct,smoothstep(.034,.40,luminance(c)));":""}
+  c=sceneryDiffuse(c,flux);
+  c=phMaterialResponse(c,normal,-normalize(ray),direct);
+@@ -16127,7 +16189,7 @@
+  boot?.onClose?.(()=>{clearTimeout(phase.timer);ctrl.abort();});
+ }
+ function fullTexturePriorityV119(file){
+- return /world-surfaces|worn_asphalt|gravel_road|gravelly_sand|rocky_trail|snow_04|brown_mud_rocks/.test(file)?0:/world-macro-ground|leaves_forest_ground|dry_ground_rocks|snow_03/.test(file)?1:2;
++ return /world-surfaces|worn_asphalt|gravel_road|gravelly_sand|rocky_trail|snow_04|brown_mud_rocks/.test(file)?0:/terrain-variety|world-macro-ground|leaves_forest_ground|dry_ground_rocks|snow_03/.test(file)?1:2;
+ }
+ globalThis.rallyFullTexturesV119=fullTextureStatsV119;
+ async function fullTextureVerifyV119(bytes,meta){
+@@ -19378,17 +19440,7 @@
+ // V110 natural ground: four CC0 photographed diffuse surfaces in a single
+ // existing groundMap slot. Clamp derivatives at chart edges, and gently
+ // average unresolved detail rather than repeating oversized pixels.
+-vec3 rwNaturalGround(vec2 p,int tile){
+- vec2 cell=vec2(float(tile%2),float(tile/2));
+- vec2 atlasSize=vec2(textureSize(groundMap,0));float spanPx=atlasSize.x*.5-16.;
+- vec2 q=(cell*atlasSize.x*.5+8.+fract(p)*spanPx)/atlasSize;
+- vec2 gx=dFdx(p),gy=dFdy(p);float f=max(length(gx),length(gy));
+- vec3 mean=tile==0?vec3(0.313263,0.307538,0.110098):tile==1?vec3(0.567772,0.529465,0.365520):tile==2?vec3(0.381607,0.312229,0.156798):vec3(0.528602,0.527031,0.578675);
+- if(f>.34)return mean;
+- float k=min(1.,.023/max(f,.001));
+- return mix(textureGrad(groundMap,q,gx*(spanPx/atlasSize.x)*k,gy*(spanPx/atlasSize.x)*k).rgb,mean,smoothstep(.10,.34,f));
+-}
+-
++vec3 rwNaturalGround(vec2 p,int tile){return rwVarietyGroundV129(p,tile);}
+ // RW_ASPHALT_COVERAGE_102. Integrate the physical band over this pixel,
+ // so a far-away 4 cm seal occupies a fraction of the pixel instead of
+ // growing to a full-width dark line. The narrow width floor is artist softness.
+@@ -19650,6 +19702,15 @@
+ // Continuous planar -> escarpment projection: cliffs show vertical geology
+ // instead of elongating tiny horizontal texels down a wall.
+ vec3 stone=rwNaturalGround(landCross*(q+warp*18.)*.052+phase,2);
++ // Steep, sheltered soil-bearing slopes expose actual mossy rock, while
++ // bare high ridges and hot canyon walls reveal the surveyed rocky terrain.
++ if(slope>.28&&span<1.40){
++  float rwLitho=smoothstep(.28,.80,.55*dryRidge+.24*steep+.21*landPatch);
++  int rwStoneTile=rwLitho>.51?9:7;
++  float rwStoneCert=smoothstep(.015,.15,abs(rwLitho-.51));
++  vec2 rwStoneUV=vec2(dot(q,vec2(.859,.512)),P.z)*rwTerrainScaleV129(rwStoneTile)+phase*.31;
++  stone=mix(stone,rwNaturalGround(rwStoneUV,rwStoneTile),rwStoneCert*smoothstep(.28,.60,slope)*(1.-smoothstep(.5,1.4,span))*.86);
++ }
+ // V66 chooses real paired near-ground scans inside the temperate facies.
+ vec2 phFace=vec2(dot(q,vec2(.859,.512)),P.z)*vec2(.040,.056)+phase*.34;
+ vec4 phCliff=worldScan4(phFace,16);
+@@ -19684,9 +19745,16 @@
+ 
+  // WRC Ouninpohja: 11.63 m aerial grass scan, 2.04 m diagonal detail.
+  vec3 field=rwNaturalGround(landCross*(q+warp*31.)*.044+phase*.53,0);
+- vec3 detail=worldScan(diagonal*.49+phase,6);
++ float rwGrassChoice=clamp(.64*dryRidge+.21*ecoMeadow+.15*tuft,0.,1.);
++ int rwGrassTile=rwGrassChoice>.51?5:4;
++ float rwGrassCert=smoothstep(.014,.13,abs(rwGrassChoice-.51));
++ vec3 detail=mix(field,rwNaturalGround(diagonal*rwTerrainScaleV129(rwGrassTile)+phase,rwGrassTile),rwGrassCert);
+  // Leaf fragments stay at Fir Pass scale, not giant tan spots at the horizon.
+- vec3 leaves=rwNaturalGround(landCross*q*.32+phase*.62,1);
++ float rwLitterChoice=smoothstep(.22,.75,.53*moisture+.25*forest+.22*hummock);
++ int rwLitterTile=rwLitterChoice>.48?6:14;
++ float rwLitterCert=smoothstep(.018,.13,abs(rwLitterChoice-.48));
++ vec3 leaves=rwNaturalGround(landCross*q*.32+phase*.62,rwLitterTile);
++ leaves=mix(rwTerrainMeanV129(1),leaves,rwLitterCert);
+  float blade=landLuma(field),seedHeads=landLuma(detail),litter=landLuma(leaves);
+  float thin=landCover(.50*mass+.28*hummock+.22*landPatch+.23*lightSide,.41,.65,aa);
+  float wet=landCover(.44*(1.-mass)+.32*hummock+.24*landPatch-.19*lightSide,.49,.71,aa);
+@@ -19702,6 +19770,11 @@
+  vec3 grass=mix(vec3(.15,.227,.10),vec3(.326,.408,.188),growth);
+  vec3 measured=field*vec3(.97,1.23,1.53)+vec3(.012,.012,.025);
+  grass=mix(grass,measured,.68);
++ // New grass photographs: patchy straw and turf structure at a metre scale,
++ // retaining broad regional vegetation colour and the existing PBR normals.
++ vec3 rwGrassMean=rwTerrainMeanV129(rwGrassTile);
++ vec3 rwGrassRatio=clamp(detail/max(vec3(.075),rwGrassMean),vec3(.46),vec3(1.65));
++ grass=mix(grass,grass*rwGrassRatio,.43*rwGrassCert*(.30+.70*nearDetail));
+  grass*=mix(vec3(1.),vec3(1.10,.99,.84),thin*.53);
+  vec3 moss=mix(vec3(.12,.20,.087),vec3(.25,.32,.15),growth);
+  grass=mix(grass,moss,wet*(.54+.30*forest));
+@@ -19719,6 +19792,14 @@
+ 
+  vec3 humus=mix(vec3(.19,.15,.11),leaves*vec3(.69,.66,.58),.78);
+  vec3 earth=mix(vec3(.31,.257,.194),shingle*vec3(.94,.88,.81),.54)*(.76+.46*pebble);
++ // Earth and dry-grass photographs show through the turf; retain normal and height paths.
++ float rwSoilCover=smoothstep(.10,.48,soil)*(1.-smoothstep(.82,2.2,span));
++ // Reuse the existing measured turf/dry-soil detail tap. Do not add
++ // another texture sample on the terrain's busiest shader.
++ earth=mix(earth,detail*vec3(.82,.80,.75),rwSoilCover*.48);
++ float rwLivingMeadow=smoothstep(.29,.68,.44*moisture+.31*hummock+.25*landPatch)*(1.-.62*thin);
++ grass*=mix(vec3(1.),vec3(.83,1.09,.89),rwLivingMeadow*.73);
++
+  vec3 turf=mix(grass,humus,duff*(.38+.54*forest));
+  // Original macro grass/soil/duff and V65 elevation-derived facies remain
+  // the base. Real close-scale layer selection below supplies substrate.
+@@ -19810,7 +19891,7 @@
+  float canyonShare=clamp(canyon/arid,0.,1.);
+  // WRC Monte Lerno: dry ground/rocks at 4.24 m, packed gravelly sand
+  // height, shingle at 2.71 m. The two RGB mineral scans below are colour.
+- vec3 reg=worldScan(q*.236+phase*.6,8);
++ vec3 reg=rwNaturalGround(q*.236+phase*.6,15);
+  vec3 sandPack=worldScan(diagonal*.49+phase,2);float sandG=sandPack.g,regL=landLuma(reg);
+  // In the lee: long deposited sand tongues. Runnels and fans are noisy
+  // flow fields with branching width change, not periodic sine stripes.
+@@ -19834,6 +19915,13 @@
+  sand*=.88+.12*phSand.a;
+  vec3 earth=mix(ochre,reg*vec3(1.11,1.01,.91),.56);
+  vec3 fan=mix(shingle*vec3(1.10,.98,.81),reg*vec3(.80,.89,1.02),.32);
++ if(span<1.80){
++  float rwDeposit=clamp(.55*pDepos+.30*wash+.15*moisture,0.,1.);
++  int rwDryTile=rwDeposit>.50?11:10;
++  float rwDryCert=smoothstep(.015,.13,abs(rwDeposit-.50));
++  vec3 rwDry=rwNaturalGround(landCross*q*rwTerrainScaleV129(rwDryTile)+phase,rwDryTile);
++  fan=mix(fan,rwDry*vec3(1.06,.99,.88),.68*rwDryCert*(1.-smoothstep(.65,1.8,span)));
++ }
+  // Deposited sand is interrupted by coarse deflation pavement. The
+  // photographed coarse scan shears its edge rather than random pixel grit.
+  float pebbly=landCover(.36*(1.-mass)+.23*(1.-hummock)+.23*landPatch+.18*tuft+.20*wash+.24*(pebble-.425),.47,.70,aa);
+@@ -19901,7 +19989,7 @@
+ if(snow>.00001||alpine>.00001){
+  // Vargåsen 03 scan uses 0.282 cycles/m, 0.94 diagonal, not coloured
+  // procedural speckles. Only the disturbed/exposed facets use its dark rock.
+- vec3 blanket=rwNaturalGround(landCross*(q+warp*22.)*.052+phase*.43,3),bits=worldScan(diagonal*.94+phase,5);
++ vec3 blanket=rwNaturalGround(landCross*(q+warp*22.)*.025+phase*.43,3),bits=worldScan(diagonal*.94+phase,5);
+  float snowL=landLuma(blanket)*.75+.20,crystal=landLuma(bits);
+  vec2 wind=landCross*(q+warp*73.);
+  float lee=worldNoise(wind*vec2(.014,.053)+vec2(23.3,-14.6));
+@@ -19923,6 +20011,13 @@
+  vec4 phSnowPack=worldScan4(phSnowUV,23);
+  vec3 powder=mix(vec3(.682,.757,.829),vec3(.926,.956,.985),clamp(.42+.64*(snowL-.61)+.49*settle+.13*(flute-.5),0.,1.));
+  float photoSnow=landLuma(phSnow.rgb);
++ if(span<1.2){
++  float rwSnowSite=clamp(.59*settle+.21*windward+.20*lee,0.,1.);
++  int rwSnowTile=rwSnowSite>.48?12:13;
++  vec3 rwSnowDetail=rwNaturalGround(landCross*q*.39+phase*.35,rwSnowTile);
++  float rwSnowLum=landLuma(rwSnowDetail);
++  photoSnow=mix(photoSnow,rwSnowLum,.62*smoothstep(.018,.13,abs(rwSnowSite-.48))*(1.-smoothstep(.2,1.2,span)));
++ }
+  powder*=clamp(.95+.60*(photoSnow-.64),.76,1.07);
+  vec3 crust=mix(vec3(.555,.651,.737),vec3(.792,.863,.910),clamp(.42+1.13*(snowL-.61)+.36*flute,0.,1.));
+  vec3 winter=mix(powder,crust,windward*(.91-.49*settle));
