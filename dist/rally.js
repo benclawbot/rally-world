@@ -26771,9 +26771,16 @@ function rallyTouchAxis(value){
  const v=Math.min(1,Math.max(0,(Math.abs(value)-.09)/.91));
  return Math.sign(value)*(.42*v+.58*v*v);
 }
+function rallyTouchSteerV133(value){
+ // A small linear floor prevents a numb centre; the cubic expo gives fine
+ // control through the middle while retaining full steering lock at +/-1.
+ const v=Math.min(1,Math.max(0,(Math.abs(value)-.075)/.925));
+ return Math.sign(value)*(.18*v+.82*v*v*v);
+}
 function rallyTouchVector(dx,dy){
- // Independent axes preserve full throttle while steering sharply.
- return {x:rallyTouchAxis(dx),y:rallyTouchAxis(dy)};
+ // Steering and pedals stay independent: diagonal full gas/brake + lock.
+ // Only horizontal touch input is changed; pedal response is V103 exact.
+ return {x:rallyTouchSteerV133(dx),y:rallyTouchAxis(dy)};
 }
 function rallyTouchReset(){
  const stick=V("mobile-stick"),hand=V("mobile-handbrake"),a=rallyTouchV103.stick,b=rallyTouchV103.hand;
@@ -26790,11 +26797,13 @@ function installRallyTouchV103(){
  function move(e){
   if(rallyTouchV103.stick!==e.pointerId)return;
   if(!rallyTouchAllowed()){rallyTouchReset();return}
-  e.preventDefault();const r=stick.getBoundingClientRect(),radius=Math.max(1,Math.min(r.width,r.height)*.34);
-  const dx=(e.clientX-r.left-r.width*.5)/radius,dy=(e.clientY-r.top-r.height*.5)/radius;
+  e.preventDefault();const r=stick.getBoundingClientRect(),size=Math.max(1,Math.min(r.width,r.height));
+  // Longer horizontal travel makes small thumb displacements less sensitive.
+  // Keep the familiar physical throttle/brake ratio, even in diagonal drags.
+  const dx=(e.clientX-r.left-r.width*.5)/(size*.44),dy=(e.clientY-r.top-r.height*.5)/(size*.34);
   const v=rallyTouchVector(dx,dy);rallyTouchV103.x=v.x;rallyTouchV103.y=v.y;
-  const norm=Math.max(1,Math.hypot(dx,dy));
-  stick.style.setProperty("--stick-x",dx/norm*radius+"px");stick.style.setProperty("--stick-y",dy/norm*radius+"px");
+  const norm=Math.max(1,Math.hypot(dx,dy)),visual=size*.29;
+  stick.style.setProperty("--stick-x",dx/norm*visual+"px");stick.style.setProperty("--stick-y",dy/norm*visual+"px");
  }
  stick.onpointerdown=e=>{
   if(!rallyTouchAllowed()||rallyTouchV103.stick!==null||e.button!==0)return;

@@ -4,9 +4,13 @@
 
 *Hero illustration is photorealistic concept art; the gameplay and garage images below are actual engine renders.*
 
-**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=132)** · Desktop and mobile
+**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=133)** · Desktop and mobile
 
 Explore a 576 km² open world based on the supplied map's traced road network, or race 80 full-length reconstructed special stages from nine historical WRC rallies, or keep the eight short practice stages. Formerly Fir Pass Rally; the original public URL remains valid.
+
+## V133 · More precise touch steering
+
+Larger, inward-positioned mobile joystick with longer horizontal travel and cubic steering response. Throttle/brake, gamepad, keyboard and vehicle physics remain unchanged. [Tests and layout checks](docs/audit-v133/README.md).
 
 ## V132 · World Rally: 80 full-length stages
 

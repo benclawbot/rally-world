@@ -1,0 +1,5 @@
+# V133 · Touch steering ergonomics
+
+Mobile joystick moved inward using a 7.2vw safe-area-aware inset (at the 915×413 example, left edge 15→65.9 CSS px). Landscape diameter 111.5→136.3 CSS px. Horizontal physical travel increased from 34% to 44% of stick diameter; the small center deadzone and mixed 18% linear / 82% cubic expo preserve steering lock at both endpoints while damping small and intermediate movements. At half normalized throw, steering falls from 0.307 to 0.162. Independent vertical throttle/brake response is unchanged; full throttle and full steering can still be applied simultaneously, and the independent handbrake remains unchanged.
+
+Validation: 5,024 mathematical and real input-handler checks; released-entry instrumented stage and Open World tests passed for touch, reverse, simultaneous handbrake, pause/resume, pointer cancellation, gamepad handoff and desktop keyboard/manual preference. Seven actual HTML/CSS layouts tested in Chromium (portrait and landscape, including the reported aspect ratio); screenshots are layout-only cases without rendering gameplay. Physical phone handling remains for user validation.
