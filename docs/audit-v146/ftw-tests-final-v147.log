@@ -1,0 +1,3 @@
+{"id":"finland-ss02","exactGeometry":true,"colliders":27533,"vertexCount":885204,"changedVertices":14931,"independentMasks":14931,"roadChecked":311712,"minimumIndependentGap":10.013847220739018,"cat":[9008,396,599,4928],"stats":{"sourceYear":2021,"licensor":"Finnish Food Authority / Fields of The World","changedVertices":14931,"cropCategoryVertices":[9008,396,599,4928],"excludedTreeWater":685,"excludedRoad":596,"minimumRoadGap":10.013847220739018,"sourceRasterCells":33624,"sourceParcelCount":41,"onlyColorChannel":true}}
+{"id":"finland-ss02","missing":true,"unrelated":true,"exactGeometry":true,"colliders":27533}
+{"id":"finland-ss15","missing":false,"unrelated":true,"exactGeometry":true,"colliders":15162}

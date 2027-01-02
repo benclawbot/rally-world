@@ -1,0 +1,44 @@
+{
+  "sourceFile": "https://data.source.coop/ftw/harmonized-field-data/fi/year=2021/fi-2021.parquet",
+  "sourceFileBytes": 300052954,
+  "totalRangeBytes": 7468871,
+  "rangeRequests": [
+    [
+      299987418,
+      300052953
+    ],
+    [
+      299930236,
+      300052945
+    ],
+    [
+      245077359,
+      245699438
+    ],
+    [
+      237999545,
+      244609394
+    ],
+    [
+      244868143,
+      244916837
+    ]
+  ],
+  "sourceRows": 1086365,
+  "actualRowsMatched": 73,
+  "activeParcelCount": 41,
+  "actualSourceRasterCells": 37967,
+  "materialInteriorCells": 33624,
+  "sourceAreaM2": 607472,
+  "categories": {
+    "2": 3617,
+    "0": 20303,
+    "3": 9156,
+    "1": 548
+  },
+  "maskBytes": 153664,
+  "gzipBytes": 5849,
+  "gzipSHA256": "4e696e661bc0b95da6e6273f0adac9e08050186928422046e811a607afe9688e",
+  "sourceParcelsSHA256": "6982ae0db23d8f64fb36849e7b4f5b9baae6ca45e160dd6c89bd83d5280430c4",
+  "sourceWKBSubsetSHA256": "ca7335090c4dc1e10363e92edd8578999c10144b7381a672585f523aa6cae135"
+}

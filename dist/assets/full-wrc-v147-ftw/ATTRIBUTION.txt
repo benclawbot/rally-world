@@ -1,0 +1,8 @@
+Finnish Food Authority — Finnish Crop Fields (Maatalousmaa), 2021. Source declared agricultural parcel geometry. Licensed Creative Commons Attribution 4.0 International (CC BY 4.0).
+https://www.ruokavirasto.fi/en/about-us/published-datasets/spatial-data-sets/
+https://creativecommons.org/licenses/by/4.0/
+Processed and hosted by Fields of The World (FTW) Harmonized Field Boundary Data:
+https://data.source.coop/ftw/harmonized-field-data/fi/collection.json
+https://data.source.coop/ftw/harmonized-field-data/fi/year=2021/fi-2021.json
+Source GeoParquet: https://data.source.coop/ftw/harmonized-field-data/fi/year=2021/fi-2021.parquet
+Declared source agricultural parcels, not satellite-model predictions. Bounded georeferenced extract of 73 fields by EPSG:3067 BBOX from row group 35; 41 active crop parcels retained, converted to the game local tangent coordinates. 4m raster from actual source boundaries; field-edge margins and crop appearances, row angle/spacing, color and growth are illustrative, not surveyed historical row patterns. Environmental woodland/protection and unclassified parcels excluded. Data may not match the historical rally year. Source owner/parcel block identifiers and personal metadata excluded. Derivative raster and unidentifiable local source polygons distributed under CC BY 4.0. No geometric or collision modifications.

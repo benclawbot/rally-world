@@ -1,0 +1,26 @@
+{
+  "corsica-ss13": {
+    "path": "assets/full-wrc-v146-osm/corsica-ss13.json.gz",
+    "sha256": "100c781adf7664fa5568f4748475a26a73fdc4f3dc21e3783569c1d8c4339af8",
+    "bytes": 6865,
+    "license": "ODbL-1.0"
+  },
+  "estonia-ss03": {
+    "path": "assets/full-wrc-v146-osm/estonia-ss03.json.gz",
+    "sha256": "76e57aa11c4a617ac0f18b0e77b09ec9779811d99d71c5b4ade6423184a8adc0",
+    "bytes": 1373,
+    "license": "ODbL-1.0"
+  },
+  "finland-ss15": {
+    "path": "assets/full-wrc-v146-osm/finland-ss15.json.gz",
+    "sha256": "2d0fe12e504dda4595571f1403db23228220e5c42962aa04de93d325f9648019",
+    "bytes": 3358,
+    "license": "ODbL-1.0"
+  },
+  "portugal-ss16": {
+    "path": "assets/full-wrc-v146-osm/portugal-ss16.json.gz",
+    "sha256": "b35cc121676dbdba8e24652ceed3e114f9d2f9acdb3a7f27feb3bd9b2d523db4",
+    "bytes": 1501,
+    "license": "ODbL-1.0"
+  }
+}

@@ -1016,3 +1016,6 @@ Open World retained-tile relocation, stage crowds and guarded timing shelters, m
 
 ### V145 — geographic scenery and optional GPU pipeline
 Four source-mapped ODbL scenery pilots, dynamic night window/sign illumination, opt-in measured Alpine horizon and experimental KTX2/meshoptimizer/coverage mipmaps with exact original default fallback. Gamepad access to advanced options. [Audit, matched native evidence, and limits](docs/audit-v145/README.md). Physical integrated-GPU frame timing and real browser codec validation remain unverified.
+
+## V146 — Regional geography and final graphics audit
+23 additional mapped buildings, 449.69 m source stone walls, 41 declared Finnish crop parcels. [Implementation and 28-rank evidence ledger](docs/audit-v146/README.md).

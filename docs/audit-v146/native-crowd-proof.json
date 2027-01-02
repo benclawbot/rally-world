@@ -1,0 +1,66 @@
+{
+  "stage": "monte-carlo-ss10",
+  "station": 0,
+  "sourceExactNativeTrace": true,
+  "existingNativeProgramsWithSameCrowdBranch": 3,
+  "authoredCards": 76,
+  "authoredVertices": 304,
+  "marshalAtlasCards": 15,
+  "allBottomCornersStayFixedExactlyAtAnchorZ": 152,
+  "times": [
+    0,
+    0.5,
+    1,
+    2.5
+  ],
+  "actualInfoUniformTimes": [
+    0.0,
+    1.0
+  ],
+  "nativeMovedCardsHalfSecond": 76,
+  "maxUpperMovementM": 0.08605004101991653,
+  "meanUpperMovementM": 0.04254649206995964,
+  "nativeSeedUnique": 76,
+  "allStylesImmutable": true,
+  "glErrors": 0,
+  "matchedActualEndpointCameras": {
+    "start": {
+      "nativeActualCameraEye": [
+        -5.734784962658194,
+        1.8310219638413412,
+        2.49685754761017,
+        10
+      ],
+      "actualStageStationRange": [
+        24.82358877860176,
+        27.673195885708225
+      ],
+      "actualCards": 9,
+      "marshalAtlasCards": 2,
+      "allBottomCornersStable": 18,
+      "movedAtOneSecond": 8,
+      "movedAcrossMultiplePhases": 9,
+      "maxUpperMovementM": 0.12019295990467072,
+      "meanUpperMovementM": 0.07774346321821213
+    },
+    "finish": {
+      "nativeActualCameraEye": [
+        1743.0651543865154,
+        -8227.005479459514,
+        -313.65802473454227,
+        10
+      ],
+      "actualStageStationRange": [
+        17187.06042791452,
+        17189.91046049434
+      ],
+      "actualCards": 10,
+      "marshalAtlasCards": 2,
+      "allBottomCornersStable": 20,
+      "movedAtOneSecond": 10,
+      "movedAcrossMultiplePhases": 10,
+      "maxUpperMovementM": 0.142641082406044,
+      "meanUpperMovementM": 0.08528038114309311
+    }
+  }
+}

@@ -120,7 +120,7 @@ const rallyBootV85=(()=>{
  let capture=null,shared=null;
  const base=()=>new URL('./',typeof document!=='undefined'&&document.baseURI||location.href);
  function url(input){try{const b=base(),u=new URL(typeof input==='string'?input:input?.url||String(input),b);if(u.origin!==b.origin||!u.pathname.startsWith(b.pathname))return null;
-  const p=u.pathname.slice(b.pathname.length);return /^assets\/[\w./-]+\.(?:gz|json|webp|png|jpe?g)$/i.test(p)||p==="full-wrc-stage-worker-v145.js"||/^world-geometry-worker-[\da-f]+\.js$/.test(p)||/^assets\/pace-notes-v1\/pace-voice-[a-f0-9]{16}\.ogg$/.test(p)?u.href:null;}catch{return null}}
+  const p=u.pathname.slice(b.pathname.length);return /^assets\/[\w./-]+\.(?:gz|json|webp|png|jpe?g)$/i.test(p)||p==="full-wrc-stage-worker-v146.js"||/^world-geometry-worker-[\da-f]+\.js$/.test(p)||/^assets\/pace-notes-v1\/pace-voice-[a-f0-9]{16}\.ogg$/.test(p)?u.href:null;}catch{return null}}
  function seen(input){if(capture){const u=url(input);if(u)capture.add(u)}}
  function begin(){capture=new Set()}
  function commit(id,isSwap=false){
@@ -134,7 +134,7 @@ const rallyBootV85=(()=>{
    if(isSwap&&!shared)return;
    const map=url('assets/world/map-atlas-61-v89.webp');if(map)shared=Array.from(new Set([...shared,map]));
    if(RallyWorld.enabled()){const worker=url(rallyGeometryWorkerFileV85);if(worker)shared=Array.from(new Set([...shared,worker]))}
-   else{if(RallyStage.active().fullWrc){const worker=url("full-wrc-stage-worker-v145.js");if(worker)shared=Array.from(new Set([...shared,worker]));}const voice=url("assets/pace-notes-v1/pace-voice-538d408466876a15.ogg");if(voice)shared=Array.from(new Set([...shared,voice]))}
+   else{if(RallyStage.active().fullWrc){const worker=url("full-wrc-stage-worker-v146.js");if(worker)shared=Array.from(new Set([...shared,worker]));}const voice=url("assets/pace-notes-v1/pace-voice-538d408466876a15.ogg");if(voice)shared=Array.from(new Set([...shared,voice]))}
    const urls=Array.from(new Set([...shared,...files.filter(vehicle)]));
    const q=new URL(location.href).searchParams;
    globalThis.rallyOfflineVisitV85={v:85,mode:RallyWorld.enabled()?'world':'stage',stage:RallyWorld.enabled()?'open-world':RallyStage.active().id,car:selected.id,graphics:GraphicsSettings.requested(),foliage:q.get('procTrees')==='0'?'legacy':'proc',urls};
@@ -9751,7 +9751,54 @@ if(stage.id==='finland-ss02'&&canopySourceV143?.stage===stage.id&&canopySourceV1
 }
 
  const earth=new Float32Array(floats);ofs=0;for(const p of parts){earth.set(p,ofs);ofs+=p.length;}
- return {"course.json":c,"ranges.json":ranges,"grove.json":groves,"earth.raw":earth.buffer,"grove.raw":grove.buffer,...(canopyTargetsV143?{canopyTargetsV143}:{}),fullWrcStats:{tiles:tiles.size+outer.length,vertices:floats/12,trees:groves.slice(0,10).reduce((a,b)=>a+b,0),dem:terrain.dem,highResVisualDEM:terrain.highRes,refinedDSMCells:fineOuter.size,...(canopyStatsV143?{canopyStatsV143}:{}),mappedSettlementsV138,agricultureV138,roadsideKitV143}};
+ // RW_FTW_DECLARED_FIELDS_V147: exact source parcel raster drives ONLY the
+ // colour channel of existing off-road terrain vertices after all geometry,
+ // vegetation, agricultural and physics structures have been emitted.
+ let ftwStatsV147=null;
+ const ftwSourceV147=data.ftwFieldsV147;
+ if(stage.id==='finland-ss02'&&ftwSourceV147?.version===1&&ftwSourceV147.stage===stage.id&&ftwSourceV147.license==='CC-BY-4.0'&&ftwSourceV147.sourceYear===2021&&
+    Array.isArray(ftwSourceV147.origin)&&ftwSourceV147.origin[0]===data.origin?.[0]&&ftwSourceV147.origin[1]===data.origin?.[1]&&
+    ftwSourceV147.step===4&&ftwSourceV147.width===392&&ftwSourceV147.height===392&&Number.isFinite(ftwSourceV147.minX)&&Number.isFinite(ftwSourceV147.minY)&&
+    Math.abs(ftwSourceV147.minX)<100000&&Math.abs(ftwSourceV147.minY)<100000&&typeof ftwSourceV147.mask==='string'&&ftwSourceV147.mask.length<215000){
+  const encoded=typeof atob==='function'?atob(ftwSourceV147.mask):Buffer.from(ftwSourceV147.mask,'base64').toString('binary');
+  if(encoded.length===392*392){
+   const mask=new Uint8Array(encoded.length);let valid=true;
+   for(let j=0;j<mask.length;j++){const v=encoded.charCodeAt(j);if(v>32){valid=false;break;}mask[j]=v;}
+   if(valid){
+    const changed=[0,0,0,0];let minGap=999,vertices=0,excludedTreeWater=0,excludedRoad=0;
+    for(const range of ranges){
+     if(range[2])continue; // no road or physical shoulder mesh range altered
+     const start=range[1]*12,end=start+range[3]*12;
+     if(range[6]<ftwSourceV147.minX||range[4]>ftwSourceV147.minX+1568||range[7]<ftwSourceV147.minY||range[5]>ftwSourceV147.minY+1568)continue;
+     for(let i=start;i<end;i+=12){
+      if(earth[i+11]!==2||earth[i+9]<1.99||earth[i+10]<1.99)continue;
+      const x=earth[i],y=earth[i+1],X=Math.floor((x-ftwSourceV147.minX)/4),Y=Math.floor((y-ftwSourceV147.minY)/4);
+      if(X<0||Y<0||X>=392||Y>=392)continue;
+      const code=mask[Y*392+X];if(!code)continue;
+      // Keep measured forest/water conflicts untouched; source is 2021 and
+      // geometry is intact. No foliage erased or reclassified.
+      if(earth[i+8]>.68||earth[i+8]<-.12){excludedTreeWater++;continue;}
+      // Exact route protection over every real neighbouring branch. The
+      // spatial index stores every fourth road row; inspect adjacent
+      // 1m intervals, as original roadside protection already does.
+      const bins=terrain.sp.bins,C=32,bx=Math.floor(x/C),by=Math.floor(y/C),seen=new Set();let gap=Infinity;
+      for(let u=-2;u<=2;u++)for(let v=-2;v<=2;v++)for(const k of bins.get((bx+u)*65536+by+v)||[])for(let j=Math.max(0,k-4);j<Math.min(rows.length-1,k+4);j++){
+       if(seen.has(j))continue;seen.add(j);const a=rows[j],b=rows[j+1],dx=b[0]-a[0],dy=b[1]-a[1],ll=dx*dx+dy*dy,t=clamp(((x-a[0])*dx+(y-a[1])*dy)/Math.max(ll,1e-9),0,1);
+       gap=Math.min(gap,Math.hypot(x-a[0]-dx*t,y-a[1]-dy*t)-lerp(a[5],b[5],t));
+      }
+      if(gap<10||Math.abs(earth[i+6])<12){excludedRoad++;continue;}
+      // C.r previously encodes canopy/cover, range [-1,1] on Finland; use
+      // distinguishable crop codes only on the exact source field raster.
+      // Existing C.g wetness/C.b rock, all UV/normal/position unchanged.
+      earth[i+8]=2.2+(code-1)*.075;changed[Math.floor((code-1)/8)]++;vertices++;minGap=Math.min(minGap,gap);
+     }
+    }
+    ftwStatsV147={sourceYear:2021,licensor:'Finnish Food Authority / Fields of The World',changedVertices:vertices,cropCategoryVertices:changed,excludedTreeWater,excludedRoad,minimumRoadGap:Number.isFinite(minGap)?minGap:null,sourceRasterCells:ftwSourceV147.activeRasterCells,sourceParcelCount:ftwSourceV147.actualActiveParcelCount,onlyColorChannel:true};
+   }
+  }
+ }
+
+ return {"course.json":c,"ranges.json":ranges,"grove.json":groves,"earth.raw":earth.buffer,"grove.raw":grove.buffer,...(canopyTargetsV143?{canopyTargetsV143}:{}),fullWrcStats:{tiles:tiles.size+outer.length,vertices:floats/12,trees:groves.slice(0,10).reduce((a,b)=>a+b,0),dem:terrain.dem,highResVisualDEM:terrain.highRes,refinedDSMCells:fineOuter.size,...(ftwStatsV147?{ftwStatsV147}:{}),...(canopyStatsV143?{canopyStatsV143}:{}),mappedSettlementsV138,agricultureV138,roadsideKitV143}};
 }
 function attachHeight(course,data){const t=terrainModel(course,data);course.heightAt=(x,y)=>t.height(x,y);return course;}
 G.RallyFullWRCBuilder={build,makeCourse,terrainModel,attachHeight};
@@ -9801,11 +9848,12 @@ const RallyFullWRCV132=(()=>{
   const finer=(stage.rallyId==='monte-carlo'||stage.rallyId==='corsica')?sidecarV137(stage,'assets/full-wrc-v139/manifest.json','WorldDEM-30 visual elevation'):additionalFineV140?sidecarV137(stage,'assets/full-wrc-v140/manifest.json','WorldDEM-30 regional visual elevation'):additionalFineV142?sidecarV137(stage,'assets/full-wrc-v142/manifest.json','WorldDEM-30 regional visual elevation'):null;
   const osm=stage.id==='germany-ss17'?sidecarV137(stage,'assets/full-wrc-v143-osm/manifest.json','Mapped vineyard boundaries'):null;
   const canopy=stage.id==="finland-ss02"?sidecarV137(stage,"assets/full-wrc-v143-canopy/manifest.json","Canopy stand-height estimates"):null;
-  const osmRegional=['germany-ss17','monte-carlo-ss10','spain-ss03','wales-ss13'].includes(stage.id)?sidecarV137(stage,'assets/full-wrc-v145-osm/manifest.json','Mapped regional scenery'):null;
+  const osmRegional=['germany-ss17','monte-carlo-ss10','spain-ss03','wales-ss13'].includes(stage.id)?sidecarV137(stage,'assets/full-wrc-v145-osm/manifest.json','Mapped regional scenery'):["corsica-ss13","estonia-ss03","finland-ss15","portugal-ss16"].includes(stage.id)?sidecarV137(stage,'assets/full-wrc-v146-osm/manifest.json','Additional mapped regional scenery'):null;
   const horizon=stage.id==='monte-carlo-ss09'&&RallyVisualV124.opts.horizon&&globalThis.crypto?.subtle?bytes('assets/full-wrc-horizon-v144/monte-ss09-horizon-mesh.bin.gz','430eed258fa1e0ec3b9bdf0920651f8921222e211868f2d5a66c42b490371463',6000).then(unpack).catch(error=>{console.warn('Measured horizon unavailable:',error.message);return null;}):null;
-  const results=await Promise.allSettled([route,houses,visuals,cover,finer,osm,canopy,osmRegional,horizon]);
+  const ftwFields=stage.id==='finland-ss02'?sidecarV137(stage,'assets/full-wrc-v147-ftw/manifest.json','Declared agricultural field boundaries'):null;
+  const results=await Promise.allSettled([route,houses,visuals,cover,finer,osm,canopy,osmRegional,horizon,ftwFields]);
   if(results[0].status==='rejected')throw results[0].reason;
-  const [payload,house,visualTerrain,landCover,visualTerrainHighRes,osmVineyardV143,canopyV143,osmRegionalV145]=results.map(v=>v.status==='fulfilled'?v.value:null);
+  const [payload,house,visualTerrain,landCover,visualTerrainHighRes,osmVineyardV143,canopyV143,osmRegionalV145,_horizonV144,ftwFieldsV147]=results.map(v=>v.status==='fulfilled'?v.value:null);
   if(payload.id!==stage.id||Math.abs(payload.lengthKm*1000-stage.length)>1.1)throw Error('Full stage route does not match selection');
   if(house)payload.house=house;
   if(visualTerrain)payload.visualTerrain=visualTerrain;
@@ -9814,10 +9862,11 @@ const RallyFullWRCV132=(()=>{
   if(osmVineyardV143)payload.osmVineyardV143=osmVineyardV143;
   if(canopyV143)payload.canopyV143=canopyV143;
   if(osmRegionalV145)payload.osmRegionalV145=osmRegionalV145;
+  if(ftwFieldsV147)payload.ftwFieldsV147=ftwFieldsV147;
   let assets;
   if(typeof Worker==='function'&&typeof location!=='undefined'){
    assets=await new Promise((resolve,reject)=>{
-    const w=new Worker(new URL('full-wrc-stage-worker-v145.js',location.href)),timer=setTimeout(()=>{w.terminate();reject(Error('Full stage geometry preparation timed out'));},90000);
+    const w=new Worker(new URL('full-wrc-stage-worker-v146.js',location.href)),timer=setTimeout(()=>{w.terminate();reject(Error('Full stage geometry preparation timed out'));},90000);
     function done(){clearTimeout(timer);w.terminate();}
     w.onmessage=e=>{done();if(e.data?.ok)resolve(e.data.a);else reject(Error(e.data?.error||'Full stage geometry failed'));};
     w.onerror=e=>{done();reject(Error(e.message||'Full stage worker failed'));};w.postMessage({stage,data:payload});
@@ -12319,6 +12368,36 @@ function terrainMaterial(k,fullWrc=false,region="",mappedCover=false,stageId="")
     c=mix(c,fieldV138,croppedV138*(.55+.20*edgeV138)*(1.-.58*steep));
    }
   `:""}
+  ${fullWrc&&stageId==='finland-ss02'? `
+   // RW_FTW_DECLARED_FIELDS_V147: actual field-boundary raster was baked into
+   // existing terrain vertex colors, no added sampler/texture/geometry.
+   // Source crop category is measured 2021 registration; row angle/spacing
+   // are inferred from source parcel shape and illustrative crop type.
+   float parcelBlend147=smoothstep(1.25,2.18,C.r)*smoothstep(9.,17.,abs(uv.x))*(1.-smoothstep(.34,.62,steep));
+   if(parcelBlend147>.001){
+    float encoded147=floor(max(0.,(C.r-2.2)/.075)+.5);
+    int crop147=int(clamp(floor(encoded147/8.),0.,3.));
+    float axis147=mod(encoded147,8.)*.3926990817;
+    vec2 dir147=vec2(-sin(axis147),cos(axis147));
+    float spacing147=crop147==0?.25:crop147==1?.74:crop147==2?1.9:.43;
+    float rowCoord147=dot(P.xy,dir147)/spacing147;
+    float rowPixel147=max(fwidth(rowCoord147),.0001);
+    float row147=1.-smoothstep(.16,.39,abs(fract(rowCoord147+.5)-.5));
+    row147=mix(row147,.46,smoothstep(.32,1.15,rowPixel147));
+    float organic147=rw135Noise(P.xy/14.7+vec2(8.,-2.));
+    float fine147=.78+.34*detailLum;
+    vec3 ground147=mix(vec3(.26,.21,.13),vec3(.46,.37,.24),soilLum)*(.88+.22*coarse);
+    vec3 cropA147=crop147==0?vec3(.47,.43,.16):crop147==1?vec3(.22,.37,.095):crop147==2?vec3(.25,.40,.12):vec3(.26,.40,.09);
+    vec3 cropB147=crop147==0?vec3(.62,.54,.23):crop147==1?vec3(.32,.48,.15):crop147==2?vec3(.39,.49,.18):vec3(.37,.47,.13);
+    vec3 leaves147=mix(cropA147,cropB147,.42+.36*organic147)*fine147;
+    float canopy147=crop147==2?.91:crop147==0?.81:crop147==1?.49:.70;
+    float rowStrength147=crop147==2?.028:crop147==1?.36:.13;
+    vec3 field147=mix(ground147,leaves147,clamp(canopy147+(row147-.46)*rowStrength147,0.,1.));
+    c=mix(c,field147,parcelBlend147*.86);
+    phMaterialRoughness=mix(phMaterialRoughness,.93,parcelBlend147*.66);
+   }
+  ` : "" }
+
   ${corsica140?`
    // RW_CORSICA_BANK_V140: photo leaf litter and dry grass, coherent substrate.
    float cover140=(clamp(C.r,0.,1.)*(1.-smoothstep(1.,1.24,C.r)));

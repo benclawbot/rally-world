@@ -1,0 +1,7 @@
+{"label":"valid","stage":"finland-ss02","draws":1644,"actual":true,"fieldVertices":14931,"sourceCells":33624,"priorCanopy":2135,"colliders":27533,"bootMS":11189,"urls":42}
+PASS 93 actual V117 SW precache, same-index offline host/child and real selected stage bundle checks
+{"label":"offline","stage":"finland-ss02","draws":1644,"actual":true,"fieldVertices":14931,"sourceCells":33624,"priorCanopy":2135,"colliders":27533,"bootMS":10038,"urls":42}
+{"label":"missing","stage":"finland-ss02","draws":1644,"actual":false,"priorCanopy":2135,"colliders":27533,"bootMS":7632,"urls":42}
+{"label":"corrupt","stage":"finland-ss02","draws":1644,"actual":false,"priorCanopy":2135,"colliders":27533,"bootMS":8565,"urls":42}
+{"label":"unrelated","stage":"finland-ss15","draws":687,"actual":false,"colliders":15162,"bootMS":5400,"urls":40}
+PASS actual hashed entry/real Node stage worker, integrity, valid/offline exact, missing/corrupt fallback, prior canopy and V146 source preserved, unrelated stage scoped out, SW 93 checks

@@ -1,0 +1,12 @@
+{"label":"valid","stage":"corsica-ss13","draws":1226,"actual":true,"buildings":10,"sourceLineWays":2,"wallM":47.52662668480983,"fenceM":0,"wireM":0,"fitVertexChecks":30328,"colliders":43644,"bootMS":11182,"urls":42}
+PASS 93 actual V117 SW precache, same-index offline host/child and real selected stage bundle checks
+{"label":"offline","stage":"corsica-ss13","draws":1226,"actual":true,"buildings":10,"sourceLineWays":2,"wallM":47.52662668480983,"fenceM":0,"wireM":0,"fitVertexChecks":30328,"colliders":43644,"bootMS":10975,"urls":42}
+{"label":"missing","stage":"corsica-ss13","draws":1226,"actual":false,"colliders":43644,"bootMS":10965,"urls":42}
+{"label":"corrupt","stage":"corsica-ss13","draws":1226,"actual":false,"colliders":43644,"bootMS":10073,"urls":42}
+{"label":"valid-other","stage":"estonia-ss03","draws":1268,"actual":true,"buildings":6,"sourceLineWays":0,"wallM":0,"fenceM":0,"wireM":0,"fitVertexChecks":27072,"colliders":16930,"bootMS":5590,"urls":40}
+{"label":"valid-other","stage":"finland-ss15","draws":687,"actual":true,"buildings":7,"sourceLineWays":0,"wallM":0,"fenceM":0,"wireM":0,"fitVertexChecks":18848,"colliders":15162,"bootMS":4790,"urls":40}
+{"label":"valid-other","stage":"portugal-ss16","draws":995,"actual":true,"buildings":0,"sourceLineWays":7,"wallM":402.1646196124902,"fenceM":0,"wireM":0,"fitVertexChecks":0,"colliders":8216,"bootMS":3653,"urls":40}
+{"label":"prior-V145","stage":"monte-carlo-ss10","draws":816,"actual":true,"buildings":30,"sourceLineWays":0,"wallM":0,"fenceM":0,"wireM":0,"fitVertexChecks":31944,"colliders":21738,"bootMS":6267,"urls":42}
+{"label":"rejected","stage":"finland-ss21","draws":1406,"actual":false,"colliders":18464,"bootMS":4577,"urls":38}
+{"label":"unrelated","stage":"sweden-ss09","draws":1212,"actual":false,"colliders":34070,"bootMS":7069,"urls":38}
+PASS actual hashed source-only extension + exact existing V145 Node stage worker, online/offline geographic SHA integrity, missing/corrupt fallback, pre-V146 source preserved, rejected and unrelated scope isolation, CacheStorage SW 93 checks

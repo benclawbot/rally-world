@@ -1,0 +1,5 @@
+Additional source-footprint and boundary-line regions — © OpenStreetMap contributors, ODbL 1.0.
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+https://osmfoundation.org/wiki/Licence/Attribution_Guidelines
+This separable derived database extends V145's four mapped regions without changing their original source sidecars. Each source JSON contains bounded official source geometry/IDs, exact source bbox/URL, source hash, geographic origin, license and schema. Present-day actual mapped building footprint locations and source line centers sampled only where safely accepted by unchanged V145 scenery geometry pipeline. House facade/roof/height are illustrative regional meshes, not historical architecture surveyed in 3D. Only a geographically bounded pilot per accepted stage, not full stage coverage. Raw XML contributor names/timestamps and unrelated metadata excluded; extraction script bake-osm-regional-v146.py included. Publish these derived JSON files and attribution under ODbL 1.0 alongside game.
