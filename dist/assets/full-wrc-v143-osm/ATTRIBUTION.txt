@@ -1,0 +1,17 @@
+Dhrontal mapped vineyard boundary layer
+© OpenStreetMap contributors — https://www.openstreetmap.org/copyright
+Open Database License 1.0 (ODbL): https://opendatacommons.org/licenses/odbl/1-0/
+
+This separable derived database is released under ODbL 1.0. It is NOT a
+survey of the historic 2019 rally's planting rows. The polygon boundaries are
+from an OpenStreetMap API 0.6 extract retrieved 2027-01-02. Planting direction
+is inferred from each polygon's long axis. Geometry is locally projected to
+meters in the stage origin and rounded to 2 cm precision (0.01 m coordinates).
+Source query: https://api.openstreetmap.org/api/0.6/map?bbox=6.9100,49.8292,6.9418,49.8630
+Source SHA256: 55e73232b76fe1bfcac6ec15c3ad6c435a1e42a231afc43376b593df12bf587c
+The complete derived vineyard dataset is in germany-ss17.json.gz. No unrelated
+source objects, account/user metadata or original route traces are included.
+Reproduction: tools/scenery-v143/bake-osm-vineyards.py accepts the original XML
+and the game's independent factual stage route pack. Different-date OSM data
+may naturally produce different polygons. No game content or terrain source
+is relicensed by placement of this separate layer.

@@ -1,0 +1,7 @@
+{
+  "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "planeMaxAO": 0,
+  "cornerMaxAO": 62,
+  "cornerNonzeroPixels": 294,
+  "isolatedLargeDepthStepMaxAO": 0
+}

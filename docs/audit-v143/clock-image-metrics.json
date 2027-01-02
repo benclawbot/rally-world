@@ -1,0 +1,38 @@
+[
+  {
+    "label": "14:00 / dry daylight",
+    "meanRGBChange": 5.702256944444445,
+    "pixelsGt15": 40912,
+    "upperThirdMeanBefore": 114.66474392361111,
+    "upperThirdMeanAfter": 121.11405381944445,
+    "meanBefore": 94.61280381944445,
+    "meanAfter": 99.6110792824074
+  },
+  {
+    "label": "03:00 / actual night, same route",
+    "meanRGBChange": 41.76658275462963,
+    "pixelsGt15": 85729,
+    "upperThirdMeanBefore": 102.2709375,
+    "upperThirdMeanAfter": 10.057126736111112,
+    "meanBefore": 77.39456163194444,
+    "meanAfter": 37.61934172453704
+  },
+  {
+    "label": "12:00 / rain daylight",
+    "meanRGBChange": 13.724732349537037,
+    "pixelsGt15": 84361,
+    "upperThirdMeanBefore": 116.65592013888889,
+    "upperThirdMeanAfter": 132.02262152777777,
+    "meanBefore": 90.5515017361111,
+    "meanAfter": 103.63408709490741
+  },
+  {
+    "label": "12:00 / cockpit after continuous camera switch",
+    "meanRGBChange": 6.457149884259259,
+    "pixelsGt15": 23821,
+    "upperThirdMeanBefore": 52.45424045138889,
+    "upperThirdMeanAfter": 59.243741319444446,
+    "meanBefore": 47.11972511574074,
+    "meanAfter": 53.1868287037037
+  }
+]

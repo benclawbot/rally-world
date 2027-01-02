@@ -1,0 +1,8 @@
+{
+  "germany-ss17": {
+    "path": "assets/full-wrc-v143-osm/germany-ss17.json.gz",
+    "sha256": "b3f7ce9eab29278b32e8b2f83af2b508d8046feee7dd38a3c1cc8e180c82eb81",
+    "bytes": 4302,
+    "license": "ODbL-1.0"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "stage": "germany",
+  "cameraSame": true,
+  "commands": [
+    4214,
+    4214
+  ],
+  "geometryBufferDeltas": [
+    [
+      216,
+      "bufferData",
+      5638080,
+      47320,
+      [
+        10
+      ],
+      [
+        1.0
+      ]
+    ]
+  ],
+  "shaderDeltas": [
+    [
+      58,
+      19939,
+      20073,
+      1,
+      3
+    ]
+  ]
+}

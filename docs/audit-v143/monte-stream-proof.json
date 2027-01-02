@@ -1,0 +1,31 @@
+{
+  "stage": "monte",
+  "cameraSame": true,
+  "commands": [
+    2063,
+    2063
+  ],
+  "geometryBufferDeltas": [
+    [
+      216,
+      "bufferData",
+      4425072,
+      17680,
+      [
+        10
+      ],
+      [
+        1.0
+      ]
+    ]
+  ],
+  "shaderDeltas": [
+    [
+      58,
+      19582,
+      19716,
+      0,
+      2
+    ]
+  ]
+}

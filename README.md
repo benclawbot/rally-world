@@ -1007,3 +1007,6 @@ Real White Ridge relief, regional road and verge calibration, natural Highland t
 
 ### V142 audit
 Snow road grain and evergreen color, deterministic Redstone arid terrain, two verified road-shoulder repairs, and four selective genuine elevation upgrades. [Measured audit](docs/audit-v142/README.md).
+
+### V143 — visual roadmap increment
+Corrected WRC nighttime skies and reflected lighting, added budgeted HDR soft-knee bloom/exposure and regional grading, cap-aware road/terrain anisotropy and specular AA, optional three-band shadows and contact AO, full-stage roadside kit, separable ODbL Dhrontal vineyards and curvature-driven existing road wear. [Audit, actual matched screenshots, measured limits, and remaining roadmap](docs/audit-v143/README.md). Physical iGPU performance remains unverified.
