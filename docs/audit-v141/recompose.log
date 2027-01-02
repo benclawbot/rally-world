@@ -1,0 +1,3 @@
+world-geometry-worker-47f54743a907afbf.js {'path': 'assets/world/heightfield-white-ridge-v141.bin.gz', 'bytes': 55073, 'sha256': 'a8700a56f8921f11aa46fd46832c7fdde13e40c3a6ba153021a870ce2685907e', 'rawBytes': 92621, 'rawSHA256': '9b251cdec8d05cb85f89e241ecf6654dd711632adee3d0bd73a7666bbba4c57c', 'baseSHA256': '284b9ea5126774f8a3211af36cb79e12d612e9b8c70a0a39f662058331827915'}
+{"runtime": "/workspace/scratch/0a9e65b42787/v141-compose-work/ecology/dist/rally.js", "worker": "world-geometry-worker-7c526f9f7e8f250e.js", "fingerprint": "c147c1320a4a41776ab8de3d5b48ddf52f9eeab40f22d29bc521af7e09810df6"}
+entry 92b7896b01110bd615a432d2fb670359b4b5d09d7adf4989c8feac7fe0171c09 world worker world-geometry-worker-7c526f9f7e8f250e.js

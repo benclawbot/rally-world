@@ -1,0 +1,28 @@
+[
+  {
+    "id": "corsica-ss08",
+    "course": "0c3ae1f2b42e2ea1af945962345bd70c2a93feaf2e3996a4110dd28c8614eaec",
+    "ranges": "8aebee6030611330862c8380bac474eafda43ef95aca725a24f98933a6f0d1dd",
+    "groves": "f1188634e2455ea33a52a798c95927d4891294284aa486a9fee82d767fcf662c",
+    "groveArray": "415ca351e81690f08b43cfeec8e871965097c4173d04d00b15e8a6be359793f6",
+    "stats": "c875396c93b0ade3422004eaa168b8591d384615a0740d4f631b9818342b07dd",
+    "nonShoulder": "bdc32b169d6f7a93633e53a31e4f79c518d5a15ef84b261589da221d659c900c",
+    "allVertices": 709888,
+    "allNonShoulderDataExact": true,
+    "roadVertexXYAndTagExact": true,
+    "ribbonVertices": 232800,
+    "changed": 2362,
+    "negBefore": 68,
+    "negAfter": 0,
+    "anchors": 29100,
+    "duplicates": 116392,
+    "maxSharedGap": 0,
+    "maxDeltaZ": 0.3600006103515625,
+    "oldMs": 3721,
+    "newMs": 4018,
+    "heapMB": [
+      14,
+      66
+    ]
+  }
+]

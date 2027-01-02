@@ -4,7 +4,7 @@
 
 *Hero illustration is photorealistic concept art; the gameplay and garage images below are actual engine renders.*
 
-**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=140)** · Desktop and mobile
+**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=141)** · Desktop and mobile
 
 Explore a 576 km² open world based on the supplied map's traced road network, or race 80 full-length reconstructed special stages from nine historical WRC rallies, or keep the eight short practice stages. Formerly Fir Pass Rally; the original public URL remains valid.
 
@@ -1001,3 +1001,6 @@ Conservative range culling, optional world terrain multi-draw, pooled foliage wo
 
 ### V140 audit
 Measured Highland erosion pilot, nine additional Copernicus stage elevations, improved Corsica road/ground light, and long-stage ghost save. See [verified audit](docs/audit-v140/README.md).
+
+### V141 audit
+Real White Ridge relief, regional road and verge calibration, natural Highland treeline, folded mountain shoulder fix, and strictly verified inactive deployment-file pruning. [Measured audit](docs/audit-v141/README.md).

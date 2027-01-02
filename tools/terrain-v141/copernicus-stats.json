@@ -1,0 +1,8 @@
+{
+  "source": "Copernicus_DSM_COG_10_N44_00_E006_00_DEM.tif",
+  "sourceSHA256": "f5281ba7e3f3482b351716be32ec91a350004a8c1abee05f6eff08bdc6ad59a3",
+  "windows": 7,
+  "p90SlopeMedian": 0.7651602717480713,
+  "p95SlopeMedian": 0.859099416852197,
+  "credit": "Produced using Copernicus WorldDEM-30 \u00a9 DLR e.V. 2010-2014 and \u00a9 Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. Statistical reference only."
+}

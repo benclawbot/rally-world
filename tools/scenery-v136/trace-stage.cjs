@@ -56,7 +56,11 @@ if(process.env.QA_WORLD_WORKERS){
  Object.assign(ctx,{Worker:WorkerAdapter,URL,Float32Array,Float64Array,Uint16Array,Uint32Array,Int32Array,Uint8Array,ArrayBuffer,navigator:{hardwareConcurrency:8,deviceMemory:8}});
 }
 vm.createContext(ctx);vm.runInContext('let _r=12345;Math.random=()=>((_r=(Math.imul(_r,1664525)+1013904223)>>>0)/4294967296);',ctx);let cut=src.indexOf('var Cn=');if(cut==-1)throw Error('Renderer boundary changed.');
-vm.runInContext(src.slice(0,cut)+';globalThis.qa={Hs,Sn,RallyCameraTransitionV128,Ri,RallyStage,ie,cockpitVariants,parseCockpitVariant,RallyWorld,RallyWorldAssets,RallyWorldWeather,WorldRender,rallyPreviewInput,nt,rallyWiperContacts,Tn,fullTextures:typeof fullTextureManifestV119!=="undefined"?fullTextureManifestV119:null};})();',ctx);
+vm.runInContext(src.slice(0,cut)+';globalThis.qa={preload141:typeof whiteRidgePreloadV141!=="undefined"?whiteRidgePreloadV141:null,Hs,Sn,RallyCameraTransitionV128,Ri,RallyStage,ie,cockpitVariants,parseCockpitVariant,RallyWorld,RallyWorldAssets,RallyWorldWeather,WorldRender,rallyPreviewInput,nt,rallyWiperContacts,Tn,fullTextures:typeof fullTextureManifestV119!=="undefined"?fullTextureManifestV119:null};})();',ctx);
+if(ctx.qa.preload141&&process.env.QA_WORLD){
+ Object.assign(ctx,{Uint8Array,Uint32Array,Int16Array,DataView,Blob,Response,DecompressionStream,AbortController,setTimeout,clearTimeout,crypto:require('node:crypto').webcrypto,fetch:async(url)=>new Response(fs.readFileSync(path.join('dist',String(url))))});
+ const pack=await ctx.qa.preload141();if(!pack)throw Error('White Ridge preload fallback');console.log('Verified sidecar before course creation',pack.sha256);
+}
 const assets={},base='dist/assets/';
 const aliases=JSON.parse(src.match(/const leaves=(\{[^}]+\});/)?.[1]||'{}');
 for(const file of ctx.qa.Ri){
@@ -70,11 +74,11 @@ if(selected&&selected!=='fir-pass'){
  if(descriptor.id!==selected)throw Error("Unknown stage: "+selected);
  if(descriptor.fullWrc){
   const builder=ctx.RallyFullWRCBuilder,payload=JSON.parse(zlib.gunzipSync(fs.readFileSync('dist/'+descriptor.fullPack)));
-  const visual='dist/assets/full-wrc-v135/'+descriptor.id+'.json.gz';if((src.includes('full-wrc-stage-worker-v135.js')||src.includes('full-wrc-stage-worker-v136.js')||src.includes('full-wrc-stage-worker-v137.js')||src.includes('full-wrc-stage-worker-v138.js')||src.includes('full-wrc-stage-worker-v139.js')||src.includes('full-wrc-stage-worker-v140.js'))&&fs.existsSync(visual))payload.visualTerrain=JSON.parse(zlib.gunzipSync(fs.readFileSync(visual)));
+  const visual='dist/assets/full-wrc-v135/'+descriptor.id+'.json.gz';if((src.includes('full-wrc-stage-worker-v135.js')||src.includes('full-wrc-stage-worker-v136.js')||src.includes('full-wrc-stage-worker-v137.js')||src.includes('full-wrc-stage-worker-v138.js')||src.includes('full-wrc-stage-worker-v139.js')||src.includes('full-wrc-stage-worker-v140.js')||src.includes('full-wrc-stage-worker-v141.js'))&&fs.existsSync(visual))payload.visualTerrain=JSON.parse(zlib.gunzipSync(fs.readFileSync(visual)));
   const cover='dist/assets/full-wrc-v136/'+descriptor.id+'.json.gz';
   if(src.includes('landCoverV136')&&fs.existsSync(cover))payload.landCover=JSON.parse(zlib.gunzipSync(fs.readFileSync(cover)));
   const hi='dist/assets/full-wrc-v139/'+descriptor.id+'.json.gz';if(src.includes('visualTerrainHighRes')&&fs.existsSync(hi))payload.visualTerrainHighRes=JSON.parse(zlib.gunzipSync(fs.readFileSync(hi)));
-  const hi140='dist/assets/full-wrc-v140/'+descriptor.id+'.json.gz';if(src.includes('full-wrc-stage-worker-v140.js')&&fs.existsSync(hi140))payload.visualTerrainHighRes=JSON.parse(zlib.gunzipSync(fs.readFileSync(hi140)));
+  const hi140='dist/assets/full-wrc-v140/'+descriptor.id+'.json.gz';if((src.includes('full-wrc-stage-worker-v140.js')||src.includes('full-wrc-stage-worker-v141.js'))&&fs.existsSync(hi140))payload.visualTerrainHighRes=JSON.parse(zlib.gunzipSync(fs.readFileSync(hi140)));
   const raw=zlib.gunzipSync(fs.readFileSync('dist/'+descriptor.houseFile));payload.house=new Float32Array(raw.buffer.slice(raw.byteOffset,raw.byteOffset+raw.length));
   const stageAssets=builder.build(descriptor,payload);builder.attachHeight(stageAssets['course.json'],payload);Object.assign(assets,stageAssets);
  }else{ const b=zlib.gunzipSync(fs.readFileSync(base+'stage-tour/'+descriptor.pack));

@@ -96,3 +96,7 @@ Interpolate camera transforms in the moving vehicle's local frame, using quatern
 ### Full-stage and offline regression gates
 
 When long routes replace short challenges, inspect time, sample, storage and cache limits as well as render budgets. For bounded ghost history, compact samples in-place only at saturation, preserve first/finish poses and monotonic timestamps, verify interpolation and PB/recovery behavior. Add new optional terrain sidecars to actual boot dependency tracking and exercise service-worker offline navigation with the real selected stage; confirm valid and absent/corrupt asset paths independently. Keep immediate prior release rollback and remove only verified unreferenced older runtime/worker assets from bounded packages; never reduce visible asset quality merely to fit an archive. [V140 release audit](../../docs/audit-v140/README.md).
+
+### Release archive headroom without changing visible quality
+
+For versioned static deployments, statically and dynamically prove an asset truly retired before excluding it from a new deployment. Check exact SHA, both active and immediate rollback runtimes and workers, decoded gzip manifests, dynamic fallback paths, legacy modes, model geometry, actual boot asset path/hash lists, and offline bundles. Compare actual paired draw streams and native pixels; preserve source repository assets, licenses and saved rollback releases. Do not prune active texture quality tiers or assume missing literal references means unused. [V141 exact prune audit](../../docs/audit-v141/static-prune.md).

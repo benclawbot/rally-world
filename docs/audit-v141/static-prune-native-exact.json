@@ -1,0 +1,28 @@
+{
+  "scope": "identical 640x360 actual game scene Portugal SS02 3600m, same pose, native GLES3.2 software GPU, no benchmark claim",
+  "logs": [
+    "3286 actual draw/state commands; 73 MiB buffers; 640 360\nNative GLES: llvmpipe (LLVM 19.1.7, 256 bits) OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1\nlinked 25 programs; 3286 commands without GL errors\n",
+    "3286 actual draw/state commands; 73 MiB buffers; 640 360\nNative GLES: llvmpipe (LLVM 19.1.7, 256 bits) OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1\nlinked 25 programs; 3286 commands without GL errors\n"
+  ],
+  "pairs": {
+    ".bin": {
+      "bytes": 76268992,
+      "baselineSHA256": "0b5b6657d894fa280b72323ec9c8d0660aba41dfdf112c4b5378aa411591a520",
+      "prunedSHA256": "0b5b6657d894fa280b72323ec9c8d0660aba41dfdf112c4b5378aa411591a520",
+      "exact": true
+    },
+    ".json": {
+      "bytes": 590988,
+      "baselineSHA256": "b481cf7daf8584c72839745f7a5831841220942c074198b00f80a37f3ad56c3b",
+      "prunedSHA256": "b481cf7daf8584c72839745f7a5831841220942c074198b00f80a37f3ad56c3b",
+      "exact": true
+    },
+    "-normal-scene.png": {
+      "bytes": 458609,
+      "baselineSHA256": "d9425a7900d33b4417f037a7c502df5b0f08fa24856863cecd17320a4f60592d",
+      "prunedSHA256": "d9425a7900d33b4417f037a7c502df5b0f08fa24856863cecd17320a4f60592d",
+      "exact": true
+    }
+  },
+  "changedPixels": 0
+}

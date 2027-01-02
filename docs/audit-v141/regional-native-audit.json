@@ -1,0 +1,73 @@
+{
+  "scenes": [
+    {
+      "scene": "Monte Carlo SS14 \u2022 6,610.08m",
+      "changedPixels": 173779,
+      "pixelsChangedAbove5": 113375,
+      "stateDrawCommandsBefore": 3053,
+      "stateDrawCommandsAfter": 3053,
+      "nativePrograms": 25,
+      "glErrors": 0,
+      "drawElements": 282,
+      "drawArrays": 30,
+      "drawArraysInstanced": 66,
+      "texImage2D": 35
+    },
+    {
+      "scene": "Portugal SS02 \u2022 9,784.8m",
+      "changedPixels": 186500,
+      "pixelsChangedAbove5": 111560,
+      "stateDrawCommandsBefore": 3663,
+      "stateDrawCommandsAfter": 3663,
+      "nativePrograms": 25,
+      "glErrors": 0,
+      "drawElements": 835,
+      "drawArrays": 27,
+      "drawArraysInstanced": 74,
+      "texImage2D": 35
+    },
+    {
+      "scene": "Germany Stein und Wein \u2022 18,816m",
+      "changedPixels": 168627,
+      "pixelsChangedAbove5": 107423,
+      "stateDrawCommandsBefore": 3280,
+      "stateDrawCommandsAfter": 3280,
+      "nativePrograms": 25,
+      "glErrors": 0,
+      "drawElements": 305,
+      "drawArrays": 30,
+      "drawArraysInstanced": 90,
+      "texImage2D": 35
+    },
+    {
+      "scene": "Corsica SS08 \u2022 6,931.2m",
+      "changedPixels": 43565,
+      "pixelsChangedAbove5": 1295,
+      "stateDrawCommandsBefore": 3416,
+      "stateDrawCommandsAfter": 3416,
+      "nativePrograms": 25,
+      "glErrors": 0,
+      "drawElements": 546,
+      "drawArrays": 30,
+      "drawArraysInstanced": 80,
+      "texImage2D": 35
+    }
+  ],
+  "resolution": [
+    640,
+    360
+  ],
+  "renderer": "Native OpenGL ES 3.2 llvmpipe; actual generated draw streams; not physical-device FPS",
+  "sourceBranchAudit": {
+    "actualWRCStageDescriptors": 80,
+    "unchangedRoadShader": 49,
+    "unchangedGroundShader": 46,
+    "protected": "winter/snow, wet stages, Turini alpine night, Panzerplatte concrete; crop/water source protection"
+  },
+  "germanyStrictParity": {
+    "gpuGeometryTextureBufferHash": "61e96e800d217ac046566d852f63d4dc75b5184c6bc536511122e58e1e9d76ff",
+    "sameBinaryResourceStream": true,
+    "sameAllNonShaderCommands": true
+  },
+  "finalSourceExpansion": "Final changed fragment lines in each actual replay: Monte 8, Portugal 9, Germany 7, Corsica 0 (direct final runtime)."
+}

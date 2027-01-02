@@ -1,0 +1,9 @@
+{
+  "retainedExact": 616,
+  "retainedTextFilesScanned": 354,
+  "omissions": 13,
+  "omittedExactBytes": 10036705,
+  "priorTarBytes": 268380160,
+  "newTarBytes": 258334720,
+  "headroom": 10100736
+}

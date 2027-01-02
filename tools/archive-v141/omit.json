@@ -1,0 +1,67 @@
+[
+  {
+    "bytes": 1409726,
+    "path": "assets/openworld/world-assets-217b7f0abd4973.bin.gz",
+    "sha256": "217b7f0abd4973247e2e389c5feb9aaf4ad977e7b3da9dc28d6258b6edc63a39"
+  },
+  {
+    "bytes": 821431,
+    "path": "assets/openworld/world-assets-28be9d335360a9.bin.gz",
+    "sha256": "28be9d335360a99b5bb82923ed3494a23cbbaa98e7b25fd34cff669b780edb14"
+  },
+  {
+    "bytes": 7686,
+    "path": "assets/openworld/world-assets-v61.json",
+    "sha256": "f3b1d7c6a785f778981ed74d6b37a9ce18fe54c840807c3658649888134bd61a"
+  },
+  {
+    "bytes": 10869,
+    "path": "assets/openworld/world-assets-v62.json",
+    "sha256": "82f1c7bfc52b0cc16b5ea435aff6f7b558b49b121c7cdf0a7342eb7db28b1f81"
+  },
+  {
+    "bytes": 363890,
+    "path": "assets/openworld/world-skylight-three-v63.png",
+    "sha256": "edaefd8bf6938cc25bedab683110de7ffa1a96f677443fc186d5b946df10e665"
+  },
+  {
+    "bytes": 329137,
+    "path": "assets/pace-notes-v1/pace-voice-22fe6f976df77651.ogg",
+    "sha256": "22fe6f976df77651d0c8d42dc4bf6e877c093c978ae020be41666711a7cbcbd9"
+  },
+  {
+    "bytes": 1242758,
+    "path": "assets/proc-detail-v84-82354084ad3b815f.webp",
+    "sha256": "82354084ad3b815f862f95d81561744200a289f90c9858b51c11b7384ff3b052"
+  },
+  {
+    "bytes": 1254080,
+    "path": "assets/proc-flora-v84-9609e4cf00c266dd.webp",
+    "sha256": "9609e4cf00c266ddfe0871393026a4ab90f4502171f99aa60f9e93628c8db728"
+  },
+  {
+    "bytes": 1146110,
+    "path": "assets/proc-forest-cold-v84-f1636cb35fb2745c.webp",
+    "sha256": "f1636cb35fb2745ce6cebc61848cb3c951af2fc0ebce68a1a3bc180637bbef55"
+  },
+  {
+    "bytes": 1161358,
+    "path": "assets/proc-forest-dry-v84-10e6f1bc3e982a51.webp",
+    "sha256": "10e6f1bc3e982a512f93f1788b68b908b953b07f3c42c71d39659b9875ff8b25"
+  },
+  {
+    "bytes": 1289920,
+    "path": "assets/proc-forest-warm-v84-ccee7b8c0e1efec0.webp",
+    "sha256": "ccee7b8c0e1efec0046e29b565afbb9286866b60180e6110d20c3e78b3061f7e"
+  },
+  {
+    "bytes": 736502,
+    "path": "assets/proc-mesh-v83-716b0c22f1cab086.raw.gz",
+    "sha256": "716b0c22f1cab086b234c07d9de29ed40aac7d1344f51d5d5d2d291e708fcfa2"
+  },
+  {
+    "bytes": 263238,
+    "path": "assets/proc-verge-v84-f91178be29047f0f.webp",
+    "sha256": "f91178be29047f0f04db86827c2c92a0a3b9b23e66a80f6fbabf1356adc70dae"
+  }
+]
