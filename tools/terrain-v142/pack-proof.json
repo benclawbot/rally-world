@@ -1,0 +1,40 @@
+{
+  "whiteRidgePriorCompressedSHA": "a8700a56f8921f11aa46fd46832c7fdde13e40c3a6ba153021a870ce2685907e",
+  "whiteRidgePriorRawSHA": "9b251cdec8d05cb85f89e241ecf6654dd711632adee3d0bd73a7666bbba4c57c",
+  "whiteRidgeExactPayloadSHA": "4db3956e942cafff4231d8dc16e2dadcca0243355aae5caccdfd8827b645b44f",
+  "whiteRidgeExactPayloadBytes": 92351,
+  "whiteRidgeRegionMetadata": {
+    "id": "white-ridge",
+    "ox": 2816,
+    "oz": -9152,
+    "step": 16,
+    "nx": 297,
+    "nz": 237,
+    "deltaOffset": 0,
+    "deltaBytes": 78161,
+    "farOffset": 78161,
+    "farCount": 2365
+  },
+  "redstoneRegionMetadata": {
+    "id": "redstone",
+    "ox": 5888,
+    "oz": 2560,
+    "step": 16,
+    "nx": 297,
+    "nz": 237,
+    "deltaOffset": 92351,
+    "deltaBytes": 84946,
+    "farOffset": 177297,
+    "farCount": 2572
+  },
+  "combinedManifest": {
+    "path": "assets/world/heightfield-white-ridge-redstone-v142.bin.gz",
+    "bytes": 117908,
+    "sha256": "488b12a6ad1dd0d79c0305e503bbc93ba375300eaf84261bbe25fd89536ea192",
+    "rawBytes": 193139,
+    "rawSHA256": "12410904a2a374f983877880564e36b804a23bfc0f63d3aedc37d2adb5386235",
+    "baseSHA256": "92b7896b01110bd615a432d2fb670359b4b5d09d7adf4989c8feac7fe0171c09"
+  },
+  "newRawBytesVsOld": 100518,
+  "newGzipBytesVsOld": 62835
+}

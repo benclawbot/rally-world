@@ -1,0 +1,2 @@
+PASS actual selected full stage real sidecar manifest and payload tracked in offline descriptor
+PASS 89 actual V117 SW precache, same-index offline host/child and real selected stage bundle checks

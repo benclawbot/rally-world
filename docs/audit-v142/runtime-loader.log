@@ -1,0 +1,88 @@
+ACTUAL GEOMETRY WORKER INIT ready 12410904a2a374f983877880564e36b804a23bfc0f63d3aedc37d2adb5386235
+ACTUAL GEOMETRY WORKER INIT ready 9b251cdec8d05cb85f89e241ecf6654dd711632adee3d0bd73a7666bbba4c57c
+ACTUAL GEOMETRY WORKER INIT ready null
+ACTUAL GEOMETRY WORKER INIT error null
+[
+  {
+    "mode": "valid",
+    "sha": "12410904a2a374f983877880564e36b804a23bfc0f63d3aedc37d2adb5386235",
+    "fetches": [
+      "assets/world/heightfield-white-ridge-redstone-v142.bin.gz"
+    ],
+    "elapsed": 145,
+    "white": 917.3947954850271,
+    "redstone": 620.139048303352,
+    "far": "69373018098a1f2f674296dc4d68a01aeef7ae7ef4a552255d294e1aa787e324"
+  },
+  {
+    "mode": "combined-missing",
+    "sha": "9b251cdec8d05cb85f89e241ecf6654dd711632adee3d0bd73a7666bbba4c57c",
+    "fetches": [
+      "assets/world/heightfield-white-ridge-redstone-v142.bin.gz",
+      "assets/world/heightfield-white-ridge-v141.bin.gz"
+    ],
+    "elapsed": 67,
+    "white": 917.3947954850271,
+    "redstone": 582.451548303352,
+    "far": "02ce4663c39187c27b895f38b757394a6d7c9b7d36f3cefb0fa61e507c079bed"
+  },
+  {
+    "mode": "combined-corrupt",
+    "sha": "9b251cdec8d05cb85f89e241ecf6654dd711632adee3d0bd73a7666bbba4c57c",
+    "fetches": [
+      "assets/world/heightfield-white-ridge-redstone-v142.bin.gz",
+      "assets/world/heightfield-white-ridge-v141.bin.gz"
+    ],
+    "elapsed": 97,
+    "white": 917.3947954850271,
+    "redstone": 582.451548303352,
+    "far": "02ce4663c39187c27b895f38b757394a6d7c9b7d36f3cefb0fa61e507c079bed"
+  },
+  {
+    "mode": "both-missing",
+    "sha": null,
+    "fetches": [
+      "assets/world/heightfield-white-ridge-redstone-v142.bin.gz",
+      "assets/world/heightfield-white-ridge-v141.bin.gz"
+    ],
+    "elapsed": 24,
+    "white": 926.9572954850271,
+    "redstone": 582.451548303352,
+    "far": "e428c8cc6c2ba1b64f0db15e7ebef65fac944364cd25fc3c6db704378002b9d8"
+  },
+  {
+    "mode": "both-corrupt",
+    "sha": null,
+    "fetches": [
+      "assets/world/heightfield-white-ridge-redstone-v142.bin.gz",
+      "assets/world/heightfield-white-ridge-v141.bin.gz"
+    ],
+    "elapsed": 55,
+    "white": 926.9572954850271,
+    "redstone": 582.451548303352,
+    "far": "e428c8cc6c2ba1b64f0db15e7ebef65fac944364cd25fc3c6db704378002b9d8"
+  },
+  {
+    "mode": "early",
+    "sha": null,
+    "fetches": [
+      "assets/world/heightfield-white-ridge-redstone-v142.bin.gz"
+    ],
+    "elapsed": 5794,
+    "white": 926.9572954850271,
+    "redstone": 582.451548303352,
+    "far": "e428c8cc6c2ba1b64f0db15e7ebef65fac944364cd25fc3c6db704378002b9d8"
+  },
+  {
+    "mode": "both-timeout",
+    "sha": null,
+    "fetches": [
+      "assets/world/heightfield-white-ridge-redstone-v142.bin.gz",
+      "assets/world/heightfield-white-ridge-v141.bin.gz"
+    ],
+    "elapsed": 6076,
+    "white": 926.9572954850271,
+    "redstone": 582.451548303352,
+    "far": "e428c8cc6c2ba1b64f0db15e7ebef65fac944364cd25fc3c6db704378002b9d8"
+  }
+]

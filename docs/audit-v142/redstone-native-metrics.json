@@ -1,0 +1,48 @@
+{
+  "nativeRenderer": "llvmpipe GLES3.2 software",
+  "glErrors": [
+    0,
+    0
+  ],
+  "sameEyeMaxDiff": 0.0,
+  "commands": [
+    15719,
+    15694
+  ],
+  "changedPixels": 29852,
+  "pixelsOver3": 27196,
+  "pixelsOver15": 19210,
+  "meanRGBAbsDifference": 4.15560474537037,
+  "upper120MeanRGBDifference": 12.46670138888889,
+  "bottom160MaxRGBDifference": 2,
+  "residentTiles": [
+    293,
+    293
+  ],
+  "residentQuads": [
+    360213,
+    360213
+  ],
+  "residentBytes": [
+    80036480,
+    80036480
+  ],
+  "workersTiles": [
+    293,
+    293
+  ],
+  "syncTiles": [
+    0,
+    0
+  ],
+  "visibleTerrainDraws": [
+    39,
+    35
+  ],
+  "submittedIndexedTriangles": [
+    3553981,
+    3552071
+  ],
+  "uniform_eye_maxdiff": 0.0,
+  "uniform_info_maxdiff": 0.0
+}

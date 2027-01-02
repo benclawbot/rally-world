@@ -40,7 +40,7 @@ const RallyRootRangeV108=(x,z,minX,minZ,maxX,maxZ,range)=>{
  const dx=Math.max(0,minX-x,x-maxX),dz=Math.max(0,minZ-z,z-maxZ);
  return dx*dx+dz*dz>(range+.002)*(range+.002);
 };
-const rallyGeometryWorkerFileV85='world-geometry-worker-7c526f9f7e8f250e.js';
+const rallyGeometryWorkerFileV85='world-geometry-worker-50f9238dc41ad123.js';
 /* V85: track the exact files requested by the loader, even before the SW controls
    first navigation. Never patch window.fetch or cache media, ads or external URLs. */
 const rallyCarPackBytesV96={"supra/dekztrax34-f7f5c0e77b145744.bin.gz":5977472,"a3-wheel-roles-264d62db8917824e.bin.gz":3943653,"gr-wheel-roles-95b898407b889955.bin.gz":3238605,"i20-wheel-roles-a7b51481986b500d.bin.gz":744451,"works-wheel-roles-11621cdce8bed3bb.bin.gz":1323253,"world-traffic/bmw-author-player-487b9c0fb95a.bin.gz":4608468,"world-traffic/ferrari-ao-v66-72a1c2bc0a5a28b0.bin.gz":2275204};
@@ -120,7 +120,7 @@ const rallyBootV85=(()=>{
  let capture=null,shared=null;
  const base=()=>new URL('./',typeof document!=='undefined'&&document.baseURI||location.href);
  function url(input){try{const b=base(),u=new URL(typeof input==='string'?input:input?.url||String(input),b);if(u.origin!==b.origin||!u.pathname.startsWith(b.pathname))return null;
-  const p=u.pathname.slice(b.pathname.length);return /^assets\/[\w./-]+\.(?:gz|json|webp|png|jpe?g)$/i.test(p)||p==="full-wrc-stage-worker-v141.js"||/^world-geometry-worker-[\da-f]+\.js$/.test(p)||/^assets\/pace-notes-v1\/pace-voice-[a-f0-9]{16}\.ogg$/.test(p)?u.href:null;}catch{return null}}
+  const p=u.pathname.slice(b.pathname.length);return /^assets\/[\w./-]+\.(?:gz|json|webp|png|jpe?g)$/i.test(p)||p==="full-wrc-stage-worker-v142.js"||/^world-geometry-worker-[\da-f]+\.js$/.test(p)||/^assets\/pace-notes-v1\/pace-voice-[a-f0-9]{16}\.ogg$/.test(p)?u.href:null;}catch{return null}}
  function seen(input){if(capture){const u=url(input);if(u)capture.add(u)}}
  function begin(){capture=new Set()}
  function commit(id,isSwap=false){
@@ -134,7 +134,7 @@ const rallyBootV85=(()=>{
    if(isSwap&&!shared)return;
    const map=url('assets/world/map-atlas-61-v89.webp');if(map)shared=Array.from(new Set([...shared,map]));
    if(RallyWorld.enabled()){const worker=url(rallyGeometryWorkerFileV85);if(worker)shared=Array.from(new Set([...shared,worker]))}
-   else{if(RallyStage.active().fullWrc){const worker=url("full-wrc-stage-worker-v141.js");if(worker)shared=Array.from(new Set([...shared,worker]));}const voice=url("assets/pace-notes-v1/pace-voice-538d408466876a15.ogg");if(voice)shared=Array.from(new Set([...shared,voice]))}
+   else{if(RallyStage.active().fullWrc){const worker=url("full-wrc-stage-worker-v142.js");if(worker)shared=Array.from(new Set([...shared,worker]));}const voice=url("assets/pace-notes-v1/pace-voice-538d408466876a15.ogg");if(voice)shared=Array.from(new Set([...shared,voice]))}
    const urls=Array.from(new Set([...shared,...files.filter(vehicle)]));
    const q=new URL(location.href).searchParams;
    globalThis.rallyOfflineVisitV85={v:85,mode:RallyWorld.enabled()?'world':'stage',stage:RallyWorld.enabled()?'open-world':RallyStage.active().id,car:selected.id,graphics:GraphicsSettings.requested(),foliage:q.get('procTrees')==='0'?'legacy':'proc',urls};
@@ -3744,17 +3744,24 @@ function worldReliefV140Sample(x,z){
 
  // RW_WHITE_RIDGE_ACTUAL_EROSION_V141. State is selected BEFORE first world.
  let rwReliefV141=null,rwReliefLockedV141=false;
+ // RW_REDSTONE_ACTUAL_EROSION_V142. Combined pack or exact old White Ridge,
+ // selected as one immutable state before any WorldGeography.create.
+ const reliefRegionsV142=Object.freeze([{"id":"white-ridge","ox":2816,"oz":-9152,"step":16,"nx":297,"nz":237,"ex":7552,"ez":-5376,"N":70389,"farN":4730},{"id":"redstone","ox":5888,"oz":2560,"step":16,"nx":297,"nz":237,"ex":10624,"ez":6336,"N":70389,"farN":5144}]);
+ function checkReliefRegionV142(r,d){
+   return !!r&&r.id===d.id&&r.ox===d.ox&&r.oz===d.oz&&r.step===d.step&&r.nx===d.nx&&r.nz===d.nz&&r.ex===d.ex&&r.ez===d.ez&&r.grid instanceof Int16Array&&r.grid.length===d.N&&r.far instanceof Uint32Array&&r.far.length===d.farN;
+ }
  function installReliefV141(pack){
    if(rwReliefLockedV141)return false;
    if(pack!==null){
-     const r=pack?.regions?.[0];
-     if(pack?.sha256!=="9b251cdec8d05cb85f89e241ecf6654dd711632adee3d0bd73a7666bbba4c57c"||pack.baseSHA256!=="284b9ea5126774f8a3211af36cb79e12d612e9b8c70a0a39f662058331827915"||pack.regions.length!==1||r.id!=='white-ridge'||r.ox!==2816||r.oz!==-9152||r.step!==16||r.nx!==297||r.nz!==237||r.ex!==7552||r.ez!==-5376||!(r.grid instanceof Int16Array)||r.grid.length!==70389||!(r.far instanceof Uint32Array)||r.far.length!==4730)throw Error('White Ridge terrain pack mismatch');
+     const combined=pack?.sha256==="12410904a2a374f983877880564e36b804a23bfc0f63d3aedc37d2adb5386235"&&pack.baseSHA256==="92b7896b01110bd615a432d2fb670359b4b5d09d7adf4989c8feac7fe0171c09";
+     const old=pack?.sha256==="9b251cdec8d05cb85f89e241ecf6654dd711632adee3d0bd73a7666bbba4c57c"&&pack.baseSHA256==="284b9ea5126774f8a3211af36cb79e12d612e9b8c70a0a39f662058331827915";
+     if(!combined&&!old||!Array.isArray(pack.regions)||pack.regions.length!==(combined?2:1)||!checkReliefRegionV142(pack.regions[0],reliefRegionsV142[0])||(combined&&!checkReliefRegionV142(pack.regions[1],reliefRegionsV142[1])))throw Error('Regional terrain pack mismatch');
    }
    rwReliefV141=pack;rwReliefLockedV141=true;return true;
  }
  function reliefPackV141(){rwReliefLockedV141=true;return rwReliefV141;}
  function worldReliefV141Sample(x,z){
-   const r=rwReliefV141?.regions[0];if(!r||x<r.ox||z<r.oz||x>=r.ex||z>=r.ez)return 0;
+   const rs=rwReliefV141?.regions;let r=null;if(rs){for(let i=0;i<rs.length;i++){const q=rs[i];if(x>=q.ox&&z>=q.oz&&x<q.ex&&z<q.ez){r=q;break;}}}if(!r)return 0;
    const u=(x-r.ox)/r.step,v=(z-r.oz)/r.step,i=Math.floor(u),j=Math.floor(v),a=u-i,b=v-j,k=j*r.nx+i,g=r.grid;
    return ((g[k]+(g[k+1]-g[k])*a)*(1-b)+(g[k+r.nx]+(g[k+r.nx+1]-g[k+r.nx])*a)*b)/16;
  }
@@ -6833,17 +6840,23 @@ async function loadTerrainGzip(manifest,fetcher=globalThis.fetch,subtle=globalTh
 return {loadTerrainGzip,applyFarTerrain};})();
 
  const whiteRidgeManifestV141=Object.freeze({"path":"assets/world/heightfield-white-ridge-v141.bin.gz","bytes":55073,"sha256":"a8700a56f8921f11aa46fd46832c7fdde13e40c3a6ba153021a870ce2685907e","rawBytes":92621,"rawSHA256":"9b251cdec8d05cb85f89e241ecf6654dd711632adee3d0bd73a7666bbba4c57c","baseSHA256":"284b9ea5126774f8a3211af36cb79e12d612e9b8c70a0a39f662058331827915"});
- let whiteRidgeReadyV141=null;
+ const regionManifestV142=Object.freeze({"path":"assets/world/heightfield-white-ridge-redstone-v142.bin.gz","bytes":117908,"sha256":"488b12a6ad1dd0d79c0305e503bbc93ba375300eaf84261bbe25fd89536ea192","rawBytes":193139,"rawSHA256":"12410904a2a374f983877880564e36b804a23bfc0f63d3aedc37d2adb5386235","baseSHA256":"92b7896b01110bd615a432d2fb670359b4b5d09d7adf4989c8feac7fe0171c09"});
+ let whiteRidgeReadyV141=null,selectedRegionPathV142=null;
  function whiteRidgePreloadV141(){
-   // One boot decision across asset retries; no switch after terrain creation.
+   // Normally request one pack. Missing/corrupt combined data can retain the
+   // exact prior White Ridge relief; neither available -> V140 embedded baseline.
    if(!whiteRidgeReadyV141)whiteRidgeReadyV141=(async()=>{
-    const pack=await WhiteRidgeLoaderV141.loadTerrainGzip(whiteRidgeManifestV141,(path,opts)=>globalThis.BUNDLE&&BUNDLE[path.slice(7)]!=null?ks(path.slice(7)):globalThis.fetch(path,opts),globalThis.crypto?.subtle,()=>{},3500);
-    try{if(!globalThis.WorldGeography.installReliefV141(pack))return globalThis.WorldGeography.reliefPackV141();}
-    catch(error){console.warn('White Ridge terrain fallback:',error.message);globalThis.WorldGeography.installReliefV141(null);return null;}
-    if(pack)rallyBootV85.seen(whiteRidgeManifestV141.path);
-    return pack;
+     const getter=(path,opts)=>globalThis.BUNDLE&&BUNDLE[path.slice(7)]!=null?ks(path.slice(7)):globalThis.fetch(path,opts);
+     const now=()=>globalThis.performance?.now?.()??Date.now(),deadline=now()+6000;
+     let pack=await WhiteRidgeLoaderV141.loadTerrainGzip(regionManifestV142,getter,globalThis.crypto?.subtle,()=>{},Math.max(1,Math.min(3500,deadline-now()))),choice=pack?regionManifestV142:null;
+     if(!pack&&now()<deadline){pack=await WhiteRidgeLoaderV141.loadTerrainGzip(whiteRidgeManifestV141,getter,globalThis.crypto?.subtle,()=>{},Math.max(1,Math.min(2500,deadline-now())));if(pack)choice=whiteRidgeManifestV141;}
+     try{
+       if(!globalThis.WorldGeography.installReliefV141(pack))return globalThis.WorldGeography.reliefPackV141();
+     }catch(error){console.warn('Regional terrain fallback:',error.message);globalThis.WorldGeography.installReliefV141(null);return null;}
+     if(pack&&choice)selectedRegionPathV142=choice.path;
+     return pack;
    })();
-   return whiteRidgeReadyV141.then(pack=>{if(pack)rallyBootV85.seen(whiteRidgeManifestV141.path);return pack;});
+   return whiteRidgeReadyV141.then(pack=>{if(pack&&selectedRegionPathV142)rallyBootV85.seen(selectedRegionPathV142);return pack;});
  }
  const RallyWorld=(()=>{
  const enabled=()=>typeof location!=="undefined"&&new URLSearchParams(location.search).get("mode")==="world";
@@ -8363,6 +8376,17 @@ function build(stage,data){
  const roadColor=[.96,0,.92], points=[];let geo=[];
  const rallyRegion=stage.rallyId,mountain=rallyRegion==='monte-carlo'||rallyRegion==='corsica',dry=rallyRegion==='spain'||rallyRegion==='portugal'||rallyRegion==='corsica';
  const foldRepair=foldRepairV141(rows,terrain,base,mountain&&kind!=="swe");
+ // V142 opt-in list from the locked native hairpin audit, not a map-wide
+ // automatic change. The existing V141 fold mask still limits the edits to
+ // actual folded inner strips. New routes may only LOWER shoulder geometry:
+ // for each unchanged XY/triangle, its upper surface cannot move onto
+ // previously exposed asphalt/gravel. Original mountain behavior is exact.
+ const scopedFoldV142=!foldRepair&&kind!=="swe"&&["portugal-ss02","germany-ss02"].includes(stage.id)?foldRepairV141(rows,terrain,base,true):null;
+ const editFoldV142=scopedFoldV142?{edit(v,i){
+  const z=v[i+2],changed=scopedFoldV142.edit(v,i);
+  if(changed)v[i+2]=Math.min(z,v[i+2]);
+  return changed;
+ }}:foldRepair;
  const colourCache=new Map;
  const cover=data.landCover;
  let coverPixels=null;
@@ -8451,7 +8475,7 @@ function build(stage,data){
    }
    i=j;
   }
-  if(foldRepair)for(let k=nr*12;k<geo.length;k+=12)foldRepair.edit(geo,k);
+  if(editFoldV142)for(let k=nr*12;k<geo.length;k+=12)editFoldV142.edit(geo,k);
   finish(start-50+32,nr);
  }
  // Terrain: one world-space tile grid, no intersecting corridor strip on a
@@ -8909,7 +8933,8 @@ const RallyFullWRCV132=(()=>{
   const visuals=sidecarV137(stage,'assets/full-wrc-v135/manifest.json','Detailed visual elevation');
   const cover=sidecarV137(stage,'assets/full-wrc-v136/manifest.json','Land-cover classification');
   const additionalFineV140=['portugal-ss03','portugal-ss02','portugal-ss10','portugal-ss08','spain-ss15','spain-ss14','germany-ss02','germany-ss16','wales-ss12'].includes(stage.id);
-  const finer=(stage.rallyId==='monte-carlo'||stage.rallyId==='corsica')?sidecarV137(stage,'assets/full-wrc-v139/manifest.json','WorldDEM-30 visual elevation'):additionalFineV140?sidecarV137(stage,'assets/full-wrc-v140/manifest.json','WorldDEM-30 regional visual elevation'):null;
+  const additionalFineV142=["portugal-ss09","germany-ss17","spain-ss08","spain-ss09"].includes(stage.id);
+  const finer=(stage.rallyId==='monte-carlo'||stage.rallyId==='corsica')?sidecarV137(stage,'assets/full-wrc-v139/manifest.json','WorldDEM-30 visual elevation'):additionalFineV140?sidecarV137(stage,'assets/full-wrc-v140/manifest.json','WorldDEM-30 regional visual elevation'):additionalFineV142?sidecarV137(stage,'assets/full-wrc-v142/manifest.json','WorldDEM-30 regional visual elevation'):null;
   const results=await Promise.allSettled([route,houses,visuals,cover,finer]);
   if(results[0].status==='rejected')throw results[0].reason;
   const [payload,house,visualTerrain,landCover,visualTerrainHighRes]=results.map(v=>v.status==='fulfilled'?v.value:null);
@@ -8921,7 +8946,7 @@ const RallyFullWRCV132=(()=>{
   let assets;
   if(typeof Worker==='function'&&typeof location!=='undefined'){
    assets=await new Promise((resolve,reject)=>{
-    const w=new Worker(new URL('full-wrc-stage-worker-v141.js',location.href)),timer=setTimeout(()=>{w.terminate();reject(Error('Full stage geometry preparation timed out'));},90000);
+    const w=new Worker(new URL('full-wrc-stage-worker-v142.js',location.href)),timer=setTimeout(()=>{w.terminate();reject(Error('Full stage geometry preparation timed out'));},90000);
     function done(){clearTimeout(timer);w.terminate();}
     w.onmessage=e=>{done();if(e.data?.ok)resolve(e.data.a);else reject(Error(e.data?.error||'Full stage geometry failed'));};
     w.onerror=e=>{done();reject(Error(e.message||'Full stage worker failed'));};w.postMessage({stage,data:payload});
@@ -19405,7 +19430,7 @@ return {build,create,shade,reflectedMatrix,landVertex,contact,convexHull,visible
    resident tile queue is complete. Stale worker or any error = sync fallback. */
 (function(root){
 'use strict';
-const fingerprint='c147c1320a4a41776ab8de3d5b48ddf52f9eeab40f22d29bc521af7e09810df6';
+const fingerprint='398448835c0ac0056de6786f8a71f71a46e5aa8f96368378ef1e9c373fbc004a';
 function start(req,{seed=61,small=false,workerURL,assets={},event=false,decorRadius=0,roadWireV98=0}={}){
  if(!Array.isArray(req)||!req.length||typeof root.Worker!=='function'||typeof root.URL!=='function')return null;
  const hw=Math.max(1,root.navigator?.hardwareConcurrency||2),mem=root.navigator?.deviceMemory;
@@ -21050,16 +21075,26 @@ vec4 rwWinterRoadV113(vec3 base,float cover,float natural,float wet,float temp,
  float continuity=.52+.48*smoothstep(.23,.75,.49*wear+.27*chip+.24*sin(route.y*.071+side*1.7));
  float bed=(1.-smoothstep(.13,.49+pixelWidth*.65+.18*wear,abs(lane)))*apron*continuity;
  float shoulder=smoothstep(width*.77,width*1.01,lateral+.19*(wear-.5));
- float powder=smoothstep(.12,.83,.42+.52*wear+.32*(chip-.5)+.32*shoulder-.61*bed);
+ // V142: swept carriageway and junction aprons retain compacted, granular
+ // snow even on a sunny freezing day. Only the verge remains deep powder.
+ float churn=smoothstep(.24,.78,.61*chip+.39*wear);
+ float powder=smoothstep(.20,.96,.27+.46*wear+.30*(chip-.5)+.38*shoulder*apron-.70*bed);
+ if(!verge)powder*=.46+.24*apron;
  float thaw=clamp(.24+.18*temp+.71*wet,0.,1.);
  float freeze=1.-smoothstep(-3.2,1.7,temp);
  float slush=bed*smoothstep(.27,.79,.63*wear+.37*chip+.28*thaw)*(.22+.78*thaw);
  float glaze=bed*freeze*(1.-.74*slush)*smoothstep(.23,.74,.49*wear+.51*chip);
- vec3 fresh=vec3(.86,.91,.95)*(.91+.20*chip+.08*(wear-.5));
- vec3 compressed=mix(vec3(.59,.65,.69),vec3(.79,.83,.86),.20+.73*wear);
- vec3 ice=mix(vec3(.41,.50,.57),vec3(.68,.75,.80),chip);
- vec3 dirty=mix(vec3(.275,.238,.195),vec3(.57,.55,.51),wear)*(.86+.28*chip);
+ // Preserve the scan's micro relief and base variation in the snow itself.
+ // Bounded encoded diffuse values leave headroom for the real sunny light;
+ // do not turn either road or powder into a clipped white emissive plane.
+ float grain=clamp(.50+.86*(chip-.5)+.34*(landLuma(base)-.72),0.,1.);
+ vec3 fresh=vec3(.755,.80,.84)*(.82+.32*grain+.12*(wear-.5));
+ vec3 compressed=mix(vec3(.46,.50,.53),vec3(.65,.70,.74),.20+.60*churn);
+ compressed*=.86+.28*grain;
+ vec3 ice=mix(vec3(.37,.45,.50),vec3(.57,.64,.69),chip);
+ vec3 dirty=mix(vec3(.275,.238,.195),vec3(.55,.53,.49),wear)*(.86+.28*chip);
  vec3 snowy=mix(compressed,fresh,powder);
+ snowy=mix(snowy,mix(compressed,ice,.36),bed*.36);
  snowy=mix(snowy,ice,glaze*.75);
  snowy=mix(snowy,dirty,slush*.84);
  // Plough throws contaminated grey/brown clods toward the bank, not an
@@ -22956,11 +22991,11 @@ vec3 procRelief(vec3 n,vec3 p,vec2 q,vec2 xy,float strength){
  E=E.replace('float bounce=.647+.429*max(0.,n.z)+.125*n.x;','float bounce=procLeaf(tag)?(.88+.12*max(0.,n.z))*(1.+.16*(1.-smoothstep(.12,.42,dot(a.rgb,vec3(.26,.60,.14))))):(.647+.429*max(0.,n.z)+.125*n.x);');
  E=E.replaceAll('(tag==3||tag==48)','(tag==3||tag==48||procLeaf(tag))');
  if(typ==='swe')E=E.replace('c=mix(c,cap,.92*frost);','c=mix(c,cap,(procFrost(tag)?.55:.92)*frost);');
- else E=E.replaceAll('if(tag==48)','if(tag==48||procFrost(tag))').replace('f*.77);','f*(procFrost(tag)?.44:.77));');
+ else E=E.replaceAll('if(tag==48)','if(tag==48||procFrost(tag))').replace('f*.77);','f*(procFrost(tag)?.0:.77));');
 
  E=E.replace(bark,'}else if(procWood(tag)){float vc=dot(C,vec3(.26,.60,.14));c=vec3(vc)*procSample(uv,tag).rgb*1.02+vec3(.006);'+bark);
  if(L.includes('vec3 d=vec3(rot*point.xy,scaleRot.z*point.z);'))L=L.replace('vec3 d=vec3(rot*point.xy,scaleRot.z*point.z);','if(tag>=80&&tag<180)C*=vec3(.95+.12*seed,.91+.16*seed,.88+.18*seed);vec3 d=vec3(rot*point.xy,scaleRot.z*point.z);');
- if(E.includes('vec3 normal='))E=E.replace('vec3 normal=','if(procFrost(tag)){float grain=textureLod(grit,P.xy*.37+P.z*.095,1.).g;float top=smoothstep(.25,.79,max(n.z,0.)+.23*(grain-.50));float snowPatch=smoothstep(.31,.72,grain);c=mix(c,vec3(.80,.85,.90)*(.88+.16*grain),top*snowPatch*.58);}vec3 normal=');
+ if(E.includes('vec3 normal='))E=E.replace('vec3 normal=','if(procFrost(tag)){float grain=textureLod(grit,P.xy*.31+P.z*.083,1.).g;float top=smoothstep(.15,.80,max(n.z,0.)+.13*(grain-.50));float snowPatch=smoothstep(.28,.66,grain+.105*max(n.z,0.));float rwNeedle=smoothstep(.008,.070,c.g-max(c.r,c.b));c=mix(c,vec3(.76,.82,.88)*(.90+.17*grain),top*snowPatch*rwNeedle*.68);}vec3 normal=');
  const normalAnchor='vec3 normal=';
  if(!E.includes(normalAnchor))throw Error('Proc close-material normal anchor changed');
  E=E.replace(normalAnchor,`
@@ -23119,7 +23154,7 @@ var RallyNaturalTrees=(()=>{
    // UVs, cutout alpha, bounds and instance attribute layout.
    if(vert.includes('int index=int(bounds.w);')&&frag.includes('float shadow=sceneryVisibility')){
     vert=vert.replace('void main(){','flat out float naturalFrost;\nvoid main(){').replace('int index=int(bounds.w);','int index=int(bounds.w); naturalFrost=(index<10&&((tint.w>1.5&&tint.w<3.)||tint.w==21.||tint.w==22.))?1.:0.;');
-    frag=frag.replace('void main(){','flat in float naturalFrost;\nvoid main(){').replace('float shadow=sceneryVisibility','if(naturalFrost>.5){float sf=textureLod(grit,P.xy*.31+P.z*.083,1.).g;float f=smoothstep(.12,.49,dot(c,vec3(.26,.60,.14))+.17*max(n.z,0.)+.20*(sf-.5));c=mix(c,vec3(.76,.82,.88)*(.90+.17*sf),f*.77);}\n float shadow=sceneryVisibility');
+    frag=frag.replace('void main(){','flat in float naturalFrost;\nvoid main(){').replace('float shadow=sceneryVisibility','if(naturalFrost>.5){float sf=textureLod(grit,P.xy*.31+P.z*.083,1.).g;float rwNeedle=smoothstep(.008,.070,m.g-max(m.r,m.b));float rwCap=smoothstep(.28,.66,sf+.105*max(n.z,0.));c=mix(c,vec3(.76,.82,.88)*(.90+.17*sf),rwNeedle*rwCap*.68);}\n float shadow=sceneryVisibility');
    }
   }
   return [vert,frag];
@@ -24930,8 +24965,13 @@ if(tag==2){
  c=mix(earth,cliff*vec3(.94,.96,1.03)*(.87+.25*mottling),stone);
  float snow=clamp(max(C.r,-uv.y)+worldSnow.x*.83,0.,1.);
  if(snow>.008){
-  vec3 scoured=rwNaturalGround(landCross*q*.059+bend*.28,3);
-  vec3 winter=mix(vec3(.78,.85,.91)*(.85+.25*mottling),scoured*vec3(1.36,1.44,1.46),.43);
+  vec3 scoured=rwNaturalGround(landCross*q*.174+bend*.28,3);
+   // Mineral/granular relief is already in these scans. Keep light-dependent
+   // snow depth and windsite mottling, instead of brightening away texture.
+   float crystal=clamp(landLuma(scoured),.17,.97);
+   vec3 winter=mix(vec3(.71,.77,.82)*(.79+.26*mottling+.16*microSite),
+      scoured*vec3(.94,1.015,1.055),.52);
+   winter*=.84+.28*crystal+.08*(mask-.5);
   c=mix(c,winter,snow*(1.-.65*stone));
  }
  if(worldRoadA.w<.5)c=mix(c,dry*.77,clamp(worldRoadA.y,0.,1.));
@@ -24962,7 +25002,7 @@ if(tag==2){
   vec2 scanPos=landCross*q*(tile==16||tile==18?.153:tile==26?.296:.427)+vec2(.15*mottling,.16*mask);
   if(tile==16||tile==18)scanPos+=P.z*vec2(.068,-.047);
   vec4 ph=worldScan4(scanPos,tile),nm=worldScan4(scanPos,tile+1);
-  vec3 tint=tile==24?vec3(.55,.70,.57):tile==26?vec3(.63,.60,.55):tile==20?vec3(1.03,.96,.80):tile==22?vec3(1.18,1.29,1.32):vec3(1.03,1.02,.98);
+  vec3 tint=tile==24?vec3(.55,.70,.57):tile==26?vec3(.63,.60,.55):tile==20?vec3(1.03,.96,.80):tile==22?vec3(.94,1.015,1.055):vec3(1.03,1.02,.98);
   float f=rwMatCoverV85*certainty;
   c=mix(c,ph.rgb*tint*(.80+.20*ph.a),f*(tile==26?.35:.31));
   c*=1.+f*(landLuma(ph.rgb)-.46)*.24;
@@ -25019,7 +25059,7 @@ if(tag==2){
  float asphalt=clamp(worldRoadA.x+worldRoadA.y,0.,1.);
  float snow=clamp(worldRoadB.y+worldRoadB.z+worldSnow.x*.54,0.,1.);
  float scale=max(3.,abs(C.r)),across=uv.x*scale,aa=max(.012,fwidth(across));
- float chip=worldScan(q*.53,1).g;
+ float chip=snow>.5?worldScan(landCross*q*.67+vec2(.23*sin(q.y*.073+q.x*.037),.19*sin(q.x*.083-q.y*.031)),5).g:worldScan(q*.53,1).g;
  float asphaltGrain=worldScan(landTurn*q*.34,0).g;
  float aggregate=worldScan(q*1.81,15).g;
  float grain=mix(chip,asphaltGrain,asphalt);
@@ -25042,13 +25082,17 @@ if(tag==2){
  rwMatCoverV85=(1.-smoothstep(40.,78.,d))*float(passKind==0);
  if(rwMatCoverV85>.001){
   float dryFrac=clamp(worldRoadA.z+worldRoadA.w+worldRoadB.x,0.,1.);
-  int tile=asphalt>.5?0:(snow>.5?4:(worldRoadB.x>.5?2:(worldRoadA.w>.5?10:1)));
+  int tile=asphalt>.5?0:(snow>.5?(C.r<0.?23:4):(worldRoadB.x>.5?2:(worldRoadA.w>.5?10:1)));
   vec2 coords=landTurn*q*(asphalt>.5?.52:.41)+vec2(.095*wearMask,-.063*chip);
+  // Fresh powder's real normal atlas has no wheel channels; use only on
+  // snow aprons (negative width identifies junction mesh). The existing
+  // compacted road's normal atlas stays on actual road lanes.
+  if(snow>.5&&C.r<0.)coords=landCross*q*.63+vec2(.16*sin(q.y*.063),.19*sin(q.x*.081));
   vec3 pack=worldScan(coords,tile);
   vec3 source=worldScan(landCross*q*(snow>.5?.45:.276),snow>.5?22:worldRoadB.x>.5?20:12);
-  vec3 eco=source*(snow>.5?vec3(1.20,1.27,1.30):worldRoadB.x>.5?vec3(1.05,1.01,.88):vec3(1.17,1.11,.98));
+  vec3 eco=source*(snow>.5?vec3(.96,1.00,1.03):worldRoadB.x>.5?vec3(1.05,1.01,.88):vec3(1.17,1.11,.98));
   c=mix(c,eco,rwMatCoverV85*(.43*dryFrac+.42*snow)*(1.-asphalt));
-  c*=1.+rwMatCoverV85*(pack.g-.5)*(asphalt*.62+.48);
+  c*=1.+rwMatCoverV85*(snow>.5&&C.r<0.?chip-.5:pack.g-.5)*(asphalt*.62+.48);
   n=landNormal(n,transpose(landTurn)*landTangentSlope(pack),rwMatCoverV85*mix(.61,.28,asphalt));
   rwRoughV85=mix(.87,.74-.12*(wearMask-.5),asphalt);
  }
@@ -28570,9 +28614,10 @@ function stageUI(){
   const terrainLabel=/mapzen|terrain tiles|DEM mosaic/i.test(source)?"DEM mosaic · LiDAR unverified":source;
   const routeLabel=Number(it.maxGapM)>150?" · Reconstructed trace":"";
   const glo30Extension=full&&['portugal-ss03','portugal-ss02','portugal-ss10','portugal-ss08','spain-ss15','spain-ss14','germany-ss02','germany-ss16','wales-ss12'].includes(it.id);
-  const glo30Visual=full&&(it.rallyId==='monte-carlo'||it.rallyId==='corsica'||glo30Extension);
+  const glo30ExtensionV142=full&&["portugal-ss09","germany-ss17","spain-ss08","spain-ss09"].includes(it.id);
+  const glo30Visual=full&&(it.rallyId==='monte-carlo'||it.rallyId==='corsica'||glo30Extension||glo30ExtensionV142);
   note.textContent=(glo30Visual?"Visual terrain: Copernicus GLO-30 DSM":(terrainLabel?"Terrain: "+terrainLabel:"Terrain profile: "+(profile?"estimated":"not documented")))+routeLabel;
-  note.title=[source,it.reconstruction,glo30Visual?"Visual elevation produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. Neither the Licensor nor Copernicus delivery organizations are liable for use of the derived product. 80m fallback; road physics unchanged. Full license: assets/full-wrc-v"+(glo30Extension?"140":"139")+"/ATTRIBUTION.txt":""].filter(Boolean).join(" · ");
+  note.title=[source,it.reconstruction,glo30Visual?"Visual elevation produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. Neither the Licensor nor Copernicus delivery organizations are liable for use of the derived product. 80m fallback; road physics unchanged. Full license: assets/full-wrc-v"+(glo30ExtensionV142?"142":glo30Extension?"140":"139")+"/ATTRIBUTION.txt":""].filter(Boolean).join(" · ");
   V("rally-drive").setAttribute("aria-label","Drive "+it.name+", "+dist(it));
   rallyStageCompactPB(V("stage-pb"),RallyWRCRecordsV88.describe({stage:it},RallyDamagePrototype.getMode(),RallyStage.sedan.id,RallyCompetitionV124.enabled()));RallyCareerV124.forecastUI(it);
  }

@@ -1,0 +1,866 @@
+[
+  {
+    "stage": "portugal-ss02",
+    "type": "por",
+    "maxGeometryRisk": 107.56178919816549,
+    "best": [
+      {
+        "station": 20004,
+        "peak": 20022,
+        "foldPixels": 1465,
+        "downPixels": 1384,
+        "roadPixels": 15697,
+        "seamEdges": 226,
+        "maxNeg": -0.42175281047821045,
+        "box": [
+          240,
+          123,
+          319,
+          149
+        ],
+        "score": 3077.8
+      },
+      {
+        "station": 19284,
+        "peak": 19274,
+        "foldPixels": 511,
+        "downPixels": 511,
+        "roadPixels": 23564,
+        "seamEdges": 135,
+        "maxNeg": -0.9978798031806946,
+        "box": [
+          202,
+          134,
+          233,
+          174
+        ],
+        "score": 1127.1
+      },
+      {
+        "station": 19278,
+        "peak": 19274,
+        "foldPixels": 226,
+        "downPixels": 226,
+        "roadPixels": 21460,
+        "seamEdges": 166,
+        "maxNeg": -0.7189687490463257,
+        "box": [
+          205,
+          79,
+          268,
+          101
+        ],
+        "score": 541
+      },
+      {
+        "station": 19272,
+        "peak": 19274,
+        "foldPixels": 66,
+        "downPixels": 66,
+        "roadPixels": 18906,
+        "seamEdges": 124,
+        "maxNeg": -0.9978798031806946,
+        "box": [
+          156,
+          47,
+          311,
+          66
+        ],
+        "score": 188.20000000000002
+      }
+    ],
+    "seconds": 1.1005921090000002
+  },
+  {
+    "stage": "germany-ss02",
+    "type": "ger",
+    "maxGeometryRisk": 105.84815837936637,
+    "best": [
+      {
+        "station": 790,
+        "peak": 808,
+        "foldPixels": 1206,
+        "downPixels": 1151,
+        "roadPixels": 23901,
+        "seamEdges": 352,
+        "maxNeg": -0.9846988916397095,
+        "box": [
+          0,
+          82,
+          93,
+          147
+        ],
+        "score": 2612.9000000000005
+      },
+      {
+        "station": 17003,
+        "peak": 17021,
+        "foldPixels": 1010,
+        "downPixels": 973,
+        "roadPixels": 25260,
+        "seamEdges": 316,
+        "maxNeg": -0.9919766783714294,
+        "box": [
+          7,
+          92,
+          91,
+          164
+        ],
+        "score": 2206.7000000000003
+      },
+      {
+        "station": 796,
+        "peak": 808,
+        "foldPixels": 377,
+        "downPixels": 264,
+        "roadPixels": 25083,
+        "seamEdges": 218,
+        "maxNeg": -0.9846988916397095,
+        "box": [
+          0,
+          135,
+          87,
+          158
+        ],
+        "score": 754.6000000000001
+      },
+      {
+        "station": 17009,
+        "peak": 17021,
+        "foldPixels": 205,
+        "downPixels": 144,
+        "roadPixels": 26104,
+        "seamEdges": 160,
+        "maxNeg": -0.9919766783714294,
+        "box": [
+          0,
+          147,
+          76,
+          158
+        ],
+        "score": 427.4
+      }
+    ],
+    "seconds": 0.7951384340000002
+  },
+  {
+    "stage": "spain-ss07",
+    "type": "ger",
+    "maxGeometryRisk": 72.6059657899809,
+    "best": [
+      {
+        "station": 5211,
+        "peak": 5201,
+        "foldPixels": 905,
+        "downPixels": 732,
+        "roadPixels": 25510,
+        "seamEdges": 373,
+        "maxNeg": -0.732727587223053,
+        "box": [
+          224,
+          100,
+          319,
+          174
+        ],
+        "score": 1859.4
+      },
+      {
+        "station": 5205,
+        "peak": 5201,
+        "foldPixels": 121,
+        "downPixels": 86,
+        "roadPixels": 20091,
+        "seamEdges": 100,
+        "maxNeg": -0.732727587223053,
+        "box": [
+          197,
+          63,
+          224,
+          89
+        ],
+        "score": 255.60000000000002
+      },
+      {
+        "station": 966,
+        "peak": 973,
+        "foldPixels": 26,
+        "downPixels": 26,
+        "roadPixels": 21748,
+        "seamEdges": 44,
+        "maxNeg": -0.9980840682983398,
+        "box": [
+          275,
+          84,
+          291,
+          88
+        ],
+        "score": 72.2
+      },
+      {
+        "station": 5199,
+        "peak": 5201,
+        "foldPixels": 23,
+        "downPixels": 8,
+        "roadPixels": 18968,
+        "seamEdges": 39,
+        "maxNeg": -0.732727587223053,
+        "box": [
+          203,
+          46,
+          213,
+          53
+        ],
+        "score": 47.400000000000006
+      }
+    ],
+    "seconds": 0.6220912680000001
+  },
+  {
+    "stage": "germany-ss13",
+    "type": "ger",
+    "maxGeometryRisk": 98.05872232061209,
+    "best": [
+      {
+        "station": 8180,
+        "peak": 8170,
+        "foldPixels": 900,
+        "downPixels": 744,
+        "roadPixels": 25475,
+        "seamEdges": 280,
+        "maxNeg": -0.9919748306274414,
+        "box": [
+          0,
+          109,
+          72,
+          150
+        ],
+        "score": 1830.4
+      },
+      {
+        "station": 8174,
+        "peak": 8170,
+        "foldPixels": 307,
+        "downPixels": 276,
+        "roadPixels": 23291,
+        "seamEdges": 160,
+        "maxNeg": -0.9919748306274414,
+        "box": [
+          64,
+          67,
+          109,
+          99
+        ],
+        "score": 674.6
+      },
+      {
+        "station": 9618,
+        "peak": 9614,
+        "foldPixels": 146,
+        "downPixels": 73,
+        "roadPixels": 24123,
+        "seamEdges": 110,
+        "maxNeg": -0.9452645778656006,
+        "box": [
+          117,
+          20,
+          319,
+          119
+        ],
+        "score": 270.3
+      },
+      {
+        "station": 9607,
+        "peak": 9614,
+        "foldPixels": 98,
+        "downPixels": 77,
+        "roadPixels": 22732,
+        "seamEdges": 124,
+        "maxNeg": -0.9452645778656006,
+        "box": [
+          150,
+          20,
+          298,
+          96
+        ],
+        "score": 232.29999999999998
+      }
+    ],
+    "seconds": 1.2241989720000002
+  },
+  {
+    "stage": "germany-ss16",
+    "type": "ger",
+    "maxGeometryRisk": 92.48743484951231,
+    "best": [
+      {
+        "station": 19370,
+        "peak": 19360,
+        "foldPixels": 797,
+        "downPixels": 762,
+        "roadPixels": 25294,
+        "seamEdges": 366,
+        "maxNeg": -0.9870569109916687,
+        "box": [
+          0,
+          101,
+          91,
+          174
+        ],
+        "score": 1781.6000000000001
+      },
+      {
+        "station": 13180,
+        "peak": 13187,
+        "foldPixels": 174,
+        "downPixels": 165,
+        "roadPixels": 22129,
+        "seamEdges": 66,
+        "maxNeg": -0.6420506238937378,
+        "box": [
+          308,
+          123,
+          319,
+          149
+        ],
+        "score": 381.9
+      },
+      {
+        "station": 19364,
+        "peak": 19360,
+        "foldPixels": 129,
+        "downPixels": 122,
+        "roadPixels": 15640,
+        "seamEdges": 128,
+        "maxNeg": -0.9966425895690918,
+        "box": [
+          98,
+          66,
+          187,
+          156
+        ],
+        "score": 314.40000000000003
+      },
+      {
+        "station": 19358,
+        "peak": 19360,
+        "foldPixels": 14,
+        "downPixels": 12,
+        "roadPixels": 11638,
+        "seamEdges": 19,
+        "maxNeg": -0.919253408908844,
+        "box": [
+          103,
+          48,
+          109,
+          52
+        ],
+        "score": 34.800000000000004
+      }
+    ],
+    "seconds": 1.0353852109999997
+  },
+  {
+    "stage": "portugal-ss03",
+    "type": "por",
+    "maxGeometryRisk": 95.86550245492776,
+    "best": [
+      {
+        "station": 3469,
+        "peak": 3471,
+        "foldPixels": 789,
+        "downPixels": 789,
+        "roadPixels": 21811,
+        "seamEdges": 272,
+        "maxNeg": -0.9886006116867065,
+        "box": [
+          0,
+          78,
+          65,
+          125
+        ],
+        "score": 1765.7
+      },
+      {
+        "station": 3464,
+        "peak": 3471,
+        "foldPixels": 601,
+        "downPixels": 601,
+        "roadPixels": 21253,
+        "seamEdges": 202,
+        "maxNeg": -0.9626076221466064,
+        "box": [
+          0,
+          67,
+          79,
+          87
+        ],
+        "score": 1342.8999999999999
+      },
+      {
+        "station": 3481,
+        "peak": 3471,
+        "foldPixels": 225,
+        "downPixels": 225,
+        "roadPixels": 24557,
+        "seamEdges": 114,
+        "maxNeg": -0.9673094749450684,
+        "box": [
+          0,
+          135,
+          35,
+          155
+        ],
+        "score": 518.1
+      },
+      {
+        "station": 9488,
+        "peak": 9495,
+        "foldPixels": 206,
+        "downPixels": 183,
+        "roadPixels": 27782,
+        "seamEdges": 141,
+        "maxNeg": -0.9990963339805603,
+        "box": [
+          265,
+          99,
+          319,
+          159
+        ],
+        "score": 463.70000000000005
+      }
+    ],
+    "seconds": 0.5085690109999996
+  },
+  {
+    "stage": "germany-ss12",
+    "type": "ger",
+    "maxGeometryRisk": 82.38175006835237,
+    "best": [
+      {
+        "station": 8132,
+        "peak": 8139,
+        "foldPixels": 721,
+        "downPixels": 721,
+        "roadPixels": 28900,
+        "seamEdges": 367,
+        "maxNeg": -0.9978728294372559,
+        "box": [
+          0,
+          89,
+          109,
+          155
+        ],
+        "score": 1660.8999999999999
+      },
+      {
+        "station": 8127,
+        "peak": 8139,
+        "foldPixels": 546,
+        "downPixels": 546,
+        "roadPixels": 25250,
+        "seamEdges": 241,
+        "maxNeg": -0.9978728294372559,
+        "box": [
+          0,
+          115,
+          92,
+          174
+        ],
+        "score": 1243
+      },
+      {
+        "station": 10573,
+        "peak": 10580,
+        "foldPixels": 786,
+        "downPixels": 294,
+        "roadPixels": 27944,
+        "seamEdges": 144,
+        "maxNeg": -0.8505193591117859,
+        "box": [
+          290,
+          129,
+          319,
+          167
+        ],
+        "score": 1167
+      },
+      {
+        "station": 10568,
+        "peak": 10580,
+        "foldPixels": 269,
+        "downPixels": 175,
+        "roadPixels": 26846,
+        "seamEdges": 112,
+        "maxNeg": -0.8505193591117859,
+        "box": [
+          287,
+          152,
+          319,
+          174
+        ],
+        "score": 506.3
+      }
+    ],
+    "seconds": 0.48640883100000065
+  },
+  {
+    "stage": "wales-ss12",
+    "type": "wal",
+    "maxGeometryRisk": 80.1255527520581,
+    "best": [
+      {
+        "station": 12705,
+        "peak": 12695,
+        "foldPixels": 565,
+        "downPixels": 446,
+        "roadPixels": 25594,
+        "seamEdges": 280,
+        "maxNeg": -0.3562251925468445,
+        "box": [
+          242,
+          93,
+          319,
+          157
+        ],
+        "score": 1167.6
+      },
+      {
+        "station": 14175,
+        "peak": 14171,
+        "foldPixels": 511,
+        "downPixels": 511,
+        "roadPixels": 22851,
+        "seamEdges": 148,
+        "maxNeg": -0.9955803155899048,
+        "box": [
+          16,
+          89,
+          72,
+          105
+        ],
+        "score": 1132.3
+      },
+      {
+        "station": 14169,
+        "peak": 14171,
+        "foldPixels": 157,
+        "downPixels": 157,
+        "roadPixels": 22000,
+        "seamEdges": 122,
+        "maxNeg": -0.9996845126152039,
+        "box": [
+          0,
+          60,
+          92,
+          84
+        ],
+        "score": 378.50000000000006
+      },
+      {
+        "station": 14159,
+        "peak": 14171,
+        "foldPixels": 88,
+        "downPixels": 88,
+        "roadPixels": 21269,
+        "seamEdges": 84,
+        "maxNeg": -0.9996845126152039,
+        "box": [
+          0,
+          40,
+          109,
+          49
+        ],
+        "score": 218.4
+      }
+    ],
+    "seconds": 1.0562455840000002
+  },
+  {
+    "stage": "germany-ss08",
+    "type": "ger",
+    "maxGeometryRisk": 101.85661843628063,
+    "best": [
+      {
+        "station": 10620,
+        "peak": 10616,
+        "foldPixels": 364,
+        "downPixels": 364,
+        "roadPixels": 24161,
+        "seamEdges": 221,
+        "maxNeg": -0.9891920685768127,
+        "box": [
+          0,
+          74,
+          105,
+          109
+        ],
+        "score": 852.8000000000001
+      },
+      {
+        "station": 8519,
+        "peak": 8515,
+        "foldPixels": 323,
+        "downPixels": 323,
+        "roadPixels": 24713,
+        "seamEdges": 162,
+        "maxNeg": -0.9952471256256104,
+        "box": [
+          0,
+          102,
+          76,
+          125
+        ],
+        "score": 743.0999999999999
+      },
+      {
+        "station": 10626,
+        "peak": 10616,
+        "foldPixels": 262,
+        "downPixels": 262,
+        "roadPixels": 25381,
+        "seamEdges": 177,
+        "maxNeg": -0.9941455721855164,
+        "box": [
+          0,
+          107,
+          107,
+          150
+        ],
+        "score": 621
+      },
+      {
+        "station": 8513,
+        "peak": 8515,
+        "foldPixels": 120,
+        "downPixels": 120,
+        "roadPixels": 25078,
+        "seamEdges": 198,
+        "maxNeg": -0.9816842675209045,
+        "box": [
+          0,
+          68,
+          90,
+          95
+        ],
+        "score": 331.2
+      }
+    ],
+    "seconds": 0.4867049790000001
+  },
+  {
+    "stage": "germany-ss03",
+    "type": "ger",
+    "maxGeometryRisk": 105.54493187083466,
+    "best": [
+      {
+        "station": 10107,
+        "peak": 10097,
+        "foldPixels": 370,
+        "downPixels": 339,
+        "roadPixels": 24015,
+        "seamEdges": 186,
+        "maxNeg": -0.8353263735771179,
+        "box": [
+          231,
+          111,
+          291,
+          174
+        ],
+        "score": 817.3000000000001
+      },
+      {
+        "station": 10101,
+        "peak": 10097,
+        "foldPixels": 34,
+        "downPixels": 7,
+        "roadPixels": 11519,
+        "seamEdges": 88,
+        "maxNeg": -0.8353263735771179,
+        "box": [
+          207,
+          70,
+          319,
+          94
+        ],
+        "score": 76.9
+      },
+      {
+        "station": 6707,
+        "peak": 6714,
+        "foldPixels": 53,
+        "downPixels": 0,
+        "roadPixels": 20126,
+        "seamEdges": 54,
+        "maxNeg": 0,
+        "box": [
+          279,
+          152,
+          283,
+          174
+        ],
+        "score": 74.6
+      },
+      {
+        "station": 10095,
+        "peak": 10097,
+        "foldPixels": 17,
+        "downPixels": 17,
+        "roadPixels": 4256,
+        "seamEdges": 40,
+        "maxNeg": -0.9970039129257202,
+        "box": [
+          301,
+          55,
+          319,
+          57
+        ],
+        "score": 51.7
+      }
+    ],
+    "seconds": 0.9815889560000001
+  },
+  {
+    "stage": "portugal-ss18",
+    "type": "por",
+    "maxGeometryRisk": 74.92709636365826,
+    "best": [
+      {
+        "station": 10202,
+        "peak": 10209,
+        "foldPixels": 329,
+        "downPixels": 119,
+        "roadPixels": 27990,
+        "seamEdges": 129,
+        "maxNeg": -0.8507893085479736,
+        "box": [
+          212,
+          135,
+          319,
+          145
+        ],
+        "score": 511.5
+      },
+      {
+        "station": 10197,
+        "peak": 10209,
+        "foldPixels": 27,
+        "downPixels": 0,
+        "roadPixels": 25174,
+        "seamEdges": 55,
+        "maxNeg": 0,
+        "box": [
+          207,
+          123,
+          229,
+          134
+        ],
+        "score": 49
+      },
+      {
+        "station": 10191,
+        "peak": 10209,
+        "foldPixels": 0,
+        "downPixels": 0,
+        "roadPixels": 22530,
+        "seamEdges": 0,
+        "maxNeg": 0,
+        "box": [
+          320,
+          180,
+          0,
+          0
+        ],
+        "score": 0
+      },
+      {
+        "station": 10207,
+        "peak": 10209,
+        "foldPixels": 0,
+        "downPixels": 0,
+        "roadPixels": 20356,
+        "seamEdges": 0,
+        "maxNeg": 0,
+        "box": [
+          320,
+          180,
+          0,
+          0
+        ],
+        "score": 0
+      }
+    ],
+    "seconds": 0.5053830049999997
+  },
+  {
+    "stage": "germany-ss17",
+    "type": "ger",
+    "maxGeometryRisk": 94.09175290513303,
+    "best": [
+      {
+        "station": 9373,
+        "peak": 9391,
+        "foldPixels": 0,
+        "downPixels": 0,
+        "roadPixels": 24380,
+        "seamEdges": 0,
+        "maxNeg": 0,
+        "box": [
+          320,
+          180,
+          0,
+          0
+        ],
+        "score": 0
+      },
+      {
+        "station": 9379,
+        "peak": 9391,
+        "foldPixels": 0,
+        "downPixels": 0,
+        "roadPixels": 26810,
+        "seamEdges": 0,
+        "maxNeg": 0,
+        "box": [
+          320,
+          180,
+          0,
+          0
+        ],
+        "score": 0
+      },
+      {
+        "station": 9384,
+        "peak": 9391,
+        "foldPixels": 0,
+        "downPixels": 0,
+        "roadPixels": 22743,
+        "seamEdges": 0,
+        "maxNeg": 0,
+        "box": [
+          320,
+          180,
+          0,
+          0
+        ],
+        "score": 0
+      },
+      {
+        "station": 9389,
+        "peak": 9391,
+        "foldPixels": 0,
+        "downPixels": 0,
+        "roadPixels": 14760,
+        "seamEdges": 0,
+        "maxNeg": 0,
+        "box": [
+          320,
+          180,
+          0,
+          0
+        ],
+        "score": 0
+      }
+    ],
+    "seconds": 0.434710838
+  }
+]

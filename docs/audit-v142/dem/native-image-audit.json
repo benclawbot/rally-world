@@ -1,0 +1,74 @@
+[
+  {
+    "pose": "germany-ss17",
+    "width": 960,
+    "height": 540,
+    "changedPxPct": 2.1614583333333335,
+    "topThirdChangedPct": 6.484375000000001,
+    "lowerHalfChangedPct": 0.0,
+    "meanAbsChannelDelta": 0.3587525720164609
+  },
+  {
+    "pose": "germany-ss17-open",
+    "width": 640,
+    "height": 360,
+    "changedPxPct": 4.935763888888889,
+    "topThirdChangedPct": 13.529947916666666,
+    "lowerHalfChangedPct": 0.0,
+    "meanAbsChannelDelta": 0.9911255787037037
+  },
+  {
+    "pose": "germany-ss17-roof",
+    "width": 640,
+    "height": 360,
+    "changedPxPct": 16.01736111111111,
+    "topThirdChangedPct": 48.052083333333336,
+    "lowerHalfChangedPct": 0.0,
+    "meanAbsChannelDelta": 3.395422453703704
+  },
+  {
+    "pose": "portugal-ss09",
+    "width": 960,
+    "height": 540,
+    "changedPxPct": 0.002507716049382716,
+    "topThirdChangedPct": 0.005787037037037038,
+    "lowerHalfChangedPct": 0.0003858024691358025,
+    "meanAbsChannelDelta": 0.000417309670781893
+  },
+  {
+    "pose": "portugal-ss09-open",
+    "width": 640,
+    "height": 360,
+    "changedPxPct": 5.635416666666666,
+    "topThirdChangedPct": 15.188802083333334,
+    "lowerHalfChangedPct": 0.0,
+    "meanAbsChannelDelta": 0.7906004050925926
+  },
+  {
+    "pose": "portugal-ss09-roof",
+    "width": 640,
+    "height": 360,
+    "changedPxPct": 0.5221354166666666,
+    "topThirdChangedPct": 1.5638020833333333,
+    "lowerHalfChangedPct": 0.001736111111111111,
+    "meanAbsChannelDelta": 0.16240740740740742
+  },
+  {
+    "pose": "spain-ss08",
+    "width": 960,
+    "height": 540,
+    "changedPxPct": 0.001736111111111111,
+    "topThirdChangedPct": 0.0,
+    "lowerHalfChangedPct": 0.00308641975308642,
+    "meanAbsChannelDelta": 0.0001273148148148148
+  },
+  {
+    "pose": "spain-ss08-roof",
+    "width": 640,
+    "height": 360,
+    "changedPxPct": 2.6158854166666665,
+    "topThirdChangedPct": 7.846354166666666,
+    "lowerHalfChangedPct": 0.0008680555555555555,
+    "meanAbsChannelDelta": 0.6449103009259259
+  }
+]

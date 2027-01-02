@@ -1,0 +1,50 @@
+[
+  {
+    "stage": "spain-ss09",
+    "pose": "central-roof",
+    "changedPxPct": 4.00390625,
+    "topThirdChangedPct": 12.009114583333332,
+    "lowerHalfChangedPct": 0.001736111111111111,
+    "meanAbsChannelDelta": 0.33260850694444444
+  },
+  {
+    "stage": "spain-ss09",
+    "pose": "relief-roof",
+    "changedPxPct": 5.561197916666667,
+    "topThirdChangedPct": 16.1484375,
+    "lowerHalfChangedPct": 0.3567708333333333,
+    "meanAbsChannelDelta": 1.4283579282407408
+  },
+  {
+    "stage": "spain-ss09",
+    "pose": "central-chase",
+    "changedPxPct": 0.001736111111111111,
+    "topThirdChangedPct": 0.0,
+    "lowerHalfChangedPct": 0.003472222222222222,
+    "meanAbsChannelDelta": 0.00015480324074074075
+  },
+  {
+    "stage": "portugal-ss01",
+    "pose": "central-roof",
+    "changedPxPct": 1.6197916666666665,
+    "topThirdChangedPct": 4.848958333333334,
+    "lowerHalfChangedPct": 0.006944444444444444,
+    "meanAbsChannelDelta": 1.434035011574074
+  },
+  {
+    "stage": "portugal-ss01",
+    "pose": "relief-roof",
+    "changedPxPct": 1.8177083333333333,
+    "topThirdChangedPct": 5.453125,
+    "lowerHalfChangedPct": 0.0,
+    "meanAbsChannelDelta": 0.1753544560185185
+  },
+  {
+    "stage": "portugal-ss01",
+    "pose": "central-chase",
+    "changedPxPct": 0.012586805555555556,
+    "topThirdChangedPct": 0.0,
+    "lowerHalfChangedPct": 0.010416666666666668,
+    "meanAbsChannelDelta": 0.000747974537037037
+  }
+]

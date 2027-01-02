@@ -1,0 +1,70 @@
+{
+  "meta": {
+    "ox": 5888,
+    "oz": 2560,
+    "step": 16,
+    "nx": 297,
+    "nz": 237,
+    "N": 70389,
+    "seed": 61,
+    "baseSHA256": "92b7896b01110bd615a432d2fb670359b4b5d09d7adf4989c8feac7fe0171c09",
+    "format": "float32 little endian; height,guard,road-edge-clearance,shore-clearance,settlement-clearance,desert+canyon"
+  },
+  "reference": {
+    "source": "Existing fictional Redstone heightfield and arid biome facies only",
+    "note": "No geographic elevation or external topography copied."
+  },
+  "baseStats": {
+    "min": 351.4425354003906,
+    "max": 747.9149780273438,
+    "p50Slope": 0.2858287396284703,
+    "p90Slope": 0.5014500585277047,
+    "p95Slope": 0.5644998342463801,
+    "p99Slope": 0.7285602775633672,
+    "p90LocalProminence": 6.660101145051701
+  },
+  "afterStats": {
+    "min": 328.060302734375,
+    "max": 775.8524780273438,
+    "p50Slope": 0.4118940382685493,
+    "p90Slope": 0.7020460449967834,
+    "p95Slope": 0.7815905037910261,
+    "p99Slope": 0.9354090883437005,
+    "p90LocalProminence": 9.603926662181628
+  },
+  "allBefore": {
+    "min": 322.0711669921875,
+    "max": 747.9149780273438,
+    "p50Slope": 0.26146007879819216,
+    "p90Slope": 0.4903664282788456,
+    "p95Slope": 0.562168566759236,
+    "p99Slope": 0.7623906628701341,
+    "p90LocalProminence": 6.6982762402055425
+  },
+  "allAfter": {
+    "min": 322.0711669921875,
+    "max": 775.8524780273438,
+    "p50Slope": 0.30032468913303284,
+    "p90Slope": 0.6156716469961733,
+    "p95Slope": 0.7037973184775564,
+    "p99Slope": 0.8882018515714112,
+    "p90LocalProminence": 8.027128122962928
+  },
+  "calibratedGain": 1.4,
+  "finalStrength": 0.47100830078125,
+  "targetP90Slope": 0.7020300819387866,
+  "rmsDelta": 13.176970338000691,
+  "maxDelta": 37.6875,
+  "minDelta": -30.625,
+  "changedNodes": 41649,
+  "guardedZeroNodes": 26740,
+  "waterRemovedCellMetres": 285944.2386900034,
+  "waterDepositedCellMetres": 268849.21256899403,
+  "waterExportedCellMetres": 17095.026121009447,
+  "thermalMovedCellMetres": 143711.1551077942,
+  "windMovedCellMetres": 41043.08135441497,
+  "farUpdatedNodes": 2572,
+  "quantizationMetres": 0.0625,
+  "bytes": 84946,
+  "sha256": "fe65241c00235187ca141c86c5c5d5dbe63d6eebfceeb2a4df13b364656b6da6"
+}

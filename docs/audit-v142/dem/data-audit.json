@@ -1,0 +1,133 @@
+{
+  "stages": [
+    {
+      "id": "portugal-ss09",
+      "width": 384,
+      "height": 483,
+      "cells": 185472,
+      "sourceTiles": [
+        "Copernicus_DSM_COG_10_N41_00_W008_00_DEM",
+        "Copernicus_DSM_COG_10_N41_00_W009_00_DEM"
+      ],
+      "sourceChecks": 32,
+      "bytes": 132388,
+      "oldBytes": 25499,
+      "quantizationMaxM": 0.5,
+      "MAE_m": 5.886611806070648,
+      "P95_abs_m": 15.468735577391865,
+      "newSlopeP95": 0.505187700826044,
+      "oldSlopeP95": 0.41029159129461756
+    },
+    {
+      "id": "germany-ss17",
+      "width": 324,
+      "height": 366,
+      "cells": 118584,
+      "sourceTiles": [
+        "Copernicus_DSM_COG_10_N49_00_E006_00_DEM",
+        "Copernicus_DSM_COG_10_N49_00_E007_00_DEM"
+      ],
+      "sourceChecks": 32,
+      "bytes": 82299,
+      "oldBytes": 16515,
+      "quantizationMaxM": 0.5,
+      "MAE_m": 5.38854819528066,
+      "P95_abs_m": 15.350358369735874,
+      "newSlopeP95": 0.5532605683591859,
+      "oldSlopeP95": 0.47114271382216527
+    },
+    {
+      "id": "spain-ss08",
+      "width": 443,
+      "height": 545,
+      "cells": 241435,
+      "sourceTiles": [
+        "Copernicus_DSM_COG_10_N41_00_E001_00_DEM"
+      ],
+      "sourceChecks": 32,
+      "bytes": 170123,
+      "oldBytes": 32433,
+      "quantizationMaxM": 0.49999994129007064,
+      "MAE_m": 5.486722811048763,
+      "P95_abs_m": 14.861425339366587,
+      "newSlopeP95": 0.4658702400795745,
+      "oldSlopeP95": 0.36770539021001125
+    },
+    {
+      "id": "spain-ss09",
+      "width": 683,
+      "height": 401,
+      "cells": 273883,
+      "sourceTiles": [
+        "Copernicus_DSM_COG_10_N41_00_E001_00_DEM"
+      ],
+      "sourceChecks": 32,
+      "bytes": 178470,
+      "oldBytes": 33968,
+      "quantizationMaxM": 0.49999979497937375,
+      "MAE_m": 4.741723801167156,
+      "P95_abs_m": 14.500329912023526,
+      "newSlopeP95": 0.44934637587579507,
+      "oldSlopeP95": 0.3418415530696707
+    }
+  ],
+  "failed": [],
+  "sourceTiles": {
+    "Copernicus_DSM_COG_10_N41_00_W009_00_DEM": {
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N41_00_W009_00_DEM/Copernicus_DSM_COG_10_N41_00_W009_00_DEM.tif",
+      "bytes": 37449439,
+      "sha256": "122e7f63f33715394bc44f792bef58075cf8d6adf7115d7a49605d427ce3bd24",
+      "nativeWidth": 3600,
+      "nativeHeight": 3600,
+      "nativeSpacingDeg": [
+        0.0002777777777777778,
+        0.0002777777777777778
+      ]
+    },
+    "Copernicus_DSM_COG_10_N41_00_W008_00_DEM": {
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N41_00_W008_00_DEM/Copernicus_DSM_COG_10_N41_00_W008_00_DEM.tif",
+      "bytes": 44038002,
+      "sha256": "860fb53b25e4ebc2a519458e8e457211e808c7f0f10d80a3b0dc4d4c03e22715",
+      "nativeWidth": 3600,
+      "nativeHeight": 3600,
+      "nativeSpacingDeg": [
+        0.0002777777777777778,
+        0.0002777777777777778
+      ]
+    },
+    "Copernicus_DSM_COG_10_N49_00_E006_00_DEM": {
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N49_00_E006_00_DEM/Copernicus_DSM_COG_10_N49_00_E006_00_DEM.tif",
+      "bytes": 44266301,
+      "sha256": "1fc44d9843c4b2ab3e8779eec3bf93b0f3e00c86f49a3b472659578a2219519d",
+      "nativeWidth": 3600,
+      "nativeHeight": 3600,
+      "nativeSpacingDeg": [
+        0.0002777777777777778,
+        0.0002777777777777778
+      ]
+    },
+    "Copernicus_DSM_COG_10_N49_00_E007_00_DEM": {
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N49_00_E007_00_DEM/Copernicus_DSM_COG_10_N49_00_E007_00_DEM.tif",
+      "bytes": 44572639,
+      "sha256": "d825b86e2629692bb3f757854369887421444386c0915a053738a30cca86d1e2",
+      "nativeWidth": 3600,
+      "nativeHeight": 3600,
+      "nativeSpacingDeg": [
+        0.0002777777777777778,
+        0.0002777777777777778
+      ]
+    },
+    "Copernicus_DSM_COG_10_N41_00_E001_00_DEM": {
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N41_00_E001_00_DEM/Copernicus_DSM_COG_10_N41_00_E001_00_DEM.tif",
+      "bytes": 37572118,
+      "sha256": "da2bb4db5cbe10e0bd60d35fa0ac809cf3de9aa590d2d7897634e7ab343e71f8",
+      "nativeWidth": 3600,
+      "nativeHeight": 3600,
+      "nativeSpacingDeg": [
+        0.0002777777777777778,
+        0.0002777777777777778
+      ]
+    }
+  },
+  "compressedBytes": 563280
+}

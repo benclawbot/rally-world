@@ -1,0 +1,2 @@
+PASS V142 selected stage exact current manifest/sidecar/unchanged v141 worker tracked in offline descriptor
+PASS 89 actual V117 SW precache, same-index offline host/child and real selected stage bundle checks

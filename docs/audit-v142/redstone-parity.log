@@ -1,0 +1,27 @@
+PRIOR WHITE RIDGE exact grid bytes 140778 far bytes 18920 actual height samples 4500 nominal world boundary exact 1566
+{
+  "roadGraphSHA": "845ef8336403ac2092acb1cad6419f45457a0e61d83540c87aa2458d55038519",
+  "roadContactChecks": 5061,
+  "maxRoadHeightOrContactDelta": 0,
+  "roadMeshTilesExact": 14,
+  "lakeRimAndBankChecks": 0,
+  "maxLakeDelta": 0,
+  "settlementSamples": 2816,
+  "maxSettlementDelta": 0,
+  "pilotBoundaryAndOutsideChecks": 1068,
+  "changedPhysicalSamples": 1685,
+  "maxBakedResidualError": 5.684341886080802e-14,
+  "workerPointChecks": 2880,
+  "maxWorkerHeightDelta": 0,
+  "workerMeshTiles": 16,
+  "maxWorkerMeshVertexDelta": 0,
+  "farUpdatedNodes": 2572,
+  "maxFarQuantizationError": 0.12490336886770592,
+  "farUnchangedNodes": 142363,
+  "climateBytesUnchanged": true,
+  "offroadContactChecks": 531,
+  "changedDriveHeightChecks": 409,
+  "maxGroundContactError": 0,
+  "plantContactChecks": 531,
+  "maxPlantContactError": 0.0000291699275294377
+}

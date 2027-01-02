@@ -1,0 +1,36 @@
+{
+  "originalV141HelperExact": true,
+  "sourceRestoresExactlyByRemovingWrapper": true,
+  "controls": [
+    {
+      "id": "monte-carlo-ss14",
+      "vertices": 222108,
+      "allRoadAndShoulderBytesExact": true,
+      "courseAndRangesExact": true
+    },
+    {
+      "id": "corsica-ss08",
+      "vertices": 232800,
+      "allRoadAndShoulderBytesExact": true,
+      "courseAndRangesExact": true
+    },
+    {
+      "id": "sweden-ss08",
+      "vertices": 153996,
+      "allRoadAndShoulderBytesExact": true,
+      "courseAndRangesExact": true
+    },
+    {
+      "id": "germany-ss03",
+      "vertices": 354972,
+      "allRoadAndShoulderBytesExact": true,
+      "courseAndRangesExact": true
+    },
+    {
+      "id": "portugal-ss03",
+      "vertices": 236860,
+      "allRoadAndShoulderBytesExact": true,
+      "courseAndRangesExact": true
+    }
+  ]
+}

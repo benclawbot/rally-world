@@ -1,0 +1,3 @@
+world-geometry-worker-50f9238dc41ad123.js {'path': 'assets/world/heightfield-white-ridge-redstone-v142.bin.gz', 'bytes': 117908, 'sha256': '488b12a6ad1dd0d79c0305e503bbc93ba375300eaf84261bbe25fd89536ea192', 'rawBytes': 193139, 'rawSHA256': '12410904a2a374f983877880564e36b804a23bfc0f63d3aedc37d2adb5386235', 'baseSHA256': '92b7896b01110bd615a432d2fb670359b4b5d09d7adf4989c8feac7fe0171c09'}
+V142 optional visual source routing; no geometry builder/worker byte changes
+entry 8ec0996d515b96944b1fbfa1b69bcb7d1a5898fe07f3218bb96c7c9ddea0b85f world worker world-geometry-worker-50f9238dc41ad123.js WRC worker 58120120dd2678a9706f453c9d3fee9506898ea112ea2aace60e40060832d176

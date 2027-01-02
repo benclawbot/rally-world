@@ -1,0 +1,13 @@
+{
+  "stage": "germany-ss02",
+  "exactOldWorkerGPUBytes": true,
+  "oldWorkerBytes": 41742528,
+  "newWorkerBytes": 41742528,
+  "courseAndColliderExact": true,
+  "rangesExact": true,
+  "groveBytesExact": true,
+  "builderStatsExact": true,
+  "originalV141HelperExact": true,
+  "workerEmbeddedBuilderExact": true,
+  "workerSHA": "58120120dd2678a9706f453c9d3fee9506898ea112ea2aace60e40060832d176"
+}
