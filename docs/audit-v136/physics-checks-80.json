@@ -1,0 +1,566 @@
+{
+  "method": "Node builder parity, CPU geometry construction timings only, not FPS. Exact SHA256 on full rows/road tagged float data, colliders and stage flags. Full finite scan.",
+  "completed": [
+    {
+      "id": "monte-carlo-ss14",
+      "length": 13771,
+      "courseHash": "278f8f6bb264cc0a1acaee28e915df7395d3af88781ff4e0870a0a46c4d20e4c",
+      "coverage": 1,
+      "elapsedSeconds": 0.373
+    },
+    {
+      "id": "portugal-ss10",
+      "length": 37568,
+      "courseHash": "a0815dfcea15a57d41e51801c93619f8ec3286f9d92bccb94d7323216697d1e0",
+      "coverage": 1,
+      "elapsedSeconds": 0.767
+    },
+    {
+      "id": "finland-ss02",
+      "length": 19372,
+      "courseHash": "6cd773290dc0970617109d474933388569baf947a3578ab811b134817940d4b8",
+      "coverage": 1,
+      "elapsedSeconds": 0.267
+    },
+    {
+      "id": "corsica-ss01",
+      "length": 17529,
+      "courseHash": "f659de93c0651fb0f11cb4fc86a54cc4bd19da800af47036780b87af57a8c248",
+      "coverage": 1,
+      "elapsedSeconds": 0.199
+    },
+    {
+      "id": "spain-ss01",
+      "length": 7214,
+      "courseHash": "ec197d0dba56aa0b1cf88ff50c17df81cab4d213ef36a1595018a5eef88001b0",
+      "coverage": 1,
+      "elapsedSeconds": 0.105
+    },
+    {
+      "id": "wales-ss02",
+      "length": 12078,
+      "courseHash": "52c7017f30bed1388573c3584a0d5b1381bd41278eb9491146e1eed6635226cb",
+      "coverage": 1,
+      "elapsedSeconds": 0.102
+    },
+    {
+      "id": "sweden-ss02",
+      "length": 21330,
+      "courseHash": "a3732745aee54fafea24895e00e99cf40a09486b23243f9bc2197a22814448f2",
+      "coverage": 1,
+      "elapsedSeconds": 0.167
+    },
+    {
+      "id": "germany-ss01",
+      "length": 5197,
+      "courseHash": "c55bd18ccc45902f3bb421fb07858d71254675757e64f3d9d225a85d8097da9b",
+      "coverage": 1,
+      "elapsedSeconds": 0.083
+    },
+    {
+      "id": "estonia-ss02",
+      "length": 20980,
+      "courseHash": "52dcebb3c1bfd3b0d2cd32b030779d9429bd7f418d602fea0e806bc994ad6e59",
+      "coverage": 1,
+      "elapsedSeconds": 0.202
+    },
+    {
+      "id": "monte-carlo-ss01",
+      "length": 21137,
+      "courseHash": "202473cf3ac373364ddbbae2ac8d71dfb77abf58fefde913ad8c298f327cf0a0",
+      "coverage": 1,
+      "elapsedSeconds": 0.198
+    },
+    {
+      "id": "monte-carlo-ss02",
+      "length": 20836,
+      "courseHash": "c94ff9176a53fe3766eabbfc03e6c25a3dc446feb9f56607608311e902475f25",
+      "coverage": 1,
+      "elapsedSeconds": 0.203
+    },
+    {
+      "id": "monte-carlo-ss03",
+      "length": 20321,
+      "courseHash": "d9151617d886960d852cc3fd2dd161f1b40460d55b0dedaf010403e53f0b0bff",
+      "coverage": 1,
+      "elapsedSeconds": 0.261
+    },
+    {
+      "id": "monte-carlo-ss04",
+      "length": 24186,
+      "courseHash": "454360ca0974b68c5d9ea6e9b985b28580444555895544e30d0b03df708512a7",
+      "coverage": 1,
+      "elapsedSeconds": 0.186
+    },
+    {
+      "id": "monte-carlo-ss05",
+      "length": 18733,
+      "courseHash": "97266c9247c32aba0c3be77875e69b7216b2e3ea872f4b87859c6a61dbed9e3f",
+      "coverage": 1,
+      "elapsedSeconds": 0.273
+    },
+    {
+      "id": "monte-carlo-ss09",
+      "length": 29997,
+      "courseHash": "13d49d956a9d5ed708167359a2a077f36ad46310e46aa50abbef07cf50008c75",
+      "coverage": 1,
+      "elapsedSeconds": 0.281
+    },
+    {
+      "id": "monte-carlo-ss10",
+      "length": 17218,
+      "courseHash": "d52e29c1b1b28c54b483de15cd70879012b218153e9d9bc90228dc1bb07d38e9",
+      "coverage": 1,
+      "elapsedSeconds": 0.171
+    },
+    {
+      "id": "monte-carlo-ss13",
+      "length": 18347,
+      "courseHash": "145a2d788936bdb119de247647099e1c3b82039b54820f7bbeb1a484c18fe76a",
+      "coverage": 1,
+      "elapsedSeconds": 0.244
+    },
+    {
+      "id": "finland-ss03",
+      "length": 20025,
+      "courseHash": "797b3b1563a36015f2ce5c9490de37133f0c91e1b90347413c415d1935fdbf33",
+      "coverage": 1,
+      "elapsedSeconds": 0.24
+    },
+    {
+      "id": "finland-ss04",
+      "length": 12298,
+      "courseHash": "3e365ba978e2f78f46344f88f5408508d4162d0975977b238063b037e80d7db5",
+      "coverage": 1,
+      "elapsedSeconds": 0.076
+    },
+    {
+      "id": "finland-ss05",
+      "length": 12325,
+      "courseHash": "ae3695460151a4b0d58b5a275ecf94b8ba26083f913d1caec21c3beb76f2b9e1",
+      "coverage": 1,
+      "elapsedSeconds": 0.078
+    },
+    {
+      "id": "finland-ss06",
+      "length": 7783,
+      "courseHash": "34ebdf21644d48204eddd77b4c8a84927300f0831e664ee32e812b0e44f3de90",
+      "coverage": 1,
+      "elapsedSeconds": 0.061
+    },
+    {
+      "id": "finland-ss12",
+      "length": 14379,
+      "courseHash": "1424c33e8ba46cd424b0b448f4e2dab378619de3002cf7d6eb80cff15d0084f0",
+      "coverage": 1,
+      "elapsedSeconds": 0.194
+    },
+    {
+      "id": "finland-ss13",
+      "length": 22851,
+      "courseHash": "fd69c794d50b81809ee03d6c40eef7a6584d43aa5649b700d660e1faafaeca85",
+      "coverage": 1,
+      "elapsedSeconds": 0.199
+    },
+    {
+      "id": "finland-ss14",
+      "length": 18683,
+      "courseHash": "d778f0f658e33a06be3a5e8c34aa440e11fd9eca2ef08036e015260977217a87",
+      "coverage": 1,
+      "elapsedSeconds": 0.219
+    },
+    {
+      "id": "finland-ss15",
+      "length": 10420,
+      "courseHash": "6bd56e039d5b200d6614365b22f5e34a872fe412b71b6d3fbb7ae319e05e8707",
+      "coverage": 1,
+      "elapsedSeconds": 0.112
+    },
+    {
+      "id": "finland-ss20",
+      "length": 11662,
+      "courseHash": "e7d40cf01d36c3b2f3f80e940ea9031fbdff8c4652aec3c9e2f00494a0e0d5a4",
+      "coverage": 1,
+      "elapsedSeconds": 0.136
+    },
+    {
+      "id": "finland-ss21",
+      "length": 11108,
+      "courseHash": "271d1d58ebcffa8835f42a4e8cb022f50c8103e084f546603783344b72439949",
+      "coverage": 1,
+      "elapsedSeconds": 0.089
+    },
+    {
+      "id": "sweden-ss03",
+      "length": 24995,
+      "courseHash": "e256fa2946268563c0c54077112bf09d5bbfb491c58b30eecdc68b5df94a8586",
+      "coverage": 1,
+      "elapsedSeconds": 0.28
+    },
+    {
+      "id": "sweden-ss04",
+      "length": 18139,
+      "courseHash": "08c88a75f5d96b214e21b5929b9462cb2a425caf29b66c8dc1ce2900363a0a3b",
+      "coverage": 1,
+      "elapsedSeconds": 0.162
+    },
+    {
+      "id": "sweden-ss08",
+      "length": 9049,
+      "courseHash": "7d04e2a5b982567f19aa00b3328d3104f3fa72311488100cbe885510c04edaeb",
+      "coverage": 1,
+      "elapsedSeconds": 0.214
+    },
+    {
+      "id": "sweden-ss09",
+      "length": 23240,
+      "courseHash": "a150d885d86544f72625783359e1d6f41307098955fcc6db345dfb63b32a1417",
+      "coverage": 1,
+      "elapsedSeconds": 0.336
+    },
+    {
+      "id": "sweden-ss10",
+      "length": 23520,
+      "courseHash": "0a16ed40a6b12be36558a584c9f22ed891f4e31f3f2bf3050bc5a71439a49c5f",
+      "coverage": 1,
+      "elapsedSeconds": 0.223
+    },
+    {
+      "id": "sweden-ss11",
+      "length": 14275,
+      "courseHash": "d1bf8cf7d3620e1d05d85d18a09ce6a8e693202432b51a3f72ee8c95090aeda5",
+      "coverage": 1,
+      "elapsedSeconds": 0.123
+    },
+    {
+      "id": "sweden-ss17",
+      "length": 21313,
+      "courseHash": "423c44b78b3a373c4de5561430152a3a465b1b9b5f4dcaba1f06228933a802fb",
+      "coverage": 1,
+      "elapsedSeconds": 0.159
+    },
+    {
+      "id": "portugal-ss01",
+      "length": 12358,
+      "courseHash": "ebbb781ad9d692f88fd1eef8e264936846ebf6e56c097aa747ed0581ca8164d1",
+      "coverage": 1,
+      "elapsedSeconds": 0.092
+    },
+    {
+      "id": "portugal-ss02",
+      "length": 20385,
+      "courseHash": "5ed0e1825727266268436d0095efb16eb567121174187fe78389281793718fbf",
+      "coverage": 1,
+      "elapsedSeconds": 0.194
+    },
+    {
+      "id": "portugal-ss03",
+      "length": 14693,
+      "courseHash": "6a2aaa596f0296c2c3e4af10d100996f680b33bdf0b1198ce981da815e22784d",
+      "coverage": 1,
+      "elapsedSeconds": 0.099
+    },
+    {
+      "id": "portugal-ss08",
+      "length": 20875,
+      "courseHash": "717093d9a9cb5caa03da92a1b60ad4f05aa698ede22c4ce40c5cd94f48e4b1f4",
+      "coverage": 1,
+      "elapsedSeconds": 0.156
+    },
+    {
+      "id": "portugal-ss09",
+      "length": 22217,
+      "courseHash": "63238f1ad77506f116eb9af7f06d4920f337af66f5460c17e5e272965ae35b10",
+      "coverage": 1,
+      "elapsedSeconds": 0.184
+    },
+    {
+      "id": "portugal-ss16",
+      "length": 8756,
+      "courseHash": "03729284b1d75440a50949ecb55b13801af0254d46193be6a187486fa4c24246",
+      "coverage": 1,
+      "elapsedSeconds": 0.079
+    },
+    {
+      "id": "portugal-ss17",
+      "length": 11149,
+      "courseHash": "ef404d4a10c44c153d4474c85577c535a32e8662a4e37d71a8285c59eaf09f51",
+      "coverage": 1,
+      "elapsedSeconds": 0.119
+    },
+    {
+      "id": "portugal-ss18",
+      "length": 12014,
+      "courseHash": "a661ca89a3da8f5de1def79f08c23562ae8470ac99dc85df2791f5546fb597d9",
+      "coverage": 1,
+      "elapsedSeconds": 0.096
+    },
+    {
+      "id": "spain-ss02",
+      "length": 19242,
+      "courseHash": "2f1650af74d013b0deecc003d77233cab7f7fde9e8c2373e19dbd3ffb5378122",
+      "coverage": 1,
+      "elapsedSeconds": 0.311
+    },
+    {
+      "id": "spain-ss03",
+      "length": 39152,
+      "courseHash": "4fa3501c05f578df211a1681150bbe5cfc76f34f101536127fc23a3af66a7780",
+      "coverage": 1,
+      "elapsedSeconds": 0.388
+    },
+    {
+      "id": "spain-ss07",
+      "length": 14025,
+      "courseHash": "4be3c103ce429b3decb45284da8e6089295d4e0c88a59b763288ad508778eb69",
+      "coverage": 1,
+      "elapsedSeconds": 0.174
+    },
+    {
+      "id": "spain-ss08",
+      "length": 21668,
+      "courseHash": "c80db9d0c8b228a739de865cd098a3ce575329103cccd96bfd9c0eba7002fd20",
+      "coverage": 1,
+      "elapsedSeconds": 0.187
+    },
+    {
+      "id": "spain-ss09",
+      "length": 24481,
+      "courseHash": "004823095e15e5107a6b60a0477c8205e4c66743fd45e999b30bb7d6a2de5697",
+      "coverage": 1,
+      "elapsedSeconds": 0.29
+    },
+    {
+      "id": "spain-ss14",
+      "length": 16953,
+      "courseHash": "aced19b08aed91ccbb081f4b4cd269547bc3143617a6c504be64a3d179c09893",
+      "coverage": 1,
+      "elapsedSeconds": 0.209
+    },
+    {
+      "id": "spain-ss15",
+      "length": 20587,
+      "courseHash": "f460076214d401a53def7b93e869c270c7148ac05d9477650c8f36349618071b",
+      "coverage": 1,
+      "elapsedSeconds": 0.218
+    },
+    {
+      "id": "corsica-ss02",
+      "length": 25986,
+      "courseHash": "427877573a8be171d3f86c5862c57275ffd1771d6ace671148dad19a8d3fda73",
+      "coverage": 1,
+      "elapsedSeconds": 0.207
+    },
+    {
+      "id": "corsica-ss03",
+      "length": 17421,
+      "courseHash": "3e24bb0e46f0aa09b3a83c45510f0ffe33ea163a2b3ee0f1238140a442c67bd1",
+      "coverage": 1,
+      "elapsedSeconds": 0.254
+    },
+    {
+      "id": "corsica-ss07",
+      "length": 25787,
+      "courseHash": "c4d6505d715beb6d42cf39d72a4dca23759fb2d539b73bbb4f0afcf68bc6a827",
+      "coverage": 1,
+      "elapsedSeconds": 0.267
+    },
+    {
+      "id": "corsica-ss08",
+      "length": 14440,
+      "courseHash": "09b6774be7e10f973864a508ac61e869897d31def0cccfe07410c8a25813dea1",
+      "coverage": 1,
+      "elapsedSeconds": 0.097
+    },
+    {
+      "id": "corsica-ss09",
+      "length": 47096,
+      "courseHash": "77ed33213349b500954727217bfe40be6e978319f47396047d44f85b0612a385",
+      "coverage": 1,
+      "elapsedSeconds": 0.374
+    },
+    {
+      "id": "corsica-ss13",
+      "length": 31838,
+      "courseHash": "7937fcbd8e1ded8237f4558c819be996f08a80a28a1f716b4618b4c428bc28cf",
+      "coverage": 1,
+      "elapsedSeconds": 0.382
+    },
+    {
+      "id": "corsica-ss14",
+      "length": 19254,
+      "courseHash": "def3a24e8978120cec71fb1f9943d2f46f3c62c7e87b5392dd88171aeb8dd2af",
+      "coverage": 1,
+      "elapsedSeconds": 0.267
+    },
+    {
+      "id": "germany-ss02",
+      "length": 19494,
+      "courseHash": "90b8321c44150fb64df7947983eb80e339cd491a4d27c25f51432f4c5e1f904e",
+      "coverage": 1,
+      "elapsedSeconds": 0.375
+    },
+    {
+      "id": "germany-ss03",
+      "length": 22075,
+      "courseHash": "2e4730ab2d4e68c0132d6328da52630bbebaff7649823b13a977f78b17a56adc",
+      "coverage": 1,
+      "elapsedSeconds": 0.285
+    },
+    {
+      "id": "germany-ss08",
+      "length": 14803,
+      "courseHash": "9d323f322b5b4073d9f2d311e671da175b13d4fdb6f2b5f5487307b33417f71c",
+      "coverage": 1,
+      "elapsedSeconds": 0.089
+    },
+    {
+      "id": "germany-ss09",
+      "length": 12269,
+      "courseHash": "ed2a46aeba985db62a56eafbb37b655f6e558bd28f55f901a74948bacf5a7ec6",
+      "coverage": 1,
+      "elapsedSeconds": 0.071
+    },
+    {
+      "id": "germany-ss12",
+      "length": 10781,
+      "courseHash": "0ff8bd0d12ae64923bf7ff21259b0769890a89228419cb39fd784f909c59c7e0",
+      "coverage": 1,
+      "elapsedSeconds": 0.064
+    },
+    {
+      "id": "germany-ss13",
+      "length": 41125,
+      "courseHash": "3de764a9f21728585bef55bb5cb7da65b426d7edfd97b4531f80207beee7e954",
+      "coverage": 1,
+      "elapsedSeconds": 0.305
+    },
+    {
+      "id": "germany-ss16",
+      "length": 27935,
+      "courseHash": "1114b85eb6387fa5ff2efc264bc320906841df3ad9ddc5a438f30680d75cab40",
+      "coverage": 1,
+      "elapsedSeconds": 0.41
+    },
+    {
+      "id": "germany-ss17",
+      "length": 11720,
+      "courseHash": "98ddeed3f612105242f34f76dd5695165b9c94bb1abd37a6a62639b0e7b8d8d7",
+      "coverage": 1,
+      "elapsedSeconds": 0.258
+    },
+    {
+      "id": "wales-ss03",
+      "length": 16713,
+      "courseHash": "1bcd4a34dff2c0f79325ac52268fdb0b618d0c5f91e1cf4913aacee28c8a15e3",
+      "coverage": 1,
+      "elapsedSeconds": 0.181
+    },
+    {
+      "id": "wales-ss04",
+      "length": 19567,
+      "courseHash": "8ca3be769041f6be17b1fc044813eef8e643ec0be6eebd6f9b1138c62b3ff502",
+      "coverage": 1,
+      "elapsedSeconds": 0.276
+    },
+    {
+      "id": "wales-ss05",
+      "length": 10443,
+      "courseHash": "35c0cb4796888acdb56ec82e9f799ec647fa7d8ecb1324f72b55bf1510e14f4d",
+      "coverage": 1,
+      "elapsedSeconds": 0.096
+    },
+    {
+      "id": "wales-ss11",
+      "length": 26272,
+      "courseHash": "bad21f16cf0c02aba10b2a882acec0b0f2ce779106c95a10e892fca2e6b3880d",
+      "coverage": 1,
+      "elapsedSeconds": 0.248
+    },
+    {
+      "id": "wales-ss12",
+      "length": 23152,
+      "courseHash": "7298fc3800206858be73f6b3351075b1d964c27a706923e0fe50ceb4c2c36565",
+      "coverage": 1,
+      "elapsedSeconds": 0.219
+    },
+    {
+      "id": "wales-ss13",
+      "length": 26469,
+      "courseHash": "438adf77df0284a5abee3e20e546d2c16d626d4176eba5ca4e0bb4dbfb9734ce",
+      "coverage": 1,
+      "elapsedSeconds": 0.233
+    },
+    {
+      "id": "wales-ss18",
+      "length": 10590,
+      "courseHash": "14ad18426db1a8550f382b420f6e6e4e5fe011805f8ddacb1146bd859c3cdd1b",
+      "coverage": 1,
+      "elapsedSeconds": 0.143
+    },
+    {
+      "id": "wales-ss19",
+      "length": 6776,
+      "courseHash": "353eaac8771f50d2ac6a5074e0510f5cd5883793d90ea4000faf33219c0fdf5f",
+      "coverage": 1,
+      "elapsedSeconds": 0.047
+    },
+    {
+      "id": "wales-ss20",
+      "length": 5103,
+      "courseHash": "ba3f6f0c074267e2d4f5b69d258945ea7a9e18a67a4bef877ca472d67a8eb485",
+      "coverage": 1,
+      "elapsedSeconds": 0.096
+    },
+    {
+      "id": "estonia-ss03",
+      "length": 16963,
+      "courseHash": "c6748d304e6ac35909b76c528828a39358f81588bbb258628cc28476df15c403",
+      "coverage": 1,
+      "elapsedSeconds": 0.236
+    },
+    {
+      "id": "estonia-ss04",
+      "length": 9358,
+      "courseHash": "a00d84fd2209ba8d5e1f81d68907308d68a3ec53ba45d2c9f31eb2237dad6e4b",
+      "coverage": 1,
+      "elapsedSeconds": 0.054
+    },
+    {
+      "id": "estonia-ss05",
+      "length": 14913,
+      "courseHash": "c518799fa83b6c63c3b705f83ac97b7b07cece57351fda52b4c292b48ed555f9",
+      "coverage": 1,
+      "elapsedSeconds": 0.097
+    },
+    {
+      "id": "estonia-ss06",
+      "length": 11748,
+      "courseHash": "2084415d308c560c3b4e72fcc1007c3c0e27d567341aaec055aa3dea58d2c0c3",
+      "coverage": 1,
+      "elapsedSeconds": 0.085
+    },
+    {
+      "id": "estonia-ss12",
+      "length": 6808,
+      "courseHash": "9be6cd6035e97bd76a1057e10d190602ebce43a429e68b3c2a4a64ad0e800eb8",
+      "coverage": 1,
+      "elapsedSeconds": 0.058
+    },
+    {
+      "id": "estonia-ss13",
+      "length": 15641,
+      "courseHash": "d133f47d864f2dff76857e48b6005df866a8da9e21eac998bbfb55078147f69a",
+      "coverage": 1,
+      "elapsedSeconds": 0.08
+    },
+    {
+      "id": "estonia-ss14",
+      "length": 20092,
+      "courseHash": "2cf3bba7c107ad2cb8d322822489301b137e0fe0560b592a765c1844a3eb0e9b",
+      "coverage": 1,
+      "elapsedSeconds": 0.206
+    }
+  ],
+  "errors": []
+}

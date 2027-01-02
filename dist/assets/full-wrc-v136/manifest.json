@@ -1,0 +1,2253 @@
+{
+  "corsica-ss01": {
+    "apronM": 4700,
+    "bytes": 18874,
+    "classCounts": {
+      "10": 44312,
+      "20": 29264,
+      "30": 22145,
+      "40": 3,
+      "50": 67,
+      "60": 705,
+      "80": 29
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 297,
+    "maxX": 4700.0,
+    "maxZ": 5219.28,
+    "minX": -11451.77,
+    "minZ": -9551.44,
+    "path": "assets/full-wrc-v136/corsica-ss01.json.gz",
+    "sampleSpacingM": [
+      49.8511,
+      49.9011
+    ],
+    "sha256": "402a98c183232c686da0fd545073946f2997638876f0ddadf3c110643628122f",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 325
+  },
+  "corsica-ss02": {
+    "apronM": 4700,
+    "bytes": 22625,
+    "classCounts": {
+      "10": 84163,
+      "20": 34560,
+      "30": 11308,
+      "40": 406,
+      "50": 771,
+      "60": 78,
+      "80": 42
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 384,
+    "maxX": 4700.0,
+    "maxZ": 4706.67,
+    "minX": -12341.83,
+    "minZ": -14422.9,
+    "path": "assets/full-wrc-v136/corsica-ss02.json.gz",
+    "sampleSpacingM": [
+      49.976,
+      49.9467
+    ],
+    "sha256": "cd6e1011132822a9f288469fd356a77cdeafcb9bfedb486ef9c46668f2b04b49",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 342
+  },
+  "corsica-ss03": {
+    "apronM": 4700,
+    "bytes": 12758,
+    "classCounts": {
+      "10": 65668,
+      "20": 13005,
+      "30": 4486,
+      "40": 181,
+      "50": 393,
+      "60": 6,
+      "80": 186
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 225,
+    "maxX": 12931.7,
+    "maxZ": 5476.14,
+    "minX": -5631.25,
+    "minZ": -5718.55,
+    "path": "assets/full-wrc-v136/corsica-ss03.json.gz",
+    "sampleSpacingM": [
+      49.9004,
+      49.9763
+    ],
+    "sha256": "487154808218a04bf6021f29ff0328d5e44cea0f15f2b8d49705bf303345dc89",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 373
+  },
+  "corsica-ss07": {
+    "apronM": 4700,
+    "bytes": 13906,
+    "classCounts": {
+      "10": 14412,
+      "20": 51605,
+      "30": 7039,
+      "40": 15,
+      "50": 430,
+      "60": 333,
+      "80": 43738
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 364,
+    "maxX": 4700.0,
+    "maxZ": 6733.76,
+    "minX": -11350.21,
+    "minZ": -11389.5,
+    "path": "assets/full-wrc-v136/corsica-ss07.json.gz",
+    "sampleSpacingM": [
+      49.8454,
+      49.9263
+    ],
+    "sha256": "7e9ecbbac75c57e8dc43a28e459cd19d3f9cd0f741d87ab19009da90c9b0ead8",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 323
+  },
+  "corsica-ss08": {
+    "apronM": 4700,
+    "bytes": 18339,
+    "classCounts": {
+      "10": 24885,
+      "20": 41260,
+      "30": 11012,
+      "40": 314,
+      "50": 140,
+      "60": 119,
+      "80": 3450,
+      "90": 20
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 232,
+    "maxX": 4700.0,
+    "maxZ": 5710.76,
+    "minX": -12747.38,
+    "minZ": -5801.94,
+    "path": "assets/full-wrc-v136/corsica-ss08.json.gz",
+    "sampleSpacingM": [
+      49.9925,
+      49.8385
+    ],
+    "sha256": "e9f0491dcdeab87dd54e24e1afd9bd51532f1c1453fbab062da855c88b5fe6f8",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 350
+  },
+  "corsica-ss09": {
+    "apronM": 4700,
+    "bytes": 34200,
+    "classCounts": {
+      "10": 94960,
+      "20": 57987,
+      "30": 15579,
+      "40": 1625,
+      "50": 2217,
+      "60": 151,
+      "80": 101
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 315,
+    "maxX": 22641.81,
+    "maxZ": 8793.09,
+    "minX": -4700.0,
+    "minZ": -6889.43,
+    "path": "assets/full-wrc-v136/corsica-ss09.json.gz",
+    "sampleSpacingM": [
+      49.985,
+      49.9443
+    ],
+    "sha256": "c499a745438ab1c53fe2f55157976d4c07b21dbe4a943d0be74904d1bcae6b0d",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 548
+  },
+  "corsica-ss13": {
+    "apronM": 4700,
+    "bytes": 33431,
+    "classCounts": {
+      "10": 45188,
+      "20": 38171,
+      "30": 36272,
+      "40": 1471,
+      "50": 3386,
+      "60": 527,
+      "80": 34163,
+      "90": 2
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 379,
+    "maxX": 4700.0,
+    "maxZ": 4700.0,
+    "minX": -16242.83,
+    "minZ": -14171.6,
+    "path": "assets/full-wrc-v136/corsica-ss13.json.gz",
+    "sampleSpacingM": [
+      49.9829,
+      49.9249
+    ],
+    "sha256": "fb43019308cabd9058b1d39f5b70d1c3998ce64cca89e666ac780574c19ab907",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 420
+  },
+  "corsica-ss14": {
+    "apronM": 4700,
+    "bytes": 15367,
+    "classCounts": {
+      "10": 10421,
+      "20": 33310,
+      "30": 9594,
+      "40": 1010,
+      "50": 710,
+      "60": 611,
+      "80": 54055,
+      "90": 14
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 399,
+    "maxX": 8649.61,
+    "maxZ": 15153.45,
+    "minX": -5048.62,
+    "minZ": -4700.0,
+    "path": "assets/full-wrc-v136/corsica-ss14.json.gz",
+    "sampleSpacingM": [
+      49.9935,
+      49.883
+    ],
+    "sha256": "7352d50b4d96aa007ac46a837a25eed43fca3c334472b091de616150884b4360",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 275
+  },
+  "estonia-ss02": {
+    "apronM": 4700,
+    "bytes": 23864,
+    "classCounts": {
+      "10": 72231,
+      "20": 13,
+      "30": 22661,
+      "40": 22969,
+      "50": 711,
+      "60": 112,
+      "80": 330,
+      "90": 163
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 411,
+    "maxX": 9738.91,
+    "maxZ": 4700.0,
+    "minX": -4706.45,
+    "minZ": -15775.03,
+    "path": "assets/full-wrc-v136/estonia-ss02.json.gz",
+    "sampleSpacingM": [
+      49.9839,
+      49.9391
+    ],
+    "sha256": "8cd4dfcef6cd64056a563fce50972486e3e155c04f63dc0811e847e724e04ecd",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 290
+  },
+  "estonia-ss03": {
+    "apronM": 4700,
+    "bytes": 20342,
+    "classCounts": {
+      "10": 57749,
+      "20": 41,
+      "30": 17484,
+      "40": 17957,
+      "50": 683,
+      "60": 57,
+      "80": 1506,
+      "90": 157
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 297,
+    "maxX": 5045.66,
+    "maxZ": 8671.89,
+    "minX": -10997.82,
+    "minZ": -6085.49,
+    "path": "assets/full-wrc-v136/estonia-ss03.json.gz",
+    "sampleSpacingM": [
+      49.9797,
+      49.856
+    ],
+    "sha256": "b0cb1f981a2ed39362c80474a0186687a55b5c1c144d94665a90886bc9df615d",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 322
+  },
+  "estonia-ss04": {
+    "apronM": 4700,
+    "bytes": 13825,
+    "classCounts": {
+      "10": 42220,
+      "20": 1,
+      "30": 16269,
+      "40": 4552,
+      "50": 662,
+      "60": 43,
+      "80": 2173,
+      "90": 204
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 271,
+    "maxX": 7404.12,
+    "maxZ": 5363.72,
+    "minX": -4700.0,
+    "minZ": -8109.24,
+    "path": "assets/full-wrc-v136/estonia-ss04.json.gz",
+    "sampleSpacingM": [
+      49.8112,
+      49.8999
+    ],
+    "sha256": "6411ee8cfbd04b7e5c00bbea0e5dbd1a2d52a549fd844fa657d383c7e1903779",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 244
+  },
+  "estonia-ss05": {
+    "apronM": 4700,
+    "bytes": 14784,
+    "classCounts": {
+      "10": 45227,
+      "20": 1,
+      "30": 19106,
+      "40": 10076,
+      "50": 388,
+      "60": 31,
+      "80": 1194,
+      "90": 89
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 268,
+    "maxX": 9342.13,
+    "maxZ": 8626.3,
+    "minX": -4771.96,
+    "minZ": -4700.0,
+    "path": "assets/full-wrc-v136/estonia-ss05.json.gz",
+    "sampleSpacingM": [
+      49.8731,
+      49.9112
+    ],
+    "sha256": "05ce21a4d099028e03341525d4af53744a3e61c8f7b1a813851a5f752a438724",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 284
+  },
+  "estonia-ss06": {
+    "apronM": 4700,
+    "bytes": 15716,
+    "classCounts": {
+      "10": 34315,
+      "30": 16355,
+      "40": 24273,
+      "50": 959,
+      "60": 50,
+      "80": 751,
+      "90": 572
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 281,
+    "maxX": 8964.15,
+    "maxZ": 6399.39,
+    "minX": -4700.0,
+    "minZ": -7561.16,
+    "path": "assets/full-wrc-v136/estonia-ss06.json.gz",
+    "sampleSpacingM": [
+      49.8692,
+      49.8591
+    ],
+    "sha256": "d94a46e95d8cccefffe5e342a6f50993eb80aa4179d4d2e3f79cba89efd34794",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 275
+  },
+  "estonia-ss12": {
+    "apronM": 4700,
+    "bytes": 13501,
+    "classCounts": {
+      "10": 47030,
+      "30": 16214,
+      "40": 4512,
+      "50": 431,
+      "60": 55,
+      "80": 1816,
+      "90": 118
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 272,
+    "maxX": 8028.36,
+    "maxZ": 4700.0,
+    "minX": -4780.66,
+    "minZ": -8828.67,
+    "path": "assets/full-wrc-v136/estonia-ss12.json.gz",
+    "sampleSpacingM": [
+      49.8405,
+      49.9213
+    ],
+    "sha256": "d9e858e944ad433873466f4f39b4a0b794444444b2ee0c5aaf1ce95a14a4042a",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 258
+  },
+  "estonia-ss13": {
+    "apronM": 4700,
+    "bytes": 14206,
+    "classCounts": {
+      "10": 48439,
+      "20": 2,
+      "30": 15059,
+      "40": 7767,
+      "50": 306,
+      "60": 7,
+      "80": 1236,
+      "90": 144
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 285,
+    "maxX": 5640.84,
+    "maxZ": 4700.0,
+    "minX": -7102.58,
+    "minZ": -9495.42,
+    "path": "assets/full-wrc-v136/estonia-ss13.json.gz",
+    "sampleSpacingM": [
+      49.9742,
+      49.9839
+    ],
+    "sha256": "ab17ef6b462ccc20195b92bdd35444ba72561c94ca7a80286174625dea734a1c",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 256
+  },
+  "estonia-ss14": {
+    "apronM": 4700,
+    "bytes": 20670,
+    "classCounts": {
+      "10": 58855,
+      "20": 1,
+      "30": 21297,
+      "40": 13012,
+      "50": 506,
+      "60": 101,
+      "80": 1518,
+      "90": 214
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 254,
+    "maxX": 5325.52,
+    "maxZ": 6139.98,
+    "minX": -13388.02,
+    "minZ": -6500.25,
+    "path": "assets/full-wrc-v136/estonia-ss14.json.gz",
+    "sampleSpacingM": [
+      49.9028,
+      49.9614
+    ],
+    "sha256": "252ecdfca897cccef7116b4be3c44f2f1c2558baa1ff91cbaab496bc0e253755",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 376
+  },
+  "finland-ss02": {
+    "apronM": 4700,
+    "bytes": 12696,
+    "classCounts": {
+      "10": 74364,
+      "30": 3111,
+      "40": 4199,
+      "50": 139,
+      "60": 10,
+      "80": 28650,
+      "90": 392
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 389,
+    "maxX": 6616.58,
+    "maxZ": 14252.77,
+    "minX": -7551.03,
+    "minZ": -5100.3,
+    "path": "assets/full-wrc-v136/finland-ss02.json.gz",
+    "sampleSpacingM": [
+      49.886,
+      49.879
+    ],
+    "sha256": "e2fedc8505a36f38767079133fa4af69892555e2e08a8ef28886a75637831c39",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 285
+  },
+  "finland-ss03": {
+    "apronM": 4700,
+    "bytes": 11318,
+    "classCounts": {
+      "10": 74823,
+      "30": 6755,
+      "40": 2985,
+      "50": 186,
+      "60": 23,
+      "80": 9537,
+      "90": 110
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 269,
+    "maxX": 6464.58,
+    "maxZ": 8664.81,
+    "minX": -10988.74,
+    "minZ": -4709.3,
+    "path": "assets/full-wrc-v136/finland-ss03.json.gz",
+    "sampleSpacingM": [
+      49.8666,
+      49.9034
+    ],
+    "sha256": "c085ed4f0b7272166636130d00eac16ae8b6ac5f73e3476241db3e155552226e",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 351
+  },
+  "finland-ss04": {
+    "apronM": 4700,
+    "bytes": 8999,
+    "classCounts": {
+      "10": 64782,
+      "30": 5443,
+      "40": 958,
+      "50": 189,
+      "60": 16,
+      "80": 4598,
+      "90": 126
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 268,
+    "maxX": 5596.98,
+    "maxZ": 7947.47,
+    "minX": -8535.14,
+    "minZ": -5354.32,
+    "path": "assets/full-wrc-v136/finland-ss04.json.gz",
+    "sampleSpacingM": [
+      49.9368,
+      49.8194
+    ],
+    "sha256": "581c8165838e75ff9bc9cbc531915355b79e8f67f8b9658f783fb6fc5bfc3c78",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 284
+  },
+  "finland-ss05": {
+    "apronM": 4700,
+    "bytes": 12496,
+    "classCounts": {
+      "10": 70492,
+      "30": 7281,
+      "40": 3912,
+      "50": 552,
+      "60": 36,
+      "80": 5664,
+      "90": 206,
+      "100": 2
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 305,
+    "maxX": 9671.43,
+    "maxZ": 10458.79,
+    "minX": -4700.0,
+    "minZ": -4700.0,
+    "path": "assets/full-wrc-v136/finland-ss05.json.gz",
+    "sampleSpacingM": [
+      49.9008,
+      49.8644
+    ],
+    "sha256": "537a3faca6515341277cdba511c17ad6d2a67767f5a48e994fa0391bd242c39a",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 289
+  },
+  "finland-ss06": {
+    "apronM": 4700,
+    "bytes": 12678,
+    "classCounts": {
+      "10": 47539,
+      "30": 3982,
+      "40": 6423,
+      "50": 2196,
+      "60": 183,
+      "80": 10168,
+      "90": 189
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 285,
+    "maxX": 7643.8,
+    "maxZ": 4700.0,
+    "minX": -4700.0,
+    "minZ": -9466.05,
+    "path": "assets/full-wrc-v136/finland-ss06.json.gz",
+    "sampleSpacingM": [
+      49.9749,
+      49.8805
+    ],
+    "sha256": "fed98157809e548102648fbed844f3ab31106bbe973646a75c4c6f38fd58749f",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 248
+  },
+  "finland-ss12": {
+    "apronM": 4700,
+    "bytes": 10353,
+    "classCounts": {
+      "10": 71917,
+      "30": 3188,
+      "40": 1528,
+      "50": 188,
+      "60": 16,
+      "80": 22379,
+      "90": 64
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 340,
+    "maxX": 9816.02,
+    "maxZ": 5577.33,
+    "minX": -4700.0,
+    "minZ": -11348.35,
+    "path": "assets/full-wrc-v136/finland-ss12.json.gz",
+    "sampleSpacingM": [
+      49.8832,
+      49.9283
+    ],
+    "sha256": "47324341913ebcd59e0d8f1bf3f7d5eae8fdcb955af3ce5ad29b6dd18599d6fc",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 292
+  },
+  "finland-ss13": {
+    "apronM": 4700,
+    "bytes": 14289,
+    "classCounts": {
+      "10": 108644,
+      "20": 1,
+      "30": 4279,
+      "40": 1315,
+      "50": 134,
+      "60": 52,
+      "80": 24552,
+      "90": 148
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 525,
+    "maxX": 6923.94,
+    "maxZ": 21463.38,
+    "minX": -6274.41,
+    "minZ": -4700.0,
+    "path": "assets/full-wrc-v136/finland-ss13.json.gz",
+    "sampleSpacingM": [
+      49.9937,
+      49.9301
+    ],
+    "sha256": "25e6dcf377103c11cd47892333bfb5b2964370b939cfe72fa02c83a8b8a88c28",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 265
+  },
+  "finland-ss14": {
+    "apronM": 4700,
+    "bytes": 15446,
+    "classCounts": {
+      "10": 81333,
+      "30": 5317,
+      "40": 8809,
+      "50": 1240,
+      "60": 42,
+      "80": 8286,
+      "90": 157
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 346,
+    "maxX": 10287.4,
+    "maxZ": 5324.11,
+    "minX": -4843.05,
+    "minZ": -11906.25,
+    "path": "assets/full-wrc-v136/finland-ss14.json.gz",
+    "sampleSpacingM": [
+      49.9355,
+      49.9431
+    ],
+    "sha256": "499072941786ce6f5b4c48fd35788ad8b8b7fb96b5c5629e7caa94daba380f11",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 304
+  },
+  "finland-ss15": {
+    "apronM": 4700,
+    "bytes": 11190,
+    "classCounts": {
+      "10": 61795,
+      "30": 4719,
+      "40": 5135,
+      "50": 321,
+      "60": 90,
+      "80": 9285,
+      "90": 93
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 277,
+    "maxX": 9320.48,
+    "maxZ": 9093.32,
+    "minX": -5286.64,
+    "minZ": -4700.0,
+    "path": "assets/full-wrc-v136/finland-ss15.json.gz",
+    "sampleSpacingM": [
+      49.8537,
+      49.9758
+    ],
+    "sha256": "bbb139c81b56a48f5ae9d7e266a97d8217c69431407b8dfc45ac56adaa6e4770",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 294
+  },
+  "finland-ss20": {
+    "apronM": 4700,
+    "bytes": 13590,
+    "classCounts": {
+      "10": 45138,
+      "30": 3254,
+      "40": 8201,
+      "50": 1395,
+      "60": 95,
+      "80": 18946,
+      "90": 425
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 331,
+    "maxX": 4700.0,
+    "maxZ": 11769.78,
+    "minX": -6923.04,
+    "minZ": -4700.0,
+    "path": "assets/full-wrc-v136/finland-ss20.json.gz",
+    "sampleSpacingM": [
+      49.8843,
+      49.9084
+    ],
+    "sha256": "0785796aaeee0b9699a36b562efc1c684aa850c6b37f33a8ee736024700f1a75",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 234
+  },
+  "finland-ss21": {
+    "apronM": 4700,
+    "bytes": 10823,
+    "classCounts": {
+      "10": 59601,
+      "30": 4234,
+      "40": 3731,
+      "50": 806,
+      "60": 94,
+      "80": 6730,
+      "90": 204
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 290,
+    "maxX": 4700.0,
+    "maxZ": 9191.85,
+    "minX": -8208.11,
+    "minZ": -5240.41,
+    "path": "assets/full-wrc-v136/finland-ss21.json.gz",
+    "sampleSpacingM": [
+      49.8383,
+      49.9386
+    ],
+    "sha256": "104b588386c4306e80fe19be4d50e8c64e05372ad026892274d3ea2d5f26487e",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 260
+  },
+  "germany-ss01": {
+    "apronM": 4700,
+    "bytes": 12076,
+    "classCounts": {
+      "10": 31013,
+      "30": 15489,
+      "40": 5522,
+      "50": 2602,
+      "60": 80,
+      "80": 461
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 213,
+    "maxX": 8176.22,
+    "maxZ": 5897.58,
+    "minX": -4700.0,
+    "minZ": -4700.0,
+    "path": "assets/full-wrc-v136/germany-ss01.json.gz",
+    "sampleSpacingM": [
+      49.9078,
+      49.9886
+    ],
+    "sha256": "2767264825c9b1be565d9a9be034cb655e4d22e0194d18b1d20bf0388c4b0485",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 259
+  },
+  "germany-ss02": {
+    "apronM": 4700,
+    "bytes": 14548,
+    "classCounts": {
+      "10": 49364,
+      "30": 15658,
+      "40": 7271,
+      "50": 5089,
+      "60": 4,
+      "80": 1392,
+      "90": 2
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 303,
+    "maxX": 5635.73,
+    "maxZ": 4722.79,
+    "minX": -7289.48,
+    "minZ": -10334.87,
+    "path": "assets/full-wrc-v136/germany-ss02.json.gz",
+    "sampleSpacingM": [
+      49.9043,
+      49.8598
+    ],
+    "sha256": "5420b0e914e46f38822f092b7726ee4a7e58d23ee70eb194d55abb1db8dceae3",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 260
+  },
+  "germany-ss03": {
+    "apronM": 4700,
+    "bytes": 15191,
+    "classCounts": {
+      "10": 39391,
+      "30": 19666,
+      "40": 6765,
+      "50": 3749,
+      "60": 70,
+      "80": 2378,
+      "90": 1
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 277,
+    "maxX": 4747.63,
+    "maxZ": 9084.37,
+    "minX": -8184.64,
+    "minZ": -4700.0,
+    "path": "assets/full-wrc-v136/germany-ss03.json.gz",
+    "sampleSpacingM": [
+      49.9315,
+      49.9434
+    ],
+    "sha256": "8a44cc69ff743bbfdaa5b319a41f0965c7b662ce644210d801cf65815227968f",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 260
+  },
+  "germany-ss08": {
+    "apronM": 4700,
+    "bytes": 17923,
+    "classCounts": {
+      "10": 43082,
+      "30": 23728,
+      "40": 13411,
+      "50": 3764,
+      "60": 57,
+      "80": 57
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 289,
+    "maxX": 6084.2,
+    "maxZ": 4905.13,
+    "minX": -8377.08,
+    "minZ": -9483.97,
+    "path": "assets/full-wrc-v136/germany-ss08.json.gz",
+    "sampleSpacingM": [
+      49.8665,
+      49.9622
+    ],
+    "sha256": "2e3de62535677a5ad405e026b383f059c25db89b9cbfaa10f6b8b69bb84b0a3e",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 291
+  },
+  "germany-ss09": {
+    "apronM": 4700,
+    "bytes": 19291,
+    "classCounts": {
+      "10": 40480,
+      "30": 21667,
+      "40": 11031,
+      "50": 7668,
+      "60": 23,
+      "80": 67
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 302,
+    "maxX": 8636.88,
+    "maxZ": 6171.21,
+    "minX": -4712.49,
+    "minZ": -8852.59,
+    "path": "assets/full-wrc-v136/germany-ss09.json.gz",
+    "sampleSpacingM": [
+      49.9976,
+      49.913
+    ],
+    "sha256": "37fa661a80d28971c551d614df6d58d33e2822d68ea35813e0fa665c45bf8194",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 268
+  },
+  "germany-ss12": {
+    "apronM": 4700,
+    "bytes": 9267,
+    "classCounts": {
+      "10": 37286,
+      "30": 13282,
+      "40": 2178,
+      "50": 2631,
+      "60": 4,
+      "80": 23
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 243,
+    "maxX": 4736.47,
+    "maxZ": 5281.41,
+    "minX": -6584.55,
+    "minZ": -6774.21,
+    "path": "assets/full-wrc-v136/germany-ss12.json.gz",
+    "sampleSpacingM": [
+      49.8723,
+      49.8166
+    ],
+    "sha256": "3a13707db99ea338027c743625549691b0dafcc68d182375cf983b151529893d",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 228
+  },
+  "germany-ss13": {
+    "apronM": 4700,
+    "bytes": 19789,
+    "classCounts": {
+      "10": 79312,
+      "30": 28704,
+      "40": 7362,
+      "50": 5250,
+      "60": 2,
+      "80": 24,
+      "90": 1
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 295,
+    "maxX": 15661.14,
+    "maxZ": 9506.3,
+    "minX": -4700.0,
+    "minZ": -5155.45,
+    "path": "assets/full-wrc-v136/germany-ss13.json.gz",
+    "sampleSpacingM": [
+      49.9048,
+      49.8699
+    ],
+    "sha256": "f0019894275f5e0cfc34f233c2e1f17511b7aa5304d91e8786cce4aae577d266",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 409
+  },
+  "germany-ss16": {
+    "apronM": 4700,
+    "bytes": 15931,
+    "classCounts": {
+      "10": 58381,
+      "30": 22215,
+      "40": 7980,
+      "50": 3189,
+      "60": 35,
+      "80": 2049
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 287,
+    "maxX": 11302.94,
+    "maxZ": 7279.59,
+    "minX": -4970.55,
+    "minZ": -7009.56,
+    "path": "assets/full-wrc-v136/germany-ss16.json.gz",
+    "sampleSpacingM": [
+      49.9187,
+      49.9621
+    ],
+    "sha256": "7e6d8c0af23d51248cb3597652ffbf2b375d937a5b5724c33ec7775e58cf9d58",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 327
+  },
+  "germany-ss17": {
+    "apronM": 4700,
+    "bytes": 10845,
+    "classCounts": {
+      "10": 36135,
+      "30": 14946,
+      "40": 3331,
+      "50": 1903,
+      "60": 39,
+      "80": 1758
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 256,
+    "maxX": 5991.77,
+    "maxZ": 4901.21,
+    "minX": -5281.68,
+    "minZ": -7848.68,
+    "path": "assets/full-wrc-v136/germany-ss17.json.gz",
+    "sampleSpacingM": [
+      49.8825,
+      49.9996
+    ],
+    "sha256": "d39fdbd191598692ef23606db77fc37f65292a3303addea933b3fc7522093dbc",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 227
+  },
+  "monte-carlo-ss01": {
+    "apronM": 4700,
+    "bytes": 18382,
+    "classCounts": {
+      "10": 63736,
+      "20": 137,
+      "30": 21478,
+      "40": 3447,
+      "50": 1093,
+      "60": 1950,
+      "80": 4134
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 349,
+    "maxX": 5404.41,
+    "maxZ": 4700.0,
+    "minX": -8255.61,
+    "minZ": -12661.9,
+    "path": "assets/full-wrc-v136/monte-carlo-ss01.json.gz",
+    "sampleSpacingM": [
+      49.8541,
+      49.8905
+    ],
+    "sha256": "c24cdd6046ba6dfa8613206fdb9042b0d4c0095ff6faf960c62d372202c22c3b",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 275
+  },
+  "monte-carlo-ss02": {
+    "apronM": 4700,
+    "bytes": 21697,
+    "classCounts": {
+      "10": 57374,
+      "20": 250,
+      "30": 25907,
+      "40": 7655,
+      "50": 4239,
+      "60": 1068,
+      "80": 107
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 300,
+    "maxX": 4700.0,
+    "maxZ": 4700.0,
+    "minX": -11337.51,
+    "minZ": -10206.16,
+    "path": "assets/full-wrc-v136/monte-carlo-ss02.json.gz",
+    "sampleSpacingM": [
+      49.9611,
+      49.8534
+    ],
+    "sha256": "f0330e6873a8db3f64a68a46bd400a1e003bb549c886a6752e8386d61f5925ab",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 322
+  },
+  "monte-carlo-ss03": {
+    "apronM": 4700,
+    "bytes": 19492,
+    "classCounts": {
+      "10": 91985,
+      "20": 1654,
+      "30": 23894,
+      "40": 5541,
+      "50": 965,
+      "60": 599,
+      "80": 102
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 330,
+    "maxX": 14135.61,
+    "maxZ": 5823.4,
+    "minX": -4700.0,
+    "minZ": -10593.01,
+    "path": "assets/full-wrc-v136/monte-carlo-ss03.json.gz",
+    "sampleSpacingM": [
+      49.9618,
+      49.8979
+    ],
+    "sha256": "4268c9a20809f4b0ac77327c4c55c4bc448aa01c97869e70524c198c83f73052",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 378
+  },
+  "monte-carlo-ss04": {
+    "apronM": 4700,
+    "bytes": 23294,
+    "classCounts": {
+      "10": 99713,
+      "20": 7668,
+      "30": 23821,
+      "40": 2494,
+      "50": 629,
+      "60": 702,
+      "80": 13
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 320,
+    "maxX": 16054.49,
+    "maxZ": 4700.0,
+    "minX": -4945.85,
+    "minZ": -11230.04,
+    "path": "assets/full-wrc-v136/monte-carlo-ss04.json.gz",
+    "sampleSpacingM": [
+      49.882,
+      49.9374
+    ],
+    "sha256": "31ff8b3943fb9959276bd793684f2a584807a1f122c66ff2b2e53a20e5720466",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 422
+  },
+  "monte-carlo-ss05": {
+    "apronM": 4700,
+    "bytes": 18793,
+    "classCounts": {
+      "10": 65271,
+      "20": 242,
+      "30": 18944,
+      "40": 5016,
+      "50": 2133,
+      "60": 1124,
+      "80": 510
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 280,
+    "maxX": 11893.85,
+    "maxZ": 9219.41,
+    "minX": -4700.0,
+    "minZ": -4705.11,
+    "path": "assets/full-wrc-v136/monte-carlo-ss05.json.gz",
+    "sampleSpacingM": [
+      49.9815,
+      49.9087
+    ],
+    "sha256": "41e7ae9a8b18adbdbac96ba3b499dc8e75abf36f7586b0ca40b7da726eb591b1",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 333
+  },
+  "monte-carlo-ss09": {
+    "apronM": 4700,
+    "bytes": 22051,
+    "classCounts": {
+      "10": 61378,
+      "20": 43,
+      "30": 58290,
+      "40": 2661,
+      "50": 871,
+      "60": 9033,
+      "80": 1672,
+      "90": 2
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 470,
+    "maxX": 9376.6,
+    "maxZ": 18722.7,
+    "minX": -4775.87,
+    "minZ": -4700.0,
+    "path": "assets/full-wrc-v136/monte-carlo-ss09.json.gz",
+    "sampleSpacingM": [
+      49.8326,
+      49.9418
+    ],
+    "sha256": "fd9a52dd6c8103f7d18c4ead8208f6427cf1ccff3a65d19284ad1567646dd886",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 285
+  },
+  "monte-carlo-ss10": {
+    "apronM": 4700,
+    "bytes": 19565,
+    "classCounts": {
+      "10": 43251,
+      "20": 51,
+      "30": 38986,
+      "40": 6087,
+      "50": 2189,
+      "60": 1491,
+      "80": 237,
+      "100": 8
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 355,
+    "maxX": 7555.68,
+    "maxZ": 4736.03,
+    "minX": -5351.26,
+    "minZ": -12932.88,
+    "path": "assets/full-wrc-v136/monte-carlo-ss10.json.gz",
+    "sampleSpacingM": [
+      49.8337,
+      49.9122
+    ],
+    "sha256": "f2b4cb4bbaf8ee5c48b6adbe1fcd7ded83646d8f7d86abdb75f4f0e1973b8e2b",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 260
+  },
+  "monte-carlo-ss13": {
+    "apronM": 4700,
+    "bytes": 10708,
+    "classCounts": {
+      "10": 70146,
+      "20": 2523,
+      "30": 14254,
+      "40": 8,
+      "50": 463,
+      "60": 242,
+      "80": 144
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 308,
+    "maxX": 9486.93,
+    "maxZ": 4833.21,
+    "minX": -4700.0,
+    "minZ": -10478.7,
+    "path": "assets/full-wrc-v136/monte-carlo-ss13.json.gz",
+    "sampleSpacingM": [
+      49.954,
+      49.8759
+    ],
+    "sha256": "3340036e87a0db6022667a7a136d34bf85d910e3cecbafda181c3cd112bc9c09",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 285
+  },
+  "monte-carlo-ss14": {
+    "apronM": 4700,
+    "bytes": 11570,
+    "classCounts": {
+      "10": 57549,
+      "20": 5923,
+      "30": 8549,
+      "40": 1,
+      "50": 889,
+      "60": 75,
+      "80": 2
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 284,
+    "maxX": 8012.26,
+    "maxZ": 4700.0,
+    "minX": -4750.06,
+    "minZ": -9445.14,
+    "path": "assets/full-wrc-v136/monte-carlo-ss14.json.gz",
+    "sampleSpacingM": [
+      49.8528,
+      49.9828
+    ],
+    "sha256": "b5dcfb283229e6422668e7356642077d2eaa02499aa698976903244b5124ee09",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 257
+  },
+  "portugal-ss01": {
+    "apronM": 4700,
+    "bytes": 11356,
+    "classCounts": {
+      "10": 47322,
+      "20": 3205,
+      "30": 9184,
+      "40": 668,
+      "50": 2022,
+      "60": 60,
+      "80": 17
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 267,
+    "maxX": 6014.59,
+    "maxZ": 8547.25,
+    "minX": -5616.03,
+    "minZ": -4735.89,
+    "path": "assets/full-wrc-v136/portugal-ss01.json.gz",
+    "sampleSpacingM": [
+      49.9168,
+      49.9366
+    ],
+    "sha256": "b0d26416acd8b713d84dbe2e25e9681f7b6f1da48a5b1a5075d2d3357f90bd05",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 234
+  },
+  "portugal-ss02": {
+    "apronM": 4700,
+    "bytes": 16642,
+    "classCounts": {
+      "10": 68802,
+      "20": 9170,
+      "30": 17654,
+      "40": 102,
+      "50": 813,
+      "60": 83
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 264,
+    "maxX": 13531.51,
+    "maxZ": 7916.73,
+    "minX": -4703.88,
+    "minZ": -5203.61,
+    "path": "assets/full-wrc-v136/portugal-ss02.json.gz",
+    "sampleSpacingM": [
+      49.96,
+      49.8872
+    ],
+    "sha256": "b9c66751c4b9dfcab2cb89ddc75321c0805a2bfa69b329b9695f2be7ada7a7f2",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 366
+  },
+  "portugal-ss03": {
+    "apronM": 4700,
+    "bytes": 17060,
+    "classCounts": {
+      "10": 43725,
+      "20": 6440,
+      "30": 29148,
+      "40": 158,
+      "50": 730,
+      "60": 42,
+      "80": 39
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 274,
+    "maxX": 4793.72,
+    "maxZ": 8746.91,
+    "minX": -9789.75,
+    "minZ": -4864.13,
+    "path": "assets/full-wrc-v136/portugal-ss03.json.gz",
+    "sampleSpacingM": [
+      49.9434,
+      49.8573
+    ],
+    "sha256": "26a07e21694057c6db40286f48514e46c7ee95c82fc90429139ec84e9d46605e",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 293
+  },
+  "portugal-ss08": {
+    "apronM": 4700,
+    "bytes": 20652,
+    "classCounts": {
+      "10": 66353,
+      "20": 79,
+      "30": 44542,
+      "40": 324,
+      "50": 2146,
+      "60": 57,
+      "80": 3318,
+      "90": 1
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 330,
+    "maxX": 12908.18,
+    "maxZ": 4953.19,
+    "minX": -4700.0,
+    "minZ": -11458.65,
+    "path": "assets/full-wrc-v136/portugal-ss08.json.gz",
+    "sampleSpacingM": [
+      49.8815,
+      49.884
+    ],
+    "sha256": "9d9f48b7b6d95c2eba5884451e2103adeec460d6b0061bfd4b5cdf948974d25e",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 354
+  },
+  "portugal-ss09": {
+    "apronM": 4700,
+    "bytes": 15870,
+    "classCounts": {
+      "10": 34981,
+      "20": 840,
+      "30": 53179,
+      "40": 369,
+      "50": 777,
+      "60": 92,
+      "80": 953
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 339,
+    "maxX": 7359.2,
+    "maxZ": 11013.36,
+    "minX": -6037.52,
+    "minZ": -5845.95,
+    "path": "assets/full-wrc-v136/portugal-ss09.json.gz",
+    "sampleSpacingM": [
+      49.9878,
+      49.8796
+    ],
+    "sha256": "8fff613e738baa9826afd4e30270702f6118633834b11288b2b1ab495e055d78",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 269
+  },
+  "portugal-ss10": {
+    "apronM": 4700,
+    "bytes": 26891,
+    "classCounts": {
+      "10": 75486,
+      "20": 5625,
+      "30": 40003,
+      "40": 717,
+      "50": 3800,
+      "60": 196,
+      "80": 257
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 399,
+    "maxX": 4700.0,
+    "maxZ": 4791.19,
+    "minX": -11030.51,
+    "minZ": -15080.97,
+    "path": "assets/full-wrc-v136/portugal-ss10.json.gz",
+    "sampleSpacingM": [
+      49.9381,
+      49.9301
+    ],
+    "sha256": "7bcea70ed8e8b15f2094c4c455ee102813da92a09630a0f3cb5dec8302580e33",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 316
+  },
+  "portugal-ss16": {
+    "apronM": 4700,
+    "bytes": 14237,
+    "classCounts": {
+      "10": 36361,
+      "20": 113,
+      "30": 18104,
+      "40": 1166,
+      "50": 5512,
+      "60": 122,
+      "80": 2
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 220,
+    "maxX": 5799.81,
+    "maxZ": 5957.76,
+    "minX": -8089.19,
+    "minZ": -4957.11,
+    "path": "assets/full-wrc-v136/portugal-ss16.json.gz",
+    "sampleSpacingM": [
+      49.9604,
+      49.8396
+    ],
+    "sha256": "446ae4090e4f658496207a7685c42659da2c3a339fad9258b636446f8104ed34",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 279
+  },
+  "portugal-ss17": {
+    "apronM": 4700,
+    "bytes": 17520,
+    "classCounts": {
+      "10": 46410,
+      "20": 357,
+      "30": 32696,
+      "40": 750,
+      "50": 4173,
+      "60": 127,
+      "80": 47
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 302,
+    "maxX": 9226.63,
+    "maxZ": 10011.22,
+    "minX": -4700.0,
+    "minZ": -4998.05,
+    "path": "assets/full-wrc-v136/portugal-ss17.json.gz",
+    "sampleSpacingM": [
+      49.9162,
+      49.8647
+    ],
+    "sha256": "3ac6e755e23f2b65945a090d48578e0dfb2bc8d978d1db728f29079f6d8f972a",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 280
+  },
+  "portugal-ss18": {
+    "apronM": 4700,
+    "bytes": 14315,
+    "classCounts": {
+      "10": 43389,
+      "20": 60,
+      "30": 31113,
+      "40": 350,
+      "50": 1814,
+      "60": 46,
+      "80": 472
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 246,
+    "maxX": 4751.5,
+    "maxZ": 7506.32,
+    "minX": -10883.45,
+    "minZ": -4700.0,
+    "path": "assets/full-wrc-v136/portugal-ss18.json.gz",
+    "sampleSpacingM": [
+      49.9519,
+      49.8217
+    ],
+    "sha256": "5cbd4c14a415d7385586abb305aecd836d9b2d37f9373d179672eee944337abb",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 314
+  },
+  "spain-ss01": {
+    "apronM": 4700,
+    "bytes": 19724,
+    "classCounts": {
+      "10": 33154,
+      "20": 12374,
+      "30": 13404,
+      "40": 9268,
+      "50": 937,
+      "60": 485,
+      "80": 25
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 257,
+    "maxX": 4700.0,
+    "maxZ": 4700.0,
+    "minX": -8757.55,
+    "minZ": -8056.86,
+    "path": "assets/full-wrc-v136/spain-ss01.json.gz",
+    "sampleSpacingM": [
+      49.8428,
+      49.8315
+    ],
+    "sha256": "f4dbd61a9cd23845c5bb9f90648393ec114207b2543806357f649f6bae5a7e4b",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 271
+  },
+  "spain-ss02": {
+    "apronM": 4700,
+    "bytes": 31260,
+    "classCounts": {
+      "10": 67120,
+      "20": 13575,
+      "30": 22350,
+      "40": 14906,
+      "50": 801,
+      "60": 518,
+      "80": 69,
+      "90": 1
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 306,
+    "maxX": 12805.01,
+    "maxZ": 10518.08,
+    "minX": -6628.22,
+    "minZ": -4700.0,
+    "path": "assets/full-wrc-v136/spain-ss02.json.gz",
+    "sampleSpacingM": [
+      49.9569,
+      49.8953
+    ],
+    "sha256": "7c639435cce4dac87dac697a46e381537441dba2e0285a76ae0473e61805756a",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 390
+  },
+  "spain-ss03": {
+    "apronM": 4700,
+    "bytes": 41362,
+    "classCounts": {
+      "10": 92120,
+      "20": 28867,
+      "30": 26542,
+      "40": 9335,
+      "50": 1340,
+      "60": 645,
+      "80": 3655
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 444,
+    "maxX": 4984.43,
+    "maxZ": 12215.62,
+    "minX": -13219.41,
+    "minZ": -9902.11,
+    "path": "assets/full-wrc-v136/spain-ss03.json.gz",
+    "sampleSpacingM": [
+      49.8735,
+      49.9272
+    ],
+    "sha256": "3ff12e74457eb36d4ffa1a592f5f4f6dc3c94269f631d5fd5de7ee90cd6eec0c",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 366
+  },
+  "spain-ss07": {
+    "apronM": 4700,
+    "bytes": 20590,
+    "classCounts": {
+      "10": 24041,
+      "20": 4431,
+      "30": 9632,
+      "40": 39616,
+      "50": 1013,
+      "60": 200
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 249,
+    "maxX": 8285.15,
+    "maxZ": 7671.93,
+    "minX": -7472.85,
+    "minZ": -4702.54,
+    "path": "assets/full-wrc-v136/spain-ss07.json.gz",
+    "sampleSpacingM": [
+      49.8671,
+      49.8971
+    ],
+    "sha256": "2337d995327ea69bfcc405fdbb7e5647313008287794cc13a60c7ec6b9295e31",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 317
+  },
+  "spain-ss08": {
+    "apronM": 4700,
+    "bytes": 25354,
+    "classCounts": {
+      "10": 73481,
+      "20": 15777,
+      "30": 9741,
+      "40": 18135,
+      "50": 1005,
+      "60": 281
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 382,
+    "maxX": 9036.54,
+    "maxZ": 4700.0,
+    "minX": -6399.08,
+    "minZ": -14322.26,
+    "path": "assets/full-wrc-v136/spain-ss08.json.gz",
+    "sampleSpacingM": [
+      49.9535,
+      49.9272
+    ],
+    "sha256": "da63df424f7169c94c47d515355ca5413ad9d7f724f30f8479590d45f436118b",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 310
+  },
+  "spain-ss09": {
+    "apronM": 4700,
+    "bytes": 35302,
+    "classCounts": {
+      "10": 63500,
+      "20": 22915,
+      "30": 25476,
+      "40": 16269,
+      "50": 4773,
+      "60": 1383,
+      "80": 2
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 281,
+    "maxX": 19135.27,
+    "maxZ": 8956.34,
+    "minX": -4700.0,
+    "minZ": -5009.0,
+    "path": "assets/full-wrc-v136/spain-ss09.json.gz",
+    "sampleSpacingM": [
+      49.9691,
+      49.8762
+    ],
+    "sha256": "e8a5a63f345bb199f8f5b981b3f15a88c80a2292759525e19d3daa6755dd4af6",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 478
+  },
+  "spain-ss14": {
+    "apronM": 4700,
+    "bytes": 20717,
+    "classCounts": {
+      "10": 53640,
+      "20": 18586,
+      "30": 9675,
+      "40": 2148,
+      "50": 2334,
+      "60": 534,
+      "80": 99
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 292,
+    "maxX": 7836.63,
+    "maxZ": 5368.73,
+    "minX": -6989.68,
+    "minZ": -9156.04,
+    "path": "assets/full-wrc-v136/spain-ss14.json.gz",
+    "sampleSpacingM": [
+      49.9202,
+      49.9133
+    ],
+    "sha256": "cf69092e223dd3f3634b4e07b02e1e578dd98748fd35fb9bd3ebe39f96889216",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 298
+  },
+  "spain-ss15": {
+    "apronM": 4700,
+    "bytes": 19142,
+    "classCounts": {
+      "10": 65518,
+      "20": 18752,
+      "30": 9489,
+      "40": 384,
+      "50": 1427,
+      "60": 219,
+      "80": 259
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 261,
+    "maxX": 6650.02,
+    "maxZ": 7286.71,
+    "minX": -11665.4,
+    "minZ": -5677.82,
+    "path": "assets/full-wrc-v136/spain-ss15.json.gz",
+    "sampleSpacingM": [
+      49.9058,
+      49.8636
+    ],
+    "sha256": "44662b41bc6f12dd5977e779c7e5864db37786758c1b43568a4e35718fee8cff",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 368
+  },
+  "sweden-ss02": {
+    "apronM": 4700,
+    "bytes": 15823,
+    "classCounts": {
+      "10": 90903,
+      "30": 8158,
+      "40": 15931,
+      "50": 545,
+      "60": 65,
+      "80": 2493,
+      "90": 465
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 285,
+    "maxX": 4700.0,
+    "maxZ": 6195.77,
+    "minX": -16048.99,
+    "minZ": -8000.82,
+    "path": "assets/full-wrc-v136/sweden-ss02.json.gz",
+    "sampleSpacingM": [
+      49.9976,
+      49.988
+    ],
+    "sha256": "bc12eebe746e4cfaac1c3cb89cd8043e656fb68ffc1b084fb4fcc3b949764312",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 416
+  },
+  "sweden-ss03": {
+    "apronM": 4700,
+    "bytes": 12103,
+    "classCounts": {
+      "10": 101688,
+      "30": 7939,
+      "40": 110,
+      "50": 134,
+      "60": 13,
+      "80": 12572,
+      "90": 544
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 410,
+    "maxX": 10202.63,
+    "maxZ": 10281.19,
+    "minX": -4700.0,
+    "minZ": -10164.28,
+    "path": "assets/full-wrc-v136/sweden-ss03.json.gz",
+    "sampleSpacingM": [
+      49.8416,
+      49.9889
+    ],
+    "sha256": "da68363e7f72afc4c7eb8bc2236e7ffcca2214fbe1949761d7f7b4317e640601",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 300
+  },
+  "sweden-ss04": {
+    "apronM": 4700,
+    "bytes": 13565,
+    "classCounts": {
+      "10": 104678,
+      "30": 11695,
+      "40": 118,
+      "50": 64,
+      "60": 5,
+      "80": 10470,
+      "90": 570
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 400,
+    "maxX": 8463.65,
+    "maxZ": 15233.75,
+    "minX": -7423.05,
+    "minZ": -4700.0,
+    "path": "assets/full-wrc-v136/sweden-ss04.json.gz",
+    "sampleSpacingM": [
+      49.9582,
+      49.9593
+    ],
+    "sha256": "98d0a2b8e8672146804f116f8679330380a5c957c2c7d6dea6dc194ecb6345ac",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 319
+  },
+  "sweden-ss08": {
+    "apronM": 4700,
+    "bytes": 12134,
+    "classCounts": {
+      "10": 59879,
+      "20": 1,
+      "30": 7440,
+      "40": 3488,
+      "50": 944,
+      "60": 73,
+      "80": 4833,
+      "90": 342
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 280,
+    "maxX": 8956.71,
+    "maxZ": 5703.15,
+    "minX": -4700.0,
+    "minZ": -8211.69,
+    "path": "assets/full-wrc-v136/sweden-ss08.json.gz",
+    "sampleSpacingM": [
+      49.842,
+      49.874
+    ],
+    "sha256": "e9257bd56687c7248ac08213d51c2bb3ddf8a326e0488b800b542d1bf6b76b4f",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 275
+  },
+  "sweden-ss09": {
+    "apronM": 4700,
+    "bytes": 20214,
+    "classCounts": {
+      "10": 103665,
+      "30": 19221,
+      "40": 20,
+      "50": 147,
+      "60": 5,
+      "80": 15317,
+      "90": 1375
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 325,
+    "maxX": 16200.41,
+    "maxZ": 11468.34,
+    "minX": -5234.1,
+    "minZ": -4700.0,
+    "path": "assets/full-wrc-v136/sweden-ss09.json.gz",
+    "sampleSpacingM": [
+      49.9639,
+      49.9023
+    ],
+    "sha256": "e01b28d3df296c5260a25caaeb13b79ab2093f4e8a004b389fec17102f72743b",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 430
+  },
+  "sweden-ss10": {
+    "apronM": 4700,
+    "bytes": 20487,
+    "classCounts": {
+      "10": 116975,
+      "30": 15734,
+      "40": 1422,
+      "50": 862,
+      "60": 52,
+      "80": 13582,
+      "90": 1303
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 319,
+    "maxX": 4700.0,
+    "maxZ": 10789.11,
+    "minX": -18718.69,
+    "minZ": -5090.27,
+    "path": "assets/full-wrc-v136/sweden-ss10.json.gz",
+    "sampleSpacingM": [
+      49.9332,
+      49.9352
+    ],
+    "sha256": "65a82250cc9336ed06d615e304cdb8aa1cf5815531aef6f1fb53803d7deb00c5",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 470
+  },
+  "sweden-ss11": {
+    "apronM": 4700,
+    "bytes": 13538,
+    "classCounts": {
+      "10": 94695,
+      "20": 4,
+      "30": 9089,
+      "40": 3078,
+      "50": 89,
+      "60": 14,
+      "80": 9704,
+      "90": 876
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 333,
+    "maxX": 4700.0,
+    "maxZ": 5013.98,
+    "minX": -12869.82,
+    "minZ": -11536.76,
+    "path": "assets/full-wrc-v136/sweden-ss11.json.gz",
+    "sampleSpacingM": [
+      49.9143,
+      49.8516
+    ],
+    "sha256": "7c061bdab6e04e734a124520a1b1a87a84a7ce7f607a81db44a58ea7be059515",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 353
+  },
+  "sweden-ss17": {
+    "apronM": 4700,
+    "bytes": 20493,
+    "classCounts": {
+      "10": 122114,
+      "20": 1,
+      "30": 21295,
+      "40": 1084,
+      "50": 142,
+      "60": 37,
+      "80": 2692,
+      "90": 1369,
+      "100": 2
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 448,
+    "maxX": 7285.13,
+    "maxZ": 17603.62,
+    "minX": -9238.6,
+    "minZ": -4700.0,
+    "path": "assets/full-wrc-v136/sweden-ss17.json.gz",
+    "sampleSpacingM": [
+      49.9206,
+      49.8962
+    ],
+    "sha256": "220d2a821b78443adaf82797e89c073ca8268895d40cd300176af7d3be4ca0a6",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 332
+  },
+  "wales-ss02": {
+    "apronM": 4700,
+    "bytes": 7867,
+    "classCounts": {
+      "10": 28642,
+      "30": 37344,
+      "40": 77,
+      "50": 363,
+      "80": 533,
+      "90": 1
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 248,
+    "maxX": 8706.11,
+    "maxZ": 5178.43,
+    "minX": -4730.07,
+    "minZ": -7137.72,
+    "path": "assets/full-wrc-v136/wales-ss02.json.gz",
+    "sampleSpacingM": [
+      49.9486,
+      49.863
+    ],
+    "sha256": "0b358fd89ff99b50cd090df4c20d567c7ded6a86883be3b7ddb4bbc767aa64a5",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 270
+  },
+  "wales-ss03": {
+    "apronM": 4700,
+    "bytes": 7991,
+    "classCounts": {
+      "10": 24239,
+      "30": 52753,
+      "40": 77,
+      "50": 532,
+      "60": 84,
+      "80": 413,
+      "90": 10
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 276,
+    "maxX": 4700.0,
+    "maxZ": 5162.09,
+    "minX": -9365.66,
+    "minZ": -8568.61,
+    "path": "assets/full-wrc-v136/wales-ss03.json.gz",
+    "sampleSpacingM": [
+      49.8782,
+      49.9298
+    ],
+    "sha256": "0e75cfffffe1b2f9c9494b47cb9a8104426e5c1b91662d50236c490368e865d0",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 283
+  },
+  "wales-ss04": {
+    "apronM": 4700,
+    "bytes": 7680,
+    "classCounts": {
+      "10": 24934,
+      "20": 2,
+      "30": 49515,
+      "40": 114,
+      "50": 144,
+      "80": 1619,
+      "90": 1
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 257,
+    "maxX": 10098.16,
+    "maxZ": 6363.07,
+    "minX": -4700.0,
+    "minZ": -6419.48,
+    "path": "assets/full-wrc-v136/wales-ss04.json.gz",
+    "sampleSpacingM": [
+      49.9938,
+      49.9318
+    ],
+    "sha256": "1ad23b8d4d1839af7150e090b78d9d88d4130b3a8257301f3dee443cb29a0f0e",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 297
+  },
+  "wales-ss05": {
+    "apronM": 4700,
+    "bytes": 6127,
+    "classCounts": {
+      "10": 18719,
+      "20": 1,
+      "30": 42210,
+      "40": 31,
+      "50": 232,
+      "80": 1026,
+      "90": 1
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 255,
+    "maxX": 7436.37,
+    "maxZ": 6321.47,
+    "minX": -4700.0,
+    "minZ": -6339.16,
+    "path": "assets/full-wrc-v136/wales-ss05.json.gz",
+    "sampleSpacingM": [
+      49.9439,
+      49.845
+    ],
+    "sha256": "95db1dd22a2af4432775f4df0f6b63d05e8e08ca030cb6894544a6bf164134b3",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 244
+  },
+  "wales-ss11": {
+    "apronM": 4700,
+    "bytes": 9266,
+    "classCounts": {
+      "10": 37839,
+      "20": 1,
+      "30": 40396,
+      "40": 50,
+      "50": 148,
+      "60": 6,
+      "80": 121
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 261,
+    "maxX": 6223.63,
+    "maxZ": 4857.78,
+    "minX": -8742.32,
+    "minZ": -8099.5,
+    "path": "assets/full-wrc-v136/wales-ss11.json.gz",
+    "sampleSpacingM": [
+      49.8865,
+      49.8357
+    ],
+    "sha256": "ee35a0d6589fc479fb5ac6a6dba9aa7ca7a8e3ab2d01e89e8c180c93e1bd7ef9",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 301
+  },
+  "wales-ss12": {
+    "apronM": 4700,
+    "bytes": 10113,
+    "classCounts": {
+      "10": 27060,
+      "20": 2684,
+      "30": 69840,
+      "40": 2,
+      "50": 188,
+      "60": 11,
+      "80": 698,
+      "90": 6
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 317,
+    "maxX": 4700.0,
+    "maxZ": 9062.44,
+    "minX": -11091.33,
+    "minZ": -6699.36,
+    "path": "assets/full-wrc-v136/wales-ss12.json.gz",
+    "sampleSpacingM": [
+      49.9726,
+      49.8791
+    ],
+    "sha256": "94ad8ffea33e0d7810ab69fb3e88026b944ce9f6af1dd3c2889f3152ab098a53",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 317
+  },
+  "wales-ss13": {
+    "apronM": 4700,
+    "bytes": 7840,
+    "classCounts": {
+      "10": 23940,
+      "20": 209,
+      "30": 66067,
+      "40": 53,
+      "50": 109,
+      "60": 6,
+      "80": 1090,
+      "90": 2
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 308,
+    "maxX": 10054.33,
+    "maxZ": 10285.79,
+    "minX": -4700.0,
+    "minZ": -5059.37,
+    "path": "assets/full-wrc-v136/wales-ss13.json.gz",
+    "sampleSpacingM": [
+      49.8457,
+      49.9842
+    ],
+    "sha256": "cdb389e88a55503ab5ecc7b45f926bd2a1a16a37d886879f929ef7d7c5717bf3",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 297
+  },
+  "wales-ss18": {
+    "apronM": 4700,
+    "bytes": 5323,
+    "classCounts": {
+      "10": 13042,
+      "30": 40314,
+      "40": 103,
+      "50": 205,
+      "60": 1,
+      "80": 2502,
+      "90": 1
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 236,
+    "maxX": 5069.08,
+    "maxZ": 4700.0,
+    "minX": -6755.61,
+    "minZ": -7011.63,
+    "path": "assets/full-wrc-v136/wales-ss18.json.gz",
+    "sampleSpacingM": [
+      49.8932,
+      49.8367
+    ],
+    "sha256": "eb8e0c96ed0a6deb619168f8705f99382065786e9cc22a93b9939d1402cf1abf",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 238
+  },
+  "wales-ss19": {
+    "apronM": 4700,
+    "bytes": 6129,
+    "classCounts": {
+      "10": 19852,
+      "30": 36760,
+      "40": 160,
+      "50": 200,
+      "60": 3,
+      "80": 2156,
+      "90": 5
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 256,
+    "maxX": 4943.81,
+    "maxZ": 4700.0,
+    "minX": -6537.43,
+    "minZ": -8035.75,
+    "path": "assets/full-wrc-v136/wales-ss19.json.gz",
+    "sampleSpacingM": [
+      49.9184,
+      49.9441
+    ],
+    "sha256": "1438e024da2aec8b99471087ff2d97dba66571664698b483ec8ceb4f6cbbabf4",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 231
+  },
+  "wales-ss20": {
+    "apronM": 4700,
+    "bytes": 3683,
+    "classCounts": {
+      "10": 2705,
+      "30": 5573,
+      "40": 139,
+      "50": 2181,
+      "60": 89,
+      "80": 42098,
+      "90": 3
+    },
+    "coverage": 1.0,
+    "encoding": "uint8-le-base64",
+    "height": 212,
+    "maxX": 4700.0,
+    "maxZ": 5790.6,
+    "minX": -7697.6,
+    "minZ": -4759.18,
+    "path": "assets/full-wrc-v136/wales-ss20.json.gz",
+    "sampleSpacingM": [
+      49.9903,
+      49.999
+    ],
+    "sha256": "ab3963a15fe7c7fb2d73ab033ab0487c89fb7188eb5fba213a7cf4883f5c0941",
+    "source": "ESA WorldCover 10 m 2021 v200 (Copernicus Sentinel-1/2 classifications); CC BY 4.0; doi:10.5281/zenodo.7254221",
+    "width": 249
+  }
+}

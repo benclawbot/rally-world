@@ -4,9 +4,13 @@
 
 *Hero illustration is photorealistic concept art; the gameplay and garage images below are actual engine renders.*
 
-**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=135)** · Desktop and mobile
+**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=136)** · Desktop and mobile
 
 Explore a 576 km² open world based on the supplied map's traced road network, or race 80 full-length reconstructed special stages from nine historical WRC rallies, or keep the eight short practice stages. Formerly Fir Pass Rally; the original public URL remains valid.
+
+## V136 · Geographic scenery, physical rain droplets and wildlife
+
+80 full stages receive ESA WorldCover-derived forest, shrub, farmland, stone and water distributions, region-specific surface detail, restrained rock relief, and coherent wooded patches. The fictional Open World retains its original roads and elevation while adding deterministic forest coverage and sharper selected distant ridges. The cockpit shows moving, refractive windshield droplets and physical wiper clearing, with no airborne rain; exterior rain uses individual moving droplets, not streaks. Wildlife stays opaque nearby and uses corrected natural colours. The detailed tyre/thermal HUD strip is hidden. [Validation and real in-engine rain captures](docs/audit-v136/README.md).
 
 ## V135 · Detailed distant terrain and simplified chase HUD
 

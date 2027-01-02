@@ -1,0 +1,804 @@
+{
+  "method": "Node builder parity, CPU geometry construction timings only, not FPS. Exact SHA256 on full rows/road tagged float data, colliders and stage flags. Full finite scan.",
+  "completed": [
+    {
+      "id": "monte-carlo-ss14",
+      "length": 13771,
+      "old": {
+        "time": 1696,
+        "road": "278f8f6bb264cc0a1acaee28e915df7395d3af88781ff4e0870a0a46c4d20e4c",
+        "roadGeometry": "a1be566e7ddf7f0a6a0d7b7069a25d59c7809d0d9f171a24d6692d38457e040f",
+        "nroad": 222108,
+        "colliders": "03e976f125ad33f2d903565af8446a62f6e053ed836c28682566dfabb6a79378",
+        "colliderCount": 97,
+        "flags": "b31c8f0b303854affcc0e586ad85f0a2855d0e78e1932a1fb56967b0d02396a4",
+        "landCoverV136": false,
+        "stats": {
+          "tiles": 6462,
+          "vertices": 522176,
+          "trees": 6255,
+          "dem": true
+        },
+        "earthCount": 522176,
+        "groveCount": 18209,
+        "tags": {
+          "1": 55524,
+          "2": 395780,
+          "20": 792,
+          "22": 3624,
+          "23": 1512,
+          "24": 11280,
+          "25": 456,
+          "26": 39336,
+          "27": 4464,
+          "28": 8832,
+          "31": 576
+        },
+        "terrainMin": 0.2795651853084564,
+        "terrainMax": 0.47041264176368713,
+        "nterrain": 395780,
+        "rssMB": 197
+      },
+      "new": {
+        "time": 1696,
+        "road": "278f8f6bb264cc0a1acaee28e915df7395d3af88781ff4e0870a0a46c4d20e4c",
+        "roadGeometry": "a1be566e7ddf7f0a6a0d7b7069a25d59c7809d0d9f171a24d6692d38457e040f",
+        "nroad": 222108,
+        "colliders": "03e976f125ad33f2d903565af8446a62f6e053ed836c28682566dfabb6a79378",
+        "colliderCount": 97,
+        "flags": "b31c8f0b303854affcc0e586ad85f0a2855d0e78e1932a1fb56967b0d02396a4",
+        "landCoverV136": true,
+        "stats": {
+          "tiles": 6462,
+          "vertices": 538296,
+          "trees": 11325,
+          "dem": true
+        },
+        "earthCount": 538296,
+        "groveCount": 28647,
+        "tags": {
+          "1": 55524,
+          "2": 395780,
+          "20": 792,
+          "21": 16120,
+          "22": 3624,
+          "23": 1512,
+          "24": 11280,
+          "25": 456,
+          "26": 39336,
+          "27": 4464,
+          "28": 8832,
+          "31": 576
+        },
+        "terrainMin": 0,
+        "terrainMax": 1,
+        "nterrain": 395780,
+        "rssMB": 293
+      },
+      "delta": {
+        "vertices": 16120,
+        "trees": 5070
+      },
+      "coverage": 1,
+      "classCounts": {
+        "10": 57549,
+        "20": 5923,
+        "30": 8549,
+        "40": 1,
+        "50": 889,
+        "60": 75,
+        "80": 2
+      },
+      "elapsedSeconds": 3.897
+    },
+    {
+      "id": "portugal-ss10",
+      "length": 37568,
+      "old": {
+        "time": 3746,
+        "road": "a0815dfcea15a57d41e51801c93619f8ec3286f9d92bccb94d7323216697d1e0",
+        "roadGeometry": "6cdb3dcb92dff6eed24c47a9bd4a3e5742219b86650a7e47530d64673cd295b9",
+        "nroad": 602848,
+        "colliders": "095c3df29eb8a537c75a263748f32b89eb84c466434c36af4132ed0ce014bde1",
+        "colliderCount": 277,
+        "flags": "61c684cc65913c2826deb9ae36a70d8e858a119e8285c83f983a116ede733eef",
+        "landCoverV136": false,
+        "stats": {
+          "tiles": 15699,
+          "vertices": 1496948,
+          "trees": 17844,
+          "dem": true
+        },
+        "earthCount": 1496948,
+        "groveCount": 52575,
+        "tags": {
+          "1": 150712,
+          "2": 1137324,
+          "20": 2024,
+          "22": 8184,
+          "23": 528,
+          "24": 41360,
+          "25": 968,
+          "26": 80960,
+          "28": 61600,
+          "31": 2112,
+          "44": 11176
+        },
+        "terrainMin": 0.33047807216644287,
+        "terrainMax": 0.5560352206230164,
+        "nterrain": 1137324,
+        "rssMB": 443
+      },
+      "new": {
+        "time": 4251,
+        "road": "a0815dfcea15a57d41e51801c93619f8ec3286f9d92bccb94d7323216697d1e0",
+        "roadGeometry": "6cdb3dcb92dff6eed24c47a9bd4a3e5742219b86650a7e47530d64673cd295b9",
+        "nroad": 602848,
+        "colliders": "095c3df29eb8a537c75a263748f32b89eb84c466434c36af4132ed0ce014bde1",
+        "colliderCount": 277,
+        "flags": "61c684cc65913c2826deb9ae36a70d8e858a119e8285c83f983a116ede733eef",
+        "landCoverV136": true,
+        "stats": {
+          "tiles": 15699,
+          "vertices": 1513328,
+          "trees": 34891,
+          "dem": true
+        },
+        "earthCount": 1513328,
+        "groveCount": 84886,
+        "tags": {
+          "1": 150712,
+          "2": 1137324,
+          "20": 2024,
+          "21": 16380,
+          "22": 8184,
+          "23": 528,
+          "24": 41360,
+          "25": 968,
+          "26": 80960,
+          "28": 61600,
+          "31": 2112,
+          "44": 11176
+        },
+        "terrainMin": -1,
+        "terrainMax": 1,
+        "nterrain": 1137324,
+        "rssMB": 480
+      },
+      "delta": {
+        "vertices": 16380,
+        "trees": 17047
+      },
+      "coverage": 1,
+      "classCounts": {
+        "10": 75486,
+        "20": 5625,
+        "30": 40003,
+        "40": 717,
+        "50": 3800,
+        "60": 196,
+        "80": 257
+      },
+      "elapsedSeconds": 8.914
+    },
+    {
+      "id": "finland-ss02",
+      "length": 19372,
+      "old": {
+        "time": 2329,
+        "road": "6cd773290dc0970617109d474933388569baf947a3578ab811b134817940d4b8",
+        "roadGeometry": "c986d5430ad1e54d5abdba53575d480e6b3e0b6896c2cfb9a3c8723355942f95",
+        "nroad": 311712,
+        "colliders": "99127e7285f691f23ac6342bdaf6211483fd27309728a5611b5129eb666f20f5",
+        "colliderCount": 254,
+        "flags": "aa8955c449cbd4371a80c5428f3887cbb5aba88ad9bd2a652e29377696a24712",
+        "landCoverV136": false,
+        "stats": {
+          "tiles": 12246,
+          "vertices": 844676,
+          "trees": 11809,
+          "dem": true
+        },
+        "earthCount": 844676,
+        "groveCount": 29747,
+        "tags": {
+          "1": 77928,
+          "2": 671444,
+          "20": 1496,
+          "22": 9988,
+          "23": 264,
+          "25": 748,
+          "26": 55572,
+          "28": 18260,
+          "31": 1056,
+          "46": 7920
+        },
+        "terrainMin": 0.2720283269882202,
+        "terrainMax": 0.45943641662597656,
+        "nterrain": 671444,
+        "rssMB": 431
+      },
+      "new": {
+        "time": 2724,
+        "road": "6cd773290dc0970617109d474933388569baf947a3578ab811b134817940d4b8",
+        "roadGeometry": "c986d5430ad1e54d5abdba53575d480e6b3e0b6896c2cfb9a3c8723355942f95",
+        "nroad": 311712,
+        "colliders": "99127e7285f691f23ac6342bdaf6211483fd27309728a5611b5129eb666f20f5",
+        "colliderCount": 254,
+        "flags": "aa8955c449cbd4371a80c5428f3887cbb5aba88ad9bd2a652e29377696a24712",
+        "landCoverV136": true,
+        "stats": {
+          "tiles": 12246,
+          "vertices": 844676,
+          "trees": 24309,
+          "dem": true
+        },
+        "earthCount": 844676,
+        "groveCount": 50126,
+        "tags": {
+          "1": 77928,
+          "2": 671444,
+          "20": 1496,
+          "22": 9988,
+          "23": 264,
+          "25": 748,
+          "26": 55572,
+          "28": 18260,
+          "31": 1056,
+          "46": 7920
+        },
+        "terrainMin": -1,
+        "terrainMax": 1,
+        "nterrain": 671444,
+        "rssMB": 449
+      },
+      "delta": {
+        "vertices": 0,
+        "trees": 12500
+      },
+      "coverage": 1,
+      "classCounts": {
+        "10": 74364,
+        "30": 3111,
+        "40": 4199,
+        "50": 139,
+        "60": 10,
+        "80": 28650,
+        "90": 392
+      },
+      "elapsedSeconds": 5.573
+    },
+    {
+      "id": "corsica-ss01",
+      "length": 17529,
+      "old": {
+        "time": 1909,
+        "road": "f659de93c0651fb0f11cb4fc86a54cc4bd19da800af47036780b87af57a8c248",
+        "roadGeometry": "73b37ddff67a662514ffef509ce77ccabc0d4c60d85e6a2d36fda7093381de91",
+        "nroad": 282236,
+        "colliders": "314e5e65d755dcf12581c5853b7623cefcea650cfb0c41cc81195bdd5fe89069",
+        "colliderCount": 126,
+        "flags": "a4169977e9b7955ead09e830198445db309d505f07a444ec606349e00542c4c0",
+        "landCoverV136": false,
+        "stats": {
+          "tiles": 8567,
+          "vertices": 690068,
+          "trees": 8000,
+          "dem": true
+        },
+        "earthCount": 690068,
+        "groveCount": 24103,
+        "tags": {
+          "1": 70556,
+          "2": 534048,
+          "20": 828,
+          "22": 3348,
+          "23": 216,
+          "24": 16920,
+          "25": 396,
+          "26": 33120,
+          "28": 25200,
+          "31": 864,
+          "44": 4572
+        },
+        "terrainMin": 0.3288290500640869,
+        "terrainMax": 0.5560694932937622,
+        "nterrain": 534048,
+        "rssMB": 435
+      },
+      "new": {
+        "time": 2037,
+        "road": "f659de93c0651fb0f11cb4fc86a54cc4bd19da800af47036780b87af57a8c248",
+        "roadGeometry": "73b37ddff67a662514ffef509ce77ccabc0d4c60d85e6a2d36fda7093381de91",
+        "nroad": 282236,
+        "colliders": "314e5e65d755dcf12581c5853b7623cefcea650cfb0c41cc81195bdd5fe89069",
+        "colliderCount": 126,
+        "flags": "a4169977e9b7955ead09e830198445db309d505f07a444ec606349e00542c4c0",
+        "landCoverV136": true,
+        "stats": {
+          "tiles": 8567,
+          "vertices": 714768,
+          "trees": 17128,
+          "dem": true
+        },
+        "earthCount": 714768,
+        "groveCount": 40309,
+        "tags": {
+          "1": 70556,
+          "2": 534048,
+          "20": 828,
+          "21": 24700,
+          "22": 3348,
+          "23": 216,
+          "24": 16920,
+          "25": 396,
+          "26": 33120,
+          "28": 25200,
+          "31": 864,
+          "44": 4572
+        },
+        "terrainMin": -0.7954823970794678,
+        "terrainMax": 1,
+        "nterrain": 534048,
+        "rssMB": 481
+      },
+      "delta": {
+        "vertices": 24700,
+        "trees": 9128
+      },
+      "coverage": 1,
+      "classCounts": {
+        "10": 44312,
+        "20": 29264,
+        "30": 22145,
+        "40": 3,
+        "50": 67,
+        "60": 705,
+        "80": 29
+      },
+      "elapsedSeconds": 4.48
+    },
+    {
+      "id": "spain-ss01",
+      "length": 7214,
+      "old": {
+        "time": 955,
+        "road": "ec197d0dba56aa0b1cf88ff50c17df81cab4d213ef36a1595018a5eef88001b0",
+        "roadGeometry": "4f7eeb229d9312bb614a9349eb1da3c3ed7205dbcc7b851ae8601647bcf31d7c",
+        "nroad": 117184,
+        "colliders": "f81bdb6242f641c08111db28d92382107080d54bca0e5f71c9737f3d9ff052c1",
+        "colliderCount": 65,
+        "flags": "c8cc47e8344494e8f081aafd93d838020e76dd2a9077bcc01d8b7a51fd51fff6",
+        "landCoverV136": false,
+        "stats": {
+          "tiles": 5622,
+          "vertices": 345380,
+          "trees": 3518,
+          "dem": true
+        },
+        "earthCount": 345380,
+        "groveCount": 10164,
+        "tags": {
+          "1": 29296,
+          "2": 268604,
+          "20": 460,
+          "22": 1860,
+          "23": 120,
+          "24": 9400,
+          "25": 220,
+          "26": 18400,
+          "28": 14000,
+          "31": 480,
+          "44": 2540
+        },
+        "terrainMin": 0.32787877321243286,
+        "terrainMax": 0.5556328296661377,
+        "nterrain": 268604,
+        "rssMB": 440
+      },
+      "new": {
+        "time": 1034,
+        "road": "ec197d0dba56aa0b1cf88ff50c17df81cab4d213ef36a1595018a5eef88001b0",
+        "roadGeometry": "4f7eeb229d9312bb614a9349eb1da3c3ed7205dbcc7b851ae8601647bcf31d7c",
+        "nroad": 117184,
+        "colliders": "f81bdb6242f641c08111db28d92382107080d54bca0e5f71c9737f3d9ff052c1",
+        "colliderCount": 65,
+        "flags": "c8cc47e8344494e8f081aafd93d838020e76dd2a9077bcc01d8b7a51fd51fff6",
+        "landCoverV136": true,
+        "stats": {
+          "tiles": 5622,
+          "vertices": 347200,
+          "trees": 4582,
+          "dem": true
+        },
+        "earthCount": 347200,
+        "groveCount": 14069,
+        "tags": {
+          "1": 29296,
+          "2": 268604,
+          "20": 460,
+          "21": 1820,
+          "22": 1860,
+          "23": 120,
+          "24": 9400,
+          "25": 220,
+          "26": 18400,
+          "28": 14000,
+          "31": 480,
+          "44": 2540
+        },
+        "terrainMin": -0.8678468465805054,
+        "terrainMax": 1,
+        "nterrain": 268604,
+        "rssMB": 450
+      },
+      "delta": {
+        "vertices": 1820,
+        "trees": 1064
+      },
+      "coverage": 1,
+      "classCounts": {
+        "10": 33154,
+        "20": 12374,
+        "30": 13404,
+        "40": 9268,
+        "50": 937,
+        "60": 485,
+        "80": 25
+      },
+      "elapsedSeconds": 2.289
+    },
+    {
+      "id": "wales-ss02",
+      "length": 12078,
+      "old": {
+        "time": 1445,
+        "road": "52c7017f30bed1388573c3584a0d5b1381bd41278eb9491146e1eed6635226cb",
+        "roadGeometry": "40ec8bac812005c9e3180ceabbb2c477b5327f2c83475a686c318916ec56e77c",
+        "nroad": 195008,
+        "colliders": "367fab33b95b7f223f830205cd9f1f5303c108d3a788bfcb767451eb11268ceb",
+        "colliderCount": 98,
+        "flags": "58fb14d7e6d129eed248156c2911b8e7943d82450dd150ca165633245ed6c792",
+        "landCoverV136": false,
+        "stats": {
+          "tiles": 6621,
+          "vertices": 488692,
+          "trees": 6194,
+          "dem": true
+        },
+        "earthCount": 488692,
+        "groveCount": 17317,
+        "tags": {
+          "1": 48752,
+          "2": 400100,
+          "20": 360,
+          "22": 48,
+          "23": 3240,
+          "24": 11016,
+          "25": 288,
+          "26": 17640,
+          "28": 6672,
+          "31": 576
+        },
+        "terrainMin": 0.29074010252952576,
+        "terrainMax": 0.49179503321647644,
+        "nterrain": 400100,
+        "rssMB": 443
+      },
+      "new": {
+        "time": 1704,
+        "road": "52c7017f30bed1388573c3584a0d5b1381bd41278eb9491146e1eed6635226cb",
+        "roadGeometry": "40ec8bac812005c9e3180ceabbb2c477b5327f2c83475a686c318916ec56e77c",
+        "nroad": 195008,
+        "colliders": "367fab33b95b7f223f830205cd9f1f5303c108d3a788bfcb767451eb11268ceb",
+        "colliderCount": 98,
+        "flags": "58fb14d7e6d129eed248156c2911b8e7943d82450dd150ca165633245ed6c792",
+        "landCoverV136": true,
+        "stats": {
+          "tiles": 6621,
+          "vertices": 488692,
+          "trees": 15764,
+          "dem": true
+        },
+        "earthCount": 488692,
+        "groveCount": 31770,
+        "tags": {
+          "1": 48752,
+          "2": 400100,
+          "20": 360,
+          "22": 48,
+          "23": 3240,
+          "24": 11016,
+          "25": 288,
+          "26": 17640,
+          "28": 6672,
+          "31": 576
+        },
+        "terrainMin": -1,
+        "terrainMax": 1,
+        "nterrain": 400100,
+        "rssMB": 443
+      },
+      "delta": {
+        "vertices": 0,
+        "trees": 9570
+      },
+      "coverage": 1,
+      "classCounts": {
+        "10": 28642,
+        "30": 37344,
+        "40": 77,
+        "50": 363,
+        "80": 533,
+        "90": 1
+      },
+      "elapsedSeconds": 3.486
+    },
+    {
+      "id": "sweden-ss02",
+      "length": 21330,
+      "old": {
+        "time": 2314,
+        "road": "a3732745aee54fafea24895e00e99cf40a09486b23243f9bc2197a22814448f2",
+        "roadGeometry": "ec852fea4144e59a579eb01ac50dcb4c7c78d033bc8485595bbc52a6681f76db",
+        "nroad": 343040,
+        "colliders": "331c95a1b5ee6223a505771fb1703403d64260d40661188575cb45a7d2066110",
+        "colliderCount": 227,
+        "flags": "b33e085607a464f969d7ddaeea6794765d2c468f840729ab1ba80f5a5734e0f4",
+        "landCoverV136": false,
+        "stats": {
+          "tiles": 14059,
+          "vertices": 919144,
+          "trees": 12133,
+          "dem": true
+        },
+        "earthCount": 919144,
+        "groveCount": 18629,
+        "tags": {
+          "1": 85760,
+          "2": 745640,
+          "20": 5568,
+          "22": 6192,
+          "23": 288,
+          "24": 22464,
+          "25": 528,
+          "26": 34512,
+          "28": 17040,
+          "31": 1152
+        },
+        "terrainMin": 0.48170170187950134,
+        "terrainMax": 0.8126728534698486,
+        "nterrain": 745640,
+        "rssMB": 501
+      },
+      "new": {
+        "time": 2796,
+        "road": "a3732745aee54fafea24895e00e99cf40a09486b23243f9bc2197a22814448f2",
+        "roadGeometry": "ec852fea4144e59a579eb01ac50dcb4c7c78d033bc8485595bbc52a6681f76db",
+        "nroad": 343040,
+        "colliders": "331c95a1b5ee6223a505771fb1703403d64260d40661188575cb45a7d2066110",
+        "colliderCount": 227,
+        "flags": "b33e085607a464f969d7ddaeea6794765d2c468f840729ab1ba80f5a5734e0f4",
+        "landCoverV136": true,
+        "stats": {
+          "tiles": 14059,
+          "vertices": 919144,
+          "trees": 30303,
+          "dem": true
+        },
+        "earthCount": 919144,
+        "groveCount": 36799,
+        "tags": {
+          "1": 85760,
+          "2": 745640,
+          "20": 5568,
+          "22": 6192,
+          "23": 288,
+          "24": 22464,
+          "25": 528,
+          "26": 34512,
+          "28": 17040,
+          "31": 1152
+        },
+        "terrainMin": -1,
+        "terrainMax": 1,
+        "nterrain": 745640,
+        "rssMB": 511
+      },
+      "delta": {
+        "vertices": 0,
+        "trees": 18170
+      },
+      "coverage": 1,
+      "classCounts": {
+        "10": 90903,
+        "30": 8158,
+        "40": 15931,
+        "50": 545,
+        "60": 65,
+        "80": 2493,
+        "90": 465
+      },
+      "elapsedSeconds": 5.459
+    },
+    {
+      "id": "germany-ss01",
+      "length": 5197,
+      "old": {
+        "time": 760,
+        "road": "c55bd18ccc45902f3bb421fb07858d71254675757e64f3d9d225a85d8097da9b",
+        "roadGeometry": "51baf7bd7f60c066e5d8c1124af164dad48709f935cbcfbf70f771aa17991987",
+        "nroad": 84924,
+        "colliders": "6af6cfe1412b80ba24d751cf15c937020700a16a1f83055a0edaf582254a1192",
+        "colliderCount": 47,
+        "flags": "d663911d9f04bc9f86fd6ef8fcab36c025f591db281dc4a65630717c3698e83f",
+        "landCoverV136": false,
+        "stats": {
+          "tiles": 4669,
+          "vertices": 273500,
+          "trees": 2364,
+          "dem": true
+        },
+        "earthCount": 273500,
+        "groveCount": 7191,
+        "tags": {
+          "1": 21228,
+          "2": 209056,
+          "20": 512,
+          "22": 2416,
+          "23": 96,
+          "24": 7488,
+          "25": 288,
+          "26": 20512,
+          "27": 2112,
+          "28": 5808,
+          "31": 384,
+          "44": 3600
+        },
+        "terrainMin": 0.28226715326309204,
+        "terrainMax": 0.47017115354537964,
+        "nterrain": 209056,
+        "rssMB": 449
+      },
+      "new": {
+        "time": 824,
+        "road": "c55bd18ccc45902f3bb421fb07858d71254675757e64f3d9d225a85d8097da9b",
+        "roadGeometry": "51baf7bd7f60c066e5d8c1124af164dad48709f935cbcfbf70f771aa17991987",
+        "nroad": 84924,
+        "colliders": "6af6cfe1412b80ba24d751cf15c937020700a16a1f83055a0edaf582254a1192",
+        "colliderCount": 47,
+        "flags": "d663911d9f04bc9f86fd6ef8fcab36c025f591db281dc4a65630717c3698e83f",
+        "landCoverV136": true,
+        "stats": {
+          "tiles": 4669,
+          "vertices": 273500,
+          "trees": 2749,
+          "dem": true
+        },
+        "earthCount": 273500,
+        "groveCount": 9671,
+        "tags": {
+          "1": 21228,
+          "2": 209056,
+          "20": 512,
+          "22": 2416,
+          "23": 96,
+          "24": 7488,
+          "25": 288,
+          "26": 20512,
+          "27": 2112,
+          "28": 5808,
+          "31": 384,
+          "44": 3600
+        },
+        "terrainMin": -1,
+        "terrainMax": 1,
+        "nterrain": 209056,
+        "rssMB": 450
+      },
+      "delta": {
+        "vertices": 0,
+        "trees": 385
+      },
+      "coverage": 1,
+      "classCounts": {
+        "10": 31013,
+        "30": 15489,
+        "40": 5522,
+        "50": 2602,
+        "60": 80,
+        "80": 461
+      },
+      "elapsedSeconds": 1.766
+    },
+    {
+      "id": "estonia-ss02",
+      "length": 20980,
+      "old": {
+        "time": 2226,
+        "road": "52dcebb3c1bfd3b0d2cd32b030779d9429bd7f418d602fea0e806bc994ad6e59",
+        "roadGeometry": "780145760b6e9a52ce07966685732a873c7e37d7458de5b947f5d7569cc53e1b",
+        "nroad": 337440,
+        "colliders": "d1899b60f26027a4c20c490c4812e46f376de200d217a52d64b96a870f5cf091",
+        "colliderCount": 234,
+        "flags": "158ab51003fda9fc3447c30d20e2b3e5eb6339d9afe624aa104d6490d8857167",
+        "landCoverV136": false,
+        "stats": {
+          "tiles": 13296,
+          "vertices": 925256,
+          "trees": 11976,
+          "dem": true
+        },
+        "earthCount": 925256,
+        "groveCount": 31392,
+        "tags": {
+          "1": 84360,
+          "2": 728264,
+          "20": 1768,
+          "22": 11804,
+          "23": 312,
+          "25": 884,
+          "26": 65676,
+          "28": 21580,
+          "31": 1248,
+          "46": 9360
+        },
+        "terrainMin": 0.2722112834453583,
+        "terrainMax": 0.45943695306777954,
+        "nterrain": 728264,
+        "rssMB": 504
+      },
+      "new": {
+        "time": 2673,
+        "road": "52dcebb3c1bfd3b0d2cd32b030779d9429bd7f418d602fea0e806bc994ad6e59",
+        "roadGeometry": "780145760b6e9a52ce07966685732a873c7e37d7458de5b947f5d7569cc53e1b",
+        "nroad": 337440,
+        "colliders": "d1899b60f26027a4c20c490c4812e46f376de200d217a52d64b96a870f5cf091",
+        "colliderCount": 234,
+        "flags": "158ab51003fda9fc3447c30d20e2b3e5eb6339d9afe624aa104d6490d8857167",
+        "landCoverV136": true,
+        "stats": {
+          "tiles": 13296,
+          "vertices": 925256,
+          "trees": 23198,
+          "dem": true
+        },
+        "earthCount": 925256,
+        "groveCount": 51159,
+        "tags": {
+          "1": 84360,
+          "2": 728264,
+          "20": 1768,
+          "22": 11804,
+          "23": 312,
+          "25": 884,
+          "26": 65676,
+          "28": 21580,
+          "31": 1248,
+          "46": 9360
+        },
+        "terrainMin": -1,
+        "terrainMax": 1,
+        "nterrain": 728264,
+        "rssMB": 513
+      },
+      "delta": {
+        "vertices": 0,
+        "trees": 11222
+      },
+      "coverage": 1,
+      "classCounts": {
+        "10": 72231,
+        "20": 13,
+        "30": 22661,
+        "40": 22969,
+        "50": 711,
+        "60": 112,
+        "80": 330,
+        "90": 163
+      },
+      "elapsedSeconds": 5.294
+    }
+  ],
+  "errors": []
+}
