@@ -1,0 +1,189 @@
+{
+  "monte-carlo-ss01": {
+    "path": "assets/full-wrc-v139/monte-carlo-ss01.json.gz",
+    "sha256": "42a5fa32f6960de3728d47f63b804fc9f16a2025a0363d4c9b6f1e2a17daff55",
+    "bytes": 149528,
+    "width": 392,
+    "height": 498,
+    "spacingM": 35,
+    "coverage": 1,
+    "source": "Copernicus GLO-30 DSM 2021 release / AWS Open Data Cloud Optimized GeoTIFF, 35m visual-only lattice, 1m quantization, not bare-earth LiDAR",
+    "attribution": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved."
+  },
+  "monte-carlo-ss02": {
+    "path": "assets/full-wrc-v139/monte-carlo-ss02.json.gz",
+    "sha256": "fee1410f06cadd02f7e8c012c47777d298af77fb87ed5e4d193ea11bb1a126d1",
+    "bytes": 141068,
+    "width": 460,
+    "height": 427,
+    "spacingM": 35,
+    "coverage": 1,
+    "source": "Copernicus GLO-30 DSM 2021 release / AWS Open Data Cloud Optimized GeoTIFF, 35m visual-only lattice, 1m quantization, not bare-earth LiDAR",
+    "attribution": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved."
+  },
+  "monte-carlo-ss03": {
+    "path": "assets/full-wrc-v139/monte-carlo-ss03.json.gz",
+    "sha256": "488900c199d880747bc0d556856b0e59b3094717e4b930d4fecb18619bdab433",
+    "bytes": 187406,
+    "width": 540,
+    "height": 471,
+    "spacingM": 35,
+    "coverage": 1,
+    "source": "Copernicus GLO-30 DSM 2021 release / AWS Open Data Cloud Optimized GeoTIFF, 35m visual-only lattice, 1m quantization, not bare-earth LiDAR",
+    "attribution": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved."
+  },
+  "monte-carlo-ss04": {
+    "path": "assets/full-wrc-v139/monte-carlo-ss04.json.gz",
+    "sha256": "0c1d18cdae1b21b802a1ec4b1c43c4c0ef60dfc86d22e09590c8bd0a9b347ed2",
+    "bytes": 200688,
+    "width": 602,
+    "height": 457,
+    "spacingM": 35,
+    "coverage": 1,
+    "source": "Copernicus GLO-30 DSM 2021 release / AWS Open Data Cloud Optimized GeoTIFF, 35m visual-only lattice, 1m quantization, not bare-earth LiDAR",
+    "attribution": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved."
+  },
+  "monte-carlo-ss05": {
+    "path": "assets/full-wrc-v139/monte-carlo-ss05.json.gz",
+    "sha256": "a4c762024fbe6119f86b03563f63cc6c84a27952629c34ade6e9f211761f0438",
+    "bytes": 145040,
+    "width": 476,
+    "height": 399,
+    "spacingM": 35,
+    "coverage": 1,
+    "source": "Copernicus GLO-30 DSM 2021 release / AWS Open Data Cloud Optimized GeoTIFF, 35m visual-only lattice, 1m quantization, not bare-earth LiDAR",
+    "attribution": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved."
+  },
+  "monte-carlo-ss09": {
+    "path": "assets/full-wrc-v139/monte-carlo-ss09.json.gz",
+    "sha256": "689900183e13c1f4535ec7a49940155a6bf1fd95e7658e1c17c781d4027b2115",
+    "bytes": 213218,
+    "width": 406,
+    "height": 671,
+    "spacingM": 35,
+    "coverage": 1,
+    "source": "Copernicus GLO-30 DSM 2021 release / AWS Open Data Cloud Optimized GeoTIFF, 35m visual-only lattice, 1m quantization, not bare-earth LiDAR",
+    "attribution": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved."
+  },
+  "monte-carlo-ss10": {
+    "path": "assets/full-wrc-v139/monte-carlo-ss10.json.gz",
+    "sha256": "ea1dbd80f7e3fc4450765da04d6696ef480cf1d71a4739f0d81d24ef2abda93e",
+    "bytes": 136507,
+    "width": 370,
+    "height": 506,
+    "spacingM": 35,
+    "coverage": 1,
+    "source": "Copernicus GLO-30 DSM 2021 release / AWS Open Data Cloud Optimized GeoTIFF, 35m visual-only lattice, 1m quantization, not bare-earth LiDAR",
+    "attribution": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved."
+  },
+  "monte-carlo-ss13": {
+    "path": "assets/full-wrc-v139/monte-carlo-ss13.json.gz",
+    "sha256": "3424ae0e8fa95b7b47e51b283223f6d715a0c8ed58cf94d395bb49ff66559771",
+    "bytes": 153196,
+    "width": 407,
+    "height": 439,
+    "spacingM": 35,
+    "coverage": 1,
+    "source": "Copernicus GLO-30 DSM 2021 release / AWS Open Data Cloud Optimized GeoTIFF, 35m visual-only lattice, 1m quantization, not bare-earth LiDAR",
+    "attribution": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved."
+  },
+  "monte-carlo-ss14": {
+    "path": "assets/full-wrc-v139/monte-carlo-ss14.json.gz",
+    "sha256": "214a9d81df849698c5852d2323c0a121b68710e45bd92d5cf7158f0c82ca5f43",
+    "bytes": 124553,
+    "width": 366,
+    "height": 406,
+    "spacingM": 35,
+    "coverage": 1,
+    "source": "Copernicus GLO-30 DSM 2021 release / AWS Open Data Cloud Optimized GeoTIFF, 35m visual-only lattice, 1m quantization, not bare-earth LiDAR",
+    "attribution": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved."
+  },
+  "corsica-ss01": {
+    "path": "assets/full-wrc-v139/corsica-ss01.json.gz",
+    "sha256": "0127183805f2c466213a026c50764fea81424dc7f2d61c01f7c916d8867b097e",
+    "bytes": 160433,
+    "width": 463,
+    "height": 424,
+    "spacingM": 35,
+    "coverage": 1,
+    "source": "Copernicus GLO-30 DSM 2021 release / AWS Open Data Cloud Optimized GeoTIFF, 35m visual-only lattice, 1m quantization, not bare-earth LiDAR",
+    "attribution": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved."
+  },
+  "corsica-ss02": {
+    "path": "assets/full-wrc-v139/corsica-ss02.json.gz",
+    "sha256": "7015a5c4e5ca1e96a834d66ac545ae266305c2159015c44b584b8a7da1706163",
+    "bytes": 197130,
+    "width": 488,
+    "height": 548,
+    "spacingM": 35,
+    "coverage": 1,
+    "source": "Copernicus GLO-30 DSM 2021 release / AWS Open Data Cloud Optimized GeoTIFF, 35m visual-only lattice, 1m quantization, not bare-earth LiDAR",
+    "attribution": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved."
+  },
+  "corsica-ss03": {
+    "path": "assets/full-wrc-v139/corsica-ss03.json.gz",
+    "sha256": "e577bf637e28abbb0812a5666b08b2695b0440b269654e1ec220e64c4d43aae4",
+    "bytes": 124202,
+    "width": 532,
+    "height": 321,
+    "spacingM": 35,
+    "coverage": 1,
+    "source": "Copernicus GLO-30 DSM 2021 release / AWS Open Data Cloud Optimized GeoTIFF, 35m visual-only lattice, 1m quantization, not bare-earth LiDAR",
+    "attribution": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved."
+  },
+  "corsica-ss07": {
+    "path": "assets/full-wrc-v139/corsica-ss07.json.gz",
+    "sha256": "84ecb0098f26c6bf79d08fd0c108bbdeb484975b555f8b93e48204a79639cff5",
+    "bytes": 121176,
+    "width": 460,
+    "height": 519,
+    "spacingM": 35,
+    "coverage": 1,
+    "source": "Copernicus GLO-30 DSM 2021 release / AWS Open Data Cloud Optimized GeoTIFF, 35m visual-only lattice, 1m quantization, not bare-earth LiDAR",
+    "attribution": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved."
+  },
+  "corsica-ss08": {
+    "path": "assets/full-wrc-v139/corsica-ss08.json.gz",
+    "sha256": "4a43cedca82dda1c2d16a54b2fab45f425f53c8a13e02f2ad56f8ea4f034dbdb",
+    "bytes": 114868,
+    "width": 500,
+    "height": 330,
+    "spacingM": 35,
+    "coverage": 1,
+    "source": "Copernicus GLO-30 DSM 2021 release / AWS Open Data Cloud Optimized GeoTIFF, 35m visual-only lattice, 1m quantization, not bare-earth LiDAR",
+    "attribution": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved."
+  },
+  "corsica-ss09": {
+    "path": "assets/full-wrc-v139/corsica-ss09.json.gz",
+    "sha256": "5bc73f0b563f988d38803c66b00db8d0c0be20e7e3c0afcc1f46bc5fc0da85d4",
+    "bytes": 263679,
+    "width": 783,
+    "height": 450,
+    "spacingM": 35,
+    "coverage": 1,
+    "source": "Copernicus GLO-30 DSM 2021 release / AWS Open Data Cloud Optimized GeoTIFF, 35m visual-only lattice, 1m quantization, not bare-earth LiDAR",
+    "attribution": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved."
+  },
+  "corsica-ss13": {
+    "path": "assets/full-wrc-v139/corsica-ss13.json.gz",
+    "sha256": "e21d18f260a19442276ca7447abba70b8e84126a98d630467bca1ef7e360362a",
+    "bytes": 174999,
+    "width": 600,
+    "height": 541,
+    "spacingM": 35,
+    "coverage": 1,
+    "source": "Copernicus GLO-30 DSM 2021 release / AWS Open Data Cloud Optimized GeoTIFF, 35m visual-only lattice, 1m quantization, not bare-earth LiDAR",
+    "attribution": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved."
+  },
+  "corsica-ss14": {
+    "path": "assets/full-wrc-v139/corsica-ss14.json.gz",
+    "sha256": "b2a34cacc82c578137c20a87a6db6147216825bb08e5c9469ddfbc87f9b1aafa",
+    "bytes": 87156,
+    "width": 393,
+    "height": 569,
+    "spacingM": 35,
+    "coverage": 1,
+    "source": "Copernicus GLO-30 DSM 2021 release / AWS Open Data Cloud Optimized GeoTIFF, 35m visual-only lattice, 1m quantization, not bare-earth LiDAR",
+    "attribution": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved."
+  }
+}

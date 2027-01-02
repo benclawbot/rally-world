@@ -1,0 +1,391 @@
+{
+  "stages": [
+    {
+      "id": "monte-carlo-ss01",
+      "width": 392,
+      "height": 498,
+      "cells": 195216,
+      "sourceTiles": [
+        "Copernicus_DSM_COG_10_N44_00_E006_00_DEM"
+      ],
+      "sourceChecks": 32,
+      "bytes": 149528,
+      "oldBytes": 29174,
+      "quantizationMaxM": 0.5,
+      "MAE_m": 7.441700593237537,
+      "P95_abs_m": 21.043251838396202,
+      "newSlopeP95": 0.7623226671819693,
+      "oldSlopeP95": 0.6678538074802023
+    },
+    {
+      "id": "monte-carlo-ss02",
+      "width": 460,
+      "height": 427,
+      "cells": 196420,
+      "sourceTiles": [
+        "Copernicus_DSM_COG_10_N44_00_E006_00_DEM"
+      ],
+      "sourceChecks": 32,
+      "bytes": 141068,
+      "oldBytes": 26406,
+      "quantizationMaxM": 0.5,
+      "MAE_m": 6.091369692247557,
+      "P95_abs_m": 17.78672097947145,
+      "newSlopeP95": 0.6781043096769684,
+      "oldSlopeP95": 0.5926801150250862
+    },
+    {
+      "id": "monte-carlo-ss03",
+      "width": 540,
+      "height": 471,
+      "cells": 254340,
+      "sourceTiles": [
+        "Copernicus_DSM_COG_10_N44_00_E005_00_DEM"
+      ],
+      "sourceChecks": 32,
+      "bytes": 187406,
+      "oldBytes": 36906,
+      "quantizationMaxM": 0.5,
+      "MAE_m": 6.832537562268579,
+      "P95_abs_m": 19.288550507243603,
+      "newSlopeP95": 0.7130320416462101,
+      "oldSlopeP95": 0.6383710333429828
+    },
+    {
+      "id": "monte-carlo-ss04",
+      "width": 602,
+      "height": 457,
+      "cells": 275114,
+      "sourceTiles": [
+        "Copernicus_DSM_COG_10_N44_00_E005_00_DEM"
+      ],
+      "sourceChecks": 32,
+      "bytes": 200688,
+      "oldBytes": 40396,
+      "quantizationMaxM": 0.4999998975354174,
+      "MAE_m": 7.28485570550814,
+      "P95_abs_m": 19.31318708585147,
+      "newSlopeP95": 0.6803899516562147,
+      "oldSlopeP95": 0.5889105848770986
+    },
+    {
+      "id": "monte-carlo-ss05",
+      "width": 476,
+      "height": 399,
+      "cells": 189924,
+      "sourceTiles": [
+        "Copernicus_DSM_COG_10_N44_00_E005_00_DEM",
+        "Copernicus_DSM_COG_10_N44_00_E006_00_DEM"
+      ],
+      "sourceChecks": 32,
+      "bytes": 145040,
+      "oldBytes": 27189,
+      "quantizationMaxM": 0.5,
+      "MAE_m": 7.163504744266311,
+      "P95_abs_m": 20.69471832848459,
+      "newSlopeP95": 0.7278567752444749,
+      "oldSlopeP95": 0.623343459340714
+    },
+    {
+      "id": "monte-carlo-ss09",
+      "width": 406,
+      "height": 671,
+      "cells": 272426,
+      "sourceTiles": [
+        "Copernicus_DSM_COG_10_N44_00_E005_00_DEM",
+        "Copernicus_DSM_COG_10_N44_00_E006_00_DEM"
+      ],
+      "sourceChecks": 32,
+      "bytes": 213218,
+      "oldBytes": 43073,
+      "quantizationMaxM": 0.5,
+      "MAE_m": 9.445954160054772,
+      "P95_abs_m": 26.475234936428677,
+      "newSlopeP95": 0.9352224577155022,
+      "oldSlopeP95": 0.8520673964009694
+    },
+    {
+      "id": "monte-carlo-ss10",
+      "width": 370,
+      "height": 506,
+      "cells": 187220,
+      "sourceTiles": [
+        "Copernicus_DSM_COG_10_N44_00_E006_00_DEM"
+      ],
+      "sourceChecks": 32,
+      "bytes": 136507,
+      "oldBytes": 25360,
+      "quantizationMaxM": 0.49999200203865257,
+      "MAE_m": 6.027195072650979,
+      "P95_abs_m": 18.7109490461241,
+      "newSlopeP95": 0.7383829571071909,
+      "oldSlopeP95": 0.657332994060523
+    },
+    {
+      "id": "monte-carlo-ss13",
+      "width": 407,
+      "height": 439,
+      "cells": 178673,
+      "sourceTiles": [
+        "Copernicus_DSM_COG_10_N43_00_E007_00_DEM",
+        "Copernicus_DSM_COG_10_N44_00_E007_00_DEM"
+      ],
+      "sourceChecks": 32,
+      "bytes": 153196,
+      "oldBytes": 31455,
+      "quantizationMaxM": 0.4999990539413375,
+      "MAE_m": 12.239756433835229,
+      "P95_abs_m": 30.84984141979837,
+      "newSlopeP95": 0.9004227516872534,
+      "oldSlopeP95": 0.7859810379051746
+    },
+    {
+      "id": "monte-carlo-ss14",
+      "width": 366,
+      "height": 406,
+      "cells": 148596,
+      "sourceTiles": [
+        "Copernicus_DSM_COG_10_N43_00_E007_00_DEM"
+      ],
+      "sourceChecks": 32,
+      "bytes": 124553,
+      "oldBytes": 25668,
+      "quantizationMaxM": 0.4999983896759659,
+      "MAE_m": 11.186385268972812,
+      "P95_abs_m": 28.565880263825676,
+      "newSlopeP95": 0.8413068299179044,
+      "oldSlopeP95": 0.7365507872624528
+    },
+    {
+      "id": "corsica-ss01",
+      "width": 463,
+      "height": 424,
+      "cells": 196312,
+      "sourceTiles": [
+        "Copernicus_DSM_COG_10_N41_00_E009_00_DEM"
+      ],
+      "sourceChecks": 32,
+      "bytes": 160433,
+      "oldBytes": 31914,
+      "quantizationMaxM": 0.49999825174097623,
+      "MAE_m": 10.903982304835447,
+      "P95_abs_m": 28.928690143584117,
+      "newSlopeP95": 0.8590880475287718,
+      "oldSlopeP95": 0.7560485787345512
+    },
+    {
+      "id": "corsica-ss02",
+      "width": 488,
+      "height": 548,
+      "cells": 267424,
+      "sourceTiles": [
+        "Copernicus_DSM_COG_10_N41_00_E008_00_DEM",
+        "Copernicus_DSM_COG_10_N41_00_E009_00_DEM"
+      ],
+      "sourceChecks": 32,
+      "bytes": 197130,
+      "oldBytes": 37618,
+      "quantizationMaxM": 0.5,
+      "MAE_m": 7.216317218024306,
+      "P95_abs_m": 18.36366066166387,
+      "newSlopeP95": 0.6386828534887529,
+      "oldSlopeP95": 0.5683751690092088
+    },
+    {
+      "id": "corsica-ss03",
+      "width": 532,
+      "height": 321,
+      "cells": 170772,
+      "sourceTiles": [
+        "Copernicus_DSM_COG_10_N41_00_E008_00_DEM",
+        "Copernicus_DSM_COG_10_N41_00_E009_00_DEM"
+      ],
+      "sourceChecks": 32,
+      "bytes": 124202,
+      "oldBytes": 24075,
+      "quantizationMaxM": 0.49999655042034874,
+      "MAE_m": 6.829580521686512,
+      "P95_abs_m": 17.112605932203355,
+      "newSlopeP95": 0.6025543926071565,
+      "oldSlopeP95": 0.5407696006214224
+    },
+    {
+      "id": "corsica-ss07",
+      "width": 460,
+      "height": 519,
+      "cells": 238740,
+      "sourceTiles": [
+        "Copernicus_DSM_COG_10_N42_00_E009_00_DEM"
+      ],
+      "sourceChecks": 32,
+      "bytes": 121176,
+      "oldBytes": 24362,
+      "quantizationMaxM": 0.49999499074647247,
+      "MAE_m": 5.284600293141335,
+      "P95_abs_m": 18.619384510560973,
+      "newSlopeP95": 0.6465019031709213,
+      "oldSlopeP95": 0.5664020902808582
+    },
+    {
+      "id": "corsica-ss08",
+      "width": 500,
+      "height": 330,
+      "cells": 165000,
+      "sourceTiles": [
+        "Copernicus_DSM_COG_10_N42_00_E009_00_DEM"
+      ],
+      "sourceChecks": 32,
+      "bytes": 114868,
+      "oldBytes": 22740,
+      "quantizationMaxM": 0.4999972421383774,
+      "MAE_m": 5.806615329744681,
+      "P95_abs_m": 16.003629447344515,
+      "newSlopeP95": 0.5175590694438341,
+      "oldSlopeP95": 0.4459788339880483
+    },
+    {
+      "id": "corsica-ss09",
+      "width": 783,
+      "height": 450,
+      "cells": 352350,
+      "sourceTiles": [
+        "Copernicus_DSM_COG_10_N42_00_E009_00_DEM"
+      ],
+      "sourceChecks": 32,
+      "bytes": 263679,
+      "oldBytes": 50138,
+      "quantizationMaxM": 0.5,
+      "MAE_m": 7.504688049078897,
+      "P95_abs_m": 19.596624496607106,
+      "newSlopeP95": 0.6486242738490056,
+      "oldSlopeP95": 0.5592326700223882
+    },
+    {
+      "id": "corsica-ss13",
+      "width": 600,
+      "height": 541,
+      "cells": 324600,
+      "sourceTiles": [
+        "Copernicus_DSM_COG_10_N42_00_E008_00_DEM",
+        "Copernicus_DSM_COG_10_N42_00_E009_00_DEM"
+      ],
+      "sourceChecks": 32,
+      "bytes": 174999,
+      "oldBytes": 36659,
+      "quantizationMaxM": 0.49999754240269567,
+      "MAE_m": 5.024501487143804,
+      "P95_abs_m": 17.440673344463058,
+      "newSlopeP95": 0.6648275473212586,
+      "oldSlopeP95": 0.6022331402439214
+    },
+    {
+      "id": "corsica-ss14",
+      "width": 393,
+      "height": 569,
+      "cells": 223617,
+      "sourceTiles": [
+        "Copernicus_DSM_COG_10_N42_00_E008_00_DEM"
+      ],
+      "sourceChecks": 32,
+      "bytes": 87156,
+      "oldBytes": 19299,
+      "quantizationMaxM": 0.5,
+      "MAE_m": 3.7014567413786974,
+      "P95_abs_m": 16.35429721184314,
+      "newSlopeP95": 0.612370189136946,
+      "oldSlopeP95": 0.5612859662105526
+    }
+  ],
+  "failed": [],
+  "sourceTiles": {
+    "Copernicus_DSM_COG_10_N44_00_E006_00_DEM": {
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N44_00_E006_00_DEM/Copernicus_DSM_COG_10_N44_00_E006_00_DEM.tif",
+      "bytes": 42181091,
+      "sha256": "f5281ba7e3f3482b351716be32ec91a350004a8c1abee05f6eff08bdc6ad59a3",
+      "nativeWidth": 3600,
+      "nativeHeight": 3600,
+      "nativeSpacingDeg": [
+        0.0002777777777777778,
+        0.0002777777777777778
+      ]
+    },
+    "Copernicus_DSM_COG_10_N44_00_E005_00_DEM": {
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N44_00_E005_00_DEM/Copernicus_DSM_COG_10_N44_00_E005_00_DEM.tif",
+      "bytes": 43277344,
+      "sha256": "a7f8ea2907a43821d6b5cd48e00e7f025f5a7c480de4908b310cc24f9125c1e0",
+      "nativeWidth": 3600,
+      "nativeHeight": 3600,
+      "nativeSpacingDeg": [
+        0.0002777777777777778,
+        0.0002777777777777778
+      ]
+    },
+    "Copernicus_DSM_COG_10_N43_00_E007_00_DEM": {
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N43_00_E007_00_DEM/Copernicus_DSM_COG_10_N43_00_E007_00_DEM.tif",
+      "bytes": 12574196,
+      "sha256": "234bb778988bde3a554a45184b8328e67accd8187d2b8745a4c456d41edd6466",
+      "nativeWidth": 3600,
+      "nativeHeight": 3600,
+      "nativeSpacingDeg": [
+        0.0002777777777777778,
+        0.0002777777777777778
+      ]
+    },
+    "Copernicus_DSM_COG_10_N44_00_E007_00_DEM": {
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N44_00_E007_00_DEM/Copernicus_DSM_COG_10_N44_00_E007_00_DEM.tif",
+      "bytes": 42478536,
+      "sha256": "46c935ca378cb9b0e78b98c7232d9552b6d37248de6ce123ba187abb3954e352",
+      "nativeWidth": 3600,
+      "nativeHeight": 3600,
+      "nativeSpacingDeg": [
+        0.0002777777777777778,
+        0.0002777777777777778
+      ]
+    },
+    "Copernicus_DSM_COG_10_N41_00_E009_00_DEM": {
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N41_00_E009_00_DEM/Copernicus_DSM_COG_10_N41_00_E009_00_DEM.tif",
+      "bytes": 15446420,
+      "sha256": "ef3671be263e6e0ee4bbc1a625de47032e92a2b281cd0be81cb3c4a7d6b56335",
+      "nativeWidth": 3600,
+      "nativeHeight": 3600,
+      "nativeSpacingDeg": [
+        0.0002777777777777778,
+        0.0002777777777777778
+      ]
+    },
+    "Copernicus_DSM_COG_10_N41_00_E008_00_DEM": {
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N41_00_E008_00_DEM/Copernicus_DSM_COG_10_N41_00_E008_00_DEM.tif",
+      "bytes": 6685206,
+      "sha256": "2836ae44fddd0467b3b6a0d7dd41f180749c45d807892c2a054f33ace7da3b8d",
+      "nativeWidth": 3600,
+      "nativeHeight": 3600,
+      "nativeSpacingDeg": [
+        0.0002777777777777778,
+        0.0002777777777777778
+      ]
+    },
+    "Copernicus_DSM_COG_10_N42_00_E009_00_DEM": {
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N42_00_E009_00_DEM/Copernicus_DSM_COG_10_N42_00_E009_00_DEM.tif",
+      "bytes": 19310008,
+      "sha256": "4bff13f119aa677059859820176ca0b68ff502f3b178a8bad63add4344660879",
+      "nativeWidth": 3600,
+      "nativeHeight": 3600,
+      "nativeSpacingDeg": [
+        0.0002777777777777778,
+        0.0002777777777777778
+      ]
+    },
+    "Copernicus_DSM_COG_10_N42_00_E008_00_DEM": {
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N42_00_E008_00_DEM/Copernicus_DSM_COG_10_N42_00_E008_00_DEM.tif",
+      "bytes": 10220012,
+      "sha256": "c21c7afcd905ed6f278993ebe9e3634a479590eff3ad036287625417580a8e30",
+      "nativeWidth": 3600,
+      "nativeHeight": 3600,
+      "nativeSpacingDeg": [
+        0.0002777777777777778,
+        0.0002777777777777778
+      ]
+    }
+  },
+  "compressedBytes": 2694847
+}

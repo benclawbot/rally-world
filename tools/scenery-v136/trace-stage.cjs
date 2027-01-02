@@ -70,9 +70,10 @@ if(selected&&selected!=='fir-pass'){
  if(descriptor.id!==selected)throw Error("Unknown stage: "+selected);
  if(descriptor.fullWrc){
   const builder=ctx.RallyFullWRCBuilder,payload=JSON.parse(zlib.gunzipSync(fs.readFileSync('dist/'+descriptor.fullPack)));
-  const visual='dist/assets/full-wrc-v135/'+descriptor.id+'.json.gz';if((src.includes('full-wrc-stage-worker-v135.js')||src.includes('full-wrc-stage-worker-v136.js')||src.includes('full-wrc-stage-worker-v137.js')||src.includes('full-wrc-stage-worker-v138.js'))&&fs.existsSync(visual))payload.visualTerrain=JSON.parse(zlib.gunzipSync(fs.readFileSync(visual)));
+  const visual='dist/assets/full-wrc-v135/'+descriptor.id+'.json.gz';if((src.includes('full-wrc-stage-worker-v135.js')||src.includes('full-wrc-stage-worker-v136.js')||src.includes('full-wrc-stage-worker-v137.js')||src.includes('full-wrc-stage-worker-v138.js')||src.includes('full-wrc-stage-worker-v139.js'))&&fs.existsSync(visual))payload.visualTerrain=JSON.parse(zlib.gunzipSync(fs.readFileSync(visual)));
   const cover='dist/assets/full-wrc-v136/'+descriptor.id+'.json.gz';
   if(src.includes('landCoverV136')&&fs.existsSync(cover))payload.landCover=JSON.parse(zlib.gunzipSync(fs.readFileSync(cover)));
+  const hi='dist/assets/full-wrc-v139/'+descriptor.id+'.json.gz';if(src.includes('visualTerrainHighRes')&&fs.existsSync(hi))payload.visualTerrainHighRes=JSON.parse(zlib.gunzipSync(fs.readFileSync(hi)));
   const raw=zlib.gunzipSync(fs.readFileSync('dist/'+descriptor.houseFile));payload.house=new Float32Array(raw.buffer.slice(raw.byteOffset,raw.byteOffset+raw.length));
   const stageAssets=builder.build(descriptor,payload);builder.attachHeight(stageAssets['course.json'],payload);Object.assign(assets,stageAssets);
  }else{ const b=zlib.gunzipSync(fs.readFileSync(base+'stage-tour/'+descriptor.pack));

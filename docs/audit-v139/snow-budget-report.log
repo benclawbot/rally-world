@@ -1,0 +1,35 @@
+sweden-ss08 549780 439988
+sweden-ss02 1183736 933368
+germany-ss13 1708364 1708364
+[
+  {
+    "id": "sweden-ss08",
+    "verticesBefore": 549780,
+    "verticesAfter": 439988,
+    "saved": 109792,
+    "courseExact": true,
+    "roadExact": true,
+    "groveExact": true,
+    "heightSamples": 1430
+  },
+  {
+    "id": "sweden-ss02",
+    "verticesBefore": 1183736,
+    "verticesAfter": 933368,
+    "saved": 250368,
+    "courseExact": true,
+    "roadExact": true,
+    "groveExact": true,
+    "heightSamples": 3345
+  },
+  {
+    "id": "germany-ss13",
+    "verticesBefore": 1708364,
+    "verticesAfter": 1708364,
+    "saved": 0,
+    "courseExact": true,
+    "roadExact": true,
+    "groveExact": true,
+    "heightSamples": 6440
+  }
+]

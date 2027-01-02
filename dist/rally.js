@@ -120,7 +120,7 @@ const rallyBootV85=(()=>{
  let capture=null,shared=null;
  const base=()=>new URL('./',typeof document!=='undefined'&&document.baseURI||location.href);
  function url(input){try{const b=base(),u=new URL(typeof input==='string'?input:input?.url||String(input),b);if(u.origin!==b.origin||!u.pathname.startsWith(b.pathname))return null;
-  const p=u.pathname.slice(b.pathname.length);return /^assets\/[\w./-]+\.(?:gz|json|webp|png|jpe?g)$/i.test(p)||p==="full-wrc-stage-worker-v138.js"||/^world-geometry-worker-[\da-f]+\.js$/.test(p)||/^assets\/pace-notes-v1\/pace-voice-[a-f0-9]{16}\.ogg$/.test(p)?u.href:null;}catch{return null}}
+  const p=u.pathname.slice(b.pathname.length);return /^assets\/[\w./-]+\.(?:gz|json|webp|png|jpe?g)$/i.test(p)||p==="full-wrc-stage-worker-v139.js"||/^world-geometry-worker-[\da-f]+\.js$/.test(p)||/^assets\/pace-notes-v1\/pace-voice-[a-f0-9]{16}\.ogg$/.test(p)?u.href:null;}catch{return null}}
  function seen(input){if(capture){const u=url(input);if(u)capture.add(u)}}
  function begin(){capture=new Set()}
  function commit(id,isSwap=false){
@@ -134,7 +134,7 @@ const rallyBootV85=(()=>{
    if(isSwap&&!shared)return;
    const map=url('assets/world/map-atlas-61-v89.webp');if(map)shared=Array.from(new Set([...shared,map]));
    if(RallyWorld.enabled()){const worker=url(rallyGeometryWorkerFileV85);if(worker)shared=Array.from(new Set([...shared,worker]))}
-   else{if(RallyStage.active().fullWrc){const worker=url("full-wrc-stage-worker-v138.js");if(worker)shared=Array.from(new Set([...shared,worker]));}const voice=url("assets/pace-notes-v1/pace-voice-538d408466876a15.ogg");if(voice)shared=Array.from(new Set([...shared,voice]))}
+   else{if(RallyStage.active().fullWrc){const worker=url("full-wrc-stage-worker-v139.js");if(worker)shared=Array.from(new Set([...shared,worker]));}const voice=url("assets/pace-notes-v1/pace-voice-538d408466876a15.ogg");if(voice)shared=Array.from(new Set([...shared,voice]))}
    const urls=Array.from(new Set([...shared,...files.filter(vehicle)]));
    const q=new URL(location.href).searchParams;
    globalThis.rallyOfflineVisitV85={v:85,mode:RallyWorld.enabled()?'world':'stage',stage:RallyWorld.enabled()?'open-world':RallyStage.active().id,car:selected.id,graphics:GraphicsSettings.requested(),foliage:q.get('procTrees')==='0'?'legacy':'proc',urls};
@@ -8024,7 +8024,13 @@ function terrainModel(course,data){
   const target=Number.isFinite(measured)?measured+noise(x,y)*Math.min(2,off*.032):local;
   return lerp(rt, target,blend)+snowBerm(x,y,q);
  }
- const visualDEM=data.visualTerrain?openDEM({terrain:data.visualTerrain},course.baseElevation):null;
+ const visualFallback=data.visualTerrain?openDEM({terrain:data.visualTerrain},course.baseElevation):null;
+ const fine=data.visualTerrainHighRes;
+ let highDEM=null;
+ if(fine?.sourceProduct?.startsWith('COP-DEM_GLO-30-DGED')&&fine.resolutionM<=40&&fine.width>1&&fine.height>1&&fine.width*fine.height<=1200000&&fine.coverage>.99){
+  try{highDEM=openDEM({terrain:fine},course.baseElevation);}catch(error){highDEM=null;}
+ }
+ const visualDEM=highDEM||visualFallback;
  const mountain=course.stage.rallyId==='monte-carlo'||course.stage.rallyId==='corsica'||kind==='sar';
  const reliefAmp=(mountain?22:({fin:3.5,swe:4.5,ger:5,wal:9,por:13,sar:12,alp:19}[kind]||8))*(visualDEM?.45:1);
  const ruggedCache=new Map;
@@ -8038,6 +8044,9 @@ function terrainModel(course,data){
  }
  function detailHeight(x,y){
   let h=(visualDEM||dem)?.detail(x,y);if(!Number.isFinite(h))return null;
+  // The verified 35m WorldDEM grid contains actual ravines and crests.
+  // Do not add the old invented hillside ridge/fractal displacement on it.
+  if(highDEM)return h;
   const warp=hillNoise(x/310+16,y/310-12)-.5,wx=x+warp*137,wy=y+warp*89;
   const r=1-Math.abs(2*hillNoise(wx/155,wy/155)-1);
   let sculpt=reliefAmp*((hillNoise(wx/350+3,wy/350)-.5)*.96+(r*r-.43)*.63+(hillNoise(x/73,y/73+7)-.5)*.18);
@@ -8062,7 +8071,7 @@ function terrainModel(course,data){
   }
   return z;
  }
- return {height,renderHeight,detailHeight,snowBerm,nearest:sp.nearest,sp,dem:!!dem};
+ return {height,renderHeight,detailHeight,snowBerm,nearest:sp.nearest,sp,dem:!!dem,highRes:!!highDEM};
 }
 function build(stage,data){
  const c=makeCourse(stage,data),rows=c.road,N=c.length,terrain=terrainModel(c,data),kind=stage.typ,near=terrain.nearest,base=stage.palette[1], ranges=[],parts=[];let floats=0;
@@ -8130,8 +8139,20 @@ function build(stage,data){
   }
   const nr=geo.length/12;
   // 3 bands from road edge to spatial DEM; outer band blends smoothly.
-  for(let i=start;i<end;i+=2){
-   const j=Math.min(i+2,end),w=rows[i][5],W=rows[j][5],st=i-50,ss=j-50;
+  for(let i=start;i<end;){
+   // RW_SNOW_BUDGET_V139: exact 4m spans only where road centerline and
+   // elevation are almost linear. Curves/crests retain the original 2m
+   // snowbank tessellation. Original terrain/physical berm is untouched.
+   let step=2;
+   if(kind==='swe'&&i+4<=end){
+    const a=rows[i],m=rows[i+2],b=rows[i+4];
+    const bend=Math.abs(Math.atan2(Math.sin(b[3]-a[3]),Math.cos(b[3]-a[3])));
+    const lateral=Math.hypot(m[0]-(a[0]+b[0])*.5,m[1]-(a[1]+b[1])*.5);
+    const vertical=Math.abs(m[2]-(a[2]+b[2])*.5);
+    const bank=Math.abs(m[4]-(a[4]+b[4])*.5);
+    if(bend<.105&&lateral<.105&&vertical<.065&&bank<.018)step=4;
+   }
+   const j=Math.min(i+step,end),w=rows[i][5],W=rows[j][5],st=i-50,ss=j-50;
    for(const sign of [-1,1]){
     for(const [a,b] of (kind==="swe"?[[0,.42],[.42,1.3],[1.3,2.35],[2.35,3.7],[3.7,5.8],[5.8,11]]:[[0,1.3],[1.3,5],[5,11]])){
      const p=(k,o)=>{const q=pos(k,sign*(rows[k][5]+o));if(kind==="swe"){
@@ -8144,6 +8165,7 @@ function build(stage,data){
      if(sign>0)quad(v0,v1,v2,v3,uv,cc,2);else quad(v1,v0,v3,v2,[uv[1],uv[0],uv[3],uv[2]],cc,2);
     }
    }
+   i=j;
   }
   finish(start-50+32,nr);
  }
@@ -8230,7 +8252,28 @@ function build(stage,data){
   // than 5% of outer cells. This adds no draw calls or runtime simulation.
   for(const p of candidates.slice(0,Math.min(350,Math.ceil(outer.length*.05))))refinedOuter.add(p[0]);
  }
- const outerN=(a,b)=>{if(nearParents.has(key(a,b)))return 4;const q=parents.get(key(a,b));return q?(q.d<2300||refinedOuter.has(key(a,b))?4:2):1;};
+ const fineOuter=new Set();
+ if(terrain.highRes&&mountain){
+  const candidates=[];
+  for(const p of outer){if(p.d>2300||p.d<900)continue;
+   if([[1,0],[-1,0],[0,1],[0,-1]].some(([x,y])=>nearParents.has(key(p.a+x,p.b+y))))continue;
+   const X=p.a*256,Y=p.b*256;
+   // Measure deviation at 32m midpoints from the existing 64m triangle
+   // lattice. Prefer true narrow breaklines, not a synthetic noise score.
+   let peak=0,mean=0,n=0;
+   for(let j=0;j<4;j++)for(let i=0;i<4;i++){
+    const x=X+i*64,y=Y+j*64,h=[terrain.detailHeight(x,y),terrain.detailHeight(x+64,y),terrain.detailHeight(x,y+64),terrain.detailHeight(x+64,y+64)],v=terrain.detailHeight(x+32,y+32);
+    if(!h.every(Number.isFinite)||!Number.isFinite(v))continue;
+    const dev=Math.abs(v-(h[0]+h[3])*.5);peak=Math.max(peak,dev);mean+=dev;n++;
+   }
+   const score=peak*.65+mean/Math.max(1,n)*.35;
+   if(score>4.2)candidates.push([key(p.a,p.b),score]);
+  }
+  candidates.sort((a,b)=>b[1]-a[1]);
+  // Hard stage length and cell caps hold extra quads to a small budget.
+  for(const p of candidates.slice(0,Math.min(96,Math.ceil(N/240),Math.ceil(outer.length*.06))))fineOuter.add(p[0]);
+ }
+ const outerN=(a,b)=>{if(nearParents.has(key(a,b)))return 4;const q=parents.get(key(a,b));return q?(fineOuter.has(key(a,b))?8:q.d<2300||refinedOuter.has(key(a,b))?4:2):1;};
  for(const p of outer){const {a,b,st,hint}=p,rg=Math.floor(a/4)+','+Math.floor(b/4);
   if(rg!==outerKey){finish(outerStation,0,true);outerKey=rg;outerStation=st;}
   const X=a*256,Y=b*256,n=outerN(a,b),step=256/n,ns=[outerN(a,b-1),outerN(a+1,b),outerN(a,b+1),outerN(a-1,b)];
@@ -8535,7 +8578,7 @@ function build(stage,data){
  const groves=group.map(g=>g.length/12),grove=new Float32Array(groves.reduce((a,b)=>a+b,0)*12);let ofs=0;
  for(const g of group){grove.set(g,ofs);ofs+=g.length;}
  const earth=new Float32Array(floats);ofs=0;for(const p of parts){earth.set(p,ofs);ofs+=p.length;}
- return {"course.json":c,"ranges.json":ranges,"grove.json":groves,"earth.raw":earth.buffer,"grove.raw":grove.buffer,fullWrcStats:{tiles:tiles.size+outer.length,vertices:floats/12,trees:groves.slice(0,10).reduce((a,b)=>a+b,0),dem:terrain.dem,mappedSettlementsV138,agricultureV138}};
+ return {"course.json":c,"ranges.json":ranges,"grove.json":groves,"earth.raw":earth.buffer,"grove.raw":grove.buffer,fullWrcStats:{tiles:tiles.size+outer.length,vertices:floats/12,trees:groves.slice(0,10).reduce((a,b)=>a+b,0),dem:terrain.dem,highResVisualDEM:terrain.highRes,refinedDSMCells:fineOuter.size,mappedSettlementsV138,agricultureV138}};
 }
 function attachHeight(course,data){const t=terrainModel(course,data);course.heightAt=(x,y)=>t.height(x,y);return course;}
 G.RallyFullWRCBuilder={build,makeCourse,terrainModel,attachHeight};
@@ -8580,17 +8623,19 @@ const RallyFullWRCV132=(()=>{
   const houses=stage.houseFile?bytes(stage.houseFile,stage.houseSha,12000).then(unpack).then(a=>new Float32Array(a)).catch(error=>{console.warn('Regional architecture unavailable:',error.message);return null;}):null;
   const visuals=sidecarV137(stage,'assets/full-wrc-v135/manifest.json','Detailed visual elevation');
   const cover=sidecarV137(stage,'assets/full-wrc-v136/manifest.json','Land-cover classification');
-  const results=await Promise.allSettled([route,houses,visuals,cover]);
+  const finer=(stage.rallyId==='monte-carlo'||stage.rallyId==='corsica')?sidecarV137(stage,'assets/full-wrc-v139/manifest.json','WorldDEM-30 visual elevation'):null;
+  const results=await Promise.allSettled([route,houses,visuals,cover,finer]);
   if(results[0].status==='rejected')throw results[0].reason;
-  const [payload,house,visualTerrain,landCover]=results.map(v=>v.status==='fulfilled'?v.value:null);
+  const [payload,house,visualTerrain,landCover,visualTerrainHighRes]=results.map(v=>v.status==='fulfilled'?v.value:null);
   if(payload.id!==stage.id||Math.abs(payload.lengthKm*1000-stage.length)>1.1)throw Error('Full stage route does not match selection');
   if(house)payload.house=house;
   if(visualTerrain)payload.visualTerrain=visualTerrain;
+  if(visualTerrainHighRes)payload.visualTerrainHighRes=visualTerrainHighRes;
   if(landCover)payload.landCover=landCover;
   let assets;
   if(typeof Worker==='function'&&typeof location!=='undefined'){
    assets=await new Promise((resolve,reject)=>{
-    const w=new Worker(new URL('full-wrc-stage-worker-v138.js',location.href)),timer=setTimeout(()=>{w.terminate();reject(Error('Full stage geometry preparation timed out'));},90000);
+    const w=new Worker(new URL('full-wrc-stage-worker-v139.js',location.href)),timer=setTimeout(()=>{w.terminate();reject(Error('Full stage geometry preparation timed out'));},90000);
     function done(){clearTimeout(timer);w.terminate();}
     w.onmessage=e=>{done();if(e.data?.ok)resolve(e.data.a);else reject(Error(e.data?.error||'Full stage geometry failed'));};
     w.onerror=e=>{done();reject(Error(e.message||'Full stage worker failed'));};w.postMessage({stage,data:payload});
@@ -28101,8 +28146,9 @@ function stageUI(){
   note.hidden=!full;note.dataset.estimated=String(!source||/estimate|procedural|synthetic|approx|missing|not lidar verified/i.test(source));
   const terrainLabel=/mapzen|terrain tiles|DEM mosaic/i.test(source)?"DEM mosaic · LiDAR unverified":source;
   const routeLabel=Number(it.maxGapM)>150?" · Reconstructed trace":"";
-  note.textContent=(terrainLabel?"Terrain: "+terrainLabel:"Terrain profile: "+(profile?"estimated":"not documented"))+routeLabel;
-  note.title=[source,it.reconstruction].filter(Boolean).join(" · ");
+  const glo30Visual=full&&(it.rallyId==='monte-carlo'||it.rallyId==='corsica');
+  note.textContent=(glo30Visual?"Visual terrain: Copernicus GLO-30 DSM":(terrainLabel?"Terrain: "+terrainLabel:"Terrain profile: "+(profile?"estimated":"not documented")))+routeLabel;
+  note.title=[source,it.reconstruction,glo30Visual?"Visual elevation produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. Neither the Licensor nor Copernicus delivery organizations are liable for use of the derived product. 80m fallback; road physics unchanged. Full license: assets/full-wrc-v139/ATTRIBUTION.txt":""].filter(Boolean).join(" · ");
   V("rally-drive").setAttribute("aria-label","Drive "+it.name+", "+dist(it));
   rallyStageCompactPB(V("stage-pb"),RallyWRCRecordsV88.describe({stage:it},RallyDamagePrototype.getMode(),RallyStage.sedan.id,RallyCompetitionV124.enabled()));RallyCareerV124.forecastUI(it);
  }

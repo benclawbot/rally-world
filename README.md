@@ -4,9 +4,13 @@
 
 *Hero illustration is photorealistic concept art; the gameplay and garage images below are actual engine renders.*
 
-**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=138)** · Desktop and mobile
+**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=139)** · Desktop and mobile
 
 Explore a 576 km² open world based on the supplied map's traced road network, or race 80 full-length reconstructed special stages from nine historical WRC rallies, or keep the eight short practice stages. Formerly Fir Pass Rally; the original public URL remains valid.
+
+## V139 · Real mountain elevation and leaner snow geometry
+
+17 Monte Carlo and Corsica full stages use measured 30m Copernicus DSM sampled at 35m, retaining the previous 80m visual fallback and original on-road physics. Adaptive straight-span snowbank sampling reduces needless triangles while preserving the actual ploughed shape and contact height. [Source attribution and validation](docs/audit-v139/README.md).
 
 ## V138 · Regional identity, ploughed snowbanks and weather material refinements
 
