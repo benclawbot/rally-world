@@ -1,0 +1,7 @@
+{"label":"valid","stage":"germany-ss17","draws":1974,"actual":true,"vinePlots":44,"vines":2736,"posts":183,"eventPockets":10,"serviceCanopies":2,"colliders":12664,"bootMS":5938,"urls":42}
+PASS 93 actual V117 SW precache, same-index offline host/child and real selected stage bundle checks
+{"label":"offline","stage":"germany-ss17","draws":1974,"actual":true,"vinePlots":44,"vines":2736,"posts":183,"eventPockets":10,"serviceCanopies":2,"colliders":12664,"bootMS":5876,"urls":42}
+{"label":"missing","stage":"germany-ss17","draws":1944,"actual":false,"vinePlots":1,"vines":70,"posts":183,"eventPockets":10,"serviceCanopies":2,"colliders":12664,"bootMS":4754,"urls":42}
+{"label":"corrupt","stage":"germany-ss17","draws":1944,"actual":false,"vinePlots":1,"vines":70,"posts":183,"eventPockets":10,"serviceCanopies":2,"colliders":12664,"bootMS":4792,"urls":42}
+{"label":"unrelated","stage":"germany-ss02","draws":590,"actual":false,"vinePlots":9,"vines":558,"posts":265,"eventPockets":12,"serviceCanopies":0,"colliders":23616,"bootMS":7755,"urls":40}
+PASS actual hashed entry + real Node stage worker, checked integrity, missing/corrupt graceful fallback, unrelated route isolation, CacheStorage SW offline 93 checks

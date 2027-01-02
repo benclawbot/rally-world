@@ -1010,3 +1010,6 @@ Snow road grain and evergreen color, deterministic Redstone arid terrain, two ve
 
 ### V143 — visual roadmap increment
 Corrected WRC nighttime skies and reflected lighting, added budgeted HDR soft-knee bloom/exposure and regional grading, cap-aware road/terrain anisotropy and specular AA, optional three-band shadows and contact AO, full-stage roadside kit, separable ODbL Dhrontal vineyards and curvature-driven existing road wear. [Audit, actual matched screenshots, measured limits, and remaining roadmap](docs/audit-v143/README.md). Physical iGPU performance remains unverified.
+
+### V144 — master visual roadmap second increment
+Open World retained-tile relocation, stage crowds and guarded timing shelters, measured Oittila canopy height, rain-washed car grime and live weather/tail/headlamp trail lighting, and optional single-disk physical atmosphere LUT. [Actual validation, remaining experiments, and source attribution](docs/audit-v144/README.md). Physical integrated-GPU frame timing remains unverified.

@@ -1,0 +1,32 @@
+{
+  "workerPayloadBaselineBytes": 21643904,
+  "workerPayloadCandidateBytes": 11081900,
+  "workerPayloadReductionPct": 48.79897822500045,
+  "relocationMsBaseline": 4967.929579999996,
+  "relocationMsCandidate": 3004.398312999998,
+  "relocationReductionPct": 39.52413647135473,
+  "reused": {
+    "terrain": 50,
+    "road": 67,
+    "objects": 13,
+    "decor": 9
+  },
+  "geometryUploadExact": {
+    "count": 144,
+    "bytes": 11012640,
+    "hash": "f66d1b860790e9b4dfee34020bd5d65ba6073f5ecb863161b1f4499abb94662e"
+  },
+  "residentGeometryExact": {
+    "tiles": 322,
+    "bytes": 62214736,
+    "quads": 266050,
+    "pending": 0,
+    "draws": 48,
+    "decor": 35
+  },
+  "allWorkerJobsComplete": 96,
+  "syncFallbacks": 0,
+  "bootMsBaseline": 117906.07042,
+  "bootMsCandidate": 123779.601687,
+  "proof": "Actual hashed entry; mock DOM/GL records; actual worker thread transfers and actual upload byte hashes. Single cloud matched pair, not physical GPU timing."
+}

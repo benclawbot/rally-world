@@ -1,0 +1,7 @@
+{"label":"valid","stage":"finland-ss02","draws":1644,"actual":true,"matched":2165,"scale":{"changed":2135,"minimumScale":0.73,"maximumScale":1.48,"originalRawBytes":2406048},"colliders":27533,"bootMS":8200,"urls":40}
+PASS 89 actual V117 SW precache, same-index offline host/child and real selected stage bundle checks
+{"label":"offline","stage":"finland-ss02","draws":1644,"actual":true,"matched":2165,"scale":{"changed":2135,"minimumScale":0.73,"maximumScale":1.48,"originalRawBytes":2406048},"colliders":27533,"bootMS":8603,"urls":40}
+{"label":"missing","stage":"finland-ss02","draws":1644,"actual":false,"colliders":27533,"bootMS":7345,"urls":40}
+{"label":"corrupt","stage":"finland-ss02","draws":1644,"actual":false,"colliders":27533,"bootMS":7225,"urls":40}
+{"label":"unrelated","stage":"finland-ss03","draws":497,"actual":false,"colliders":31760,"bootMS":8375,"urls":38}
+PASS actual hashed entry and real Node worker, render-only scale, valid/offline exact, missing/corrupt fallback, unrelated isolation, CacheStorage SW 89 checks

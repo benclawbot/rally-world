@@ -1,0 +1,1 @@
+PASS unchanged low-memory/no-worker fallback and retained-tile invalidation guards (six scheduler/renderer conditions, no Worker allocation on 3 constrained profiles)

@@ -1,0 +1,26 @@
+[
+  {
+    "frame": 0,
+    "mean_abs": 2.552443576388889,
+    "sky_mean_abs": 5.200532407407407,
+    "unchanged_pixels": 0.09078559027777777
+  },
+  {
+    "frame": 1,
+    "mean_abs": 4.181712962962963,
+    "sky_mean_abs": 11.422638888888889,
+    "unchanged_pixels": 0.021393229166666666
+  },
+  {
+    "frame": 2,
+    "mean_abs": 3.5484461805555556,
+    "sky_mean_abs": 11.367916666666666,
+    "unchanged_pixels": 0.13798177083333332
+  },
+  {
+    "frame": 3,
+    "mean_abs": 0.0,
+    "sky_mean_abs": 0.0,
+    "unchanged_pixels": 1.0
+  }
+]

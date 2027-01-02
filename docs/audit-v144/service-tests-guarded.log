@@ -1,0 +1,5 @@
+{"id":"finland-ss02","exactOldGeometry":true,"colliders":27533,"checks":14,"min":6.000049967451034,"vertexGrowthPercent":0.0791403995911833,"endpointFallbacks":1,"startFallbacks":1,"finishFallbacks":0,"canopies":2,"marshals":3,"reflectors":1,"quads":175,"pages":2}
+{"id":"portugal-ss02","exactOldGeometry":true,"colliders":20959,"checks":16,"min":6.000522017712036,"vertexGrowthPercent":0.08307581352675086,"endpointFallbacks":2,"startFallbacks":1,"finishFallbacks":1,"canopies":2,"marshals":4,"reflectors":2,"quads":182,"pages":3}
+{"id":"germany-ss17","exactOldGeometry":true,"colliders":12664,"checks":12,"min":13.430032730290044,"vertexGrowthPercent":0.13824998559895985,"endpointFallbacks":0,"startFallbacks":0,"finishFallbacks":0,"canopies":2,"marshals":2,"reflectors":0,"quads":168,"pages":2}
+{"id":"monte-carlo-ss04","exactOldGeometry":true,"colliders":33794,"checks":12,"min":13.429961375611757,"vertexGrowthPercent":0.05417257835676512,"endpointFallbacks":0,"startFallbacks":0,"finishFallbacks":0,"canopies":2,"marshals":2,"reflectors":0,"quads":168,"pages":2}
+{"id":"finland-ss03","unrelated":true,"identical":true}

@@ -1,0 +1,18 @@
+Oittila, Finland — 8 m stand-height pilot, existing tree roots only
+Version 2 High Resolution Canopy Height Maps by WRI and Meta was accessed
+2 January 2027 from https://registry.opendata.aws/dataforgood-fb-forestsv2
+Meta and World Resources Institute (WRI), 2026. Source imagery © 2016 Vantor.
+Licensed under Creative Commons Attribution 4.0 International:
+https://creativecommons.org/licenses/by/4.0/
+
+Source COG:
+https://dataforgood-fb-data.s3.amazonaws.com/forests/v2/global/dinov3_global_chm_v2_ml3/chm/1201023221.tif
+Native source crop x8947 y7892 size3049x1555; SHA256 of source values + mask:
+b7a0fbfeb6f7c3ae5daaedf99f36151aa5ba7f399bb2b542552a8235fc03d90d
+
+Derived data aggregates valid source canopy height estimates >=3m into 8m
+stage-local cells using P75 (half-metre quantization) and fractional canopy
+cover. The stand-level visual-height targets preserve every existing root,
+species, yaw, width, contact proxy, and physical geometry. No historical
+2019 surveying or actual individual trunk positions are claimed. CHMv2 is a
+remote sensing estimate from one observation period, not current LiDAR.

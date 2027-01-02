@@ -1,0 +1,239 @@
+{
+  "textureRoles": 20,
+  "assetMipRGBABytesBaseline": 364084808,
+  "assetMipRGBABytesIfAllHQ": 424918024,
+  "excludes": [
+    "render targets, depth/MSAA, dynamic sky/probes, NPC atlas, GPU driver alignment, vertex/index buffers, vehicle geometry"
+  ],
+  "details": [
+    {
+      "role": "flock",
+      "file": "flock.webp",
+      "baseline": [
+        2560,
+        1344
+      ],
+      "enhanced": null,
+      "baseBytes": 18350012,
+      "hqBytes": 18350012
+    },
+    {
+      "role": "forestMap",
+      "file": "ph-forest-warm-ferns-v110-bc87c65931a9554a.webp",
+      "baseline": [
+        1920,
+        2352
+      ],
+      "enhanced": null,
+      "baseBytes": 24084192,
+      "hqBytes": 24084192
+    },
+    {
+      "role": "trees",
+      "file": "boughs-b541578563e352e7.webp",
+      "baseline": [
+        3072,
+        3072
+      ],
+      "enhanced": null,
+      "baseBytes": 50331640,
+      "hqBytes": 50331640
+    },
+    {
+      "role": "grit",
+      "file": "grit.jpg",
+      "baseline": [
+        1024,
+        1024
+      ],
+      "enhanced": null,
+      "baseBytes": 5592404,
+      "hqBytes": 5592404
+    },
+    {
+      "role": "bark",
+      "file": "bark-c8bed663ed7c398c.webp",
+      "baseline": [
+        1024,
+        1024
+      ],
+      "enhanced": null,
+      "baseBytes": 5592404,
+      "hqBytes": 5592404
+    },
+    {
+      "role": "soil",
+      "file": "soil.jpg",
+      "baseline": [
+        1024,
+        1024
+      ],
+      "enhanced": null,
+      "baseBytes": 5592404,
+      "hqBytes": 5592404
+    },
+    {
+      "role": "asphalt",
+      "file": "asphalt.jpg",
+      "baseline": [
+        1024,
+        1024
+      ],
+      "enhanced": null,
+      "baseBytes": 5592404,
+      "hqBytes": 5592404
+    },
+    {
+      "role": "fibre",
+      "file": "fibre.jpg",
+      "baseline": [
+        1536,
+        1536
+      ],
+      "enhanced": null,
+      "baseBytes": 12582904,
+      "hqBytes": 12582904
+    },
+    {
+      "role": "leather",
+      "file": "leather.jpg",
+      "baseline": [
+        1536,
+        1536
+      ],
+      "enhanced": null,
+      "baseBytes": 12582904,
+      "hqBytes": 12582904
+    },
+    {
+      "role": "procFlora",
+      "file": "ph-flora-ferns-v110-3a8caa5a519a711e.webp",
+      "baseline": [
+        2048,
+        2048
+      ],
+      "enhanced": null,
+      "baseBytes": 22369620,
+      "hqBytes": 22369620
+    },
+    {
+      "role": "procDetail",
+      "file": "ph-detail-ferns-v110-c66d2565e4d8763c.webp",
+      "baseline": [
+        1024,
+        1024
+      ],
+      "enhanced": null,
+      "baseBytes": 5592404,
+      "hqBytes": 5592404
+    },
+    {
+      "role": "peopleMap",
+      "file": "scenery/fans-add49c8d852fa6.webp",
+      "baseline": [
+        1152,
+        640
+      ],
+      "enhanced": null,
+      "baseBytes": 3932144,
+      "hqBytes": 3932144
+    },
+    {
+      "role": "vergeMap",
+      "file": "ph-verge-ferns-v110-d9b27470b51e6759.webp",
+      "baseline": [
+        768,
+        768
+      ],
+      "enhanced": null,
+      "baseBytes": 3145720,
+      "hqBytes": 3145720
+    },
+    {
+      "role": "rockMap",
+      "file": "scenery/stone-6a65085fccd80e.webp",
+      "baseline": [
+        1024,
+        1024
+      ],
+      "enhanced": [
+        2048,
+        2048
+      ],
+      "baseBytes": 5592404,
+      "hqBytes": 22369620
+    },
+    {
+      "role": "shingleMap",
+      "file": "scenery/shingle-3f5f5cf461f030.webp",
+      "baseline": [
+        1024,
+        1024
+      ],
+      "enhanced": [
+        2048,
+        2048
+      ],
+      "baseBytes": 5592404,
+      "hqBytes": 22369620
+    },
+    {
+      "role": "houseScan",
+      "file": "scenery/architecture-detail-cc0-v63.webp",
+      "baseline": [
+        1536,
+        2048
+      ],
+      "enhanced": null,
+      "baseBytes": 16777212,
+      "hqBytes": 16777212
+    },
+    {
+      "role": "skyMap",
+      "file": "openworld/world-skylight-five-v63.png",
+      "baseline": [
+        1024,
+        1280
+      ],
+      "enhanced": null,
+      "baseBytes": 6990500,
+      "hqBytes": 6990500
+    },
+    {
+      "role": "roadScan",
+      "file": "openworld/world-surfaces-cc0-v66.webp",
+      "baseline": [
+        3072,
+        2560
+      ],
+      "enhanced": [
+        4160,
+        3120
+      ],
+      "baseBytes": 41943028,
+      "hqBytes": 69221812
+    },
+    {
+      "role": "groundMap",
+      "file": "openworld/terrain-variety-v129.webp",
+      "baseline": [
+        2048,
+        2048
+      ],
+      "enhanced": null,
+      "baseBytes": 22369620,
+      "hqBytes": 22369620
+    },
+    {
+      "role": "livery",
+      "file": "subaru22b-v52-paint-3ed993d370b199e3.webp",
+      "baseline": [
+        4096,
+        4096
+      ],
+      "enhanced": null,
+      "baseBytes": 89478484,
+      "hqBytes": 89478484
+    }
+  ]
+}

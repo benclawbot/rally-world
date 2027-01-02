@@ -1,0 +1,4 @@
+PHOTO FRAME {"j":0,"t":0,"weather":{"stageWeatherV124":true,"elapsed":0,"hour":13.5,"timeLabel":"13:30","phase":"Daylight","condition":"Blue sky","label":"Blue sky","rain":0,"snow":0,"temperature":24,"daylight":1,"cover":0.16,"fog":0,"wetness":0,"snowCover":0,"baseWetness":0,"baseSnowCover":0,"standingWater":0,"lamps":0,"sun":[-0.31059068398346046,-0.5109717704244028,0.801524345763769],"lightDir":[-0.31059068398346046,-0.5109717704244028,0.801524345763769],"ambient":[0.2,0.269,0.359],"key":[1.8,1.7,1.52],"air":[0.639,0.721,0.792],"wind":[0.25,0.4]},"eye":[714.5143603309732,5954.876515339919,71.55494815218768,10],"chase":true}
+3412 actual draw/state commands; 79 MiB buffers; 512 288
+Native GLES: llvmpipe (LLVM 19.1.7, 256 bits) OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1
+linked 27 programs; 3412 commands without GL errors
