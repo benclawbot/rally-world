@@ -4,9 +4,17 @@
 
 *Hero illustration is photorealistic concept art; the gameplay and garage images below are actual engine renders.*
 
-**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=142)** · Desktop and mobile
+**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=147)** · PC-first, integrated-graphics target; mobile controls supported
 
 Explore a 576 km² open world based on the supplied map's traced road network, or race 80 full-length reconstructed special stages from nine historical WRC rallies, or keep the eight short practice stages. Formerly Fir Pass Rally; the original public URL remains valid.
+
+## V147 · Selectable shared race starts
+
+Three endurance events share starting locations with shorter regional races. Their map pins are now separated visually, with connector lines and a distinct endurance symbol, so either event can be selected independently. Original route coordinates, car behavior and scenery are unchanged. [Release verification](docs/audit-v147/README.md).
+
+## V146 · Ranked graphics roadmap
+
+[Ranked implementation ledger and verification](docs/audit-v146/master-roadmap-ledger.md). Optional desktop effects remain opt-in. Physical integrated-GPU FPS remains unmeasured.
 
 ## V139 · Real mountain elevation and leaner snow geometry
 

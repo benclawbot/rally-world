@@ -1,0 +1,168 @@
+{
+  "pass": true,
+  "results": [
+    {
+      "width": 320,
+      "minSeparation": 33.047265523406686,
+      "smallDiameter": 22,
+      "largeDiameter": 26,
+      "allPinsClickable": true
+    },
+    {
+      "width": 480,
+      "minSeparation": 37.85120713708005,
+      "smallDiameter": 22,
+      "largeDiameter": 26,
+      "allPinsClickable": true
+    },
+    {
+      "width": 800,
+      "minSeparation": 37.99999999999999,
+      "smallDiameter": 22.000000000000004,
+      "largeDiameter": 26,
+      "allPinsClickable": true
+    },
+    {
+      "width": 1280,
+      "minSeparation": 38,
+      "smallDiameter": 22,
+      "largeDiameter": 26,
+      "allPinsClickable": true
+    },
+    {
+      "width": 1920,
+      "minSeparation": 38.000000000000014,
+      "smallDiameter": 22,
+      "largeDiameter": 26,
+      "allPinsClickable": true
+    }
+  ],
+  "zoomChecks": [
+    {
+      "width": 320,
+      "size": 0.5,
+      "original": "highland-hairpins",
+      "extended": "forest-endurance",
+      "separation": 38
+    },
+    {
+      "width": 320,
+      "size": 0.5,
+      "original": "lake-shore",
+      "extended": "lake-endurance",
+      "separation": 38
+    },
+    {
+      "width": 320,
+      "size": 0.5,
+      "original": "redstone-canyon",
+      "extended": "desert-endurance",
+      "separation": 38
+    },
+    {
+      "width": 320,
+      "size": 0.2,
+      "original": "highland-hairpins",
+      "extended": "forest-endurance",
+      "separation": 38
+    },
+    {
+      "width": 320,
+      "size": 0.2,
+      "original": "lake-shore",
+      "extended": "lake-endurance",
+      "separation": 38
+    },
+    {
+      "width": 320,
+      "size": 0.2,
+      "original": "redstone-canyon",
+      "extended": "desert-endurance",
+      "separation": 38
+    },
+    {
+      "width": 800,
+      "size": 0.5,
+      "original": "highland-hairpins",
+      "extended": "forest-endurance",
+      "separation": 38.00000000000001
+    },
+    {
+      "width": 800,
+      "size": 0.5,
+      "original": "lake-shore",
+      "extended": "lake-endurance",
+      "separation": 38.00000000000001
+    },
+    {
+      "width": 800,
+      "size": 0.5,
+      "original": "redstone-canyon",
+      "extended": "desert-endurance",
+      "separation": 38.00000000000001
+    },
+    {
+      "width": 800,
+      "size": 0.2,
+      "original": "highland-hairpins",
+      "extended": "forest-endurance",
+      "separation": 38.00000000000001
+    },
+    {
+      "width": 800,
+      "size": 0.2,
+      "original": "lake-shore",
+      "extended": "lake-endurance",
+      "separation": 38.00000000000001
+    },
+    {
+      "width": 800,
+      "size": 0.2,
+      "original": "redstone-canyon",
+      "extended": "desert-endurance",
+      "separation": 38.00000000000001
+    },
+    {
+      "width": 1280,
+      "size": 0.5,
+      "original": "highland-hairpins",
+      "extended": "forest-endurance",
+      "separation": 38
+    },
+    {
+      "width": 1280,
+      "size": 0.5,
+      "original": "lake-shore",
+      "extended": "lake-endurance",
+      "separation": 38
+    },
+    {
+      "width": 1280,
+      "size": 0.5,
+      "original": "redstone-canyon",
+      "extended": "desert-endurance",
+      "separation": 38
+    },
+    {
+      "width": 1280,
+      "size": 0.2,
+      "original": "highland-hairpins",
+      "extended": "forest-endurance",
+      "separation": 38
+    },
+    {
+      "width": 1280,
+      "size": 0.2,
+      "original": "lake-shore",
+      "extended": "lake-endurance",
+      "separation": 38
+    },
+    {
+      "width": 1280,
+      "size": 0.2,
+      "original": "redstone-canyon",
+      "extended": "desert-endurance",
+      "separation": 38
+    }
+  ]
+}

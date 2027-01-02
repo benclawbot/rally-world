@@ -1,0 +1,4 @@
+pins 11 {'x': 21, 'y': 188.6875, 'width': 683, 'height': 384.1875, 'cw': 1280, 'ch': 720}
+highland-hairpins {'value': 'highland-hairpins', 'map': True}
+forest-endurance {'value': 'forest-endurance', 'map': True}
+lake-shore {'value': 'lake-shore', 'map': True}
