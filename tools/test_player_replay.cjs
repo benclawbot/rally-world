@@ -1,26 +1,32 @@
-/* Capture and replay every complete shipped route using ordinary actual player physics,
-   including true loaded stage geometry. Separate checks cover event discontinuities. */
-'use strict';const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),zlib=require('node:zlib'),crypto=require('node:crypto');
+/* Capture and replay all eight authored practice routes end to end using
+   real physics and loaded geometry. Full WRC uses its own procedural asset
+   format and 30Hz tape; verify that distinct finish/checkpoint path too. */
+'use strict';const assert=require('node:assert/strict'),fs=require('node:fs'),zlib=require('node:zlib'),crypto=require('node:crypto');
 const html=fs.readFileSync('dist/index.html','utf8'),entry=html.match(/<script src="(rally-[a-f0-9]{16}\.js)"/)[1],src=fs.readFileSync('dist/'+entry,'utf8');
 assert.equal(entry,'rally-'+crypto.createHash('sha256').update(src).digest('hex').slice(0,16)+'.js');
-const cut=src.indexOf(';function Es(r,e,t)');assert.ok(cut>0);
-const ctx={console,TextDecoder,URLSearchParams};vm.createContext(ctx);vm.runInContext(src.slice(0,cut)+';globalThis.qa={Sn,ie,RallyStage,RallyRunTape,RallyReplaySession,rallyReplayMaxChunks,rallyReplayChunk};})();',ctx);
-const {Sn,ie,RallyStage,RallyRunTape,RallyReplaySession,rallyReplayMaxChunks,rallyReplayChunk}=ctx.qa,clamp=(x,a,b)=>Math.max(a,Math.min(x,b));
-assert.equal(RallyStage.all.length,8);assert.equal(RallyStage.find('missing').id,'fir-pass');
+const {boot,loadStage}=require('./audit-v124/test-competition.cjs');
+(async()=>{const q=boot('dist/'+entry,'dist/assets',{search:'?qa=1'});
+const {Sn,ie,RallyStage,RallyRunTape,RallyReplaySession,rallyReplayMaxChunks,rallyReplayChunk}=q,clamp=(x,a,b)=>Math.max(a,Math.min(x,b));
+const practiceManifest=JSON.parse(fs.readFileSync('dist/assets/stage-tour/manifest.json')),fullManifest=JSON.parse(fs.readFileSync('dist/assets/full-wrc-v132/manifest.json')).stages;
+const practiceIds=['fir-pass',...practiceManifest.map(s=>s.id)],practice=Array.from(RallyStage.all).filter(s=>practiceIds.includes(s.id));
+assert.deepEqual(practice.map(s=>s.id),practiceIds);assert.deepEqual(Array.from(RallyStage.all).filter(s=>s.fullWrc).map(s=>s.id),fullManifest.map(s=>s.id));
+assert.equal(RallyStage.all.length,practiceIds.length+fullManifest.length);assert.equal(RallyStage.find('missing').id,'fir-pass');
 const results=[],dt=1/120,eps=(a,b,e=1e-5)=>assert.ok(Math.abs(a-b)<=e,a+' != '+b);
 const fields=['d','lat','yaw','vel','side','steer','roadWheelAngle','frontSpin','rearSpin','gear','rev','shift','air','airborne','landingCount','landingShake','hits','recoveries','brake','gas','clock','t'];
 const compact=g=>Object.fromEntries(fields.map(k=>[k,g[k]]));
 const same=(a,b)=>{for(const k of fields){if(a[k]===null||b[k]===null||typeof a[k]==='boolean'||['gear','hits','recoveries','landingCount'].includes(k))assert.equal(a[k],b[k],k);else if(Number.isFinite(a[k])&&Number.isFinite(b[k]))eps(a[k],b[k],k==='rev'?.0015:k==='d'?.0004:k==='t'||k==='clock'?1e-8:.00002);}};
 function finiteFrame(frame){assert(frame.world.every(Number.isFinite));assert(frame.chassis.every(Number.isFinite));if(frame.chase){assert(frame.vehicle.tyre.every(m=>m.every(Number.isFinite)));assert(frame.vehicle.model.every(Number.isFinite));}}
 
-for(const st of process.argv.includes("--events")?[]:process.argv.includes("--quick")?RallyStage.all.filter(s=>["fir-pass","fafe"].includes(s.id)):RallyStage.all){
- let course,earth,groups;
- if(st.id==='fir-pass'){const raw=name=>{const b=zlib.gunzipSync(fs.readFileSync('dist/assets/'+name+'.gz'));return b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength)};const a={'course.json':JSON.parse(fs.readFileSync('dist/assets/course.json')),'earth.raw':raw('earth.raw'),'grove.raw':raw('grove.raw'),'grove.json':JSON.parse(fs.readFileSync('dist/assets/grove.json'))};RallyStage.prepareBackdrop(a);course=a['course.json']}
- else{
-  const zip=fs.readFileSync('dist/assets/stage-tour/'+st.pack);assert.equal(crypto.createHash('sha256').update(zip).digest('hex'),st.sha);const raw=zlib.gunzipSync(zip),buf=raw.buffer.slice(raw.byteOffset,raw.byteOffset+raw.byteLength),data=RallyStage.parse(buf,st);course=data['course.json'];earth=new Float32Array(data['earth.raw']);groups=data['grove.json'];
-  assert.ok(earth.every(Number.isFinite));assert.ok(course.road.every(r=>r.length===6&&r.every(Number.isFinite)&&r[5]>2));assert.ok(course.lights.every(Number.isFinite));assert.ok(course.solid.every(r=>r.every(Number.isFinite)));assert.throws(()=>RallyStage.parse(buf,RallyStage.find('nope')));
-  const rs=data['ranges.json'];assert.equal(rs.reduce((n,row)=>n+row[3],0),earth.length/12);assert.ok(rs.every(r=>r[2]>0&&r[3]>=r[2]));assert.ok(groups.every(q=>Number.isInteger(q)&&q>=0));RallyStage.prepareBackdrop(data);
+for(const st of process.argv.includes("--events")?[]:process.argv.includes("--quick")?practice.filter(s=>["fir-pass","fafe"].includes(s.id)):practice){
+ const data=await loadStage(q,st);const course=data['course.json'],earth=new Float32Array(data['earth.raw']),groups=data['grove.json'];
+ assert.ok(earth.every(Number.isFinite));assert.ok(course.road.every(r=>r.length===6&&r.every(Number.isFinite)&&r[5]>2));assert.ok(course.lights.every(Number.isFinite));assert.ok(course.solid.every(r=>r.every(Number.isFinite)));
+ if(st.id!=='fir-pass'){
+  // Keep the original tampered-stage identity gate independently of the
+  // production loader's own verified package SHA/fetch checks.
+  const zip=fs.readFileSync('dist/assets/stage-tour/'+st.pack);assert.equal(crypto.createHash('sha256').update(zip).digest('hex'),st.sha);
+  const raw=zlib.gunzipSync(zip),buf=raw.buffer.slice(raw.byteOffset,raw.byteOffset+raw.byteLength);assert.throws(()=>RallyStage.parse(buf,RallyStage.find('nope')));
  }
+ const rs=data['ranges.json'];assert.equal(rs.reduce((n,row)=>n+row[3],0),earth.length/12);assert.ok(rs.every(r=>(st.id==='fir-pass'?r[2]>=0:r[2]>0)&&r[3]>=r[2]));assert.ok(groups.every(q=>Number.isInteger(q)&&q>=0));RallyStage.prepareBackdrop(data);
  assert.ok(course.roadside&&course.roadside.shapes.length>100,'rendered collision index missing');const g=new Sn(course);assert.ok(g.demo);g.tick(.1,{});assert.ok(g.frame(2.0,false).world.every(Number.isFinite));g.reset(false);assert.ok(!g.demo);
  // Test recovery before driving: a stopped car recovers to the same progress and retains stage clock.
  g.lat=8;g.clock=9;let recoverS=g.d;assert.ok(g.recover());assert.equal(g.d,recoverS);assert.equal(g.clock,9);assert.equal(g.lat,0);assert.equal(g.recoveries,1);g.reset(false);const tape=new RallyRunTape(g),checkpoints=[];
@@ -59,7 +65,33 @@ for(const st of process.argv.includes("--events")?[]:process.argv.includes("--qu
  results.push({id:st.id,length:course.length,time:+g.clock.toFixed(2),replayTime:+tape.duration.toFixed(3),frames:tape.length,MB:+(tape.bytes/1048576).toFixed(2),matchedKeyframes:checkpoints.length,replayPoseChecks:24});
 }
 console.log(JSON.stringify(results,null,2));
-console.log('PASS '+results.length+' complete loaded stage replays, '+results.reduce((n,r)=>n+r.length,0)+' m actual live driving; '+results.reduce((n,r)=>n+r.matchedKeyframes,0)+' measured keyframes retained.');
+console.log('PASS '+results.length+' complete loaded practice stage replays, '+results.reduce((n,r)=>n+r.length,0)+' m actual live driving; '+results.reduce((n,r)=>n+r.matchedKeyframes,0)+' measured keyframes retained.');
+
+// Full WRC tapes intentionally retain 30Hz samples from genuine 120Hz
+// player physics. Exercise the actual shortest shipped full route using its
+// verified production pack/worker. The test starts 50m before the finish;
+// it is a finish-boundary/continuous-sector test, NOT a whole-rally drive.
+if(!process.argv.includes('--events')){
+ const st=fullManifest.reduce((a,b)=>a.length<=b.length?a:b),meta=RallyStage.find(st.id),data=await loadStage(q,meta),course=data['course.json'];
+ RallyStage.prepareBackdrop(data);assert(course.fullWrc&&course.length===st.length);assert(q.requests.includes(meta.fullPack));
+ const g=new Sn(course);g.reset(false);g.d=course.length-50;g.vel=9;g.gear=2;g.running=true;
+ const initial=g.d,tape=new RallyRunTape(g),checkpoints=[];let ticks=0;
+ while(!g.done&&ticks++<30*120){
+  const target=9,here=ie(course,g.d),ahead=ie(course,g.d+Math.max(3.5,2.5+g.vel*.27)),hd=here[3]+g.yaw,dx=ahead[0]-here[0]-Math.cos(here[3])*g.lat,dy=ahead[1]-here[1]+Math.sin(here[3])*g.lat;
+  const demand=2*(dx*Math.cos(hd)-dy*Math.sin(hd))/Math.max(25,dx*dx+dy*dy),limit=.465/(1+Math.abs(g.vel)**2*.0047);
+  g.tick(dt,{turn:clamp(Math.atan(demand*2.45)/limit,-1,1),gas:clamp((target-g.vel)*.45,0,1),brake:clamp((g.vel-target)*.34,0,1),auto:true});
+  const oldLength=tape.length;tape.capture(g);if(tape.length>oldLength&&Math.abs(tape.timeAt(tape.length-1)-g.t)<1e-7)checkpoints.push(compact(g));
+  assert(Number.isFinite(g.d+g.lat+g.yaw+g.vel));
+ }
+ assert(g.done&&g.d===course.length,st.id+' actual finish boundary');assert(ticks>100&&tape.seal(g));assert(tape.length<=ticks*.27+4&&tape.length>=ticks*.24-2,'full-WRC tape must decimate 120Hz physics to 30Hz');
+ assert.equal(tape.sample(tape.duration).done,true);assert.equal(tape.sample(tape.duration).d,course.length);assert.equal(tape.resultClock,g.clock);assert.equal(tape.sample(0).d,initial);
+ for(const actual of checkpoints)same(tape.sample(actual.t-tape.origin),actual);
+ const completed=JSON.stringify(compact(g)),play=new RallyReplaySession(tape);
+ for(const fraction of [0,.37,1,.12,.89,0]){play.seek(tape.duration*fraction);const x=tape.sample(tape.duration*fraction);same(play.state,x);
+  for(const view of ['chase','driver','behind','roof','body']){play.setView(view);const frame=play.frame(16/9,{});assert(frame.world.every(Number.isFinite));assert.equal(frame.s,x.d);}assert.equal(JSON.stringify(compact(g)),completed,'full-WRC replay mutated finished live car');
+ }
+ console.log('PASS '+st.id+' actual '+(course.length-initial)+'m final sector / full-WRC 30Hz replay: '+ticks+' live substeps, '+tape.length+' tape rows, '+checkpoints.length+' matching checkpoints / immutable finish');
+}
 
 // Real Fafe crest test: complete a shortened TEST route on the production
 // road profile at 100km/h. Capture only genuine ticks, including the jump.
@@ -116,3 +148,4 @@ while(soundReplay.playing){soundReplay.advance(1/60);audio.update(soundReplay.st
  const packet=packets.at(-1);if(packet.landingSerial>startSerial&&firstLanding===null){firstLanding=packet;assert(!packet.airborne);assert(packet.landingImpact>.6);}}
 assert(firstLanding);assert.equal(packets.at(-1).landingSerial,startSerial+landing);assert.equal(packets.at(-1).active,false,'sound did not stop at replay end');
 console.log('PASS replay audio bridge: existing RPM/gear and actual landing telemetry, no skipped-event sounds, exactly one real landing, silence at pause/finish.');
+})().catch(error=>{console.error(error);process.exitCode=1;});

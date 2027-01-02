@@ -1,0 +1,17 @@
+┌─────────┬────────────────┬─────────┬─────────┬─────────┐
+│ (index) │ stage          │ board_m │ road    │ paint   │
+├─────────┼────────────────┼─────────┼─────────┼─────────┤
+│ 0       │ 'ouninpohja'   │ 1207    │ 'left'  │ 'left'  │
+│ 1       │ 'fafe'         │ 785     │ 'right' │ 'right' │
+│ 2       │ 'monte-lerno'  │ 1507    │ 'right' │ 'right' │
+│ 3       │ 'panzerplatte' │ 359     │ 'left'  │ 'left'  │
+│ 4       │ 'panzerplatte' │ 624     │ 'right' │ 'right' │
+│ 5       │ 'panzerplatte' │ 816     │ 'right' │ 'right' │
+│ 6       │ 'panzerplatte' │ 998     │ 'left'  │ 'left'  │
+│ 7       │ 'panzerplatte' │ 1174    │ 'right' │ 'right' │
+│ 8       │ 'panzerplatte' │ 1379    │ 'left'  │ 'left'  │
+│ 9       │ 'panzerplatte' │ 1574    │ 'left'  │ 'left'  │
+│ 10      │ 'panzerplatte' │ 1739    │ 'right' │ 'right' │
+│ 11      │ 'panzerplatte' │ 1887    │ 'left'  │ 'left'  │
+└─────────┴────────────────┴─────────┴─────────┴─────────┘
+PASS: 12/12 original turn boards across eight practice assets; no other original paint or geometry changed. 469 generated full-WRC turn boards match measured centreline.
