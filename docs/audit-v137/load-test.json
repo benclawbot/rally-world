@@ -1,0 +1,12 @@
+{
+  "passed": 14,
+  "optionalAbortAndRetry": true,
+  "peakConcurrentRequests": 4,
+  "oldMockedRouteMs": 306.368159,
+  "firstMockedRouteMs": 96.32394899999997,
+  "manifestCached": true,
+  "optionalFallback": true,
+  "requiredFailure": true,
+  "shaMismatchRejected": true,
+  "stageIdentityChecked": true
+}

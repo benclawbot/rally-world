@@ -71,7 +71,7 @@ async function runtime(){
  const {context}=require('../test_stage_entry.cjs'),calls=[],host={navigate:(u,k)=>{calls.push({u:new URL(u),k});return true},replaceURL:u=>{calls.push({u:new URL(u),k:'mirror'});return true},request:()=>Promise.resolve(true),toggle:()=>Promise.resolve(true)};
  const ready=async s=>{const end=Date.now()+45000;while(!s.c.stageTest&&!s.log.some(x=>x.startsWith('ERROR'))&&Date.now()<end)await new Promise(r=>setTimeout(r,10));check(s.c.stageTest,s.log.filter(x=>x.startsWith('ERROR')).join(';'));return s};
  const s=await ready(context('fafe',{},false,null,{fullscreenHost:host,mobile:false}));
- s.node('#stage-open').click();s.node('#stage-list').querySelectorAll('button').find(x=>x.dataset.id==='ouninpohja').click();
+ s.node('#stage-open').click();s.node('#rally-list').querySelectorAll('button').find(x=>x.dataset.rally==='original-practice').click();s.node('#stage-list').onclick({target:s.node('#stage-list').querySelectorAll('button').find(x=>x.dataset.id==='ouninpohja'),detail:1});s.node('#rally-drive').click();
  check(calls.at(-1).u.searchParams.get('stage')==='ouninpohja'&&calls.at(-1).u.searchParams.get('start')==='1','real WRC click uses host and start=1');
  s.node('#stage-back').click();s.node('#garage-open').click();s.node('#cars').children.find(x=>x.dataset.car==='i20').click();await s.node('#accept-car').onclick();
  check(calls.at(-1).u.searchParams.get('car')==='i20','real garage selection uses host');

@@ -1,0 +1,486 @@
+{
+  "coverage": 80,
+  "method": "one real runtime draw stream at 48% of each route, native software GLES3.2, 640x360; no physical device FPS",
+  "stages": [
+    {
+      "stage": "monte-carlo-ss01",
+      "stationMetres": 10145.76,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "monte-carlo-ss02",
+      "stationMetres": 10001.279999999999,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "monte-carlo-ss03",
+      "stationMetres": 9754.08,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "monte-carlo-ss04",
+      "stationMetres": 11609.279999999999,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "monte-carlo-ss05",
+      "stationMetres": 8991.84,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "monte-carlo-ss09",
+      "stationMetres": 14398.56,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "monte-carlo-ss10",
+      "stationMetres": 8264.64,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "monte-carlo-ss13",
+      "stationMetres": 8806.56,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "monte-carlo-ss14",
+      "stationMetres": 6610.08,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "finland-ss02",
+      "stationMetres": 9298.56,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "finland-ss03",
+      "stationMetres": 9612.0,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "finland-ss04",
+      "stationMetres": 5903.04,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "finland-ss05",
+      "stationMetres": 5916.0,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "finland-ss06",
+      "stationMetres": 3735.8399999999997,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "finland-ss12",
+      "stationMetres": 6901.92,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "finland-ss13",
+      "stationMetres": 10968.48,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "finland-ss14",
+      "stationMetres": 8967.84,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "finland-ss15",
+      "stationMetres": 5001.599999999999,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "finland-ss20",
+      "stationMetres": 5597.76,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "finland-ss21",
+      "stationMetres": 5331.84,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "sweden-ss02",
+      "stationMetres": 10238.4,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "sweden-ss03",
+      "stationMetres": 11997.6,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "sweden-ss04",
+      "stationMetres": 8706.72,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "sweden-ss08",
+      "stationMetres": 4343.5199999999995,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "sweden-ss09",
+      "stationMetres": 11155.199999999999,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "sweden-ss10",
+      "stationMetres": 11289.6,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "sweden-ss11",
+      "stationMetres": 6852.0,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "sweden-ss17",
+      "stationMetres": 10230.24,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "portugal-ss01",
+      "stationMetres": 5931.84,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "portugal-ss02",
+      "stationMetres": 9784.8,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "portugal-ss03",
+      "stationMetres": 7052.639999999999,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "portugal-ss08",
+      "stationMetres": 10020.0,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "portugal-ss09",
+      "stationMetres": 10664.16,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "portugal-ss10",
+      "stationMetres": 18032.64,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "portugal-ss16",
+      "stationMetres": 4202.88,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "portugal-ss17",
+      "stationMetres": 5351.5199999999995,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "portugal-ss18",
+      "stationMetres": 5766.719999999999,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "spain-ss01",
+      "stationMetres": 3462.72,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "spain-ss02",
+      "stationMetres": 9236.16,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "spain-ss03",
+      "stationMetres": 18792.96,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "spain-ss07",
+      "stationMetres": 6732.0,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "spain-ss08",
+      "stationMetres": 10400.64,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "spain-ss09",
+      "stationMetres": 11750.88,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "spain-ss14",
+      "stationMetres": 8137.44,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "spain-ss15",
+      "stationMetres": 9881.76,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "corsica-ss01",
+      "stationMetres": 8413.92,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "corsica-ss02",
+      "stationMetres": 12473.279999999999,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "corsica-ss03",
+      "stationMetres": 8362.08,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "corsica-ss07",
+      "stationMetres": 12377.76,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "corsica-ss08",
+      "stationMetres": 6931.2,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "corsica-ss09",
+      "stationMetres": 22606.079999999998,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "corsica-ss13",
+      "stationMetres": 15282.24,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "corsica-ss14",
+      "stationMetres": 9241.92,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "germany-ss01",
+      "stationMetres": 2494.56,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "germany-ss02",
+      "stationMetres": 9357.119999999999,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "germany-ss03",
+      "stationMetres": 10596.0,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "germany-ss08",
+      "stationMetres": 7105.44,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "germany-ss09",
+      "stationMetres": 5889.12,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "germany-ss12",
+      "stationMetres": 5174.88,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "germany-ss13",
+      "stationMetres": 19740.0,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "germany-ss16",
+      "stationMetres": 13408.8,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "germany-ss17",
+      "stationMetres": 5625.599999999999,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "wales-ss02",
+      "stationMetres": 5797.44,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "wales-ss03",
+      "stationMetres": 8022.24,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "wales-ss04",
+      "stationMetres": 9392.16,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "wales-ss05",
+      "stationMetres": 5012.639999999999,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "wales-ss11",
+      "stationMetres": 12610.56,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "wales-ss12",
+      "stationMetres": 11112.96,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "wales-ss13",
+      "stationMetres": 12705.119999999999,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "wales-ss18",
+      "stationMetres": 5083.2,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "wales-ss19",
+      "stationMetres": 3252.48,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "wales-ss20",
+      "stationMetres": 2449.44,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "estonia-ss02",
+      "stationMetres": 10070.4,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "estonia-ss03",
+      "stationMetres": 8142.24,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "estonia-ss04",
+      "stationMetres": 4491.84,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "estonia-ss05",
+      "stationMetres": 7158.24,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "estonia-ss06",
+      "stationMetres": 5639.04,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "estonia-ss12",
+      "stationMetres": 3267.8399999999997,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "estonia-ss13",
+      "stationMetres": 7507.679999999999,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    },
+    {
+      "stage": "estonia-ss14",
+      "stationMetres": 9644.16,
+      "linkedPrograms": 25,
+      "glErrors": 0
+    }
+  ]
+}

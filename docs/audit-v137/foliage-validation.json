@@ -1,0 +1,18 @@
+[
+  {
+    "scene": "MONTE CARLO",
+    "pixelsChanged": 3659,
+    "pixelsChangedOver2": 2946,
+    "meanGreenBefore": 42.32879455346416,
+    "meanGreenAfter": 54.611133360032035,
+    "maxDelta": 27
+  },
+  {
+    "scene": "OPEN WORLD",
+    "pixelsChanged": 3805,
+    "pixelsChangedOver2": 3364,
+    "meanGreenBefore": 39.36086956521739,
+    "meanGreenAfter": 44.947826086956525,
+    "maxDelta": 42
+  }
+]

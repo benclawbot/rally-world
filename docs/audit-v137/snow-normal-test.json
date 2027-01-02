@@ -1,0 +1,9 @@
+{
+  "stage": "sweden-ss08",
+  "vertices": 403300,
+  "unchangedVertexPositions": 403300,
+  "changedShoulderNormals": 109707,
+  "maxNormalError": 3.719983476813127e-8,
+  "courseAndRangesEqual": true,
+  "vegetationEqual": true
+}

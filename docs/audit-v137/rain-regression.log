@@ -1,0 +1,11 @@
+b'OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1' b'llvmpipe (LLVM 19.1.7, 256 bits)'
+Linked air0
+Linked air1
+Linked glass
+Linked glassHDR
+Linked worldglass
+Linked worldglassHDR
+Linked oldglass
+Linked oldglassHDR
+Native round drop raster 4 2 2 GL error 0
+WRC synthetic glass: old wet/dry identical, new dry baseline identical, wet RGB changed channels/3: 70987 GL error 0

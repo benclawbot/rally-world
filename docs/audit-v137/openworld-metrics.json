@@ -1,0 +1,15 @@
+{
+  "native_renderer": "llvmpipe GLES 3.2 (software, not PC/iGPU FPS)",
+  "programs_linked": 28,
+  "commands_replayed": 8664,
+  "gl_errors": 0,
+  "changed_trace_commands": 1,
+  "command_changed": "shaderSource",
+  "draws_triangles_buffers_samplers_unchanged": true,
+  "visual_only_source_anchors": 9,
+  "pixels_changed_over_3": 37431,
+  "pixels_changed_over_15": 9894,
+  "max_pixel_delta": 97.0,
+  "mean_hills_rgb_delta": 4.681032986111111,
+  "foreground_road_max_delta": 2.0
+}

@@ -4,9 +4,13 @@
 
 *Hero illustration is photorealistic concept art; the gameplay and garage images below are actual engine renders.*
 
-**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=136)** · Desktop and mobile
+**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=137)** · Desktop and mobile
 
 Explore a 576 km² open world based on the supplied map's traced road network, or race 80 full-length reconstructed special stages from nine historical WRC rallies, or keep the eight short practice stages. Formerly Fir Pass Rally; the original public URL remains valid.
+
+## V137 · Terrain continuity, natural foliage and faster stage preparation
+
+Smoother Open World ridge shading, bounded WRC mountain detail, coherent forest floors, corrected photographic foliage lighting, softer daylight shadows, less mechanical snow verge materials and parallel stage data preparation. Original driving geometry and contact physics are preserved. [Ranked audit and matched before/after evidence](docs/audit-v137/README.md).
 
 ## V136 · Geographic scenery, physical rain droplets and wildlife
 
