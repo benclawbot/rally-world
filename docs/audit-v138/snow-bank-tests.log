@@ -1,0 +1,9 @@
+Road vertices exact sweden-ss08 total vertices 403300 513220
+{
+  "stages": 8,
+  "roadSamples": 7210,
+  "offroadChangedSamples": 8667,
+  "maxBermHeightMetres": 0.516145498671313,
+  "courseMetadataEqual": true,
+  "roadRibbonEqual": true
+}

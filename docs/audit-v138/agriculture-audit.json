@@ -1,0 +1,572 @@
+[
+  {
+    "id": "germany-ss17",
+    "buildMs": [
+      2427,
+      1823
+    ],
+    "old": {
+      "road": "98ddeed3f612105242f34f76dd5695165b9c94bb1abd37a6a62639b0e7b8d8d7",
+      "colliders": "6f9c02f65e919ee9599e5496b3f5d60c3c2f3fbfecbd422a52ab5aeb3878ebae",
+      "roadGeometry": "7d750d95ba87b4f8959f7284866f2740cd7170ec0dc00afd3e68a3be3ed5dd58",
+      "roadVerts": 189280,
+      "earthVerts": 430904,
+      "groveCount": 24886,
+      "cropVertices": 0,
+      "groves": [
+        818,
+        800,
+        747,
+        801,
+        963,
+        1067,
+        1094,
+        1133,
+        1057,
+        1080,
+        713,
+        686,
+        702,
+        710,
+        644,
+        2949,
+        2917,
+        3112,
+        2893
+      ],
+      "stats": {
+        "tiles": 4770,
+        "vertices": 430904,
+        "trees": 9560,
+        "dem": true
+      }
+    },
+    "new": {
+      "road": "98ddeed3f612105242f34f76dd5695165b9c94bb1abd37a6a62639b0e7b8d8d7",
+      "colliders": "6f9c02f65e919ee9599e5496b3f5d60c3c2f3fbfecbd422a52ab5aeb3878ebae",
+      "roadGeometry": "7d750d95ba87b4f8959f7284866f2740cd7170ec0dc00afd3e68a3be3ed5dd58",
+      "roadVerts": 189280,
+      "earthVerts": 431184,
+      "groveCount": 24956,
+      "cropVertices": 3768,
+      "groves": [
+        818,
+        800,
+        747,
+        801,
+        963,
+        1067,
+        1094,
+        1133,
+        1057,
+        1080,
+        746,
+        686,
+        739,
+        710,
+        644,
+        2949,
+        2917,
+        3112,
+        2893
+      ],
+      "stats": {
+        "tiles": 4770,
+        "vertices": 431184,
+        "trees": 9560,
+        "dem": true,
+        "agricultureV138": {
+          "vinePlots": 1,
+          "vines": 70,
+          "olivePlots": 0,
+          "olives": 0,
+          "postCount": 14,
+          "minClearance": 217.88077828992905,
+          "maxSeatError": 0.05500000000000016,
+          "plotStations": [
+            3161
+          ]
+        }
+      }
+    },
+    "existingPlantsIdentical": true,
+    "roadAndCollisionIdentical": true
+  },
+  {
+    "id": "germany-ss02",
+    "buildMs": [
+      2948,
+      3728
+    ],
+    "old": {
+      "road": "90b8321c44150fb64df7947983eb80e339cd491a4d27c25f51432f4c5e1f904e",
+      "colliders": "35f5523126206b4fa1f713750d47b5b8f1a320ea7ae5553a93f42bda6de06870",
+      "roadGeometry": "dc38e66e9efa58287df30eada9d3e101a978cb25d26070263f18fd3b169bbd90",
+      "roadVerts": 313664,
+      "earthVerts": 786120,
+      "groveCount": 42706,
+      "cropVertices": 0,
+      "groves": [
+        1424,
+        1291,
+        1418,
+        1394,
+        1665,
+        2052,
+        1811,
+        2034,
+        2004,
+        1927,
+        1163,
+        1153,
+        1170,
+        1235,
+        1185,
+        5038,
+        4876,
+        4918,
+        4948
+      ],
+      "stats": {
+        "tiles": 8319,
+        "vertices": 786120,
+        "trees": 17020,
+        "dem": true
+      }
+    },
+    "new": {
+      "road": "90b8321c44150fb64df7947983eb80e339cd491a4d27c25f51432f4c5e1f904e",
+      "colliders": "35f5523126206b4fa1f713750d47b5b8f1a320ea7ae5553a93f42bda6de06870",
+      "roadGeometry": "dc38e66e9efa58287df30eada9d3e101a978cb25d26070263f18fd3b169bbd90",
+      "roadVerts": 313664,
+      "earthVerts": 788200,
+      "groveCount": 43264,
+      "cropVertices": 32724,
+      "groves": [
+        1424,
+        1291,
+        1418,
+        1394,
+        1665,
+        2052,
+        1811,
+        2034,
+        2004,
+        1927,
+        1431,
+        1153,
+        1460,
+        1235,
+        1185,
+        5038,
+        4876,
+        4918,
+        4948
+      ],
+      "stats": {
+        "tiles": 8319,
+        "vertices": 788200,
+        "trees": 17020,
+        "dem": true,
+        "agricultureV138": {
+          "vinePlots": 9,
+          "vines": 558,
+          "olivePlots": 0,
+          "olives": 0,
+          "postCount": 104,
+          "minClearance": 14.541630922463636,
+          "maxSeatError": 0.05500000000000682,
+          "plotStations": [
+            6428,
+            6606,
+            6761,
+            7255,
+            7463,
+            7827,
+            18552,
+            18846,
+            19474
+          ]
+        }
+      }
+    },
+    "existingPlantsIdentical": true,
+    "roadAndCollisionIdentical": true
+  },
+  {
+    "id": "germany-ss03",
+    "buildMs": [
+      3081,
+      3599
+    ],
+    "old": {
+      "road": "2e4730ab2d4e68c0132d6328da52630bbebaff7649823b13a977f78b17a56adc",
+      "colliders": "3c4771be9e39c81dd6116556dfa1564f2e9462211c6a8b477df12f27e7835d50",
+      "roadGeometry": "94245e77394398a5f6a4d01bb94abf5754de22d04e4a306dc741882e06e13449",
+      "roadVerts": 354972,
+      "earthVerts": 869212,
+      "groveCount": 43445,
+      "cropVertices": 0,
+      "groves": [
+        1202,
+        1203,
+        1159,
+        1293,
+        1458,
+        1577,
+        1548,
+        1665,
+        1589,
+        1659,
+        1284,
+        1259,
+        1337,
+        1392,
+        1361,
+        5552,
+        5722,
+        5593,
+        5592
+      ],
+      "stats": {
+        "tiles": 8183,
+        "vertices": 869212,
+        "trees": 14353,
+        "dem": true
+      }
+    },
+    "new": {
+      "road": "2e4730ab2d4e68c0132d6328da52630bbebaff7649823b13a977f78b17a56adc",
+      "colliders": "3c4771be9e39c81dd6116556dfa1564f2e9462211c6a8b477df12f27e7835d50",
+      "roadGeometry": "94245e77394398a5f6a4d01bb94abf5754de22d04e4a306dc741882e06e13449",
+      "roadVerts": 354972,
+      "earthVerts": 870472,
+      "groveCount": 43764,
+      "cropVertices": 18161,
+      "groves": [
+        1202,
+        1203,
+        1159,
+        1293,
+        1458,
+        1577,
+        1548,
+        1665,
+        1589,
+        1659,
+        1436,
+        1259,
+        1504,
+        1392,
+        1361,
+        5552,
+        5722,
+        5593,
+        5592
+      ],
+      "stats": {
+        "tiles": 8183,
+        "vertices": 870472,
+        "trees": 14353,
+        "dem": true,
+        "agricultureV138": {
+          "vinePlots": 5,
+          "vines": 319,
+          "olivePlots": 0,
+          "olives": 0,
+          "postCount": 63,
+          "minClearance": 14.189458008293062,
+          "maxSeatError": 0.05500000000000682,
+          "plotStations": [
+            4558,
+            4750,
+            4937,
+            5379,
+            17848
+          ]
+        }
+      }
+    },
+    "existingPlantsIdentical": true,
+    "roadAndCollisionIdentical": true
+  },
+  {
+    "id": "spain-ss03",
+    "buildMs": [
+      6470,
+      7098
+    ],
+    "old": {
+      "road": "4fa3501c05f578df211a1681150bbe5cfc76f34f101536127fc23a3af66a7780",
+      "colliders": "4a29073fb77d947a012eab0e08b3a33cae9a9459765dce9340191b3da147657b",
+      "roadGeometry": "c191e0c3942ba114950653432328fae4d406d8067b9392e0dbb84ce4c34471d8",
+      "roadVerts": 628192,
+      "earthVerts": 1616584,
+      "groveCount": 87087,
+      "cropVertices": 0,
+      "groves": [
+        3270,
+        2987,
+        3101,
+        3133,
+        3988,
+        4507,
+        4626,
+        3247,
+        3071,
+        3206,
+        2337,
+        2408,
+        2334,
+        2322,
+        2419,
+        10086,
+        9847,
+        10142,
+        10056
+      ],
+      "stats": {
+        "tiles": 20021,
+        "vertices": 1616584,
+        "trees": 35136,
+        "dem": true
+      }
+    },
+    "new": {
+      "road": "4fa3501c05f578df211a1681150bbe5cfc76f34f101536127fc23a3af66a7780",
+      "colliders": "4a29073fb77d947a012eab0e08b3a33cae9a9459765dce9340191b3da147657b",
+      "roadGeometry": "c191e0c3942ba114950653432328fae4d406d8067b9392e0dbb84ce4c34471d8",
+      "roadVerts": 628192,
+      "earthVerts": 1616584,
+      "groveCount": 87148,
+      "cropVertices": 21882,
+      "groves": [
+        3270,
+        2987,
+        3101,
+        3133,
+        3988,
+        4538,
+        4656,
+        3247,
+        3071,
+        3206,
+        2337,
+        2408,
+        2334,
+        2322,
+        2419,
+        10086,
+        9847,
+        10142,
+        10056
+      ],
+      "stats": {
+        "tiles": 20021,
+        "vertices": 1616584,
+        "trees": 35197,
+        "dem": true,
+        "agricultureV138": {
+          "vinePlots": 0,
+          "vines": 0,
+          "olivePlots": 5,
+          "olives": 61,
+          "postCount": 0,
+          "minClearance": 15.90054111888399,
+          "maxSeatError": 0.05500000000000682,
+          "plotStations": [
+            764,
+            34625,
+            36942,
+            38487,
+            38946
+          ]
+        }
+      }
+    },
+    "existingPlantsIdentical": true,
+    "roadAndCollisionIdentical": true
+  },
+  {
+    "id": "germany-ss01",
+    "buildMs": [
+      1023,
+      1138
+    ],
+    "old": {
+      "road": "c55bd18ccc45902f3bb421fb07858d71254675757e64f3d9d225a85d8097da9b",
+      "colliders": "6af6cfe1412b80ba24d751cf15c937020700a16a1f83055a0edaf582254a1192",
+      "roadGeometry": "51baf7bd7f60c066e5d8c1124af164dad48709f935cbcfbf70f771aa17991987",
+      "roadVerts": 84924,
+      "earthVerts": 273500,
+      "groveCount": 9671,
+      "cropVertices": 0,
+      "groves": [
+        240,
+        224,
+        240,
+        232,
+        277,
+        332,
+        290,
+        298,
+        303,
+        313,
+        318,
+        321,
+        328,
+        277,
+        346,
+        1335,
+        1292,
+        1329,
+        1376
+      ],
+      "stats": {
+        "tiles": 4669,
+        "vertices": 273500,
+        "trees": 2749,
+        "dem": true
+      }
+    },
+    "new": {
+      "road": "c55bd18ccc45902f3bb421fb07858d71254675757e64f3d9d225a85d8097da9b",
+      "colliders": "6af6cfe1412b80ba24d751cf15c937020700a16a1f83055a0edaf582254a1192",
+      "roadGeometry": "51baf7bd7f60c066e5d8c1124af164dad48709f935cbcfbf70f771aa17991987",
+      "roadVerts": 84924,
+      "earthVerts": 273500,
+      "groveCount": 9671,
+      "cropVertices": 13602,
+      "groves": [
+        240,
+        224,
+        240,
+        232,
+        277,
+        332,
+        290,
+        298,
+        303,
+        313,
+        318,
+        321,
+        328,
+        277,
+        346,
+        1335,
+        1292,
+        1329,
+        1376
+      ],
+      "stats": {
+        "tiles": 4669,
+        "vertices": 273500,
+        "trees": 2749,
+        "dem": true,
+        "agricultureV138": {
+          "vinePlots": 0,
+          "vines": 0,
+          "olivePlots": 0,
+          "olives": 0,
+          "postCount": 0,
+          "minClearance": 999,
+          "maxSeatError": 0,
+          "plotStations": []
+        }
+      }
+    },
+    "existingPlantsIdentical": true,
+    "roadAndCollisionIdentical": true
+  },
+  {
+    "id": "portugal-ss10",
+    "buildMs": [
+      4838,
+      5124
+    ],
+    "old": {
+      "road": "a0815dfcea15a57d41e51801c93619f8ec3286f9d92bccb94d7323216697d1e0",
+      "colliders": "095c3df29eb8a537c75a263748f32b89eb84c466434c36af4132ed0ce014bde1",
+      "roadGeometry": "6cdb3dcb92dff6eed24c47a9bd4a3e5742219b86650a7e47530d64673cd295b9",
+      "roadVerts": 602848,
+      "earthVerts": 1513328,
+      "groveCount": 84886,
+      "cropVertices": 0,
+      "groves": [
+        3685,
+        3629,
+        3495,
+        3644,
+        4390,
+        4033,
+        3996,
+        2683,
+        2731,
+        2605,
+        2338,
+        2290,
+        2211,
+        2333,
+        2240,
+        9675,
+        9604,
+        9596,
+        9708
+      ],
+      "stats": {
+        "tiles": 15699,
+        "vertices": 1513328,
+        "trees": 34891,
+        "dem": true
+      }
+    },
+    "new": {
+      "road": "a0815dfcea15a57d41e51801c93619f8ec3286f9d92bccb94d7323216697d1e0",
+      "colliders": "095c3df29eb8a537c75a263748f32b89eb84c466434c36af4132ed0ce014bde1",
+      "roadGeometry": "6cdb3dcb92dff6eed24c47a9bd4a3e5742219b86650a7e47530d64673cd295b9",
+      "roadVerts": 602848,
+      "earthVerts": 1513328,
+      "groveCount": 84886,
+      "cropVertices": 680,
+      "groves": [
+        3685,
+        3629,
+        3495,
+        3644,
+        4390,
+        4033,
+        3996,
+        2683,
+        2731,
+        2605,
+        2338,
+        2290,
+        2211,
+        2333,
+        2240,
+        9675,
+        9604,
+        9596,
+        9708
+      ],
+      "stats": {
+        "tiles": 15699,
+        "vertices": 1513328,
+        "trees": 34891,
+        "dem": true,
+        "agricultureV138": {
+          "vinePlots": 0,
+          "vines": 0,
+          "olivePlots": 0,
+          "olives": 0,
+          "postCount": 0,
+          "minClearance": 999,
+          "maxSeatError": 0,
+          "plotStations": []
+        }
+      }
+    },
+    "existingPlantsIdentical": true,
+    "roadAndCollisionIdentical": true
+  }
+]

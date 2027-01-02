@@ -120,7 +120,7 @@ const rallyBootV85=(()=>{
  let capture=null,shared=null;
  const base=()=>new URL('./',typeof document!=='undefined'&&document.baseURI||location.href);
  function url(input){try{const b=base(),u=new URL(typeof input==='string'?input:input?.url||String(input),b);if(u.origin!==b.origin||!u.pathname.startsWith(b.pathname))return null;
-  const p=u.pathname.slice(b.pathname.length);return /^assets\/[\w./-]+\.(?:gz|json|webp|png|jpe?g)$/i.test(p)||p==="full-wrc-stage-worker-v137.js"||/^world-geometry-worker-[\da-f]+\.js$/.test(p)||/^assets\/pace-notes-v1\/pace-voice-[a-f0-9]{16}\.ogg$/.test(p)?u.href:null;}catch{return null}}
+  const p=u.pathname.slice(b.pathname.length);return /^assets\/[\w./-]+\.(?:gz|json|webp|png|jpe?g)$/i.test(p)||p==="full-wrc-stage-worker-v138.js"||/^world-geometry-worker-[\da-f]+\.js$/.test(p)||/^assets\/pace-notes-v1\/pace-voice-[a-f0-9]{16}\.ogg$/.test(p)?u.href:null;}catch{return null}}
  function seen(input){if(capture){const u=url(input);if(u)capture.add(u)}}
  function begin(){capture=new Set()}
  function commit(id,isSwap=false){
@@ -134,7 +134,7 @@ const rallyBootV85=(()=>{
    if(isSwap&&!shared)return;
    const map=url('assets/world/map-atlas-61-v89.webp');if(map)shared=Array.from(new Set([...shared,map]));
    if(RallyWorld.enabled()){const worker=url(rallyGeometryWorkerFileV85);if(worker)shared=Array.from(new Set([...shared,worker]))}
-   else{if(RallyStage.active().fullWrc){const worker=url("full-wrc-stage-worker-v137.js");if(worker)shared=Array.from(new Set([...shared,worker]));}const voice=url("assets/pace-notes-v1/pace-voice-538d408466876a15.ogg");if(voice)shared=Array.from(new Set([...shared,voice]))}
+   else{if(RallyStage.active().fullWrc){const worker=url("full-wrc-stage-worker-v138.js");if(worker)shared=Array.from(new Set([...shared,worker]));}const voice=url("assets/pace-notes-v1/pace-voice-538d408466876a15.ogg");if(voice)shared=Array.from(new Set([...shared,voice]))}
    const urls=Array.from(new Set([...shared,...files.filter(vehicle)]));
    const q=new URL(location.href).searchParams;
    globalThis.rallyOfflineVisitV85={v:85,mode:RallyWorld.enabled()?'world':'stage',stage:RallyWorld.enabled()?'open-world':RallyStage.active().id,car:selected.id,graphics:GraphicsSettings.requested(),foliage:q.get('procTrees')==='0'?'legacy':'proc',urls};
@@ -8004,6 +8004,17 @@ function openDEM(data,base){
 function terrainModel(course,data){
  const rows=course.road, sp=spatial(rows), dem=openDEM(data,course.baseElevation), kind=course.stage.typ;
  const hill={fin:.08,por:.25,sar:.29,alp:.45,swe:.10,ger:.07,wal:.22}[kind]||.14;
+ // RW_PLOUGH_SNOW_V138: a rounded ploughed bank rises beyond the actual
+ // road edge, not inside the driven lane. Both render and contact query it.
+ // Shape varies gradually over real-world distance rather than hard slabs.
+ function snowBerm(x,y,q=null){
+  if(kind!=='swe'||!q)return 0;
+  const off=Math.max(0,q.d-q.row[5]);
+  if(off<=.42||off>=5.8)return 0;
+  const profile=smooth((off-.42)/1.12)*(1-smooth((off-2.35)/3.45));
+  const variation=.53+.34*hillNoise(x/21+4,y/21-9)+.13*hillNoise(x/7+2,y/7+5);
+  return profile*(.17+.35*variation);
+ }
  function height(x,y,hint=null,known=false){
   const measured=dem?.(x,y);let q=known?hint:sp.nearest(x,y,Number.isFinite(measured)?2:3);
   if(!q&&hint&&!Number.isFinite(measured))q=hint;
@@ -8011,7 +8022,7 @@ function terrainModel(course,data){
   const r=q.row,t=q.t,off=Math.max(0,q.d-r[5]),rt=r[2]+r[4]*clamp(t,-r[5]-3,r[5]+3),blend=smooth((off-5)/34);
   const local=rt+noise(x,y)*Math.min(off,15)*hill*.19+(Math.sin(x*.0038+y*.0067)+.37*Math.sin(y*.009-x*.006))*hill*off*smooth(off/24);
   const target=Number.isFinite(measured)?measured+noise(x,y)*Math.min(2,off*.032):local;
-  return lerp(rt, target,blend);
+  return lerp(rt, target,blend)+snowBerm(x,y,q);
  }
  const visualDEM=data.visualTerrain?openDEM({terrain:data.visualTerrain},course.baseElevation):null;
  const mountain=course.stage.rallyId==='monte-carlo'||course.stage.rallyId==='corsica'||kind==='sar';
@@ -8051,7 +8062,7 @@ function terrainModel(course,data){
   }
   return z;
  }
- return {height,renderHeight,detailHeight,nearest:sp.nearest,sp,dem:!!dem};
+ return {height,renderHeight,detailHeight,snowBerm,nearest:sp.nearest,sp,dem:!!dem};
 }
 function build(stage,data){
  const c=makeCourse(stage,data),rows=c.road,N=c.length,terrain=terrainModel(c,data),kind=stage.typ,near=terrain.nearest,base=stage.palette[1], ranges=[],parts=[];let floats=0;
@@ -8083,7 +8094,7 @@ function build(stage,data){
   const wet=clamp((mountain?.29:dry?.33:.50)+(macro-.5)*.42+(small-.5)*.11,0,1);
   const rock=clamp((mountain?.59:dry?.40:.24)+(patch-.5)*.58+(small-.5)*.19,0,1);
   const lc=landAt(x,y);
-  c=lc?[clamp(lc.tree+.25*lc.shrub-lc.water,-1,1),2+clamp(wet+.16*lc.tree-.16*lc.bare,0,1),2+clamp(rock*.50+.70*lc.bare+.22*lc.shrub,0,1)]:[base[0]*(.85+.24*macro+.09*small),2+wet,2+rock];
+  c=lc?[clamp(lc.tree+.25*lc.shrub-lc.water+(['germany','spain','portugal'].includes(rallyRegion)?3.20*lc.crop:0),-1,3.2),2+clamp(wet+.16*lc.tree-.16*lc.bare,0,1),2+clamp(rock*.50+.70*lc.bare+.22*lc.shrub,0,1)]:[base[0]*(.85+.24*macro+.09*small),2+wet,2+rock];
   colourCache.set(key,c);return c;
  }
  function vertex(x,y,h,n,u,v,col,tag){
@@ -8122,8 +8133,13 @@ function build(stage,data){
   for(let i=start;i<end;i+=2){
    const j=Math.min(i+2,end),w=rows[i][5],W=rows[j][5],st=i-50,ss=j-50;
    for(const sign of [-1,1]){
-    for(const [a,b] of [[0,1.3],[1.3,5],[5,11]]){
-     const p=(k,o)=>{const q=pos(k,sign*(rows[k][5]+o));q[2]=lerp(q[2],terrain.height(q[0],q[1]),smooth(o/8))-.14*smooth(o/11);return q;};
+    for(const [a,b] of (kind==="swe"?[[0,.42],[.42,1.3],[1.3,2.35],[2.35,3.7],[3.7,5.8],[5.8,11]]:[[0,1.3],[1.3,5],[5,11]])){
+     const p=(k,o)=>{const q=pos(k,sign*(rows[k][5]+o));if(kind==="swe"){
+      const near=terrain.nearest(q[0],q[1],2),bank=terrain.snowBerm(q[0],q[1],near);
+      const h=terrain.height(q[0],q[1],near,true);
+      q[2]=lerp(q[2],h-bank,smooth(o/8))+bank-.14*smooth(o/11);
+     }else q[2]=lerp(q[2],terrain.height(q[0],q[1]),smooth(o/8))-.14*smooth(o/11);
+     return q;};
      const v0=p(i,a),v1=p(i,b),v2=p(j,b),v3=p(j,a),uv=[[a,st],[b,st],[b,ss],[a,ss]],cc=surfColor(i,sign*a);
      if(sign>0)quad(v0,v1,v2,v3,uv,cc,2);else quad(v1,v0,v3,v2,[uv[1],uv[0],uv[3],uv[2]],cc,2);
     }
@@ -8361,10 +8377,165 @@ function build(stage,data){
  for(const p of selected){const h=canopyGround(p);
   group[p.g].push(p.x,p.y,h-.12,p.st,p.size*Math.cos(p.angle),p.size*Math.sin(p.angle),p.size*(.86+.25*hillNoise(p.x/115,p.y/115)),.82,...standTint(p.x,p.y,p.g,p.shade),1);
  }
+ 
+ // V138 agricultural identity. WorldCover class 40 = crop cover, not crop type.
+ // ADAC documents the three Mosel wine stages; only confidently agricultural
+ // parcels on those routes may contain vine-like rows. Les Garrigues Altes
+ // has regionally documented olive agriculture; elsewhere use generic fields.
+ // Never claims surveyed parcel geometry, planted species or precise positions.
+ let agricultureV138={vinePlots:0,vines:0,olivePlots:0,olives:0,postCount:0,minClearance:999,maxSeatError:0,plotStations:[]};
+ const wineStage=stage.rallyId==='germany'&&['germany-ss02','germany-ss03','germany-ss17'].includes(stage.id);
+ const oliveStage=stage.id==='spain-ss03'&&stage.rallyId==='spain';
+ const dhrBack=stage.id==='germany-ss17',agriReach=dhrBack?10:2,agriMax=dhrBack?300:90;
+ if(coverPixels&&(wineStage||oliveStage)){
+  const cells=new Map(),agriUsed=new Set(),grid=4;
+  function occupancy(x,y,r){const k=Math.floor(x/grid)+','+Math.floor(y/grid);let b=cells.get(k);if(!b)cells.set(k,b=[]);b.push([x,y,r]);}
+  function clear(x,y,r){const X=Math.floor(x/grid),Y=Math.floor(y/grid);for(let a=-2;a<=2;a++)for(let b=-2;b<=2;b++)for(const p of cells.get((X+a)+','+(Y+b))||[])if((p[0]-x)**2+(p[1]-y)**2<(r+p[2])**2)return false;return true;}
+  for(let g=0;g<group.length;g++)for(let i=0;i<group[g].length;i+=12){const a=group[g],size=Math.hypot(a[i+4],a[i+5]);occupancy(a[i],a[i+1],g<10?Math.min(3.5,1.6*size):Math.min(.85,.40*size));}
+  function candidate(x,y,r,angle){
+   const tile=tiles.get(key(Math.floor(x/64),Math.floor(y/64)));if(!tile||tile.n<2)return null;
+   const lc=landAt(x,y),q=near(x,y,agriReach);if(!lc||lc.crop<.82||lc.tree>.12||lc.water>.04||!q||q.d<q.row[5]+13+r||q.d>agriMax||!clear(x,y,r)||houseSites.some(h=>Math.hypot(x-h[0],y-h[1])<h[2]+r+2))return null;
+   const k=Math.round(x*2)+','+Math.round(y*2);if(agriUsed.has(k))return null;
+   const height=canopyGround({x,y,tile});if(!Number.isFinite(height))return null;
+   return {x,y,height,tile,q,k,angle,r};
+  }
+  const plots=[];
+  for(const tile of tiles.values()){
+   if(tile.hint.d>(dhrBack?280:85)||tile.n<(dhrBack?2:4))continue;
+   const a=tile.a,b=tile.b,x=(a+.5)*64,y=(b+.5)*64,lc=landAt(x,y);
+   if(!lc||lc.crop<.84||lc.tree>.12||lc.water>.04)continue;
+   const q=near(x,y,agriReach);if(!q||q.d<q.row[5]+19||q.d>(dhrBack?275:76))continue;
+   const ch=terrain.height(x,y,q),slope=Math.hypot(terrain.height(x+4,y,q)-ch,terrain.height(x,y+4,q)-ch)/4;
+   if(!Number.isFinite(slope)||slope>(wineStage?.77:.24))continue;
+   // Each approximate field has a stable axis matching its texture furrows.
+   const axis=(((a*17+b*31)%4+4)%4)*Math.PI*.25;
+   plots.push({tile,x,y,axis,st:q.index-50,rand:hillHash(a+813,b-197)});
+  }
+  plots.sort((a,b)=>a.st-b.st||a.rand-b.rand);
+  const cap=Math.min(wineStage?85:36,Math.ceil(N/(wineStage?270:430))),accepted=[];
+  let previous=-99999;
+  function putPlant(p,g,hscale,wscale,shade){
+   group[g].push(p.x,p.y,p.height-.055,p.q.index-50,wscale*Math.cos(p.angle),wscale*Math.sin(p.angle),hscale,.83,...standTint(p.x,p.y,g,shade),1);
+   occupancy(p.x,p.y,p.r);agriUsed.add(p.k);
+   agricultureV138.minClearance=Math.min(agricultureV138.minClearance,p.q.d-p.q.row[5]);
+   agricultureV138.maxSeatError=Math.max(agricultureV138.maxSeatError,Math.abs((p.height-.055)-canopyGround({x:p.x,y:p.y,tile:p.tile})));
+  }
+  for(const f of plots){
+   if(accepted.length>=cap||f.st-previous<(wineStage?154:280)||accepted.some(a=>(a.x-f.x)**2+(a.y-f.y)**2<48**2))continue;
+   const dx=Math.cos(f.axis),dy=Math.sin(f.axis),sx=-dy,sy=dx,ready=[];
+   const rowCount=wineStage?7:4,alongCount=wineStage?10:4,spacing=wineStage?3.2:7.0,alongPitch=wineStage?2.25:7.0;
+   for(let j=0;j<rowCount;j++){
+    const rr=(j-Math.floor(rowCount/2))*spacing;
+    for(let i=0;i<alongCount;i++){
+     const off=(i-(alongCount-1)*.5)*alongPitch;
+     const jitter=(hillHash(f.tile.a*41+i,f.tile.b*47+j)-.5)*(wineStage?.22:.55);
+     const x=f.x+dx*(off+jitter)+sx*rr,y=f.y+dy*(off+jitter)+sy*rr;
+     const angle=f.axis+(wineStage?Math.PI*.5:(hillHash(f.tile.a+i,f.tile.b+j)-.5)*.45);
+     const p=candidate(x,y,wineStage?.78:2.45,angle);if(p)ready.push({p,j,i});
+    }
+   }
+   if(ready.length<(wineStage?22:7))continue;
+   previous=f.st;accepted.push(f);agricultureV138.plotStations.push(f.st);const rowPlanted=new Map();if(wineStage)agricultureV138.vinePlots++;else agricultureV138.olivePlots++;
+   for(const rec of ready){const p=rec.p,j=rec.j,i=rec.i,variation=hillHash(f.tile.a*25+i,f.tile.b*29+j);
+    if(!clear(p.x,p.y,p.r))continue;
+    if(wineStage){putPlant(p,variation>.50?10:12,.53+.13*variation,.77+.10*variation,.94+.08*variation);agricultureV138.vines++;rowPlanted.set(j,(rowPlanted.get(j)||0)+1);}
+    else{putPlant(p,variation>.45?5:6,.48+.16*variation,.58+.13*variation,.88+.15*variation);agricultureV138.olives++;}
+   }
+   // Sparse physical end stakes clarify the vineyard silhouette without building
+   // dense trellis geometry. Existing tag-20 grain and fixed terrain ranges.
+   // Six quads per post; max. fourteen posts in a plot. No physics/collider.
+   if(wineStage){
+    const wood=[.37,.29,.20];
+    for(let j=0;j<rowCount;j++)for(const sign of [-1,1]){
+     if((rowPlanted.get(j)||0)<3)continue;const rr=(j-Math.floor(rowCount/2))*spacing,off=sign*((alongCount-1)*.5*alongPitch+1.45),x=f.x+dx*off+sx*rr,y=f.y+dy*off+sy*rr;
+     const p=candidate(x,y,.20,f.axis);if(!p)continue;
+     const z=p.height-.06,r=.047,h=1.08,ring=[[-r,-r],[r,-r],[r,r],[-r,r]],uv=[[0,0],[1,0],[1,1],[0,1]];
+     const lo=ring.map(a=>[x+a[0],y+a[1],z]),hi=ring.map(a=>[x+a[0]+dx*.065*sign,y+a[1]+dy*.065*sign,z+h]);
+     for(let k=0;k<4;k++)quad(lo[k],lo[(k+1)%4],hi[(k+1)%4],hi[k],uv,wood,20);
+     quad(hi[0],hi[1],hi[2],hi[3],uv,wood,20);
+     occupancy(x,y,.20);agriUsed.add(p.k);agricultureV138.postCount++;
+    }
+    finish(f.st,0);
+   }
+  }
+ }
+ // V138: ESA WorldCover built-up class (50) is a land-use envelope, not a
+ // surveyed building footprint. Add plausible regional architecture inside
+ // the mapped class only. All old geometry, house sites, foliage, RNG sequence
+ // and physics are fixed before this new visual-only pass.
+ const mappedSettlementsV138=[];
+ if(coverPixels&&data.house?.length&&data.house.length%48===0){
+  const mesh=data.house,hW=cover.width,hH=cover.height,dx=(cover.maxX-cover.minX)/(hW-1),dy=(cover.maxZ-cover.minZ)/(hH-1);
+  let loX=Infinity,loY=Infinity,loZ=Infinity,hiX=-Infinity,hiY=-Infinity;
+  for(let i=0;i<mesh.length;i+=12){loX=Math.min(loX,mesh[i]);loY=Math.min(loY,mesh[i+1]);loZ=Math.min(loZ,mesh[i+2]);hiX=Math.max(hiX,mesh[i]);hiY=Math.max(hiY,mesh[i+1]);}
+  const r0=Math.max(Math.hypot(loX,loY),Math.hypot(hiX,loY),Math.hypot(loX,hiY),Math.hypot(hiX,hiY));
+  const built=(x,y)=>{
+   const u=(x-cover.minX)/dx,v=(y-cover.minZ)/dy;if(u<0||v<0||u>=hW-1||v>=hH-1)return 0;
+   const i=Math.floor(u),j=Math.floor(v),o=j*hW+i,a=u-i,b=v-j;
+   return (coverPixels[o]===50?(1-a)*(1-b):0)+(coverPixels[o+1]===50?a*(1-b):0)+(coverPixels[o+hW]===50?(1-a)*b:0)+(coverPixels[o+hW+1]===50?a*b:0);
+  };
+  // Spatial occupancy index of actual already-emitted foliage, legacy houses
+  // and boulders. Conservative crown footprint estimates, all groups kept.
+  const OCC=16,occ=new Map(),okey=(a,b)=>a+','+b;
+  const mark=(x,y,r)=>{const item=[x,y,r];for(let a=Math.floor((x-r)/OCC);a<=Math.floor((x+r)/OCC);a++)for(let b=Math.floor((y-r)/OCC);b<=Math.floor((y+r)/OCC);b++){const k=okey(a,b);if(!occ.has(k))occ.set(k,[]);occ.get(k).push(item);}};
+  const clear=(x,y,r)=>{const seen=new Set();for(let a=Math.floor((x-r)/OCC);a<=Math.floor((x+r)/OCC);a++)for(let b=Math.floor((y-r)/OCC);b<=Math.floor((y+r)/OCC);b++){for(const s of occ.get(okey(a,b))||[]){if(seen.has(s))continue;seen.add(s);if(Math.hypot(x-s[0],y-s[1])<r+s[2])return false;}}return true;};
+  for(let g=0;g<group.length;g++)for(let i=0;i<group[g].length;i+=12){const a=group[g],scale=Math.hypot(a[i+4],a[i+5]);mark(a[i],a[i+1],Math.max(.35,scale*(g<10?4.8:g<15?1.75:.95)));}
+  for(const s of houseSites)mark(s[0],s[1],s[2]+2);
+  for(let i=0;i<parts.length;i++){const p=parts[i];if(p.length&&p[11]===21){const q=ranges[i],cx=.5*(q[4]+q[6]),cy=.5*(q[5]+q[7]);mark(cx,cy,Math.hypot(q[6]-cx,q[7]-cy)+1);}}
+  // Prefer cells with built-up neighbors (villages) and visible distance from
+  // the course. Deterministic hash, not the stage RNG used by old colliders.
+  const seeds=[];
+  for(let j=1;j<hH-1;j++)for(let i=1;i<hW-1;i++){
+   const o=j*hW+i;if(coverPixels[o]!==50)continue;
+   const x=cover.minX+i*dx,y=cover.minZ+j*dy,tile=tiles.get(key(Math.floor(x/64),Math.floor(y/64)));if(!tile||tile.hint.d>380)continue;
+   const q=near(x,y,11);if(!q||q.d>310||q.d<q.row[5]+12)continue;
+   let neighbors=0;for(let v=-1;v<=1;v++)for(let u=-1;u<=1;u++)if(coverPixels[o+u+v*hW]===50)neighbors++;
+   seeds.push({x,y,i,j,neighbors,rank:neighbors*.7-(Math.abs(q.d-85)/180)+.44*hillHash(i+seed,j-11)});
+  }
+  seeds.sort((a,b)=>b.rank-a.rank);
+  // The regional authored kits are detailed. Add never more than 105k
+  // vertices nor ~7.5% geometry (minimum two houses for tiny courses).
+  const houseVerts=mesh.length/12,cap=Math.min(12,Math.floor(Math.min(105000,Math.max(2*houseVerts,(floats/12)*.075))/houseVerts));
+  const sites=[],cellCap=new Map();
+  const ground=(x,y)=>{const tile=tiles.get(key(Math.floor(x/64),Math.floor(y/64)));return tile?canopyGround({x,y,tile}):NaN;};
+  for(const s of seeds){
+   if(sites.length>=cap)break;
+   const bucket=Math.floor(s.x/160)+','+Math.floor(s.y/160),cnt=cellCap.get(bucket)||0;if(cnt>=4)continue;
+   for(let k=0;k<7&&sites.length<cap&&(cellCap.get(bucket)||0)<4;k++){
+    const hash=(u,v)=>hillHash(u+seed,v^seed),u=hash(s.i*31+k,s.j*17),v=hash(s.i*13,s.j*37+k);
+    const x=s.x+(u-.5)*dx*.62,y=s.y+(v-.5)*dy*.62,w=built(x,y);if(w<.66)continue;
+    const q=near(x,y,11);if(!q||q.d>240)continue;
+    const scale=.71+.39*hash(s.i+k*11,s.j+17),r=r0*scale;
+    if(q.d<q.row[5]+r+17||!clear(x,y,r+2))continue;
+    // Keep adjacent houses broadly aligned to the local route, with lots
+    // varied by scale and quarter-turn; no random orientation spaghetti.
+    const angle=q.row[3]+(hash(s.i,s.j+k*3)<.32?Math.PI*.5:0)+(hash(s.i+k*7,s.j)-.5)*.31;
+    const co=Math.cos(angle),si=Math.sin(angle),tx=(a,b)=>[x+(co*a+si*b)*scale,y+(-si*a+co*b)*scale];
+    const midX=.5*(loX+hiX),midY=.5*(loY+hiY),footprint=[[loX,loY],[hiX,loY],[hiX,hiY],[loX,hiY],[midX,midY],[midX,loY],[midX,hiY],[loX,midY],[hiX,midY]].map(p=>tx(...p));
+    if(footprint.some(p=>built(...p)<.47))continue;
+    const z=footprint.map(p=>ground(...p));if(!z.every(Number.isFinite))continue;
+    const low=Math.min(...z),high=Math.max(...z);if(high-low>Math.min(2.65,2.35*scale+.30))continue;
+    // Foundation extends below the entire sampled rendered patch; the
+    // sill sits on the highest terrain sample, with no floating undercroft.
+    const h=high+.035,foundationDepth=Math.max(-loZ*scale,high-low+.42);mark(x,y,r+2);
+    sites.push({x,y,h,co,si,scale,st:q.index-50,bucket,built:w,relief:high-low,foundationDepth,clearance:q.d-q.row[5]-r,radius:r});
+    cellCap.set(bucket,(cellCap.get(bucket)||0)+1);
+   }
+  }
+  sites.sort((a,b)=>a.bucket.localeCompare(b.bucket)||a.st-b.st);
+  let page=null,st=0;
+  for(const p of sites){
+   if(p.bucket!==page){finish(st,0);page=p.bucket;st=p.st;}
+   for(let i=0;i<mesh.length;i+=12){const x=mesh[i]*p.scale,y=mesh[i+1]*p.scale,z=mesh[i+2]<0?mesh[i+2]*p.foundationDepth/(-loZ):mesh[i+2]*p.scale;
+    geo.push(p.x+p.co*x+p.si*y,p.y-p.si*x+p.co*y,p.h+z,p.co*mesh[i+3]+p.si*mesh[i+4],-p.si*mesh[i+3]+p.co*mesh[i+4],mesh[i+5],...mesh.slice(i+6,i+12));}
+   mappedSettlementsV138.push({x:p.x,y:p.y,height:p.h,scale:p.scale,station:p.st,landCover:p.built,relief:p.relief,foundationDepth:p.foundationDepth,roadClearance:p.clearance,radius:p.radius});
+  }
+  finish(st,0);
+ }
  const groves=group.map(g=>g.length/12),grove=new Float32Array(groves.reduce((a,b)=>a+b,0)*12);let ofs=0;
  for(const g of group){grove.set(g,ofs);ofs+=g.length;}
  const earth=new Float32Array(floats);ofs=0;for(const p of parts){earth.set(p,ofs);ofs+=p.length;}
- return {"course.json":c,"ranges.json":ranges,"grove.json":groves,"earth.raw":earth.buffer,"grove.raw":grove.buffer,fullWrcStats:{tiles:tiles.size+outer.length,vertices:floats/12,trees:groves.slice(0,10).reduce((a,b)=>a+b,0),dem:terrain.dem}};
+ return {"course.json":c,"ranges.json":ranges,"grove.json":groves,"earth.raw":earth.buffer,"grove.raw":grove.buffer,fullWrcStats:{tiles:tiles.size+outer.length,vertices:floats/12,trees:groves.slice(0,10).reduce((a,b)=>a+b,0),dem:terrain.dem,mappedSettlementsV138,agricultureV138}};
 }
 function attachHeight(course,data){const t=terrainModel(course,data);course.heightAt=(x,y)=>t.height(x,y);return course;}
 G.RallyFullWRCBuilder={build,makeCourse,terrainModel,attachHeight};
@@ -8419,7 +8590,7 @@ const RallyFullWRCV132=(()=>{
   let assets;
   if(typeof Worker==='function'&&typeof location!=='undefined'){
    assets=await new Promise((resolve,reject)=>{
-    const w=new Worker(new URL('full-wrc-stage-worker-v137.js',location.href)),timer=setTimeout(()=>{w.terminate();reject(Error('Full stage geometry preparation timed out'));},90000);
+    const w=new Worker(new URL('full-wrc-stage-worker-v138.js',location.href)),timer=setTimeout(()=>{w.terminate();reject(Error('Full stage geometry preparation timed out'));},90000);
     function done(){clearTimeout(timer);w.terminate();}
     w.onmessage=e=>{done();if(e.data?.ok)resolve(e.data.a);else reject(Error(e.data?.error||'Full stage geometry failed'));};
     w.onerror=e=>{done();reject(Error(e.message||'Full stage worker failed'));};w.postMessage({stage,data:payload});
@@ -9359,7 +9530,8 @@ function coverage(d,near,far){
 const textureSets={"common":{"peopleMap":"scenery/fans-add49c8d852fa6.webp","vergeMap":(typeof location!=="undefined"&&new URLSearchParams(location.search).get("procTrees")!=="0"?"ph-verge-ferns-v110-d9b27470b51e6759.webp":"scenery/tufts-bb29308ff82cc119.webp"),"rockMap":"scenery/stone-6a65085fccd80e.webp","shingleMap":"scenery/shingle-3f5f5cf461f030.webp","houseScan":"scenery/architecture-detail-ground-v66.webp"},"stages":{"fir":{"skyMap":"scenery/sky-fir-50f8ffaddf42a7.jpg","skyRadiance":"scenery/radiance-fir-bd5922c06500b9.png","roadScan":"scenery/worn_asphalt-b3806a37d4c7cd.jpg","groundMap":"scenery/leaves_forest_ground-93e26a4cdb258c.webp"},"fin":{"skyMap":"scenery/sky-fin-1fdccfc7c45db0.jpg","skyRadiance":"scenery/radiance-fin-16f8cd0ef9a1c6.png","roadScan":"scenery/gravel_road-3876f62cee93e7.jpg","groundMap":"scenery/aerial_grass_rock-dd6e57b77ce3d2.webp"},"por":{"skyMap":"scenery/sky-por-445ff3f44f3e83.jpg","skyRadiance":"scenery/radiance-por-34720c3359de80.png","roadScan":"scenery/gravelly_sand-76adbb7f6c2122.jpg","groundMap":"scenery/aerial_grass_rock-dd6e57b77ce3d2.webp"},"sar":{"skyMap":"scenery/sky-sar-b9f97342922448.jpg","skyRadiance":"scenery/radiance-sar-37d35f59402bc7.png","roadScan":"scenery/rocky_trail_02-9ccf4592ef94ac.jpg","groundMap":"scenery/dry_ground_rocks-93b2e436351d10.webp"},"alp":{"skyMap":"scenery/sky-alp-bb16ae47408209.jpg","roadScan":"scenery/worn_asphalt-b3806a37d4c7cd.jpg","groundMap":"scenery/stone-6a65085fccd80e.webp"},"swe":{"skyMap":"scenery/sky-swe-9995ec58883e95.jpg","skyRadiance":"scenery/radiance-swe-0e2b82f183ddf9.png","roadScan":"scenery/snow_04-8961135a63822c.jpg","groundMap":"scenery/snow_03-32f93f1a0835c1.webp"},"ger":{"skyMap":"scenery/sky-ger-b1f4138add7307.jpg","skyRadiance":"scenery/radiance-ger-e2e597c1dfd883.png","roadScan":"scenery/worn_asphalt-b3806a37d4c7cd.jpg","groundMap":"scenery/aerial_grass_rock-dd6e57b77ce3d2.webp"},"wal":{"skyMap":"scenery/sky-wal-badf11ae6e2392.jpg","skyRadiance":"scenery/radiance-wal-62d21dedebc44e.png","roadScan":"scenery/brown_mud_rocks_01-c45abe0b8ceddc.jpg","groundMap":"scenery/aerial_grass_rock-dd6e57b77ce3d2.webp"}}};
 function maps(stage){
  const k=stage?.typ||"fir";
- const selectedMaps={...textureSets.common,...textureSets.stages[k],groundMap:"openworld/terrain-variety-v129.webp",...(stage?.world?{roadScan:"openworld/world-surfaces-cc0-v66.webp",houseScan:"scenery/architecture-detail-cc0-v63.webp"}:{})};if(stage?.fullWrc)selectedMaps.skyMap="openworld/world-skylight-five-v63.png";return stage?.world?RallyWorldLightingV63.maps(selectedMaps):selectedMaps;
+ const selectedMaps={...textureSets.common,...textureSets.stages[k],groundMap:"openworld/terrain-variety-v129.webp",...(stage?.world?{roadScan:"openworld/world-surfaces-cc0-v66.webp",houseScan:"scenery/architecture-detail-cc0-v63.webp"}:{})};if(stage?.fullWrc)selectedMaps.skyMap="openworld/world-skylight-five-v63.png";
+  if(stage&&["germany-ss12","germany-ss13","panzerplatte"].includes(stage.id))selectedMaps.roadScan="scenery/gravel_concrete_02-66e536756ea077.jpg";return stage?.world?RallyWorldLightingV63.maps(selectedMaps):selectedMaps;
 }
 // Sun vector in game space, skylight in shadow, direct gain, aerial tint,
 // extinction, panorama rotation. The overcast stages use a broad high light.
@@ -9866,14 +10038,15 @@ vec3 rwVarietyBounceV129(vec2 p,int tile){
 const terrainStageBaseV129={fir:1,fin:0,por:0,sar:15,alp:2,swe:3,ger:0,wal:0};
 const terrainStageChoicesV129={fir:[6,14,7],fin:[4,5,6],por:[4,5,10],sar:[10,8,9],alp:[9,7,13],swe:[12,13,9],ger:[4,5,6],wal:[4,6,8]};
 
-function roadShader(k){
+function roadShader(k,stage=null){
+ const panzer=k==="ger"&&!!stage&&["germany-ss12","germany-ss13","panzerplatte"].includes(stage.id);
  const tints={fir:[.209,.218,.23],fin:[.70,.625,.536],por:[.77,.661,.512],sar:[.746,.594,.413],
-  ger:[.292,.303,.312],swe:[.84,.885,.92],wal:[.354,.317,.27],alp:[.297,.301,.309]};
+  ger:panzer?[.48,.475,.452]:stage?.fullWrc&&stage.rallyId==="corsica"?[.359,.355,.337]:stage?.fullWrc&&stage.rallyId==="spain"?[.328,.324,.305]:[.292,.303,.312],swe:[.84,.885,.92],wal:[.354,.317,.27],alp:[.297,.301,.309]};
  const gravel=['por','fin','sar','wal'].includes(k);
  const wet=['fir','wal','alp','swe'].includes(k);
  const raining=k==='fir'||k==='wal';
  const width={fin:2.83,por:2.93,sar:2.72,ger:3.52,swe:3.09,wal:2.91,alp:3.07,fir:2.32}[k];
- const scale={fin:.418,por:.369,sar:.428,ger:.392,swe:.295,wal:.58,alp:.41,fir:.52}[k];
+ const scale=panzer?.43:{fin:.418,por:.369,sar:.428,ger:.392,swe:.295,wal:.58,alp:.41,fir:.52}[k];
  const rutWeight={fin:'.135',por:'.094',sar:'.145',wal:'.24'}[k];
  const material={
  fir:`
@@ -9889,7 +10062,36 @@ function roadShader(k){
   c=mix(c,leaves*vec3(.72,.646,.55),spill*.82);
   c*=.95+.086*C.r;
  `,
- ger:`
+ ger:panzer?`
+  // RW_PANZERPLATTE_V138: the actual 2019 event's predominant rough concrete
+  // slabs plus occasional patched asphalt. The packed concrete scan uses
+  // R/B normal and G albedo/AO, at metre-correct scale.
+  float region=sin(p.y*.018+.45*sin(p.y*.0047+2.1))*.5+.5;
+  float brokenRegion=smoothstep(.21,.43,.76*region+.24*large.r);
+  float slabConcrete=.48+.52*brokenRegion;
+  float lane=step(0.,p.x);
+  // Stable lane-specific long joints, lightly staggered transverse joints,
+  // subtle edge spalls. Integrated pixel footprint prevents distant shimmer.
+  float shifted=p.y+.78*lane+.090*sin(p.y*.29)+.034*(rough.r-.5);
+  float slabIndex=floor(shifted/5.65);
+  float seamY=abs(mod(shifted+2.825,5.65)-2.825);
+  float seamX=abs(p.x+.045*(rough.g-.5));
+  float seamW=max(.018,max(abs(mdx.y),abs(mdy.y))+.12*footprintM);
+  float joint=rwPaveBand102(seamY,.038+.025*(rough.b-.5),seamW);
+  float longJoint=rwPaveBand102(seamX,.032,max(.018,max(abs(mdx.x),abs(mdy.x))+.10*footprintM));
+  float slabTone=fract(sin(slabIndex*17.327+lane*7.719)*42758.5453);
+  vec3 cement=vec3(.55,.542,.514)*(.86+.30*scan.g+.15*chips.g+.18*(slabTone-.5));
+  vec3 binder=c*(.54+.12*variation);
+  c=mix(binder,cement,slabConcrete*.92);
+  float seal=max(joint,longJoint*.78)*slabConcrete;
+  float spall=max(0.,1.-smoothstep(.026,.082+.047*rough.r,seamY))*smoothstep(.51,.78,chips.g)*slabConcrete*(1.-seal);
+  c=mix(c,vec3(.305,.287,.252)*(.76+.24*rough.b),seal*.82);
+  c*=1.-.15*spall-.09*swept*slabConcrete;
+  float shoulder=smoothstep(.75,1.025,edge+.09*(rough.g-.5));
+  c=mix(c,chippings*vec3(.62,.59,.55),shoulder*.31);
+  water=.00;
+  smoothFilm=.05;
+ `:`
   // Continuous weathered bitumen based on the supplied WRC onboard reference.
   // No longitudinal centre joint, periodic transverse joints or per-slab IDs.
   float resurfaced=smoothstep(.36,.64,C.g+.12*(rough.g-.49));
@@ -9975,7 +10177,7 @@ float rwPaveBand102(float offset,float halfWidth,float pixelWidth){
 uniform mat4 mirror;
 uniform int passKind;
 out vec4 pixel;
-${sceneryLight(k)}
+${sceneryLight(k,!!stage?.fullWrc)}
 ${carShadowGLSL}
 ${raining?`
  ${RallyRoadWaterV102.glsl}
@@ -10514,7 +10716,7 @@ function terrainMaterial(k,fullWrc=false,region="",mappedCover=false){
    c=mix(c,landSample*vec3(.91,1.13,.88)*(.68+.28*detailLum),.24*turfMask*(1.-steep));
   `}
   ${mappedCover&&k!=="swe"?`
-   float mappedCanopy136=clamp(C.r,0.,1.)*faciesBank;
+   float mappedCanopy136=(clamp(C.r,0.,1.)*(1.-smoothstep(1.,1.24,C.r)))*faciesBank;
    vec3 forestBed136=mix(vec3(.095,.075,.040),vec3(.245,.205,.112),soilLum)*(.78+.39*detailLum);
    c=mix(c,forestBed136,mappedCanopy136*.58*(1.-steep*.85));
   `:""}
@@ -10722,14 +10924,14 @@ function terrainMaterial(k,fullWrc=false,region="",mappedCover=false){
   vec3 paleStone136=rwPhotograph*vec3(.98,.96,.9)*(.87+.18*mineral);
   vec3 coldDuff136=mix(vec3(.177,.125,.077),vec3(.38,.32,.205),soilLum);
   c=mix(c,coldDuff136,.34*(1.-strata136)*faciesBank);
-  c=mix(c,paleStone136,.78*faciesBank*strata136*${mappedCover?"(1.-.72*clamp(C.r,0.,1.))":"1."});
+  c=mix(c,paleStone136,.78*faciesBank*strata136*${mappedCover?"(1.-.72*(clamp(C.r,0.,1.)*(1.-smoothstep(1.,1.24,C.r))))":"1."});
   `:""}
   ${mappedCover&&k!=="swe"?`
   // V137 class-coherent verge: forest floor survives later meadow
   // overwrites. Use scanned albedo already sampled, with measured land-cover
   // weights and broad organic exposure; pixels do not select new textures.
   float rw137land=smoothstep(1.4,7.5,abs(uv.x))*(1.-smoothstep(150.,260.,d));
-  float rw137tree=clamp(C.r,0.,1.);
+  float rw137tree=(clamp(C.r,0.,1.)*(1.-smoothstep(1.,1.24,C.r)));
   float rw137green=smoothstep(.25,.72,.67*rw137tree+.22*fw+.11*coarse);
   vec3 rw137duff=mix(vec3(.145,.102,.052),vec3(.31,.235,.136),smoothstep(.18,.78,soilLum));
   vec3 rw137moss=mix(vec3(.11,.17,.068),vec3(.28,.35,.145),coarse);
@@ -10745,7 +10947,7 @@ function terrainMaterial(k,fullWrc=false,region="",mappedCover=false){
   if(rw135far>.002){
    vec2 q=P.xy;
    float field=rw135Noise(q/320.)*.68+rw135Noise(q/109.+vec2(9.,-4.))*.32;
-   float canopyPatchV135=${mappedCover?"1.-clamp(C.r,0.,1.)":"smoothstep(.31,.66,field)"};
+   float canopyPatchV135=${mappedCover?"1.-(clamp(C.r,0.,1.)*(1.-smoothstep(1.,1.24,C.r)))":"smoothstep(.31,.66,field)"};
    float crown=rw135Noise(q/13.5+vec2(5.,21.));
    float crown2=rw135Noise(q/37.+vec2(-8.,6.));
    float detailGate=1.-smoothstep(3.,14.,max(length(dFdx(q)),length(dFdy(q))));
@@ -10755,7 +10957,7 @@ function terrainMaterial(k,fullWrc=false,region="",mappedCover=false){
    vec3 forest=cover*(.71+.43*crowns)*rw137stand;
    vec3 exposedRock=detail*vec3(1.12,1.03,.87)*(.60+.48*crown2);
    exposedRock*=mix(.78,1.16,smoothstep(.27,.75,field));
-   float rocky=smoothstep(.30,.75,.58*steep+.34*rwAtlasRock+.15*(field-.5)+${alpineDry?".22":".0"})*${mappedCover?"(1.-.80*clamp(C.r,0.,1.))":"1."};
+   float rocky=smoothstep(.30,.75,.58*steep+.34*rwAtlasRock+.15*(field-.5)+${alpineDry?".22":".0"})*${mappedCover?"(1.-.80*(clamp(C.r,0.,1.)*(1.-smoothstep(1.,1.24,C.r))))":"1."};
    c=mix(c,mix(forest,exposedRock,rocky),rw135far*.92);
    ${mappedCover?`
    // Mapped distant lakes are decorative surfaces; physical/route data unchanged.
@@ -10766,6 +10968,24 @@ function terrainMaterial(k,fullWrc=false,region="",mappedCover=false){
    phMaterialRoughness=mix(phMaterialRoughness,.24,mappedWater136*.80);
    `:""}
   }
+  `:""}
+  ${mappedCover&&["germany","spain","portugal"].includes(region)?`
+   float croppedV138=smoothstep(1.28,2.65,C.r);
+   float dwV138=max(length(dFdx(P.xy)),length(dFdy(P.xy)));
+   if(croppedV138>.001){
+    vec2 tileV138=floor(P.xy/64.),localV138=P.xy-tileV138*64.;
+    float axisV138=mod(tileV138.x*17.+tileV138.y*31.,4.)*.7853981634;
+    vec2 sideV138=vec2(-sin(axisV138),cos(axisV138));
+    float rowV138=dot(localV138-32.,sideV138)/3.2;
+    float edgeV138=smoothstep(1.,5.,min(min(localV138.x,localV138.y),min(64.-localV138.x,64.-localV138.y)));
+    float stripeV138=1.-smoothstep(.16,.34,abs(fract(rowV138+.5)-.5));
+    float crispV138=1.-smoothstep(.17,.93,dwV138);
+    float ridgeV138=(mix(.51,stripeV138,crispV138*edgeV138));
+    vec3 fieldEarthV138=mix(vec3(.29,.235,.15),vec3(.58,.49,.33),soilLum)*(.76+.34*detailLum);
+    vec3 fieldGrowthV138=mix(vec3(.22,.31,.10),vec3(.48,.49,.22),coarse)*(.78+.32*detailLum);
+    vec3 fieldV138=mix(fieldEarthV138,fieldGrowthV138,ridgeV138*.72);
+    c=mix(c,fieldV138,croppedV138*(.55+.20*edgeV138)*(1.-.58*steep));
+   }
   `:""}
 
  `;
@@ -10943,7 +11163,7 @@ function shade(program,src,stage){
  // fallback can still be compiled independently by the legacy shader check.
  if(program==="Cockpit")return src.replace("// FIR_CABIN_STAGE_PROFILE",
   "#define FIR_CABIN_STAGE_LIGHT 1\n"+sceneryLight(k,!!stage?.fullWrc)+"\nconst bool cabinNight="+(night?"true":"false")+";");
- if(program==="Asphalt")return roadShader(k);
+ if(program==="Asphalt")return roadShader(k,stage);
  if(program==="Clouds")return `#version 300 es
 precision highp float;
 in vec3 ray;
@@ -13139,6 +13359,15 @@ void main(){
  float metalness=wheelAlloy?${id==="works"?".645":"0."}:wheelRotor?.80:metal?.84:part==18?.16:0.;
  ${id==="supra"?`if(part==17){rough=mix(.18,.36,mud);metalness=.20;}if(part==23){rough=.18;metalness=0.;}if(part==24||part==25){rough=.34;metalness=.68;}if(part==26){rough=.79;metalness=0.;}if(part==27){rough=.24;metalness=.30;}if(part==28){rough=.40;metalness=.64;}`:""}
  vec3 dirt=mix(${vec(splatter)},vec3(.76,.82,.87),soilState.w)*(.78+.42*fine.r);
+ // V138: the same retained road deposits now distinguish wet dirty slush
+ // close to the contact patch from faint, pale powder on higher panels.
+ // No change to tyre transport/snow state or the original rain-only paint.
+ if(soilState.w>.005){
+   float dirtySlush=clamp(.28+.34*low+.23*wake+.15*(1.-cloud.g),0.,1.);
+   vec3 frozenGrit=mix(vec3(.79,.82,.85),vec3(.49,.47,.43),dirtySlush);
+   frozenGrit*=.81+.27*fine.g+.13*cloud.r;
+   dirt=mix(dirt,frozenGrit,soilState.w);
+ }
  vec3 albedo=linearColour(mix(tint,dirt,mud));
  float localAO=clamp(.13+.99*irradiance,.17,1.);
  // Real vertex occlusion and wheel-arch height, not a screen-space vignette.
@@ -13149,13 +13378,31 @@ void main(){
  // airflow scours the nose and engine heat clears the bonnet first.
  float rwSnowM=0.;
  if(rwSnowCar.x>.004&&paint){
-  float up=smoothstep(.50,.90,normalize(N).z);
+  // Body-local upward normals retain the snow deposit on the same panel
+  // through suspension pitch/roll. V113's accumulation, speed scouring and
+  // thermal melting remain unchanged; only the rendered deposit is refined.
+  vec3 snowNormal=normalize(transpose(mat3(body))*normalize(N));
+  float up=smoothstep(.50,.90,snowNormal.z);
   float nose=smoothstep(-.40,1.60,rest.y),bonnet=smoothstep(.70,1.20,rest.y);
   float cover=rwSnowCar.x*(1.-.65*rwSnowCar.y*nose)*(1.-.75*rwSnowCar.z*bonnet);
-  float clump=.68*rwSnowNoise(rest.xy*5.3)+.32*rwSnowNoise(rest.xy*19.);
-  rwSnowM=up*smoothstep(-.05,.09,cover*1.15-clump);
-  albedo=mix(albedo,vec3(.90,.94,1.0)*(.88+.20*rwSnowNoise(rest.xy*63.)),rwSnowM);
-  rough=mix(rough,.90,rwSnowM);metalness*=1.-rwSnowM;blueBody*=1.-rwSnowM;
+  // Wind smooths the leading edges and leaves irregular downwind grains.
+  // Work at metres in the original body coordinates, not camera pixels.
+  float coarse=rwSnowNoise(rest.xy*vec2(6.1,4.3)+vec2(.15,.91));
+  float broken=rwSnowNoise(rest.xy*vec2(24.,18.));
+  float grains=rwSnowNoise(rest.xy*63.);
+  float clump=.63*coarse+.29*broken+.08*grains;
+  float signal=cover*1.15-clump;
+  float edgeAA=clamp(fwidth(signal)*.75,.0,.09);
+  float deposit=smoothstep(-.18-edgeAA,.19+edgeAA,signal);
+  float powder=smoothstep(-.21,.08,signal)*(.13+.22*grains)*smoothstep(.005,.22,cover);
+  // Dense clumps acquire a soft powder fringe and resolved crystal texture;
+  // the paint still reads through a thin deposit rather than a white sticker.
+  rwSnowM=up*clamp(deposit*.89+powder*(1.-deposit),0.,1.);
+  float dense=smoothstep(.04,.26,signal);
+  vec3 snowTint=mix(vec3(.57,.63,.68),vec3(.77,.80,.84),dense);
+  snowTint*=.89+.09*grains+.10*fine.g;
+  albedo=mix(albedo,snowTint,rwSnowM);
+  rough=mix(rough,mix(.73,.92,dense),rwSnowM);metalness*=1.-rwSnowM;blueBody*=1.-rwSnowM;
  }
  // Keep diffuse/coat energies distinct: diffuse uses both sky and floor
  // bounce, whereas the glossy coat mirrors the REAL local scenery.

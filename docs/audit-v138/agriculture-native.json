@@ -1,0 +1,25 @@
+{
+  "scene": "Germany / Stein und Wein / 18816m",
+  "resolution": [
+    800,
+    450
+  ],
+  "changedPixels": 42305,
+  "changedAbove4": 37201,
+  "newBluePixelsInVineyardCrop": 0,
+  "drawCalls": {
+    "before": {
+      "drawBuffers": 2,
+      "drawElements": 298,
+      "drawArraysInstanced": 90,
+      "drawArrays": 30
+    },
+    "after": {
+      "drawBuffers": 2,
+      "drawElements": 305,
+      "drawArraysInstanced": 90,
+      "drawArrays": 30
+    }
+  },
+  "notes": "Actual V137/candidate runtime draw stream, native OpenGL ES 3.2 llvmpipe, no physical PC FPS claim. Both 25 programs linked; no GL errors. Crop channel >1.28 disjoint from negative water threshold. No new texture samplers."
+}
