@@ -1,0 +1,55 @@
+{
+  "same_camera_vp_eye_info_max_difference": 0,
+  "native_renderer": "llvmpipe OpenGL ES 3.2, software; not physical FPS",
+  "programs_linked": 28,
+  "commands": [
+    8664,
+    8686
+  ],
+  "gl_errors": 0,
+  "actual_changed_pixels": 56199,
+  "pixels_over_3": 49019,
+  "pixels_over_15": 32074,
+  "mean_rgb_difference": 8.572932581018518,
+  "upper_120_rows_mean_difference": 25.684361979166667,
+  "foreground_road_max_difference": 4.0,
+  "approx_sky_boundary_changed_pixels": 12523,
+  "approx_max_vertical_sky_change_pixels": 29,
+  "resident_tiles": [
+    293,
+    293
+  ],
+  "resident_quads": [
+    97854,
+    97854
+  ],
+  "resident_bytes": [
+    17862040,
+    17862040
+  ],
+  "low_page_alloc_bytes": [
+    3015168,
+    3015168
+  ],
+  "world_draws": [
+    29,
+    30
+  ],
+  "all_indexed_triangle_submissions": [
+    1812081,
+    1827924
+  ],
+  "terrain_indexed_triangle_submissions": [
+    716628,
+    732116
+  ],
+  "fromWorkers": [
+    293,
+    293
+  ],
+  "sync_fallback": [
+    0,
+    0
+  ],
+  "publication": "not published; isolated Highland pilot only"
+}

@@ -2,7 +2,7 @@
    Adapter simulates browser CacheStorage and offline network, not hardware. */
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),crypto=require('node:crypto'),assert=require('node:assert/strict');
-module.exports=async function verifyOffline(real){
+module.exports=async function verifyOffline(real,expectedStage="fafe"){
  let checks=0;const check=(x,m)=>{assert.ok(x,m);checks++};
  const dist=path.resolve('dist'),html=fs.readFileSync(path.join(dist,'index.html'),'utf8'),entry=html.match(/<script src="(rally-[a-f0-9]{16}\.js)"/)[1];
  const shellName=html.match(/<script src="(fullscreen-shell-v\d+\.js)"/)[1],pwaName=html.match(/<script src="(pwa-v\d+\.js)"/)[1],swName=fs.readFileSync(path.join(dist,pwaName),'utf8').match(/(sw-v\d+\.js)\?entry=/)[1];
@@ -32,17 +32,17 @@ module.exports=async function verifyOffline(real){
  check(!fetched.some(x=>x.includes('/assets/')),'does not preload entire world');
  await nav('?stage=fafe','outer');await nav('?stage=fafe','child');
  const description={...real,urls:real.urls.map(x=>url(new URL(x).pathname.slice(1)+new URL(x).search))};
- check(description.stage==='fafe'&&description.urls.length>10,'real stage descriptor from loaded V117 game');
+ check(description.stage===expectedStage&&description.urls.length>10,'real stage descriptor from loaded V117 game');
  await dispatch('message',{source:{id:'child',postMessage:m=>messages.push(m)},data:{type:'rally-offline-publish',entry,visit:description}});
  check(messages.at(-1)?.ready,'complete actual drive committed');
  online=false;
  for(const id of ['outer','child']){
-  const r=await follow('?stage=fafe',id),h=await r.text();
+  const r=await follow('?stage='+expectedStage,id),h=await r.text();
   check(r.status===200&&h.includes(entry)&&h.includes(shellName),'outer and child resolve exact same cached complete game');
   check((await file(shellName,id)).ok&&(await file(pwaName,id)).ok,'offline shell scripts resolved for both clients');
   for(const u of description.urls)check((await file(u,id)).ok,'real saved drive asset '+u);
  }
  const missing=await follow('?stage=panzerplatte','child');check(missing.status===503&&(await missing.text()).includes('Available offline'),'offline unavailable route preserves explicit choices');
- console.log('PASS',checks,'actual V117 SW precache, same-index offline host/child and real Fafe bundle checks');
+ console.log('PASS',checks,'actual V117 SW precache, same-index offline host/child and real selected stage bundle checks');
  return checks
 };

@@ -4,7 +4,7 @@
 
 *Hero illustration is photorealistic concept art; the gameplay and garage images below are actual engine renders.*
 
-**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=139)** · Desktop and mobile
+**[Play Rally World](https://fir-pass-rally.benclawbot.chatgpt.site/?v=140)** · Desktop and mobile
 
 Explore a 576 km² open world based on the supplied map's traced road network, or race 80 full-length reconstructed special stages from nine historical WRC rallies, or keep the eight short practice stages. Formerly Fir Pass Rally; the original public URL remains valid.
 
@@ -998,3 +998,6 @@ Menu music: **Nightly Build Sprint** by Neon Husky, produced by Kristian Arvidss
 
 ### V108 — real-time optimization audit
 Conservative range culling, optional world terrain multi-draw, pooled foliage worklists and narrowly scoped dead-code removal, without changing approved graphics or sound. All twelve techniques, their current implementation and quality guardrails are documented in [the game-performance skill](skills/game-performance/SKILL.md); see [V108 validation](docs/audit-v108/README.md). Previous immutable builds remain available.
+
+### V140 audit
+Measured Highland erosion pilot, nine additional Copernicus stage elevations, improved Corsica road/ground light, and long-stage ghost save. See [verified audit](docs/audit-v140/README.md).

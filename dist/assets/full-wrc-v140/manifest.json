@@ -1,0 +1,101 @@
+{
+  "portugal-ss03": {
+    "path": "assets/full-wrc-v140/portugal-ss03.json.gz",
+    "sha256": "ce82c1fdcbcd8602df80e2f2382ba50a5a4af6c614989deb3ef991dcc8dca034",
+    "bytes": 123479,
+    "width": 418,
+    "height": 390,
+    "spacingM": 35,
+    "coverage": 1,
+    "source": "Copernicus GLO-30 DSM 2021 release / AWS Open Data Cloud Optimized GeoTIFF, 35m visual-only lattice, 1m quantization, not bare-earth LiDAR",
+    "attribution": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved."
+  },
+  "portugal-ss02": {
+    "path": "assets/full-wrc-v140/portugal-ss02.json.gz",
+    "sha256": "f566608b4c6dd1726a7ed28ca947861ae37172d31133c3a7c689ce7a67cc3fb2",
+    "bytes": 150284,
+    "width": 523,
+    "height": 376,
+    "spacingM": 35,
+    "coverage": 1,
+    "source": "Copernicus GLO-30 DSM 2021 release / AWS Open Data Cloud Optimized GeoTIFF, 35m visual-only lattice, 1m quantization, not bare-earth LiDAR",
+    "attribution": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved."
+  },
+  "portugal-ss10": {
+    "path": "assets/full-wrc-v140/portugal-ss10.json.gz",
+    "sha256": "0780e1586445952c9ba3ca63f04e07d32e8221580502951620ee169388cea9d6",
+    "bytes": 192637,
+    "width": 451,
+    "height": 569,
+    "spacingM": 35,
+    "coverage": 1,
+    "source": "Copernicus GLO-30 DSM 2021 release / AWS Open Data Cloud Optimized GeoTIFF, 35m visual-only lattice, 1m quantization, not bare-earth LiDAR",
+    "attribution": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved."
+  },
+  "portugal-ss08": {
+    "path": "assets/full-wrc-v140/portugal-ss08.json.gz",
+    "sha256": "8731ee9f7bb247225967e39da1f668857e4f9c4b49dad290b63197e91de21068",
+    "bytes": 176644,
+    "width": 505,
+    "height": 470,
+    "spacingM": 35,
+    "coverage": 1,
+    "source": "Copernicus GLO-30 DSM 2021 release / AWS Open Data Cloud Optimized GeoTIFF, 35m visual-only lattice, 1m quantization, not bare-earth LiDAR",
+    "attribution": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved."
+  },
+  "spain-ss15": {
+    "path": "assets/full-wrc-v140/spain-ss15.json.gz",
+    "sha256": "4787869529bf017247c23f64bb52e7f9f7208de841edb0266a96d97347c882e7",
+    "bytes": 146274,
+    "width": 525,
+    "height": 372,
+    "spacingM": 35,
+    "coverage": 1,
+    "source": "Copernicus GLO-30 DSM 2021 release / AWS Open Data Cloud Optimized GeoTIFF, 35m visual-only lattice, 1m quantization, not bare-earth LiDAR",
+    "attribution": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved."
+  },
+  "spain-ss14": {
+    "path": "assets/full-wrc-v140/spain-ss14.json.gz",
+    "sha256": "70b79475d7a74f8e18af77e08701fcbf19bd22304bac2aad07add260d1556843",
+    "bytes": 133255,
+    "width": 425,
+    "height": 416,
+    "spacingM": 35,
+    "coverage": 1,
+    "source": "Copernicus GLO-30 DSM 2021 release / AWS Open Data Cloud Optimized GeoTIFF, 35m visual-only lattice, 1m quantization, not bare-earth LiDAR",
+    "attribution": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved."
+  },
+  "germany-ss02": {
+    "path": "assets/full-wrc-v140/germany-ss02.json.gz",
+    "sha256": "5ecb5a6a54c839417ac0f43ea06930fa7deb43ae0bd1c820f70505babbaa97bd",
+    "bytes": 111215,
+    "width": 371,
+    "height": 432,
+    "spacingM": 35,
+    "coverage": 1,
+    "source": "Copernicus GLO-30 DSM 2021 release / AWS Open Data Cloud Optimized GeoTIFF, 35m visual-only lattice, 1m quantization, not bare-earth LiDAR",
+    "attribution": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved."
+  },
+  "germany-ss16": {
+    "path": "assets/full-wrc-v140/germany-ss16.json.gz",
+    "sha256": "874bb6ce674de2f098160497549f8cbaf8cf2cd68bf3f72a39e7f494b0d2b9ea",
+    "bytes": 131072,
+    "width": 466,
+    "height": 410,
+    "spacingM": 35,
+    "coverage": 1,
+    "source": "Copernicus GLO-30 DSM 2021 release / AWS Open Data Cloud Optimized GeoTIFF, 35m visual-only lattice, 1m quantization, not bare-earth LiDAR",
+    "attribution": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved."
+  },
+  "wales-ss12": {
+    "path": "assets/full-wrc-v140/wales-ss12.json.gz",
+    "sha256": "13486d02cf83c9546148cce4d2c13283b6d24543eda853e3f4157896d0a9e21b",
+    "bytes": 129695,
+    "width": 453,
+    "height": 452,
+    "spacingM": 35,
+    "coverage": 1,
+    "source": "Copernicus GLO-30 DSM 2021 release / AWS Open Data Cloud Optimized GeoTIFF, 35m visual-only lattice, 1m quantization, not bare-earth LiDAR",
+    "attribution": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved."
+  }
+}

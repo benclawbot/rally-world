@@ -1,0 +1,9 @@
+Rally World regional visual elevations (V140, nine selected WRC stages), derived and resampled from Copernicus WorldDEM-30.
+produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
+
+Neither the Licensor nor other legal entities responsible for the Copernicus programme or the delivery of its data are liable for use of this derived product. The data are provided as-is; no warranty of fitness, accuracy or historical fidelity. This visual-only 35m sample of a 30m DSM is not LiDAR or a surveyed driving surface. Original physical route data are unchanged; 80m visual fallback is retained.
+
+License and product: https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM
+Public 2021 COGs: https://registry.opendata.aws/copernicus-dem/
+DOI: https://doi.org/10.5270/ESA-c5d3d65
+Accessed 2027-01-02.

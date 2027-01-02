@@ -40,11 +40,11 @@ assert.equal(c.validTrace({...g,rows:[[0,0,0,0],[1,1,0,0]]},'fafe','works',stage
 assert.equal(c.validTrace(g,'ouninpohja','works',stage.length),false);assert.ok(c.interpolate(g.rows,40)[0]>900);
 const splits=JSON.parse([...store].find(([k])=>k.includes('.splits.'))[1]);assert.equal(splits.splits.length,3);assert.ok(Math.abs(splits.splits[0]-25)<.015);
 location.search='?recce=1&stage=fafe';car.done=false;car.d=300;car.clock=0;c.begin(car);assert.ok(c.isRecce(car));assert.ok(c.input(car,{gas:1,brake:0}).gas===0);assert.ok(c.note(car,false,'Tightens'));assert.ok(c.note(car,true));assert.ok(c.note(car,false,'Crest'));car.done=true;assert.equal(c.finish(car),true);assert.match(JSON.stringify([...store]),/Crest/);
-location.search='';const next=c.startChamp(S.all);assert.match(next,/champ=/);const champ=JSON.parse(store.get('rallyWorld.career.v124.champ'));location.search='?champ='+champ.id;
-for(const ss of S.all)c.champScore(champ,ss,ss.length/34,true);
+const legacyStages=S.all.filter(s=>!s.fullWrc);location.search='';const next=c.startChamp(legacyStages);assert.match(next,/champ=/);const champ=JSON.parse(store.get('rallyWorld.career.v124.champ'));location.search='?champ='+champ.id;
+for(const ss of legacyStages)c.champScore(champ,ss,ss.length/34,true);
 assert.equal(c.standing(champ)[0][0],'YOU');assert.equal(c.standing(champ)[0][1],203);
 c.champScore(champ,S.all[0],999,false);assert.equal(c.standing(champ)[0][1],203);
-const bad={stages:S.all.map(s=>s.id),results:{}};c.champScore(bad,S.all[0],0,false);assert.equal(c.standing(bad).find(a=>a[0]==='YOU')[1],0);
+const bad={stages:legacyStages.map(s=>s.id),results:{}};c.champScore(bad,S.all[0],0,false);assert.equal(c.standing(bad).find(a=>a[0]==='YOU')[1],0);
 location.search='';car.done=false;car.d=car.clock=0;c.begin(car);const n=120000,start=performance.now();for(let i=0;i<n;i++){car.clock=i/120;car.d=stage.length*((i%7000)/7000);c.tick(car)}const elapsed=performance.now()-start;
 console.log('PASS',gates,'endurance gates; ghost PB/reject interrupted/import format/splits; recce notes/no ranked writes; championship 8-stage/Power Stage/no duplicate/DNF; '+(elapsed/n*2).toFixed(5)+' ms career tick per 60Hz frame (Node CPU fixture; no hardware FPS claim)');
 

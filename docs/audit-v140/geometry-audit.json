@@ -1,0 +1,1566 @@
+[
+  {
+    "id": "portugal-ss03",
+    "exactCourse": true,
+    "exactRoadShoulderSHA": "fa18ca0a6a35eb0445a59335f3b7ae84c83237e6852e60c5a37933c3361a9ed1",
+    "exactFallbackGeometry": true,
+    "physicsChecks": 1573,
+    "nearRenderedHeightChecks": 934,
+    "farDetailMAE": 8.320440225208145,
+    "farDetailMax": 43.641394947820174,
+    "old": {
+      "road": "fa18ca0a6a35eb0445a59335f3b7ae84c83237e6852e60c5a37933c3361a9ed1",
+      "earth": "0daad3fc03eca69a6805c8e510ccf24cee780790d52de10271e1fe787313f4fd",
+      "grove": "b78b97ccf4c006771a9b1d74685a614b1ca480f2a44664cdd16235171d19798d",
+      "ranges": "c160e6b8f632c149f6ac7437ed226f7c4e068d8322998e19f8d002b549065482",
+      "stats": {
+        "tiles": 7575,
+        "vertices": 634252,
+        "trees": 10445,
+        "dem": true,
+        "highResVisualDEM": false,
+        "refinedDSMCells": 0,
+        "mappedSettlementsV138": [],
+        "agricultureV138": {
+          "vinePlots": 0,
+          "vines": 0,
+          "olivePlots": 0,
+          "olives": 0,
+          "postCount": 0,
+          "minClearance": 999,
+          "maxSeatError": 0,
+          "plotStations": []
+        }
+      },
+      "ms": 2444.3889440000003,
+      "memMB": 298
+    },
+    "new": {
+      "road": "fa18ca0a6a35eb0445a59335f3b7ae84c83237e6852e60c5a37933c3361a9ed1",
+      "earth": "716154155500fa86cc6342df033bbc2c6e23e5a770bcc70b774854b2a6ac63be",
+      "grove": "e6b2aeda5ca2bab27d2df7a35d591c463bab0bac1980636605083bd6f51d277b",
+      "ranges": "fc685ac3ad28895cd294d00c2c00487bc3d1f3a0057e8008248fd8e1566efdde",
+      "stats": {
+        "tiles": 7575,
+        "vertices": 656080,
+        "trees": 10445,
+        "dem": true,
+        "highResVisualDEM": true,
+        "refinedDSMCells": 62,
+        "mappedSettlementsV138": [],
+        "agricultureV138": {
+          "vinePlots": 0,
+          "vines": 0,
+          "olivePlots": 0,
+          "olives": 0,
+          "postCount": 0,
+          "minClearance": 999,
+          "maxSeatError": 0,
+          "plotStations": []
+        }
+      },
+      "ms": 3040.3787500000008,
+      "memMB": 378
+    },
+    "deltaVertices": 21828,
+    "deltaPercent": 3.441534279750005
+  },
+  {
+    "id": "portugal-ss02",
+    "exactCourse": true,
+    "exactRoadShoulderSHA": "3ffdbc4eaac3ac56de260919fd2630489acceffedf878eb238424fc9616ae85d",
+    "exactFallbackGeometry": true,
+    "physicsChecks": 1573,
+    "nearRenderedHeightChecks": 894,
+    "farDetailMAE": 7.842639253777488,
+    "farDetailMax": 31.94867636908951,
+    "old": {
+      "road": "3ffdbc4eaac3ac56de260919fd2630489acceffedf878eb238424fc9616ae85d",
+      "earth": "e08d9badc7a9478ce0cc57153ece7e40472b2fcf676861fdb29dc73fd7464daa",
+      "grove": "f1f475c391d26ea980be5b3863603a1c443051d361a5830a4192121a341f3c84",
+      "ranges": "a0a8636b092ec42cc0dbe4ff9688c8518bca74e9f44f2c928d1be03914132854",
+      "stats": {
+        "tiles": 10785,
+        "vertices": 839896,
+        "trees": 17060,
+        "dem": true,
+        "highResVisualDEM": false,
+        "refinedDSMCells": 0,
+        "mappedSettlementsV138": [],
+        "agricultureV138": {
+          "vinePlots": 0,
+          "vines": 0,
+          "olivePlots": 0,
+          "olives": 0,
+          "postCount": 0,
+          "minClearance": 999,
+          "maxSeatError": 0,
+          "plotStations": []
+        }
+      },
+      "ms": 3328.635951,
+      "memMB": 413
+    },
+    "new": {
+      "road": "3ffdbc4eaac3ac56de260919fd2630489acceffedf878eb238424fc9616ae85d",
+      "earth": "1c4904f6ebe4facfedc9b0387e10c61ca0e1109e290d2afce7d50a97b4670b64",
+      "grove": "52af92c8e705344622e3192b50b80eef3867e8887560aac86836ec92d22cc59d",
+      "ranges": "b0a6beb9a704cd2d392c2ff5d40389c8315f75c3e812105cee791903dab6c6fa",
+      "stats": {
+        "tiles": 10785,
+        "vertices": 869932,
+        "trees": 17060,
+        "dem": true,
+        "highResVisualDEM": true,
+        "refinedDSMCells": 85,
+        "mappedSettlementsV138": [],
+        "agricultureV138": {
+          "vinePlots": 0,
+          "vines": 0,
+          "olivePlots": 0,
+          "olives": 0,
+          "postCount": 0,
+          "minClearance": 999,
+          "maxSeatError": 0,
+          "plotStations": []
+        }
+      },
+      "ms": 3829.9562929999993,
+      "memMB": 500
+    },
+    "deltaVertices": 30036,
+    "deltaPercent": 3.5761570480154687
+  },
+  {
+    "id": "portugal-ss10",
+    "exactCourse": true,
+    "exactRoadShoulderSHA": "6cdb3dcb92dff6eed24c47a9bd4a3e5742219b86650a7e47530d64673cd295b9",
+    "exactFallbackGeometry": true,
+    "physicsChecks": 1573,
+    "nearRenderedHeightChecks": 937,
+    "farDetailMAE": 8.050343582377259,
+    "farDetailMax": 35.60310749119864,
+    "old": {
+      "road": "6cdb3dcb92dff6eed24c47a9bd4a3e5742219b86650a7e47530d64673cd295b9",
+      "earth": "44f74d5a436f0753f1676abc062ff7b682f04ee5edd7e12474cfa62e873669ff",
+      "grove": "02be51cc232606dd54966b338ba2e5d1ff3d2a224622107e430ef8320840757c",
+      "ranges": "262e15f4d29291863b7c03da2b2b5115485b7ad73c33d1a9fe307357b2fbda2e",
+      "stats": {
+        "tiles": 15699,
+        "vertices": 1560808,
+        "trees": 34891,
+        "dem": true,
+        "highResVisualDEM": false,
+        "refinedDSMCells": 0,
+        "mappedSettlementsV138": [
+          {
+            "x": -5048.241612103492,
+            "y": -7536.762818627777,
+            "height": -69.30623632988737,
+            "scale": 1.086972623834613,
+            "station": 20320,
+            "landCover": 0.7177978247971201,
+            "relief": 2.1679292553691454,
+            "foundationDepth": 2.5879292553691453,
+            "roadClearance": 66.27067292378582,
+            "radius": 8.051013852700393
+          },
+          {
+            "x": -5040.37659715903,
+            "y": -7555.757656892331,
+            "height": -65.7076033476152,
+            "scale": 0.9572746110794308,
+            "station": 20321,
+            "landCover": 0.9511027865533492,
+            "relief": 1.7956510872342477,
+            "foundationDepth": 2.2156510872342476,
+            "roadClearance": 47.34577007360114,
+            "radius": 7.090363626132623
+          },
+          {
+            "x": -5091.856515255737,
+            "y": -7689.724444029771,
+            "height": -59.51332371924658,
+            "scale": 1.0542865553019305,
+            "station": 20382,
+            "landCover": 0.8907748557456324,
+            "relief": 2.3123270316355686,
+            "foundationDepth": 2.7323270316355686,
+            "roadClearance": 71.27759525736384,
+            "radius": 7.8089139278480255
+          },
+          {
+            "x": -600.3935560121978,
+            "y": 256.5164893690446,
+            "height": -62.520423016334966,
+            "scale": 0.9067442596789319,
+            "station": 654,
+            "landCover": 0.7062985822230964,
+            "relief": 2.1771165862544066,
+            "foundationDepth": 2.5971165862544066,
+            "roadClearance": 164.2060909595051,
+            "radius": 6.716094256153408
+          },
+          {
+            "x": -753.9048576315466,
+            "y": 145.11119993221237,
+            "height": -60.06229969872046,
+            "scale": 0.8718560671182014,
+            "station": 748,
+            "landCover": 0.7460372935859857,
+            "relief": 2.2258428863131314,
+            "foundationDepth": 2.6458428863131314,
+            "roadClearance": 123.82547736992956,
+            "radius": 6.457683588356445
+          }
+        ],
+        "agricultureV138": {
+          "vinePlots": 0,
+          "vines": 0,
+          "olivePlots": 0,
+          "olives": 0,
+          "postCount": 0,
+          "minClearance": 999,
+          "maxSeatError": 0,
+          "plotStations": []
+        }
+      },
+      "ms": 7213.1386109999985,
+      "memMB": 590
+    },
+    "new": {
+      "road": "6cdb3dcb92dff6eed24c47a9bd4a3e5742219b86650a7e47530d64673cd295b9",
+      "earth": "59629f51c0558a2d75ecc0138ce86da38ba1f0991f57746d4b89d6ed0ddb5c45",
+      "grove": "a80a4a75765134cb73f4e6695bdeafbc0168fe70c24bf7305838e1ce03eb0e37",
+      "ranges": "f7cf90e5ef133b43f2b7d1ad3445f6284470742c4fa864eb93edf0f8058cf98f",
+      "stats": {
+        "tiles": 15699,
+        "vertices": 1603156,
+        "trees": 34891,
+        "dem": true,
+        "highResVisualDEM": true,
+        "refinedDSMCells": 96,
+        "mappedSettlementsV138": [
+          {
+            "x": -5040.37659715903,
+            "y": -7555.757656892331,
+            "height": -65.7076033476152,
+            "scale": 0.9572746110794308,
+            "station": 20321,
+            "landCover": 0.9511027865533492,
+            "relief": 1.7956510872342477,
+            "foundationDepth": 2.2156510872342476,
+            "roadClearance": 47.34577007360114,
+            "radius": 7.090363626132623
+          },
+          {
+            "x": -5091.856515255737,
+            "y": -7689.724444029771,
+            "height": -59.51332371924658,
+            "scale": 1.0542865553019305,
+            "station": 20382,
+            "landCover": 0.8907748557456324,
+            "relief": 2.131965288393822,
+            "foundationDepth": 2.5519652883938218,
+            "roadClearance": 71.27759525736384,
+            "radius": 7.8089139278480255
+          },
+          {
+            "x": -5041.9172409016755,
+            "y": -7829.106386852286,
+            "height": -23.477639685825242,
+            "scale": 0.7980581347290562,
+            "station": 20533,
+            "landCover": 0.6989652963740196,
+            "relief": 1.4114237622534738,
+            "foundationDepth": 1.8314237622534737,
+            "roadClearance": 136.93368215751104,
+            "radius": 5.911075363882838
+          },
+          {
+            "x": -600.3935560121978,
+            "y": 256.5164893690446,
+            "height": -61.173569441294326,
+            "scale": 0.9067442596789319,
+            "station": 654,
+            "landCover": 0.7062985822230964,
+            "relief": 2.387989821121316,
+            "foundationDepth": 2.807989821121316,
+            "roadClearance": 164.2060909595051,
+            "radius": 6.716094256153408
+          },
+          {
+            "x": -731.2762207117512,
+            "y": 149.11008328202672,
+            "height": -58.84095435286294,
+            "scale": 0.8972707386750892,
+            "station": 743,
+            "landCover": 0.7385731701117181,
+            "relief": 2.3939361086951223,
+            "foundationDepth": 2.8139361086951222,
+            "roadClearance": 113.33467837182815,
+            "radius": 6.645925562698447
+          },
+          {
+            "x": -753.9048576315466,
+            "y": 145.11119993221237,
+            "height": -60.77454731807094,
+            "scale": 0.8718560671182014,
+            "station": 748,
+            "landCover": 0.7460372935859857,
+            "relief": 2.033775408848136,
+            "foundationDepth": 2.453775408848136,
+            "roadClearance": 123.82547736992956,
+            "radius": 6.457683588356445
+          }
+        ],
+        "agricultureV138": {
+          "vinePlots": 0,
+          "vines": 0,
+          "olivePlots": 0,
+          "olives": 0,
+          "postCount": 0,
+          "minClearance": 999,
+          "maxSeatError": 0,
+          "plotStations": []
+        }
+      },
+      "ms": 8855.211829,
+      "memMB": 631
+    },
+    "deltaVertices": 42348,
+    "deltaPercent": 2.71321008093244
+  },
+  {
+    "id": "portugal-ss08",
+    "exactCourse": true,
+    "exactRoadShoulderSHA": "7c92507c94628f8e1043d8bee3ea862fe77a65988edcfdf66085e16ce4d23ae9",
+    "exactFallbackGeometry": true,
+    "physicsChecks": 1573,
+    "nearRenderedHeightChecks": 868,
+    "farDetailMAE": 6.5252064945142525,
+    "farDetailMax": 27.118379582889844,
+    "old": {
+      "road": "7c92507c94628f8e1043d8bee3ea862fe77a65988edcfdf66085e16ce4d23ae9",
+      "earth": "225ee7089bbba53913bc56f29ecbb3242bc35ae7db8d3189e51c04282241e1d2",
+      "grove": "91d3200493bde0e987b1ea0ddd6c796a0bb97a242e320a74a81227b7b3ecd131",
+      "ranges": "c490b7676f42c5f478f037981fa75c0b01dcd474664f4548b5226ec0741402a7",
+      "stats": {
+        "tiles": 12665,
+        "vertices": 973820,
+        "trees": 12741,
+        "dem": true,
+        "highResVisualDEM": false,
+        "refinedDSMCells": 0,
+        "mappedSettlementsV138": [
+          {
+            "x": -96.15809509139635,
+            "y": -37.36754073141579,
+            "height": 6.066340143700805,
+            "scale": 0.7985576998392487,
+            "station": -50,
+            "landCover": 0.674024174642988,
+            "relief": 2.153184209412615,
+            "foundationDepth": 2.5731842094126147,
+            "roadClearance": 46.331633520594636,
+            "radius": 5.914775554241172
+          },
+          {
+            "x": -117.03950284377883,
+            "y": -41.729760065543715,
+            "height": 5.075050464728173,
+            "scale": 0.9805379757682182,
+            "station": -50,
+            "landCover": 0.7784005457868046,
+            "relief": 1.9872566388384523,
+            "foundationDepth": 2.407256638838452,
+            "roadClearance": 65.29667173593033,
+            "radius": 7.262671251240159
+          },
+          {
+            "x": -155.40114761668656,
+            "y": -83.87701862071734,
+            "height": 9.523739176871413,
+            "scale": 0.9170190095033075,
+            "station": -50,
+            "landCover": 0.8729982131991869,
+            "relief": 2.420716634044303,
+            "foundationDepth": 2.840716634044303,
+            "roadClearance": 120.62822239652574,
+            "radius": 6.792197509680855
+          },
+          {
+            "x": 7962.748181692395,
+            "y": -6813.764022013243,
+            "height": 187.05393904539335,
+            "scale": 0.9339820005265023,
+            "station": 20915,
+            "landCover": 0.7590559964039755,
+            "relief": 1.7419637915216981,
+            "foundationDepth": 2.161963791521698,
+            "roadClearance": 28.47612798869516,
+            "radius": 6.917839382085318
+          },
+          {
+            "x": 7972.734347532394,
+            "y": -6834.15928097531,
+            "height": 184.89023353573788,
+            "scale": 0.9954822312401332,
+            "station": 20926,
+            "landCover": 0.6649363557862326,
+            "relief": 0.673843943479767,
+            "foundationDepth": 1.443449282766485,
+            "roadClearance": 48.04812790990149,
+            "radius": 7.37336070669142
+          }
+        ],
+        "agricultureV138": {
+          "vinePlots": 0,
+          "vines": 0,
+          "olivePlots": 0,
+          "olives": 0,
+          "postCount": 0,
+          "minClearance": 999,
+          "maxSeatError": 0,
+          "plotStations": []
+        }
+      },
+      "ms": 5336.629966,
+      "memMB": 581
+    },
+    "new": {
+      "road": "7c92507c94628f8e1043d8bee3ea862fe77a65988edcfdf66085e16ce4d23ae9",
+      "earth": "578d6650e16ec0e6b605afeca594efce274e162c6cb5a9283a580f08e5b362bc",
+      "grove": "ca78335707e63a2d800638a7fc852e9043beb30695f3f5d747d1c981c3229ebe",
+      "ranges": "57949b6a43bed88808a1f093b43265d870ce582b47a725d91a849d6279a9a1ce",
+      "stats": {
+        "tiles": 12665,
+        "vertices": 1024788,
+        "trees": 12741,
+        "dem": true,
+        "highResVisualDEM": true,
+        "refinedDSMCells": 87,
+        "mappedSettlementsV138": [
+          {
+            "x": -96.15809509139635,
+            "y": -37.36754073141579,
+            "height": 6.066340143700805,
+            "scale": 0.7985576998392487,
+            "station": -50,
+            "landCover": 0.674024174642988,
+            "relief": 2.153184209412615,
+            "foundationDepth": 2.5731842094126147,
+            "roadClearance": 46.331633520594636,
+            "radius": 5.914775554241172
+          },
+          {
+            "x": -117.03950284377883,
+            "y": -41.729760065543715,
+            "height": 5.075050464728173,
+            "scale": 0.9805379757682182,
+            "station": -50,
+            "landCover": 0.7784005457868046,
+            "relief": 1.9872566388384523,
+            "foundationDepth": 2.407256638838452,
+            "roadClearance": 65.29667173593033,
+            "radius": 7.262671251240159
+          },
+          {
+            "x": -161.26938692251832,
+            "y": -77.35743985324551,
+            "height": 17.781723973168916,
+            "scale": 0.8951852990861948,
+            "station": -50,
+            "landCover": 0.8366086944868423,
+            "relief": 1.0186322110033714,
+            "foundationDepth": 1.4386322110033714,
+            "roadClearance": 122.0209038707741,
+            "radius": 6.63047908074389
+          },
+          {
+            "x": -163.654562561891,
+            "y": -96.30432304909066,
+            "height": 17.738101524873063,
+            "scale": 0.7382840256505375,
+            "station": -50,
+            "landCover": 0.9553336812188545,
+            "relief": 0.6582403021120342,
+            "foundationDepth": 1.0782403021120341,
+            "roadClearance": 136.01277346131053,
+            "radius": 5.468339116739597
+          },
+          {
+            "x": -146.7816775682666,
+            "y": -87.3914930593908,
+            "height": 18.96375369305716,
+            "scale": 0.8526376600453252,
+            "station": -50,
+            "landCover": 0.7193527202469596,
+            "relief": 0.5999791016556841,
+            "foundationDepth": 1.2363246477226533,
+            "roadClearance": 116.42070065423576,
+            "radius": 6.3153362484347495
+          },
+          {
+            "x": -164.5924450721463,
+            "y": -131.85887078986468,
+            "height": 17.430441999743266,
+            "scale": 0.7383765182826613,
+            "station": -50,
+            "landCover": 0.9952201079439168,
+            "relief": 1.5048851321699743,
+            "foundationDepth": 1.9248851321699743,
+            "roadClearance": 160.83442303003972,
+            "radius": 5.469024193296423
+          },
+          {
+            "x": 7972.734347532394,
+            "y": -6834.15928097531,
+            "height": 184.89023353573788,
+            "scale": 0.9954822312401332,
+            "station": 20926,
+            "landCover": 0.6649363557862326,
+            "relief": 0.673843943479767,
+            "foundationDepth": 1.443449282766485,
+            "roadClearance": 48.04812790990149,
+            "radius": 7.37336070669142
+          }
+        ],
+        "agricultureV138": {
+          "vinePlots": 0,
+          "vines": 0,
+          "olivePlots": 0,
+          "olives": 0,
+          "postCount": 0,
+          "minClearance": 999,
+          "maxSeatError": 0,
+          "plotStations": []
+        }
+      },
+      "ms": 4744.7052690000055,
+      "memMB": 586
+    },
+    "deltaVertices": 50968,
+    "deltaPercent": 5.233821445441663
+  },
+  {
+    "id": "spain-ss15",
+    "exactCourse": true,
+    "exactRoadShoulderSHA": "9b80eca9f0164edbdd81d07d16c247de15d3ea6046969727b8286333590013fd",
+    "exactFallbackGeometry": true,
+    "physicsChecks": 1560,
+    "nearRenderedHeightChecks": 893,
+    "farDetailMAE": 6.935429299983409,
+    "farDetailMax": 30.576823144408195,
+    "old": {
+      "road": "9b80eca9f0164edbdd81d07d16c247de15d3ea6046969727b8286333590013fd",
+      "earth": "b6f30e4560919300ac0b0f60d3fdf4f6c68f82d9ebd8f1449c48b579742ea18f",
+      "grove": "3c6eadb0c11c8185f4a597c681d2fac9ad71562468d133514fcfa1f816b40b92",
+      "ranges": "310633822c3643ed639f86ccf8a76b502bbdaed58ce442132c7a3ccd456ed3da",
+      "stats": {
+        "tiles": 10922,
+        "vertices": 921448,
+        "trees": 18360,
+        "dem": true,
+        "highResVisualDEM": false,
+        "refinedDSMCells": 0,
+        "mappedSettlementsV138": [
+          {
+            "x": -4717.3945333654765,
+            "y": 1296.990327894705,
+            "height": 502.3207045726652,
+            "scale": 1.000511390180446,
+            "station": 16251,
+            "landCover": 0.8778579132928996,
+            "relief": 1.1050606916677452,
+            "foundationDepth": 1.5250606916677452,
+            "roadClearance": 60.833380514861666,
+            "radius": 7.410610796903491
+          },
+          {
+            "x": -833.92948321977,
+            "y": 2302.762719801652,
+            "height": 505.12464059341323,
+            "scale": 0.8684083343526368,
+            "station": 11894,
+            "landCover": 0.9151043024871189,
+            "relief": 0.8676693395781285,
+            "foundationDepth": 1.2876693395781285,
+            "roadClearance": 79.47421833458002,
+            "radius": 6.432146841940471
+          },
+          {
+            "x": -880.0982867546751,
+            "y": 2339.9089455861413,
+            "height": 507.4419867528635,
+            "scale": 1.0659337729764948,
+            "station": 11898,
+            "landCover": 0.7268401944603444,
+            "relief": 0.7764657977724596,
+            "foundationDepth": 1.5456040216436007,
+            "roadClearance": 20.364898915342586,
+            "radius": 7.89518280784293
+          },
+          {
+            "x": 61.169650408674435,
+            "y": -155.12518961553096,
+            "height": -7.922280482416295,
+            "scale": 1.0869905084900071,
+            "station": -50,
+            "landCover": 0.7365786714907568,
+            "relief": 1.62446787377531,
+            "foundationDepth": 2.04446787377531,
+            "roadClearance": 108.95743968947667,
+            "radius": 8.051146321177677
+          },
+          {
+            "x": 72.17073923944633,
+            "y": -105.04602349042983,
+            "height": -1.1222913841043145,
+            "scale": 0.9663341909219357,
+            "station": -50,
+            "landCover": 0.8053683016345303,
+            "relief": 1.6709756308321673,
+            "foundationDepth": 2.090975630832167,
+            "roadClearance": 78.24961153483301,
+            "radius": 7.157466330664721
+          },
+          {
+            "x": 53.03664485859942,
+            "y": -97.12575745903726,
+            "height": -3.427090828919363,
+            "scale": 1.0078548195697028,
+            "station": -50,
+            "landCover": 0.8112272971685286,
+            "relief": 1.7191320882935832,
+            "foundationDepth": 2.139132088293583,
+            "roadClearance": 58.251541319887394,
+            "radius": 7.465002278752098
+          }
+        ],
+        "agricultureV138": {
+          "vinePlots": 0,
+          "vines": 0,
+          "olivePlots": 0,
+          "olives": 0,
+          "postCount": 0,
+          "minClearance": 999,
+          "maxSeatError": 0,
+          "plotStations": []
+        }
+      },
+      "ms": 5103.6363710000005,
+      "memMB": 580
+    },
+    "new": {
+      "road": "9b80eca9f0164edbdd81d07d16c247de15d3ea6046969727b8286333590013fd",
+      "earth": "b9930bd380aaa7e8690ca11b1d01e4817d377d5483e0894aba4e68c72111e07c",
+      "grove": "3ae1df9ec0974562e5027bef8dc2a1e65c070d6121645e80af489b65b0df0045",
+      "ranges": "44c1ecaeef9e70cde7adbdf953c5f7fe8487127ba6edebd0bbb7527ac725b23b",
+      "stats": {
+        "tiles": 10922,
+        "vertices": 959636,
+        "trees": 18360,
+        "dem": true,
+        "highResVisualDEM": true,
+        "refinedDSMCells": 86,
+        "mappedSettlementsV138": [
+          {
+            "x": -4690.4732643691395,
+            "y": 1294.048731466238,
+            "height": 500.46037101364414,
+            "scale": 0.7203044944746197,
+            "station": 16239,
+            "landCover": 0.8188650248965246,
+            "relief": 0.6322490508827059,
+            "foundationDepth": 1.0522490508827058,
+            "roadClearance": 42.144553527564696,
+            "radius": 5.335167911330842
+          },
+          {
+            "x": -4717.3945333654765,
+            "y": 1296.990327894705,
+            "height": 502.3207045726652,
+            "scale": 1.000511390180446,
+            "station": 16251,
+            "landCover": 0.8778579132928996,
+            "relief": 1.1050606916677452,
+            "foundationDepth": 1.5250606916677452,
+            "roadClearance": 60.833380514861666,
+            "radius": 7.410610796903491
+          },
+          {
+            "x": -833.92948321977,
+            "y": 2302.762719801652,
+            "height": 505.4664765638666,
+            "scale": 0.8684083343526368,
+            "station": 11894,
+            "landCover": 0.9151043024871189,
+            "relief": 1.2026541991473891,
+            "foundationDepth": 1.622654199147389,
+            "roadClearance": 79.47421833458002,
+            "radius": 6.432146841940471
+          },
+          {
+            "x": -880.0982867546751,
+            "y": 2339.9089455861413,
+            "height": 507.4419867528635,
+            "scale": 1.0659337729764948,
+            "station": 11898,
+            "landCover": 0.7268401944603444,
+            "relief": 0.7764657977724596,
+            "foundationDepth": 1.5456040216436007,
+            "roadClearance": 20.364898915342586,
+            "radius": 7.89518280784293
+          },
+          {
+            "x": 61.169650408674435,
+            "y": -155.12518961553096,
+            "height": -8.37535171885777,
+            "scale": 1.0869905084900071,
+            "station": -50,
+            "landCover": 0.7365786714907568,
+            "relief": 2.1159382812551755,
+            "foundationDepth": 2.5359382812551754,
+            "roadClearance": 108.95743968947667,
+            "radius": 8.051146321177677
+          },
+          {
+            "x": 72.17073923944633,
+            "y": -105.04602349042983,
+            "height": -1.1220873885693876,
+            "scale": 0.9663341909219357,
+            "station": -50,
+            "landCover": 0.8053683016345303,
+            "relief": 1.6681633365978654,
+            "foundationDepth": 2.0881633365978653,
+            "roadClearance": 78.24961153483301,
+            "radius": 7.157466330664721
+          },
+          {
+            "x": 53.03664485859942,
+            "y": -97.12575745903726,
+            "height": -3.427090828919363,
+            "scale": 1.0078548195697028,
+            "station": -50,
+            "landCover": 0.8112272971685286,
+            "relief": 1.7191320882935832,
+            "foundationDepth": 2.139132088293583,
+            "roadClearance": 58.251541319887394,
+            "radius": 7.465002278752098
+          }
+        ],
+        "agricultureV138": {
+          "vinePlots": 0,
+          "vines": 0,
+          "olivePlots": 0,
+          "olives": 0,
+          "postCount": 0,
+          "minClearance": 999,
+          "maxSeatError": 0,
+          "plotStations": []
+        }
+      },
+      "ms": 4104.1509369999985,
+      "memMB": 585
+    },
+    "deltaVertices": 38188,
+    "deltaPercent": 4.144346723852024
+  },
+  {
+    "id": "spain-ss14",
+    "exactCourse": true,
+    "exactRoadShoulderSHA": "b3978a67bab2e85adaded2f6481bceeda3000a360d38c197167032ed877a4e58",
+    "exactFallbackGeometry": true,
+    "physicsChecks": 1573,
+    "nearRenderedHeightChecks": 952,
+    "farDetailMAE": 6.334298067226116,
+    "farDetailMax": 27.708922005967533,
+    "old": {
+      "road": "b3978a67bab2e85adaded2f6481bceeda3000a360d38c197167032ed877a4e58",
+      "earth": "b0b3db0e99b2e65467982e22221780bec2dfcd95cb8c1dfe7917dd260d0e00dd",
+      "grove": "3b4b28eb255f27a627377e693255e6946f7d2133e264af6ab2b6e536a9230a2e",
+      "ranges": "5190cfc78fa53779c2631fc54aeafacb761591f1a3d6f7ced842ecf93b77d59b",
+      "stats": {
+        "tiles": 8084,
+        "vertices": 737660,
+        "trees": 14342,
+        "dem": true,
+        "highResVisualDEM": false,
+        "refinedDSMCells": 0,
+        "mappedSettlementsV138": [
+          {
+            "x": 146.2734049645825,
+            "y": -3054.6761320284663,
+            "height": -199.85596123292572,
+            "scale": 0.7337020511072366,
+            "station": 11552,
+            "landCover": 1,
+            "relief": 1.9580550493224962,
+            "foundationDepth": 2.378055049322496,
+            "roadClearance": 119.93655879095833,
+            "radius": 5.434401242213652
+          },
+          {
+            "x": 134.5289102391236,
+            "y": -3081.045543761837,
+            "height": -201.31791599808145,
+            "scale": 0.7508542585863858,
+            "station": 11562,
+            "landCover": 1,
+            "relief": 1.2734777101596535,
+            "foundationDepth": 1.6934777101596534,
+            "roadClearance": 146.7684204946409,
+            "radius": 5.561444607419906
+          },
+          {
+            "x": 161.09132314732983,
+            "y": -3077.2673765343607,
+            "height": -203.64390213132796,
+            "scale": 0.7589686706357096,
+            "station": 11566,
+            "landCover": 1,
+            "relief": 0.7238154475496685,
+            "foundationDepth": 1.1438154475496685,
+            "roadClearance": 126.10360882247919,
+            "radius": 5.621546621383383
+          },
+          {
+            "x": 213.1388671224493,
+            "y": -3007.559305676823,
+            "height": -207.5695360329385,
+            "scale": 0.7752326285082922,
+            "station": 11565,
+            "landCover": 0.9474983768979719,
+            "relief": 1.2918972566753553,
+            "foundationDepth": 1.7118972566753552,
+            "roadClearance": 39.15322517418895,
+            "radius": 5.74201087895591
+          },
+          {
+            "x": 206.14568092305385,
+            "y": -3028.935153440233,
+            "height": -207.73659183612264,
+            "scale": 0.7261547205378661,
+            "station": 11567,
+            "landCover": 1,
+            "relief": 1.0723530060423627,
+            "foundationDepth": 1.4923530060423627,
+            "roadClearance": 60.5516454787406,
+            "radius": 5.378499500410304
+          }
+        ],
+        "agricultureV138": {
+          "vinePlots": 0,
+          "vines": 0,
+          "olivePlots": 0,
+          "olives": 0,
+          "postCount": 0,
+          "minClearance": 999,
+          "maxSeatError": 0,
+          "plotStations": []
+        }
+      },
+      "ms": 5279.087761999996,
+      "memMB": 602
+    },
+    "new": {
+      "road": "b3978a67bab2e85adaded2f6481bceeda3000a360d38c197167032ed877a4e58",
+      "earth": "89209159ac6130a047ab68336ed4fc97e6b02d5a033c600c03b553408274fc1d",
+      "grove": "4e05f54e6610f4bcc9a4059717fd6d4ef116bd9df8d1dc2fae25fa49385a0011",
+      "ranges": "1fd1d71667dc33a4474d07a1bce066c85ea502fb4f41ac26bbc7c6a990ec2f0b",
+      "stats": {
+        "tiles": 8084,
+        "vertices": 761576,
+        "trees": 14342,
+        "dem": true,
+        "highResVisualDEM": true,
+        "refinedDSMCells": 71,
+        "mappedSettlementsV138": [
+          {
+            "x": 136.5496540886693,
+            "y": -3063.747960799174,
+            "height": -198.2218304954457,
+            "scale": 0.8389784664472049,
+            "station": 11552,
+            "landCover": 1,
+            "relief": 1.3299022603171409,
+            "foundationDepth": 1.7499022603171408,
+            "roadClearance": 132.44624777718076,
+            "radius": 6.214165018852876
+          },
+          {
+            "x": 134.5289102391236,
+            "y": -3081.045543761837,
+            "height": -200.49417550860997,
+            "scale": 0.7508542585863858,
+            "station": 11562,
+            "landCover": 1,
+            "relief": 1.582574789502189,
+            "foundationDepth": 2.002574789502189,
+            "roadClearance": 146.7684204946409,
+            "radius": 5.561444607419906
+          },
+          {
+            "x": 161.09132314732983,
+            "y": -3077.2673765343607,
+            "height": -202.98771035014283,
+            "scale": 0.7589686706357096,
+            "station": 11566,
+            "landCover": 1,
+            "relief": 0.6615717066698323,
+            "foundationDepth": 1.1005046086122254,
+            "roadClearance": 126.10360882247919,
+            "radius": 5.621546621383383
+          },
+          {
+            "x": 213.1388671224493,
+            "y": -3007.559305676823,
+            "height": -207.5695360329385,
+            "scale": 0.7752326285082922,
+            "station": 11565,
+            "landCover": 0.9474983768979719,
+            "relief": 1.2918972566753553,
+            "foundationDepth": 1.7118972566753552,
+            "roadClearance": 39.15322517418895,
+            "radius": 5.74201087895591
+          },
+          {
+            "x": 206.14568092305385,
+            "y": -3028.935153440233,
+            "height": -207.73659183612264,
+            "scale": 0.7261547205378661,
+            "station": 11567,
+            "landCover": 1,
+            "relief": 1.0723530060423627,
+            "foundationDepth": 1.4923530060423627,
+            "roadClearance": 60.5516454787406,
+            "radius": 5.378499500410304
+          }
+        ],
+        "agricultureV138": {
+          "vinePlots": 0,
+          "vines": 0,
+          "olivePlots": 0,
+          "olives": 0,
+          "postCount": 0,
+          "minClearance": 999,
+          "maxSeatError": 0,
+          "plotStations": []
+        }
+      },
+      "ms": 5943.7863799999905,
+      "memMB": 606
+    },
+    "deltaVertices": 23916,
+    "deltaPercent": 3.242144077217146
+  },
+  {
+    "id": "germany-ss02",
+    "exactCourse": true,
+    "exactRoadShoulderSHA": "dc38e66e9efa58287df30eada9d3e101a978cb25d26070263f18fd3b169bbd90",
+    "exactFallbackGeometry": true,
+    "physicsChecks": 1573,
+    "nearRenderedHeightChecks": 931,
+    "farDetailMAE": 5.692863948406984,
+    "farDetailMax": 25.370786929748306,
+    "old": {
+      "road": "dc38e66e9efa58287df30eada9d3e101a978cb25d26070263f18fd3b169bbd90",
+      "earth": "9ea969bcb87a218d73840d337415e2b60395145d2beb3a0aecc6815442c678c3",
+      "grove": "dc864a56b87591a6e1cb5fbee010337d83534d9a933c82080cf9261dd1adf840",
+      "ranges": "eae6c6144034e66f004f11e5b6c7fda9de6558d4296b232403596c3c517a1002",
+      "stats": {
+        "tiles": 8319,
+        "vertices": 842220,
+        "trees": 17020,
+        "dem": true,
+        "highResVisualDEM": false,
+        "refinedDSMCells": 0,
+        "mappedSettlementsV138": [
+          {
+            "x": -101.4609659117135,
+            "y": -104.57356354312685,
+            "height": 4.6103845764059335,
+            "scale": 0.9572022661187691,
+            "station": 185,
+            "landCover": 1,
+            "relief": 0.8957808685835311,
+            "foundationDepth": 1.3879433315151761,
+            "roadClearance": 32.12158240570865,
+            "radius": 6.479665446740292
+          },
+          {
+            "x": -118.4367457538557,
+            "y": -115.54429107242264,
+            "height": 3.901789004661833,
+            "scale": 1.0323895624308823,
+            "station": 186,
+            "landCover": 1,
+            "relief": 0.5217128968147682,
+            "foundationDepth": 1.4969649147529498,
+            "roadClearance": 51.75993997445612,
+            "radius": 6.988636792914448
+          },
+          {
+            "x": -102.06795812143555,
+            "y": -124.63024772476025,
+            "height": 5.525129332478611,
+            "scale": 0.7219879790237145,
+            "station": 188,
+            "landCover": 1,
+            "relief": 0.7206030851065943,
+            "foundationDepth": 1.1406030851065942,
+            "roadClearance": 45.90240441962535,
+            "radius": 4.887410661501028
+          },
+          {
+            "x": -114.67664057231546,
+            "y": -154.86010324164934,
+            "height": 6.824782484268245,
+            "scale": 0.9858280744812982,
+            "station": 189,
+            "landCover": 1,
+            "relief": 0.9825727486821387,
+            "foundationDepth": 1.4294507550058282,
+            "roadClearance": 75.03346072657392,
+            "radius": 6.673444408509563
+          },
+          {
+            "x": -90.53516529541557,
+            "y": -157.2205252194328,
+            "height": 8.321870453196578,
+            "scale": 0.7147541126829465,
+            "station": 190,
+            "landCover": 1,
+            "relief": 0.622284629231844,
+            "foundationDepth": 1.042284629231844,
+            "roadClearance": 66.59582676895867,
+            "radius": 4.838441874616862
+          }
+        ],
+        "agricultureV138": {
+          "vinePlots": 9,
+          "vines": 558,
+          "olivePlots": 0,
+          "olives": 0,
+          "postCount": 104,
+          "minClearance": 14.541630922463636,
+          "maxSeatError": 0.05500000000000682,
+          "plotStations": [
+            6428,
+            6606,
+            6761,
+            7255,
+            7463,
+            7827,
+            18552,
+            18846,
+            19474
+          ]
+        }
+      },
+      "ms": 6057.089139999996,
+      "memMB": 601
+    },
+    "new": {
+      "road": "dc38e66e9efa58287df30eada9d3e101a978cb25d26070263f18fd3b169bbd90",
+      "earth": "03e72450e73d3896b6302d78c2adb0b4d6d837caf2adbb229bb85c781631bd89",
+      "grove": "f2ee6643d540cdbfd5e43ebb35248719ba58c7a6fd124db52cf7d42a143a74c0",
+      "ranges": "959f259d6e72cd57d76a85c1c120e41ff55fe4c3a85fb3f06d2514aa576d546f",
+      "stats": {
+        "tiles": 8319,
+        "vertices": 869636,
+        "trees": 17020,
+        "dem": true,
+        "highResVisualDEM": true,
+        "refinedDSMCells": 82,
+        "mappedSettlementsV138": [
+          {
+            "x": -101.4609659117135,
+            "y": -104.57356354312685,
+            "height": 4.6103845764059335,
+            "scale": 0.9572022661187691,
+            "station": 185,
+            "landCover": 1,
+            "relief": 0.8957808685835311,
+            "foundationDepth": 1.3879433315151761,
+            "roadClearance": 32.12158240570865,
+            "radius": 6.479665446740292
+          },
+          {
+            "x": -118.4367457538557,
+            "y": -115.54429107242264,
+            "height": 3.901789004661833,
+            "scale": 1.0323895624308823,
+            "station": 186,
+            "landCover": 1,
+            "relief": 0.5217128968147682,
+            "foundationDepth": 1.4969649147529498,
+            "roadClearance": 51.75993997445612,
+            "radius": 6.988636792914448
+          },
+          {
+            "x": -102.06795812143555,
+            "y": -124.63024772476025,
+            "height": 5.525129332478611,
+            "scale": 0.7219879790237145,
+            "station": 188,
+            "landCover": 1,
+            "relief": 0.7206030851065943,
+            "foundationDepth": 1.1406030851065942,
+            "roadClearance": 45.90240441962535,
+            "radius": 4.887410661501028
+          },
+          {
+            "x": -114.67664057231546,
+            "y": -154.86010324164934,
+            "height": 6.824782484268245,
+            "scale": 0.9858280744812982,
+            "station": 189,
+            "landCover": 1,
+            "relief": 0.9844580617701624,
+            "foundationDepth": 1.4294507550058282,
+            "roadClearance": 75.03346072657392,
+            "radius": 6.673444408509563
+          },
+          {
+            "x": -90.53516529541557,
+            "y": -157.2205252194328,
+            "height": 8.321870453196578,
+            "scale": 0.7147541126829465,
+            "station": 190,
+            "landCover": 1,
+            "relief": 0.622284629231844,
+            "foundationDepth": 1.042284629231844,
+            "roadClearance": 66.59582676895867,
+            "radius": 4.838441874616862
+          }
+        ],
+        "agricultureV138": {
+          "vinePlots": 9,
+          "vines": 558,
+          "olivePlots": 0,
+          "olives": 0,
+          "postCount": 104,
+          "minClearance": 14.541630922463636,
+          "maxSeatError": 0.05500000000000682,
+          "plotStations": [
+            6428,
+            6606,
+            6761,
+            7255,
+            7463,
+            7827,
+            18552,
+            18846,
+            19474
+          ]
+        }
+      },
+      "ms": 7914.040606999988,
+      "memMB": 587
+    },
+    "deltaVertices": 27416,
+    "deltaPercent": 3.2552064781173566
+  },
+  {
+    "id": "germany-ss16",
+    "exactCourse": true,
+    "exactRoadShoulderSHA": "f1fa2e39c6ed1957ea3a25f890d5741a6c772d906f13d013b5f0d53833b1e20f",
+    "exactFallbackGeometry": true,
+    "physicsChecks": 1573,
+    "nearRenderedHeightChecks": 957,
+    "farDetailMAE": 4.407555556956209,
+    "farDetailMax": 29.27436949914342,
+    "old": {
+      "road": "f1fa2e39c6ed1957ea3a25f890d5741a6c772d906f13d013b5f0d53833b1e20f",
+      "earth": "a3f4a467906d846269482d08115cee4ea5009cd9e720940dd4c854826faa0837",
+      "grove": "ff43a85b81f73309403c1f84a669f980af0f411e1d52b767242aee52543f1f22",
+      "ranges": "ae373e2d20e98bc79f83989d366faec56d38ddf685f16247b9ed03c38c02b31f",
+      "stats": {
+        "tiles": 10935,
+        "vertices": 1147868,
+        "trees": 16455,
+        "dem": true,
+        "highResVisualDEM": false,
+        "refinedDSMCells": 0,
+        "mappedSettlementsV138": [
+          {
+            "x": -139.5578316783664,
+            "y": 22.667298536701146,
+            "height": -18.764771403702692,
+            "scale": 1.0167006769675528,
+            "station": -22,
+            "landCover": 0.8326315189707656,
+            "relief": 1.0675826027660378,
+            "foundationDepth": 1.4875826027660377,
+            "roadClearance": 129.26102348046598,
+            "radius": 6.8824327724760055
+          },
+          {
+            "x": -138.78174179884584,
+            "y": 44.844786812604326,
+            "height": -18.79433323041567,
+            "scale": 0.7700697691948315,
+            "station": -1,
+            "landCover": 0.8332404862666389,
+            "relief": 0.9607927882488454,
+            "foundationDepth": 1.3807927882488453,
+            "roadClearance": 137.17986141614088,
+            "radius": 5.212894548676183
+          },
+          {
+            "x": -116.8336717179901,
+            "y": 129.5154677932555,
+            "height": -17.287876625148826,
+            "scale": 0.9573453640652227,
+            "station": 67,
+            "landCover": 1,
+            "relief": 0.9003417156236218,
+            "foundationDepth": 1.3881508235443574,
+            "roadClearance": 143.8469990851158,
+            "radius": 6.480634131052851
+          },
+          {
+            "x": 6495.990588076866,
+            "y": -2376.1102024405463,
+            "height": 327.9503360649545,
+            "scale": 0.7151530337811338,
+            "station": 27306,
+            "landCover": 1,
+            "relief": 0.5170528454901273,
+            "foundationDepth": 1.036971933083798,
+            "roadClearance": 114.23452194728769,
+            "radius": 4.84114232294152
+          },
+          {
+            "x": 6517.043910920785,
+            "y": -2369.2712239588645,
+            "height": 329.7920738640282,
+            "scale": 0.9262661538054855,
+            "station": 27308,
+            "landCover": 0.9843881432224912,
+            "relief": 1.122830097493079,
+            "foundationDepth": 1.5428300974930789,
+            "roadClearance": 124.39348319820125,
+            "radius": 6.270247160649451
+          },
+          {
+            "x": 6499.636525407964,
+            "y": -2323.3935628695485,
+            "height": 327.73299719080245,
+            "scale": 0.9589841363856066,
+            "station": 27310,
+            "landCover": 1,
+            "relief": 0.641570316410764,
+            "foundationDepth": 1.3905270434870567,
+            "roadClearance": 86.13994439218827,
+            "radius": 6.491727602887724
+          },
+          {
+            "x": 6507.282669815954,
+            "y": -2308.251600929976,
+            "height": 328.2167368798719,
+            "scale": 0.7201092550833964,
+            "station": 27312,
+            "landCover": 0.9092064516691634,
+            "relief": 0.6106474157289767,
+            "foundationDepth": 1.04415845420841,
+            "roadClearance": 90.37852636057647,
+            "radius": 4.874692866076867
+          }
+        ],
+        "agricultureV138": {
+          "vinePlots": 0,
+          "vines": 0,
+          "olivePlots": 0,
+          "olives": 0,
+          "postCount": 0,
+          "minClearance": 999,
+          "maxSeatError": 0,
+          "plotStations": []
+        }
+      },
+      "ms": 6809.470412999988,
+      "memMB": 604
+    },
+    "new": {
+      "road": "f1fa2e39c6ed1957ea3a25f890d5741a6c772d906f13d013b5f0d53833b1e20f",
+      "earth": "53de3c3edc5d4c3c195fe8dbc9e242ee273bf3a7d8807df6b3f1fc11a85beb33",
+      "grove": "80379b1f3b8d362c6bbff8984d969cd02ba92c1881e278776bad2cdd9c194556",
+      "ranges": "1a619c3ee5ec3e4be370876bad17b389c3b28cc8228085ef9190ba11ba340898",
+      "stats": {
+        "tiles": 10935,
+        "vertices": 1180416,
+        "trees": 16455,
+        "dem": true,
+        "highResVisualDEM": true,
+        "refinedDSMCells": 96,
+        "mappedSettlementsV138": [
+          {
+            "x": -139.5578316783664,
+            "y": 22.667298536701146,
+            "height": -15.84866189498255,
+            "scale": 1.0167006769675528,
+            "station": -22,
+            "landCover": 0.8326315189707656,
+            "relief": 1.1674085651078538,
+            "foundationDepth": 1.5874085651078538,
+            "roadClearance": 129.26102348046598,
+            "radius": 6.8824327724760055
+          },
+          {
+            "x": -138.78174179884584,
+            "y": 44.844786812604326,
+            "height": -16.63503369321598,
+            "scale": 0.7700697691948315,
+            "station": -1,
+            "landCover": 0.8332404862666389,
+            "relief": 0.8729330138752225,
+            "foundationDepth": 1.2929330138752224,
+            "roadClearance": 137.17986141614088,
+            "radius": 5.212894548676183
+          },
+          {
+            "x": -116.8336717179901,
+            "y": 129.5154677932555,
+            "height": -16.798410549758323,
+            "scale": 0.9573453640652227,
+            "station": 67,
+            "landCover": 1,
+            "relief": 0.7149222596971718,
+            "foundationDepth": 1.3881508235443574,
+            "roadClearance": 143.8469990851158,
+            "radius": 6.480634131052851
+          },
+          {
+            "x": 6495.990588076866,
+            "y": -2376.1102024405463,
+            "height": 328.84864769080195,
+            "scale": 0.7151530337811338,
+            "station": 27306,
+            "landCover": 1,
+            "relief": 0.6466734734614192,
+            "foundationDepth": 1.0666734734614192,
+            "roadClearance": 114.23452194728769,
+            "radius": 4.84114232294152
+          },
+          {
+            "x": 6517.043910920785,
+            "y": -2369.2712239588645,
+            "height": 331.03305849817895,
+            "scale": 0.9262661538054855,
+            "station": 27308,
+            "landCover": 0.9843881432224912,
+            "relief": 1.2140750107716372,
+            "foundationDepth": 1.634075010771637,
+            "roadClearance": 124.39348319820125,
+            "radius": 6.270247160649451
+          },
+          {
+            "x": 6499.636525407964,
+            "y": -2323.3935628695485,
+            "height": 331.06733103603625,
+            "scale": 0.9589841363856066,
+            "station": 27310,
+            "landCover": 1,
+            "relief": 1.3140574813012904,
+            "foundationDepth": 1.7340574813012903,
+            "roadClearance": 86.13994439218827,
+            "radius": 6.491727602887724
+          },
+          {
+            "x": 6507.282669815954,
+            "y": -2308.251600929976,
+            "height": 334.0782491222953,
+            "scale": 0.7201092550833964,
+            "station": 27312,
+            "landCover": 0.9092064516691634,
+            "relief": 1.6368936908502292,
+            "foundationDepth": 2.056893690850229,
+            "roadClearance": 90.37852636057647,
+            "radius": 4.874692866076867
+          }
+        ],
+        "agricultureV138": {
+          "vinePlots": 0,
+          "vines": 0,
+          "olivePlots": 0,
+          "olives": 0,
+          "postCount": 0,
+          "minClearance": 999,
+          "maxSeatError": 0,
+          "plotStations": []
+        }
+      },
+      "ms": 9746.050925999996,
+      "memMB": 611
+    },
+    "deltaVertices": 32548,
+    "deltaPercent": 2.835517672763767
+  },
+  {
+    "id": "wales-ss12",
+    "exactCourse": true,
+    "exactRoadShoulderSHA": "52404fe1b7af2c1a99b94e658e22e89a51718d1bcfc9050a349463dcafc95b0b",
+    "exactFallbackGeometry": true,
+    "physicsChecks": 1573,
+    "nearRenderedHeightChecks": 894,
+    "farDetailMAE": 6.90841019617357,
+    "farDetailMax": 31.051742404697485,
+    "old": {
+      "road": "52404fe1b7af2c1a99b94e658e22e89a51718d1bcfc9050a349463dcafc95b0b",
+      "earth": "284221db85ef9eadab002ea5f4ed0d2e438c2d16dcb2d533eed813bdeb9f921e",
+      "grove": "6a8c9a70dd4c01dd2b322dfc06de442296a84f4762ac7a16ba269a3986b43a2d",
+      "ranges": "e8444bf919dc2cf36a9fcbf007c53d17770e39de976613d5ea750e8c0fa25a14",
+      "stats": {
+        "tiles": 11046,
+        "vertices": 946864,
+        "trees": 23114,
+        "dem": true,
+        "highResVisualDEM": false,
+        "refinedDSMCells": 0,
+        "mappedSettlementsV138": [
+          {
+            "x": -1836.0586007317243,
+            "y": 1283.4853130696524,
+            "height": 60.97208451663048,
+            "scale": 1.0922343151672358,
+            "station": 18184,
+            "landCover": 0.7581738516471163,
+            "relief": 0.16476036877872957,
+            "foundationDepth": 1.5837398090742827,
+            "roadClearance": 23.83267225909623,
+            "radius": 6.116219612940779
+          },
+          {
+            "x": -2036.4196057551894,
+            "y": 2577.277789150935,
+            "height": 46.609983594362596,
+            "scale": 0.8975477059808438,
+            "station": 19618,
+            "landCover": 0.7882487813796867,
+            "relief": 0.716253761808666,
+            "foundationDepth": 1.3014442164706332,
+            "roadClearance": 30.838366775383125,
+            "radius": 5.026026747776652
+          },
+          {
+            "x": -5936.169197341628,
+            "y": -2060.8747875851172,
+            "height": -72.57371969540469,
+            "scale": 0.7323434462054501,
+            "station": 8488,
+            "landCover": 0.8355885447654037,
+            "relief": 1.6193765277859313,
+            "foundationDepth": 2.0393765277859313,
+            "roadClearance": 67.20997673129571,
+            "radius": 4.100927142546874
+          },
+          {
+            "x": -5947.611080507036,
+            "y": -2070.1501473761523,
+            "height": -72.28054352142729,
+            "scale": 0.9564083991377634,
+            "station": 8564,
+            "landCover": 0.7526770320215497,
+            "relief": 1.7932006708201698,
+            "foundationDepth": 2.2132006708201697,
+            "roadClearance": 75.0330839629409,
+            "radius": 5.355630863778555
+          }
+        ],
+        "agricultureV138": {
+          "vinePlots": 0,
+          "vines": 0,
+          "olivePlots": 0,
+          "olives": 0,
+          "postCount": 0,
+          "minClearance": 999,
+          "maxSeatError": 0,
+          "plotStations": []
+        }
+      },
+      "ms": 9878.876102999988,
+      "memMB": 604
+    },
+    "new": {
+      "road": "52404fe1b7af2c1a99b94e658e22e89a51718d1bcfc9050a349463dcafc95b0b",
+      "earth": "bbefb4282c492a91be48dfc9995e344ea4c744bcacc08962ff898c530f695477",
+      "grove": "856e001409d93e646fd5eaa8e2ad4b2796096e573ae95f33696f2dbda1809593",
+      "ranges": "d122f616ba2bd3ac68b2117953a6e4b496a044ba7f0a1d47aa848c73931c70ac",
+      "stats": {
+        "tiles": 11046,
+        "vertices": 979820,
+        "trees": 23114,
+        "dem": true,
+        "highResVisualDEM": true,
+        "refinedDSMCells": 96,
+        "mappedSettlementsV138": [
+          {
+            "x": -1836.0586007317243,
+            "y": 1283.4853130696524,
+            "height": 60.97208451663048,
+            "scale": 1.0922343151672358,
+            "station": 18184,
+            "landCover": 0.7581738516471163,
+            "relief": 0.16476036877872957,
+            "foundationDepth": 1.5837398090742827,
+            "roadClearance": 23.83267225909623,
+            "radius": 6.116219612940779
+          },
+          {
+            "x": -2036.4196057551894,
+            "y": 2577.277789150935,
+            "height": 46.609983594362596,
+            "scale": 0.8975477059808438,
+            "station": 19618,
+            "landCover": 0.7882487813796867,
+            "relief": 0.716253761808666,
+            "foundationDepth": 1.3014442164706332,
+            "roadClearance": 30.838366775383125,
+            "radius": 5.026026747776652
+          },
+          {
+            "x": -5936.169197341628,
+            "y": -2060.8747875851172,
+            "height": -72.57371969540469,
+            "scale": 0.7323434462054501,
+            "station": 8488,
+            "landCover": 0.8355885447654037,
+            "relief": 1.6193765277859313,
+            "foundationDepth": 2.0393765277859313,
+            "roadClearance": 67.20997673129571,
+            "radius": 4.100927142546874
+          },
+          {
+            "x": -5947.611080507036,
+            "y": -2070.1501473761523,
+            "height": -72.28054352142729,
+            "scale": 0.9564083991377634,
+            "station": 8564,
+            "landCover": 0.7526770320215497,
+            "relief": 1.7932006708201698,
+            "foundationDepth": 2.2132006708201697,
+            "roadClearance": 75.0330839629409,
+            "radius": 5.355630863778555
+          }
+        ],
+        "agricultureV138": {
+          "vinePlots": 0,
+          "vines": 0,
+          "olivePlots": 0,
+          "olives": 0,
+          "postCount": 0,
+          "minClearance": 999,
+          "maxSeatError": 0,
+          "plotStations": []
+        }
+      },
+      "ms": 3945.550144000008,
+      "memMB": 629
+    },
+    "deltaVertices": 32956,
+    "deltaPercent": 3.4805420841852683
+  }
+]

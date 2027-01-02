@@ -1,0 +1,146 @@
+{
+  "stage": "corsica-ss01",
+  "stationM": 8413.92,
+  "resolution": [
+    640,
+    360
+  ],
+  "changedPixels": 179547,
+  "above5": 144551,
+  "sampleRegions": {
+    "nearRoad": {
+      "before": {
+        "luminanceMean": 102.3,
+        "luminanceStd": 10.27,
+        "gradientX": 7.28,
+        "gradientY": 6.96,
+        "meanRGB": [
+          102.1,
+          102.8,
+          98.2
+        ]
+      },
+      "after": {
+        "luminanceMean": 82.41,
+        "luminanceStd": 11.1,
+        "gradientX": 6.14,
+        "gradientY": 8.01,
+        "meanRGB": [
+          80.6,
+          83.1,
+          80.6
+        ]
+      }
+    },
+    "farRoad": {
+      "before": {
+        "luminanceMean": 91.59,
+        "luminanceStd": 6.94,
+        "gradientX": 2.3,
+        "gradientY": 3.33,
+        "meanRGB": [
+          91.3,
+          92.1,
+          87.7
+        ]
+      },
+      "after": {
+        "luminanceMean": 79.86,
+        "luminanceStd": 3.79,
+        "gradientX": 0.49,
+        "gradientY": 1.85,
+        "meanRGB": [
+          78.0,
+          80.6,
+          78.4
+        ]
+      }
+    },
+    "leftBank": {
+      "before": {
+        "luminanceMean": 75.25,
+        "luminanceStd": 34.8,
+        "gradientX": 11.39,
+        "gradientY": 17.11,
+        "meanRGB": [
+          83.0,
+          75.2,
+          52.8
+        ]
+      },
+      "after": {
+        "luminanceMean": 78.96,
+        "luminanceStd": 33.95,
+        "gradientX": 11.28,
+        "gradientY": 15.23,
+        "meanRGB": [
+          73.8,
+          84.1,
+          43.1
+        ]
+      }
+    },
+    "rightBank": {
+      "before": {
+        "luminanceMean": 74.85,
+        "luminanceStd": 27.22,
+        "gradientX": 3.75,
+        "gradientY": 10.66,
+        "meanRGB": [
+          85.2,
+          74.4,
+          49.3
+        ]
+      },
+      "after": {
+        "luminanceMean": 87.8,
+        "luminanceStd": 21.85,
+        "gradientX": 3.32,
+        "gradientY": 7.1,
+        "meanRGB": [
+          81.8,
+          93.6,
+          47.7
+        ]
+      }
+    }
+  },
+  "native": "25 linked programs, 3490 state/draw commands unchanged, zero GL errors",
+  "benchmark": {
+    "warning": "Nonconcurrent software-native llvmpipe timings under variable cloud contention. Final retry completed; not physical PC FPS. First retry had been OOM-killed.",
+    "before": {
+      "count": 8,
+      "meanMs": 416.6613556249672,
+      "p50Ms": 382.1238809998704,
+      "p95Ms": 587.8233384998338,
+      "p99Ms": 661.7884156997524,
+      "maxMs": 680.2796849997321,
+      "over16ms": 8,
+      "completedSoftwareFramesPerSecond": 2.40003059199013,
+      "onePercentLowSoftware": 1.4699836288664034,
+      "drawsP50": 147.0,
+      "trianglesP50": 223281.0,
+      "uploadedBytesP50": 53140.0,
+      "uniformsP50": 118.0
+    },
+    "final": {
+      "count": 8,
+      "meanMs": 305.3850489999945,
+      "p50Ms": 281.60695149995263,
+      "p95Ms": 410.93299660005863,
+      "p99Ms": 453.80011292010744,
+      "maxMs": 464.5168920001197,
+      "over16ms": 8,
+      "completedSoftwareFramesPerSecond": 3.2745545444171955,
+      "onePercentLowSoftware": 2.1527742418455307,
+      "drawsP50": 147.0,
+      "trianglesP50": 223281.0,
+      "uploadedBytesP50": 53140.0,
+      "uniformsP50": 118.0
+    },
+    "glErrors": [
+      0,
+      0
+    ]
+  }
+}

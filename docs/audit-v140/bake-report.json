@@ -1,0 +1,74 @@
+{
+  "meta": {
+    "ox": -3200,
+    "oz": -6784,
+    "step": 16,
+    "nx": 297,
+    "nz": 237,
+    "N": 70389,
+    "seed": 61,
+    "baseSHA256": "f61be8fb2420f4936b058684f4df02fdc917239f3dd060c71be5a139ec776993",
+    "format": "float32 little endian; height,guard,road-edge-clearance,shore-clearance,settlement-clearance,alpine+cold"
+  },
+  "reference": {
+    "source": "Copernicus_DSM_COG_10_N44_00_E006_00_DEM.tif",
+    "sourceSHA256": "f5281ba7e3f3482b351716be32ec91a350004a8c1abee05f6eff08bdc6ad59a3",
+    "windows": 7,
+    "p90SlopeMedian": 0.7651602717480713,
+    "p95SlopeMedian": 0.859099416852197,
+    "credit": "Produced using Copernicus WorldDEM-30 \u00a9 DLR e.V. 2010-2014 and \u00a9 Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. Statistical reference only."
+  },
+  "baseStats": {
+    "min": 638.8297119140625,
+    "max": 1069.5810546875,
+    "p50Slope": 0.380026126411226,
+    "p90Slope": 0.6756313302969575,
+    "p95Slope": 0.7588823993798053,
+    "p99Slope": 0.9549125723421779,
+    "p90LocalProminence": 9.970341479121272
+  },
+  "afterStats": {
+    "min": 628.4547119140625,
+    "max": 1108.2685546875,
+    "p50Slope": 0.551099718578966,
+    "p90Slope": 0.9619536173004191,
+    "p95Slope": 1.0577542333218914,
+    "p99Slope": 1.299044724850381,
+    "p90LocalProminence": 14.476777590670622
+  },
+  "allBefore": {
+    "min": 562.6866455078125,
+    "max": 1073.271240234375,
+    "p50Slope": 0.28910369002283676,
+    "p90Slope": 0.6244207051831737,
+    "p95Slope": 0.7106899259500291,
+    "p99Slope": 0.9237802402904587,
+    "p90LocalProminence": 9.20628108256374
+  },
+  "allAfter": {
+    "min": 562.6866455078125,
+    "max": 1108.2685546875,
+    "p50Slope": 0.3306634462464137,
+    "p90Slope": 0.8521142958771335,
+    "p95Slope": 0.958708525928343,
+    "p99Slope": 1.2042852133488646,
+    "p90LocalProminence": 12.09637261974026
+  },
+  "calibratedGain": 1.4241366611159856,
+  "finalStrength": 0.454345703125,
+  "targetP90Slope": 0.9621913468744607,
+  "rmsDelta": 15.48084854074101,
+  "maxDelta": 40.1875,
+  "minDelta": -33.875,
+  "changedNodes": 49718,
+  "guardedZeroNodes": 19334,
+  "waterRemovedCellMetres": 271662.2749902031,
+  "waterDepositedCellMetres": 245631.24069676996,
+  "waterExportedCellMetres": 26031.03429343316,
+  "thermalMovedCellMetres": 217775.68572215788,
+  "windMovedCellMetres": 31211.048336994903,
+  "farUpdatedNodes": 3053,
+  "quantizationMetres": 0.0625,
+  "bytes": 100879,
+  "sha256": "e2d0f779d837c472f586359b07796cb05f8e2121f4fcff9b1df214b2750b39ff"
+}

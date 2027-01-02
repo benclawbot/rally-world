@@ -1,0 +1,100 @@
+[
+  {
+    "id": "corsica-ss08-chase",
+    "images": [
+      "corsica-ss08-chase-old-normal-scene.png",
+      "corsica-ss08-chase-new-normal-scene.png"
+    ],
+    "old": {
+      "mean": 0.344774562060866,
+      "std": 0.1346099501154407,
+      "chroma": 0.08799137050653594
+    },
+    "candidate": {
+      "mean": 0.3566991474230664,
+      "std": 0.14331893194958578,
+      "chroma": 0.10129314746732025
+    },
+    "changedPixels": 218809,
+    "changed_gt_2": 215171,
+    "maxDelta": 0.1764705882352941,
+    "programs_commands": [
+      [
+        25,
+        3416
+      ],
+      [
+        25,
+        3416
+      ]
+    ],
+    "beforeValley": {
+      "p90_p10": 0.22058156862745096,
+      "chroma": 0.08768133109063199
+    },
+    "afterValley": {
+      "p90_p10": 0.2501788235294118,
+      "chroma": 0.10561504505144789
+    }
+  },
+  {
+    "id": "monte-carlo-ss01-chase",
+    "images": [
+      "monte-carlo-ss01-chase-old-normal-scene.png",
+      "monte-carlo-ss01-chase-new-normal-scene.png"
+    ],
+    "old": {
+      "mean": 0.11264887018995098,
+      "std": 0.16401617645772276,
+      "chroma": 0.03528070533769063
+    },
+    "candidate": {
+      "mean": 0.11264887018995098,
+      "std": 0.16401617645772276,
+      "chroma": 0.03528070533769063
+    },
+    "changedPixels": 0,
+    "changed_gt_2": 0,
+    "maxDelta": 0.0,
+    "programs_commands": [
+      [
+        25,
+        3442
+      ],
+      [
+        25,
+        3442
+      ]
+    ]
+  },
+  {
+    "id": "monte-carlo-ss14-behind",
+    "images": [
+      "monte-carlo-ss14-behind-old-normal-scene.png",
+      "monte-carlo-ss14-behind-new-normal-scene.png"
+    ],
+    "old": {
+      "mean": 0.1249463861791939,
+      "std": 0.14089227325119033,
+      "chroma": 0.025645135484749455
+    },
+    "candidate": {
+      "mean": 0.12667287553104573,
+      "std": 0.14699090367871714,
+      "chroma": 0.02422737949346405
+    },
+    "changedPixels": 206014,
+    "changed_gt_2": 69091,
+    "maxDelta": 0.1215686274509804,
+    "programs_commands": [
+      [
+        25,
+        1888
+      ],
+      [
+        25,
+        1888
+      ]
+    ]
+  }
+]

@@ -1,0 +1,1 @@
+PASS: eight-stage campaign reserves and spends 8 of 11 sets, restarts and duplicate outcomes consume none, manual next-stage reservation persists, exhausted compound falls back, DNF consumes one, Standard and legacy saves remain unrestricted, 264 real stage/tier forecast comparisons.

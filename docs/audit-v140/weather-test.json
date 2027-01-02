@@ -1,0 +1,9 @@
+{
+  "weatherChecks": 316888,
+  "unchangedSamples": 288932,
+  "modifiedSamples": 27956,
+  "maxChangeInSampleStep": 0.012092936343313765,
+  "maxRelativeIrradiance": 1.1934384180790962,
+  "monotoneDryAirChecks": 17507,
+  "maxDistanceStep": 0.0007284860455244336
+}

@@ -1,0 +1,14 @@
+{
+  "passed": 19,
+  "sidecarDigestFailureFallback": true,
+  "optionalAbortAndRetry": true,
+  "highResOptionalFallback": true,
+  "peakConcurrentRequests": 5,
+  "oldMockedRouteMs": 141.002956,
+  "firstMockedRouteMs": 106.05640599999998,
+  "manifestCached": true,
+  "optionalFallback": true,
+  "requiredFailure": true,
+  "shaMismatchRejected": true,
+  "stageIdentityChecked": true
+}
