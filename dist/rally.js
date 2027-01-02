@@ -120,7 +120,7 @@ const rallyBootV85=(()=>{
  let capture=null,shared=null;
  const base=()=>new URL('./',typeof document!=='undefined'&&document.baseURI||location.href);
  function url(input){try{const b=base(),u=new URL(typeof input==='string'?input:input?.url||String(input),b);if(u.origin!==b.origin||!u.pathname.startsWith(b.pathname))return null;
-  const p=u.pathname.slice(b.pathname.length);return /^assets\/[\w./-]+\.(?:gz|json|webp|png|jpe?g)$/i.test(p)||p==="full-wrc-stage-worker-v144.js"||/^world-geometry-worker-[\da-f]+\.js$/.test(p)||/^assets\/pace-notes-v1\/pace-voice-[a-f0-9]{16}\.ogg$/.test(p)?u.href:null;}catch{return null}}
+  const p=u.pathname.slice(b.pathname.length);return /^assets\/[\w./-]+\.(?:gz|json|webp|png|jpe?g)$/i.test(p)||p==="full-wrc-stage-worker-v145.js"||/^world-geometry-worker-[\da-f]+\.js$/.test(p)||/^assets\/pace-notes-v1\/pace-voice-[a-f0-9]{16}\.ogg$/.test(p)?u.href:null;}catch{return null}}
  function seen(input){if(capture){const u=url(input);if(u)capture.add(u)}}
  function begin(){capture=new Set()}
  function commit(id,isSwap=false){
@@ -134,7 +134,7 @@ const rallyBootV85=(()=>{
    if(isSwap&&!shared)return;
    const map=url('assets/world/map-atlas-61-v89.webp');if(map)shared=Array.from(new Set([...shared,map]));
    if(RallyWorld.enabled()){const worker=url(rallyGeometryWorkerFileV85);if(worker)shared=Array.from(new Set([...shared,worker]))}
-   else{if(RallyStage.active().fullWrc){const worker=url("full-wrc-stage-worker-v144.js");if(worker)shared=Array.from(new Set([...shared,worker]));}const voice=url("assets/pace-notes-v1/pace-voice-538d408466876a15.ogg");if(voice)shared=Array.from(new Set([...shared,voice]))}
+   else{if(RallyStage.active().fullWrc){const worker=url("full-wrc-stage-worker-v145.js");if(worker)shared=Array.from(new Set([...shared,worker]));}const voice=url("assets/pace-notes-v1/pace-voice-538d408466876a15.ogg");if(voice)shared=Array.from(new Set([...shared,voice]))}
    const urls=Array.from(new Set([...shared,...files.filter(vehicle)]));
    const q=new URL(location.href).searchParams;
    globalThis.rallyOfflineVisitV85={v:85,mode:RallyWorld.enabled()?'world':'stage',stage:RallyWorld.enabled()?'open-world':RallyStage.active().id,car:selected.id,graphics:GraphicsSettings.requested(),foliage:q.get('procTrees')==='0'?'legacy':'proc',urls};
@@ -4278,6 +4278,273 @@ function drawMap(canvas,world,options){return paintMapV89(canvas,world,options);
 return {create,drawMap,loadMapTerrain,terrainColor,SURFACES,installReliefV141,reliefPackV141};
 });
 
+/* RW GPU texture pilot — independent, no new texture units. */
+const RallyGPUTextureV143=(()=>{
+'use strict';
+const road=new Set(['asphalt','roadScan','groundMap','soil','rockMap','shingleMap']);
+const existing=new Set(['trees','bark','flock','fibre','grit','livery']);
+const cut=Object.freeze({trees:.31,forestMap:.32,vergeMap:.162,procFlora:.31});
+function setting(name){try{const q=typeof location!=='undefined'?new URLSearchParams(location.search):null;if(q?.has(name))return q.get(name)==='1';return globalThis.localStorage?.getItem('firPass.'+name+'PilotV143')==='1';}catch{return false;}}
+const inspect={anisotropy:[],mips:[],fallbacks:[]};
+function anisotropy(gl,ext,name,software,mobile){
+ if(!ext||software||!road.has(name)&&!existing.has(name))return 1;
+ const wanted=name==='livery'?8:road.has(name)?(mobile?4:8):4;
+ const supported=Number(gl.getParameter(ext.MAX_TEXTURE_MAX_ANISOTROPY_EXT));
+ if(!Number.isFinite(supported)||supported<1)return 1;
+ const value=Math.min(supported,wanted);
+ gl.texParameterf(gl.TEXTURE_2D,ext.TEXTURE_MAX_ANISOTROPY_EXT,value);
+ inspect.anisotropy.push({name,value});return value;
+}
+function alphaHist(src){
+ const histogram=new Uint32Array(256);for(let i=3;i<src.length;i+=4)histogram[src[i]]++;return histogram;
+}
+function coverage(hist,cutoff,scale=1){
+ const t=Math.max(1,Math.ceil((Math.ceil(cutoff*255)-.5)/scale));
+ let hits=0,total=0;for(let i=0;i<256;i++){total+=hist[i];if(i>=t)hits+=hist[i];}return total?hits/total:0;
+}
+function coverageScale(hist,target,cutoff){
+ // Bounded, deterministic nearest attainable count; prefer unity on ties.
+ let best=1,error=Math.abs(coverage(hist,cutoff,1)-target);
+ for(let i=1;i<256;i++){
+  const f=Math.max(.75,Math.min(1.8,(Math.ceil(cutoff*255)-.5)/i+1e-5));
+  const now=Math.abs(coverage(hist,cutoff,f)-target);
+  if(now<error-1e-9||Math.abs(now-error)<=1e-9&&Math.abs(f-1)<Math.abs(best-1)){best=f;error=now;}
+ }
+ return best;
+}
+function downsample(src,w,h){
+ const nw=Math.max(1,w>>1),nh=Math.max(1,h>>1),out=new Uint8Array(nw*nh*4);
+ // Fast exactly 2×2 path for even levels; avoid per-texel JS resampling math.
+ if(w===nw*2&&h===nh*2){
+  for(let y=0;y<nh;y++)for(let x=0;x<nw;x++){
+   const a0=(2*y*w+2*x)*4,a1=a0+4,a2=a0+4*w,a3=a2+4,i=(y*nw+x)*4;
+   const A=src[a0+3],B=src[a1+3],C=src[a2+3],D=src[a3+3],sum=A+B+C+D;
+   for(let k=0;k<3;k++)out[i+k]=Math.round(sum?(src[a0+k]*A+src[a1+k]*B+src[a2+k]*C+src[a3+k]*D)/sum:(src[a0+k]+src[a1+k]+src[a2+k]+src[a3+k])/4);
+   out[i+3]=Math.round(sum*.25);
+  } return {out,w:nw,h:nh};
+ }
+ // Area-weighted box; odd dimensions are covered without discarding edges.
+ // Alpha-weighted RGB avoids black transparent texels bleeding into needles.
+ for(let y=0;y<nh;y++){const y0=y*h/nh,y1=(y+1)*h/nh;for(let x=0;x<nw;x++){
+  const x0=x*w/nw,x1=(x+1)*w/nw;
+  let r=0,g=0,b=0,a=0,area=0,R=0,G=0,B=0;
+  for(let sy=Math.floor(y0);sy<Math.ceil(y1);sy++){const yweight=Math.min(y1,sy+1)-Math.max(y0,sy);for(let sx=Math.floor(x0);sx<Math.ceil(x1);sx++){
+   const weight=yweight*(Math.min(x1,sx+1)-Math.max(x0,sx)),i=(sy*w+sx)*4,alpha=src[i+3]*weight;
+   r+=src[i]*alpha;g+=src[i+1]*alpha;b+=src[i+2]*alpha;a+=alpha;area+=weight;R+=src[i]*weight;G+=src[i+1]*weight;B+=src[i+2]*weight;
+  }}
+  const i=(y*nw+x)*4;out[i]=Math.round(a?r/a:R/area);out[i+1]=Math.round(a?g/a:G/area);out[i+2]=Math.round(a?b/a:B/area);out[i+3]=Math.round(a/area);
+ }}
+ return {out,w:nw,h:nh};
+}
+function mipChain(source,w,h,cutoff,emit){
+ const target=coverage(alphaHist(source),cutoff);let level=0,rows=[];
+ while(w>1||h>1){
+  const next=downsample(source,w,h);source=next.out;w=next.w;h=next.h;level++;
+  const hist=alphaHist(source);
+  // Suppress global correction once atlas cells approach 1–4 pixels.
+  const weight=Math.max(0,Math.min(1,(Math.min(w,h)-8)/24));
+  const scale=1+(coverageScale(hist,target,cutoff)-1)*weight;
+  const corrected=new Uint8Array(source);
+  for(let i=3;i<corrected.length;i+=4)corrected[i]=Math.min(255,Math.round(corrected[i]*scale));
+  emit(level,w,h,corrected);
+  rows.push({level,w,h,target,baseline:coverage(hist,cutoff),actual:coverage(alphaHist(corrected),cutoff),scale});
+ }return rows;
+}
+function uploadMips(gl,name,image){
+ const cutoff=cut[name];
+ if(!setting('coverageMips')||name==='procFlora'||!cutoff||!image||!Number.isInteger(image.width)||!Number.isInteger(image.height)||image.width*image.height>9437184||typeof OffscreenCanvas==='undefined'){
+  gl.generateMipmap(gl.TEXTURE_2D);return false;
+ }
+ let canvas=null;
+ try{
+  // Never touch base level: original full-resolution asset is already uploaded.
+  canvas=new OffscreenCanvas(image.width,image.height);
+  const c=canvas.getContext('2d',{willReadFrequently:true});if(!c)throw Error('2D unavailable');
+  c.drawImage(image,0,0);const data=c.getImageData(0,0,image.width,image.height).data;
+  const w=image.width,h=image.height;canvas.width=1;canvas.height=1;
+  const rows=mipChain(data,w,h,cutoff,(level,width,height,pixels)=>gl.texImage2D(gl.TEXTURE_2D,level,gl.RGBA,width,height,0,gl.RGBA,gl.UNSIGNED_BYTE,pixels));
+  inspect.mips.push({name,w,h,rows});return true;
+ }catch(e){inspect.fallbacks.push({name,reason:String(e?.message||e)});gl.generateMipmap(gl.TEXTURE_2D);return false;}
+ finally{if(canvas){canvas.width=1;canvas.height=1;}}
+}
+if(typeof location!=='undefined'&&new URLSearchParams(location.search).get('qa')==='1')globalThis.rallyGPUTexturePilotV143=inspect;
+return {setting,anisotropy,uploadMips,mipChain,alphaHist,coverage,inspect};
+})();
+
+/* RW GPU codec pilot: explicit gpuCodec=1; current original assets remain authoritative. */
+const RallyGPUCodecV143=(()=>{
+'use strict';
+const cfg={
+  "meshes": {
+    "world-traffic/bmw-npc-source-normals-455f30c1f421.bin.gz": {
+      "sourceSHA": "455f30c1f421971ba6e56fe2c10e110ee82920fd2dee8ff042f6794f12c9c41b",
+      "rawSHA": "98c680ffdfe0535af6acd54b6a67d60b48e746cc82404a408378bfdc52aa1026",
+      "rawBytes": 1307508,
+      "vertices": 25788,
+      "indices": 146355,
+      "stride": 28,
+      "meshoptGzipBytes": 466947,
+      "meshoptSHA": "50f39c73161470e8eb6411d126e2cdd85575ea936aacb62ac258ae31b0164b31",
+      "file": "bmw-npc-source-normals-455f30c1f421.meshopt.gz"
+    },
+    "world-traffic/bmw-npcFar-source-normals-29b13cdc62d6.bin.gz": {
+      "sourceSHA": "29b13cdc62d62c7a6c6f6d5868a819886f119a35819d5a9c890689e4d8eee07f",
+      "rawSHA": "be4146f59f5ddf58bfef83610615b17e65e513e150187e76c0bd263bf0cb5775",
+      "rawBytes": 429708,
+      "vertices": 8425,
+      "indices": 56871,
+      "stride": 24,
+      "meshoptGzipBytes": 156291,
+      "meshoptSHA": "c352a444fa0c31e4e2a2d35bd7f0fe554664791f001ed751212274484390be4e",
+      "file": "bmw-npcFar-source-normals-29b13cdc62d6.meshopt.gz"
+    },
+    "world-traffic/ferrari-npc-body-budget-a9b642a188ce.bin.gz": {
+      "sourceSHA": "a9b642a188ce3382aafdd8ecd05d764664cae4ec9faa410f5717eb71d0031f0a",
+      "rawSHA": "7ba91d7e57efca4204b5801b3515f131c70d553dee707a650df54ad89630617c",
+      "rawBytes": 1385864,
+      "vertices": 29006,
+      "indices": 143418,
+      "stride": 28,
+      "meshoptGzipBytes": 561240,
+      "meshoptSHA": "e41efbf13a8fabdc387caeb3646e4b8fcabbb5ed74fe0bf00d5c15f7ab11a4db",
+      "file": "ferrari-npc-body-budget-a9b642a188ce.meshopt.gz"
+    },
+    "world-traffic/ferrari-npcFar-materials-8d83df124a49.bin.gz": {
+      "sourceSHA": "8d83df124a4907bc420893de77587f7c19d67290d5af0fc147aa394df3efb40c",
+      "rawSHA": "e617cd41a93c73553011796cbea574af7fda2683247cdcd492c4ba8524491d47",
+      "rawBytes": 203004,
+      "vertices": 4714,
+      "indices": 22461,
+      "stride": 24,
+      "meshoptGzipBytes": 93948,
+      "meshoptSHA": "2e7e52869bae8a67738137f32101c27bf877cd901fcff24f59f6dff31d43ab07",
+      "file": "ferrari-npcFar-materials-8d83df124a49.meshopt.gz"
+    },
+    "world-traffic/ferrari-npc-balanced-close-49ae65939195.bin.gz": {
+      "sourceSHA": "49ae659391956df2cb6c39a205f1dda98debb37f514ecdf2a67b2da771ea653e",
+      "rawSHA": "af58f575b0d3e74282d6ea7903a13a4d5bf412d842d3071255f2c5ba3eabad0e",
+      "rawBytes": 2333212,
+      "vertices": 47239,
+      "indices": 252624,
+      "stride": 28,
+      "meshoptGzipBytes": 914753,
+      "meshoptSHA": "958062c72d1c2142c038fbedc4371ee5a8461769c3712b1d0cd804edb5d235be",
+      "file": "ferrari-npc-balanced-close-49ae65939195.meshopt.gz"
+    }
+  },
+  "bark": {
+    "file": "bark-etc1s.ktx2",
+    "bytes": 235597,
+    "sha": "f3f5728a9f8ebf4dca898483f8bc516a942dcc4d3942c9cc7dc8458788623e73",
+    "width": 1024,
+    "height": 1024
+  },
+  "wasm": {
+    "file": "basis_transcoder.wasm",
+    "bytes": 527333,
+    "sha": "6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a"
+  },
+  "script": {
+    "file": "basis_transcoder.js",
+    "sha": "8478b5b6d6b74e7d3082b89f6417321d8d1dc0307f2b30d4484bb11b441696a1"
+  }
+},base='assets/gpu-v143/';
+const enabled=()=>RallyGPUTextureV143.setting('gpuCodec')&&globalThis.navigator?.onLine!==false&&!globalThis.BUNDLE;
+const telemetry={mesh:[],texture:[],fallback:[]},readyImages=new WeakMap();
+const digest=async b=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),x=>x.toString(16).padStart(2,'0')).join('');
+async function verified(file,bytes,sha,signal){
+ if(!globalThis.crypto?.subtle)throw Error('integrity unavailable');
+ const res=await globalThis.fetch(base+file,{signal});if(!res.ok)throw Error('codec HTTP '+res.status);
+ const b=await res.arrayBuffer();if(b.byteLength!==bytes||await digest(b)!==sha)throw Error('codec integrity');
+ return b;
+}
+async function deadline(task,ms){
+ let id;const controller=new AbortController();
+ try{return await Promise.race([task(controller.signal),new Promise((_,reject)=>{id=setTimeout(()=>{controller.abort();reject(Error('codec deadline'));},ms);})]);}
+ finally{clearTimeout(id);}
+}
+function decodeMeshopt(packed,m,dec){
+ if(packed.byteLength<32)throw Error('mesh codec truncated');
+ const a=new Uint8Array(packed),d=new DataView(packed),vb=d.getUint32(0,true),ib=d.getUint32(4,true);
+ if(vb===0||ib===0||32+vb+ib!==packed.byteLength)throw Error('mesh codec bounds');
+ const header=new DataView(packed,8,24),nv=header.getUint32(8,true),ni=header.getUint32(12,true),stride=header.getUint32(20,true);
+ const magic=String.fromCharCode(...a.subarray(8,16));
+ if(magic!=='FIRCAR01'||nv!==m.vertices||ni!==m.indices||stride!==m.stride||24+nv*stride+ni*4!==m.rawBytes||m.rawBytes>16*1024*1024)throw Error('mesh codec shape');
+ const out=new Uint8Array(m.rawBytes);out.set(a.subarray(8,32));
+ dec.decodeVertexBuffer(out.subarray(24,24+nv*stride),nv,stride,a.subarray(32,32+vb));
+ dec.decodeIndexSequence(out.subarray(24+nv*stride),ni,4,a.subarray(32+vb));
+ return out.buffer;
+}
+let meshModule=null;
+async function mesh(meta,dependencies={}){
+ if(!enabled()||!globalThis.WebAssembly||!globalThis.DecompressionStream||!globalThis.crypto?.subtle)return null;
+ const m=cfg.meshes[meta?.file];if(!m||m.sourceSHA!==meta.sha256)return null;
+ try{
+  return await deadline(async signal=>{
+   const dec=(await (meshModule ||= (dependencies.importModule||(()=>import(new URL(base+'meshopt/meshopt_decoder.mjs',location.href).href)))())).MeshoptDecoder;
+   if(!dec.supported)throw Error('meshopt unsupported');await dec.ready;
+   const compressed=await (dependencies.fetchVerified||verified)('meshopt/'+m.file,m.meshoptGzipBytes,m.meshoptSHA,signal);
+   const packed=await new Response(new Blob([compressed]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+   const raw=decodeMeshopt(packed,m,dec);
+   if(await digest(raw)!==m.rawSHA)throw Error('mesh reconstruction integrity');
+   telemetry.mesh.push({file:meta.file,bytes:compressed.byteLength,raw:raw.byteLength});return raw;
+  },4000);
+ }catch(e){telemetry.fallback.push({file:meta.file,reason:String(e?.message||e)});return null;}
+}
+let basis=null;
+function script(signal){
+ return new Promise((resolve,reject)=>{
+  const s=document.createElement('script');s.src=base+cfg.script.file;
+  s.integrity='sha256-'+btoa(String.fromCharCode(...cfg.script.sha.match(/../g).map(x=>parseInt(x,16))));
+  const clean=()=>{s.onload=null;s.onerror=null;signal.removeEventListener('abort',abort)};
+  const abort=()=>{clean();s.remove();reject(Error('Basis deadline'))};
+  signal.addEventListener('abort',abort,{once:true});
+  s.onload=()=>{clean();if(typeof BASIS==='function')resolve(BASIS);else reject(Error('Basis unavailable'))};
+  s.onerror=()=>{clean();reject(Error('Basis script unavailable'))};document.head.append(s);
+ });
+}
+async function prime(image,name){
+ if(!enabled()||name!=='bark.jpg'||image?.width!==cfg.bark.width||image?.height!==cfg.bark.height||!globalThis.WebAssembly||!globalThis.crypto?.subtle)return image;
+ try{
+  const prepared=await deadline(async signal=>{
+   const [bytes,wasm,init]=await Promise.all([verified(cfg.bark.file,cfg.bark.bytes,cfg.bark.sha,signal),verified(cfg.wasm.file,cfg.wasm.bytes,cfg.wasm.sha,signal),script(signal)]);
+   const mod=await (basis ||= init({wasmBinary:new Uint8Array(wasm)}));mod.initializeBasis();
+   return {bytes,mod};
+  },4000);
+  readyImages.set(image,prepared);
+ }catch(e){telemetry.fallback.push({file:name,reason:String(e?.message||e)});}
+ return image;
+}
+function select(gl){
+ // ETC1S ETC2/BC1 demonstrated equivalent high quality on this opaque source.
+ const etc=gl.getExtension('WEBGL_compressed_texture_etc');if(etc)return {code:0,format:etc.COMPRESSED_RGB8_ETC2,name:'ETC2'};
+ const bc=gl.getExtension('WEBGL_compressed_texture_s3tc');if(bc)return {code:2,format:bc.COMPRESSED_RGB_S3TC_DXT1_EXT,name:'BC1'};
+ const astc=gl.getExtension('WEBGL_compressed_texture_astc');if(astc)return {code:10,format:astc.COMPRESSED_RGBA_ASTC_4x4_KHR,name:'ASTC'};
+ return null;
+}
+function upload(gl,image){
+ const p=readyImages.get(image);if(!p)return false;
+ readyImages.delete(image);let f=null;
+ try{
+  const target=select(gl);if(!target){telemetry.fallback.push({file:'bark.jpg',reason:'No supported compressed texture format'});return false;}
+  if(gl.isContextLost?.())throw Error('graphics context lost');
+  f=new p.mod.KTX2File(new Uint8Array(p.bytes));
+  if(!f.isValid()||!f.isETC1S()||f.getHasAlpha()||f.getLayers()>1||f.getFaces()!==1||f.getWidth()!==image.width||f.getHeight()!==image.height||f.getLevels()!==Math.floor(Math.log2(Math.max(image.width,image.height)))+1||!f.startTranscoding())throw Error('Basis incompatible asset');
+  let bytes=0;
+  // Decode all levels first. Any WASM failure leaves the original texture untouched.
+  const levels=[];
+  for(let l=0;l<f.getLevels();l++){const dim=f.getImageLevelInfo(l,0,0),b=new Uint8Array(f.getImageTranscodedSizeInBytes(l,0,0,target.code));
+   if(dim.origWidth!==Math.max(1,image.width>>l)||dim.origHeight!==Math.max(1,image.height>>l)||!f.transcodeImage(b,l,0,0,target.code,0,-1,-1))throw Error('Basis level mismatch');
+   bytes+=b.length;levels.push({dim,b});}
+  for(let l=0;l<levels.length;l++){const {dim,b}=levels[l];gl.compressedTexImage2D(gl.TEXTURE_2D,l,target.format,dim.origWidth,dim.origHeight,0,b);if(gl.getError()!==gl.NO_ERROR)throw Error('compressed upload rejected');}
+  telemetry.texture.push({name:'bark.jpg',format:target.name,bytes});return true;
+ }catch(e){telemetry.fallback.push({file:'bark.jpg',reason:String(e?.message||e)});return false;}
+ finally{if(f){f.close();f.delete();}}
+}
+if(typeof location!=='undefined'&&new URLSearchParams(location.search).get('qa')==='1')globalThis.rallyGPUCodecPilotV143=telemetry;
+return {mesh,prime,select,upload,decodeMeshopt,telemetry};
+})();
+
 var RallyWorldAssets=(()=>{
  'use strict';
  const layout='quad-f32le-XYZ-normal-UV-RGB-tag',pending=new Map();
@@ -7917,7 +8184,7 @@ function planSourceBudget(cars,previous=null,opts={}){
 
  async function load(){const ids=Object.keys(RallyWorldTraffic.byType);const data=Object.fromEntries(await Promise.all(ids.map(async id=>{
    const res=await fetch('assets/world-traffic/'+id+'.json');if(!res.ok)throw Error('traffic manifest '+id);const meta=await res.json();
-   async function pack(m){const packed=await fetch('assets/'+m.file);if(!packed.ok)throw Error('traffic model '+id);const raw=await packed.arrayBuffer();if(globalThis.crypto?.subtle){const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',raw)),v=>v.toString(16).padStart(2,'0')).join('');if(digest!==m.sha256)throw Error('traffic asset integrity '+id);}const blob=new Blob([raw]);return await new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();}
+   async function pack(m){if(RallyGPUTextureV143.setting('gpuCodec')){const optimized=await RallyGPUCodecV143.mesh(m);if(optimized){rallyBootV85.seen('assets/'+m.file);return optimized;}}const packed=await fetch('assets/'+m.file);if(!packed.ok)throw Error('traffic model '+id);const raw=await packed.arrayBuffer();if(globalThis.crypto?.subtle){const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',raw)),v=>v.toString(16).padStart(2,'0')).join('');if(digest!==m.sha256)throw Error('traffic asset integrity '+id);}const blob=new Blob([raw]);return await new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();}
    const [bytes,far,close]=await Promise.all([pack(meta.npc||meta),meta.npcFar?pack(meta.npcFar):null,(meta.npcClose&&(id!=="bmw"||(!globalThis.matchMedia?.("(pointer:coarse)").matches&&!/Android|iPhone|iPad|iPod/i.test(globalThis.navigator?.userAgent||""))))?pack(meta.npcClose):null]);return [id,{meta,bytes,far,close}];
   })));
   const ar=await fetch('assets/world-traffic/npc-optics-atlas-710ecc26b373.png');if(!ar.ok)throw Error('traffic optics atlas');
@@ -9280,6 +9547,171 @@ function build(stage,data){
 
   }
 
+  /* RW_MAPPED_REGIONAL_V145 — bounded source-specific visual scenery.
+   * Original local physics/colliders, vegetation, old geometry and cull ranges
+   * preserved. No new geometry inside the driving envelope. ODbL source layer
+   * contains geographic evidence, not invented historical models.
+   */
+  const sourceV145=data.osmRegionalV145;
+  const xyOK=p=>Array.isArray(p)&&p.length===2&&p.every(v=>Number.isFinite(v)&&Math.abs(v)<100000);
+  if(sourceV145?.version===1&&sourceV145.stage===stage.id&&sourceV145.license==='ODbL-1.0'&&
+     Array.isArray(sourceV145.origin)&&sourceV145.origin[0]===data.origin?.[0]&&sourceV145.origin[1]===data.origin?.[1]&&
+     Array.isArray(sourceV145.buildings)&&sourceV145.buildings.length<=120&&Array.isArray(sourceV145.lines)&&sourceV145.lines.length<=40&&
+     sourceV145.buildings.every(b=>Number.isSafeInteger(b.way)&&xyOK(b.center)&&Array.isArray(b.extent)&&b.extent.length===2&&b.extent.every(v=>Number.isFinite(v)&&v>=2.75&&v<=28)&&Number.isFinite(b.axis)&&b.axis>=0&&b.axis<=Math.PI&&Array.isArray(b.ring)&&b.ring.length>=3&&b.ring.length<=36&&b.ring.every(xyOK))&&
+     sourceV145.lines.every(b=>Number.isSafeInteger(b.way)&&['wall','retaining_wall','guard_rail','fence','hedge','minor_line','line','rail'].includes(b.kind)&&Array.isArray(b.points)&&b.points.length>=2&&b.points.length<=4096&&b.points.every(xyOK)&&Array.isArray(b.supports)&&b.supports.every(v=>Number.isInteger(v)&&v>=0&&v<b.points.length))){
+   const mapped={buildings:0,detailedBuildings:0,mediumBuildings:0,sourceLineWays:0,wallM:0,fenceM:0,guardrailM:0,wireM:0,poles:0,hedgeM:0,railM:0,quads:0,pages:0,accepted:[],acceptedSpans:[],fitVertexChecks:0,minGap:999};
+   const pages=new Map(),mesh=data.house,vcap=Math.min(42000,Math.ceil(floats/12*.038)),qcap=Math.max(400,Math.floor(vcap/4));
+   function pp(st){const k=Math.floor(st/stationPage);if(!pages.has(k))pages.set(k,[]);return pages.get(k);}
+   function inside(p,poly){let inside=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const a=poly[i],b=poly[j];if((a[1]>p[1])!==(b[1]>p[1])&&p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0])inside=!inside;}return inside;}
+   function mq(dst,a,b,d,e,col,tag=40,tex=uv){
+    if(mapped.quads>=qcap)return;
+    const u=b.map((x,i)=>x-a[i]),v=e.map((x,i)=>x-a[i]),n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],L=Math.hypot(...n)||1;
+    for(let i=0;i<4;i++)dst.push(...[a,b,d,e][i],...n.map(x=>x/L),...tex[i],...col,tag);mapped.quads++;
+   }
+   function mrod(dst,a,b,width,col,tag=40){
+    const d=b.map((x,i)=>x-a[i]),l=Math.hypot(...d);if(l<.001)return;
+    const u=d.map(x=>x/l),ref=Math.abs(u[2])>.85?[1,0,0]:[0,0,1],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],t0=cross(u,ref),t=t0.map(x=>x/Math.hypot(...t0)*width*.5),v=cross(u,t);
+    const ring=p=>[p.map((x,i)=>x+t[i]+v[i]),p.map((x,i)=>x-t[i]+v[i]),p.map((x,i)=>x-t[i]-v[i]),p.map((x,i)=>x+t[i]-v[i])],A=ring(a),B=ring(b);
+    for(let i=0;i<4;i++)mq(dst,A[i],A[(i+1)%4],B[(i+1)%4],B[i],col,tag);mq(dst,B[0],B[1],B[2],B[3],col,tag);
+   }
+   function rec(p,r,type,way,extra={}){mapped.minGap=Math.min(mapped.minGap,p.clearance);mapped.accepted.push({type,way,st:Math.round(p.st),x:p.x,y:p.y,z:p.h,clearance:Number.isFinite(p.clearance)?p.clearance:null,r,...extra});addOcc(p.x,p.y,r+.035);}
+   // V143 gap helper is intentionally a near-road index. Mapped village
+   // features extend up to 245 m away, so search all 32 m bins within
+   // the full validated distance. Do not use a truncated clearance for
+   // source provenance or budget decisions.
+   function realGap(x,y){
+    const bins=terrain.sp.bins,C=32,X=Math.floor(x/C),Y=Math.floor(y/C),seen=new Set();let min=Infinity;
+    for(let i=-9;i<=9;i++)for(let j=-9;j<=9;j++)for(const k of bins.get((X+i)*65536+Y+j)||[])for(let t=Math.max(0,k-4);t<Math.min(rows0.length-1,k+4);t++){
+     if(seen.has(t))continue;seen.add(t);const a=rows0[t],b=rows0[t+1],dx=b[0]-a[0],dy=b[1]-a[1],ll=dx*dx+dy*dy,q=clamp(((x-a[0])*dx+(y-a[1])*dy)/Math.max(ll,1e-9),0,1);
+     min=Math.min(min,Math.hypot(x-a[0]-dx*q,y-a[1]-dy*q)-lerp(a[5],b[5],q));
+    }return min;
+   }
+   function stable(x,y,r,required,slope=.62){
+    const q=near(x,y,12);if(!q||q.d>245||q.d<q.row[5]+required+r)return null;
+    const p=safe({x,y,st:q.index-50,heading:q.row[3],side:1},r,required,slope);
+    if(!p||!Number.isFinite(p.h))return null;const g=realGap(x,y)-r;if(!Number.isFinite(g)||g<required)return null;return {...p,clearance:g};
+   }
+   const palettes={alp:{wall:[.80,.76,.63],roof:[.26,.25,.23],trim:[.53,.38,.25]},sar:{wall:[.82,.69,.52],roof:[.61,.27,.15],trim:[.40,.27,.19]},por:{wall:[.87,.81,.70],roof:[.66,.35,.18],trim:[.47,.29,.18]},ger:{wall:[.84,.79,.70],roof:[.32,.29,.26],trim:[.45,.30,.21]},wal:{wall:[.50,.48,.41],roof:[.23,.24,.25],trim:[.60,.54,.42]},swe:{wall:[.57,.18,.12],roof:[.30,.30,.28],trim:[.83,.83,.75]},fin:{wall:[.68,.31,.13],roof:[.31,.29,.28],trim:[.79,.77,.70]}}[kind]||{wall:[.70,.64,.53],roof:[.37,.30,.24],trim:[.48,.34,.24]};
+   let meshBounds=null;
+   if(mesh?.length&&mesh.length%48===0){const b=[Infinity,Infinity,Infinity,-Infinity,-Infinity,-Infinity];for(let i=0;i<mesh.length;i+=12)for(let j=0;j<3;j++){b[j]=Math.min(b[j],mesh[i+j]);b[j+3]=Math.max(b[j+3],mesh[i+j]);}if(b.every(Number.isFinite)&&b[3]>b[0]&&b[4]>b[1]&&b[2]<0&&b[5]>0)meshBounds=b;}
+   // Each source footprint was geometrically fitted offline and the entire
+   // mesh rectangle is checked again against its original polygon at runtime.
+   // Actual orientation and location preserved; no roof/height survey implied.
+   function building(b){
+    if(mapped.buildings>=30||mapped.quads+220>qcap)return;
+    const [cx,cy]=b.center,[W,L]=b.extent.map(v=>v*.985),co=Math.cos(b.axis),si=Math.sin(b.axis),r=Math.hypot(W,L)*.5+.12;
+    const transform=(x,y)=>[cx+co*x-si*y,cy+si*x+co*y];
+    const bpts=[[-W/2,-L/2],[W/2,-L/2],[W/2,L/2],[-W/2,L/2],[0,0],[W/2,0],[-W/2,0],[0,L/2],[0,-L/2]].map(p=>transform(...p));
+    if(!bpts.every(p=>inside(p,b.ring)))return;
+    for(let i=0;i<=10;i++)for(let j=0;j<=10;j++)if(!inside(transform(W*(i/10-.5),L*(j/10-.5)),b.ring))return;
+    const p=stable(cx,cy,r,13,.64);if(!p)return;
+    const z=bpts.map(q=>floor(...q));if(!z.every(Number.isFinite))return;
+    const hi=Math.max(...z),lo=Math.min(...z);if(hi-lo>Math.min(2.8,.26*Math.min(W,L)))return;
+    const H=hi+.025,fd=Math.max(.48,hi-lo+.38),seed0=(b.way%100000)+seed,
+      estimated=clamp(4.0+.21*Math.sqrt(W*L)+random(seed0,2)*1.05,4.8,9.0),
+      total=Number.isFinite(b.height)&&b.height>3.5&&b.height<20?clamp(b.height,4,14):Number.isFinite(b.levels)&&b.levels>=1&&b.levels<=5?clamp(b.levels*2.72+1.45,4,13):estimated;
+    const dst=pp(p.st),start=dst.length,quadsBefore=mapped.quads,more=meshBounds&&p.clearance<85&&mapped.detailedBuildings<5&&mapped.quads+mesh.length/48+220<qcap;
+    if(more){
+     const [x0,y0,z0,x1,y1,z1]=meshBounds,sx=W/(x1-x0),sy=L/(y1-y0),sz=total/z1,mx=(x0+x1)/2,my=(y0+y1)/2;
+     if(sx>=.4&&sx<2.6&&sy>=.4&&sy<2.6&&sz<2.7){
+      const palette=.90+.16*random(seed0,87),safeTag={20:40,21:28,22:26,23:28,27:26,31:40,33:40,36:28,41:40,44:49,47:24};
+      for(let i=0;i<mesh.length;i+=12){
+       const a=transform((mesh[i]-mx)*sx,(mesh[i+1]-my)*sy),zz=mesh[i+2],n0=[mesh[i+3]/sx,mesh[i+4]/sy,mesh[i+5]/sz],nn=Math.hypot(...n0)||1,col=[mesh[i+8]*palette,mesh[i+9]*palette,mesh[i+10]*palette],tag=safeTag[mesh[i+11]]||mesh[i+11];
+       dst.push(...a,H+(zz<0?zz*fd/(-z0):zz*sz),(co*n0[0]-si*n0[1])/nn,(si*n0[0]+co*n0[1])/nn,n0[2]/nn,mesh[i+6],mesh[i+7],...col,tag);
+      }
+      for(let i=start;i<dst.length;i+=12)if(!inside([dst[i],dst[i+1]],b.ring)){dst.length=start;return;}
+      mapped.fitVertexChecks+=(dst.length-start)/12;mapped.quads+=mesh.length/48;mapped.buildings++;mapped.detailedBuildings++;rec(p,r,'mappedHouseDetailed',b.way,{extent:[W,L],axis:b.axis,foundationDepth:fd,roofHeight:total,footprintFit:true});return;
+     }
+    }
+    // More distant source houses use economical facade geometry and the
+    // original scanned stone/slate/tile/glass/wood shaders. Regional roof
+    // silhouettes and window dimensions vary by the actual source aspect.
+    const tint=.88+.23*random(seed0,55),wall=palettes.wall.map(v=>v*tint),roof=palettes.roof.map(v=>v*(.87+.23*random(seed0,76))),trim=palettes.trim,wallTag=kind==='wal'?28:kind==='swe'||kind==='fin'?26:49,
+      roofRise=clamp(Math.min(W,L)*(kind==='alp'||kind==='swe'?.30:.22),.85,total*.38),eaves=H+total-roofRise,
+      lower=H-fd,A=[[-W/2,-L/2],[W/2,-L/2],[W/2,L/2],[-W/2,L/2]],v=(u,z)=>[...transform(...u),z];
+    for(let i=0;i<4;i++){
+     const a=A[i],b0=A[(i+1)%4],dx=b0[0]-a[0],dy=b0[1]-a[1],len=Math.hypot(dx,dy),normal=[dy/len,-dx/len],ofs=(t,h,s=.035)=>v([a[0]+dx*t+normal[0]*s,a[1]+dy*t+normal[1]*s],h);
+     mq(dst,v(a,lower),v(b0,lower),v(b0,eaves),v(a,eaves),wall,wallTag,[[0,0],[len,0],[len,eaves-lower],[0,eaves-lower]]);
+     mq(dst,ofs(0,H-.05,.027),ofs(1,H-.05,.027),ofs(1,H+.32,.027),ofs(0,H+.32,.027),wall.map(v=>v*.65),28,[[0,0],[len,0],[len,.37],[0,.37]]);
+     mq(dst,ofs(0,eaves-.11,.035),ofs(1,eaves-.11,.035),ofs(1,eaves,.035),ofs(0,eaves,.035),trim,26,[[0,0],[len,0],[len,.11],[0,.11]]);
+     const floors=Math.min(3,Math.max(1,Math.floor((eaves-H)/2.35))),cols=Math.min(5,Math.max(1,Math.floor(len/2.25)));
+     for(let f=0;f<floors;f++)for(let k=0;k<cols;k++){
+      const t=(k+.5)/cols,h=H+.82+f*2.45,w=clamp(len/cols*.33,.65,1.20)/len,wh=.90+.25*random(seed0,i);
+      if(h+wh+.25>eaves)continue;
+      mq(dst,ofs(t-w*.58,h-.035,.021),ofs(t+w*.58,h-.035,.021),ofs(t+w*.58,h+wh+.035,.021),ofs(t-w*.58,h+wh+.035,.021),trim,26);
+      mq(dst,ofs(t-w*.5,h,.048),ofs(t+w*.5,h,.048),ofs(t+w*.5,h+wh,.048),ofs(t-w*.5,h+wh,.048),[.085,.105,.108],25);
+      mq(dst,ofs(t-w*.65,h-.10,.064),ofs(t+w*.65,h-.10,.064),ofs(t+w*.65,h-.03,.064),ofs(t-w*.65,h-.03,.064),trim,26);
+     }
+    }
+    const ridgeW=W>L,peak=H+total;
+    const p1=ridgeW?[-W/2,0]:[0,-L/2],p2=ridgeW?[W/2,0]:[0,L/2],R1=v(p1,peak),R2=v(p2,peak);
+    if(ridgeW){mq(dst,v(A[0],eaves),v(A[1],eaves),R2,R1,roof,24);mq(dst,v(A[3],eaves),R1,R2,v(A[2],eaves),roof,24);mq(dst,v(A[1],eaves),v(A[2],eaves),R2,R2,wall,wallTag);mq(dst,v(A[3],eaves),v(A[0],eaves),R1,R1,wall,wallTag);}
+    else{mq(dst,v(A[0],eaves),R1,R2,v(A[3],eaves),roof,24);mq(dst,v(A[1],eaves),v(A[2],eaves),R2,R1,roof,24);mq(dst,v(A[0],eaves),v(A[1],eaves),R1,R1,wall,wallTag);mq(dst,v(A[2],eaves),v(A[3],eaves),R2,R2,wall,wallTag);}
+    for(let i=start;i<dst.length;i+=12)if(!inside([dst[i],dst[i+1]],b.ring)){dst.length=start;mapped.quads=quadsBefore;return;}
+    mapped.fitVertexChecks+=(dst.length-start)/12;mapped.buildings++;mapped.mediumBuildings++;rec(p,r,'mappedHouseMedium',b.way,{extent:[W,L],axis:b.axis,foundationDepth:fd,roofHeight:total,footprintFit:true});
+   }
+   for(const b of sourceV145.buildings)building(b);
+   // Exact source way centerlines. Sample each short source segment; do not
+   // move mapped features closer to the road or connect across rejected runs.
+   for(const line of sourceV145.lines){
+    if(mapped.quads+45>qcap)break;
+    let rendered=false;
+    if(line.kind==='minor_line'||line.kind==='line'){
+     const added=new Set(),height=7.0+random(line.way%100000,57)*.7;
+     for(let j=1;j<line.supports.length;j++){
+      let a=line.supports[j-1],b=line.supports[j];if(b!==a+1)continue;
+      const A=line.points[a],B=line.points[b],len=Math.hypot(B[0]-A[0],B[1]-A[1]);if(len<13||len>85||mapped.quads+115>qcap)continue;
+      const endpoints=[A,B].map(([x,y])=>stable(x,y,.40,18,.65));
+      // Already emitted poles are legitimate occupancy; a span may reuse them.
+      const p0=endpoints[0],p1=endpoints[1];if(!p0||!p1)continue;
+      const nx=(B[1]-A[1])/len,ny=-(B[0]-A[0])/len,pieces=Math.ceil(len/5);let valid=true;
+      for(let k=0;k<=pieces;k++){const t=k/pieces,x=lerp(A[0],B[0],t),y=lerp(A[1],B[1],t),h=lerp(p0.h,p1.h,t)+height-.53*Math.sin(Math.PI*t),f=floor(x,y);if(realGap(x,y)<18.8||!Number.isFinite(f)||h-f<5.5){valid=false;break;}}
+      if(!valid)continue;const dst=pp((p0.st+p1.st)*.5);
+      for(const [idx,p]of [[a,p0],[b,p1]])if(!added.has(idx)){mrod(dst,[p.x,p.y,p.z],[p.x,p.y,p.h+height],.18,mat.wood);mrod(dst,[p.x-nx*.65,p.y-ny*.65,p.h+height-.12],[p.x+nx*.65,p.y+ny*.65,p.h+height-.12],.08,mat.metal);rec(p,.40,'mappedPowerPole',line.way);added.add(idx);mapped.poles++;}
+      for(const d0 of [-.45,.45])for(let k=0;k<5;k++){const f=t=>[lerp(A[0],B[0],t)+nx*d0,lerp(A[1],B[1],t)+ny*d0,lerp(p0.h,p1.h,t)+height-.53*Math.sin(Math.PI*t)];mrod(dst,f(k/5),f((k+1)/5),.018,mat.black);}
+      mapped.acceptedSpans.push({way:line.way,pointA:A,pointB:B,required:18.8,samples:pieces+1});mapped.wireM+=len;rendered=true;
+     }
+    }else if(['wall','retaining_wall','guard_rail','fence'].includes(line.kind)){
+     const width=line.kind==='guard_rail'?.12:line.kind==='fence'?.09:.34,required=line.kind==='guard_rail'?8.4:9.0,
+      height=Number.isFinite(line.height)&&line.height>.3&&line.height<2.5?line.height:line.kind==='guard_rail'?.73:line.kind==='fence'?.86:.83;
+     for(let j=1;j<line.points.length;j++){
+      const A=line.points[j-1],B=line.points[j],len=Math.hypot(B[0]-A[0],B[1]-A[1]);if(len<.45)continue;
+      const pieces=Math.ceil(len/3.0),nx=(B[1]-A[1])/len,ny=-(B[0]-A[0])/len;
+      for(let k=0;k<pieces&&mapped.quads+40<qcap;k++){
+       const a=[lerp(A[0],B[0],k/pieces),lerp(A[1],B[1],k/pieces)],b=[lerp(A[0],B[0],(k+1)/pieces),lerp(A[1],B[1],(k+1)/pieces)],C=[(a[0]+b[0])*.5,(a[1]+b[1])*.5],r=len/pieces*.5+width*.56,
+         p=stable(C[0],C[1],r,required,.76);if(!p)continue;
+       const zz=[floor(...a),floor(...b)];if(!zz.every(Number.isFinite)||Math.abs(zz[0]-zz[1])>1.9)continue;
+       const dst=pp(p.st),pt=(v,z,s)=>[v[0]+nx*s,v[1]+ny*s,z];
+       if(line.kind==='wall'||line.kind==='retaining_wall'){
+        const h=height*(.93+.13*random(line.way%100000,j)),s=width*.5,c0=[.49,.46,.39],A0=pt(a,zz[0]-.06,-s),B0=pt(b,zz[1]-.06,-s),D0=pt(b,zz[1]+h,-s),E0=pt(a,zz[0]+h,-s),A1=pt(a,zz[0]-.06,s),B1=pt(b,zz[1]-.06,s),D1=pt(b,zz[1]+h,s),E1=pt(a,zz[0]+h,s);
+        mq(dst,A0,B0,D0,E0,c0,28);mq(dst,B1,A1,E1,D1,c0,28);mq(dst,E0,D0,D1,E1,c0.map(v=>v*1.09),28);mq(dst,A1,A0,E0,E1,c0,28);mq(dst,B0,B1,D1,D0,c0,28);mapped.wallM+=len/pieces;
+       }else if(line.kind==='guard_rail'){
+        mrod(dst,pt(a,zz[0]+height,0),pt(b,zz[1]+height,0),.18,mat.metal);mrod(dst,pt(a,zz[0]-.04,0),pt(a,zz[0]+height+.1,0),.07,mat.metal);mapped.guardrailM+=len/pieces;
+       }else{
+        mrod(dst,pt(a,zz[0]-.04,0),pt(a,zz[0]+height+.1,0),.108,mat.wood);
+        // Long field wires are subpixel cylinders at gameplay distance.
+        // Two independent crossed slim ribbons preserve round silhouette
+        // from either chase angle at 60% fewer wire vertices.
+        for(const h of [.30,.59,.82]){
+         const w=.0145,A0=pt(a,zz[0]+h-w,0),B0=pt(b,zz[1]+h-w,0),D0=pt(b,zz[1]+h+w,0),E0=pt(a,zz[0]+h+w,0);
+         mq(dst,A0,B0,D0,E0,[.26,.245,.20],40);
+         mq(dst,pt(a,zz[0]+h,-w),pt(b,zz[1]+h,-w),pt(b,zz[1]+h,w),pt(a,zz[0]+h,w),[.31,.29,.25],40);
+        }mapped.fenceM+=len/pieces;
+       }
+       // No future independent segment may overlap the physical region, but
+       // adjoining source-line pieces intentionally touch (not duplicates).
+       mapped.minGap=Math.min(mapped.minGap,p.clearance);mapped.accepted.push({type:'mappedLine',kind:line.kind,way:line.way,st:Math.round(p.st),x:p.x,y:p.y,z:p.h,clearance:Number.isFinite(p.clearance)?p.clearance:null,r,segment:[a,b],required});rendered=true;
+      }
+     }
+    }
+    // Hedge/rail sources need a properly authored vegetation/rail material
+    // pack; absent safe geometry is not faked with arbitrary boxes.
+    if(rendered)mapped.sourceLineWays++;
+   }
+   for(const [p,v]of [...pages].sort((a,b)=>a[0]-b[0])){if(!v.length)continue;geo=v;finish(p*stationPage+stationPage*.5,0);mapped.pages++;}
+   stats.osmRegionalV145=mapped;
+  }
+
   // Non-collidable existing tags only: 34 direction board, 37 reflector,
   // 40 painted wood/metal and 32 original tape; no collision index additions.
   stats.accepted=stats.accepted.map(a=>a.map(x=>typeof x==='number'?Math.round(x*10000)/10000:x));
@@ -9369,9 +9801,11 @@ const RallyFullWRCV132=(()=>{
   const finer=(stage.rallyId==='monte-carlo'||stage.rallyId==='corsica')?sidecarV137(stage,'assets/full-wrc-v139/manifest.json','WorldDEM-30 visual elevation'):additionalFineV140?sidecarV137(stage,'assets/full-wrc-v140/manifest.json','WorldDEM-30 regional visual elevation'):additionalFineV142?sidecarV137(stage,'assets/full-wrc-v142/manifest.json','WorldDEM-30 regional visual elevation'):null;
   const osm=stage.id==='germany-ss17'?sidecarV137(stage,'assets/full-wrc-v143-osm/manifest.json','Mapped vineyard boundaries'):null;
   const canopy=stage.id==="finland-ss02"?sidecarV137(stage,"assets/full-wrc-v143-canopy/manifest.json","Canopy stand-height estimates"):null;
-  const results=await Promise.allSettled([route,houses,visuals,cover,finer,osm,canopy]);
+  const osmRegional=['germany-ss17','monte-carlo-ss10','spain-ss03','wales-ss13'].includes(stage.id)?sidecarV137(stage,'assets/full-wrc-v145-osm/manifest.json','Mapped regional scenery'):null;
+  const horizon=stage.id==='monte-carlo-ss09'&&RallyVisualV124.opts.horizon&&globalThis.crypto?.subtle?bytes('assets/full-wrc-horizon-v144/monte-ss09-horizon-mesh.bin.gz','430eed258fa1e0ec3b9bdf0920651f8921222e211868f2d5a66c42b490371463',6000).then(unpack).catch(error=>{console.warn('Measured horizon unavailable:',error.message);return null;}):null;
+  const results=await Promise.allSettled([route,houses,visuals,cover,finer,osm,canopy,osmRegional,horizon]);
   if(results[0].status==='rejected')throw results[0].reason;
-  const [payload,house,visualTerrain,landCover,visualTerrainHighRes,osmVineyardV143,canopyV143]=results.map(v=>v.status==='fulfilled'?v.value:null);
+  const [payload,house,visualTerrain,landCover,visualTerrainHighRes,osmVineyardV143,canopyV143,osmRegionalV145]=results.map(v=>v.status==='fulfilled'?v.value:null);
   if(payload.id!==stage.id||Math.abs(payload.lengthKm*1000-stage.length)>1.1)throw Error('Full stage route does not match selection');
   if(house)payload.house=house;
   if(visualTerrain)payload.visualTerrain=visualTerrain;
@@ -9379,10 +9813,11 @@ const RallyFullWRCV132=(()=>{
   if(landCover)payload.landCover=landCover;
   if(osmVineyardV143)payload.osmVineyardV143=osmVineyardV143;
   if(canopyV143)payload.canopyV143=canopyV143;
+  if(osmRegionalV145)payload.osmRegionalV145=osmRegionalV145;
   let assets;
   if(typeof Worker==='function'&&typeof location!=='undefined'){
    assets=await new Promise((resolve,reject)=>{
-    const w=new Worker(new URL('full-wrc-stage-worker-v144.js',location.href)),timer=setTimeout(()=>{w.terminate();reject(Error('Full stage geometry preparation timed out'));},90000);
+    const w=new Worker(new URL('full-wrc-stage-worker-v145.js',location.href)),timer=setTimeout(()=>{w.terminate();reject(Error('Full stage geometry preparation timed out'));},90000);
     function done(){clearTimeout(timer);w.terminate();}
     w.onmessage=e=>{done();if(e.data?.ok)resolve(e.data.a);else reject(Error(e.data?.error||'Full stage geometry failed'));};
     w.onerror=e=>{done();reject(Error(e.message||'Full stage worker failed'));};w.postMessage({stage,data:payload});
@@ -9390,6 +9825,7 @@ const RallyFullWRCV132=(()=>{
   }else assets=builder.build(stage,payload);
   builder.attachHeight(assets['course.json'],payload);
   assets['course.json'].fullWrcStats=assets.fullWrcStats;
+  if(results[8]?.status==='fulfilled'&&results[8].value)assets['horizon.mesh.v144']=results[8].value;
   return assets;
  }
  function notes(c){
@@ -12095,7 +12531,7 @@ function trackside(k,region=""){
   c=mix(vec3(.934,.93,.89),C,smoothstep(.361,.39,r));
  }else if(tag==43){
   c=C+vec3(.274);
- }else if(tag==44){
+ }else if(tag==44||tag==49){
   // Weathered stucco: actual cracked plaster scan, damp base/olive stains.
   // POLYHAVEN_MASONRY_V63: worn plaster and exposed brick in local patches.
   vec2 q=uv*.58;vec4 basePlaster=houseDetail4(q*.91,7),exposedBrick=houseDetail4(q*.78,6);
@@ -18332,7 +18768,7 @@ if(globalThis.BUNDLE&&BUNDLE[key]!=null){let t=atob(BUNDLE[key]),n=new Uint8Arra
  if(r.endsWith(".raw")){let n=(await ks(r+".gz")).body.pipeThrough(new DecompressionStream("gzip"));return new Response(n).arrayBuffer()}let e=await ks(r);if(r.endsWith(".json"))return e.json();
  const opts={premultiplyAlpha:"none",colorSpaceConversion:"none"},tier=globalThis.BUNDLE&&lowTextureEntryV69(r);
  if(tier){opts.resizeWidth=tier.size[0];opts.resizeHeight=tier.size[1];opts.resizeQuality="high";}
- return createImageBitmap(await e.blob(),opts)}function checkCockpitMesh(vertices,indices,groups){
+ const decoded=createImageBitmap(await e.blob(),opts);return RallyGPUTextureV143.setting("gpuCodec")?RallyGPUCodecV143.prime(await decoded,r):decoded}function checkCockpitMesh(vertices,indices,groups){
  if(vertices.byteLength%64||indices.byteLength%4||groups.length!==12)throw Error("Cockpit mesh size is invalid");
  const n=vertices.byteLength/64, ix=new Uint32Array(indices);
  if(groups.some(x=>!Number.isSafeInteger(x)||x<=0||x%3)||groups.reduce((a,b)=>a+b,0)!==ix.length)throw Error("Cockpit mesh index counts do not match");
@@ -25296,10 +25732,10 @@ const RallyFoliageLightV121=(()=>{
 /* RW_VISUAL_V124: optional depth-aware photographic raster passes.
    Existing Auto/Low stay on the proven V123 path. No new sampler units. */
 const RallyVisualV124=(()=>{
- const key='rally.visual124',defaults={ao:false,temporal:false,sharp:false,ssr:false,grain:false,lens:false,clouds:true,csm:false,dof:true,weatherGrade:true,atmosphere:false};
+ const key='rally.visual124',defaults={ao:false,temporal:false,sharp:false,ssr:false,grain:false,lens:false,clouds:true,csm:false,dof:true,weatherGrade:true,atmosphere:false,horizon:false};
  let opts={...defaults};
  try{Object.assign(opts,JSON.parse(localStorage.getItem(key)||'{}'));}catch(_){}
- try{const q=new URLSearchParams(location.search);if(q.get('csm124')==='1')opts.csm=true;if(q.get('visual124')==='1')Object.assign(opts,{ao:true,temporal:true,sharp:true,ssr:true,grain:true,lens:true,clouds:true});}catch(_){}
+ try{const q=new URLSearchParams(location.search);if(q.get('csm124')==='1')opts.csm=true;if(q.get('horizon144')==='1'||q.get('horizon144')==='0')opts.horizon=q.get('horizon144')==='1';if(q.get('visual124')==='1')Object.assign(opts,{ao:true,temporal:true,sharp:true,ssr:true,grain:true,lens:true,clouds:true});}catch(_){}
  let installed=false;
  function install(){
   if(installed)return;installed=true;
@@ -25879,6 +26315,89 @@ function canopyVisualGroveV143(a,mesh,cards){
  return out;
 }
 
+// RW_MEASURED_HORIZON_V144: immutable measured-data background, exact seam
+ // certificate. No near physics, geometry, road, collision or camera changes.
+const RallyMeasuredHorizonV144=(()=>{
+ function decode(raw,course,earth){
+  if(course?.stage?.id!=='monte-carlo-ss09'||!raw||!earth||raw.byteLength<32||raw.byteLength>300000)return null;
+  try{
+   const dv=new DataView(raw),magic=String.fromCharCode(...new Uint8Array(raw,0,8)),nv=dv.getUint32(8,true),ni=dv.getUint32(12,true),ns=dv.getUint32(16,true),base=dv.getFloat64(24,true);
+   if(magic!=='RWHOR002'||nv!==7442||ni!==43116||ns!==596||raw.byteLength!==32+24*nv+2*ni+12*ns||Math.abs(base-course.baseElevation)>1e-6)return null;
+   const verts=new Float32Array(raw,32,nv*6),idx=new Uint16Array(raw,32+24*nv,ni),cert=new Float32Array(raw,32+24*nv+2*ni,ns*3);
+   if(!verts.every(Number.isFinite)||idx.some(i=>i>=nv)||!cert.every(Number.isFinite))return null;
+   // Exact current stage seam, after existing terrain preparation.
+   const wanted=new Map,found=new Set;let minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity;
+   for(let i=0;i<cert.length;i+=3){const a=cert[i],b=cert[i+1];wanted.set(a+','+b,cert[i+2]);minX=Math.min(minX,a);maxX=Math.max(maxX,a);minY=Math.min(minY,b);maxY=Math.max(maxY,b);}
+   const v=new Float32Array(earth);for(let i=0;i<v.length;i+=12){if(v[i+11]!==2||v[i]<minX||v[i]>maxX||v[i+1]<minY||v[i+1]>maxY||v[i]%32||v[i+1]%32)continue;const k=v[i]+','+v[i+1];if(!wanted.has(k))continue;if(v[i+2]!==wanted.get(k))return null;found.add(k);}
+   if(found.size!==ns||wanted.size!==ns)return null;
+   return {verts,idx,base,seam:found.size};
+  }catch{return null;}
+ }
+ function make(gl,compile,data,hdr){
+  if(!data)return null;
+  const p=compile("Measured stage horizon V144",`#version 300 es
+precision highp float;
+layout(location=0)in vec3 pos;
+layout(location=1)in vec3 smoothN;
+uniform mat4 vp;
+out vec3 P,N;
+void main(){
+ P=pos;N=smoothN;
+ gl_Position=vp*vec4(pos,1.);
+ // Real stage camera perspective x/y/w unchanged. Only this background
+ // pass maps 600–160000m depth to the buffer; depth clears before near draw.
+ const float zNear=600.,zFar=160000.;
+ gl_Position.z=(zFar+zNear)/(zFar-zNear)*gl_Position.w-2.*zFar*zNear/(zFar-zNear);
+}`,`#version 300 es
+precision highp float;
+in vec3 P,N;
+uniform vec4 eye,rwStageWx,rwStageClock;
+uniform vec3 sunlight,air,ambientLight,keyLight;
+uniform float baseElevation;
+out vec4 pixel;
+void main(){
+ vec3 n=normalize(N);
+ float absoluteHeight=P.z+baseElevation;
+ float exposed=smoothstep(.06,.48,1.-n.z);
+ float treeline=smoothstep(1850.,2450.,absoluteHeight);
+ vec3 meadow=vec3(.23,.31,.16);
+ vec3 rock=vec3(.37,.35,.31);
+ vec3 land=mix(meadow,rock,max(exposed,.82*treeline));
+ float snow=smoothstep(1900.,2720.,absoluteHeight)*(1.-.72*exposed);
+ land=mix(land,vec3(.74,.77,.79),snow);
+ vec3 flux=max(vec3(.003),ambientLight*.70+keyLight*.42*max(0.,dot(n,sunlight)));
+ vec3 lit=land*sqrt(flux);
+ float dist=length(P-eye.xyz);
+ // Distant measured topography under same real stage sun and weather;
+ // clear aerial scattering is modest blue, rain/fog remain opaque.
+ float sigma=.000026+.000075*rwStageWx.x+.0018*rwStageWx.w+.0008*rwStageClock.x;
+ float trans=exp(-dist*sigma);
+ vec3 distantAir=air*mix(vec3(.76,.87,.99),vec3(1.),clamp(rwStageWx.w+rwStageWx.x,0.,1.));
+ vec3 col=sqrt(max(vec3(0.),mix(distantAir*distantAir,lit*lit,trans)));
+ pixel=vec4(${hdr?'col*col':'col'},1.);
+}`);
+  const vao=gl.createVertexArray(),vb=gl.createBuffer(),ib=gl.createBuffer();
+  if(!vao||!vb||!ib)return null;
+  gl.bindVertexArray(vao);
+  gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,data.verts,gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,24,0);
+  gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,3,gl.FLOAT,false,24,12);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,data.idx,gl.STATIC_DRAW);gl.bindVertexArray(null);
+  return {draw(frame,L){
+   if(!frame.weather?.stageWeatherV124)return false;
+   gl.useProgram(p.p);gl.uniformMatrix4fv(p.u.vp,false,L);gl.uniform4f(p.u.eye,...frame.eye);
+   gl.uniform1f(p.u.baseElevation,data.base);
+   RallyStageWeatherV124.uniforms(gl,p.u,frame.weather);
+   gl.bindVertexArray(vao);gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.depthFunc(gl.LESS);
+   gl.drawElements(gl.TRIANGLES,data.idx.length,gl.UNSIGNED_SHORT,0);
+   // Preserve colour for close-world occlusion, restore exact original depth
+   // and camera projection. One separate far background mesh draw, no SSR.
+   gl.clear(gl.DEPTH_BUFFER_BIT);gl.bindVertexArray(null);return true;
+  }};
+ }
+ return {decode,make};
+})();
+globalThis.RallyMeasuredHorizonV144=RallyMeasuredHorizonV144;
 function Hs(r,e){let abandonedRendererV95=false;const cascadeProgramsV124=[];let cascadeUploadCountV124=-1;const worldMode=!!e["course.json"]?.world,perfFixedWorld=worldMode&&new URLSearchParams(typeof location!=="undefined"?location.search:"").get("perfFixed")==="1";if(!worldMode)RallyStage.prepareBackdrop(e);let t=r.getContext("webgl2",{antialias:!1,alpha:!1,powerPreference:"high-performance",depth:!1,stencil:!1});if(!t)throw Error("This game needs WebGL2. Enable hardware acceleration or try a different browser.");let n=t.getExtension("EXT_texture_filter_anisotropic"),i=t.getExtension("WEBGL_debug_renderer_info"),s=!!i&&/swiftshader|llvmpipe|software rasterizer|microsoft basic render/i.test(t.getParameter(i.UNMASKED_RENDERER_WEBGL)),a=t.getParameter(t.MAX_TEXTURE_SIZE),o=matchMedia("(pointer:coarse)").matches||a<=4096,glCacheV66=worldMode&&!o&&!/Android|iPhone|iPad|iPod/i.test(globalThis.navigator?.userAgent||"")?RallyWorldGLCacheV66(t,r):null,l=s||o,hdr=!!t.getExtension("EXT_color_buffer_float"),graphicsConfigured=(GraphicsSettings.configure(o,s,worldMode,i?t.getParameter(i.UNMASKED_RENDERER_WEBGL):'',GraphicsSettings.level()===3&&rallyMsaaSamples(t,hdr?t.RGBA16F:t.RGBA8,1,1,s,o)>0),true),lowOptics=GraphicsSettings.integrated()||GraphicsSettings.level()===0||GraphicsSettings.requested()==='auto',terrain=e["course.json"]?.stage,extra=RallyStage.maps(terrain),// WebGL2 guarantees 32 combined units. The cabin and foliage never draw
  // together, so their two material pairs can share units even on the full
  // 34-texture path. Keep both sets of texture objects alive.
@@ -26282,7 +26801,47 @@ vec3 rainAsphalt(vec3 base,vec3 normal,vec3 ray,float dist,float asphaltMix,floa
    E=E.replace(flux,'$&\n if(tag==2){float localV111=rwLocalGroundV111;flux+=ambientLight*(localV111*(.29*(1.-direct)-.045*direct));}');
   }
  }
- [L,E]=RallyProcTrees.shader(x,L,E,worldMode,e["course.json"]?.stage?.typ);if(RallyProcTrees.enabled)[L,E]=RallyForestHLOD.shader(x,L,E);E=RallyFoliageLightV121.shade(x,E,worldMode,e["course.json"]?.stage?.typ||"fir");[L,E]=RallyAirBudgetV111.shade(x,L,E,worldMode,e["course.json"]?.stage?.typ||"fir",lowOptics||GraphicsSettings.level()<3);if(!worldMode)E=RallyStageWeatherV124.shade(x,E,e["course.json"]?.stage);[L,E]=rallyCentroid(x,L,E);E=RallyVisualV124.cloudShade(x,RallyVisualV124.roadMask(x,RallyVisualV124.shade(x,E),worldMode),worldMode);E=RallyPhotoV143.shade(x,E,hdr);E=RallyAtmosphereV144.shade(x,E);if(cascadeWantedV124){L=RallyShadowCascadeV124.shade(L);E=RallyShadowCascadeV124.shade(E);}
+ [L,E]=RallyProcTrees.shader(x,L,E,worldMode,e["course.json"]?.stage?.typ);if(RallyProcTrees.enabled)[L,E]=RallyForestHLOD.shader(x,L,E);E=RallyFoliageLightV121.shade(x,E,worldMode,e["course.json"]?.stage?.typ||"fir");[L,E]=RallyAirBudgetV111.shade(x,L,E,worldMode,e["course.json"]?.stage?.typ||"fir",lowOptics||GraphicsSettings.level()<3);if(!worldMode)E=RallyStageWeatherV124.shade(x,E,e["course.json"]?.stage);[L,E]=rallyCentroid(x,L,E);E=RallyVisualV124.cloudShade(x,RallyVisualV124.roadMask(x,RallyVisualV124.shade(x,E),worldMode),worldMode);E=RallyPhotoV143.shade(x,E,hdr);E=RallyAtmosphereV144.shade(x,E);
+// RW_NIGHT_MATERIALS_V145: night response is keyed to live dusk/daylight,
+// never to the stage's initial climate. Reuse existing geometry and lamp
+// uniforms, and existing texture. No additional render pass or sampler.
+if(E.includes('c=phMaterialResponse(c,normal,-normalize(ray),direct);')&&
+   E.includes('vec3 headlamps(vec3 point)')&&
+   E.includes('}else if(tag==37){')){
+ const day=worldMode?'worldSky.x':'rwStageWx.y',power=worldMode?'worldWeather.w':'rwStageWx.z';
+ const playerBeam=E.includes('vec3 rwPlayerBeam(vec3 point)')?'rwPlayerBeam(P)':'headlamps(P)';
+ E=E.replace('c=C*(.76+.35*texture(grit,uv).r)+headlamps(P)*C*.74;',
+             'c=C*(.76+.35*texture(grit,uv).r);')
+    .replace('if(tag==25)c+=C*vec3(5.6,2.18,.65)*(.72+.18*texture(grit,P.xy).g);','')
+    .replace('if(tag==37)c+=C*headlamps(P)*.68;','')
+    .replace('c=phMaterialResponse(c,normal,-normalize(ray),direct);', `c=phMaterialResponse(c,normal,-normalize(ray),direct);
+     if(tag==25){
+      float ww=1.-smoothstep(.08,.34,${day});
+      if(ww>.001){
+       // Recessed window panes are interior emitters behind their existing
+       // glass, softly patterned by the same grit sample, no fake light points.
+       float occupancy=.70+.16*sin(P.x*.113+P.y*.079);
+       float pane=texture(grit,P.xy*.20).g;
+       c+=vec3(.63,.43,.23)*ww*occupancy*(.77+.23*pane);
+      }
+     }
+     if((tag==37||tag==34)&&${power}>.001){
+      // Retroreflection returns energy toward the emitting lamps rather
+      // than glowing from all directions. Actual normal and lamp/eye
+      // directions matter; the reverse-facing side retains its diffuse paint.
+      vec3 emitter=normalize(beamOrigin.xyz-P),viewer=normalize(eye.xyz-P);
+      float incidence=smoothstep(.02,.65,dot(normal,emitter));
+      float alignment=smoothstep(.970,.9993,dot(emitter,viewer));
+      vec3 pigment=C;
+      if(tag==34){
+       float signMark=step(.5,fract(uv.x*3.+.66*abs(uv.y-.5)));
+       pigment=mix(C,vec3(.914,.912,.87),signMark)*mix(.44,1.,signMark);
+      }
+      vec3 retro=min(${playerBeam},vec3(2.2))*.30*incidence*alignment;
+      c+=pigment*retro;
+     }`);
+}
+if(cascadeWantedV124){L=RallyShadowCascadeV124.shade(L);E=RallyShadowCascadeV124.shade(E);}
  // V127: receiver fade follows the driver's current eye, not the snapped
  // shadow-map cache origin. Every sample inside the steady near window
  // is covered even when the cached camera is 20m behind the driver.
@@ -26419,13 +26978,14 @@ function bindMaterials(cabin){
 let wildlifeGritV124=null;const textures={...An,...extra};if(RallyStage.sedan.paint)textures.livery=RallyStage.sedan.paint;
 for(let[x,L]of Object.entries(textures)){let E=e[L];const tex=at(x,!0,!0);
  if(materialPairs&&["fibre","leather","procFlora","procDetail"].includes(x))materialPairs[x]=tex;
- if(x==="grit")wildlifeGritV124=tex;if(x==="livery")vehicleLivery=tex;t.texImage2D(U,0,t.RGBA,t.RGBA,t.UNSIGNED_BYTE,E),n&&["trees","asphalt","bark","soil","flock","roadScan","groundMap","shingleMap","rockMap","fibre","grit","livery"].includes(x)&&!s&&t.texParameterf(U,n.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(x==="livery"||(!o&&["asphalt","roadScan","groundMap","soil","rockMap","shingleMap"].includes(x))?8:4,t.getParameter(n.MAX_TEXTURE_MAX_ANISOTROPY_EXT))),t.generateMipmap(U)}
+ if(x==="grit")wildlifeGritV124=tex;if(x==="livery")vehicleLivery=tex;RallyGPUTextureV143.setting("gpuCodec")&&RallyGPUCodecV143.upload(t,E)?(n&&["trees","asphalt","bark","soil","flock","roadScan","groundMap","shingleMap","rockMap","fibre","grit","livery"].includes(x)&&!s&&t.texParameterf(U,n.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(x==="livery"||(!o&&["asphalt","roadScan","groundMap","soil","rockMap","shingleMap"].includes(x))?8:4,t.getParameter(n.MAX_TEXTURE_MAX_ANISOTROPY_EXT)))):(t.texImage2D(U,0,t.RGBA,t.RGBA,t.UNSIGNED_BYTE,E),n&&["trees","asphalt","bark","soil","flock","roadScan","groundMap","shingleMap","rockMap","fibre","grit","livery"].includes(x)&&!s&&t.texParameterf(U,n.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(x==="livery"||(!o&&["asphalt","roadScan","groundMap","soil","rockMap","shingleMap"].includes(x))?8:4,t.getParameter(n.MAX_TEXTURE_MAX_ANISOTROPY_EXT))),RallyGPUTextureV143.setting("coverageMips")?RallyGPUTextureV143.uploadMips(t,x,E):t.generateMipmap(U))}
 for(const file of new Set(Object.values(textures)))e[file].close();
 if(worldMode&&!vehicleLivery){vehicleLivery=at("livery",true,true);t.texImage2D(U,0,t.RGBA,1,1,0,t.RGBA,t.UNSIGNED_BYTE,new Uint8Array([255,255,255,255]));t.generateMipmap(U);}
 const roadDepthPolicyV64=worldMode?createWorldRoadDepthPolicyV64(t,!o,location.search):null;const worldRoadDepthV64=roadDepthPolicyV64?h("World opaque road depth",Ci,`#version 300 es
 precision highp float;void main(){}`):null;
 const worldRender=worldMode?globalThis.WorldRender.create(t,e["course.json"].world,e,{small:l}):null;
 const farMeshV130=worldMode?RallyFarTerrainV130.make(t,h,RallyWorldWeather.farDataV130,l,hdr):null;
+ const stageHorizonV144=worldMode||!RallyVisualV124.opts.horizon?null:(()=>{try{return RallyMeasuredHorizonV144.make(t,h,RallyMeasuredHorizonV144.decode(e['horizon.mesh.v144'],e['course.json'],e['earth.raw']),hdr);}catch(error){console.warn('Measured horizon renderer unavailable:',error.message);return null;}})();
 const lakeRender=worldMode?globalThis.WorldLake.create(t,e["course.json"].world,{small:l,mirrorUnit:c.indexOf("mirrorTex"),fallbackUnit:c.indexOf("roadScan")}):null;
 const worldPlantConfig={plantVAO:Ve,cardVAO:qt,plantMeta:be,cardMeta:Ke};
 const trafficRender=worldMode?RallyWorldTrafficRender.create(t,e["course.json"].world,e.worldTraffic,{small:l,hdr,shadowUnit:c.indexOf("sunDepth"),probeUnit:c.indexOf("probe"),atlasUnit:c.indexOf("npcAtlas")}):null;
@@ -26753,6 +27313,11 @@ if(dryDrops){Fn.resize(1,1);Fn.use(.5);Fn.filter();}function $t(){
    }
   }
   lakeRender.uniforms([u,f,b],E,x);const depthTrial=E===0&&worldRoadDepthV64?roadDepthPolicyV64.begin():null;if(depthTrial?.enabled)worldRender.drawRoadDepthV64(worldRoadDepthV64,L);worldRender.draw(u,L,E);if(depthTrial){roadDepthPolicyV64.end(depthTrial);worldRender.stats.roadDepth=roadDepthPolicyV64.status;}worldRender.drawPlants(f,b,L,E,x,worldPlantConfig);lakeRender.draw(u,L,E,x);trafficRender?.draw(x,L,E);t.useProgram(p.p);M(p.u.skyRay,R);if(p.u.skyCapture)t.uniform1i(p.u.skyCapture,E);if(p.u.farMeshV130)t.uniform1f(p.u.farMeshV130,E===0?1:0);background(p);if(E===0)farMeshV130?.draw(x,L,worldRender.stats.drawRange||4100);return;}
+ let backgroundDoneV144=false;
+ if(E===0&&stageHorizonV144&&RallyVisualV124.opts.horizon&&x.weather?.stageWeatherV124&&x.weather.fog<.42&&x.weather.rain<.75){
+  t.useProgram(p.p);M(p.u.skyRay,R);if(p.u.skyCapture)t.uniform1i(p.u.skyCapture,E);background(p);
+  backgroundDoneV144=stageHorizonV144.draw(x,L);t.bindVertexArray(ce);
+ }
  const drawPlane=RallyStage.landscapePlanes(L,new Float64Array(24),E===0?(l?2.4:3.5):E===1?2.2:3.5);
  const retain=E===0&&(!readyHistory.length||x.t<readyHistory.at(-1).time||x.t-readyHistory.at(-1).time>.18);
  const planes=retain?RallyStage.preloadFrusta(L,x,e["course.json"],l):[drawPlane];
@@ -26770,7 +27335,7 @@ if(dryDrops){Fn.resize(1,1);Fn.use(.5);Fn.filter();}function $t(){
  }
  if(E!==2){A(d);stageSubmitV75(road,drawPlane,draw);}
  A(u);stageSubmitV75(land,drawPlane,draw);A(f);Qs(x,L,E,planes,readyPlants,drawPlane);
- t.useProgram(p.p);M(p.u.skyRay,R);if(p.u.skyCapture)t.uniform1i(p.u.skyCapture,E);background(p);
+ if(!backgroundDoneV144){t.useProgram(p.p);M(p.u.skyRay,R);if(p.u.skyCapture)t.uniform1i(p.u.skyCapture,E);background(p);}
 }finally{if(rwAtmosphereBoundV144){$e("wiperTex");t.bindTexture(U,Ni.sceneColor);}}}
 function background(program){
  // Sky/windshield occupy only pixels not already covered by opaque geometry.
@@ -28946,8 +29511,8 @@ function padMenuItems(scope){
  if(scope==="wheel-v124")return ["rw124-wheel-begin","rw124-wheel-capture","rw124-wheel-skip","rw124-wheel-disable","rw124-wheel-close"].map(V).filter(b=>b&&!b.hidden&&!b.disabled);
  if(scope==="telemetry-v124")return ["rw124-analysis-close","rw124-analysis-scrub","rw124-telemetry-download"].map(V).filter(b=>b&&!b.hidden&&!b.disabled&&(typeof b.getClientRects!=="function"||b.getClientRects().length>0));
  if(scope==="graphics"){const a=[...graphicsChoices.map(k=>V("graphics-"+k)),V("benchmark-start"),V("benchmark-download"),V("visual124-summary")];
- if(V("visual124-options")?.open)for(const k of ["ao","temporal","sharp","ssr","grain","csm","clouds","lens","dof","weatherGrade"])a.push(V("visual124-"+k));
- a.push(V("graphics-apply"),V("graphics-cancel"));return a.filter(b=>b&&!b.hidden&&!b.disabled&&(typeof b.getClientRects!=="function"||b.getClientRects().length>0));}
+ if(V("visual124-options")?.open)for(const k of ["ao","temporal","sharp","ssr","grain","csm","clouds","lens","dof","weatherGrade","horizon"])a.push(V("visual124-"+k));
+ if(V("visual124-options")?.open){const atmosphere=V("visual124-atmosphere");if(atmosphere&&!a.includes(atmosphere))a.push(atmosphere);a.push(V("gpu-v143-gpuCodec"),V("gpu-v143-coverageMips"));}a.push(V("graphics-apply"),V("graphics-cancel"));return a.filter(b=>b&&!b.hidden&&!b.disabled&&(typeof b.getClientRects!=="function"||b.getClientRects().length>0));}
  if(scope==="garage")return [...V("cars").children,V("accept-car"),V("spin-car"),V("close-car")];
  const ids=scope==="trial-result"?["regional-trial-retry","regional-trial-leave"]:scope==="preview"?["drive","stage-open","garage-open","home-settings-toggle",...(!V("home-settings").hidden?["graphics-main","damage-main","competition-main","rw124-wheel-preview","install-app","mode","camera","camera-adjust"]:[]),"menu-music-enable","sound","full","pause"]:
  scope==="pause"?["resume","recover","restart","regional-trial-exit",...pauseTabsV130.map(k=>"pause-tab-"+k),"rw124-wheel-pause","rw124-telemetry-toggle","rw124-analysis-pause","watch","stage-pause","garage-pause","world-pause","mode-pause","brake-assist","vibration","graphics-pause","damage-pause","competition-pause","comp-tyres","comp-order","comp-diff","comp-dampers","comp-pressure","comp-spare","pace-enabled-v92","pace-volume-v92","steering-sensitivity","handling-balance","handling-reset","career-note-preset","career-note-add","career-note-remove","career-race-pause","career-ghost-mode","career-ghost-export","career-ghost-import"]:
@@ -29893,25 +30458,29 @@ function syncGraphicsButtons(){
  const key=GraphicsSettings.requested(),label=GraphicsSettings.label(),suffix=key==="auto"?" ("+GraphicsSettings.effectiveLabel()+")":"";
  V("graphics-main").textContent="Graphics: "+label+suffix;V("graphics-pause").textContent="Graphics: "+label+suffix;
 }
+function gpuPilotStateV143(){
+ const keys=['gpuCodec','coverageMips'],changes=keys.filter(k=>V('gpu-v143-'+k)&&!!V('gpu-v143-'+k).checked!==RallyGPUTextureV143.setting(k));
+ return {keys,changes,apply(url){for(const k of changes){const v=!!V('gpu-v143-'+k).checked;try{localStorage.setItem('firPass.'+k+'PilotV143',v?'1':'0')}catch{}if(v)url.searchParams.set(k,'1');else url.searchParams.set(k,'0');}}};
+}
 function syncGraphicsPanel(){
  for(const key of graphicsChoices)V("graphics-"+key).setAttribute("aria-pressed",String(graphicsSelection===key));
  const active=GraphicsSettings.requested(),running=T&&!T.demo&&!T.done,world=!!T?.c?.world;
  V("graphics-current").textContent="Current: "+GraphicsSettings.label()+(active==="auto"?" · "+GraphicsSettings.effectiveLabel():"");
- V("graphics-apply").textContent=graphicsSelection===active?"Done":running?(world?"Apply & reload":"Apply & restart stage"):"Apply";
+ V("graphics-apply").textContent=graphicsSelection===active&&!gpuPilotStateV143().changes.length?"Done":running?(world?"Apply & reload":"Apply & restart stage"):"Apply";
  V("graphics-note").textContent=running?(world?"Changing graphics reloads here, keeping your car, camera, heading and weather time.":"Changing graphics restarts the timed stage. Cancel to keep your current run."):"Changes are saved for future drives. The renderer reloads to apply shader and geometry settings.";
 }
 function graphicsOpen(){
  if(!V("graphics-panel").hidden)return;
  graphicsReturnFocus=document.activeElement;graphicsSelection=GraphicsSettings.requested();
- V("graphics-panel").hidden=false;syncGraphicsPanel();RallyPCBenchmarkV89.install();clearPadFocus();V("graphics-"+graphicsSelection).focus?.();
+ V("graphics-panel").hidden=false;for(const k of ['gpuCodec','coverageMips']){const el=V('gpu-v143-'+k);if(el){el.checked=RallyGPUTextureV143.setting(k);el.onchange=syncGraphicsPanel;}}syncGraphicsPanel();RallyPCBenchmarkV89.install();clearPadFocus();V("graphics-"+graphicsSelection).focus?.();
 }
 function graphicsClose(){
  V("graphics-panel").hidden=true;clearPadFocus();graphicsReturnFocus?.focus?.({preventScroll:true});graphicsReturnFocus=null;
 }
 function graphicsApply(){
- const key=GraphicsSettings.choose(graphicsSelection);if(!key||key===GraphicsSettings.requested()){graphicsClose();return;}
+ const key=GraphicsSettings.choose(graphicsSelection),pilot=gpuPilotStateV143();if(!key||key===GraphicsSettings.requested()&&!pilot.changes.length){graphicsClose();return;}
  try{localStorage.setItem(GraphicsSettings.storageKey,key)}catch{}
- const url=new URL(location.href);url.searchParams.set("graphics",key);
+ const url=new URL(location.href);url.searchParams.set("graphics",key);pilot.apply(url);
  if(T?.c?.world&&!T.demo){
   const p=T.c.pose;url.searchParams.set("mode","world");url.searchParams.delete("stage");url.searchParams.set("start","1");
   if(Number.isFinite(p?.x)&&Number.isFinite(p?.y)){url.searchParams.set("x",p.x.toFixed(3));url.searchParams.set("z",p.y.toFixed(3));}

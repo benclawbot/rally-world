@@ -1,0 +1,26 @@
+{
+  "germany-ss17": {
+    "path": "assets/full-wrc-v145-osm/germany-ss17.json.gz",
+    "sha256": "b2c3744ddda8bbff424e5b220d5558e5804d698ef222d45f92d61fd294a6eb89",
+    "bytes": 6371,
+    "license": "ODbL-1.0"
+  },
+  "monte-carlo-ss10": {
+    "path": "assets/full-wrc-v145-osm/monte-carlo-ss10.json.gz",
+    "sha256": "9245360567656d9e84106eb117499f3afc0fa9f18a8eb91453040d2074cbd6de",
+    "bytes": 7819,
+    "license": "ODbL-1.0"
+  },
+  "spain-ss03": {
+    "path": "assets/full-wrc-v145-osm/spain-ss03.json.gz",
+    "sha256": "42adc7b2d393ee68e67b0a8eca8e9768b72a285335476fe55a3ce15f66240cc5",
+    "bytes": 1579,
+    "license": "ODbL-1.0"
+  },
+  "wales-ss13": {
+    "path": "assets/full-wrc-v145-osm/wales-ss13.json.gz",
+    "sha256": "dde839eb0a26c06b9c3b3ed75bd312247dd214ecc076e7a4f578ada3cdffa6b0",
+    "bytes": 1314,
+    "license": "ODbL-1.0"
+  }
+}

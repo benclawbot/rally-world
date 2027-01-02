@@ -1013,3 +1013,6 @@ Corrected WRC nighttime skies and reflected lighting, added budgeted HDR soft-kn
 
 ### V144 — master visual roadmap second increment
 Open World retained-tile relocation, stage crowds and guarded timing shelters, measured Oittila canopy height, rain-washed car grime and live weather/tail/headlamp trail lighting, and optional single-disk physical atmosphere LUT. [Actual validation, remaining experiments, and source attribution](docs/audit-v144/README.md). Physical integrated-GPU frame timing remains unverified.
+
+### V145 — geographic scenery and optional GPU pipeline
+Four source-mapped ODbL scenery pilots, dynamic night window/sign illumination, opt-in measured Alpine horizon and experimental KTX2/meshoptimizer/coverage mipmaps with exact original default fallback. Gamepad access to advanced options. [Audit, matched native evidence, and limits](docs/audit-v145/README.md). Physical integrated-GPU frame timing and real browser codec validation remain unverified.

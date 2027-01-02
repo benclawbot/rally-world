@@ -1,0 +1,71 @@
+{
+  "sourceSHA": "bdb53f9201b36bf8e9cdd59e9a7ebaf1a956d2e80535114a3e536b5fa674c2d7",
+  "candidateSHA": "b8b4a6fe90cdf8c3ebfc00f45ea0892d8e68aac24b60a128f99eb51ac21d7e3d",
+  "entry": "rally-b8b4a6fe90cdf8c3.js",
+  "assetCount": 12,
+  "assetBytes": 3059548,
+  "assets": [
+    {
+      "path": "assets/gpu-v143/BASIS-LICENSE.txt",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "assets/gpu-v143/THREE-LICENSE.txt",
+      "bytes": 1081,
+      "sha256": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601"
+    },
+    {
+      "path": "assets/gpu-v143/bark-etc1s.ktx2",
+      "bytes": 235597,
+      "sha256": "f3f5728a9f8ebf4dca898483f8bc516a942dcc4d3942c9cc7dc8458788623e73"
+    },
+    {
+      "path": "assets/gpu-v143/basis_transcoder.js",
+      "bytes": 57529,
+      "sha256": "8478b5b6d6b74e7d3082b89f6417321d8d1dc0307f2b30d4484bb11b441696a1"
+    },
+    {
+      "path": "assets/gpu-v143/basis_transcoder.wasm",
+      "bytes": 527333,
+      "sha256": "6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a"
+    },
+    {
+      "path": "assets/gpu-v143/meshopt/LICENSE.md",
+      "bytes": 1079,
+      "sha256": "e4a26033e3551fb2722888949fbb41e77aee628e8e8f04dcffeee301aa7e5634"
+    },
+    {
+      "path": "assets/gpu-v143/meshopt/bmw-npc-source-normals-455f30c1f421.meshopt.gz",
+      "bytes": 466947,
+      "sha256": "50f39c73161470e8eb6411d126e2cdd85575ea936aacb62ac258ae31b0164b31"
+    },
+    {
+      "path": "assets/gpu-v143/meshopt/bmw-npcFar-source-normals-29b13cdc62d6.meshopt.gz",
+      "bytes": 156291,
+      "sha256": "c352a444fa0c31e4e2a2d35bd7f0fe554664791f001ed751212274484390be4e"
+    },
+    {
+      "path": "assets/gpu-v143/meshopt/ferrari-npc-balanced-close-49ae65939195.meshopt.gz",
+      "bytes": 914753,
+      "sha256": "958062c72d1c2142c038fbedc4371ee5a8461769c3712b1d0cd804edb5d235be"
+    },
+    {
+      "path": "assets/gpu-v143/meshopt/ferrari-npc-body-budget-a9b642a188ce.meshopt.gz",
+      "bytes": 561240,
+      "sha256": "e41efbf13a8fabdc387caeb3646e4b8fcabbb5ed74fe0bf00d5c15f7ab11a4db"
+    },
+    {
+      "path": "assets/gpu-v143/meshopt/ferrari-npcFar-materials-8d83df124a49.meshopt.gz",
+      "bytes": 93948,
+      "sha256": "2e7e52869bae8a67738137f32101c27bf877cd901fcff24f59f6dff31d43ab07"
+    },
+    {
+      "path": "assets/gpu-v143/meshopt/meshopt_decoder.mjs",
+      "bytes": 32392,
+      "sha256": "97901fb3d2d296eeea2a57348a734ef0a17e35f2d4aea5a65223635d3f0e1709"
+    }
+  ],
+  "default": "both pilots disabled; original V144 upload and download path preserved",
+  "note": "Optional assets only; overlay onto isolated staging directory and retain original core/worker/cache setup."
+}

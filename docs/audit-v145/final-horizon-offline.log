@@ -1,0 +1,4 @@
+{"actualV144ComposedCandidate":true,"stage":"monte-carlo-ss09","direct":true,"assetTracked":true,"horizonProgramInstantiated":true,"urlCount":41}
+PASS 91 actual V117 SW precache, same-index offline host/child and real selected stage bundle checks
+{"actualServiceWorkerChecks":91,"offlineHorizonSha":"430eed258fa1e0ec3b9bdf0920651f8921222e211868f2d5a66c42b490371463","matchingAuthenticatedAsset":true}
+{"actualInstrumentedOfflineReboot":true,"stage":"monte-carlo-ss09","loadedHorizon":true,"draws":1616,"loaderErrors":[]}

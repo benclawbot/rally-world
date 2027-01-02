@@ -1,0 +1,20 @@
+{
+  "stage": "monte-carlo-ss09",
+  "sourceHorizonSha": "94ff59e6b33ede21ea0517c4f23ff69b7086ae7d2a7af56ba63ffc66717cc21b",
+  "actualBaseElevation": 1260.35,
+  "vertices": 7442,
+  "triangles": 14372,
+  "leafCells": 6183,
+  "draws": 1,
+  "seamVerticesExact": 596,
+  "seamSegmentsShared": 596,
+  "seamConflicts": 0,
+  "maxOriginalHeightError": 0,
+  "sourceDataCoverage": 1,
+  "guardBandMaxM": 1500,
+  "rawBytes": 272024,
+  "gzipBytes": 184676,
+  "sha256": "430eed258fa1e0ec3b9bdf0920651f8921222e211868f2d5a66c42b490371463",
+  "outerSourceUnalteredVertexCount": 4722,
+  "GPUBytes": 264840
+}

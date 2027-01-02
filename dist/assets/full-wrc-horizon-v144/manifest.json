@@ -1,0 +1,124 @@
+{
+  "monte-carlo-ss09": {
+    "path": "assets/full-wrc-horizon-v144/monte-ss09-horizon-mesh.bin.gz",
+    "sha256": "430eed258fa1e0ec3b9bdf0920651f8921222e211868f2d5a66c42b490371463",
+    "bytes": 184676,
+    "source": {
+      "id": "monte-carlo-ss09",
+      "source": "Mapzen Terrain Tiles / AWS Open Data Terrarium z9; measured regional DEM, not survey-grade LiDAR",
+      "registry": "https://registry.opendata.aws/terrain-tiles/",
+      "attribution": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "credit": "Terrain data from Mapzen Terrain Tiles and source contributors. Produced using Copernicus data and information funded by the European Union \u2013 EU-DEM layers; global terrain courtesy of USGS and NOAA as applicable. See source-specific licence details.",
+      "origin": [
+        5.881552,
+        44.693623
+      ],
+      "routeKm": 29.997,
+      "extentLocal": [
+        [
+          -60075.87,
+          -60000.0
+        ],
+        [
+          64676.6,
+          74022.7
+        ]
+      ],
+      "paddingM": 60000,
+      "nx": 105,
+      "ny": 113,
+      "nominalStepM": 1200,
+      "trianglesFullGrid": 23296,
+      "nodes": 11865,
+      "heightRangeMetres": [
+        154.6557237557135,
+        3773.750144006488
+      ],
+      "coverage": 1,
+      "heightDatum": "absolute elevation, subtract existing course.baseElevation for rendering",
+      "encoding": "int16 LE metres gzip",
+      "rawBytes": 23730,
+      "gzipBytes": 19354,
+      "sha256": "94ff59e6b33ede21ea0517c4f23ff69b7086ae7d2a7af56ba63ffc66717cc21b",
+      "sourceTiles": [
+        {
+          "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/263/183.png",
+          "sha256": "a4a7f2dc73504b358c109324695c62862a8b1b827a947857c0c1e6b8c7d9d799",
+          "bytes": 141256,
+          "sourceHeader": null
+        },
+        {
+          "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/263/184.png",
+          "sha256": "20f5860cac047a22a73aea2c6a8d397aef94b0e1367d6caca5672d4520e30857",
+          "bytes": 148798,
+          "sourceHeader": null
+        },
+        {
+          "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/263/185.png",
+          "sha256": "1f8e7b56fca11180f1634578f6e727a2488699b199047b4959c580867374382e",
+          "bytes": 149880,
+          "sourceHeader": null
+        },
+        {
+          "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/264/183.png",
+          "sha256": "d89424c094bb99da3865a77b21139c84d3986e37300c9d5a642e70f764471c3c",
+          "bytes": 153908,
+          "sourceHeader": null
+        },
+        {
+          "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/264/184.png",
+          "sha256": "bc2e347744d9fdddcd2c1d4b8c0f575c76c37445063e4f807fc59c81df5377ac",
+          "bytes": 158116,
+          "sourceHeader": null
+        },
+        {
+          "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/264/185.png",
+          "sha256": "0fb056cd8f91920ad2ca95eb9eeb1db96576646907f77e2dfb12dee73f21e68c",
+          "bytes": 152760,
+          "sourceHeader": null
+        },
+        {
+          "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/265/183.png",
+          "sha256": "42ce0b8adc7f1a648228449c670fe28b08572b465874b11a43917cdc3bc8804b",
+          "bytes": 158972,
+          "sourceHeader": null
+        },
+        {
+          "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/265/184.png",
+          "sha256": "45f63edf1e163a53c8fead9c3f863302c2031b592a1738944f2fc1cc66598009",
+          "bytes": 159753,
+          "sourceHeader": null
+        },
+        {
+          "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/265/185.png",
+          "sha256": "5e3258fc5bbea8df3513c6892afcdcf638c8d12ceaccaf691c1411685dd3aff3",
+          "bytes": 158615,
+          "sourceHeader": null
+        }
+      ]
+    },
+    "meshProof": {
+      "stage": "monte-carlo-ss09",
+      "sourceHorizonSha": "94ff59e6b33ede21ea0517c4f23ff69b7086ae7d2a7af56ba63ffc66717cc21b",
+      "actualBaseElevation": 1260.35,
+      "vertices": 7442,
+      "triangles": 14372,
+      "leafCells": 6183,
+      "draws": 1,
+      "seamVerticesExact": 596,
+      "seamSegmentsShared": 596,
+      "seamConflicts": 0,
+      "maxOriginalHeightError": 0,
+      "sourceDataCoverage": 1,
+      "guardBandMaxM": 1500,
+      "rawBytes": 272024,
+      "gzipBytes": 184676,
+      "sha256": "430eed258fa1e0ec3b9bdf0920651f8921222e211868f2d5a66c42b490371463",
+      "outerSourceUnalteredVertexCount": 4722,
+      "GPUBytes": 264840
+    },
+    "optional": true,
+    "defaultEnabled": false,
+    "urlOverride": "horizon144=1|0"
+  }
+}

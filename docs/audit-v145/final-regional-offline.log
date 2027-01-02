@@ -1,0 +1,10 @@
+{"label":"valid","stage":"monte-carlo-ss10","draws":816,"actual":true,"buildings":30,"sourceLineWays":0,"wallM":0,"fenceM":0,"wireM":0,"fitVertexChecks":31944,"colliders":21738,"bootMS":9907,"urls":42}
+PASS 93 actual V117 SW precache, same-index offline host/child and real selected stage bundle checks
+{"label":"offline","stage":"monte-carlo-ss10","draws":816,"actual":true,"buildings":30,"sourceLineWays":0,"wallM":0,"fenceM":0,"wireM":0,"fitVertexChecks":31944,"colliders":21738,"bootMS":8693,"urls":42}
+{"label":"missing","stage":"monte-carlo-ss10","draws":811,"actual":false,"colliders":21738,"bootMS":7984,"urls":42}
+{"label":"corrupt","stage":"monte-carlo-ss10","draws":811,"actual":false,"colliders":21738,"bootMS":7650,"urls":42}
+{"label":"valid-other","stage":"spain-ss03","draws":542,"actual":true,"buildings":6,"sourceLineWays":5,"wallM":149.44035202862153,"fenceM":0,"wireM":0,"fitVertexChecks":29424,"colliders":42798,"bootMS":14667,"urls":40}
+{"label":"valid-other","stage":"wales-ss13","draws":3141,"actual":true,"buildings":2,"sourceLineWays":4,"wallM":0,"fenceM":1482.499530108368,"wireM":0,"fitVertexChecks":7136,"colliders":30188,"bootMS":9268,"urls":40}
+{"label":"valid-other","stage":"germany-ss17","draws":1978,"actual":true,"buildings":30,"sourceLineWays":1,"wallM":0,"fenceM":0,"wireM":54.885810552455204,"fitVertexChecks":10392,"colliders":12664,"bootMS":7551,"urls":44}
+{"label":"unrelated","stage":"sweden-ss08","draws":1741,"actual":false,"colliders":11897,"bootMS":7122,"urls":38}
+PASS actual hashed entry + real Node stage worker, geographic source SHA integrity, missing/corrupt fallback, unrelated isolation, CacheStorage SW 93 checks

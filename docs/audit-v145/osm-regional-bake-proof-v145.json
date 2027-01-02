@@ -1,0 +1,132 @@
+[
+  {
+    "id": "germany-ss17",
+    "file": "assets/full-wrc-v145-osm/germany-ss17.json.gz",
+    "bytes": 6371,
+    "sha256": "b2c3744ddda8bbff424e5b220d5558e5804d698ef222d45f92d61fd294a6eb89",
+    "source": "https://api.openstreetmap.org/api/0.6/map?bbox=6.91,49.8292,6.9418,49.863",
+    "sourceSHA256": "55e73232b76fe1bfcac6ec15c3ad6c435a1e42a231afc43376b593df12bf587c",
+    "buildingCandidates": 76,
+    "lineCandidates": 2,
+    "lineTypes": {
+      "minor_line": 2
+    },
+    "sourceCounts": {
+      "building:yes": 188,
+      "building:hangar": 1,
+      "building:garages": 1,
+      "building:civic": 1,
+      "power:minor_line": 4,
+      "railway:abandoned": 1,
+      "building:residential": 1,
+      "building:house": 1,
+      "barrier:hedge": 1,
+      "building:hut": 2,
+      "building:detached": 4,
+      "barrier:fence": 1,
+      "building:garage": 3,
+      "building:chapel": 2,
+      "barrier:guard_rail": 2,
+      "barrier:retaining_wall": 1,
+      "power:substation": 1
+    },
+    "buildingsWithMeasuredHeight": 0,
+    "buildingsWithLevels": 0,
+    "sourceNodeCount": 10590
+  },
+  {
+    "id": "monte-carlo-ss10",
+    "file": "assets/full-wrc-v145-osm/monte-carlo-ss10.json.gz",
+    "bytes": 7819,
+    "sha256": "9245360567656d9e84106eb117499f3afc0fa9f18a8eb91453040d2074cbd6de",
+    "source": "https://api.openstreetmap.org/api/0.6/map?bbox=6.198431,44.615434,6.216127,44.628024",
+    "sourceSHA256": "693692ff583516d99dbcd28d131e7c165c30e982c32fc92ef3e1567432a2726f",
+    "buildingCandidates": 96,
+    "lineCandidates": 0,
+    "lineTypes": {},
+    "sourceCounts": {
+      "building:yes": 680,
+      "building:garages": 1,
+      "building:residential": 3,
+      "building:church": 1,
+      "building:service": 1,
+      "building:bakehouse": 1,
+      "building:transportation": 1,
+      "barrier:yes": 1,
+      "barrier:retaining_wall": 3,
+      "barrier:fence": 1,
+      "building:school": 2
+    },
+    "buildingsWithMeasuredHeight": 0,
+    "buildingsWithLevels": 0,
+    "sourceNodeCount": 7901
+  },
+  {
+    "id": "spain-ss03",
+    "file": "assets/full-wrc-v145-osm/spain-ss03.json.gz",
+    "bytes": 1579,
+    "sha256": "42adc7b2d393ee68e67b0a8eca8e9768b72a285335476fe55a3ce15f66240cc5",
+    "source": "https://api.openstreetmap.org/api/0.6/map?bbox=0.400762,41.11394,0.417487,41.12653",
+    "sourceSHA256": "80031dacdc94640b0d874c34be881d50066f9437761b1850fc2beb2ebdc50be4",
+    "buildingCandidates": 8,
+    "lineCandidates": 5,
+    "lineTypes": {
+      "retaining_wall": 2,
+      "wall": 3
+    },
+    "sourceCounts": {
+      "building:yes": 73,
+      "building:ruins": 5,
+      "barrier:wall": 4,
+      "building:school": 2,
+      "building:church": 1,
+      "barrier:retaining_wall": 2,
+      "building:chapel": 2
+    },
+    "buildingsWithMeasuredHeight": 0,
+    "buildingsWithLevels": 0,
+    "sourceNodeCount": 9034
+  },
+  {
+    "id": "sweden-ss08",
+    "file": "assets/full-wrc-v145-osm/sweden-ss08.json.gz",
+    "bytes": 523,
+    "sha256": "37e462e1640449ca7810a4c37796d30d49b8c4c6521d59bbabff0133d991586a",
+    "source": "https://api.openstreetmap.org/api/0.6/map?bbox=12.980796,60.148216,13.006118,60.160806",
+    "sourceSHA256": "84e1bbeac3be3ebac830ba52c32cc4bf3722419725341fe32469a10b1fce3ed6",
+    "buildingCandidates": 0,
+    "lineCandidates": 0,
+    "lineTypes": {},
+    "sourceCounts": {
+      "railway:rail": 2,
+      "building:industrial": 13,
+      "building:hangar": 4,
+      "building:yes": 26,
+      "building:shed": 1,
+      "building:house": 11
+    },
+    "buildingsWithMeasuredHeight": 0,
+    "buildingsWithLevels": 0,
+    "sourceNodeCount": 2263
+  },
+  {
+    "id": "wales-ss13",
+    "file": "assets/full-wrc-v145-osm/wales-ss13.json.gz",
+    "bytes": 1314,
+    "sha256": "dde839eb0a26c06b9c3b3ed75bd312247dd214ecc076e7a4f578ada3cdffa6b0",
+    "source": "https://api.openstreetmap.org/api/0.6/map?bbox=-3.734466,52.44396,-3.713807,52.456551",
+    "sourceSHA256": "63d772d67f0e80390fed3fab8463e386be1d576e803d392e234d98ef7b69084c",
+    "buildingCandidates": 4,
+    "lineCandidates": 4,
+    "lineTypes": {
+      "fence": 4
+    },
+    "sourceCounts": {
+      "building:yes": 10,
+      "barrier:fence": 4
+    },
+    "buildingsWithMeasuredHeight": 0,
+    "buildingsWithLevels": 0,
+    "sourceNodeCount": 1225
+  }
+]

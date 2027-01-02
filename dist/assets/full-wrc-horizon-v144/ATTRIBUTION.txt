@@ -1,0 +1,9 @@
+Measured distant horizon: Monte Carlo SS09 (Agnières-en-Dévoluy – Corps), archived WRC route context. Only this optional pilot has the measured far elevation mesh.
+Terrain data from Mapzen Terrain Tiles and source contributors (bare-earth regional DEM, not survey-grade LiDAR): https://registry.opendata.aws/terrain-tiles/
+Produced using Copernicus data and information funded by the European Union – EU-DEM layers.
+Global terrain courtesy of the U.S. Geological Survey and NOAA as applicable.
+Source-specific licences and attribution: https://github.com/tilezen/joerd/blob/master/docs/attribution.md
+Data sources: https://github.com/tilezen/joerd/blob/master/docs/data-sources.md
+Source tile URLs, SHA-256 values and coverage in manifest.json.
+Color/treeline/snow from renderer's inferred elevation and slope, not surveyed land cover.
+Existing route, physical/near terrain and camera geometry unchanged.
